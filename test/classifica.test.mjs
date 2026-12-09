@@ -50,3 +50,15 @@ test('achados do review: plural, rótulo de nível e requisito de outro cargo', 
   const outro = ['Para Analista Jurídico exige-se bacharelado em Direito.'];
   assert.equal(situacao('Analista (Tecnologia da Informação)', '', outro), 'conferir');
 });
+
+test('segunda revisão: área do curso, recusa e diploma de outro cargo', () => {
+  const area = ['Analista de Sistemas: bacharelado ou curso superior de Tecnologia da Informação.'];
+  assert.equal(situacao('Analista de Sistemas', '', area), 'fora');
+  const recusa = ['Para Analista de Sistemas não serão aceitos tecnólogos.'];
+  assert.equal(situacao('Analista de Sistemas', '', recusa), 'fora');
+  const outro = ['Há vagas para Contador, com bacharelado em Ciências Contábeis, e Analista de Sistemas.'];
+  assert.equal(situacao('Analista de Sistemas', '', outro), 'conferir');
+  assert.deepEqual(extrairDetalhes('Serão aceitos tecnólogos com diploma na área.').requisitos, [
+    'Serão aceitos tecnólogos com diploma na área.',
+  ]);
+});

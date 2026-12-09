@@ -51,3 +51,8 @@ test('lista: separa os cargos do resumo e não pega data de fora do item', () =>
   assert.equal(item.cargosResumo, 'Motorista, Servente');
   assert.equal(item.inscricaoAte, '');
 });
+
+test('cidade entre o rótulo de nível e a lista não apaga o nível', () => {
+  const n = lerNoticiaPci('<div itemprop="articleBody"><h3>Nível médio</h3><p>Curitiba</p><ul><li>Programador</li></ul></div>');
+  assert.deepEqual(n.cargos, [{ nome: 'Programador', grupo: 'Nível médio' }]);
+});

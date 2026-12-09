@@ -40,9 +40,10 @@ export function lerListaPci(html) {
     const resumo = textoDeHtml(cd);
     // .cd = "20 vagas até R$ X<br><span>Vários Cargos<br><span>Médio / Superior</span></span>"
     const cargosResumo = textoDeHtml(primeiro(/<br\s*\/?>\s*<span>([\s\S]*?)(?:<br|<\/span>)/i, cd));
+    const escolaridade = textoDeHtml(primeiro(/<br\s*\/?>\s*<span>[\s\S]*?<br\s*\/?>\s*<span>([\s\S]*?)<\/span>/i, cd));
     const ce = primeiro(/<div class="ce">([\s\S]*?)<\/div>/, p);
     const inscricaoAte = primeiro(/(\d{2}\/\d{2}\/\d{4})/, ce);
-    itens.push({ fonte: 'pci', url, orgao, titulo: titulo || orgao, uf, resumo, cargosResumo, inscricaoAte });
+    itens.push({ fonte: 'pci', url, orgao, titulo: titulo || orgao, uf, resumo, cargosResumo, escolaridade, inscricaoAte });
   }
   return itens;
 }
@@ -53,16 +54,19 @@ export function lerNoticiaPci(html) {
   const fimArtigo = html.indexOf('</article>', ini);
   const corpo = html.slice(ini, fimArtigo < 0 ? undefined : fimArtigo);
   const titulo = textoDeHtml(primeiro(/<h1[^>]*itemprop="headline"[^>]*>([\s\S]*?)<\/h1>/, html));
-  // Cada cargo guarda o último parágrafo antes da sua lista ("Nível superior",
-  // "Nível médio e técnico", "Curitiba"...), que costuma dizer o nível.
+  // Cada cargo guarda o último rótulo de nível ("Nível superior", "Nível médio").
+  // Parágrafo curto que não é rótulo (cidade) não apaga; texto longo apaga.
   const cargos = [];
   let grupo = '';
-  for (const m of corpo.matchAll(/<p[^>]*>([\s\S]*?)<\/p>|<li[^>]*>([\s\S]*?)<\/li>/gi)) {
-    if (m[1] !== undefined) grupo = textoDeHtml(m[1]);
-    else {
-      const nome = textoDeHtml(m[2]);
+  for (const m of corpo.matchAll(/<(p|h[2-4])\b[^>]*>([\s\S]*?)<\/\1>|<li[^>]*>([\s\S]*?)<\/li>/gi)) {
+    if (m[3] !== undefined) {
+      const nome = textoDeHtml(m[3]);
       if (nome) cargos.push({ nome, grupo });
+      continue;
     }
+    const rotulo = textoDeHtml(m[2]);
+    if (rotulo.length > 60) grupo = '';
+    else if (/n[ií]ve(l|is)|ensino|m[eé]dio|fundamental|superior/i.test(rotulo)) grupo = rotulo;
   }
   return { titulo, cargos, texto: textoDeHtml(corpo.replace(/^[^>]*>/, '')) };
 }

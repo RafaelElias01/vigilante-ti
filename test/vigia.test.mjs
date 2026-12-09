@@ -155,12 +155,14 @@ test('menção só no texto a professor não entra no "talvez"', async () => {
 });
 
 test('maioria das notícias falhando para a rodada com erro', async () => {
-  const lista = ['j', 'k', 'l'].map((s) => item(s, 'Vários Cargos')).join('');
+  const lista = [...'jklmnopqrs'].map((s) => item(s, 'Vários Cargos')).join('');
   const buscar = async (url) => {
     if (url === LISTA) return lista;
     throw new Error('HTTP 503');
   };
-  await assert.rejects(roda({}, { buscar }), /3 de 3 notícias falharam/);
+  await assert.rejects(roda({}, { buscar }), /10 de 10 notícias falharam/);
+  const poucas = await roda({}, { buscar: async (url) => (url === LISTA ? item('t', 'Vários Cargos') : buscar(url)) });
+  assert.equal(poucas.falhas.length, 1);
 });
 
 test('limite de tempo deixa o resto pendente', async () => {
@@ -176,4 +178,22 @@ test('mudou a regra: relê a notícia sem avisar de novo', async () => {
   assert.ok(pedidos.length > 1);
   assert.equal(r2.novosTI.length, 0);
   assert.equal(r2.abertosTI.length, 1);
+});
+
+test('releitura que falha mantém a vaga publicada', async () => {
+  const r1 = await roda(real, { regra: 'a' });
+  const quebrado = async (url) => {
+    if (url === PARANAGUA) throw new Error('HTTP 503');
+    return buscador(real)(url);
+  };
+  const r2 = await roda(real, { regra: 'b', estado: r1.estado, buscar: quebrado });
+  assert.equal(r2.abertosTI.length, 1);
+  assert.equal(r2.estado.concursos[PARANAGUA].regra, 'a', 'tenta de novo na próxima');
+});
+
+test('lista com escolaridade só "Médio" não deixa passar a vaga', async () => {
+  const lista = item('u', 'Programador').replace('Superior', 'Médio');
+  const r = await roda({ [LISTA]: lista, [`${N}u`]: noticia('<p>Vaga.</p>') });
+  assert.equal(r.abertosTI.length, 0);
+  assert.equal(r.fora.length, 1);
 });

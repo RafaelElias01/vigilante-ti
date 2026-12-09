@@ -97,26 +97,29 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       if (!ufs.has(item.uf) || encerradoHaMuito(item.inscricaoAte)) continue;
       vistosAgora.add(item.url);
       const antigo = concursos[item.url];
-      if (antigo && antigo.situacao !== 'pendente' && (antigo.regra || '') === regra) {
+      if (antigo && antigo.situacao !== 'pendente' && antigo.regra === regra) {
         antigo.inscricaoAte = item.inscricaoAte || antigo.inscricaoAte;
         antigo.ultimoVisto = hoje;
         continue;
       }
+      // Releitura (regra mudou): mantém situação, vagas e detalhes antigos até a
+      // notícia ser relida com sucesso, para nada sumir da página por uma falha.
       const registro = {
+        situacao: 'pendente',
+        vagas: [],
+        detalhes: {},
+        avisadoEm: null,
+        regra: '',
+        ...antigo,
         fonte: fonte.id,
         url: item.url,
         orgao: item.orgao,
         titulo: item.titulo,
         uf: item.uf,
         resumo: item.resumo,
-        inscricaoAte: item.inscricaoAte,
+        inscricaoAte: item.inscricaoAte || antigo?.inscricaoAte || '',
         primeiroVisto: antigo?.primeiroVisto || hoje,
         ultimoVisto: hoje,
-        situacao: 'pendente',
-        vagas: [],
-        detalhes: {},
-        avisadoEm: antigo?.avisadoEm ?? null,
-        regra,
       };
       concursos[item.url] = registro;
       const temTI = filtro.ehTI(`${item.titulo} · ${item.resumo}`);
@@ -126,7 +129,7 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       // "Vários Cargos", "Analista"...: a área só aparece na notícia.
       else if (!item.cargosResumo || vago.ehTI(item.cargosResumo)) fila.push(alvo);
       // Resumo já diz os cargos ("Motorista, Servente") e nenhum é de TI.
-      else registro.situacao = 'sem-ti';
+      else Object.assign(registro, { situacao: 'sem-ti', vagas: [], detalhes: {}, regra });
     }
   }
 
@@ -148,9 +151,17 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
         cargos = (doResumo.length ? doResumo : [item.titulo]).map((nome) => ({ nome, grupo: '' }));
       }
       if (cargos.length) {
-        registro.vagas = cargos.map((c) => classificarVaga(c, frases));
+        // A própria lista diz a escolaridade: sem "Superior", nada ali serve.
+        const semSuperior = item.escolaridade && !/superior/i.test(item.escolaridade);
+        registro.vagas = cargos.map((c) => {
+          const vaga = classificarVaga(c, frases);
+          return semSuperior && vaga.situacao === 'conferir'
+            ? { ...vaga, situacao: 'fora', motivo: 'nível médio ou técnico' }
+            : vaga;
+        });
         registro.situacao = registro.vagas.some((v) => v.situacao !== 'fora') ? 'ti' : 'fora';
       } else {
+        registro.vagas = [];
         // "informática" solta no texto costuma ser matéria de prova: não conta.
         const noTexto = filtro.palavrasEncontradas(noticia.texto).filter((p) => p !== 'informatica');
         const comTI = frases.filter((f) => filtro.palavrasEncontradas(f).some((p) => p !== 'informatica'));
@@ -163,14 +174,16 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       if (registro.situacao === 'ti' || registro.situacao === 'talvez') {
         registro.detalhes = extrairDetalhes(noticia.texto);
       }
+      registro.regra = regra;
     } catch (erro) {
       falhas.push({ url: registro.url, erro: String(erro?.message || erro) });
     }
   }
 
+  // Piso de 10: poucas páginas quebradas para sempre não podem travar a atualização.
   // Maioria falhando = site fora, bloqueando ou com HTML novo: melhor parar com
   // erro (a página antiga fica no ar) do que publicar uma lista vazia.
-  if (falhas.length >= 3 && falhas.length * 2 > tentadas) {
+  if (falhas.length >= 10 && falhas.length * 2 > tentadas) {
     throw new Error(`${falhas.length} de ${tentadas} notícias falharam: ${falhas[0].erro}`);
   }
 

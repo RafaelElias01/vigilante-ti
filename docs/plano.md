@@ -12,7 +12,7 @@ Atualizado em 2026-12-09.
 - Testes com trechos reais das páginas e CI no GitHub Actions.
 - Regra do tecnólogo (sem bacharelado, médio ou professor).
 - Página pública no GitHub Pages com salário, carga horária, diploma, inscrição, taxa, prova e validade; atualização diária.
-- Portão visual (360/390/768/1024 px, claro e escuro, axe) no CI.
+- Portão visual (360/390/480/600/768/1024 px, claro e escuro, axe) no CI.
 - Primeira rodada real (2026-12-09): 178 concursos lidos, 40 notícias abertas, 7 de TI, 0 falhas.
 
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)

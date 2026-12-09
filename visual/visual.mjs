@@ -1,4 +1,4 @@
-// Portão visual: abre a página gerada em Chrome headless em 360/390/768/1024 px,
+// Portão visual: abre a página gerada em Chrome headless em 360/390/480/600/768/1024 px,
 // nos temas claro e escuro, e reprova por rolagem horizontal, texto < 16px,
 // elemento fora da tela, alvo de toque < 44px (< 768) ou falha de acessibilidade (axe).
 // Os dados são de exemplo, com textos longos de propósito. Prints em saida/prints/.
@@ -36,7 +36,7 @@ const navegador = await chromium.launch();
 const falhas = [];
 try {
   for (const tema of ['light', 'dark']) {
-    for (const largura of [360, 390, 768, 1024]) {
+    for (const largura of [360, 390, 480, 600, 768, 1024]) {
       const contexto = await navegador.newContext({ viewport: { width: largura, height: 800 }, colorScheme: tema });
       const pagina = await contexto.newPage();
       await pagina.goto(pathToFileURL(path.join(PASTA, 'index.html')).href);
@@ -76,5 +76,5 @@ if (falhas.length) {
   console.error(falhas.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('Visual OK: 4 larguras x 2 temas, sem falhas. Prints em saida/prints/');
+  console.log('Visual OK: 6 larguras x 2 temas, sem falhas. Prints em saida/prints/');
 }

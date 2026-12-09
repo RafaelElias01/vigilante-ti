@@ -6,7 +6,7 @@ const CAMPOS = [
   ['salario', 'Salário', /(remunera|sal[aá]ri|vencimento|subs[ií]dio|bolsa)[\s\S]*R\$|R\$[\s\S]*(remunera|sal[aá]ri|vencimento)/i],
   ['cargaHoraria', 'Carga horária', /carga hor[aá]ria|jornada|horas? (semanais|por semana)|\d+\s?h(oras)? semanais/i],
   // Só frase de diploma que fala de TI ou de tecnólogo (não a de professor ou isenção).
-  ['requisitos', 'Diploma / requisitos', /^(?![\s\S]*(isen[cç]|professor))(?=[\s\S]*(tecn[oó]log[oa]\b|bacharel|gradua[cç][aã]o|diploma|requisito))(?=[\s\S]*(tecn[oó]log[oa]\b|inform[aá]tica|sistemas|tecnologia da informa|computa[cç][aã]o))/i],
+  ['requisitos', 'Diploma / requisitos', /^(?![\s\S]*(isen[cç]|professor))(?=[\s\S]*(tecn[oó]log[oa]s?\b|bacharel|gradua[cç][aã]o|diploma|requisito))(?=[\s\S]*(tecn[oó]log[oa]s?\b|inform[aá]tica|sistemas|tecnologia da informa|computa[cç][aã]o))/i],
   ['inscricao', 'Inscrições', /inscri[cç][õo]es?[\s\S]*(\d{1,2}[º°]? de [a-zç]+|\d{2}\/\d{2}|site|endere[cç]o)/i],
   ['taxa', 'Taxa', /taxa/i],
   ['prova', 'Prova', /\bprovas?\b[\s\S]*(\d{1,2}[º°]? de [a-zç]+|\d{2}\/\d{2}\/\d{4})/i],

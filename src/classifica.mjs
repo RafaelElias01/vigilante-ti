@@ -7,7 +7,9 @@
 
 import { normalizar } from './texto.mjs';
 
-const TECNOLOGO = /\btecnolog[oa]s?\b|curso superior de tecnologia/;
+// "curso superior de Tecnologia da Informação" é só o nome da área: não conta.
+const TECNOLOGO = /\btecnolog[oa]s?\b|curso superior de tecnologia(?! d[ae] informacao)/;
+const RECUSA_TECNOLOGO = /nao (serao |sao |sera |e )?(aceit|admitid)\w*[^.;]*tecnolog|tecnolog\w*[^.;]*nao (serao |sao |sera )?(aceit|admitid)/;
 const BACHARELADO = /\bbacharel/;
 
 // O parágrafo antes da lista só vale como nível se for um rótulo curto de UM nível
@@ -24,8 +26,11 @@ export function classificarVaga({ nome, grupo = '' }, frases = []) {
   const g = rotuloDeNivel(normalizar(grupo));
   // Tira só o parêntese de contagem ("(2 vagas)"); "(Tecnologia da Informação)" fica.
   const base = n.replace(/\([^)]*(vaga|cadastro|reserva|\d)[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-  // Frases da notícia que citam este cargo pelo nome (onde pode estar o requisito).
-  const sobreOCargo = base ? frases.map(normalizar).filter((f) => f.includes(base)) : [];
+  // Requisito só vale se vier DEPOIS do nome do cargo, no mesmo trecho: antes dele
+  // costuma ser o diploma de outro cargo da mesma frase.
+  const sobreOCargo = base
+    ? frases.map(normalizar).filter((f) => f.includes(base)).map((f) => f.slice(f.indexOf(base)).split(';')[0])
+    : [];
   const tudo = [n, g, ...sobreOCargo].join(' | ');
   const citaTecnologo = TECNOLOGO.test(tudo);
   const fora = (motivo) => ({ nome, situacao: 'fora', motivo });
@@ -36,6 +41,7 @@ export function classificarVaga({ nome, grupo = '' }, frases = []) {
     if (/^(tecnicos?|auxiliar(es)?|assistentes?|agentes?|operador(es)?|monitor(es)?|estagiari)\b|^estagiari/.test(n)) return fora('nível médio ou técnico');
     if (/\b(medio|tecnico|fundamental)\b/.test(g)) return fora('nível médio ou técnico');
   }
+  if (RECUSA_TECNOLOGO.test(tudo)) return fora('a notícia diz que não aceita tecnólogo');
   if (BACHARELADO.test(tudo) && !citaTecnologo) return fora('exige bacharelado');
   if (/\bengenheir[oa]s?\b/.test(n)) return fora('cargo de engenheiro exige bacharelado');
   if (citaTecnologo) return { nome, situacao: 'tecnologo', motivo: 'o texto cita tecnólogo' };

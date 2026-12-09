@@ -19,6 +19,9 @@ npm run visual    # teste de celular/tema escuro/acessibilidade da página
 O GitHub roda o vigia **todo dia às 06:00 (Brasília)** e atualiza a página. Para desligar:
 aba *Actions* do repositório → *publicar* → *Disable workflow*.
 
+**Atenção:** o GitHub desliga sozinho o agendamento após 60 dias sem commit no repositório. Ele
+avisa por e-mail; para religar: aba *Actions* → *publicar* → *Enable workflow*.
+
 ## Como funciona
 
 1. Lê a lista da região Sul do PCI Concursos (`/concursos/sul/`) e fica só com RS, SC e PR.
