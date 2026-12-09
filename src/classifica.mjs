@@ -11,7 +11,7 @@ import { normalizar } from './texto.mjs';
 const TECNOLOGO = /\btecnolog[oa]s?\b|curso superior de tecnologia(?! d[ae] informacao)/;
 const NAO_ACEITA = 'nao (serao |sao |sera |e )?(aceit|admitid)';
 const RECUSA_TECNOLOGO = new RegExp(
-  `${NAO_ACEITA}\w*[^.;]*(${TECNOLOGO.source})|(${TECNOLOGO.source})[^.;]*${NAO_ACEITA}`,
+  `${NAO_ACEITA}[^.;]*(${TECNOLOGO.source})|(${TECNOLOGO.source})[^.;]*${NAO_ACEITA}`,
 );
 const BACHARELADO = /\bbacharel/;
 
