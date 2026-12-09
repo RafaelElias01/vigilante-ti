@@ -51,3 +51,9 @@ test('palavrasExcluir derruba o trecho analisado', () => {
   assert.equal(f.ehTI('Professor de Informática'), false);
   assert.equal(f.ehTI('Técnico em Informática'), true);
 });
+
+test('reconhece plural dos termos de TI', () => {
+  for (const c of ['Programadores', 'Desenvolvedores', 'Analistas de Sistemas', 'Tecnólogos em Informática']) {
+    assert.ok(filtro.ehTI(c), c);
+  }
+});

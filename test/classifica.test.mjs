@@ -69,3 +69,8 @@ test('diploma de cargo citado depois não contamina a vaga de TI', () => {
   const tecnologoDeOutro = ['Há vagas para Analista de Sistemas e Fiscal, que aceita tecnólogo em Gestão.'];
   assert.equal(situacao('Analista de Sistemas', '', tecnologoDeOutro), 'conferir');
 });
+
+test('"Tecnologia" (área) não conta como recusa de tecnólogo', () => {
+  const f = ['Analista de Tecnologia da Informação: não serão aceitos protocolos fora do prazo.'];
+  assert.equal(situacao('Analista de Tecnologia da Informação', '', f), 'conferir');
+});

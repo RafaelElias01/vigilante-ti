@@ -9,7 +9,10 @@ import { normalizar } from './texto.mjs';
 
 // "curso superior de Tecnologia da Informação" é só o nome da área: não conta.
 const TECNOLOGO = /\btecnolog[oa]s?\b|curso superior de tecnologia(?! d[ae] informacao)/;
-const RECUSA_TECNOLOGO = /nao (serao |sao |sera |e )?(aceit|admitid)\w*[^.;]*tecnolog|tecnolog\w*[^.;]*nao (serao |sao |sera )?(aceit|admitid)/;
+const NAO_ACEITA = 'nao (serao |sao |sera |e )?(aceit|admitid)';
+const RECUSA_TECNOLOGO = new RegExp(
+  `${NAO_ACEITA}\w*[^.;]*(${TECNOLOGO.source})|(${TECNOLOGO.source})[^.;]*${NAO_ACEITA}`,
+);
 const BACHARELADO = /\bbacharel/;
 
 // O parágrafo antes da lista só vale como nível se for um rótulo curto de UM nível

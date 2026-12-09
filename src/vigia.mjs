@@ -24,6 +24,11 @@ const MATERIA = /\b(nocoes|conhecimentos?)\b|^informatica( basica)?$|^(lingua|ma
 // Frase que, sozinha, já mostra que a menção a TI não serve.
 const NAO_SERVE = /\b(professor(es|a|as)?|instrutor(es|a)?|docentes?|tecnicos? em|nivel medio|bacharel\w*)\b/;
 
+// Separa "Professor, Analista de Sistemas e Técnico" em cargos, sem partir nomes
+// como "Redes e Comunicação de Dados" (só corta o " e " antes de outro cargo).
+const ENTRE_CARGOS =
+  /[,;]| e (?=(?:professor|instrutor|analista|tecn[oó]logo|t[eé]cnico|programador|desenvolvedor|especialista|profissional|auxiliar|assistente|agente|engenheiro))/i;
+
 export const ESTADO_VAZIO = Object.freeze({ versao: 1, concursos: {} });
 
 // "06/01/2027" -> "2027-01-06" (ou '' se não for data válida)
@@ -147,8 +152,10 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       let cargos = noticia.cargos.filter((c) => filtro.ehTI(c.nome) && !MATERIA.test(normalizar(c.nome)));
       // Notícia sem lista com TI, mas o resumo/título cita TI: usa o que o resumo diz.
       if (cargos.length === 0 && filtro.ehTI(`${item.titulo} · ${item.cargosResumo}`)) {
-        const doResumo = item.cargosResumo.split(/[,;]/).map((s) => s.trim()).filter((s) => filtro.ehTI(s));
-        cargos = (doResumo.length ? doResumo : [item.titulo]).map((nome) => ({ nome, grupo: '' }));
+        const partes = (texto) => texto.split(ENTRE_CARGOS).map((s) => s.trim()).filter((s) => filtro.ehTI(s));
+        const doResumo = partes(item.cargosResumo);
+        const nomes = doResumo.length ? doResumo : partes(item.titulo);
+        cargos = (nomes.length ? nomes : [item.titulo]).map((nome) => ({ nome, grupo: '' }));
       }
       if (cargos.length) {
         // A própria lista diz a escolaridade: sem "Superior", nada ali serve.

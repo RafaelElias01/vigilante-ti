@@ -197,3 +197,9 @@ test('lista com escolaridade só "Médio" não deixa passar a vaga', async () =>
   assert.equal(r.abertosTI.length, 0);
   assert.equal(r.fora.length, 1);
 });
+
+test('"Professor e Analista de Sistemas" no título não esconde o analista', async () => {
+  const lista = item('v', 'Vários Cargos').replace('title="Prefeitura v"', 'title="Vagas para Professores e Analista de Sistemas"');
+  const r = await roda({ [LISTA]: lista, [`${N}v`]: noticia('<p>Vagas.</p>') });
+  assert.deepEqual(r.abertosTI[0].vagas.map((x) => x.nome), ['Analista de Sistemas']);
+});

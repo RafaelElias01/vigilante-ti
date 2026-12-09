@@ -11,7 +11,11 @@ function escapar(s) {
 
 export function criarFiltro({ palavrasTI = [], palavrasExcluir = [] }) {
   const montar = (lista) =>
-    lista.map((p) => ({ p, re: new RegExp(`(^|[^a-z0-9])${escapar(normalizar(p))}($|[^a-z0-9])`) }));
+    lista.map((p) => {
+      // Cada palavra do termo aceita plural: "analistas de sistemas", "programadores".
+      const termo = normalizar(p).split(' ').map((w) => `${escapar(w)}(?:es|s)?`).join(' ');
+      return { p, re: new RegExp(`(^|[^a-z0-9])${termo}($|[^a-z0-9])`) };
+    });
   const incluir = montar(palavrasTI);
   const excluir = montar(palavrasExcluir);
 
