@@ -62,3 +62,10 @@ test('segunda revisão: área do curso, recusa e diploma de outro cargo', () => 
     'Serão aceitos tecnólogos com diploma na área.',
   ]);
 });
+
+test('diploma de cargo citado depois não contamina a vaga de TI', () => {
+  const depois = ['Há vagas para Analista de Sistemas e Contador, este com bacharelado em Ciências Contábeis.'];
+  assert.equal(situacao('Analista de Sistemas', '', depois), 'conferir');
+  const tecnologoDeOutro = ['Há vagas para Analista de Sistemas e Fiscal, que aceita tecnólogo em Gestão.'];
+  assert.equal(situacao('Analista de Sistemas', '', tecnologoDeOutro), 'conferir');
+});

@@ -21,15 +21,22 @@ function rotuloDeNivel(g) {
   return eRotulo && !(superior && abaixo) ? g : '';
 }
 
+const LOGO_REQUISITO =
+  /^\s*(\([^)]*\))?\s*[,:–-]?\s*(exige|exigid|requer|o requisito|requisito|e exigid|e necessari|e preciso|serao aceit|nao |bacharel|tecnolog|curso|graduacao|diploma|com (bacharel|graduacao|diploma|curso|tecnolog))/;
+
 export function classificarVaga({ nome, grupo = '' }, frases = []) {
   const n = normalizar(nome);
   const g = rotuloDeNivel(normalizar(grupo));
   // Tira só o parêntese de contagem ("(2 vagas)"); "(Tecnologia da Informação)" fica.
   const base = n.replace(/\([^)]*(vaga|cadastro|reserva|\d)[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-  // Requisito só vale se vier DEPOIS do nome do cargo, no mesmo trecho: antes dele
-  // costuma ser o diploma de outro cargo da mesma frase.
+  // Requisito só vale se vier LOGO DEPOIS do nome do cargo ("Para X, exige-se...").
+  // Frase que segue falando de outro cargo é ignorada: na dúvida, "conferir".
   const sobreOCargo = base
-    ? frases.map(normalizar).filter((f) => f.includes(base)).map((f) => f.slice(f.indexOf(base)).split(';')[0])
+    ? frases
+        .map(normalizar)
+        .filter((f) => f.includes(base))
+        .map((f) => f.slice(f.indexOf(base) + base.length).split(';')[0])
+        .filter((resto) => LOGO_REQUISITO.test(resto))
     : [];
   const tudo = [n, g, ...sobreOCargo].join(' | ');
   const citaTecnologo = TECNOLOGO.test(tudo);
