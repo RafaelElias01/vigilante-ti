@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+// Linha de comando do vigia.
+//   node src/cli.mjs            rodada real (internet), estado em dados/estado.json
+//   node src/cli.mjs --offline  rodada de ensaio com as páginas salvas em test/fixtures,
+//                               estado em dados/offline/ (não mistura com o real)
+// Saída: saida/relatorio.md (ou saida/offline/relatorio.md) e um resumo no terminal.
+// Código de saída: 0 = ok; 1 = erro que impediu a rodada (ex.: lista não carregou).
+
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gerarRelatorio } from './relatorio.mjs';
+import { ESTADO_VAZIO, rodar } from './vigia.mjs';
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const AGENTE = 'vigilante-ti/0.1 (uso pessoal; 1 pedido por vez)';
+const ROTA_FIXTURE = {
+  'https://www.pciconcursos.com.br/concursos/sul/': 'pci-sul-trecho.html',
+  'https://www.pciconcursos.com.br/noticias/camara-de-paranagua-pr-abre-concurso-publico-com-20-vagas-efetivas':
+    'pci-noticia-trecho.html',
+};
+
+export function hojeEmBrasilia(agora = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(agora);
+}
+
+async function buscarNaInternet(url) {
+  const resp = await fetch(url, {
+    headers: { 'user-agent': AGENTE, accept: 'text/html' },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status} em ${url}`);
+  return resp.text();
+}
+
+async function buscarNoFixture(url) {
+  const arquivo = ROTA_FIXTURE[url];
+  if (!arquivo) throw new Error('sem página salva no modo --offline');
+  return readFile(path.join(RAIZ, 'test', 'fixtures', arquivo), 'utf8');
+}
+
+async function lerEstado(arquivo) {
+  let bruto;
+  try {
+    bruto = await readFile(arquivo, 'utf8');
+  } catch (e) {
+    if (e.code === 'ENOENT') return structuredClone(ESTADO_VAZIO);
+    throw e;
+  }
+  const estado = JSON.parse(bruto); // JSON quebrado: para aqui e não sobrescreve
+  if (estado?.versao !== 1 || typeof estado.concursos !== 'object') {
+    throw new Error(`${arquivo}: formato desconhecido; não vou sobrescrever`);
+  }
+  return estado;
+}
+
+// Grava em arquivo temporário e renomeia: se cair no meio, o antigo fica inteiro.
+async function gravarSeguro(arquivo, conteudo) {
+  await mkdir(path.dirname(arquivo), { recursive: true });
+  const tmp = `${arquivo}.tmp`;
+  await writeFile(tmp, conteudo, 'utf8');
+  await rename(tmp, arquivo);
+}
+
+export async function principal(args = process.argv.slice(2)) {
+  const offline = args.includes('--offline');
+  const sub = offline ? 'offline' : '';
+  const arqEstado = path.join(RAIZ, 'dados', sub, 'estado.json');
+  const arqRelatorio = path.join(RAIZ, 'saida', sub, 'relatorio.md');
+
+  const config = JSON.parse(await readFile(path.join(RAIZ, 'config', 'vigia.json'), 'utf8'));
+  const estado = await lerEstado(arqEstado);
+  const hoje = hojeEmBrasilia();
+  const resultado = await rodar({
+    config,
+    estado,
+    hoje,
+    buscar: offline ? buscarNoFixture : buscarNaInternet,
+    dormir: offline ? async () => {} : (ms) => new Promise((r) => setTimeout(r, ms)),
+  });
+
+  // Relatório primeiro; o estado (que marca "já avisado") só depois.
+  await gravarSeguro(arqRelatorio, gerarRelatorio(resultado, `${hoje}${offline ? ' (ensaio offline)' : ''}`));
+  await gravarSeguro(arqEstado, `${JSON.stringify(resultado.estado, null, 2)}\n`);
+
+  console.log(`Vigilante TI ${offline ? '(offline) ' : ''}· ${hoje}`);
+  console.log(`  lidos na lista: ${resultado.totalLista}`);
+  console.log(`  TI novos: ${resultado.novosTI.length} · TI abertos: ${resultado.abertosTI.length}`);
+  console.log(`  pendentes: ${resultado.pendentes} · falhas: ${resultado.falhas.length}`);
+  for (const c of resultado.novosTI) console.log(`  NOVO ${c.uf} ${c.orgao}: ${c.cargosTI.join('; ')}`);
+  console.log(`  relatório: ${path.relative(RAIZ, arqRelatorio)}`);
+  return resultado;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  principal().catch((erro) => {
+    console.error(`ERRO: ${erro?.message || erro}`);
+    process.exitCode = 1;
+  });
+}

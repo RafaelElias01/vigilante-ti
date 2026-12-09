@@ -1,0 +1,34 @@
+// Decide se um texto fala de cargo de TI (Tecnologia da Informação).
+// As palavras ficam em config/vigia.json ("palavrasTI"), já sem acento e em minúsculas.
+// A comparação é por palavra inteira: "programador" acha "Programador",
+// mas "redes" não acha "Rede de ensino".
+
+import { normalizar } from './texto.mjs';
+
+function escapar(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function criarFiltro({ palavrasTI = [], palavrasExcluir = [] }) {
+  const montar = (lista) =>
+    lista.map((p) => ({ p, re: new RegExp(`(^|[^a-z0-9])${escapar(normalizar(p))}($|[^a-z0-9])`) }));
+  const incluir = montar(palavrasTI);
+  const excluir = montar(palavrasExcluir);
+
+  // Devolve as palavras de TI encontradas (vazio = não é TI).
+  function palavrasEncontradas(texto) {
+    const t = normalizar(texto);
+    if (excluir.some(({ re }) => re.test(t))) return [];
+    const achadas = incluir.filter(({ re }) => re.test(t)).map(({ p }) => p);
+    // "TI" sozinho só vale em maiúsculas no texto original ("Analista de TI"),
+    // para não confundir com o pronome "ti".
+    if (/(^|[^A-Za-zÀ-ÿ])TI($|[^A-Za-zÀ-ÿ])/.test(texto)) achadas.push('TI');
+    return achadas;
+  }
+
+  return {
+    ehTI: (texto) => palavrasEncontradas(texto).length > 0,
+    palavrasEncontradas,
+    cargosDeTI: (cargos) => cargos.filter((c) => palavrasEncontradas(c).length > 0),
+  };
+}

@@ -1,0 +1,11 @@
+# Estado e relatórios gerados a cada rodada (não vão para o git)
+dados/
+saida/
+node_modules/
+*.tmp
+
+# Segredos (chaves de e-mail/Telegram quando existirem)
+.env
+.env.*
+*.pem
+*.key
