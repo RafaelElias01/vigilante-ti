@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+// Linha de comando do vigia.
+//   node src/cli.mjs            rodada real (internet), estado em dados/estado.json
+//   node src/cli.mjs --offline  rodada de ensaio com as páginas salvas em test/fixtures,
+//                               estado em dados/offline/ (não mistura com o real)
+// Saída: saida/relatorio.md (ou saida/offline/relatorio.md) e um resumo no terminal.
+// Código de saída: 0 = ok; 1 = erro que impediu a rodada (ex.: lista não carregou).
+
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ESTILO, gerarPagina } from './pagina.mjs';
+import { gerarRelatorio } from './relatorio.mjs';
+import { ESTADO_VAZIO, rodar } from './vigia.mjs';
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const AGENTE = 'vigilante-ti/0.1 (uso pessoal; 1 pedido por vez)';
+const ROTA_FIXTURE = {
+  'https://www.pciconcursos.com.br/concursos/sul/': 'pci-sul-trecho.html',
+  'https://www.pciconcursos.com.br/noticias/camara-de-paranagua-pr-abre-concurso-publico-com-20-vagas-efetivas':
+    'pci-noticia-trecho.html',
+};
+
+export function hojeEmBrasilia(agora = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(agora);
+}
+
+async function buscarNaInternet(url) {
+  const resp = await fetch(url, {
+    headers: { 'user-agent': AGENTE, accept: 'text/html' },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status} em ${url}`);
+  return resp.text();
+}
+
+async function buscarNoFixture(url) {
+  const arquivo = ROTA_FIXTURE[url];
+  if (!arquivo) {
+    if (!url.includes('/noticias/')) throw new Error('sem página salva no modo --offline');
+    return '<article><div itemprop="articleBody"><p>Sem página salva no ensaio.</p></div></article>';
+  }
+  return readFile(path.join(RAIZ, 'test', 'fixtures', arquivo), 'utf8');
+}
+
+async function lerEstado(arquivo) {
+  let bruto;
+  try {
+    bruto = await readFile(arquivo, 'utf8');
+  } catch (e) {
+    if (e.code === 'ENOENT') return structuredClone(ESTADO_VAZIO);
+    throw e;
+  }
+  const estado = JSON.parse(bruto); // JSON quebrado: para aqui e não sobrescreve
+  if (estado?.versao !== 1 || typeof estado.concursos !== 'object') {
+    throw new Error(`${arquivo}: formato desconhecido; não vou sobrescrever`);
+  }
+  return estado;
+}
+
+// Grava em arquivo temporário e renomeia: se cair no meio, o antigo fica inteiro.
+async function gravarSeguro(arquivo, conteudo) {
+  await mkdir(path.dirname(arquivo), { recursive: true });
+  const tmp = `${arquivo}.tmp`;
+  await writeFile(tmp, conteudo, 'utf8');
+  await rename(tmp, arquivo);
+}
+
+// Mudou a lógica ou as palavras: o que está salvo é relido.
+async function impressaoDaRegra(config) {
+  const hash = createHash('sha256').update(JSON.stringify([config.palavrasTI, config.palavrasExcluir, config.resumoVago]));
+  for (const nome of ['classifica', 'detalhes', 'filtro', 'texto', 'vigia', 'fontes/pci']) {
+    const fonte = await readFile(path.join(RAIZ, 'src', `${nome}.mjs`), 'utf8');
+    hash.update(fonte.replace(/\r\n/g, '\n'));
+  }
+  return hash.digest('hex').slice(0, 12);
+}
+
+export async function principal(args = process.argv.slice(2)) {
+  const offline = args.includes('--offline');
+  const sub = offline ? 'offline' : '';
+  const arqEstado = path.join(RAIZ, 'dados', sub, 'estado.json');
+  const arqRelatorio = path.join(RAIZ, 'saida', sub, 'relatorio.md');
+
+  const config = JSON.parse(await readFile(path.join(RAIZ, 'config', 'vigia.json'), 'utf8'));
+  const estado = await lerEstado(arqEstado);
+  const hoje = hojeEmBrasilia();
+  const resultado = await rodar({
+    config,
+    estado,
+    hoje,
+    regra: await impressaoDaRegra(config),
+    buscar: offline ? buscarNoFixture : buscarNaInternet,
+    dormir: offline ? async () => {} : (ms) => new Promise((r) => setTimeout(r, ms)),
+  });
+
+  // Relatório primeiro; o estado (que marca "já avisado") só depois.
+  await gravarSeguro(arqRelatorio, gerarRelatorio(resultado, `${hoje}${offline ? ' (ensaio offline)' : ''}`));
+  const pastaSite = path.join(RAIZ, 'saida', sub, 'site');
+  await gravarSeguro(path.join(pastaSite, 'index.html'), gerarPagina(resultado, hoje));
+  await gravarSeguro(path.join(pastaSite, 'estilo.css'), ESTILO);
+  await gravarSeguro(arqEstado, `${JSON.stringify(resultado.estado, null, 2)}\n`);
+
+  console.log(`Vigilante TI ${offline ? '(offline) ' : ''}· ${hoje}`);
+  console.log(`  lidos na lista: ${resultado.totalLista}`);
+  console.log(`  vagas novas: ${resultado.novosTI.length} · abertas: ${resultado.abertosTI.length} · TI fora da regra: ${resultado.fora.length}`);
+  console.log(`  pendentes: ${resultado.pendentes} · falhas: ${resultado.falhas.length}`);
+  for (const c of resultado.novosTI) console.log(`  NOVO ${c.uf} ${c.orgao}: ${c.vagas.filter((v) => v.situacao !== 'fora').map((v) => v.nome).join('; ')}`);
+  console.log(`  relatório: ${path.relative(RAIZ, arqRelatorio)}`);
+  return resultado;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  principal().catch((erro) => {
+    console.error(`ERRO: ${erro?.message || erro}`);
+    process.exitCode = 1;
+  });
+}

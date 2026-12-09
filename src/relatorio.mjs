@@ -1,0 +1,38 @@
+// Monta o relatório em Markdown (saida/relatorio.md) a partir do resultado de rodar().
+
+import { ROTULOS } from './detalhes.mjs';
+
+function linha(c) {
+  const ate = c.inscricaoAte ? `inscrição até ${c.inscricaoAte}` : 'inscrição: ver edital';
+  const partes = [`- **${c.uf} · ${c.orgao}**: ${ate}`, `  - ${c.titulo}`, `  - ${c.url}`];
+  for (const v of c.vagas.filter((x) => x.situacao !== 'fora')) partes.push(`  - Vaga: ${v.nome} (${v.motivo})`);
+  for (const [chave, rotulo] of ROTULOS) {
+    if (c.detalhes?.[chave]) partes.push(`  - ${rotulo}: ${c.detalhes[chave].join(' ')}`);
+  }
+  return partes.join('\n');
+}
+
+export function porUfEOrgao(a, b) {
+  return a.uf.localeCompare(b.uf) || a.orgao.localeCompare(b.orgao, 'pt-BR');
+}
+
+export function gerarRelatorio({ novosTI, abertosTI, talvez, fora, pendentes, falhas, totalLista }, quando) {
+  const partes = ['# Vigilante TI: vagas para tecnólogo em TI no RS, SC e PR', '', `Rodada: ${quando}`, ''];
+
+  partes.push(`## Novos desde a última rodada (${novosTI.length})`, '');
+  partes.push(novosTI.length ? [...novosTI].sort(porUfEOrgao).map(linha).join('\n') : 'Nenhuma vaga nova.', '');
+
+  partes.push(`## Todos com inscrição aberta (${abertosTI.length})`, '');
+  partes.push(abertosTI.length ? [...abertosTI].sort(porUfEOrgao).map(linha).join('\n') : 'Nenhum.', '');
+
+  partes.push('## Situação da rodada', '');
+  partes.push(`- Concursos lidos na lista: ${totalLista}`);
+  partes.push(`- Com TI mas fora da regra (professor, nível médio, bacharelado): ${fora.length}`);
+  partes.push(`- Citam TI só no texto, sem lista de cargos: ${talvez.length}`);
+  for (const c of talvez) partes.push(`  - ${c.uf} · ${c.orgao}: ${c.url}`);
+  partes.push(`- Ainda sem abrir (ficam para a próxima rodada): ${pendentes}`);
+  partes.push(`- Notícias que falharam: ${falhas.length}`);
+  for (const f of falhas) partes.push(`  - ${f.url}: ${f.erro}`);
+  partes.push('', '> Confira sempre o edital oficial antes de se inscrever: o vigia lê um site agregador e pode errar.', '');
+  return partes.join('\n');
+}

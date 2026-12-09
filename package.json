@@ -1,0 +1,20 @@
+{
+  "name": "vigilante-ti",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vigia concursos públicos de TI no RS, SC e PR e avisa os novos.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "vigiar": "node src/cli.mjs",
+    "ensaio": "node src/cli.mjs --offline",
+    "visual": "node visual/visual.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.65.2"
+  }
+}
