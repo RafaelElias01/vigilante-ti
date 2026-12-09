@@ -39,3 +39,14 @@ test('extrai salário, carga horária e taxa; ignora diploma de professor', () =
   assert.deepEqual(d.taxa, ['A taxa é de R$ 70,00.']);
   assert.deepEqual(d.requisitos, ['O requisito é graduação em Sistemas de Informação.']);
 });
+
+test('achados do review: plural, rótulo de nível e requisito de outro cargo', () => {
+  assert.equal(situacao('Professores de Informática'), 'fora');
+  assert.equal(situacao('Engenheiros de Software'), 'fora');
+  assert.equal(situacao('Instrutores de Informática'), 'fora');
+  const abertura = 'Há cargos de níveis médio, técnico e superior';
+  assert.equal(situacao('Técnico em Informática', abertura), 'fora');
+  assert.equal(situacao('Analista de TI', 'Quadro técnico:'), 'conferir');
+  const outro = ['Para Analista Jurídico exige-se bacharelado em Direito.'];
+  assert.equal(situacao('Analista (Tecnologia da Informação)', '', outro), 'conferir');
+});

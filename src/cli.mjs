@@ -6,6 +6,7 @@
 // Saída: saida/relatorio.md (ou saida/offline/relatorio.md) e um resumo no terminal.
 // Código de saída: 0 = ok; 1 = erro que impediu a rodada (ex.: lista não carregou).
 
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,7 +37,10 @@ async function buscarNaInternet(url) {
 
 async function buscarNoFixture(url) {
   const arquivo = ROTA_FIXTURE[url];
-  if (!arquivo) throw new Error('sem página salva no modo --offline');
+  if (!arquivo) {
+    if (!url.includes('/noticias/')) throw new Error('sem página salva no modo --offline');
+    return '<article><div itemprop="articleBody"><p>Sem página salva no ensaio.</p></div></article>';
+  }
   return readFile(path.join(RAIZ, 'test', 'fixtures', arquivo), 'utf8');
 }
 
@@ -63,6 +67,16 @@ async function gravarSeguro(arquivo, conteudo) {
   await rename(tmp, arquivo);
 }
 
+// Mudou a lógica ou as palavras: o que está salvo é relido.
+async function impressaoDaRegra(config) {
+  const hash = createHash('sha256').update(JSON.stringify([config.palavrasTI, config.palavrasExcluir, config.resumoVago]));
+  for (const nome of ['classifica', 'detalhes', 'filtro', 'texto', 'vigia', 'fontes/pci']) {
+    const fonte = await readFile(path.join(RAIZ, 'src', `${nome}.mjs`), 'utf8');
+    hash.update(fonte.replace(/\r\n/g, '\n'));
+  }
+  return hash.digest('hex').slice(0, 12);
+}
+
 export async function principal(args = process.argv.slice(2)) {
   const offline = args.includes('--offline');
   const sub = offline ? 'offline' : '';
@@ -76,6 +90,7 @@ export async function principal(args = process.argv.slice(2)) {
     config,
     estado,
     hoje,
+    regra: await impressaoDaRegra(config),
     buscar: offline ? buscarNoFixture : buscarNaInternet,
     dormir: offline ? async () => {} : (ms) => new Promise((r) => setTimeout(r, ms)),
   });

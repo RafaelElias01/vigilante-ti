@@ -6,7 +6,7 @@ Atualizado em 2026-12-09.
 
 - Leitura da lista da região Sul do PCI Concursos e filtro RS/SC/PR.
 - Filtro de cargos de TI por palavra inteira, sem acento; "TI" só em maiúsculas.
-- Abertura da notícia quando o resumo diz só "Vários Cargos" (máx. 40 por rodada, 1,5 s de pausa).
+- Abertura da notícia quando o resumo diz só "Vários Cargos" (máx. 200 notícias e 10 minutos por rodada, 1,5 s de pausa).
 - Estado em `dados/estado.json`: aviso uma vez só; esquece concurso com inscrição encerrada há mais de 30 dias.
 - Relatório `saida/relatorio.md`. Modo `--offline` para ensaio.
 - Testes com trechos reais das páginas e CI no GitHub Actions.

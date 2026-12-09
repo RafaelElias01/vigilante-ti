@@ -125,3 +125,55 @@ test('relatório e página mostram só vaga que serve; página escapa HTML', asy
   assert.match(html, /Carga horária/);
   assert.match(html, /name="viewport"/);
 });
+
+test('resumo com vários cargos: o de TI não some por causa do professor', async () => {
+  const r = await roda({ [LISTA]: item('f', 'Professor, Analista de Sistemas'), [`${N}f`]: noticia('<p>Vagas.</p>') });
+  assert.deepEqual(r.abertosTI[0].vagas.map((v) => v.nome), ['Analista de Sistemas']);
+});
+
+test('matéria de prova em <li> não vira vaga', async () => {
+  const r = await roda({
+    [LISTA]: item('g', 'Vários Cargos'),
+    [`${N}g`]: noticia('<ul><li>Noções de Informática</li><li>Informática básica</li></ul>'),
+  });
+  assert.equal(r.abertosTI.length, 0);
+});
+
+test('resumo no plural ("Analistas") abre a notícia', async () => {
+  const pedidos = [];
+  const paginas = { [LISTA]: item('h', 'Analistas, Médicos'), [`${N}h`]: SEM_TI };
+  await roda(paginas, { buscar: buscador(paginas, pedidos) });
+  assert.equal(pedidos.length, 2);
+});
+
+test('menção só no texto a professor não entra no "talvez"', async () => {
+  const r = await roda({
+    [LISTA]: item('i', 'Vários Cargos'),
+    [`${N}i`]: noticia('<p>Há vaga para Professor de Computação.</p>'),
+  });
+  assert.equal(r.talvez.length, 0);
+});
+
+test('maioria das notícias falhando para a rodada com erro', async () => {
+  const lista = ['j', 'k', 'l'].map((s) => item(s, 'Vários Cargos')).join('');
+  const buscar = async (url) => {
+    if (url === LISTA) return lista;
+    throw new Error('HTTP 503');
+  };
+  await assert.rejects(roda({}, { buscar }), /3 de 3 notícias falharam/);
+});
+
+test('limite de tempo deixa o resto pendente', async () => {
+  let t = 0;
+  const r = await roda(real, { config: { ...config, tempoMaxRodadaMs: 25 }, relogio: () => (t += 10) });
+  assert.ok(r.pendentes > 0);
+});
+
+test('mudou a regra: relê a notícia sem avisar de novo', async () => {
+  const r1 = await roda(real, { regra: 'a' });
+  const pedidos = [];
+  const r2 = await roda(real, { regra: 'b', estado: r1.estado, buscar: buscador(real, pedidos) });
+  assert.ok(pedidos.length > 1);
+  assert.equal(r2.novosTI.length, 0);
+  assert.equal(r2.abertosTI.length, 1);
+});

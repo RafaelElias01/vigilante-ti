@@ -13,10 +13,16 @@ import { classificarVaga } from './classifica.mjs';
 import { dividirFrases, extrairDetalhes } from './detalhes.mjs';
 import { criarFiltro } from './filtro.mjs';
 import { lerListaPci, lerNoticiaPci } from './fontes/pci.mjs';
+import { normalizar } from './texto.mjs';
 
 const LEITORES = {
   'pci-lista': { lista: lerListaPci, noticia: lerNoticiaPci },
 };
+
+// <li> que é matéria de prova, não cargo.
+const MATERIA = /\b(nocoes|conhecimentos?)\b|^informatica( basica)?$|^(lingua|matematica|raciocinio)\b/;
+// Frase que, sozinha, já mostra que a menção a TI não serve.
+const NAO_SERVE = /\b(professor(es|a|as)?|instrutor(es|a)?|docentes?|tecnicos? em|nivel medio|bacharel\w*)\b/;
 
 export const ESTADO_VAZIO = Object.freeze({ versao: 1, concursos: {} });
 
@@ -47,8 +53,10 @@ const inscricaoAberta = (c, hoje) => {
  * @param {(url:string)=>Promise<string>} p.buscar  baixa uma página e devolve o HTML
  * @param {(ms:number)=>Promise<void>} [p.dormir]   pausa entre pedidos
  * @param {string} p.hoje       data de hoje, "aaaa-mm-dd" (horário de Brasília)
+ * @param {string} [p.regra]    impressão digital da lógica; mudou, relê as notícias
+ * @param {()=>number} [p.relogio]  milissegundos, para o limite de tempo da rodada
  */
-export async function rodar({ config, estado, buscar, dormir = async () => {}, hoje }) {
+export async function rodar({ config, estado, buscar, dormir = async () => {}, hoje, regra = '', relogio = Date.now }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(hoje || '')) throw new Error('hoje deve ser aaaa-mm-dd');
   const ufs = new Set((config.ufs || []).map((u) => u.toUpperCase()));
   const filtro = criarFiltro(config);
@@ -89,7 +97,7 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       if (!ufs.has(item.uf) || encerradoHaMuito(item.inscricaoAte)) continue;
       vistosAgora.add(item.url);
       const antigo = concursos[item.url];
-      if (antigo && antigo.situacao !== 'pendente') {
+      if (antigo && antigo.situacao !== 'pendente' && (antigo.regra || '') === regra) {
         antigo.inscricaoAte = item.inscricaoAte || antigo.inscricaoAte;
         antigo.ultimoVisto = hoje;
         continue;
@@ -107,7 +115,8 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
         situacao: 'pendente',
         vagas: [],
         detalhes: {},
-        avisadoEm: null,
+        avisadoEm: antigo?.avisadoEm ?? null,
+        regra,
       };
       concursos[item.url] = registro;
       const temTI = filtro.ehTI(`${item.titulo} · ${item.resumo}`);
@@ -123,15 +132,20 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
 
   // Limite por rodada para não pesar no site; o resto fica "pendente" para a próxima.
   const max = config.maxNoticiasPorRodada ?? 40;
+  const prazo = relogio() + (config.tempoMaxRodadaMs ?? 600_000);
+  let tentadas = 0;
   for (const { registro, leitor, item } of fila.slice(0, max)) {
+    if (relogio() > prazo) break;
+    tentadas++;
     try {
       const noticia = leitor.noticia(await buscarEducado(registro.url));
       if (!noticia.texto) throw new Error('notícia sem corpo (o HTML do site mudou?)');
       const frases = dividirFrases(noticia.texto);
-      let cargos = noticia.cargos.filter((c) => filtro.ehTI(c.nome));
+      let cargos = noticia.cargos.filter((c) => filtro.ehTI(c.nome) && !MATERIA.test(normalizar(c.nome)));
       // Notícia sem lista com TI, mas o resumo/título cita TI: usa o que o resumo diz.
       if (cargos.length === 0 && filtro.ehTI(`${item.titulo} · ${item.cargosResumo}`)) {
-        cargos = [{ nome: filtro.ehTI(item.cargosResumo) ? item.cargosResumo : item.titulo, grupo: '' }];
+        const doResumo = item.cargosResumo.split(/[,;]/).map((s) => s.trim()).filter((s) => filtro.ehTI(s));
+        cargos = (doResumo.length ? doResumo : [item.titulo]).map((nome) => ({ nome, grupo: '' }));
       }
       if (cargos.length) {
         registro.vagas = cargos.map((c) => classificarVaga(c, frases));
@@ -139,7 +153,12 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       } else {
         // "informática" solta no texto costuma ser matéria de prova: não conta.
         const noTexto = filtro.palavrasEncontradas(noticia.texto).filter((p) => p !== 'informatica');
-        registro.situacao = noTexto.length ? 'talvez' : 'sem-ti';
+        const comTI = frases.filter((f) => filtro.palavrasEncontradas(f).some((p) => p !== 'informatica'));
+        const serve = comTI.some((f) => {
+          const n = normalizar(f);
+          return /tecnolog[oa]s?\b/.test(n) || !NAO_SERVE.test(n);
+        });
+        registro.situacao = !noTexto.length ? 'sem-ti' : serve ? 'talvez' : 'fora';
       }
       if (registro.situacao === 'ti' || registro.situacao === 'talvez') {
         registro.detalhes = extrairDetalhes(noticia.texto);
@@ -147,6 +166,12 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
     } catch (erro) {
       falhas.push({ url: registro.url, erro: String(erro?.message || erro) });
     }
+  }
+
+  // Maioria falhando = site fora, bloqueando ou com HTML novo: melhor parar com
+  // erro (a página antiga fica no ar) do que publicar uma lista vazia.
+  if (falhas.length >= 3 && falhas.length * 2 > tentadas) {
+    throw new Error(`${falhas.length} de ${tentadas} notícias falharam: ${falhas[0].erro}`);
   }
 
   for (const [url, c] of Object.entries(concursos)) {

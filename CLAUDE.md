@@ -28,4 +28,5 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
 - Repositório e página são PÚBLICOS: sem dado pessoal; commits com e-mail noreply do GitHub.
 - `.github/workflows/publicar.yml` roda todo dia 09:00 UTC; estado passa entre rodadas pelo cache do Actions.
 - O site esconde o link do edital: não contornar; a página aponta para a notícia.
-- Campo extraído fica salvo no estado: ao mudar `src/detalhes.mjs`, apagar `dados/estado.json` (e o cache no CI) para reler.
+- Decisões ficam salvas no estado; `cli.mjs` calcula a impressão da lógica e relê quando ela muda. Módulo novo de decisão entra em `impressaoDaRegra`.
+- Maioria das notícias falhando = erro de propósito (a página antiga fica no ar).
