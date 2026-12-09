@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { classificarVaga } from '../src/classifica.mjs';
+import { extrairDetalhes } from '../src/detalhes.mjs';
+
+const situacao = (nome, grupo = '', frases = []) => classificarVaga({ nome, grupo }, frases).situacao;
+
+test('regra do dono: tecnólogo serve; médio, técnico, professor e bacharelado não', () => {
+  assert.equal(situacao('Tecnólogo em Informática'), 'tecnologo');
+  assert.equal(situacao('Analista de Tecnologia da Informação (1 vaga)', 'Nível superior'), 'conferir');
+  assert.equal(situacao('Profissional em TI (1 vaga)'), 'conferir');
+  assert.equal(situacao('Técnico em Informática (1 vaga)'), 'fora');
+  assert.equal(situacao('Programador', 'Nível médio e técnico'), 'fora');
+  assert.equal(situacao('Professor de Computação'), 'fora');
+  assert.equal(situacao('Instrutor de Informática'), 'fora');
+  assert.equal(situacao('Engenheiro de Software', 'Nível superior'), 'fora');
+  assert.equal(situacao('Analista de Sistemas (bacharelado)'), 'fora');
+});
+
+test('requisito escrito na notícia vale para o cargo citado', () => {
+  const soBacharel = ['Para Analista de Sistemas, exige-se bacharelado em Computação.'];
+  const aceita = ['Para Analista de Sistemas, exige-se bacharelado ou curso de tecnólogo em TI.'];
+  assert.equal(situacao('Analista de Sistemas (1 vaga)', '', soBacharel), 'fora');
+  assert.equal(situacao('Analista de Sistemas (1 vaga)', '', aceita), 'tecnologo');
+});
+
+test('"Técnico de nível superior" não é tratado como nível médio', () => {
+  assert.equal(situacao('Técnico de Nível Superior em Informática'), 'conferir');
+  assert.equal(situacao('Analista de Tecnologia da Informação'), 'conferir');
+});
+
+test('extrai salário, carga horária e taxa; ignora diploma de professor', () => {
+  const d = extrairDetalhes(
+    'A remuneração vai de R$ 4.300,26 a R$ 14.318,45. A jornada é de 40 horas semanais. A taxa é de R$ 70,00. ' +
+      'Para Professor, é exigido diploma de graduação em Pedagogia. O requisito é graduação em Sistemas de Informação.',
+  );
+  assert.deepEqual(d.salario, ['A remuneração vai de R$ 4.300,26 a R$ 14.318,45.']);
+  assert.deepEqual(d.cargaHoraria, ['A jornada é de 40 horas semanais.']);
+  assert.deepEqual(d.taxa, ['A taxa é de R$ 70,00.']);
+  assert.deepEqual(d.requisitos, ['O requisito é graduação em Sistemas de Informação.']);
+});

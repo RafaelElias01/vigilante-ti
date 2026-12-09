@@ -26,16 +26,23 @@ function urlDoSite(bruta) {
 export function lerListaPci(html) {
   const pedacos = html.split('<div class="na"').slice(1);
   const itens = [];
-  for (const p of pedacos) {
+  for (const bruto of pedacos) {
+    // Corta no fim do próprio item, para o último não "enxergar" o resto da página.
+    const fim = bruto.indexOf('<div class="clear">');
+    const p = fim < 0 ? bruto : bruto.slice(0, fim);
     const url = urlDoSite(primeiro(/data-url="([^"]+)"/, p));
     if (!url) continue;
     const ca = primeiro(/<div class="ca">([\s\S]*?)<\/a>/, p);
     const titulo = limparEspacos(decodificarEntidades(primeiro(/title="([^"]*)"/, ca)));
     const orgao = textoDeHtml(ca);
     const uf = textoDeHtml(primeiro(/<div class="cc">([\s\S]*?)<\/div>/, p)).toUpperCase();
-    const resumo = textoDeHtml(primeiro(/<div class="cd">([\s\S]*?)<\/div>/, p));
-    const inscricaoAte = primeiro(/<div class="ce">[\s\S]*?(\d{2}\/\d{2}\/\d{4})/, p);
-    itens.push({ fonte: 'pci', url, orgao, titulo: titulo || orgao, uf, resumo, inscricaoAte });
+    const cd = primeiro(/<div class="cd">([\s\S]*?)<\/div>/, p);
+    const resumo = textoDeHtml(cd);
+    // .cd = "20 vagas até R$ X<br><span>Vários Cargos<br><span>Médio / Superior</span></span>"
+    const cargosResumo = textoDeHtml(primeiro(/<br\s*\/?>\s*<span>([\s\S]*?)(?:<br|<\/span>)/i, cd));
+    const ce = primeiro(/<div class="ce">([\s\S]*?)<\/div>/, p);
+    const inscricaoAte = primeiro(/(\d{2}\/\d{2}\/\d{4})/, ce);
+    itens.push({ fonte: 'pci', url, orgao, titulo: titulo || orgao, uf, resumo, cargosResumo, inscricaoAte });
   }
   return itens;
 }
@@ -46,8 +53,16 @@ export function lerNoticiaPci(html) {
   const fimArtigo = html.indexOf('</article>', ini);
   const corpo = html.slice(ini, fimArtigo < 0 ? undefined : fimArtigo);
   const titulo = textoDeHtml(primeiro(/<h1[^>]*itemprop="headline"[^>]*>([\s\S]*?)<\/h1>/, html));
-  const cargos = [...corpo.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)]
-    .map((m) => textoDeHtml(m[1]))
-    .filter(Boolean);
+  // Cada cargo guarda o último parágrafo antes da sua lista ("Nível superior",
+  // "Nível médio e técnico", "Curitiba"...), que costuma dizer o nível.
+  const cargos = [];
+  let grupo = '';
+  for (const m of corpo.matchAll(/<p[^>]*>([\s\S]*?)<\/p>|<li[^>]*>([\s\S]*?)<\/li>/gi)) {
+    if (m[1] !== undefined) grupo = textoDeHtml(m[1]);
+    else {
+      const nome = textoDeHtml(m[2]);
+      if (nome) cargos.push({ nome, grupo });
+    }
+  }
   return { titulo, cargos, texto: textoDeHtml(corpo.replace(/^[^>]*>/, '')) };
 }

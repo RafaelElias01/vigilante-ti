@@ -6,6 +6,7 @@ test('entidades: acentos do português, maiúscula e minúscula', () => {
   assert.equal(decodificarEntidades('Inscri&ccedil;&atilde;o &Agrave; &Atilde; &eacute; &Ccedil;'), 'Inscrição À Ã é Ç');
   assert.equal(decodificarEntidades('1&ordm; &#233; &#xE9; &amp;'), '1º é é &');
   assert.equal(decodificarEntidades('&naoexiste; &#0;'), '&naoexiste; &#0;');
+  assert.equal(decodificarEntidades('A &ndash; B &rsquo;&hellip;'), 'A – B ’…');
 });
 
 test('textoDeHtml tira scripts e tags e separa itens', () => {

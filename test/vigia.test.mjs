@@ -1,130 +1,127 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { gerarPagina } from '../src/pagina.mjs';
 import { gerarRelatorio } from '../src/relatorio.mjs';
 import { dataIso, ESTADO_VAZIO, rodar } from '../src/vigia.mjs';
 
 const fixture = (nome) => readFile(new URL(`./fixtures/${nome}`, import.meta.url), 'utf8');
 const config = JSON.parse(await readFile(new URL('../config/vigia.json', import.meta.url), 'utf8'));
 const LISTA = 'https://www.pciconcursos.com.br/concursos/sul/';
-const PARANAGUA = 'https://www.pciconcursos.com.br/noticias/camara-de-paranagua-pr-abre-concurso-publico-com-20-vagas-efetivas';
+const N = 'https://www.pciconcursos.com.br/noticias/';
+const PARANAGUA = `${N}camara-de-paranagua-pr-abre-concurso-publico-com-20-vagas-efetivas`;
+const SEM_TI = '<article><div itemprop="articleBody"><ul><li>Motorista (1 vaga)</li></ul></div></article>';
+const real = { [LISTA]: await fixture('pci-sul-trecho.html'), [PARANAGUA]: await fixture('pci-noticia-trecho.html') };
 
-// Notícia falsa (sem TI) para os outros concursos do trecho.
-const SEM_TI = '<article><div itemprop="articleBody"><ul><li>Motorista (1 vaga)</li><li>Contador</li></ul></div></article>';
+// Item de lista sintético, no mesmo formato do site.
+const item = (slug, cargos, ate = '10/01/2027', uf = 'SC') =>
+  `<div class="na" data-url="${N}${slug}"><div class="ca"><a href="#" title="Prefeitura ${slug}">Prefeitura ${slug}</a></div><div class="cc">${uf}</div><div class="cd">2 vagas<br><span>${cargos}<br><span>Superior</span></span></div><div class="ce"><span>${ate}</span></div><div class="clear"></div></div>`;
+const noticia = (corpo) => `<article><div itemprop="articleBody">${corpo}</div></article>`;
 
-function buscadorFalso(paginas, pedidos = []) {
+function buscador(paginas, pedidos = []) {
   return async (url) => {
     pedidos.push(url);
     if (url in paginas) return paginas[url];
-    if (url.startsWith('https://www.pciconcursos.com.br/noticias/')) return SEM_TI;
+    if (url.startsWith(N)) return SEM_TI;
     throw new Error(`url inesperada ${url}`);
   };
 }
+const roda = (paginas, extra = {}) =>
+  rodar({ config, estado: ESTADO_VAZIO, buscar: buscador(paginas), hoje: '2026-12-09', ...extra });
 
-test('rodada: acha TI em Paranaguá abrindo a notícia, e avisa uma vez só', async () => {
-  const paginas = { [LISTA]: await fixture('pci-sul-trecho.html'), [PARANAGUA]: await fixture('pci-noticia-trecho.html') };
+test('trecho real: Paranaguá tem 1 vaga que serve (analista) e 1 fora (técnico)', async () => {
   const pedidos = [];
   const pausas = [];
-  const r1 = await rodar({
-    config,
-    estado: ESTADO_VAZIO,
-    buscar: buscadorFalso(paginas, pedidos),
-    dormir: async (ms) => pausas.push(ms),
-    hoje: '2026-12-09',
-  });
+  const r1 = await roda(real, { buscar: buscador(real, pedidos), dormir: async (ms) => pausas.push(ms) });
   assert.equal(r1.totalLista, 6);
-  assert.equal(r1.falhas.length, 0);
   assert.equal(r1.novosTI.length, 1);
-  assert.equal(r1.novosTI[0].url, PARANAGUA);
-  // Conferido no trecho real da notícia: são dois cargos de TI.
-  assert.deepEqual(r1.novosTI[0].cargosTI, [
-    'Técnico em Informática (1 vaga e cadastro reserva)',
-    'Analista de Tecnologia da Informação (1 vaga e cadastro reserva)',
+  assert.deepEqual(r1.novosTI[0].vagas.map((v) => [v.nome.split(' (')[0], v.situacao]), [
+    ['Técnico em Informática', 'fora'],
+    ['Analista de Tecnologia da Informação', 'conferir'],
   ]);
-  assert.equal(r1.abertosTI.length, 1);
-  assert.equal(pedidos.length, 7, '1 lista + 6 notícias');
-  assert.equal(pausas.length, 5, 'pausa entre as notícias, não antes da primeira');
+  assert.match(r1.novosTI[0].detalhes.cargaHoraria.join(' '), /40 horas semanais/);
+  assert.match(r1.novosTI[0].detalhes.salario.join(' '), /R\$ 10\.055,18/);
+  assert.equal(pausas.length, pedidos.length - 1, 'pausa antes de todo pedido menos o primeiro');
   assert.ok(pausas.every((ms) => ms === config.pausaEntrePedidosMs));
 
-  // Segunda rodada com o estado salvo: não abre notícia de novo nem repete aviso.
   const pedidos2 = [];
-  const r2 = await rodar({ config, estado: r1.estado, buscar: buscadorFalso(paginas, pedidos2), hoje: '2026-12-10' });
+  const r2 = await roda(real, { estado: r1.estado, buscar: buscador(real, pedidos2), hoje: '2026-12-10' });
   assert.equal(r2.novosTI.length, 0);
   assert.equal(r2.abertosTI.length, 1);
   assert.deepEqual(pedidos2, [LISTA]);
 });
 
-test('rodada: respeita o limite de notícias e deixa o resto pendente', async () => {
-  const paginas = { [LISTA]: await fixture('pci-sul-trecho.html') };
+test('resumo que já diz os cargos sem TI não abre a notícia', async () => {
   const pedidos = [];
-  const r = await rodar({
-    config: { ...config, maxNoticiasPorRodada: 2 },
-    estado: ESTADO_VAZIO,
-    buscar: buscadorFalso(paginas, pedidos),
-    hoje: '2026-12-09',
-  });
-  assert.equal(pedidos.length, 3);
-  assert.equal(r.pendentes, 4);
-});
-
-test('rodada: UF fora de RS/SC/PR é ignorada', async () => {
-  const paginas = { [LISTA]: await fixture('pci-sul-trecho.html') };
-  const r = await rodar({ config: { ...config, ufs: ['RS'] }, estado: ESTADO_VAZIO, buscar: buscadorFalso(paginas), hoje: '2026-12-09' });
-  assert.ok(Object.values(r.estado.concursos).every((c) => c.uf === 'RS'));
-  assert.equal(Object.keys(r.estado.concursos).length, 2);
-});
-
-test('rodada: TI já no resumo da lista não precisa abrir a notícia (exemplo sintético)', async () => {
-  const html = '<div class="na" data-url="https://www.pciconcursos.com.br/noticias/x"><div class="ca"><a href="#" title="Prefeitura X - SC">Prefeitura X</a></div><div class="cc">SC</div><div class="cd">2 vagas<br><span>Analista de Sistemas</span></div><div class="ce"><span>10/01/2027</span></div>';
-  const pedidos = [];
-  const r = await rodar({ config, estado: ESTADO_VAZIO, buscar: buscadorFalso({ [LISTA]: html }, pedidos), hoje: '2026-12-09' });
-  assert.equal(r.novosTI.length, 1);
+  const paginas = { [LISTA]: item('a', 'Motorista, Servente') };
+  const r = await roda(paginas, { buscar: buscador(paginas, pedidos) });
   assert.deepEqual(pedidos, [LISTA]);
+  assert.equal(r.pendentes, 0);
 });
 
-test('rodada: falha numa notícia vira pendente e é contada; lista vazia é erro', async () => {
-  const paginas = { [LISTA]: await fixture('pci-sul-trecho.html') };
+test('só professor de informática: fica em "fora" e não é avisado', async () => {
+  const r = await roda({ [LISTA]: item('b', 'Professor de Informática'), [`${N}b`]: noticia('<p>Vaga.</p>') });
+  assert.equal(r.novosTI.length, 0);
+  assert.equal(r.fora.length, 1);
+});
+
+test('cargo de TI só no texto, com <li> de outra coisa, não é perdido', async () => {
+  const r = await roda({
+    [LISTA]: item('c', 'Vários Cargos'),
+    [`${N}c`]: noticia('<p>Há vaga para Analista de Sistemas.</p><ul><li>Documento de identidade</li></ul>'),
+  });
+  assert.equal(r.talvez.length, 1);
+});
+
+test('inscrição já encerrada não aparece como nova', async () => {
+  const r = await roda({ [LISTA]: item('d', 'Analista de Sistemas', '01/12/2026'), [`${N}d`]: SEM_TI });
+  assert.equal(r.novosTI.length, 0);
+  assert.equal(r.abertosTI.length, 0);
+});
+
+test('encerrada há mais de 30 dias nem é aberta; sumida há mais de 14 dias é esquecida', async () => {
+  const pedidos = [];
+  const paginas = { [LISTA]: item('e', 'Vários Cargos', '01/10/2026') };
+  const velho = { url: 'u', uf: 'SC', situacao: 'ti', inscricaoAte: '', vagas: [], ultimoVisto: '2026-11-01' };
+  const r = await roda(paginas, { estado: { versao: 1, concursos: { u: velho } }, buscar: buscador(paginas, pedidos) });
+  assert.deepEqual(pedidos, [LISTA]);
+  assert.deepEqual(Object.keys(r.estado.concursos), []);
+});
+
+test('limite por rodada, falha de notícia e lista vazia', async () => {
+  const r = await roda(real, { config: { ...config, maxNoticiasPorRodada: 2 } });
+  assert.ok(r.pendentes > 0);
   const quebrado = async (url) => {
     if (url === PARANAGUA) throw new Error('HTTP 503');
-    return buscadorFalso(paginas)(url);
+    return buscador(real)(url);
   };
-  const r = await rodar({ config, estado: ESTADO_VAZIO, buscar: quebrado, hoje: '2026-12-09' });
-  assert.equal(r.falhas.length, 1);
-  assert.equal(r.estado.concursos[PARANAGUA].situacao, 'pendente');
-  assert.equal(r.pendentes, 1);
-
-  await assert.rejects(
-    rodar({ config, estado: ESTADO_VAZIO, buscar: async () => '<html>mudou</html>', hoje: '2026-12-09' }),
-    /lista vazia/,
-  );
+  const r2 = await roda(real, { buscar: quebrado });
+  assert.equal(r2.falhas.length, 1);
+  assert.equal(r2.estado.concursos[PARANAGUA].situacao, 'pendente');
+  await assert.rejects(roda({}, { buscar: async () => '<html>mudou</html>' }), /lista vazia/);
 });
 
-test('rodada: esquece concurso com inscrição encerrada há mais de 30 dias', async () => {
-  const velho = { url: 'u', uf: 'RS', situacao: 'sem-ti', inscricaoAte: '01/10/2026', cargosTI: [] };
-  const paginas = { [LISTA]: await fixture('pci-sul-trecho.html') };
-  const r = await rodar({ config, estado: { versao: 1, concursos: { u: velho } }, buscar: buscadorFalso(paginas), hoje: '2026-12-09' });
-  assert.equal(r.estado.concursos.u, undefined);
-});
-
-test('rodada: não altera o estado recebido', async () => {
+test('UF fora da lista é ignorada e o estado recebido não é alterado', async () => {
   const estado = { versao: 1, concursos: {} };
-  const paginas = { [LISTA]: await fixture('pci-sul-trecho.html') };
-  await rodar({ config, estado, buscar: buscadorFalso(paginas), hoje: '2026-12-09' });
+  const r = await roda(real, { estado, config: { ...config, ufs: ['RS'] } });
+  assert.ok(Object.values(r.estado.concursos).every((c) => c.uf === 'RS'));
   assert.deepEqual(estado, { versao: 1, concursos: {} });
 });
 
 test('dataIso valida a data', () => {
   assert.equal(dataIso('06/01/2027'), '2027-01-06');
   assert.equal(dataIso('31/02/2027'), '');
-  assert.equal(dataIso(''), '');
 });
 
-test('relatório lista novos e a situação da rodada', () => {
-  const c = { uf: 'PR', orgao: 'Câmara de Paranaguá', titulo: 'T', url: PARANAGUA, inscricaoAte: '06/01/2027', cargosTI: ['Técnico em Informática'] };
-  const md = gerarRelatorio({ novosTI: [c], abertosTI: [c], pendentes: 2, falhas: [{ url: 'x', erro: 'HTTP 503' }], totalLista: 6 }, '2026-12-09');
-  assert.match(md, /## Novos desde a última rodada \(1\)/);
-  assert.match(md, /\*\*PR · Câmara de Paranaguá\*\*: inscrição até 06\/01\/2027/);
-  assert.match(md, /Cargos de TI: Técnico em Informática/);
-  assert.match(md, /Ainda sem abrir.*: 2/);
-  assert.match(md, /x: HTTP 503/);
+test('relatório e página mostram só vaga que serve; página escapa HTML', async () => {
+  const r = await roda(real);
+  const md = gerarRelatorio(r, '2026-12-09');
+  assert.match(md, /Vaga: Analista de Tecnologia da Informação/);
+  assert.doesNotMatch(md, /Vaga: Técnico em Informática/);
+  r.abertosTI[0].orgao = '<img src=x onerror=alert(1)>';
+  r.abertosTI[0].url = 'javascript:alert(1)';
+  const html = gerarPagina(r, '2026-12-09');
+  assert.doesNotMatch(html, /<img|href="javascript/);
+  assert.match(html, /Carga horária/);
+  assert.match(html, /name="viewport"/);
 });

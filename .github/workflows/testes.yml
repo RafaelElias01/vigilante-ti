@@ -1,11 +1,7 @@
 name: testes
 
 on:
-  push:
-    branches: [main]
-    paths-ignore: ['**.md', 'docs/**']
   pull_request:
-    paths-ignore: ['**.md', 'docs/**']
 
 permissions:
   contents: read
@@ -13,14 +9,20 @@ permissions:
 jobs:
   testes:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      matrix:
-        node: [20, 24]
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - run: npm test
       - run: npm run ensaio
+      - run: npx playwright install --with-deps chromium
+      - run: npm run visual
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prints
+          path: saida/prints/

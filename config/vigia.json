@@ -1,5 +1,9 @@
 {
-  "ufs": ["RS", "SC", "PR"],
+  "ufs": [
+    "RS",
+    "SC",
+    "PR"
+  ],
   "fontes": [
     {
       "id": "pci-sul",
@@ -8,7 +12,17 @@
     }
   ],
   "pausaEntrePedidosMs": 1500,
-  "maxNoticiasPorRodada": 40,
+  "maxNoticiasPorRodada": 200,
+  "resumoVago": [
+    "varios cargos",
+    "diversos cargos",
+    "cargos diversos",
+    "analista",
+    "tecnico",
+    "especialista",
+    "assistente",
+    "nivel superior"
+  ],
   "palavrasTI": [
     "informatica",
     "tecnologia da informacao",
@@ -25,7 +39,7 @@
     "engenharia de software",
     "engenheiro da computacao",
     "engenharia da computacao",
-    "ciencia da computacao",
+    "computacao",
     "ciencia de dados",
     "cientista de dados",
     "banco de dados",
@@ -37,7 +51,10 @@
     "processamento de dados",
     "suporte em ti",
     "infraestrutura de ti",
-    "governanca de ti"
+    "governanca de ti",
+    "tecnologo em informatica",
+    "tecnologo da informacao",
+    "analise e desenvolvimento de sistemas"
   ],
   "palavrasExcluir": []
 }

@@ -1,13 +1,20 @@
 # Vigilante TI
 
-Vigia concursos públicos com cargo de TI no RS, SC e PR (fonte atual: PCI Concursos,
-região Sul) e gera `saida/relatorio.md` com os novos. Node 20+, sem dependências.
-Visão geral para leigo: `README.md`. Plano e decisões pendentes: `docs/plano.md`.
+Vigia concursos de TI no RS, SC e PR (fonte: PCI Concursos, região Sul), gera
+`saida/relatorio.md` e a página pública https://rafaelelias01.github.io/vigilante-ti/.
+Node 20+, sem dependência em produção (Playwright e axe só no teste visual).
+Visão geral para leigo: `README.md`. Plano: `docs/plano.md`.
+
+## Regra do dono (2026-12-09), não afrouxar
+Só vaga de **nível superior em TI que aceite tecnólogo**. "Não pode ser bacharelado".
+Médio/técnico e professor ficam de fora. Regra em `src/classifica.mjs`, teste em `test/classifica.test.mjs`.
+A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no edital", nunca afirmar que aceita.
 
 ## Comandos
 - `npm test`: suíte (`node --test`, sem internet). Não usar Vitest (quebra no Windows pelo Git Bash).
 - `npm run ensaio`: rodada offline com `test/fixtures/`; grava em `dados/offline/` e `saida/offline/`.
-- `npm run vigiar`: rodada real; grava `dados/estado.json` e `saida/relatorio.md`.
+- `npm run vigiar`: rodada real; grava `dados/estado.json`, `saida/relatorio.md` e `saida/site/`.
+- `npm run visual`: portão visual (obrigatório ao mexer em `src/pagina.mjs`; olhar os prints em `saida/prints/`).
 
 ## Regras do projeto
 - Educação com o site: um pedido por vez, pausa (`pausaEntrePedidosMs`) e limite
@@ -18,4 +25,7 @@ Visão geral para leigo: `README.md`. Plano e decisões pendentes: `docs/plano.m
 - Antes de mudar a expectativa de um teste com dado real, conferir no trecho salvo (ex.: Paranaguá tem 2 cargos de TI).
 - `dados/` e `saida/` ficam fora do git. Segredo (chave de e-mail/Telegram) só em `.env`, nunca no código.
 - Relatório termina com "confira o edital oficial": o vigia lê agregador e pode errar.
-- Sem tela por enquanto. Se ganhar página: portão visual antes de construir (regra global).
+- Repositório e página são PÚBLICOS: sem dado pessoal; commits com e-mail noreply do GitHub.
+- `.github/workflows/publicar.yml` roda todo dia 09:00 UTC; estado passa entre rodadas pelo cache do Actions.
+- O site esconde o link do edital: não contornar; a página aponta para a notícia.
+- Campo extraído fica salvo no estado: ao mudar `src/detalhes.mjs`, apagar `dados/estado.json` (e o cache no CI) para reler.

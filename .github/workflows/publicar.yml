@@ -1,0 +1,46 @@
+name: publicar
+
+# Atualiza a página uma vez por dia (09:00 UTC = 06:00 em Brasília), a cada push
+# na main e quando pedido à mão. Se a leitura do site falhar, a página antiga fica no ar.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      # O estado ("o que já vi") passa de uma rodada para outra pelo cache.
+      - uses: actions/cache@v4
+        with:
+          path: dados
+          key: estado-v1-${{ github.run_id }}
+          restore-keys: estado-v1-
+      - run: npm run vigiar
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: saida/site
+      - id: pages
+        uses: actions/deploy-pages@v4

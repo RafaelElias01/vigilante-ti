@@ -1,7 +1,11 @@
 // Utilidades de texto: tirar tags HTML, decodificar entidades e normalizar
 // (minúsculas, sem acento) para comparar palavras-chave.
 
-const ENTIDADES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ordm: 'º', ordf: 'ª' };
+const ENTIDADES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ordm: 'º', ordf: 'ª',
+  ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', laquo: '«', raquo: '»',
+  hellip: '…', deg: '°', middot: '·', bull: '•', sect: '§', reg: '®', copy: '©',
+};
 // Letras acentuadas do português: &aacute; &Ecirc; &atilde; &ccedil; &agrave; ...
 const ACENTOS = { acute: '́', circ: '̂', tilde: '̃', grave: '̀', uml: '̈', cedil: '̧' };
 for (const letra of 'aeioucnAEIOUCN') {

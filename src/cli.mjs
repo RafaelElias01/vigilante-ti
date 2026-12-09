@@ -9,6 +9,7 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ESTILO, gerarPagina } from './pagina.mjs';
 import { gerarRelatorio } from './relatorio.mjs';
 import { ESTADO_VAZIO, rodar } from './vigia.mjs';
 
@@ -81,13 +82,16 @@ export async function principal(args = process.argv.slice(2)) {
 
   // Relatório primeiro; o estado (que marca "já avisado") só depois.
   await gravarSeguro(arqRelatorio, gerarRelatorio(resultado, `${hoje}${offline ? ' (ensaio offline)' : ''}`));
+  const pastaSite = path.join(RAIZ, 'saida', sub, 'site');
+  await gravarSeguro(path.join(pastaSite, 'index.html'), gerarPagina(resultado, hoje));
+  await gravarSeguro(path.join(pastaSite, 'estilo.css'), ESTILO);
   await gravarSeguro(arqEstado, `${JSON.stringify(resultado.estado, null, 2)}\n`);
 
   console.log(`Vigilante TI ${offline ? '(offline) ' : ''}· ${hoje}`);
   console.log(`  lidos na lista: ${resultado.totalLista}`);
-  console.log(`  TI novos: ${resultado.novosTI.length} · TI abertos: ${resultado.abertosTI.length}`);
+  console.log(`  vagas novas: ${resultado.novosTI.length} · abertas: ${resultado.abertosTI.length} · TI fora da regra: ${resultado.fora.length}`);
   console.log(`  pendentes: ${resultado.pendentes} · falhas: ${resultado.falhas.length}`);
-  for (const c of resultado.novosTI) console.log(`  NOVO ${c.uf} ${c.orgao}: ${c.cargosTI.join('; ')}`);
+  for (const c of resultado.novosTI) console.log(`  NOVO ${c.uf} ${c.orgao}: ${c.vagas.filter((v) => v.situacao !== 'fora').map((v) => v.nome).join('; ')}`);
   console.log(`  relatório: ${path.relative(RAIZ, arqRelatorio)}`);
   return resultado;
 }

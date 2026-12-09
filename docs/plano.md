@@ -10,19 +10,14 @@ Atualizado em 2026-12-09.
 - Estado em `dados/estado.json`: aviso uma vez só; esquece concurso com inscrição encerrada há mais de 30 dias.
 - Relatório `saida/relatorio.md`. Modo `--offline` para ensaio.
 - Testes com trechos reais das páginas e CI no GitHub Actions.
+- Regra do tecnólogo (sem bacharelado, médio ou professor).
+- Página pública no GitHub Pages com salário, carga horária, diploma, inscrição, taxa, prova e validade; atualização diária.
+- Portão visual (360/390/768/1024 px, claro e escuro, axe) no CI.
 - Primeira rodada real (2026-12-09): 178 concursos lidos, 40 notícias abertas, 7 de TI, 0 falhas.
 
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)
 
-1. ❓ **Como avisar:** e-mail (Resend), Telegram ou só o relatório? Hoje só gera o relatório.
-2. ❓ **Onde rodar todo dia:** Agendador de Tarefas do Windows neste PC, ou GitHub Actions com
-   agendamento (cron; precisa guardar o estado entre rodadas, ex.: cache ou branch de dados).
-3. ❓ **Professor de Computação conta como TI?** Hoje conta (ex.: IFRS, UTFPR). Para tirar:
-   `palavrasExcluir: ["professor"]` em `config/vigia.json`.
-4. Mais fontes: `/concursos/nacional/` do PCI (concursos federais com vaga no Sul) e sites das
-   bancas da região (ex.: FUNDATEC e FAURGS no RS, FEPESE em SC, NC-UFPR no PR). Cada fonte nova
-   precisa de leitor próprio e trecho real salvo em `test/fixtures/`.
-5. Alerta quando o site mudar o HTML: hoje a rodada para com "lista vazia" (código de saída 1);
-   com agendamento, isso deve virar aviso.
-6. Se ganhar tela (página com a lista), antes de construir: portão visual (teste em Chrome
-   headless em 390/768/1024 px no CI), conforme regra global do dono.
+1. ❓ **Aviso ativo:** e-mail (Resend) ou Telegram quando surgir vaga nova? Hoje: página e relatório.
+2. Mais fontes: `/concursos/nacional/` do PCI e bancas da região (FUNDATEC, FAURGS, FEPESE, NC-UFPR).
+3. Aviso quando a rodada diária falhar (hoje o GitHub só manda o e-mail padrão de workflow com falha).
+4. Ler o requisito de diploma no edital (hoje fica "conferir no edital").

@@ -35,11 +35,19 @@ test('lista: decodifica entidades HTML no título', () => {
 test('notícia real (Câmara de Paranaguá): lê os cargos dos <li>', async () => {
   const n = lerNoticiaPci(await fixture('pci-noticia-trecho.html'));
   assert.equal(n.titulo, 'Câmara de Paranaguá - PR abre concurso público com 20 vagas efetivas');
-  assert.ok(n.cargos.includes('Técnico em Informática (1 vaga e cadastro reserva)'), n.cargos.join(' | '));
-  assert.ok(n.cargos.includes('Advogado (1 vaga e cadastro reserva)'));
+  const grupoDe = (nome) => n.cargos.find((c) => c.nome === nome)?.grupo;
+  assert.equal(grupoDe('Técnico em Informática (1 vaga e cadastro reserva)'), 'Nível médio e técnico');
+  assert.equal(grupoDe('Advogado (1 vaga e cadastro reserva)'), 'Nível superior');
   assert.ok(n.texto.length > 200);
 });
 
 test('notícia sem articleBody devolve vazio (sinal de HTML mudado)', () => {
   assert.deepEqual(lerNoticiaPci('<html><body>nada</body></html>'), { titulo: '', cargos: [], texto: '' });
+});
+
+test('lista: separa os cargos do resumo e não pega data de fora do item', () => {
+  const html = '<div class="na" data-url="https://www.pciconcursos.com.br/noticias/z"><div class="ca"><a href="#" title="Z">Z</a></div><div class="cc">RS</div><div class="cd">2 vagas<br><span>Motorista, Servente<br><span>Fundamental</span></span></div><div class="ce"><span>Previsto</span></div><div class="clear"></div></div><footer>01/01/2020</footer>';
+  const [item] = lerListaPci(html);
+  assert.equal(item.cargosResumo, 'Motorista, Servente');
+  assert.equal(item.inscricaoAte, '');
 });

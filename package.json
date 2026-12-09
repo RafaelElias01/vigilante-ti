@@ -10,6 +10,11 @@
   "scripts": {
     "test": "node --test",
     "vigiar": "node src/cli.mjs",
-    "ensaio": "node src/cli.mjs --offline"
+    "ensaio": "node src/cli.mjs --offline",
+    "visual": "node visual/visual.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.65.2"
   }
 }

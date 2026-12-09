@@ -1,7 +1,16 @@
 // Núcleo do vigia: lê as fontes, filtra RS/SC/PR e TI, lembra o que já viu.
 // Não faz leitura/escrita de disco nem rede direto: recebe `buscar` e `dormir`
 // por parâmetro, para o teste rodar sem internet.
+//
+// Situação de cada concurso no estado:
+//   'pendente' -> ainda falta abrir a notícia (limite por rodada ou falha)
+//   'ti'       -> há vaga de TI que serve (ou pode servir) a tecnólogo
+//   'fora'     -> há TI, mas nenhuma serve (professor, nível médio, bacharelado)
+//   'talvez'   -> TI só no texto corrido da notícia, sem lista de cargos
+//   'sem-ti'   -> nada de TI
 
+import { classificarVaga } from './classifica.mjs';
+import { dividirFrases, extrairDetalhes } from './detalhes.mjs';
 import { criarFiltro } from './filtro.mjs';
 import { lerListaPci, lerNoticiaPci } from './fontes/pci.mjs';
 
@@ -26,6 +35,11 @@ function somarDias(iso, dias) {
   return dt.toISOString().slice(0, 10);
 }
 
+const inscricaoAberta = (c, hoje) => {
+  const fim = dataIso(c.inscricaoAte);
+  return !fim || fim >= hoje;
+};
+
 /**
  * @param {object} p
  * @param {object} p.config     conteúdo de config/vigia.json
@@ -38,15 +52,33 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
   if (!/^\d{4}-\d{2}-\d{2}$/.test(hoje || '')) throw new Error('hoje deve ser aaaa-mm-dd');
   const ufs = new Set((config.ufs || []).map((u) => u.toUpperCase()));
   const filtro = criarFiltro(config);
+  const vago = criarFiltro({ palavrasTI: config.resumoVago || [] });
   const concursos = structuredClone(estado?.concursos || {});
   const falhas = [];
   const fila = [];
+  const vistosAgora = new Set();
   let totalLista = 0;
+
+  // Um pedido por vez, com pausa antes de todos menos o primeiro da rodada.
+  const pausa = config.pausaEntrePedidosMs ?? 1500;
+  let pedidos = 0;
+  const buscarEducado = async (url) => {
+    if (pedidos++ > 0) await dormir(pausa);
+    return buscar(url);
+  };
+
+  // Esquece inscrição encerrada há mais de 30 dias e o que sumiu da lista há mais de 14.
+  const limiteInscricao = somarDias(hoje, -30);
+  const limiteSumico = somarDias(hoje, -14);
+  const encerradoHaMuito = (inscricaoAte) => {
+    const fim = dataIso(inscricaoAte);
+    return Boolean(fim) && fim < limiteInscricao;
+  };
 
   for (const fonte of config.fontes || []) {
     const leitor = LEITORES[fonte.tipo];
     if (!leitor) throw new Error(`fonte ${fonte.id}: tipo desconhecido "${fonte.tipo}"`);
-    const itens = leitor.lista(await buscar(fonte.url));
+    const itens = leitor.lista(await buscarEducado(fonte.url));
     if (itens.length === 0) {
       // Página veio mas nada foi lido: o site provavelmente mudou o HTML.
       throw new Error(`fonte ${fonte.id}: lista vazia (o HTML do site mudou?) ${fonte.url}`);
@@ -54,10 +86,12 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
     totalLista += itens.length;
 
     for (const item of itens) {
-      if (!ufs.has(item.uf)) continue;
+      if (!ufs.has(item.uf) || encerradoHaMuito(item.inscricaoAte)) continue;
+      vistosAgora.add(item.url);
       const antigo = concursos[item.url];
       if (antigo && antigo.situacao !== 'pendente') {
         antigo.inscricaoAte = item.inscricaoAte || antigo.inscricaoAte;
+        antigo.ultimoVisto = hoje;
         continue;
       }
       const registro = {
@@ -69,67 +103,76 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
         resumo: item.resumo,
         inscricaoAte: item.inscricaoAte,
         primeiroVisto: antigo?.primeiroVisto || hoje,
+        ultimoVisto: hoje,
         situacao: 'pendente',
-        cargosTI: [],
+        vagas: [],
+        detalhes: {},
         avisadoEm: null,
       };
       concursos[item.url] = registro;
-      const noResumo = filtro.palavrasEncontradas(`${item.titulo} · ${item.resumo}`);
-      if (noResumo.length) {
-        registro.situacao = 'ti';
-        registro.cargosTI = [`(no resumo: ${noResumo.join(', ')})`];
-      } else {
-        fila.push({ registro, leitor });
-      }
+      const temTI = filtro.ehTI(`${item.titulo} · ${item.resumo}`);
+      const alvo = { registro, leitor, item };
+      // Toda notícia com TI é aberta (primeiro): é de lá que saem salário, horas etc.
+      if (temTI) fila.unshift(alvo);
+      // "Vários Cargos", "Analista"...: a área só aparece na notícia.
+      else if (!item.cargosResumo || vago.ehTI(item.cargosResumo)) fila.push(alvo);
+      // Resumo já diz os cargos ("Motorista, Servente") e nenhum é de TI.
+      else registro.situacao = 'sem-ti';
     }
   }
 
-  // Abre a notícia de quem diz só "Vários Cargos". Limite por rodada para não
-  // pesar no site; o resto fica "pendente" e é aberto na próxima rodada.
+  // Limite por rodada para não pesar no site; o resto fica "pendente" para a próxima.
   const max = config.maxNoticiasPorRodada ?? 40;
-  const pausa = config.pausaEntrePedidosMs ?? 1500;
-  for (const [i, { registro, leitor }] of fila.slice(0, max).entries()) {
-    if (i > 0) await dormir(pausa);
+  for (const { registro, leitor, item } of fila.slice(0, max)) {
     try {
-      const noticia = leitor.noticia(await buscar(registro.url));
+      const noticia = leitor.noticia(await buscarEducado(registro.url));
       if (!noticia.texto) throw new Error('notícia sem corpo (o HTML do site mudou?)');
-      let cargosTI = filtro.cargosDeTI(noticia.cargos);
-      if (cargosTI.length === 0 && noticia.cargos.length === 0) {
-        const achadas = filtro.palavrasEncontradas(noticia.texto);
-        if (achadas.length) cargosTI = [`(no texto: ${achadas.join(', ')})`];
+      const frases = dividirFrases(noticia.texto);
+      let cargos = noticia.cargos.filter((c) => filtro.ehTI(c.nome));
+      // Notícia sem lista com TI, mas o resumo/título cita TI: usa o que o resumo diz.
+      if (cargos.length === 0 && filtro.ehTI(`${item.titulo} · ${item.cargosResumo}`)) {
+        cargos = [{ nome: filtro.ehTI(item.cargosResumo) ? item.cargosResumo : item.titulo, grupo: '' }];
       }
-      registro.situacao = cargosTI.length ? 'ti' : 'sem-ti';
-      registro.cargosTI = cargosTI;
+      if (cargos.length) {
+        registro.vagas = cargos.map((c) => classificarVaga(c, frases));
+        registro.situacao = registro.vagas.some((v) => v.situacao !== 'fora') ? 'ti' : 'fora';
+      } else {
+        // "informática" solta no texto costuma ser matéria de prova: não conta.
+        const noTexto = filtro.palavrasEncontradas(noticia.texto).filter((p) => p !== 'informatica');
+        registro.situacao = noTexto.length ? 'talvez' : 'sem-ti';
+      }
+      if (registro.situacao === 'ti' || registro.situacao === 'talvez') {
+        registro.detalhes = extrairDetalhes(noticia.texto);
+      }
     } catch (erro) {
       falhas.push({ url: registro.url, erro: String(erro?.message || erro) });
     }
   }
 
-  // Esquece concursos com inscrição encerrada há mais de 30 dias.
-  const limite = somarDias(hoje, -30);
   for (const [url, c] of Object.entries(concursos)) {
-    const fim = dataIso(c.inscricaoAte);
-    if (fim && fim < limite) delete concursos[url];
+    const ultimo = c.ultimoVisto || c.primeiroVisto || hoje;
+    if (encerradoHaMuito(c.inscricaoAte) || ultimo < limiteSumico) delete concursos[url];
   }
 
+  // Avisa uma vez só, e só se a inscrição ainda está aberta; encerrado é marcado
+  // como avisado em silêncio para não aparecer depois.
   const novosTI = [];
   for (const c of Object.values(concursos)) {
     if (c.situacao === 'ti' && !c.avisadoEm) {
       c.avisadoEm = hoje;
-      novosTI.push(c);
+      if (inscricaoAberta(c, hoje)) novosTI.push(c);
     }
   }
-  const abertosTI = Object.values(concursos).filter((c) => {
-    const fim = dataIso(c.inscricaoAte);
-    return c.situacao === 'ti' && (!fim || fim >= hoje);
-  });
-  const pendentes = Object.values(concursos).filter((c) => c.situacao === 'pendente').length;
+  const atuais = Object.values(concursos).filter((c) => vistosAgora.has(c.url));
+  const abertos = (situacao) => atuais.filter((c) => c.situacao === situacao && inscricaoAberta(c, hoje));
 
   return {
     estado: { versao: 1, concursos },
     novosTI,
-    abertosTI,
-    pendentes,
+    abertosTI: abertos('ti'),
+    talvez: abertos('talvez'),
+    fora: abertos('fora'),
+    pendentes: atuais.filter((c) => c.situacao === 'pendente').length,
     falhas,
     totalLista,
   };
