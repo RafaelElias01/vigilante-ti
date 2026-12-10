@@ -12,27 +12,49 @@ export function escapar(s) {
 
 const dataBr = (iso) => iso.split('-').reverse().join('/');
 
+// Campos do edital: [chave, rótulo]. Os do cargo vêm de cada vaga; os gerais, do concurso.
+export const DO_CARGO = [['remuneracao', 'Salário'], ['cargaHoraria', 'Carga horária'], ['vagas', 'Vagas'], ['requisito', 'Requisito (copiado do edital)'], ['taxa', 'Taxa de inscrição']];
+export const DO_EDITAL = [['numero', 'Edital'], ['banca', 'Banca'], ['inscricao', 'Inscrições'], ['prova', 'Prova'], ['observacao', 'Atenção']];
+
+const linhas = (campos, dados) =>
+  campos.map(([chave, rotulo]) => `<dt>${rotulo}</dt><dd>${dados[chave] ? escapar(dados[chave]) : '<span class="vazio">Não confirmado. Ver edital.</span>'}</dd>`).join('');
+
+const SELOS = {
+  tecnologo: ['ok', 'Aceita tecnólogo', 'Cita tecnólogo'],
+  conferir: ['ver', 'Edital não cita tecnólogo: confirmar', 'Conferir diploma no edital'],
+};
+
 function cartao(c, hoje) {
   const vagas = c.vagas
     .filter((v) => v.situacao !== 'fora')
     .map((v) => {
-      const selo = v.situacao === 'tecnologo' ? 'Cita tecnólogo' : 'Conferir diploma no edital';
-      return `<li><span class="vaga">${escapar(v.nome)}</span> <span class="selo ${v.situacao === 'tecnologo' ? 'ok' : 'ver'}">${selo}</span></li>`;
+      const [classe, noEdital, naNoticia] = SELOS[v.situacao];
+      const dados = c.edital ? `<dl>${linhas(DO_CARGO, v.dados)}</dl>` : '';
+      return `<li><span class="vaga">${escapar(v.nome)}</span> <span class="selo ${classe}">${c.edital ? noEdital : naNoticia}</span>${dados}</li>`;
     })
     .join('');
-  const detalhes = ROTULOS.map(([chave, rotulo]) => {
+  const daNoticia = ROTULOS.map(([chave, rotulo]) => {
     const frases = c.detalhes?.[chave];
     const texto = frases ? escapar(frases.join(' ')) : '<span class="vazio">Não informado na notícia. Ver edital.</span>';
     return `<dt>${rotulo}</dt><dd>${texto}</dd>`;
   }).join('');
   const link = c.url.startsWith('https://www.pciconcursos.com.br/') ? c.url : '#';
+  const fora = `<span class="oculto"> de ${escapar(c.orgao)}</span>`;
+  const origem = c.edital
+    ? `<p class="selo ok">Conferido no edital em ${dataBr(c.edital.conferidoEm)}</p>`
+    : '<p class="nota">Ainda não conferido no edital: dados copiados da notícia, valem para o concurso inteiro.</p>';
+  const botoes = c.edital
+    ? `<a class="botao" href="${escapar(c.edital.editalUrl)}" rel="noopener noreferrer">Abrir edital oficial${fora}</a>
+<a class="secundario" href="${escapar(link)}" rel="noopener noreferrer">Ver notícia${fora}</a>`
+    : `<a class="botao" href="${escapar(link)}" rel="noopener noreferrer">Ver notícia e edital${fora}</a>`;
   return `<article class="cartao">
 <p class="topo"><span class="uf">${escapar(c.uf)}</span> Inscrição até <strong>${escapar(c.inscricaoAte || 'ver edital')}</strong>${c.avisadoEm === hoje ? ' <span class="selo novo">Novo</span>' : ''}</p>
 <h3>${escapar(c.orgao)}</h3>
 <p>${escapar(c.titulo)}</p>
+${origem}
 <ul class="vagas">${vagas}</ul>
-<dl>${detalhes}</dl>
-<a class="botao" href="${escapar(link)}" rel="noopener noreferrer">Ver notícia e edital<span class="oculto"> de ${escapar(c.orgao)}</span></a>
+<dl>${c.edital ? linhas(DO_EDITAL, c.edital) : daNoticia}</dl>
+<div class="acoes">${botoes}</div>
 </article>`;
 }
 
@@ -77,7 +99,7 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje) {
 <nav aria-label="Estados">${atalhos}</nav>
 </header>
 <main>
-<p class="aviso"><strong>Confira sempre o edital.</strong> Os textos abaixo foram copiados automaticamente de notícias do PCI Concursos e valem para o concurso inteiro, não só para a vaga de TI. Vaga que exige bacharelado, nível médio ou de professor fica de fora quando a notícia deixa isso claro.</p>
+<p class="aviso"><strong>Confira sempre o edital.</strong> Cartão marcado como conferido traz os dados do cargo de TI lidos no edital oficial; os demais trazem textos copiados de notícias do PCI Concursos. O edital pode ser retificado depois da conferência. Vaga que exige bacharelado, nível médio ou de professor fica de fora quando a notícia deixa isso claro.</p>
 ${falta}
 ${secoes}
 ${outros}
@@ -115,7 +137,11 @@ nav a:hover{border-color:var(--acento)}
 dl{margin:0 0 1rem}
 dt{font-weight:700;margin-top:.75rem}
 dd{margin:0}
-.botao{margin-top:auto;justify-content:center;padding:0 1rem;border-radius:.5rem;background:var(--acento);color:var(--sobre-acento);font-weight:600;text-decoration:none}
+.nota{color:var(--suave)}
+.cartao>.selo{align-self:flex-start;margin:.5rem 0 0}
+.acoes{margin-top:auto;display:flex;flex-direction:column;gap:.5rem}
+.secundario{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.botao{justify-content:center;padding:0 1rem;border-radius:.5rem;background:var(--acento);color:var(--sobre-acento);font-weight:600;text-decoration:none}
 .botao:hover{filter:brightness(1.1)}
 .links{list-style:none;padding:0}
 .aviso{border-left:4px solid var(--acento);background:var(--cartao);padding:.75rem 1rem}

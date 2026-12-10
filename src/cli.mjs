@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { aplicarEditais, validarEditais } from './editais.mjs';
 import { ESTILO, gerarPagina } from './pagina.mjs';
 import { gerarRelatorio } from './relatorio.mjs';
 import { ESTADO_VAZIO, rodar } from './vigia.mjs';
@@ -84,9 +85,12 @@ export async function principal(args = process.argv.slice(2)) {
   const arqRelatorio = path.join(RAIZ, 'saida', sub, 'relatorio.md');
 
   const config = JSON.parse(await readFile(path.join(RAIZ, 'config', 'vigia.json'), 'utf8'));
+  const editais = JSON.parse(await readFile(path.join(RAIZ, 'config', 'editais.json'), 'utf8'));
+  const erros = validarEditais(editais);
+  if (erros.length) throw new Error(`config/editais.json: ${erros.join(' | ')}`);
   const estado = await lerEstado(arqEstado);
   const hoje = hojeEmBrasilia();
-  const resultado = await rodar({
+  const lido = await rodar({
     config,
     estado,
     hoje,
@@ -94,6 +98,8 @@ export async function principal(args = process.argv.slice(2)) {
     buscar: offline ? buscarNoFixture : buscarNaInternet,
     dormir: offline ? async () => {} : (ms) => new Promise((r) => setTimeout(r, ms)),
   });
+
+  const resultado = aplicarEditais(lido, editais);
 
   // Relatório primeiro; o estado (que marca "já avisado") só depois.
   await gravarSeguro(arqRelatorio, gerarRelatorio(resultado, `${hoje}${offline ? ' (ensaio offline)' : ''}`));
