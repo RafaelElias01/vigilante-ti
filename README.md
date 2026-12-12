@@ -48,6 +48,7 @@ As palavras que contam como TI ficam em `config/vigia.json` (`palavrasTI`).
 | `src/pagina.mjs` | monta a página pública |
 | `src/editais.mjs` | usa os dados conferidos no edital no lugar dos da notícia |
 | `config/editais.json` | dados do cargo de TI lidos à mão no edital oficial |
+| `apostilas/` | apostilas numeradas e simulados; `publicado/` é o que aparece na página |
 | `visual/visual.mjs` | teste visual (celular, tema escuro, acessibilidade) |
 | `src/relatorio.mjs` | monta o relatório em Markdown |
 | `config/vigia.json` | estados, fontes, palavras, pausa e limite |

@@ -11,10 +11,15 @@ Médio/técnico e professor ficam de fora. Regra em `src/classifica.mjs`, teste 
 A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no edital", nunca afirmar que aceita.
 
 ## Comandos
-- `npm test`: suíte (`node --test test/*.test.mjs`, sem internet; `apostilas/` é local e tem o próprio teste). Não usar Vitest (quebra no Windows pelo Git Bash).
+- `npm test`: suíte (`node --test test/*.test.mjs`, sem internet; as apostilas têm o próprio teste). Não usar Vitest (quebra no Windows pelo Git Bash).
 - `npm run ensaio`: rodada offline com `test/fixtures/`; grava em `dados/offline/` e `saida/offline/`.
 - `npm run vigiar`: rodada real; grava `dados/estado.json`, `saida/relatorio.md` e `saida/site/`.
 - `npm run visual`: portão visual (obrigatório ao mexer em `src/pagina.mjs`; olhar os prints em `saida/prints/`).
+
+## Apostilas (`apostilas/`, na página pública)
+- Conteúdo em `apostilas/NN-materia/` (capítulos HTML, `questoes.json`, `FONTES.md`, `REVISAO.md`); genérico, escrito e revisado por Opus; toda apostila numerada.
+- `node apostilas/gerar.mjs --publicar` atualiza `apostilas/publicado/` (o que vai ao ar); sem isso `npm test` falha.
+- `node --test apostilas/test/*.test.mjs`: numeração, sumário, banco e simulado no celular (precisa de `pdftotext`).
 
 ## Regras do projeto
 - Educação com o site: um pedido por vez, pausa (`pausaEntrePedidosMs`) e limite

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado — __TITULO__</title>
+<style>
+:root{color-scheme:light dark;--fundo:#f4f6f8;--cartao:#fff;--texto:#17202a;--borda:#c5ced8;--acento:#0b5cad;--sobre:#fff;--ok:#12603a;--ok-fundo:#dcf3e6;--erro:#8f1d1d;--erro-fundo:#fbe3e3}
+@media screen and (prefers-color-scheme:dark){:root{--fundo:#0f141a;--cartao:#18202a;--texto:#e8edf3;--borda:#3a4857;--acento:#7db8f5;--sobre:#08121c;--ok:#a8e6c2;--ok-fundo:#143a27;--erro:#ffb4b4;--erro-fundo:#4a1c1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:1rem/1.55 system-ui,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:48rem;margin:0 auto;padding:1rem}
+h1{font-size:1.6rem}
+h2{font-size:1.25rem}
+a{color:var(--acento)}
+.volta{margin:0}
+.volta a{display:inline-flex;align-items:center;min-height:44px}
+.controles{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+button,select{font:inherit;min-height:44px;min-width:44px;padding:0 1rem;border-radius:.5rem;border:1px solid var(--borda);background:var(--cartao);color:var(--texto)}
+button{background:var(--acento);color:var(--sobre);border-color:var(--acento);font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+select:hover,#prova label:hover{box-shadow:0 0 0 2px var(--acento)}
+.dica{font-size:1rem}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+fieldset{margin:1rem 0;padding:1rem;border:1px solid var(--borda);border-radius:.75rem;background:var(--cartao);min-width:0}
+legend{font-weight:700;padding:0 .4rem}
+.enunciado{white-space:pre-line;margin-top:0}
+label{display:flex;gap:.6rem;align-items:center;min-height:44px;padding:.25rem .5rem;border-radius:.4rem}
+input{width:1.25rem;height:1.25rem;flex:none}
+label.certa{background:var(--ok-fundo);color:var(--ok)}
+label.errada{background:var(--erro-fundo);color:var(--erro)}
+.comentario{border-left:4px solid var(--acento);padding-left:.75rem;white-space:pre-line}
+#placar{font-size:1.2rem;font-weight:700}
+#gabarito{display:none}
+@media print{
+ @page{size:A4;margin:16mm 15mm 18mm;@bottom-center{content:"Simulado · pág. " counter(page) " de " counter(pages);font-size:10pt}}
+ body{background:#fff;color:#000;font-size:11.5pt}
+ main{max-width:none;padding:0}
+ .volta,.controles,.dica,#placar,.comentario{display:none}
+ fieldset{break-inside:avoid;border:0;border-bottom:1px solid #bbb;border-radius:0;padding:.3rem 0;margin:0 0 .5rem}
+ label{min-height:0}
+ label.certa,label.errada{background:none;color:#000}
+ #gabarito{display:block;break-before:page}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Simulado — __TITULO__</h1>
+<div class="controles">
+<label for="qtd">Questões <select id="qtd"><option>10</option><option selected>30</option><option>50</option><option value="9999">Todas</option></select></label>
+<button type="button" id="novo">Novo simulado</button>
+<button type="button" id="corrigir">Corrigir</button>
+<button type="button" id="imprimir">Imprimir ou salvar PDF</button>
+</div>
+<p class="dica">Para o PDF sair com o número das páginas, imprima pelo Chrome ou pelo Edge.</p>
+<p id="placar" role="status"></p>
+<form id="prova"></form>
+<section id="gabarito"></section>
+</main>
+<script>
+__SORTEIO__
+const BANCO = __BANCO__;
+const LETRAS = 'ABCDE';
+let atual = [];
+const el = (tag, texto, classe) => {
+  const e = document.createElement(tag);
+  if (texto !== undefined) e.textContent = texto;
+  if (classe) e.className = classe;
+  return e;
+};
+function novo() {
+  atual = sortear(BANCO, Number(document.getElementById('qtd').value));
+  const prova = document.getElementById('prova');
+  const gabarito = document.getElementById('gabarito');
+  prova.replaceChildren();
+  gabarito.replaceChildren(el('h2', 'Gabarito comentado'));
+  document.getElementById('placar').textContent = '';
+  atual.forEach((q, n) => {
+    const caixa = el('fieldset');
+    caixa.append(el('legend', `Questão ${n + 1}`), el('p', q.enunciado, 'enunciado'));
+    q.alternativas.forEach((texto, i) => {
+      const rotulo = el('label');
+      const marca = el('input');
+      marca.type = 'radio';
+      marca.name = `q${n}`;
+      marca.value = i;
+      rotulo.append(marca, el('span', `${LETRAS[i]}) ${texto}`));
+      caixa.append(rotulo);
+    });
+    prova.append(caixa);
+    gabarito.append(el('p', `${n + 1}. ${LETRAS[q.correta]} — ${q.comentario}`, 'resposta'));
+  });
+}
+function corrigir() {
+  let certas = 0;
+  document.querySelectorAll('#prova fieldset').forEach((caixa, n) => {
+    const q = atual[n];
+    const marcada = caixa.querySelector('input:checked');
+    const rotulos = caixa.querySelectorAll('label');
+    rotulos.forEach((r) => (r.className = ''));
+    rotulos[q.correta].className = 'certa';
+    if (marcada && Number(marcada.value) === q.correta) certas++;
+    else if (marcada) rotulos[Number(marcada.value)].className = 'errada';
+    caixa.querySelector('.comentario')?.remove();
+    const resultado = marcada && Number(marcada.value) === q.correta ? 'Você acertou.' : `Resposta certa: ${LETRAS[q.correta]}.`;
+    caixa.append(el('p', `${resultado}\n${q.comentario}`, 'comentario'));
+  });
+  document.getElementById('placar').textContent = `Você acertou ${certas} de ${atual.length}.`;
+  document.getElementById('placar').scrollIntoView({ block: 'nearest' });
+}
+document.getElementById('novo').addEventListener('click', novo);
+document.getElementById('corrigir').addEventListener('click', corrigir);
+document.getElementById('imprimir').addEventListener('click', () => window.print());
+novo();
+</script>
+</body>
+</html>

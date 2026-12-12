@@ -7,7 +7,7 @@
 // Código de saída: 0 = ok; 1 = erro que impediu a rodada (ex.: lista não carregou).
 
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { aplicarEditais, validarEditais } from './editais.mjs';
@@ -112,7 +112,13 @@ export async function principal(args = process.argv.slice(2)) {
   // Relatório primeiro; o estado (que marca "já avisado") só depois.
   await gravarSeguro(arqRelatorio, gerarRelatorio(resultado, `${hoje}${offline ? ' (ensaio offline)' : ''}`));
   const pastaSite = path.join(RAIZ, 'saida', sub, 'site');
-  await gravarSeguro(path.join(pastaSite, 'index.html'), gerarPagina(resultado, hoje));
+  const publicado = path.join(RAIZ, 'apostilas', 'publicado');
+  const apostilas = JSON.parse(await readFile(path.join(publicado, 'lista.json'), 'utf8'));
+  await mkdir(path.join(pastaSite, 'apostilas'), { recursive: true });
+  for (const a of apostilas) {
+    for (const nome of [a.pdf, a.simulado]) await copyFile(path.join(publicado, nome), path.join(pastaSite, 'apostilas', nome));
+  }
+  await gravarSeguro(path.join(pastaSite, 'index.html'), gerarPagina(resultado, hoje, apostilas));
   await gravarSeguro(path.join(pastaSite, 'estilo.css'), ESTILO);
   await gravarSeguro(arqEstado, `${JSON.stringify(resultado.estado, null, 2)}\n`);
 
