@@ -110,6 +110,14 @@ function corrigir() {
   document.getElementById('placar').scrollIntoView({ block: 'nearest' });
 }
 document.getElementById('novo').addEventListener('click', novo);
+document.getElementById('qtd').addEventListener('change', novo);
+// A impressão sai em branco, mesmo depois de responder na tela.
+let marcadas = [];
+window.addEventListener('beforeprint', () => {
+  marcadas = [...document.querySelectorAll('#prova input:checked')];
+  marcadas.forEach((m) => (m.checked = false));
+});
+window.addEventListener('afterprint', () => marcadas.forEach((m) => (m.checked = true)));
 document.getElementById('corrigir').addEventListener('click', corrigir);
 document.getElementById('imprimir').addEventListener('click', () => window.print());
 novo();

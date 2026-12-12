@@ -27,4 +27,6 @@ jobs:
         if: always()
         with:
           name: prints
-          path: saida/prints/
+          path: |
+            saida/prints/
+            apostilas/saida/*.png

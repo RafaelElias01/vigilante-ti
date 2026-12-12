@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { origem } from '../apostilas/modelo/origem.mjs';
 import { gerarPagina } from '../src/pagina.mjs';
@@ -10,7 +10,8 @@ const lista = JSON.parse(await ler('lista.json'));
 const vazio = { abertosTI: [], talvez: [], pendentes: 0 };
 
 test('o que está publicado corresponde ao conteúdo atual', async () => {
-  assert.ok(lista.length >= 1);
+  const pastas = (await readdir(new URL('../apostilas/', import.meta.url))).filter((n) => /^\d\d-/.test(n));
+  assert.deepEqual(lista.map((a) => a.pasta).sort(), pastas.sort(), 'há apostila sem publicar');
   for (const a of lista) {
     assert.equal(a.origem, await origem(a.pasta), `rode: node apostilas/gerar.mjs --publicar (${a.titulo})`);
     assert.equal((await ler(a.pdf)).subarray(0, 4).toString(), '%PDF');

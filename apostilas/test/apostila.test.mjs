@@ -123,6 +123,13 @@ test('simulado publicado funciona com a trava ligada', { timeout: 60000 }, async
     await pagina.goto(new URL(`../publicado/${a.simulado}`, import.meta.url).href);
     await pagina.click('#corrigir');
     assert.match(await pagina.textContent('#placar'), /Você acertou 0 de 30/);
+    await pagina.locator('#prova input').first().check();
+    await pagina.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    assert.equal(await pagina.locator('#prova input:checked').count(), 0, 'impressão saiu preenchida');
+    await pagina.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    assert.equal(await pagina.locator('#prova input:checked').count(), 1);
+    await pagina.selectOption('#qtd', '10');
+    assert.equal(await pagina.locator('#prova fieldset').count(), 10, 'mudar a quantidade não refez a prova');
     assert.ok(await pagina.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     assert.ok((await pagina.locator('.volta a').boundingBox()).height >= 44);
   } finally {
