@@ -1,0 +1,138 @@
+// Portão das apostilas: gera de verdade e confere numeração, sumário e simulado no celular.
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { test } from 'node:test';
+import { pathToFileURL } from 'node:url';
+import AxeBuilder from '@axe-core/playwright';
+import { chromium } from 'playwright';
+import { conferirCapitulo, gerar, paginasDoPdf } from '../gerar.mjs';
+import { citaPosicao, sortear, validarBanco } from '../modelo/sorteio.mjs';
+
+const banco = Array.from({ length: 24 }, (_, i) => ({
+  id: `P${i}`, capitulo: `c${i % 3}`, enunciado: 'E', comentario: 'C', correta: 1,
+  alternativas: ['a1', 'certa', 'a3', 'a4', 'a5'],
+}));
+
+test('sorteio divide pelos capítulos, não repete e mantém a resposta certa', () => {
+  const s = sortear(banco, 10);
+  assert.equal(s.length, 10);
+  assert.equal(new Set(s.map((q) => q.id)).size, 10);
+  for (const c of ['c0', 'c1', 'c2']) assert.ok(s.filter((q) => q.capitulo === c).length >= 3);
+  assert.ok(s.every((q) => q.alternativas[q.correta] === 'certa'));
+  assert.equal(sortear(banco, 9999).length, 24);
+});
+
+test('banco recusa citação de posição e id repetido', () => {
+  for (const ruim of [
+    'a alternativa C está errada', 'Letra (b)', 'todas as anteriores', 'a primeira opção', 'a última alternativa',
+    'A ÚLTIMA alternativa', 'as opções B e C', 'a alternativa correta é a C.', 'as alternativas anteriores',
+    'nenhuma das alternativas acima',
+  ]) {
+    assert.ok(citaPosicao(ruim), ruim);
+  }
+  for (const bom of [
+    'o item essencial', 'a opção é válida', 'a letra inicial', 'a primeira oração', 'escreve-se com a letra e no fim',
+    'revisar item a item', 'assinale a alternativa a seguir', 'entre as alternativas abaixo', 'A frase correta é a seguinte.',
+  ]) {
+    assert.ok(!citaPosicao(bom), bom);
+  }
+  assert.equal(validarBanco([banco[0], banco[0]]).length, 1);
+});
+
+test('capítulo com tabela larga ou dica em texto corrido é recusado', () => {
+  const ruim = `<h2>X</h2><table><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr></table><div class="atencao"><p>${'a '.repeat(100)}</p></div>`;
+  assert.equal(conferirCapitulo('x', ruim).length, 2);
+  const texto = 'a '.repeat(100);
+  for (const caixa of [`<div class="atencao">${texto}</div>`, `<div class="resumo" id="r"><p class="x">${texto}</p></div>`, `<div class="atencao"><div></div><p>${texto}</p></div>`]) {
+    assert.equal(conferirCapitulo('x', `<h2>X</h2>${caixa}`).length, 1, caixa.slice(0, 30));
+  }
+});
+
+test('PDF numerado em todas as páginas e simulado que funciona no celular', { timeout: 180000 }, async () => {
+  const [feito] = await gerar();
+  const paginas = paginasDoPdf(feito.arqPdf);
+  paginas.forEach((texto, i) => assert.match(texto, new RegExp(`pág\\. ${i + 1} de ${paginas.length}`), `página ${i + 1} sem número`));
+  feito.paginas.forEach((pagina, i) => {
+    assert.match(paginas[1], new RegExp(`^\\s*${i + 1}\\. .*\\s${pagina}\\s*$`, 'm'), `sumário sem a página do capítulo ${i + 1}`);
+  });
+
+  const navegador = await chromium.launch();
+  try {
+    for (const largura of [360, 390, 480, 600, 768, 1024]) {
+      for (const tema of ['light', 'dark']) {
+        const contexto = await navegador.newContext({ viewport: { width: largura, height: 800 }, colorScheme: tema });
+        const pagina = await contexto.newPage();
+        const erros = [];
+        pagina.on('pageerror', (e) => erros.push(e.message));
+        await pagina.goto(pathToFileURL(path.resolve(feito.arqSimulado)).href);
+        await pagina.locator('input[type=radio]').first().check();
+        await pagina.click('#corrigir');
+        assert.match(await pagina.textContent('#placar'), /Você acertou \d+ de 30/);
+        const problemas = await pagina.evaluate(() => {
+          const achados = [];
+          if (document.documentElement.scrollWidth > document.documentElement.clientWidth) achados.push('rolagem horizontal');
+          for (const e of document.querySelectorAll('main *')) {
+            const caixa = e.getBoundingClientRect();
+            if (caixa.width && (caixa.right > document.documentElement.clientWidth + 0.5 || caixa.left < -0.5)) achados.push(`cortado ${e.tagName}`);
+            const temTexto = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+            if (temTexto && parseFloat(getComputedStyle(e).fontSize) < 16) achados.push(`texto pequeno ${e.tagName}`);
+          }
+          for (const e of document.querySelectorAll('button, select, #prova label')) {
+            if (e.getBoundingClientRect().height < 44) achados.push(`toque pequeno ${e.tagName}`);
+          }
+          return [...new Set(achados)];
+        });
+        const axe = await new AxeBuilder({ page: pagina }).analyze();
+        assert.deepEqual([...problemas, ...erros, ...axe.violations.map((v) => v.id)], [], `${largura}px ${tema}`);
+        if (largura === 390 || largura === 1024) await pagina.screenshot({ path: path.join(path.dirname(feito.arqSimulado), `simulado-${largura}-${tema}.png`) });
+        await contexto.close();
+      }
+    }
+    // O que sai na impressora também é numerado.
+    const impressao = await navegador.newPage();
+    await impressao.goto(pathToFileURL(path.resolve(feito.arqSimulado)).href);
+    const arq = path.join(path.dirname(feito.arqSimulado), 'simulado-impresso.pdf');
+    await impressao.pdf({ path: arq, preferCSSPageSize: true });
+    const impressas = paginasDoPdf(arq);
+    impressas.forEach((texto, i) => assert.match(texto, new RegExp(`pág\\. ${i + 1} de ${impressas.length}`), `simulado, página ${i + 1}`));
+  } finally {
+    await navegador.close();
+  }
+});
+
+// Já aconteceu: a certa em sequência fixa (A, C, E, B, D) e quase sempre a mais longa.
+test('o banco real não entrega a resposta pela posição nem pelo tamanho', async () => {
+  const q = JSON.parse(await readFile(new URL('../01-portugues/questoes.json', import.meta.url), 'utf8'));
+  for (let passo = 1; passo <= 10; passo++) {
+    const iguais = q.slice(passo).filter((x, i) => x.correta === q[i].correta).length;
+    assert.ok(iguais / (q.length - passo) < 0.5, `gabarito se repete a cada ${passo} questões`);
+  }
+  const giro = q.slice(1).map((x, i) => (x.correta - q[i].correta + 5) % 5);
+  assert.ok(Math.max(...[0, 1, 2, 3, 4].map((d) => giro.filter((g) => g === d).length)) / giro.length < 0.4, 'gabarito em sequência');
+  const longas = q.filter((x) => x.alternativas.every((a, i) => i === x.correta || a.length < x.alternativas[x.correta].length));
+  assert.ok(longas.length / q.length < 0.45, `a certa é a mais longa em ${longas.length} de ${q.length}`);
+});
+
+// A versão da página tem trava de script (CSP): se o hash errar, o botão não faz nada.
+test('simulado publicado funciona com a trava ligada', { timeout: 60000 }, async () => {
+  const [a] = JSON.parse(await readFile(new URL('../publicado/lista.json', import.meta.url), 'utf8'));
+  const navegador = await chromium.launch();
+  try {
+    const pagina = await navegador.newPage({ viewport: { width: 360, height: 800 } });
+    await pagina.goto(new URL(`../publicado/${a.simulado}`, import.meta.url).href);
+    await pagina.click('#corrigir');
+    assert.match(await pagina.textContent('#placar'), /Você acertou 0 de 30/);
+    await pagina.locator('#prova input').first().check();
+    await pagina.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    assert.equal(await pagina.locator('#prova input:checked').count(), 0, 'impressão saiu preenchida');
+    await pagina.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    assert.equal(await pagina.locator('#prova input:checked').count(), 1);
+    await pagina.selectOption('#qtd', '10');
+    assert.equal(await pagina.locator('#prova fieldset').count(), 10, 'mudar a quantidade não refez a prova');
+    assert.ok(await pagina.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+    assert.ok((await pagina.locator('.volta a').boundingBox()).height >= 44);
+  } finally {
+    await navegador.close();
+  }
+});

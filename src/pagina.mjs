@@ -58,7 +58,25 @@ ${origem}
 </article>`;
 }
 
-export function gerarPagina({ abertosTI, talvez, pendentes }, hoje) {
+function secaoApostilas(apostilas) {
+  if (!apostilas.length) return '';
+  const itens = apostilas
+    .map((a) => {
+      const numero = String(a.numero).padStart(2, '0');
+      const de = `<span class="oculto"> da apostila de ${escapar(a.titulo)}</span>`;
+      return `<article class="cartao">
+<p class="topo">Apostila ${numero}</p>
+<h3>${escapar(a.titulo)}</h3>
+<p>${a.paginas} páginas e simulado com ${a.questoes} questões comentadas. Conteúdo geral, para qualquer concurso.</p>
+<div class="acoes"><a class="botao" href="apostilas/${escapar(a.pdf)}">Baixar PDF${de}</a>
+<a class="secundario" href="apostilas/${escapar(a.simulado)}">Fazer o simulado${de}</a></div>
+</article>`;
+    })
+    .join('\n');
+  return `<section id="apostilas" aria-labelledby="t-apostilas"><h2 id="t-apostilas">Apostilas grátis (${apostilas.length})</h2><div class="grade">${itens}</div></section>`;
+}
+
+export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = []) {
   const ordenados = [...abertosTI].sort(porUfEOrgao);
   const secoes = Object.entries(ESTADOS)
     .map(([uf, nome]) => {
@@ -96,13 +114,14 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje) {
 <h1>Vigilante TI</h1>
 <p>Concursos de nível superior em TI para tecnólogo no RS, SC e PR.</p>
 <p>Atualizado em ${dataBr(hoje)}.</p>
-<nav aria-label="Estados">${atalhos}</nav>
+<nav aria-label="Atalhos">${atalhos}${apostilas.length ? '<a href="#apostilas">Apostilas</a>' : ''}</nav>
 </header>
 <main>
 <p class="aviso"><strong>Confira sempre o edital.</strong> Cartão marcado como conferido traz os dados do cargo de TI lidos no edital oficial; os demais trazem textos copiados de notícias do PCI Concursos. O edital pode ser retificado depois da conferência. Vaga que exige bacharelado, nível médio ou de professor fica de fora quando a notícia deixa isso claro.</p>
 ${falta}
 ${secoes}
 ${outros}
+${secaoApostilas(apostilas)}
 </main>
 <footer><p>Fonte: <a href="https://www.pciconcursos.com.br/concursos/sul/" rel="noopener noreferrer">PCI Concursos</a>. Página sem vínculo com bancas ou órgãos.</p><p>A atualização é diária. Se a data no topo tiver mais de 3 dias, ela parou.</p></footer>
 </body>

@@ -1,0 +1,193 @@
+// Gera a apostila numerada em PDF e o simulado de clicar. Uso: node apostilas/gerar.mjs
+// Saída em apostilas/saida/. Precisa do Chromium do Playwright e do pdftotext.
+// Com --publicar copia o resultado para apostilas/publicado/, que vai para a página.
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { copyFile, mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { chromium } from 'playwright';
+import { origem } from './modelo/origem.mjs';
+import { validarBanco } from './modelo/sorteio.mjs';
+
+const RAIZ = path.dirname(fileURLToPath(import.meta.url));
+export const APOSTILAS = [{ numero: 1, pasta: '01-portugues', titulo: 'Língua Portuguesa' }];
+const doisDigitos = (n) => String(n).padStart(2, '0');
+
+// Caixas de atenção e resumo, contando os <div> de dentro até fechar a certa.
+function caixas(html) {
+  const achadas = [];
+  for (const abre of html.matchAll(/<div[^>]*class="[^"]*\b(atencao|resumo)\b[^"]*"[^>]*>/g)) {
+    const inicio = abre.index + abre[0].length;
+    let nivel = 1;
+    const tags = /<\/?div\b/g;
+    tags.lastIndex = inicio;
+    let tag;
+    while (nivel && (tag = tags.exec(html))) nivel += tag[0] === '<div' ? 1 : -1;
+    achadas.push({ classe: abre[1], miolo: html.slice(inicio, tag ? tag.index : html.length) });
+  }
+  return achadas;
+}
+
+export function conferirCapitulo(nome, html) {
+  const erros = [];
+  if ((html.match(/<h2[\s>]/g) || []).length !== 1) erros.push('precisa de exatamente um <h2>');
+  if (/<(script|style|img|html|head|body)\b|\sstyle=/i.test(html)) erros.push('tem tag ou atributo proibido');
+  for (const linha of html.match(/<tr[\s\S]*?<\/tr>/g) || []) {
+    if ((linha.match(/<t[dh][\s>]/g) || []).length > 3) erros.push('tabela com mais de 3 colunas');
+  }
+  // Caixa de dica: uma afirmação por linha (lista), nunca texto corrido.
+  for (const { classe, miolo } of caixas(html)) {
+    const solto = miolo.replace(/<li[\s\S]*?<\/li>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (solto.length > 160) erros.push(`caixa ${classe} com texto corrido`);
+  }
+  return [...new Set(erros)].map((e) => `${nome}: ${e}`);
+}
+
+async function carregar(apostila) {
+  const base = path.join(RAIZ, apostila.pasta);
+  const nomes = (await readdir(path.join(base, 'capitulos'))).filter((n) => n.endsWith('.html')).sort();
+  const capitulos = await Promise.all(
+    nomes.map(async (nome) => ({ id: nome.replace(/\.html$/, ''), html: await readFile(path.join(base, 'capitulos', nome), 'utf8') })),
+  );
+  const questoes = JSON.parse(await readFile(path.join(base, 'questoes.json'), 'utf8'));
+  const erros = [...capitulos.flatMap((c) => conferirCapitulo(c.id, c.html)), ...validarBanco(questoes)];
+  for (const c of capitulos) {
+    if (questoes.filter((q) => q.capitulo === c.id).length < 8) erros.push(`${c.id}: menos de 8 questões`);
+  }
+  for (const q of questoes) if (!nomes.includes(`${q.capitulo}.html`)) erros.push(`${q.id}: capítulo inexistente`);
+  if (erros.length) throw new Error(erros.join('\n'));
+  return { capitulos, questoes };
+}
+
+const tituloDe = (html) => /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(html)[1].trim();
+
+function montarHtml(apostila, capitulos, css, paginas) {
+  const sumario = capitulos
+    .map((c, i) => `<li><a href="#c${i + 1}">${i + 1}. ${tituloDe(c.html)}</a><span></span><span>${paginas[i] ?? '00'}</span></li>`)
+    .join('');
+  const corpo = capitulos
+    .map((c, i) => `<section class="capitulo" id="c${i + 1}"><p class="marca">CAPÍTULO ${i + 1}</p>${c.html}</section>`)
+    .join('\n');
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Apostila ${doisDigitos(apostila.numero)} - ${apostila.titulo}</title><style>${css}</style></head><body>
+<div class="capa"><p class="numero">APOSTILA ${doisDigitos(apostila.numero)}</p><h1>${apostila.titulo}</h1><p>Conteúdo geral para concursos públicos.</p></div>
+<nav class="sumario"><h2>Sumário</h2><ol>${sumario}</ol></nav>
+${corpo}</body></html>`;
+}
+
+// Texto de cada página do PDF (o pdftotext separa as páginas com \f).
+export function paginasDoPdf(arquivo) {
+  const texto = execFileSync('pdftotext', ['-layout', '-enc', 'UTF-8', arquivo, '-'], { encoding: 'utf8', maxBuffer: 64e6 });
+  return texto.split('\f').slice(0, -1);
+}
+
+export function inicioDosCapitulos(paginas, quantos) {
+  return Array.from({ length: quantos }, (_, i) => {
+    const marca = new RegExp(`^\\s*CAPÍTULO ${i + 1}\\s*$`, 'm');
+    const achada = paginas.findIndex((p) => marca.test(p));
+    if (achada < 0) throw new Error(`capítulo ${i + 1} não encontrado no PDF`);
+    return achada + 1;
+  });
+}
+
+// Página pública: só roda o script que foi gerado aqui, e tem caminho de volta.
+export function paraPublicar(html) {
+  const script = /<script>([\s\S]*?)<\/script>/.exec(html)[1];
+  const hash = createHash('sha256').update(script).digest('base64');
+  const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">\n<meta name="robots" content="noindex">`;
+  return html
+    .replace('<meta charset="utf-8">', () => `<meta charset="utf-8">\n${csp}`)
+    .replace('<main>', '<main>\n<p class="volta"><a href="../">Voltar aos concursos</a></p>');
+}
+
+export async function publicar(feitos) {
+  const destino = path.join(RAIZ, 'publicado');
+  await mkdir(destino, { recursive: true });
+  const lista = [];
+  for (const f of feitos) {
+    const pdf = path.basename(f.arqPdf);
+    const simulado = path.basename(f.arqSimulado);
+    await copyFile(f.arqPdf, path.join(destino, pdf));
+    const html = (await readFile(f.arqSimulado, 'utf8')).replace(/\r\n/g, '\n');
+    await writeFile(path.join(destino, simulado), paraPublicar(html), 'utf8');
+    lista.push({
+      numero: f.apostila.numero,
+      titulo: f.apostila.titulo,
+      pdf,
+      simulado,
+      paginas: paginasDoPdf(f.arqPdf).length,
+      questoes: f.questoes,
+      pasta: f.apostila.pasta,
+      origem: await origem(f.apostila.pasta),
+    });
+  }
+  await writeFile(path.join(destino, 'lista.json'), `${JSON.stringify(lista, null, 2)}\n`, 'utf8');
+}
+
+export async function gerar() {
+  const css = await readFile(path.join(RAIZ, 'modelo', 'estilo.css'), 'utf8');
+  const saida = path.join(RAIZ, 'saida');
+  await mkdir(saida, { recursive: true });
+  const lf = async (nome) => (await readFile(path.join(RAIZ, 'modelo', nome), 'utf8')).replace(/\r\n/g, '\n');
+  const sorteio = (await lf('sorteio.mjs')).replace(/^export /gm, '');
+  const simulado = await lf('simulado.html');
+  const navegador = await chromium.launch();
+  const feitos = [];
+  try {
+    for (const apostila of APOSTILAS) {
+      const { capitulos, questoes } = await carregar(apostila);
+      const nome = `Apostila-${doisDigitos(apostila.numero)}-${apostila.pasta.slice(3)}`;
+      const arqHtml = path.join(saida, `${nome}.html`);
+      const arqPdf = path.join(saida, `${nome}.pdf`);
+      const tmp = path.join(saida, `${nome}.tmp.pdf`);
+      const pagina = await navegador.newPage();
+      const imprimir = async (paginas) => {
+        await writeFile(arqHtml, montarHtml(apostila, capitulos, css, paginas), 'utf8');
+        await pagina.goto(pathToFileURL(arqHtml).href);
+        await pagina.pdf({
+          path: tmp,
+          format: 'A4',
+          printBackground: true,
+          outline: true,
+          tagged: true,
+          displayHeaderFooter: true,
+          headerTemplate: '<span></span>',
+          footerTemplate: `<div style="width:100%;font-size:9pt;text-align:center;color:#444">Apostila ${doisDigitos(apostila.numero)} · ${apostila.titulo} · pág. <span class="pageNumber"></span> de <span class="totalPages"></span></div>`,
+          margin: { top: '16mm', bottom: '18mm', left: '16mm', right: '16mm' },
+        });
+        return inicioDosCapitulos(paginasDoPdf(tmp), capitulos.length);
+      };
+      // 1ª passada descobre as páginas; a 2ª escreve o sumário e confere que nada se moveu.
+      const paginas = await imprimir([]);
+      const conferidas = await imprimir(paginas);
+      if (String(conferidas) !== String(paginas)) throw new Error('o sumário mudou a paginação');
+      await rename(tmp, arqPdf);
+      await pagina.close();
+
+      const banco = JSON.stringify(questoes).replace(/</g, '\\u003c');
+      const arqSimulado = path.join(saida, `Simulado-${doisDigitos(apostila.numero)}-${apostila.pasta.slice(3)}.html`);
+      await writeFile(
+        arqSimulado,
+        simulado.replaceAll('__TITULO__', apostila.titulo).replace('__SORTEIO__', () => sorteio).replace('__BANCO__', () => banco),
+        'utf8',
+      );
+      feitos.push({ apostila, arqPdf, arqSimulado, paginas, capitulos: capitulos.length, questoes: questoes.length });
+    }
+  } finally {
+    await navegador.close();
+  }
+  return feitos;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  gerar().then(
+    async (feitos) => {
+      if (process.argv.includes('--publicar')) await publicar(feitos);
+      feitos.forEach((f) => console.log(`${path.basename(f.arqPdf)}: ${f.capitulos} capítulos, ${f.questoes} questões`));
+    },
+    (erro) => {
+      console.error(erro.message);
+      process.exitCode = 1;
+    },
+  );
+}

@@ -21,8 +21,12 @@ jobs:
       - run: npm run ensaio
       - run: npx playwright install --with-deps chromium
       - run: npm run visual
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: node --test apostilas/test/*.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: prints
-          path: saida/prints/
+          path: |
+            saida/prints/
+            apostilas/saida/*.png
