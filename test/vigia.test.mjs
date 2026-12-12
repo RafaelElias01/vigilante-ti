@@ -203,3 +203,12 @@ test('"Professor e Analista de Sistemas" no título não esconde o analista', as
   const r = await roda({ [LISTA]: lista, [`${N}v`]: noticia('<p>Vagas.</p>') });
   assert.deepEqual(r.abertosTI[0].vagas.map((x) => x.nome), ['Analista de Sistemas']);
 });
+
+test('lista com período usa a data final, e a data do edital vale mais que a da lista', async () => {
+  const periodo = { [LISTA]: item('e', 'Analista de Sistemas', '01/12/2026 a<br>15/01/2027') };
+  const a = await roda(periodo);
+  assert.equal(a.abertosTI[0].inscricaoAte, '15/01/2027');
+  const paginas = { [LISTA]: item('f', 'Analista de Sistemas', '01/12/2026') };
+  const b = await roda(paginas, { prazos: { [`${N}f`]: '15/01/2027' } });
+  assert.equal(b.abertosTI[0]?.inscricaoAte, '15/01/2027');
+});

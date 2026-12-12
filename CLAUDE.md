@@ -2,7 +2,7 @@
 
 Vigia concursos de TI no RS, SC e PR (fonte: PCI Concursos, região Sul), gera
 `saida/relatorio.md` e a página pública https://rafaelelias01.github.io/vigilante-ti/.
-Node 20+, sem dependência em produção (Playwright e axe só no teste visual).
+Node 22+, sem dependência em produção (Playwright e axe só no teste visual).
 Visão geral para leigo: `README.md`. Plano: `docs/plano.md`.
 
 ## Regra do dono (2026-12-09), não afrouxar
@@ -29,5 +29,6 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
 - `.github/workflows/publicar.yml` roda todo dia 09:00 UTC; estado passa entre rodadas pelo cache do Actions.
 - O site esconde o link do edital: não contornar; a página aponta para a notícia.
 - `config/editais.json` = dados do cargo lidos no edital oficial (trechos em `docs/conferencia-editais.md`). Concurso novo: achar o edital no site da banca/órgão e conferir antes de gravar.
+  Data que vem de TABELA de PDF: conferir na imagem da página (o texto extraído desalinha; já errou duas).
 - Decisões ficam salvas no estado; `cli.mjs` calcula a impressão da lógica e relê quando ela muda. Módulo novo de decisão entra em `impressaoDaRegra`.
 - Maioria das notícias falhando = erro de propósito (a página antiga fica no ar).

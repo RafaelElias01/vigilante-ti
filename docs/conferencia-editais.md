@@ -92,7 +92,7 @@ Divergência com a notícia: nenhuma nos valores; a notícia não diz que o carg
 | Requisito, carga, vagas, vencimento | item 3, tabela de nível superior | "Analista de Tecnologia da Informação ... Ensino superior completo - Curso de Graduação em Tecnologia da Informação, Ciência da Computação, Sistemas de Informação, Engenharia da Computação, Engenharia de Telecomunicações ou áreas afins. 40h 01 + CR - - - R$ 6.200,00" |
 | Taxa | Tabela 3.2 (cargos de nível superior) | "R$ 120,00" |
 | Inscrição | item 5.10.1 e Anexo III | "das 08h da data inicial até as 23h59min da data final"; "06/12/2026 a 06/01/2027" |
-| Pagamento | Anexo III | "Prazo final para pagamento da taxa de inscrição 13/01/2027" |
+| Pagamento | Anexo III | "Prazo final para pagamento da taxa de inscrição 07/01/2027" (p. 38, lido na imagem da página; o texto extraído sai com as datas desalinhadas) |
 | Prova | Retificação n.º 01 e item 12.1 | "Aplicação das provas objetiva e discursiva 14/02/2027"; "no Município de Paranaguá" |
 
 Divergência com a notícia: nenhuma nos valores; a notícia não separa o vencimento do cargo de TI. Auxílios (item 3, OBS 1): "os candidatos farão jus ao percebimento de AUXÍLIO ALIMENTAÇÃO e AUXÍLIO SAÚDE" (sem valor no trecho lido).
@@ -110,7 +110,7 @@ Divergência com a notícia: nenhuma nos valores; a notícia não separa o venci
 | Analista de Redes | Anexo I, código 02 | "Curso Superior em informática; Ciências da Computação ou área afim, fornecido por instituição de ensino superior reconhecida pelo MEC. CR 40h 6.996,73" |
 | Auxílio | Anexo I, nota (**) | "Vale Alimentação de acordo com Decreto Nº 23.205/2026." |
 | Inscrição | edital, item 4.2 | "entre 06h (seis) horas do dia 07 de dezembro de 2026 e 18h (dezoito) horas do dia 14 de janeiro de 2027" |
-| Pagamento | cronograma, item 1.2 | "Prazo final para pagamento da inscrição 18/01/2027" |
+| Pagamento | cronograma, item 1.2 | "Prazo final para pagamento da inscrição 14/01/2027" (p. 1, lido na imagem da página; 18/01 é a listagem dos inscritos) |
 | Taxa | item 4.1.2 | "Funções de Nível Superior R$ 120,00" |
 | Prova | item 5.1.4 | "no dia 14 de fevereiro de 2027 às 09 horas para as funções de nível superior" |
 | Validade | item 12.2 | "validade de 12 (doze) meses, podendo ser prorrogado uma única vez" |
@@ -118,9 +118,25 @@ Divergência com a notícia: nenhuma nos valores; a notícia não separa o venci
 Divergência com a notícia: a notícia fala em prova em 21/02/2027 só para prova prática de motoristas; a prova objetiva de nível superior é 14/02/2027. A faixa de salários da notícia é do processo inteiro.
 Assistente de Tecnologia da Informação ficou de fora (nível médio/técnico).
 
+## 7. SCGÁS-SC (banca IESES) - conferido em 2026-12-12
+
+- Página oficial: https://scgas2027.ieses.org/
+- Edital: https://iesesconcursos.nyc3.cdn.digitaloceanspaces.com/2026/scgas0022026/documentos/edital_20261211_164702.pdf ("Edital 002/2026", 11/12/2026). A página não lista retificação nesta data.
+
+| Valor | Onde | Trecho literal |
+|---|---|---|
+| Requisito | Anexo II, item 1, código 1016 | "Graduação em Ciências da Computação, Engenharia da Computação, Sistemas da Informação, Processamento de Dados ou Análise de Sistemas"; "Registro no respectivo Conselho Profissional, quando aplicável, e CNH categoria “B”" |
+| Vagas, salário, jornada | Anexo I, item 1 | "1016 ANALISTA DE SISTEMAS E SOFTWARE 1 (uma) 10.256,51 40 h" |
+| Auxílio | Anexo I, benefícios | "Vale Refeição/Alimentação mensal de R$ 1.809,30" |
+| Inscrição e pagamento | itens 3.2.1 e 3.2.2 | "no período de segunda-feira, 14 de dezembro de 2026, a sexta-feira, 15 de janeiro de 2027"; pagamento "até o último dia de inscrições" |
+| Taxa | item 3.7 | "Superior R$ 115,00" |
+| Prova | itens 5.6 e 5.8 | "na cidade de Florianópolis (SC)"; "no domingo, 14 de fevereiro de 2027" |
+
+Divergência: a notícia bate com o edital, mas `saida/relatorio.md` (rodada de 12/12) mostra "inscrição até 14/12/2026", que é a data de ABERTURA; o prazo termina em 15/01/2027.
+
 ## Resumo
 
-- Os 6 concursos foram conferidos no edital oficial.
+- Os 7 concursos foram conferidos no edital oficial.
 - Aceita tecnólogo (o requisito cita curso de tecnologia): IFFar.
 - Não aceita: Palmital ("Bacharel em Tecnologia da Informação").
-- Conferir (o requisito não cita tecnólogo): IMA-SC, Pedras Grandes (apesar do nome "Tecnólogo em Informática"), Paranaguá, Lages (2 cargos).
+- Conferir (o requisito não cita tecnólogo): IMA-SC, Pedras Grandes (apesar do nome "Tecnólogo em Informática"), Paranaguá, Lages (2 cargos), SCGÁS.

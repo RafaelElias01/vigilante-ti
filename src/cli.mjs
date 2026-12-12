@@ -95,11 +95,17 @@ export async function principal(args = process.argv.slice(2)) {
     estado,
     hoje,
     regra: await impressaoDaRegra(config),
+    prazos: Object.fromEntries(Object.entries(editais).map(([url, e]) => [url, e.inscricaoAte])),
     buscar: offline ? buscarNoFixture : buscarNaInternet,
     dormir: offline ? async () => {} : (ms) => new Promise((r) => setTimeout(r, ms)),
   });
 
-  const resultado = aplicarEditais(lido, editais);
+  const resultado = aplicarEditais(lido, editais, hoje);
+  if (!offline) {
+    for (const url of Object.keys(editais)) {
+      if (!lido.estado.concursos[url]) console.warn(`  aviso: edital sem concurso na lista (endereço errado ou já encerrado): ${url}`);
+    }
+  }
 
   // Relatório primeiro; o estado (que marca "já avisado") só depois.
   await gravarSeguro(arqRelatorio, gerarRelatorio(resultado, `${hoje}${offline ? ' (ensaio offline)' : ''}`));
