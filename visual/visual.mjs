@@ -26,7 +26,12 @@ const concurso = (uf, i) => ({
   ],
   detalhes: { salario: [`R$ 10.055,18 em www.${longo.toLowerCase()}.exemplo.br`], cargaHoraria: ['40 horas semanais.'] },
 });
-const dados = { abertosTI: [concurso('RS', 0), concurso('RS', 1), concurso('PR', 0)], talvez: [concurso('SC', 1)], pendentes: 3 };
+const conferido = {
+  ...concurso('SC', 0),
+  edital: { conferidoEm: '2026-12-09', editalUrl: `https://banca.exemplo.br/${longo}.pdf`, banca: longo, inscricao: 'de 1 a 20 de dezembro' },
+};
+conferido.vagas = conferido.vagas.map((v) => ({ ...v, dados: { remuneracao: 'R$ 5.000,00', requisito: longo } }));
+const dados = { abertosTI: [conferido, concurso('RS', 0), concurso('RS', 1), concurso('PR', 0)], talvez: [concurso('SC', 1)], pendentes: 3 };
 
 await mkdir(PASTA, { recursive: true });
 await writeFile(path.join(PASTA, 'index.html'), gerarPagina(dados, '2026-12-09'));
@@ -52,7 +57,7 @@ try {
           if (caixa.width && (caixa.right > largura + 0.5 || caixa.left < -0.5)) achados.push(`fora da tela: ${nome}`);
           const temTexto = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
           if (temTexto && parseFloat(getComputedStyle(el).fontSize) < 16) achados.push(`texto < 16px: ${nome}`);
-          if (window.innerWidth < 768 && el.matches('nav a, .botao, .links a') && (caixa.height < 44 || caixa.width < 44)) {
+          if (window.innerWidth < 768 && el.matches('nav a, .botao, .secundario, .links a') && (caixa.height < 44 || caixa.width < 44)) {
             achados.push(`toque < 44px: ${nome}`);
           }
         }

@@ -7,7 +7,7 @@ Página: https://rafaelelias01.github.io/vigilante-ti/
 
 ## Como usar
 
-Precisa do Node 20 ou mais novo. `npm ci` só é necessário para o teste visual.
+Precisa do Node 22 ou mais novo. `npm ci` só é necessário para o teste visual.
 
 ```bash
 npm test          # testes (sem internet)
@@ -46,6 +46,8 @@ As palavras que contam como TI ficam em `config/vigia.json` (`palavrasTI`).
 | `src/classifica.mjs` | regra do tecnólogo (nada de bacharelado, médio ou professor) |
 | `src/detalhes.mjs` | tira da notícia salário, carga horária, taxa etc. |
 | `src/pagina.mjs` | monta a página pública |
+| `src/editais.mjs` | usa os dados conferidos no edital no lugar dos da notícia |
+| `config/editais.json` | dados do cargo de TI lidos à mão no edital oficial |
 | `visual/visual.mjs` | teste visual (celular, tema escuro, acessibilidade) |
 | `src/relatorio.mjs` | monta o relatório em Markdown |
 | `config/vigia.json` | estados, fontes, palavras, pausa e limite |

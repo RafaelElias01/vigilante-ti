@@ -1,11 +1,20 @@
 // Monta o relatório em Markdown (saida/relatorio.md) a partir do resultado de rodar().
 
 import { ROTULOS } from './detalhes.mjs';
+import { DO_CARGO, DO_EDITAL } from './pagina.mjs';
 
 function linha(c) {
   const ate = c.inscricaoAte ? `inscrição até ${c.inscricaoAte}` : 'inscrição: ver edital';
   const partes = [`- **${c.uf} · ${c.orgao}**: ${ate}`, `  - ${c.titulo}`, `  - ${c.url}`];
-  for (const v of c.vagas.filter((x) => x.situacao !== 'fora')) partes.push(`  - Vaga: ${v.nome} (${v.motivo})`);
+  for (const v of c.vagas.filter((x) => x.situacao !== 'fora')) {
+    partes.push(`  - Vaga: ${v.nome} (${v.motivo})`);
+    for (const [chave, rotulo] of c.edital ? DO_CARGO : []) if (v.dados[chave]) partes.push(`    - ${rotulo}: ${v.dados[chave]}`);
+  }
+  if (c.edital) {
+    partes.push(`  - Edital oficial (conferido em ${c.edital.conferidoEm}): ${c.edital.editalUrl}`);
+    for (const [chave, rotulo] of DO_EDITAL) if (c.edital[chave]) partes.push(`  - ${rotulo}: ${c.edital[chave]}`);
+    return partes.join('\n');
+  }
   for (const [chave, rotulo] of ROTULOS) {
     if (c.detalhes?.[chave]) partes.push(`  - ${rotulo}: ${c.detalhes[chave].join(' ')}`);
   }

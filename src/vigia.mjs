@@ -46,7 +46,7 @@ function somarDias(iso, dias) {
   return dt.toISOString().slice(0, 10);
 }
 
-const inscricaoAberta = (c, hoje) => {
+export const inscricaoAberta = (c, hoje) => {
   const fim = dataIso(c.inscricaoAte);
   return !fim || fim >= hoje;
 };
@@ -59,9 +59,10 @@ const inscricaoAberta = (c, hoje) => {
  * @param {(ms:number)=>Promise<void>} [p.dormir]   pausa entre pedidos
  * @param {string} p.hoje       data de hoje, "aaaa-mm-dd" (horário de Brasília)
  * @param {string} [p.regra]    impressão digital da lógica; mudou, relê as notícias
+ * @param {Record<string,string>} [p.prazos] fim da inscrição lido no edital, por endereço (dd/mm/aaaa)
  * @param {()=>number} [p.relogio]  milissegundos, para o limite de tempo da rodada
  */
-export async function rodar({ config, estado, buscar, dormir = async () => {}, hoje, regra = '', relogio = Date.now }) {
+export async function rodar({ config, estado, buscar, dormir = async () => {}, hoje, regra = '', prazos = {}, relogio = Date.now }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(hoje || '')) throw new Error('hoje deve ser aaaa-mm-dd');
   const ufs = new Set((config.ufs || []).map((u) => u.toUpperCase()));
   const filtro = criarFiltro(config);
@@ -98,7 +99,10 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
     }
     totalLista += itens.length;
 
-    for (const item of itens) {
+    for (const lido of itens) {
+      // Vale a data mais distante entre a do edital e a da lista (que pode ter prorrogado).
+      const doEdital = Object.hasOwn(prazos, lido.url) ? prazos[lido.url] : '';
+      const item = dataIso(doEdital) > dataIso(lido.inscricaoAte) ? { ...lido, inscricaoAte: doEdital } : lido;
       if (!ufs.has(item.uf) || encerradoHaMuito(item.inscricaoAte)) continue;
       vistosAgora.add(item.url);
       const antigo = concursos[item.url];

@@ -42,7 +42,8 @@ export function lerListaPci(html) {
     const cargosResumo = textoDeHtml(primeiro(/<br\s*\/?>\s*<span>([\s\S]*?)(?:<br|<\/span>)/i, cd));
     const escolaridade = textoDeHtml(primeiro(/<br\s*\/?>\s*<span>[\s\S]*?<br\s*\/?>\s*<span>([\s\S]*?)<\/span>/i, cd));
     const ce = primeiro(/<div class="ce">([\s\S]*?)<\/div>/, p);
-    const inscricaoAte = primeiro(/(\d{2}\/\d{2}\/\d{4})/, ce);
+    // "14/12/2026 a 15/01/2027" é um período: o prazo é a última data.
+    const inscricaoAte = (ce.match(/\d{2}\/\d{2}\/\d{4}/g) || []).pop() || '';
     itens.push({ fonte: 'pci', url, orgao, titulo: titulo || orgao, uf, resumo, cargosResumo, escolaridade, inscricaoAte });
   }
   return itens;

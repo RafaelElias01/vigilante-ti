@@ -14,10 +14,11 @@ Atualizado em 2026-12-09.
 - Página pública no GitHub Pages com salário, carga horária, diploma, inscrição, taxa, prova e validade; atualização diária.
 - Portão visual (360/390/480/600/768/1024 px, claro e escuro, axe) no CI.
 - Primeira rodada real (2026-12-09): 178 concursos lidos, 40 notícias abertas, 7 de TI, 0 falhas.
+- Dados do cargo conferidos no edital oficial (7 concursos, 2026-12-12): `config/editais.json`, trechos em `docs/conferencia-editais.md`.
 
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)
 
 1. ❓ **Aviso ativo:** e-mail (Resend) ou Telegram quando surgir vaga nova? Hoje: página e relatório.
 2. Mais fontes: `/concursos/nacional/` do PCI e bancas da região (FUNDATEC, FAURGS, FEPESE, NC-UFPR).
 3. Aviso quando a rodada diária falhar (hoje o GitHub só manda o e-mail padrão de workflow com falha).
-4. Ler o requisito de diploma no edital (hoje fica "conferir no edital").
+4. Conferência do edital ainda é manual: concurso novo aparece "ainda não conferido" até alguém conferir.
