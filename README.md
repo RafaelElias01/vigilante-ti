@@ -7,7 +7,7 @@ Página: https://rafaelelias01.github.io/vigilante-ti/
 
 ## Como usar
 
-Precisa do Node 20 ou mais novo. `npm ci` só é necessário para o teste visual.
+Precisa do Node 22 ou mais novo. `npm ci` só é necessário para o teste visual.
 
 ```bash
 npm test          # testes (sem internet)

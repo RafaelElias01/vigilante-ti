@@ -46,7 +46,7 @@ function somarDias(iso, dias) {
   return dt.toISOString().slice(0, 10);
 }
 
-const inscricaoAberta = (c, hoje) => {
+export const inscricaoAberta = (c, hoje) => {
   const fim = dataIso(c.inscricaoAte);
   return !fim || fim >= hoje;
 };
@@ -100,8 +100,9 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
     totalLista += itens.length;
 
     for (const lido of itens) {
-      // A data do edital vale mais que a da lista.
-      const item = Object.hasOwn(prazos, lido.url) ? { ...lido, inscricaoAte: prazos[lido.url] } : lido;
+      // Vale a data mais distante entre a do edital e a da lista (que pode ter prorrogado).
+      const doEdital = Object.hasOwn(prazos, lido.url) ? prazos[lido.url] : '';
+      const item = dataIso(doEdital) > dataIso(lido.inscricaoAte) ? { ...lido, inscricaoAte: doEdital } : lido;
       if (!ufs.has(item.uf) || encerradoHaMuito(item.inscricaoAte)) continue;
       vistosAgora.add(item.url);
       const antigo = concursos[item.url];

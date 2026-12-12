@@ -1,7 +1,7 @@
 // Dados conferidos À MÃO no edital oficial (config/editais.json), por endereço da notícia.
 // Quando existem, valem no lugar do que foi copiado da notícia. Não acessa rede nem disco.
 
-import { dataIso } from './vigia.mjs';
+import { dataIso, inscricaoAberta } from './vigia.mjs';
 
 const SITUACAO = { sim: 'tecnologo', nao: 'fora', conferir: 'conferir' };
 const MOTIVO = {
@@ -47,31 +47,28 @@ function conferido(concurso, edital) {
   return { ...concurso, vagas, edital };
 }
 
-// O edital manda: o concurso conferido vai para a lista certa, venha ele de
-// "abertos", "citam TI no texto" ou "fora". O que passa a servir é avisado uma vez.
+// O edital manda: todo concurso conferido que está na lista de hoje e com inscrição
+// aberta entra pelo edital, mesmo que a notícia tenha sido lida como "talvez",
+// "fora", sem TI ou nem tenha sido aberta. O que passa a servir é avisado uma vez.
 export function aplicarEditais(resultado, editais, hoje) {
-  const abertosTI = [];
-  const talvez = [];
-  const fora = [];
-  const novosTI = resultado.novosTI.filter((c) => !Object.hasOwn(editais, c.url));
-  const grupos = [[resultado.abertosTI, abertosTI], [resultado.talvez, talvez], [resultado.fora, fora]];
-  for (const [origem, destino] of grupos) {
-    for (const c of origem) {
-      if (!Object.hasOwn(editais, c.url)) {
-        destino.push(c);
-        continue;
-      }
-      const novo = conferido(c, editais[c.url]);
-      if (!novo.vagas.some((v) => v.situacao !== 'fora')) {
-        fora.push(novo);
-        continue;
-      }
-      abertosTI.push(novo);
-      if (!c.avisadoEm || resultado.novosTI.includes(c)) {
-        c.avisadoEm = hoje; // o mesmo objeto do estado salvo
-        novosTI.push({ ...novo, avisadoEm: hoje });
-      }
+  const semEdital = (lista) => lista.filter((c) => !Object.hasOwn(editais, c.url));
+  const abertosTI = semEdital(resultado.abertosTI);
+  const talvez = semEdital(resultado.talvez);
+  const fora = semEdital(resultado.fora);
+  const novosTI = semEdital(resultado.novosTI);
+  const jaNovos = new Set(resultado.novosTI.map((c) => c.url));
+  for (const c of Object.values(resultado.estado.concursos)) {
+    if (!Object.hasOwn(editais, c.url) || c.ultimoVisto !== hoje || !inscricaoAberta(c, hoje)) continue;
+    const novo = conferido(c, editais[c.url]);
+    if (!novo.vagas.some((v) => v.situacao !== 'fora')) {
+      fora.push(novo);
+      continue;
     }
+    const avisar = !c.avisadoEm || jaNovos.has(c.url);
+    if (avisar) c.avisadoEm = hoje; // o mesmo objeto do estado salvo
+    const pronto = { ...novo, avisadoEm: c.avisadoEm };
+    abertosTI.push(pronto);
+    if (avisar) novosTI.push(pronto);
   }
   return { ...resultado, abertosTI, talvez, fora, novosTI };
 }

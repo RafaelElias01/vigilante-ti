@@ -211,4 +211,8 @@ test('lista com período usa a data final, e a data do edital vale mais que a da
   const paginas = { [LISTA]: item('f', 'Analista de Sistemas', '01/12/2026') };
   const b = await roda(paginas, { prazos: { [`${N}f`]: '15/01/2027' } });
   assert.equal(b.abertosTI[0]?.inscricaoAte, '15/01/2027');
+  // Prorrogação publicada na lista vence a data antiga do edital.
+  const prorrogado = { [LISTA]: item('g', 'Analista de Sistemas', '30/12/2026') };
+  const c = await roda(prorrogado, { prazos: { [`${N}g`]: '14/12/2026' } });
+  assert.equal(c.abertosTI[0]?.inscricaoAte, '30/12/2026');
 });

@@ -132,7 +132,7 @@ Assistente de Tecnologia da Informação ficou de fora (nível médio/técnico).
 | Taxa | item 3.7 | "Superior R$ 115,00" |
 | Prova | itens 5.6 e 5.8 | "na cidade de Florianópolis (SC)"; "no domingo, 14 de fevereiro de 2027" |
 
-Divergência: a notícia bate com o edital, mas `saida/relatorio.md` (rodada de 12/12) mostra "inscrição até 14/12/2026", que é a data de ABERTURA; o prazo termina em 15/01/2027.
+Divergência: nenhuma. (O vigia mostrava 14/12/2026, data de abertura, como prazo; corrigido em `src/fontes/pci.mjs`.)
 
 ## Resumo
 

@@ -71,7 +71,7 @@ async function gravarSeguro(arquivo, conteudo) {
 // Mudou a lógica ou as palavras: o que está salvo é relido.
 async function impressaoDaRegra(config) {
   const hash = createHash('sha256').update(JSON.stringify([config.palavrasTI, config.palavrasExcluir, config.resumoVago]));
-  for (const nome of ['classifica', 'detalhes', 'filtro', 'texto', 'vigia', 'fontes/pci']) {
+  for (const nome of ['classifica', 'detalhes', 'editais', 'filtro', 'texto', 'vigia', 'fontes/pci']) {
     const fonte = await readFile(path.join(RAIZ, 'src', `${nome}.mjs`), 'utf8');
     hash.update(fonte.replace(/\r\n/g, '\n'));
   }
@@ -103,7 +103,9 @@ export async function principal(args = process.argv.slice(2)) {
   const resultado = aplicarEditais(lido, editais, hoje);
   if (!offline) {
     for (const url of Object.keys(editais)) {
-      if (!lido.estado.concursos[url]) console.warn(`  aviso: edital sem concurso na lista (endereço errado ou já encerrado): ${url}`);
+      if (![...resultado.abertosTI, ...resultado.fora].some((x) => x.url === url)) {
+        console.warn(`  aviso: edital conferido que não entrou em nenhuma lista (endereço errado, encerrado ou fora da lista): ${url}`);
+      }
     }
   }
 

@@ -8,6 +8,7 @@ import { gerarRelatorio } from '../src/relatorio.mjs';
 const URL_A = 'https://www.pciconcursos.com.br/noticias/a';
 const HOJE = '2026-12-09';
 const concurso = {
+  ultimoVisto: HOJE,
   uf: 'SC',
   orgao: 'Órgão A',
   titulo: 'Concurso A',
@@ -23,7 +24,8 @@ const edital = (aceita) => ({
   inscricao: 'de 1/12 a 10/01/2027',
   cargos: [{ nome: 'Analista de TI', aceitaTecnologo: aceita, requisito: 'Curso <superior>', remuneracao: 'R$ 5.000,00' }],
 });
-const base = { abertosTI: [concurso], novosTI: [concurso], talvez: [], fora: [], pendentes: 0, falhas: [], totalLista: 1 };
+const comEstado = (c, listas) => ({ abertosTI: [], novosTI: [], talvez: [], fora: [], pendentes: 0, falhas: [], totalLista: 1, ...listas, estado: { concursos: { [c.url]: c } } });
+const base = comEstado(concurso, { abertosTI: [concurso], novosTI: [concurso] });
 
 test('o arquivo de editais do repositório é válido', async () => {
   const editais = JSON.parse(await readFile(new URL('../config/editais.json', import.meta.url), 'utf8'));
@@ -59,22 +61,34 @@ test('sem edital conferido, a página avisa que os dados são da notícia', () =
   assert.match(gerarPagina(r, '2026-12-09'), /Ainda não conferido no edital/);
 });
 
-test('conferido como "aceita" sai de talvez/fora, entra nos abertos e é avisado uma vez', () => {
-  for (const lista of ['talvez', 'fora']) {
+test('conferido como "aceita" entra nos abertos com selo de novo, venha de onde vier', () => {
+  // '' = pendente ou sem TI: não está em lista nenhuma.
+  for (const lista of ['talvez', 'fora', '']) {
     const c = { ...concurso, vagas: [], avisadoEm: null };
-    const r = aplicarEditais({ ...base, abertosTI: [], novosTI: [], [lista]: [c] }, { [URL_A]: edital('sim') }, HOJE);
+    const listas = lista ? { [lista]: [c] } : {};
+    const r = aplicarEditais(comEstado(c, listas), { [URL_A]: edital('sim') }, HOJE);
     assert.equal(r.abertosTI.length, 1, lista);
     assert.equal(r.novosTI.length, 1, lista);
-    assert.equal(r[lista].length, 0, lista);
-    assert.equal(c.avisadoEm, HOJE);
-    const de_novo = aplicarEditais({ ...base, abertosTI: [], novosTI: [], [lista]: [c] }, { [URL_A]: edital('sim') }, HOJE);
+    assert.equal(r.abertosTI[0].avisadoEm, HOJE, lista);
+    assert.equal(r.talvez.length + r.fora.length, 0, lista);
+    const de_novo = aplicarEditais(comEstado(c, listas), { [URL_A]: edital('sim') }, HOJE);
     assert.equal(de_novo.novosTI.length, 0, lista);
+    assert.equal(de_novo.abertosTI.length, 1, lista);
+  }
+});
+
+test('conferido encerrado ou fora da lista de hoje não volta', () => {
+  for (const c of [{ ...concurso, inscricaoAte: '01/12/2026' }, { ...concurso, ultimoVisto: '2026-12-01' }]) {
+    assert.equal(aplicarEditais(comEstado(c, {}), { [URL_A]: edital('sim') }, HOJE).abertosTI.length, 0);
   }
 });
 
 test('datas de pagamento que já saíram erradas uma vez', async () => {
   const editais = JSON.parse(await readFile(new URL('../config/editais.json', import.meta.url), 'utf8'));
-  const de = (trecho) => Object.entries(editais).find(([url]) => url.includes(trecho))?.[1].inscricao;
-  assert.match(de('paranagua'), /pagamento até 07\/01\/2027/);
-  assert.match(de('lages'), /pagamento até 14\/01\/2027/);
+  // Só enquanto a entrada existir: limpar concurso encerrado não pode quebrar a suíte.
+  for (const [trecho, data] of [['paranagua', '07/01/2027'], ['municipio-de-lages', '14/01/2027']]) {
+    for (const [url, e] of Object.entries(editais)) {
+      if (url.includes(trecho)) assert.ok(e.inscricao.includes(`pagamento até ${data}`), url);
+    }
+  }
 });
