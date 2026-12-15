@@ -141,3 +141,10 @@ Validação: `node work07/checar.mjs questoes-corrigidas.json <6 capítulos>` de
   São fatos corretos e de conhecimento comum, mas ainda sem trecho literal conferido.
 - **Tracert do Windows: 3 sondas por salto.** A página da Microsoft não diz isso como regra; só mostra 3 colunas no exemplo. O capítulo 08 atribui as "3 sondas por salto" só ao Linux, o que está correto. Deixei como está.
 - **Questões.** Fora a N068, nenhuma questão mudou de texto ou de gabarito. As posições das certas continuam as originais.
+
+## Capítulos 13 a 15 (15/12/2026)
+
+- Criados para cobrir os itens do edital PGE-RS 2021 que faltavam: 5.1 montagem, manutenção e solução de problemas; 5.2 Samba; 5.3 NBR 14565 e reparo de cabos; 5.5 Frame Relay e RARP; 5.6 Fast e Gigabit Ethernet, MAN e WAN; 5.7 modem; 5.8 filtragem de conteúdo; 5.9 e 5.10 servidores (impressão, arquivos, comunicação, DNS, DHCP, web, e-mail, banco de dados, proxy, certificados, IIS, firewall, monitoramento).
+- Questões N121 a N147, 9 por capítulo, com as alternativas embaralhadas (semente 3; certas distribuídas 6/7/4/5/5).
+- O capítulo 14 remete ao capítulo 3 para T568A e T568B, sem repetir; o capítulo 15 remete aos capítulos 10 e 11 para o funcionamento dos protocolos e os comandos.
+- **Pendente:** revisão cega dos capítulos 13 a 15 antes de publicar.

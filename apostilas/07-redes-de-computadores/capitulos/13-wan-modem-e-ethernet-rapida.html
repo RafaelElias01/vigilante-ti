@@ -1,0 +1,143 @@
+<h2>MAN e WAN, modem, Frame Relay, Ethernet rápida e RARP</h2>
+
+<p>Este capítulo completa os itens do edital que tratam de tecnologias de longa distância e de velocidade da rede local: <strong>MAN</strong> e <strong>WAN</strong>, o <strong>modem</strong>, o <strong>Frame Relay</strong>, a <strong>Fast Ethernet</strong> e a <strong>Gigabit Ethernet</strong>, além do <strong>RARP</strong>, protocolo antigo que ainda aparece em prova.</p>
+
+<h3>LAN, MAN e WAN</h3>
+<svg viewBox="0 0 620 151" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Redes por alcance. LAN: rede local, um prédio ou andar, alta velocidade e equipamento próprio. MAN: rede metropolitana, interliga prédios de uma cidade, como as sedes de um órgão. WAN: rede de longa distância, entre cidades, estados ou países, normalmente usando a infraestrutura de uma operadora.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do prédio ao país: alcance da rede</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="32" width="100" height="33" rx="8" fill="#2e7d32"/>
+<text x="50" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">LAN</text>
+<text x="112" y="52" font-size="12" fill="#17202a" text-anchor="start">um prédio ou andar; equipamento próprio, alta velocidade</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="73" width="100" height="33" rx="8" fill="#0b4f8f"/>
+<text x="50" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">MAN</text>
+<text x="112" y="94" font-size="12" fill="#17202a" text-anchor="start">uma cidade; liga sedes do mesmo órgão</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="114" width="100" height="33" rx="8" fill="#6a3d9a"/>
+<text x="50" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">WAN</text>
+<text x="112" y="134" font-size="12" fill="#17202a" text-anchor="start">cidades, estados, países; links de operadora</text>
+</svg>
+<ul>
+<li>Na <strong>WAN</strong>, o órgão costuma contratar enlaces de uma operadora (links dedicados, MPLS, internet com VPN). A internet é a maior WAN que existe.</li>
+<li>Tecnologias de WAN que caem em prova: linha dedicada, X.25, <strong>Frame Relay</strong>, ATM, MPLS e Metro Ethernet.</li>
+</ul>
+
+<h3>Modem</h3>
+<ul>
+<li><strong>Modem</strong> vem de <strong>mo</strong>dulador e <strong>dem</strong>odulador: converte o sinal digital do computador em sinal adequado ao meio de transmissão (linha telefônica, cabo coaxial) e faz o caminho inverso na recepção.</li>
+<li>Tipos: modem discado (dial-up, até 56 kbps na linha telefônica), <strong>ADSL</strong> (usa a linha telefônica sem ocupá-la; a velocidade de descida é maior que a de subida), modem a cabo (rede de TV a cabo) e o terminal óptico da fibra (ONT ou ONU).</li>
+<li>Modulação muda uma característica de uma onda portadora: <strong>amplitude</strong> (AM, ASK), <strong>frequência</strong> (FM, FSK) ou <strong>fase</strong> (PSK). A QAM combina amplitude e fase.</li>
+<li>Em casa, o aparelho da operadora costuma juntar modem, roteador, switch e ponto de acesso sem fio numa caixa só.</li>
+</ul>
+
+<h3>Frame Relay</h3>
+<svg viewBox="0 0 620 168" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Frame Relay em quatro ideias. Comutação de pacotes em WAN, na camada de enlace, com quadros. Circuitos virtuais: PVC permanente, configurado pela operadora, e SVC comutado, criado sob demanda. DLCI identifica o circuito no acesso local. CIR é a taxa garantida; acima dela, quadros podem ser marcados com o bit DE e descartados em congestionamento.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Frame Relay: WAN de quadros e circuitos virtuais</text>
+<rect x="0" y="32" width="148" height="132" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
+<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">O que é</text>
+<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">WAN por comutação</text>
+<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">de pacotes, camada</text>
+<text x="74" y="128" font-size="12" fill="#17202a" text-anchor="middle">de enlace</text>
+<text x="74" y="144" font-size="12" fill="#17202a" text-anchor="middle">(quadros)</text>
+<rect x="158" y="32" width="148" height="132" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="158" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
+<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Circuitos</text>
+<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">PVC: permanente</text>
+<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">SVC: sob demanda</text>
+<rect x="315" y="32" width="148" height="132" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="315" y="32" width="148" height="32" rx="8" fill="#b5562b"/>
+<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">DLCI</text>
+<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">identifica o</text>
+<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">circuito no</text>
+<text x="389" y="128" font-size="12" fill="#17202a" text-anchor="middle">acesso local</text>
+<rect x="472" y="32" width="148" height="132" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="472" y="32" width="148" height="32" rx="8" fill="#b3261e"/>
+<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">CIR e DE</text>
+<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">CIR: taxa</text>
+<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">garantida</text>
+<text x="546" y="128" font-size="12" fill="#17202a" text-anchor="middle">DE: quadro</text>
+<text x="546" y="150" font-size="12" fill="#17202a" text-anchor="middle">descartável</text>
+</svg>
+<ul>
+<li>Tecnologia de WAN por <strong>comutação de pacotes</strong>, que trabalha na <strong>camada de enlace</strong> e substituiu o X.25 por ser mais simples (deixa a correção de erros para as pontas).</li>
+<li><strong>PVC</strong> (circuito virtual permanente): enlace lógico definido pela operadora. <strong>SVC</strong> (circuito virtual comutado): "estabelecido dinamicamente sob demanda e desligado quando a transmissão é concluída".</li>
+<li><strong>DLCI</strong>: número que identifica o circuito; vale só no acesso local, não de ponta a ponta.</li>
+<li><strong>CIR</strong> (taxa de informação comprometida): taxa que a rede garante em condições normais. O tráfego acima do CIR pode passar, mas vai marcado com o bit <strong>DE</strong> (elegível para descarte).</li>
+<li>Avisos de congestionamento: <strong>FECN</strong> (no mesmo sentido dos dados) e <strong>BECN</strong> (no sentido contrário). O <strong>LMI</strong> troca informações de estado entre o equipamento do cliente e a rede.</li>
+<li>Hoje o Frame Relay foi substituído por MPLS e Metro Ethernet, mas segue nos editais.</li>
+</ul>
+
+<h3>Fast Ethernet e Gigabit Ethernet</h3>
+<table>
+<thead><tr><th>Padrão</th><th>Meio</th><th>Distância típica</th></tr></thead>
+<tbody>
+<tr><td>Fast Ethernet 100BASE-TX (IEEE 802.3u, 1995)</td><td>Par trançado Cat 5, usa 2 pares</td><td>100 m</td></tr>
+<tr><td>Fast Ethernet 100BASE-FX</td><td>Fibra multimodo, 2 fibras</td><td>até 2 km em full-duplex</td></tr>
+<tr><td>Gigabit 1000BASE-T (IEEE 802.3ab, 1999)</td><td>Par trançado Cat 5 (na prática 5e) ou superior, usa os 4 pares</td><td>100 m</td></tr>
+<tr><td>Gigabit 1000BASE-SX</td><td>Fibra multimodo, laser de onda curta</td><td>até 550 m</td></tr>
+<tr><td>Gigabit 1000BASE-LX</td><td>Fibra, laser de onda longa (monomodo para longas distâncias)</td><td>até 10 km</td></tr>
+<tr><td>10 Gigabit 10GBASE-T</td><td>Par trançado Cat 6A</td><td>100 m</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Leitura do nome: o número é a velocidade em Mbps, <strong>BASE</strong> indica banda base e o final indica o meio (T de par trançado; F, S e L de fibra).</li>
+<li>Diferença que cai: a 100BASE-TX usa <strong>2 pares</strong>; a 1000BASE-T usa os <strong>4 pares</strong>, nos dois sentidos ao mesmo tempo.</li>
+<li><strong>Autonegociação</strong>: as duas pontas combinam a melhor velocidade e o modo duplex que ambas suportam. Erro de duplex (uma ponta em full, outra em half) causa lentidão e colisões.</li>
+</ul>
+
+<h3>RARP</h3>
+<svg viewBox="0 0 620 148" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Do ARP ao DHCP. ARP: sei o IP, quero o MAC. RARP: sei o MAC, quero o meu IP; precisa de servidor RARP no mesmo segmento. BOOTP: acrescentou mais informações e passou por roteadores. DHCP: substituiu os anteriores, com concessão por tempo e configuração completa.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quem descobre o quê: ARP, RARP, BOOTP e DHCP</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="138" height="112" rx="8" fill="#2e7d32"/>
+<text x="69" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ARP</text>
+<text x="69" y="76" font-size="12" fill="#ffffff" text-anchor="middle">sei o IP, quero o</text>
+<text x="69" y="92" font-size="12" fill="#ffffff" text-anchor="middle">MAC</text>
+<line x1="140" y1="88" x2="156" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="160" y="32" width="138" height="112" rx="8" fill="#b5562b"/>
+<text x="230" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">RARP</text>
+<text x="230" y="76" font-size="12" fill="#ffffff" text-anchor="middle">sei o meu MAC,</text>
+<text x="230" y="92" font-size="12" fill="#ffffff" text-anchor="middle">quero o meu IP</text>
+<line x1="301" y1="88" x2="317" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="138" height="112" rx="8" fill="#0b4f8f"/>
+<text x="390" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">BOOTP</text>
+<text x="390" y="76" font-size="12" fill="#ffffff" text-anchor="middle">mais dados,</text>
+<text x="390" y="92" font-size="12" fill="#ffffff" text-anchor="middle">atravessa roteador</text>
+<line x1="462" y1="88" x2="478" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="482" y="32" width="138" height="112" rx="8" fill="#6a3d9a"/>
+<text x="551" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">DHCP</text>
+<text x="551" y="76" font-size="12" fill="#ffffff" text-anchor="middle">concessão por</text>
+<text x="551" y="92" font-size="12" fill="#ffffff" text-anchor="middle">tempo,</text>
+<text x="551" y="108" font-size="12" fill="#ffffff" text-anchor="middle">configuração</text>
+<text x="551" y="124" font-size="12" fill="#ffffff" text-anchor="middle">completa</text>
+</svg>
+<ul>
+<li><strong>RARP</strong> (Reverse ARP, RFC 903, 1984): permite que uma estação que só conhece o seu endereço físico (MAC) descubra o seu endereço IP. Foi criado para estações sem disco.</li>
+<li>Usa difusão (broadcast) e exige um <strong>servidor RARP</strong> com a tabela MAC para IP. Usa o mesmo formato de pacote do ARP, com os códigos de operação 3 (pedido reverso) e 4 (resposta reversa).</li>
+<li>Limitações: só entrega o IP (nem máscara, nem gateway) e não atravessa roteadores. Por isso foi substituído pelo BOOTP e depois pelo <strong>DHCP</strong>.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Modem = modulador e demodulador.</li>
+<li>Frame Relay: WAN, comutação de pacotes, camada de enlace; DLCI identifica o circuito.</li>
+<li>CIR é a taxa garantida; DE marca o quadro que pode ser descartado.</li>
+<li>100BASE-TX usa 2 pares; 1000BASE-T usa 4 pares; ambos até 100 m.</li>
+<li>RARP: do MAC para o IP; ARP: do IP para o MAC.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>LAN, MAN e WAN se diferenciam pelo alcance.</li>
+<li>Modem converte sinal digital para o meio e de volta.</li>
+<li>Frame Relay usa circuitos virtuais (PVC e SVC) e controle por CIR.</li>
+<li>Fast Ethernet 100 Mbps; Gigabit 1000 Mbps em cobre e fibra.</li>
+<li>RARP deu lugar ao BOOTP e ao DHCP.</li>
+</ul>
+</div>
