@@ -1,0 +1,216 @@
+<h2>Fases do XP, Management 3.0, OKR e os canvas</h2>
+
+<p>O capítulo 3 apresentou os valores e as práticas do XP. Aqui entram as <strong>fases do XP</strong> e as ferramentas de gestão e de negócio que o edital pede: <strong>Management 3.0</strong>, <strong>OKR</strong>, <strong>Business Model Canvas</strong>, <strong>proposição de valor</strong> e <strong>Project Model Canvas</strong>.</p>
+
+<h3>As fases do XP</h3>
+<svg viewBox="0 0 620 148" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ciclo de vida de um projeto XP segundo Kent Beck. Exploração: histórias iniciais e experimentos técnicos. Planejamento: cliente prioriza histórias, equipe estima, define a primeira versão. Iterações até a primeira versão: ciclos curtos de uma a quatro semanas. Produção: ajustes finais e implantação. Manutenção: novas versões com o sistema já em uso. Morte: não há mais histórias ou o sistema deixa de valer a pena.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">XP: seis fases, de ponta a ponta</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="85" height="112" rx="8" fill="#455a64"/>
+<text x="42" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Exploração</text>
+<text x="42" y="76" font-size="12" fill="#ffffff" text-anchor="middle">histórias</text>
+<text x="42" y="92" font-size="12" fill="#ffffff" text-anchor="middle">iniciais e</text>
+<text x="42" y="108" font-size="12" fill="#ffffff" text-anchor="middle">testes da</text>
+<text x="42" y="124" font-size="12" fill="#ffffff" text-anchor="middle">tecnologia</text>
+<line x1="87" y1="88" x2="103" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="107" y="32" width="85" height="112" rx="8" fill="#0b4f8f"/>
+<text x="150" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Planejamento</text>
+<text x="150" y="76" font-size="12" fill="#ffffff" text-anchor="middle">priorizar</text>
+<text x="150" y="92" font-size="12" fill="#ffffff" text-anchor="middle">e estimar</text>
+<text x="150" y="108" font-size="12" fill="#ffffff" text-anchor="middle">a 1ª</text>
+<text x="150" y="124" font-size="12" fill="#ffffff" text-anchor="middle">versão</text>
+<line x1="194" y1="88" x2="210" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="214" y="32" width="85" height="112" rx="8" fill="#2e7d32"/>
+<text x="256" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Iterações</text>
+<text x="256" y="76" font-size="12" fill="#ffffff" text-anchor="middle">ciclos</text>
+<text x="256" y="92" font-size="12" fill="#ffffff" text-anchor="middle">curtos até</text>
+<text x="256" y="108" font-size="12" fill="#ffffff" text-anchor="middle">a 1ª</text>
+<text x="256" y="124" font-size="12" fill="#ffffff" text-anchor="middle">versão</text>
+<line x1="301" y1="88" x2="317" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="85" height="112" rx="8" fill="#b5562b"/>
+<text x="364" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Produção</text>
+<text x="364" y="76" font-size="12" fill="#ffffff" text-anchor="middle">ajustes e</text>
+<text x="364" y="92" font-size="12" fill="#ffffff" text-anchor="middle">implantação</text>
+<line x1="408" y1="88" x2="424" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="428" y="32" width="85" height="112" rx="8" fill="#6a3d9a"/>
+<text x="470" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Manutenção</text>
+<text x="470" y="76" font-size="12" fill="#ffffff" text-anchor="middle">novas</text>
+<text x="470" y="92" font-size="12" fill="#ffffff" text-anchor="middle">versões em</text>
+<text x="470" y="108" font-size="12" fill="#ffffff" text-anchor="middle">uso</text>
+<line x1="515" y1="88" x2="531" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="535" y="32" width="85" height="112" rx="8" fill="#b3261e"/>
+<text x="578" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Morte</text>
+<text x="578" y="76" font-size="12" fill="#ffffff" text-anchor="middle">sem</text>
+<text x="578" y="92" font-size="12" fill="#ffffff" text-anchor="middle">histórias</text>
+<text x="578" y="108" font-size="12" fill="#ffffff" text-anchor="middle">ou sem</text>
+<text x="578" y="124" font-size="12" fill="#ffffff" text-anchor="middle">valor</text>
+</svg>
+<ul>
+<li>As fases, no livro de Kent Beck: <strong>Exploration</strong>, <strong>Planning</strong>, <strong>Iterations to First Release</strong>, <strong>Productionizing</strong>, <strong>Maintenance</strong> e <strong>Death</strong>.</li>
+<li><strong>Exploração</strong>: o cliente escreve as primeiras histórias e a equipe testa a tecnologia (spikes). Beck diz que essa pré-produção deve terminar o quanto antes.</li>
+<li><strong>Planejamento</strong>: no jogo do planejamento, o cliente escolhe as histórias de maior valor e os programadores estimam; define-se a primeira versão (release).</li>
+<li><strong>Iterações</strong>: ciclos de uma a quatro semanas com testes de aceitação do cliente.</li>
+<li><strong>Produção</strong> (productionizing): ciclos mais curtos, ajustes de desempenho e a entrada em uso.</li>
+<li><strong>Manutenção</strong>: é o estado normal do XP; o sistema evolui enquanto está em produção.</li>
+<li><strong>Morte</strong>: quando o cliente não tem mais histórias ou o sistema não entrega o valor esperado.</li>
+</ul>
+
+<h3>Management 3.0</h3>
+<svg viewBox="0 0 620 182" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Management 3.0 de Jurgen Appelo: seis visões. Energizar pessoas. Empoderar equipes. Alinhar restrições. Desenvolver competências. Fazer crescer a estrutura. Melhorar tudo.</title>
+<rect x="130" y="4" width="360" height="34" rx="22" fill="#455a64"/>
+<text x="310" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Management 3.0: as seis visões</text>
+<line x1="310" y1="38" x2="48" y2="72" stroke="#b5562b" stroke-width="3"/>
+<rect x="0" y="72" width="95" height="30" rx="8" fill="#b5562b"/>
+<text x="48" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Energizar</text>
+<rect x="0" y="108" width="95" height="70" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="48" y="128" font-size="12" fill="#17202a" text-anchor="middle">pessoas</text>
+<text x="48" y="150" font-size="12" fill="#17202a" text-anchor="middle">motivação</text>
+<line x1="310" y1="38" x2="152" y2="72" stroke="#2e7d32" stroke-width="3"/>
+<rect x="105" y="72" width="95" height="30" rx="8" fill="#2e7d32"/>
+<text x="152" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Empoderar</text>
+<rect x="105" y="108" width="95" height="70" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="152" y="128" font-size="12" fill="#17202a" text-anchor="middle">equipes</text>
+<text x="152" y="150" font-size="12" fill="#17202a" text-anchor="middle">delegação</text>
+<line x1="310" y1="38" x2="258" y2="72" stroke="#0b4f8f" stroke-width="3"/>
+<rect x="210" y="72" width="95" height="30" rx="8" fill="#0b4f8f"/>
+<text x="258" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Alinhar</text>
+<rect x="210" y="108" width="95" height="70" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="258" y="128" font-size="12" fill="#17202a" text-anchor="middle">restrições</text>
+<text x="258" y="150" font-size="12" fill="#17202a" text-anchor="middle">metas</text>
+<text x="258" y="166" font-size="12" fill="#17202a" text-anchor="middle">claras</text>
+<line x1="310" y1="38" x2="362" y2="72" stroke="#6a3d9a" stroke-width="3"/>
+<rect x="315" y="72" width="95" height="30" rx="8" fill="#6a3d9a"/>
+<text x="362" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Desenvolver</text>
+<rect x="315" y="108" width="95" height="70" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="362" y="128" font-size="12" fill="#17202a" text-anchor="middle">competências</text>
+<text x="362" y="150" font-size="12" fill="#17202a" text-anchor="middle">aprender</text>
+<line x1="310" y1="38" x2="468" y2="72" stroke="#00695c" stroke-width="3"/>
+<rect x="420" y="72" width="95" height="30" rx="8" fill="#00695c"/>
+<text x="468" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Estrutura</text>
+<rect x="420" y="108" width="95" height="70" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="468" y="128" font-size="12" fill="#17202a" text-anchor="middle">fazer</text>
+<text x="468" y="144" font-size="12" fill="#17202a" text-anchor="middle">crescer</text>
+<text x="468" y="166" font-size="12" fill="#17202a" text-anchor="middle">a rede</text>
+<line x1="310" y1="38" x2="572" y2="72" stroke="#b3261e" stroke-width="3"/>
+<rect x="525" y="72" width="95" height="30" rx="8" fill="#b3261e"/>
+<text x="572" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Melhorar</text>
+<rect x="525" y="108" width="95" height="70" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<text x="572" y="128" font-size="12" fill="#17202a" text-anchor="middle">tudo</text>
+<text x="572" y="150" font-size="12" fill="#17202a" text-anchor="middle">sempre</text>
+</svg>
+<ul>
+<li>Proposto por <strong>Jurgen Appelo</strong> (livro de 2010). Vê a organização como um sistema complexo e a gestão como responsabilidade de todos, não só do chefe.</li>
+<li>As seis visões: "Energizing People, Empower Teams, Align Constraints", "Develop Competence, Grow Structure and Improve Everything".</li>
+<li>Práticas conhecidas: <strong>delegation poker</strong> (combinar o nível de delegação de cada decisão, em sete níveis, de "eu decido e informo" até "a equipe decide sozinha"); <strong>moving motivators</strong> (cartas para conversar sobre o que motiva cada pessoa); <strong>kudo box</strong> e cartões de elogio (reconhecimento entre colegas).</li>
+</ul>
+
+<h3>OKR: objetivos e resultados-chave</h3>
+<ul>
+<li>OKR é "a collaborative goal-setting methodology". "An Objective is simply what is to be achieved": é <strong>qualitativo</strong> e inspirador.</li>
+<li>Os <strong>resultados-chave</strong> são "measurable and verifiable": números que mostram se o objetivo foi atingido. Em geral, <strong>3 a 5</strong> por objetivo.</li>
+<li>Ciclo normalmente <strong>trimestral</strong>. Criado por <strong>Andy Grove</strong> na Intel e levado ao Google por <strong>John Doerr</strong> em 1999.</li>
+<li>Pontuação: o Google usa escala de 0,0 a 1,0. É comum tratar OKR ambicioso como bem-sucedido em torno de 0,7, para incentivar metas ousadas.</li>
+<li>Exemplo: Objetivo "Tornar o atendimento ao cidadão mais rápido". Resultados-chave: "reduzir o prazo médio de certidão de 5 para 2 dias"; "80% dos pedidos pela internet".</li>
+<li>Diferença para KPI: o KPI acompanha a saúde de algo que já existe; o OKR busca uma mudança.</li>
+</ul>
+
+<h3>Business Model Canvas</h3>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os nove blocos do Business Model Canvas de Alexander Osterwalder, 2005. Lado direito, valor e cliente: segmentos de clientes, proposta de valor, canais, relacionamento com clientes, fontes de receita. Lado esquerdo, eficiência: recursos principais, atividades principais, parcerias principais, estrutura de custos.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Business Model Canvas: nove blocos em quatro grupos</text>
+<rect x="0" y="32" width="148" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
+<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Cliente</text>
+<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">segmentos</text>
+<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">canais</text>
+<text x="74" y="128" font-size="12" fill="#17202a" text-anchor="middle">relacionamento</text>
+<rect x="158" y="32" width="148" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="158" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
+<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Valor</text>
+<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">proposta</text>
+<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">de valor</text>
+<text x="231" y="128" font-size="12" fill="#17202a" text-anchor="middle">(o centro)</text>
+<rect x="315" y="32" width="148" height="110" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="315" y="32" width="148" height="32" rx="8" fill="#b5562b"/>
+<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Operação</text>
+<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">recursos,</text>
+<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">atividades e</text>
+<text x="389" y="128" font-size="12" fill="#17202a" text-anchor="middle">parcerias</text>
+<rect x="472" y="32" width="148" height="110" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="472" y="32" width="148" height="32" rx="8" fill="#6a3d9a"/>
+<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Dinheiro</text>
+<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">fontes de</text>
+<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">receita e</text>
+<text x="546" y="128" font-size="12" fill="#17202a" text-anchor="middle">custos</text>
+</svg>
+<ul>
+<li>Proposto por <strong>Alexander Osterwalder</strong> em 2005, com Yves Pigneur. Os nove blocos: "customer segments, value propositions, channels, customer relationships, revenue streams", "key resources, key activities, key partnerships, and cost structure".</li>
+<li>Uma folha só, para descrever como uma organização cria, entrega e captura valor. A <strong>proposta de valor</strong> fica no centro.</li>
+</ul>
+
+<h3>Proposição de valor (Value Proposition Canvas)</h3>
+<table>
+<thead><tr><th>Perfil do cliente</th><th>Mapa de valor</th><th>Encaixe</th></tr></thead>
+<tbody>
+<tr><td>Tarefas: o que o cliente quer fazer</td><td>Produtos e serviços oferecidos</td><td>A oferta atende às tarefas importantes</td></tr>
+<tr><td>Dores: o que atrapalha</td><td>Aliviadores de dor</td><td>Cada dor relevante tem um aliviador</td></tr>
+<tr><td>Ganhos: o que deseja alcançar</td><td>Criadores de ganho</td><td>Os ganhos desejados são criados</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Complementa o bloco de proposta de valor do Business Model Canvas. Serve para "map what customers are trying to get done, what gets in their way, and what they want to achieve".</li>
+<li>"Fit is a claim until customers confirm it": o encaixe precisa ser testado com clientes reais.</li>
+</ul>
+
+<h3>Project Model Canvas</h3>
+<svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Project Model Canvas de José Finocchio Júnior, 2013. Por quê: justificativas, objetivo SMART, benefícios. O quê: produto, requisitos. Quem: stakeholders externos e fatores externos, equipe. Como: premissas, grupos de entregas, restrições. Quando e quanto: riscos, linha do tempo, custos.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">PM Canvas: cinco perguntas, treze blocos</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="32" width="150" height="33" rx="8" fill="#0b4f8f"/>
+<text x="75" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Por quê?</text>
+<text x="162" y="52" font-size="12" fill="#17202a" text-anchor="start">justificativas, objetivo SMART, benefícios</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="73" width="150" height="33" rx="8" fill="#2e7d32"/>
+<text x="75" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">O quê?</text>
+<text x="162" y="94" font-size="12" fill="#17202a" text-anchor="start">produto, requisitos</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="114" width="150" height="33" rx="8" fill="#b5562b"/>
+<text x="75" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Quem?</text>
+<text x="162" y="134" font-size="12" fill="#17202a" text-anchor="start">stakeholders e fatores externos, equipe</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="155" width="150" height="33" rx="8" fill="#6a3d9a"/>
+<text x="75" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Como?</text>
+<text x="162" y="176" font-size="12" fill="#17202a" text-anchor="start">premissas, grupos de entregas, restrições</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="196" width="150" height="33" rx="8" fill="#b3261e"/>
+<text x="75" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Quando e quanto?</text>
+<text x="162" y="216" font-size="12" fill="#17202a" text-anchor="start">riscos, linha do tempo, custos</text>
+</svg>
+<ul>
+<li>Criado por <strong>José Finocchio Júnior</strong>, "criado por José Finocchio em 2013", para planejar um projeto em uma folha, colando post-its, antes de detalhar o plano no PMBOK.</li>
+<li>Ordem de preenchimento: da esquerda para a direita, seguindo as perguntas. Depois, o canvas é integrado (os blocos precisam conversar entre si, por exemplo, cada risco ligado a uma premissa ou entrega).</li>
+<li><strong>Objetivo SMART</strong>: específico, mensurável, atingível, relevante e com prazo.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Fases do XP: exploração, planejamento, iterações até a 1ª versão, produção, manutenção, morte.</li>
+<li>Management 3.0 (Appelo): seis visões; delegation poker tem sete níveis.</li>
+<li>OKR: objetivo qualitativo + 3 a 5 resultados-chave mensuráveis, ciclo trimestral.</li>
+<li>BMC (Osterwalder): nove blocos; proposta de valor no centro.</li>
+<li>Value Proposition Canvas: tarefas, dores e ganhos × produtos, aliviadores e criadores.</li>
+<li>PM Canvas (Finocchio): por quê, o quê, quem, como, quando e quanto.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>XP vai da exploração à morte do sistema, com a manutenção como estado normal.</li>
+<li>Management 3.0 distribui a gestão pela equipe.</li>
+<li>OKR alinha metas ousadas e mensuráveis.</li>
+<li>Os canvas resumem negócio, valor e projeto em uma folha.</li>
+</ul>
+</div>

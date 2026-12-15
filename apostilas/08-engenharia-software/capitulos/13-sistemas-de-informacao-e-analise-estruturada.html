@@ -1,0 +1,149 @@
+<h2>Sistemas de informação, análise estruturada e análise essencial</h2>
+
+<p>O edital cobra conceitos de <strong>sistemas de informação</strong>, o tratamento de <strong>requisitos</strong> (explícitos, implícitos e a viabilidade) e as duas técnicas clássicas de análise anteriores à UML: a <strong>análise estruturada</strong>, com o DFD e o dicionário de dados, e a <strong>análise essencial</strong>, com a lista de eventos. Elas ainda caem porque muitos sistemas públicos foram documentados assim.</p>
+
+<h3>Dado, informação e conhecimento</h3>
+<svg viewBox="0 0 620 116" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Do dado ao conhecimento. Dado: fato bruto, sem contexto, como o número 38. Informação: dado organizado e com significado, como temperatura de 38 graus do paciente. Conhecimento: informação interpretada com experiência, como saber que é febre e o que fazer.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do dado ao conhecimento</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="192" height="80" rx="8" fill="#455a64"/>
+<text x="96" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Dado</text>
+<text x="96" y="76" font-size="12" fill="#ffffff" text-anchor="middle">fato bruto: 38</text>
+<line x1="194" y1="72" x2="210" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="214" y="32" width="192" height="80" rx="8" fill="#0b4f8f"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Informação</text>
+<text x="310" y="76" font-size="12" fill="#ffffff" text-anchor="middle">dado com contexto: 38 °C</text>
+<text x="310" y="92" font-size="12" fill="#ffffff" text-anchor="middle">do paciente</text>
+<line x1="408" y1="72" x2="424" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="428" y="32" width="192" height="80" rx="8" fill="#2e7d32"/>
+<text x="524" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Conhecimento</text>
+<text x="524" y="76" font-size="12" fill="#ffffff" text-anchor="middle">interpretação: é febre,</text>
+<text x="524" y="92" font-size="12" fill="#ffffff" text-anchor="middle">agir</text>
+</svg>
+<ul>
+<li><strong>Sistema de informação</strong> (SI) é o conjunto de pessoas, procedimentos, dados, software, hardware e redes que coleta, processa, armazena e distribui informação para apoiar as operações e as decisões de uma organização.</li>
+<li>Ciclo básico: <strong>entrada</strong>, <strong>processamento</strong>, <strong>saída</strong> e <strong>realimentação</strong> (feedback), que corrige a entrada ou o processo.</li>
+</ul>
+<table>
+<thead><tr><th>Tipo de SI</th><th>Nível que atende</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>SPT (processamento de transações)</td><td>Operacional: registra o dia a dia</td><td>Protocolo de processos, folha de pagamento</td></tr>
+<tr><td>SIG (informação gerencial)</td><td>Tático: relatórios periódicos e resumidos</td><td>Relatório mensal de processos por procuradoria</td></tr>
+<tr><td>SAD (apoio à decisão)</td><td>Tático e estratégico: simula cenários</td><td>Simulação de impacto de uma tese no orçamento</td></tr>
+<tr><td>SIE (informação executiva)</td><td>Estratégico: painéis e indicadores</td><td>Painel de indicadores para a direção</td></tr>
+</tbody>
+</table>
+
+<h3>Requisitos explícitos, implícitos e viabilidade</h3>
+<ul>
+<li><strong>Requisito explícito</strong>: o que o cliente declara e está documentado ("o sistema deve emitir a certidão em PDF").</li>
+<li><strong>Requisito implícito</strong>: o que ninguém fala porque parece óbvio, mas cuja falta gera insatisfação (a certidão não pode sair com o nome errado; a tela não pode perder o que foi digitado). Faz parte da qualidade esperada.</li>
+<li><strong>Requisito normativo</strong>: decorre de lei, norma ou padrão (LGPD, acessibilidade, padrões de governo).</li>
+<li><strong>Estudo de viabilidade</strong>: avalia, no início, se vale a pena fazer o sistema. Olha a viabilidade <strong>técnica</strong> (há tecnologia e equipe?), <strong>econômica</strong> (o benefício paga o custo?), <strong>operacional</strong> (a organização vai usar?), de <strong>cronograma</strong> e <strong>legal</strong>. O resultado é a recomendação de seguir, ajustar ou parar.</li>
+</ul>
+
+<h3>Análise estruturada: o DFD</h3>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os quatro elementos do diagrama de fluxo de dados. Entidade externa: produz ou consome dados, fica fora do sistema. Processo: transforma fluxos de dados. Depósito de dados: guarda dados para uso posterior, não faz operação. Fluxo de dados: seta que mostra o movimento dos dados.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">DFD: quatro símbolos</text>
+<rect x="0" y="32" width="148" height="110" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="0" y="32" width="148" height="32" rx="8" fill="#b5562b"/>
+<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Entidade externa</text>
+<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">fora do sistema;</text>
+<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">produz ou</text>
+<text x="74" y="128" font-size="12" fill="#17202a" text-anchor="middle">consome dados</text>
+<rect x="158" y="32" width="148" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="158" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
+<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Processo</text>
+<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">transforma os</text>
+<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">dados; verbo +</text>
+<text x="231" y="128" font-size="12" fill="#17202a" text-anchor="middle">objeto</text>
+<rect x="315" y="32" width="148" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="315" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
+<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Depósito</text>
+<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">guarda dados</text>
+<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">para depois;</text>
+<text x="389" y="128" font-size="12" fill="#17202a" text-anchor="middle">não processa</text>
+<rect x="472" y="32" width="148" height="110" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="472" y="32" width="148" height="32" rx="8" fill="#6a3d9a"/>
+<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Fluxo</text>
+<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">seta: dados</text>
+<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">em movimento</text>
+<text x="546" y="128" font-size="12" fill="#17202a" text-anchor="middle">com nome</text>
+</svg>
+<ul>
+<li>A análise estruturada foi difundida por <strong>DeMarco</strong>, <strong>Gane e Sarson</strong> e <strong>Yourdon</strong> no fim dos anos 1970. Ferramentas: <strong>DFD</strong>, <strong>dicionário de dados</strong>, especificação de processos (miniespecificação, em português estruturado, tabela ou árvore de decisão) e diagramas de dados.</li>
+<li>"Um processo é classificado como qualquer atividade que altera fluxos de dados"; "um armazenamento de dados não gera nenhuma operação, apenas mantém dados para acesso posterior".</li>
+<li>Notações: na <strong>Yourdon/DeMarco</strong> o processo é um <strong>círculo</strong>; na <strong>Gane-Sarson</strong>, um <strong>retângulo de cantos arredondados</strong>.</li>
+<li><strong>Níveis</strong>: o diagrama de contexto mostra o sistema como um único processo e as entidades externas; depois vem o nível 0 (ou 1), com os processos principais, e cada processo pode ser "explodido" em um nível mais detalhado. Atenção: alguns autores chamam o próprio diagrama de contexto de nível 0.</li>
+<li><strong>Balanceamento</strong>: os fluxos que entram e saem de um processo devem ser os mesmos que entram e saem do diagrama que o detalha.</li>
+<li>Regras: não há fluxo direto de entidade externa para entidade externa, nem de depósito para depósito, nem de entidade para depósito; sempre passa por um processo. DFD não mostra decisão nem ordem de execução (não é fluxograma).</li>
+</ul>
+
+<h3>Dicionário de dados</h3>
+<table>
+<thead><tr><th>Símbolo</th><th>Significado</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>=</td><td>é composto de</td><td>Processo = Número + Parte + Assunto</td></tr>
+<tr><td>+</td><td>e (sequência)</td><td>Nome = Prenome + Sobrenome</td></tr>
+<tr><td>[ | ]</td><td>escolha de uma das alternativas</td><td>Tipo = [Físico | Eletrônico]</td></tr>
+<tr><td>{ }</td><td>repetição (iteração)</td><td>Pauta = {Processo}</td></tr>
+<tr><td>( )</td><td>opcional (na notação de Yourdon)</td><td>Endereço = Rua + Número + (Complemento)</td></tr>
+<tr><td>* *</td><td>comentário</td><td>*valor em reais*</td></tr>
+<tr><td>@</td><td>identificador (chave)</td><td>Processo = @Número + ...</td></tr>
+</tbody>
+</table>
+<ul>
+<li>O dicionário define cada fluxo, depósito e dado elementar do DFD, para que todos usem os nomes com o mesmo sentido.</li>
+</ul>
+
+<h3>Análise essencial</h3>
+<svg viewBox="0 0 620 192" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Análise essencial de McMenamin e Palmer, 1984. Supõe tecnologia perfeita, memória e processador infinitos, para separar o que o sistema deve fazer de como será implementado. Modelo ambiental: declaração de objetivos, diagrama de contexto e lista de eventos. Modelo comportamental: um DFD por evento, integrados no DFD preliminar, depois nivelados, mais o modelo de dados.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Análise essencial: do ambiente ao comportamento</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<rect x="0" y="32" width="140" height="33" rx="8" fill="#455a64"/>
+<text x="70" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Ideia</text>
+<text x="152" y="52" font-size="12" fill="#17202a" text-anchor="start">tecnologia perfeita: memória e processador infinitos</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="73" width="140" height="33" rx="8" fill="#0b4f8f"/>
+<text x="70" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Ambiental</text>
+<text x="152" y="94" font-size="12" fill="#17202a" text-anchor="start">objetivos + diagrama de contexto + lista de eventos</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="114" width="140" height="33" rx="8" fill="#2e7d32"/>
+<text x="70" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Comportamental</text>
+<text x="152" y="134" font-size="12" fill="#17202a" text-anchor="start">um DFD por evento, integrados e nivelados</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="155" width="140" height="33" rx="8" fill="#b5562b"/>
+<text x="70" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Eventos</text>
+<text x="152" y="176" font-size="12" fill="#17202a" text-anchor="start">de fluxo (externo), temporal, de controle</text>
+</svg>
+<ul>
+<li>Proposta em 1984 por <strong>Stephen McMenamin e John Palmer</strong>; também chamada de análise estruturada moderna ou análise por eventos.</li>
+<li><strong>Tecnologia perfeita</strong>: imagina "a perfect memory, that is infinitely fast and big" e um processador infinitamente rápido. Assim o analista descreve só a <strong>essência</strong>, sem misturar limitações de implementação.</li>
+<li><strong>Modelo ambiental</strong> (o sistema visto de fora): <strong>declaração de objetivos</strong> ("uma declaração breve e concisa do sistema"), <strong>diagrama de contexto</strong> (limites entre o sistema e o mundo) e <strong>lista de eventos</strong> ("os estímulos que ocorrem no mundo exterior e que o sistema deve responder").</li>
+<li><strong>Tipos de evento</strong>: orientado por <strong>fluxo de dados</strong> (externo: chega um dado de uma entidade, como "contribuinte pede certidão"), <strong>temporal</strong> (passou um tempo: "fim do mês, emitir relatório") e de <strong>controle</strong> (chega um sinal de controle).</li>
+<li><strong>Modelo comportamental</strong> (o sistema por dentro): um DFD para cada evento, integrados no DFD preliminar e depois organizados em níveis, junto com o modelo de dados.</li>
+<li>Para nomear um evento: sujeito + verbo + objeto, como "Procurador solicita parecer".</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Requisito implícito não é dito, mas é esperado; sua falta gera insatisfação.</li>
+<li>Viabilidade: técnica, econômica, operacional, cronograma, legal.</li>
+<li>DFD não tem fluxo entidade-entidade nem depósito-depósito; sempre passa por processo.</li>
+<li>Balanceamento: fluxos do processo pai iguais aos do diagrama filho.</li>
+<li>Dicionário: = composto, + e, [ | ] escolha, { } repetição, ( ) opcional, * * comentário.</li>
+<li>Análise essencial: modelo ambiental (objetivos, contexto, eventos) e comportamental.</li>
+<li>Eventos: de fluxo, temporal e de controle.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>SI une pessoas, dados, processos e tecnologia; SPT, SIG, SAD e SIE atendem níveis diferentes.</li>
+<li>Análise estruturada: DFD, dicionário e miniespecificação.</li>
+<li>Análise essencial: tecnologia perfeita e partição por eventos.</li>
+</ul>
+</div>

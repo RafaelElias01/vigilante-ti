@@ -205,3 +205,9 @@ Fontes novas, que não estavam nos arquivos dos escritores:
   - Invenção pura e Indireção em fonte primária;
   - lista de processos por nível no MPS-SW:2024;
   - terminologia da ISO/IEC 15939.
+
+## Capítulos 13 a 15 (15/12/2026)
+
+- Criados para cobrir os itens do edital PGE-RS 2021 que faltavam: conceitos de sistemas de informação; requisitos explícitos, implícitos e viabilidade; análise estruturada (DFD, dicionário de dados); análise essencial; fases do XP; Management 3.0; OKR; Business Model Canvas; proposição de valor; Project Model Canvas; ISO/IEC 15504; áreas e categorias do CMMI; qualidade de código; testes de desempenho e estresse; PHPUnit, Mocha e Unit.js; GitLab; pipeline de implantação.
+- Questões E121 a E147, 9 por capítulo, com as alternativas embaralhadas (semente 13; certas distribuídas 5/5/6/6/5).
+- **Pendente:** revisão cega dos capítulos 13 a 15 antes de publicar.

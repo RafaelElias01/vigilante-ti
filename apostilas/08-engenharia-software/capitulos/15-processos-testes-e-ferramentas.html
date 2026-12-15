@@ -1,0 +1,182 @@
+<h2>ISO/IEC 15504, áreas do CMMI, testes de desempenho e ferramentas</h2>
+
+<p>Este capítulo fecha os itens do edital que faltavam no capítulo 10 (qualidade), no 9 (testes) e no 12 (DevOps): a <strong>ISO/IEC 15504</strong>, as <strong>áreas e categorias do CMMI</strong>, a <strong>qualidade de código</strong>, os <strong>testes de desempenho e de estresse</strong>, os frameworks <strong>PHPUnit</strong>, <strong>Mocha</strong> e <strong>Unit.js</strong>, o <strong>GitLab</strong> e o <strong>pipeline de implantação</strong>.</p>
+
+<h3>ISO/IEC 15504 (SPICE)</h3>
+<svg viewBox="0 0 620 274" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Níveis de capacidade da ISO/IEC 15504, SPICE. Zero, incompleto. Um, executado. Dois, gerenciado. Três, estabelecido. Quatro, previsível. Cinco, em otimização. A norma foi substituída pela ISO/IEC 33001 de 2015.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">SPICE: capacidade de cada processo, de 0 a 5</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="32" width="70" height="33" rx="8" fill="#2e7d32"/>
+<text x="35" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="82" y="52" font-size="12" fill="#17202a" text-anchor="start">em otimização (melhoria contínua)</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<rect x="0" y="73" width="70" height="33" rx="8" fill="#00695c"/>
+<text x="35" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="82" y="94" font-size="12" fill="#17202a" text-anchor="start">previsível (medido e controlado)</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="114" width="70" height="33" rx="8" fill="#0b4f8f"/>
+<text x="35" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="82" y="134" font-size="12" fill="#17202a" text-anchor="start">estabelecido (processo padrão)</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="155" width="70" height="33" rx="8" fill="#6a3d9a"/>
+<text x="35" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="82" y="176" font-size="12" fill="#17202a" text-anchor="start">gerenciado (planejado e acompanhado)</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="196" width="70" height="33" rx="8" fill="#b5562b"/>
+<text x="35" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="82" y="216" font-size="12" fill="#17202a" text-anchor="start">executado (atinge o propósito)</text>
+<rect x="0" y="237" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="237" width="70" height="33" rx="8" fill="#b3261e"/>
+<text x="35" y="258" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">0</text>
+<text x="82" y="258" font-size="12" fill="#17202a" text-anchor="start">incompleto</text>
+</svg>
+<ul>
+<li>A ISO/IEC 15504, chamada <strong>SPICE</strong> (Software Process Improvement and Capability dEtermination), é um modelo de <strong>avaliação de processos</strong>. Tem duas dimensões: a de <strong>processo</strong> (quais processos, tirados de um modelo de referência como a ISO/IEC 12207) e a de <strong>capacidade</strong> (quão bem cada processo é executado).</li>
+<li>Os níveis vão de 0, "Incomplete process", a 5, "Optimizing process". A capacidade é medida por processo, como na representação contínua do CMMI.</li>
+<li>"ISO/IEC 15504 has been superseded by ISO/IEC 33001:2015": hoje vale a série ISO/IEC 33000. O MPS.BR foi construído compatível com a 15504 e a 12207.</li>
+</ul>
+
+<h3>CMMI: áreas de processo e categorias</h3>
+<table>
+<thead><tr><th>Categoria (CMMI-DEV 1.3)</th><th>Exemplos de áreas de processo</th><th>Nível de maturidade</th></tr></thead>
+<tbody>
+<tr><td>Gerenciamento de Projetos</td><td>Planejamento do Projeto (PP), Monitoramento e Controle (PMC), Gestão de Acordos com Fornecedores (SAM), Gerenciamento de Requisitos (REQM)</td><td>2 (e outras no 3 e no 4)</td></tr>
+<tr><td>Suporte</td><td>Gerência de Configuração (CM), Medição e Análise (MA), Garantia da Qualidade de Processo e Produto (PPQA)</td><td>2 (e outras no 3 e no 5)</td></tr>
+<tr><td>Engenharia</td><td>Desenvolvimento de Requisitos (RD), Solução Técnica (TS), Integração do Produto (PI), Verificação (VER), Validação (VAL)</td><td>3</td></tr>
+<tr><td>Gerenciamento de Processos</td><td>Foco no Processo Organizacional (OPF), Definição do Processo (OPD), Treinamento (OT); desempenho e gestão de desempenho organizacional</td><td>3, 4 e 5</td></tr>
+</tbody>
+</table>
+<ul>
+<li>O CMMI-DEV 1.3 tem <strong>22 áreas de processo</strong>, agrupadas nessas <strong>quatro categorias</strong>.</li>
+<li>As <strong>7 áreas do nível 2</strong>: REQM, PP, PMC, SAM, MA, PPQA e CM. Truque: no nível 2 o foco é o <strong>projeto</strong>; a Engenharia inteira entra no nível 3.</li>
+<li>Cada área tem metas e práticas <strong>específicas</strong> (só dela) e <strong>genéricas</strong> (comuns a todas, que institucionalizam o processo).</li>
+<li>Na V2.0 e na 3.0, as áreas de processo viraram <strong>áreas de prática</strong>, agrupadas em capacidades.</li>
+</ul>
+
+<h3>Qualidade de código</h3>
+<ul>
+<li><strong>Revisão de código</strong> (code review): outra pessoa lê a mudança antes de integrar; no GitHub é o pull request, no GitLab o merge request.</li>
+<li><strong>Análise estática</strong>: ferramentas leem o código sem executá-lo e apontam erros, más práticas e vulnerabilidades. <strong>Linters</strong> (ESLint, PHP_CodeSniffer) cobram o padrão de codificação; o <strong>SonarQube</strong> mede bugs, vulnerabilidades, code smells, duplicação, cobertura e <strong>dívida técnica</strong>.</li>
+<li><strong>Cobertura de testes</strong>: percentual de linhas ou ramos executados pelos testes. Cobertura alta não garante testes bons, só mostra o que não foi testado.</li>
+<li><strong>Código limpo</strong>: nomes que revelam a intenção, funções pequenas que fazem uma coisa, sem duplicação (DRY), simplicidade (KISS).</li>
+</ul>
+
+<h3>Testes de desempenho</h3>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tipos de teste de desempenho pelo ISTQB. Carga: cargas crescentes e realistas esperadas. Estresse: picos de carga além do previsto, ou recursos reduzidos. Pico, spike: rajadas súbitas. Resistência, endurance: estabilidade ao longo do tempo. Escalabilidade e capacidade: quanto o sistema aguenta e cresce.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Testes de desempenho: quatro perguntas diferentes</text>
+<rect x="0" y="32" width="148" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
+<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Carga</text>
+<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">carga esperada</text>
+<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">e realista,</text>
+<text x="74" y="128" font-size="12" fill="#17202a" text-anchor="middle">crescente</text>
+<rect x="158" y="32" width="148" height="110" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="158" y="32" width="148" height="32" rx="8" fill="#b3261e"/>
+<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Estresse</text>
+<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">acima do</text>
+<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">limite: onde</text>
+<text x="231" y="128" font-size="12" fill="#17202a" text-anchor="middle">e como quebra</text>
+<rect x="315" y="32" width="148" height="110" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="315" y="32" width="148" height="32" rx="8" fill="#b5562b"/>
+<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Pico</text>
+<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">rajada súbita</text>
+<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">de acessos</text>
+<rect x="472" y="32" width="148" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="472" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
+<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Resistência</text>
+<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">carga longa:</text>
+<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">vazamento de</text>
+<text x="546" y="128" font-size="12" fill="#17202a" text-anchor="middle">memória</text>
+</svg>
+<ul>
+<li><strong>Carga</strong>: "the ability of a system to handle increasing levels of anticipated realistic loads". Exemplo: 500 usuários simultâneos no último dia do prazo.</li>
+<li><strong>Estresse</strong>: "the ability of a system or component to handle peak loads", além do previsto, ou com menos recursos. Quer saber onde o sistema quebra e se ele se recupera.</li>
+<li><strong>Pico</strong> (spike): "sudden bursts of peak loads". <strong>Resistência</strong> (endurance ou soak): "stability of the system over a time frame". <strong>Escalabilidade</strong>: atender requisitos futuros. <strong>Capacidade</strong>: "how many users and/or transactions a given system will support".</li>
+<li>Métricas: tempo de resposta, vazão (requisições por segundo), taxa de erro e uso de CPU e memória. Ferramentas: <strong>JMeter</strong>, Gatling, k6, Locust.</li>
+</ul>
+
+<h3>PHPUnit, Mocha e Unit.js</h3>
+<table>
+<thead><tr><th>Ferramenta</th><th>Linguagem e papel</th><th>Como se escreve</th></tr></thead>
+<tbody>
+<tr><td>PHPUnit</td><td>PHP; framework de testes da família xUnit</td><td>Classe que herda de TestCase; métodos públicos começando por test (ou com o atributo Test); asserções como assertSame e assertEquals</td></tr>
+<tr><td>Mocha</td><td>JavaScript (Node.js e navegador); framework e executor de testes</td><td>describe para agrupar, it para cada caso; ganchos before, after, beforeEach, afterEach; aceita qualquer biblioteca de asserção (Chai, assert)</td></tr>
+<tr><td>Unit.js</td><td>JavaScript; biblioteca de asserções</td><td>Roda dentro de um executor como Mocha ou Jasmine; estilos próprios e integra Assert, Must.js, Should.js e Sinon.js</td></tr>
+</tbody>
+</table>
+<pre><code>// PHPUnit
+final class CertidaoTest extends TestCase {
+    public function testEmiteComNumero(): void {
+        $this-&gt;assertSame('2026/0001', (new Certidao(1))-&gt;numero());
+    }
+}
+
+// Mocha com Unit.js
+describe('soma', function () {
+  it('soma dois números', function () {
+    test.number(soma(2, 3)).is(5);
+  });
+});</code></pre>
+<ul>
+<li>"Unit.js is an assertion library for Javascript, running on Node.js and the browser" e "works with any test runner and unit testing framework like Mocha, Jasmine".</li>
+<li>Diferença que cai: <strong>Mocha</strong> executa e organiza os testes; <strong>Unit.js</strong> faz as asserções. <strong>PHPUnit</strong> faz as duas coisas para PHP.</li>
+</ul>
+
+<h3>GitLab e pipeline de implantação</h3>
+<svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Pipeline de implantação. Commit dispara o pipeline. Build: compila e gera o artefato. Testes: unidade, integração, análise estática. Homologação: implanta em ambiente de teste. Produção: implanta, com aprovação manual se for entrega contínua ou automática se for implantação contínua.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do commit à produção: o pipeline</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="106" height="96" rx="8" fill="#455a64"/>
+<text x="53" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Commit</text>
+<text x="53" y="76" font-size="12" fill="#ffffff" text-anchor="middle">merge request</text>
+<text x="53" y="92" font-size="12" fill="#ffffff" text-anchor="middle">dispara</text>
+<line x1="108" y1="80" x2="124" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="128" y="32" width="106" height="96" rx="8" fill="#0b4f8f"/>
+<text x="182" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Build</text>
+<text x="182" y="76" font-size="12" fill="#ffffff" text-anchor="middle">compila, gera</text>
+<text x="182" y="92" font-size="12" fill="#ffffff" text-anchor="middle">artefato</text>
+<line x1="237" y1="80" x2="253" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="257" y="32" width="106" height="96" rx="8" fill="#2e7d32"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Testes</text>
+<text x="310" y="76" font-size="12" fill="#ffffff" text-anchor="middle">unidade,</text>
+<text x="310" y="92" font-size="12" fill="#ffffff" text-anchor="middle">integração,</text>
+<text x="310" y="108" font-size="12" fill="#ffffff" text-anchor="middle">análise</text>
+<line x1="365" y1="80" x2="381" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="385" y="32" width="106" height="96" rx="8" fill="#b5562b"/>
+<text x="438" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Homologação</text>
+<text x="438" y="76" font-size="12" fill="#ffffff" text-anchor="middle">ambiente de</text>
+<text x="438" y="92" font-size="12" fill="#ffffff" text-anchor="middle">teste</text>
+<line x1="494" y1="80" x2="510" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="514" y="32" width="106" height="96" rx="8" fill="#6a3d9a"/>
+<text x="567" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Produção</text>
+<text x="567" y="76" font-size="12" fill="#ffffff" text-anchor="middle">manual ou</text>
+<text x="567" y="92" font-size="12" fill="#ffffff" text-anchor="middle">automática</text>
+</svg>
+<ul>
+<li><strong>GitLab</strong> é uma plataforma DevOps completa: repositório Git, issues, wiki, <strong>merge requests</strong> (o equivalente ao pull request), registro de contêineres e <strong>GitLab CI/CD</strong>.</li>
+<li>O pipeline fica no arquivo <strong>.gitlab-ci.yml</strong>, na raiz do repositório: ele "defines the stages, jobs, and scripts that make up your CI/CD pipeline".</li>
+<li>"Pipelines are made up of stages and jobs"; "Stages define the order of execution"; "Jobs specify the tasks to be performed in each stage"; "Runners are the agents that run your jobs". Jobs do mesmo estágio rodam em paralelo.</li>
+<li>Estratégias de implantação: <strong>blue-green</strong> (dois ambientes iguais; troca-se o tráfego de um para o outro), <strong>canário</strong> (a versão nova vai primeiro para poucos usuários) e <strong>rollback</strong> (voltar à versão anterior se algo der errado).</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>ISO/IEC 15504 = SPICE; capacidade de 0 (incompleto) a 5 (otimização); substituída pela ISO/IEC 33001.</li>
+<li>CMMI-DEV 1.3: 22 áreas em 4 categorias; nível 2 tem 7 áreas e nenhuma de Engenharia.</li>
+<li>Carga: carga esperada; estresse: além do limite; resistência: muito tempo.</li>
+<li>Mocha executa; Unit.js faz asserções; PHPUnit é xUnit para PHP.</li>
+<li>GitLab CI: .gitlab-ci.yml, estágios em ordem, jobs em paralelo, runners executam.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Avaliação de processo: SPICE por capacidade, CMMI por áreas e níveis.</li>
+<li>Qualidade de código: revisão, análise estática, cobertura e código limpo.</li>
+<li>Desempenho se testa com carga, estresse, pico e resistência.</li>
+<li>Pipeline automatiza build, testes e implantação.</li>
+</ul>
+</div>
