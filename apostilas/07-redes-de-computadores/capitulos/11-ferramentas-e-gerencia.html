@@ -1,0 +1,252 @@
+<h2>Ferramentas de diagnóstico e gerência de redes</h2>
+
+<p>Primeiro, os comandos que mostram onde a rede quebrou. Depois, a gerência: acompanhar centenas de equipamentos sem visitar um por um.</p>
+
+<h3>Comandos de diagnóstico: Windows × Linux</h3>
+<table>
+<thead><tr><th>Tarefa</th><th>Windows</th><th>Linux</th></tr></thead>
+<tbody>
+<tr><td>testar se o destino responde</td><td><code>ping</code> (4 pedidos por padrão)</td><td><code>ping</code> (contínuo; <code>-c</code> limita)</td></tr>
+<tr><td>ver o caminho salto a salto</td><td><code>tracert</code> (ICMP Echo)</td><td><code>traceroute</code> (UDP por padrão)</td></tr>
+<tr><td>ver IP, máscara, gateway</td><td><code>ipconfig /all</code></td><td><code>ip addr</code> (antigo: <code>ifconfig</code>)</td></tr>
+<tr><td>conexões e portas abertas</td><td><code>netstat -ano</code></td><td><code>ss -tunap</code> (antigo: <code>netstat</code>)</td></tr>
+<tr><td>consultar o DNS</td><td><code>nslookup</code></td><td><code>dig</code> (também <code>nslookup</code>)</td></tr>
+<tr><td>cache ARP (IP → MAC)</td><td><code>arp -a</code></td><td><code>ip neigh</code></td></tr>
+<tr><td>tabela de rotas</td><td><code>route print</code> ou <code>netstat -r</code></td><td><code>ip route</code></td></tr>
+</tbody>
+</table>
+
+<h4>Windows: as opções que caem</h4>
+<table>
+<thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td><code>ipconfig /release</code> e <code>/renew</code></td><td>devolve o IP (DHCPRELEASE) e pede de novo</td></tr>
+<tr><td><code>ipconfig /flushdns</code></td><td>limpa o cache DNS local (<code>/displaydns</code> mostra)</td></tr>
+<tr><td><code>ping -t</code></td><td>pinga até Ctrl+C</td></tr>
+<tr><td><code>tracert /d</code></td><td>caminho sem converter IPs em nomes</td></tr>
+<tr><td><code>netstat -ano</code></td><td>conexões e portas em escuta, numérico, com PID</td></tr>
+</tbody>
+</table>
+<pre><code>C:\&gt; nslookup
+&gt; set type=MX
+&gt; exemplo.gov.br</code></pre>
+<ul>
+<li><code>ping -n 10</code> envia 10 pedidos; <code>-l 1000</code> muda o tamanho do dado (padrão 32 bytes).</li>
+<li><code>route add ... -p</code> grava a rota como <strong>persistente</strong>: ela volta depois de reiniciar.</li>
+<li><code>arp -s</code> cria entrada estática; <code>arp -d</code> apaga.</li>
+<li><code>pathping</code> une tracert e ping: mostra quanto cada roteador perde.</li>
+</ul>
+
+<h4>Linux: o pacote iproute2 e companhia</h4>
+<pre><code>$ ip addr show          # endereços das interfaces
+$ ip route              # tabela de rotas
+$ ip neigh              # cache ARP / vizinhos IPv6
+$ ss -tlnp              # TCP em escuta, numérico, PID
+$ dig -x 203.0.113.10   # consulta reversa (PTR)
+$ dig +trace exemplo.gov.br   # da raiz até a resposta
+$ traceroute -I 203.0.113.10  # sondas ICMP
+$ traceroute -T 203.0.113.10  # sondas TCP SYN</code></pre>
+<ul>
+<li>O manual do <code>netstat</code> no Linux o chama de "quase obsoleto": use <code>ss</code> e <code>ip route</code>.</li>
+<li><code>ss</code>: <code>-t</code> TCP, <code>-u</code> UDP, <code>-l</code> só em escuta, <code>-n</code> sem resolver nomes, <code>-p</code> mostra o processo, <code>-a</code> todos.</li>
+<li><code>traceroute</code>: sondas <strong>UDP</strong> a partir da porta 33434, 3 por salto, até 30 saltos; <code>*</code> = sem resposta. A lógica do TTL está no capítulo 8.</li>
+</ul>
+
+<h3>Captura de pacotes: tcpdump e Wireshark</h3>
+<ul>
+<li><strong>tcpdump</strong>: <code>-i</code> interface, <code>-n</code> sem nomes, <code>-c</code> para após N pacotes, <code>-w</code> grava arquivo, <code>-r</code> lê arquivo, <code>-A</code> conteúdo em ASCII.</li>
+<li><strong>Wireshark</strong> (gráfico) tem dois tipos de filtro, com sintaxes diferentes.</li>
+</ul>
+<table>
+<thead><tr><th>Filtro</th><th>Quando age</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>de captura (linguagem libpcap, a mesma do tcpdump)</td><td>antes: só grava o que casa</td><td><code>tcp port 23 and host 10.0.0.5</code></td></tr>
+<tr><td>de exibição (linguagem do Wireshark)</td><td>depois: escolhe o que aparece na tela</td><td><code>ip.addr==192.168.0.1</code> ou <code>tcp.port in {80, 443}</code></td></tr>
+</tbody>
+</table>
+<pre><code>$ sudo tcpdump -i eth0 -n -c 100 -w dns.pcap udp port 53</code></pre>
+
+<h3>SNMP: gerência de equipamentos</h3>
+<p>O SNMP tem dois papéis. O <strong>gerente</strong> (estação de gerência, NMS) pergunta e configura. O <strong>agente</strong> roda no equipamento (switch, roteador, impressora) e responde. Os dados do agente ficam na <strong>MIB</strong>, uma coleção de objetos gerenciados.</p>
+
+<svg viewBox="0 0 620 190" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>SNMP: o gerente envia Get, GetNext, GetBulk e Set para a porta UDP 161 do agente, que responde com Response. O agente envia Trap ou Inform para a porta UDP 162 do gerente. O agente guarda os objetos na MIB.</title>
+<defs><marker id="s11a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="20" width="170" height="155" rx="8" fill="#0b4f8f"/>
+<text x="95" y="90" font-size="15" fill="#ffffff" text-anchor="middle">Gerente</text>
+<text x="95" y="112" font-size="13" fill="#ffffff" text-anchor="middle">(estação NMS)</text>
+<rect x="440" y="20" width="170" height="155" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="525" y="60" font-size="15" fill="#2e7d32" text-anchor="middle">Agente</text>
+<text x="525" y="80" font-size="12" fill="#2e7d32" text-anchor="middle">(switch, roteador)</text>
+<ellipse cx="525" cy="130" rx="45" ry="20" fill="#2e7d32"/>
+<text x="525" y="135" font-size="13" fill="#ffffff" text-anchor="middle">MIB</text>
+<line x1="180" y1="45" x2="436" y2="45" stroke="#0b4f8f" stroke-width="2" marker-end="url(#s11a)"/>
+<text x="310" y="37" font-size="12" fill="#0b4f8f" text-anchor="middle">Get, GetNext, GetBulk, Set</text>
+<text x="310" y="62" font-size="12" fill="#0b4f8f" text-anchor="middle">para a porta UDP 161 do agente</text>
+<line x1="440" y1="95" x2="184" y2="95" stroke="#4a5868" stroke-width="2" marker-end="url(#s11a)"/>
+<text x="310" y="88" font-size="12" fill="#4a5868" text-anchor="middle">Response</text>
+<line x1="440" y1="145" x2="184" y2="145" stroke="#b5562b" stroke-width="2" marker-end="url(#s11a)"/>
+<text x="310" y="137" font-size="12" fill="#b5562b" text-anchor="middle">Trap ou Inform (aviso do agente)</text>
+<text x="310" y="162" font-size="12" fill="#b5562b" text-anchor="middle">para a porta UDP 162 do gerente</text>
+</svg>
+
+<h4>OID: o endereço de cada objeto</h4>
+<p>Cada objeto da MIB tem um <strong>OID</strong> (identificador de objeto): uma sequência de números que desce por uma árvore. Os objetos de internet começam em <code>1.3.6.1</code>.</p>
+
+<svg viewBox="0 0 620 260" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Árvore de OIDs. iso(1), org(3), dod(6) e internet(1) formam o prefixo 1.3.6.1. Abaixo de internet: mgmt(2), mib-2(1), system(1) e sysDescr(1), formando 1.3.6.1.2.1.1.1, a descrição do equipamento. Também abaixo de internet: private(4) e enterprises(1), formando 1.3.6.1.4.1, onde cada fabricante tem seu ramo.</title>
+<defs><marker id="s11b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="15" width="110" height="34" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="65" y="37" font-size="13" fill="#0b4f8f" text-anchor="middle">iso (1)</text>
+<rect x="155" y="15" width="110" height="34" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="210" y="37" font-size="13" fill="#0b4f8f" text-anchor="middle">org (3)</text>
+<rect x="300" y="15" width="110" height="34" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="355" y="37" font-size="13" fill="#0b4f8f" text-anchor="middle">dod (6)</text>
+<rect x="445" y="15" width="110" height="34" rx="5" fill="#0b4f8f"/>
+<text x="500" y="37" font-size="13" fill="#ffffff" text-anchor="middle">internet (1)</text>
+<line x1="120" y1="32" x2="151" y2="32" stroke="#4a5868" stroke-width="2" marker-end="url(#s11b)"/>
+<line x1="265" y1="32" x2="296" y2="32" stroke="#4a5868" stroke-width="2" marker-end="url(#s11b)"/>
+<line x1="410" y1="32" x2="441" y2="32" stroke="#4a5868" stroke-width="2" marker-end="url(#s11b)"/>
+<rect x="445" y="85" width="110" height="34" rx="5" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="500" y="107" font-size="13" fill="#2e7d32" text-anchor="middle">mgmt (2)</text>
+<rect x="300" y="85" width="110" height="34" rx="5" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="355" y="107" font-size="13" fill="#2e7d32" text-anchor="middle">mib-2 (1)</text>
+<rect x="155" y="85" width="110" height="34" rx="5" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="210" y="107" font-size="13" fill="#2e7d32" text-anchor="middle">system (1)</text>
+<rect x="10" y="85" width="110" height="34" rx="5" fill="#2e7d32"/>
+<text x="65" y="107" font-size="13" fill="#ffffff" text-anchor="middle">sysDescr (1)</text>
+<line x1="500" y1="49" x2="500" y2="81" stroke="#4a5868" stroke-width="2" marker-end="url(#s11b)"/>
+<line x1="445" y1="102" x2="414" y2="102" stroke="#4a5868" stroke-width="2" marker-end="url(#s11b)"/>
+<line x1="300" y1="102" x2="269" y2="102" stroke="#4a5868" stroke-width="2" marker-end="url(#s11b)"/>
+<line x1="155" y1="102" x2="124" y2="102" stroke="#4a5868" stroke-width="2" marker-end="url(#s11b)"/>
+<rect x="445" y="155" width="110" height="34" rx="5" fill="#fdecd9" stroke="#b5562b"/>
+<text x="500" y="177" font-size="13" fill="#b5562b" text-anchor="middle">private (4)</text>
+<rect x="300" y="155" width="110" height="34" rx="5" fill="#b5562b"/>
+<text x="355" y="177" font-size="12" fill="#ffffff" text-anchor="middle">enterprises (1)</text>
+<path d="M555,32 L598,32 L598,172 L559,172" fill="none" stroke="#4a5868" stroke-width="2" marker-end="url(#s11b)"/>
+<line x1="445" y1="172" x2="414" y2="172" stroke="#4a5868" stroke-width="2" marker-end="url(#s11b)"/>
+<text x="10" y="222" font-size="13" fill="#2e7d32">sysDescr = 1.3.6.1.2.1.1.1 (descrição do equipamento)</text>
+<text x="10" y="246" font-size="13" fill="#b5562b">enterprises = 1.3.6.1.4.1 (cada fabricante tem seu ramo)</text>
+</svg>
+
+<h4>Operações e versões</h4>
+<table>
+<thead><tr><th>Operação</th><th>O que faz</th><th>Versão</th></tr></thead>
+<tbody>
+<tr><td>Get</td><td>lê o valor de um OID</td><td>desde v1</td></tr>
+<tr><td>GetNext</td><td>lê o próximo OID da árvore (base do "walk")</td><td>desde v1</td></tr>
+<tr><td>Set</td><td>altera um valor no agente</td><td>desde v1</td></tr>
+<tr><td>Trap</td><td>aviso espontâneo do agente, sem confirmação</td><td>desde v1</td></tr>
+<tr><td>GetBulk</td><td>lê tabelas grandes de uma vez</td><td>v2c e v3</td></tr>
+<tr><td>Inform</td><td>aviso <strong>com</strong> confirmação (o receptor responde)</td><td>v2c e v3</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>v1</strong> e <strong>v2c</strong>: o "controle" é a <strong>comunidade</strong>, uma sequência de caracteres que vai aberta na rede.</li>
+<li><strong>v3</strong>: modelo de segurança por usuário (USM) com <strong>autenticação</strong> (integridade e origem) e <strong>privacidade</strong> (cifra).</li>
+<li>Níveis da v3: <code>noAuthNoPriv</code>, <code>authNoPriv</code> e <code>authPriv</code>. Não existe cifra sem autenticação.</li>
+</ul>
+
+<h3>Syslog: registro centralizado de eventos</h3>
+<p>Equipamentos mandam logs a um servidor central. Formato: RFC 5424. Porta UDP <strong>514</strong> (TLS: 6514). Cada mensagem tem <strong>facilidade</strong> (quem gerou: kernel, autenticação, local0 a local7) e <strong>severidade</strong>.</p>
+<table>
+<thead><tr><th>Código</th><th>Severidade</th><th>Sentido</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Emergency</td><td>sistema inutilizável</td></tr>
+<tr><td>1</td><td>Alert</td><td>agir imediatamente</td></tr>
+<tr><td>2</td><td>Critical</td><td>condição crítica</td></tr>
+<tr><td>3</td><td>Error</td><td>erro</td></tr>
+<tr><td>4</td><td>Warning</td><td>aviso</td></tr>
+<tr><td>5</td><td>Notice</td><td>normal, mas importante</td></tr>
+<tr><td>6</td><td>Informational</td><td>informativo</td></tr>
+<tr><td>7</td><td>Debug</td><td>depuração</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>A prioridade (PRI) vai no início da mensagem: PRI = facilidade × 8 + severidade.</p>
+<ol>
+<li>Facilidade local0 (16) com severidade Error (3): 16 × 8 + 3 = <strong>131</strong>.</li>
+<li>Caminho inverso, PRI 165: 165 ÷ 8 = 20, resto 5. Facilidade 20 (local4), severidade 5 (<strong>Notice</strong>).</li>
+<li>Quanto <strong>menor</strong> o código de severidade, mais grave.</li>
+</ol>
+</div>
+
+<h3>NetFlow e IPFIX (de passagem)</h3>
+<p>O roteador resume o tráfego em <strong>fluxos</strong>: pacotes com propriedades em comum (IPs, portas, protocolo) num intervalo. O padrão IETF <strong>IPFIX</strong> (RFC 7011) veio do NetFlow v9 e usa a versão 10. Mostra quem fala com quem, e quanto.</p>
+
+<h3>FCAPS: as cinco áreas da gerência</h3>
+<table>
+<thead><tr><th>Área</th><th>Pergunta</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>F: falhas</td><td>o que quebrou?</td><td>trap de link caído, alarme</td></tr>
+<tr><td>C: configuração</td><td>como está montado?</td><td>inventário, backup das configurações</td></tr>
+<tr><td>A: contabilização</td><td>quem usou quanto?</td><td>cota, cobrança por setor</td></tr>
+<tr><td>P: desempenho</td><td>está rápido?</td><td>uso de banda, atraso, perda</td></tr>
+<tr><td>S: segurança</td><td>quem pode o quê?</td><td>controle de acesso, logs de autenticação</td></tr>
+</tbody>
+</table>
+
+<h3>QoS: IntServ × DiffServ</h3>
+<ul>
+<li><strong>IntServ</strong>: reserva recursos <strong>por fluxo</strong>, fim a fim, com o protocolo <strong>RSVP</strong>. Cada roteador guarda estado de cada fluxo, por isso escala mal.</li>
+<li><strong>DiffServ</strong>: marca cada pacote com uma classe. Os roteadores tratam por classe, não por fluxo. É o que se usa na prática.</li>
+<li>A marca fica no campo <strong>DS</strong> (antigo TOS do IPv4 e Traffic Class do IPv6). Seis bits formam o <strong>DSCP</strong>, que escolhe o tratamento em cada salto (PHB).</li>
+</ul>
+
+<svg viewBox="0 0 620 245" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Campo DS de 8 bits. Os 6 primeiros bits são o DSCP, com 64 valores possíveis; os 2 últimos ficam fora do DSCP. Exemplo preenchido: EF, 101110, igual a 46, para voz: baixa perda, atraso e jitter. Outros valores: AF41 100010 = 34; AF11 001010 = 10; CS5 101000 = 40; padrão, melhor esforço, 000000 = 0.</title>
+<rect x="70" y="40" width="60" height="40" fill="#6a3d9a" stroke="#ffffff"/>
+<rect x="130" y="40" width="60" height="40" fill="#6a3d9a" stroke="#ffffff"/>
+<rect x="190" y="40" width="60" height="40" fill="#6a3d9a" stroke="#ffffff"/>
+<rect x="250" y="40" width="60" height="40" fill="#6a3d9a" stroke="#ffffff"/>
+<rect x="310" y="40" width="60" height="40" fill="#6a3d9a" stroke="#ffffff"/>
+<rect x="370" y="40" width="60" height="40" fill="#6a3d9a" stroke="#ffffff"/>
+<rect x="430" y="40" width="60" height="40" fill="#4a5868" stroke="#ffffff"/>
+<rect x="490" y="40" width="60" height="40" fill="#4a5868" stroke="#ffffff"/>
+<text x="100" y="66" font-size="15" fill="#ffffff" text-anchor="middle">1</text>
+<text x="160" y="66" font-size="15" fill="#ffffff" text-anchor="middle">0</text>
+<text x="220" y="66" font-size="15" fill="#ffffff" text-anchor="middle">1</text>
+<text x="280" y="66" font-size="15" fill="#ffffff" text-anchor="middle">1</text>
+<text x="340" y="66" font-size="15" fill="#ffffff" text-anchor="middle">1</text>
+<text x="400" y="66" font-size="15" fill="#ffffff" text-anchor="middle">0</text>
+<text x="460" y="66" font-size="15" fill="#ffffff" text-anchor="middle">x</text>
+<text x="520" y="66" font-size="15" fill="#ffffff" text-anchor="middle">x</text>
+<text x="250" y="28" font-size="13" fill="#6a3d9a" text-anchor="middle">DSCP: 6 bits (64 valores)</text>
+<text x="490" y="28" font-size="13" fill="#4a5868" text-anchor="middle">fora do DSCP</text>
+<text x="310" y="104" font-size="13" fill="#6a3d9a" text-anchor="middle">EF = 101110 = 46: voz (baixa perda, atraso e jitter)</text>
+<rect x="70" y="122" width="480" height="112" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="90" y="146" font-size="13" fill="#17202a">AF41 = 100010 = 34 (classe 4, descarte baixo)</text>
+<text x="90" y="168" font-size="13" fill="#17202a">AF11 = 001010 = 10 (classe 1, descarte baixo)</text>
+<text x="90" y="190" font-size="13" fill="#17202a">CS5 = 101000 = 40 (seletor de classe: xxx000)</text>
+<text x="90" y="212" font-size="13" fill="#17202a">Padrão (melhor esforço) = 000000 = 0</text>
+</svg>
+
+<ul>
+<li><strong>AF</strong> (Assured Forwarding): 4 classes × 3 níveis de descarte. AF<em>xy</em>: x é a classe, y o descarte (1 baixo, 3 alto).</li>
+<li><strong>VoIP e SIP</strong> (de passagem): o SIP (RFC 3261) é a <strong>sinalização</strong> que cria, altera e encerra a chamada, na porta 5060 (5061 com TLS). A voz em si viaja por outro caminho, fora do SIP. Voz sofre com atraso e jitter: por isso recebe EF.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>tracert do Windows usa ICMP Echo; traceroute do Linux usa UDP por padrão (<code>-I</code> muda para ICMP).</li>
+<li>ping do Windows para em 4 pedidos; o do Linux segue até Ctrl+C se não houver <code>-c</code>.</li>
+<li>Agente escuta na 161; traps e informs chegam ao gerente na 162. Ambos UDP.</li>
+<li>Trap não tem confirmação; Inform tem. GetBulk e Inform não existem no SNMPv1.</li>
+<li>SNMPv2c não trouxe segurança nova: continua com comunidade. Segurança forte só no v3.</li>
+<li>Syslog: 0 é Emergency (mais grave) e 7 é Debug. PRI = facilidade × 8 + severidade.</li>
+<li>DiffServ marca por classe (DSCP de 6 bits); IntServ reserva por fluxo com RSVP.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Windows: ipconfig, tracert, pathping, netstat, nslookup, arp, route. Linux: ip, ss, traceroute, dig.</li>
+<li>tcpdump e Wireshark capturam pacotes; filtros de captura usam a linguagem libpcap.</li>
+<li>SNMP: gerente pergunta, agente responde; dados na MIB, cada objeto com um OID (internet = 1.3.6.1).</li>
+<li>Operações: Get, GetNext, Set, Trap (v1); GetBulk e Inform (v2c/v3).</li>
+<li>SNMPv3 (USM): noAuthNoPriv, authNoPriv, authPriv.</li>
+<li>Syslog (RFC 5424): severidades 0 a 7; UDP 514.</li>
+<li>FCAPS: falhas, configuração, contabilização, desempenho, segurança.</li>
+<li>QoS: DiffServ (DSCP, EF = 46, AF) × IntServ (RSVP, estado por fluxo).</li>
+</ul>
+</div>
