@@ -1,0 +1,236 @@
+<h2>Orientação a objetos, SOLID e padrões de projeto</h2>
+
+<p>A orientação a objetos (OO) organiza o programa em objetos que juntam dados e comportamento. Veja os conceitos, SOLID, GRASP, os padrões do GoF e a refatoração. Exemplos em Java.</p>
+
+<h3>Conceitos básicos</h3>
+<table>
+<thead><tr><th>Conceito</th><th>Ideia</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Classe</td><td>molde que define atributos e métodos</td><td><code>Servidor</code></td></tr>
+<tr><td>Objeto</td><td>instância concreta de uma classe, criada com <code>new</code></td><td>a servidora Ana, matrícula 123</td></tr>
+<tr><td>Abstração</td><td>representar só o que importa para o problema</td><td>a folha não guarda a cor dos olhos</td></tr>
+<tr><td>Encapsulamento</td><td>esconder o estado interno; o acesso passa pelos métodos</td><td>atributo <code>private</code> e método <code>reajustar()</code></td></tr>
+<tr><td>Herança</td><td>a subclasse recebe o que a superclasse tem e pode especializar</td><td><code>Professor extends Servidor</code></td></tr>
+<tr><td>Polimorfismo</td><td>a mesma chamada tem comportamentos diferentes conforme o objeto</td><td><code>salario()</code> de cada cargo</td></tr>
+</tbody>
+</table>
+
+<h3>Sobrecarga × sobrescrita</h3>
+<ul>
+<li><strong>Sobrecarga</strong> (overloading): métodos com o <strong>mesmo nome</strong> e <strong>listas de parâmetros diferentes</strong>, em geral na mesma classe. O compilador escolhe qual chamar pelos argumentos. Só mudar o tipo de retorno não basta.</li>
+<li><strong>Sobrescrita</strong> (overriding): a subclasse redefine um método herdado com a <strong>mesma assinatura</strong>. Quem decide qual versão roda é o <strong>objeto real</strong>, em tempo de execução.</li>
+<li><code>@Override</code> pede ao compilador que confira se o método de fato sobrescreve algo.</li>
+</ul>
+<pre><code>class Servidor {
+    double salario(double base) {
+        return base;
+    }
+    double salario(double base, double gratif) {
+        return base + gratif;  // sobrecarga
+    }
+}
+
+class Professor extends Servidor {
+    @Override
+    double salario(double base) {
+        return base * 1.10;    // sobrescrita
+    }
+}
+
+public class Folha {
+    public static void main(String[] args) {
+        Servidor s = new Professor();
+        System.out.println(s.salario(1000));
+        System.out.println(s.salario(1000, 200));
+    }
+}</code></pre>
+<p>Saída: <code>1100.0</code> e <code>1200.0</code>. O objeto é um <code>Professor</code>, então roda a versão sobrescrita (+10%). A versão com dois parâmetros não foi sobrescrita: roda a da superclasse.</p>
+
+<h3>Classe abstrata × interface (Java)</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Classe abstrata</th><th>Interface</th></tr></thead>
+<tbody>
+<tr><td>Pode ser instanciada?</td><td>não</td><td>não</td></tr>
+<tr><td>Atributos</td><td>pode ter atributos de instância (estado), além de static e final</td><td>só constantes (public static final)</td></tr>
+<tr><td>Métodos</td><td>abstratos e concretos, com qualquer visibilidade</td><td>abstratos; desde o Java 8, também default e static</td></tr>
+<tr><td>Quantas por classe</td><td><code>extends</code> de uma só</td><td><code>implements</code> de várias</td></tr>
+</tbody>
+</table>
+
+<h3>Acoplamento, coesão e GRASP</h3>
+<ul>
+<li><strong>Acoplamento</strong>: quanto uma classe depende de outras. Queremos <strong>baixo</strong>: mudar uma não derruba as outras.</li>
+<li><strong>Coesão</strong>: quanto as responsabilidades de uma classe são ligadas e focadas. Queremos <strong>alta</strong>.</li>
+<li><strong>GRASP</strong> (Craig Larman) são padrões para decidir "quem faz o quê". Os mais cobrados:
+<ul>
+<li><strong>Especialista na informação</strong>: dê a tarefa à classe que tem os dados para cumpri-la.</li>
+<li><strong>Criador</strong>: B cria A quando B contém, agrega ou usa A de perto.</li>
+<li><strong>Controlador</strong>: uma classe recebe os eventos do sistema vindos da interface.</li>
+<li><strong>Baixo acoplamento</strong> e <strong>alta coesão</strong>.</li>
+</ul></li>
+</ul>
+
+<h3>Princípios SOLID</h3>
+<p>Cinco princípios de projeto de classes reunidos por Robert C. Martin (siglas em inglês).</p>
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os cinco princípios SOLID em faixas coloridas: S, responsabilidade única, uma classe tem um só motivo para mudar; O, aberto-fechado, aberto para extensão e fechado para modificação; L, substituição de Liskov, a subclasse pode ocupar o lugar da superclasse sem quebrar nada; I, segregação de interfaces, várias interfaces pequenas em vez de uma gorda; D, inversão de dependência, depender de abstrações e não de classes concretas</title>
+<rect x="10" y="8" width="54" height="50" rx="6" fill="#0b4f8f"/>
+<text x="37" y="41" font-size="15" fill="#ffffff" text-anchor="middle">S</text>
+<text x="78" y="29" font-size="14" fill="#0b4f8f">Responsabilidade única (SRP)</text>
+<text x="78" y="49" font-size="13" fill="#17202a">uma classe tem um só motivo para mudar</text>
+<rect x="10" y="66" width="54" height="50" rx="6" fill="#2e7d32"/>
+<text x="37" y="99" font-size="15" fill="#ffffff" text-anchor="middle">O</text>
+<text x="78" y="87" font-size="14" fill="#2e7d32">Aberto-fechado (OCP)</text>
+<text x="78" y="107" font-size="13" fill="#17202a">aberto para extensão, fechado para modificação</text>
+<rect x="10" y="124" width="54" height="50" rx="6" fill="#b5562b"/>
+<text x="37" y="157" font-size="15" fill="#ffffff" text-anchor="middle">L</text>
+<text x="78" y="145" font-size="14" fill="#b5562b">Substituição de Liskov (LSP)</text>
+<text x="78" y="165" font-size="13" fill="#17202a">a subclasse ocupa o lugar da superclasse sem quebrar nada</text>
+<rect x="10" y="182" width="54" height="50" rx="6" fill="#6a3d9a"/>
+<text x="37" y="215" font-size="15" fill="#ffffff" text-anchor="middle">I</text>
+<text x="78" y="203" font-size="14" fill="#6a3d9a">Segregação de interfaces (ISP)</text>
+<text x="78" y="223" font-size="13" fill="#17202a">várias interfaces pequenas em vez de uma "gorda"</text>
+<rect x="10" y="240" width="54" height="50" rx="6" fill="#4a5868"/>
+<text x="37" y="273" font-size="15" fill="#ffffff" text-anchor="middle">D</text>
+<text x="78" y="261" font-size="14" fill="#4a5868">Inversão de dependência (DIP)</text>
+<text x="78" y="281" font-size="13" fill="#17202a">dependa de abstrações (interfaces), não de classes concretas</text>
+</svg>
+<div class="exemplo">
+<p>Quebra clássica do LSP: <code>Quadrado extends Retangulo</code>. Quem muda só a largura de um retângulo espera a mesma altura; no quadrado ela muda junto.</p>
+</div>
+
+<h3>Padrões de projeto do GoF</h3>
+<p>Padrão de projeto é uma solução testada para um problema que se repete. O livro do GoF (Gamma, Helm, Johnson e Vlissides) traz <strong>23 padrões</strong> em três grupos.</p>
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os 23 padrões do GoF em três colunas. Criacionais, que tratam da criação de objetos: Singleton, Factory Method, Abstract Factory, Builder e Prototype. Estruturais, que tratam de como montar classes e objetos: Adapter, Bridge, Composite, Decorator, Facade, Flyweight e Proxy. Comportamentais, que tratam da comunicação e da divisão de responsabilidades: Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method e Visitor</title>
+<rect x="10" y="8" width="190" height="34" rx="6" fill="#0b4f8f"/>
+<text x="105" y="30" font-size="14" fill="#ffffff" text-anchor="middle">Criacionais (criar)</text>
+<rect x="10" y="46" width="190" height="244" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="22" y="70" font-size="13" fill="#17202a"><tspan x="22">Singleton</tspan><tspan x="22" dy="22">Factory Method</tspan><tspan x="22" dy="22">Abstract Factory</tspan><tspan x="22" dy="22">Builder</tspan><tspan x="22" dy="22">Prototype</tspan></text>
+<rect x="215" y="8" width="190" height="34" rx="6" fill="#2e7d32"/>
+<text x="310" y="30" font-size="14" fill="#ffffff" text-anchor="middle">Estruturais (montar)</text>
+<rect x="215" y="46" width="190" height="244" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="227" y="70" font-size="13" fill="#17202a"><tspan x="227">Adapter</tspan><tspan x="227" dy="22">Bridge</tspan><tspan x="227" dy="22">Composite</tspan><tspan x="227" dy="22">Decorator</tspan><tspan x="227" dy="22">Facade</tspan><tspan x="227" dy="22">Flyweight</tspan><tspan x="227" dy="22">Proxy</tspan></text>
+<rect x="420" y="8" width="190" height="34" rx="6" fill="#b5562b"/>
+<text x="515" y="30" font-size="14" fill="#ffffff" text-anchor="middle">Comportamentais</text>
+<rect x="420" y="46" width="190" height="244" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="430" y="68" font-size="12" fill="#17202a"><tspan x="430">Chain of Responsibility</tspan><tspan x="430" dy="20">Command</tspan><tspan x="430" dy="20">Interpreter</tspan><tspan x="430" dy="20">Iterator</tspan><tspan x="430" dy="20">Mediator</tspan><tspan x="430" dy="20">Memento</tspan><tspan x="430" dy="20">Observer</tspan><tspan x="430" dy="20">State</tspan><tspan x="430" dy="20">Strategy</tspan><tspan x="430" dy="20">Template Method</tspan><tspan x="430" dy="20">Visitor</tspan></text>
+</svg>
+
+<table>
+<thead><tr><th>Padrão</th><th>Para que serve</th></tr></thead>
+<tbody>
+<tr><td>Singleton</td><td>garante uma única instância, com acesso global</td></tr>
+<tr><td>Factory Method</td><td>a superclasse define o método que cria; a subclasse escolhe o tipo</td></tr>
+<tr><td>Abstract Factory</td><td>cria famílias de objetos relacionados sem citar as classes concretas</td></tr>
+<tr><td>Builder</td><td>monta um objeto complexo passo a passo</td></tr>
+<tr><td>Adapter</td><td>faz interfaces incompatíveis conversarem (o "adaptador de tomada")</td></tr>
+<tr><td>Facade</td><td>dá uma porta de entrada simples para um subsistema complicado</td></tr>
+<tr><td>Decorator</td><td>acrescenta comportamento a um objeto, envolvendo-o, sem criar subclasse</td></tr>
+<tr><td>Composite</td><td>monta árvores (parte-todo) e trata folha e grupo do mesmo jeito</td></tr>
+<tr><td>Proxy</td><td>um substituto controla o acesso ao objeto real (cache, permissão, carga tardia)</td></tr>
+<tr><td>Observer</td><td>quando um objeto muda, avisa todos os inscritos</td></tr>
+<tr><td>Strategy</td><td>família de algoritmos trocáveis, cada um na sua classe</td></tr>
+<tr><td>Template Method</td><td>a superclasse fixa o esqueleto; subclasses preenchem os passos</td></tr>
+<tr><td>Command</td><td>transforma um pedido em objeto (fila, desfazer, registro)</td></tr>
+<tr><td>State</td><td>o objeto muda de comportamento quando muda de estado</td></tr>
+</tbody>
+</table>
+
+<h4>Strategy na prática</h4>
+<p>O IPTU pode ter desconto de cota única ou nenhum. Cada regra é uma classe que implementa <code>Desconto</code>. Regra nova entra sem mexer em <code>Iptu</code> (aberto-fechado), que depende só da interface (inversão de dependência).</p>
+<svg viewBox="0 0 620 240" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Diagrama de classes UML do padrão Strategy: a classe Iptu tem o atributo privado desconto do tipo Desconto e a operação pública total; uma associação com seta aberta vai de Iptu à interface Desconto, que tem a operação aplicar; as classes SemDesconto e CotaUnica realizam a interface, ligadas a ela por linhas tracejadas que terminam em um triângulo vazio</title>
+<defs><marker id="c7seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><polyline points="0,0 10,5 0,10" fill="none" stroke="#17202a" stroke-width="1.5"/></marker></defs>
+<rect x="15" y="30" width="200" height="90" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="115" y="52" font-size="14" fill="#0b4f8f" text-anchor="middle">Iptu</text>
+<line x1="15" y1="62" x2="215" y2="62" stroke="#0b4f8f"/>
+<text x="25" y="83" font-size="13" fill="#17202a">- desconto: Desconto</text>
+<line x1="15" y1="92" x2="215" y2="92" stroke="#0b4f8f"/>
+<text x="25" y="111" font-size="13" fill="#17202a">+ total(valor): double</text>
+<line x1="215" y1="75" x2="345" y2="75" stroke="#17202a" stroke-width="1.5" marker-end="url(#c7seta)"/>
+<text x="280" y="67" font-size="12" fill="#4a5868" text-anchor="middle">usa</text>
+<rect x="345" y="20" width="220" height="100" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="455" y="40" font-size="12" fill="#6a3d9a" text-anchor="middle">«interface»</text>
+<text x="455" y="58" font-size="14" fill="#6a3d9a" text-anchor="middle">Desconto</text>
+<line x1="345" y1="68" x2="565" y2="68" stroke="#6a3d9a"/>
+<text x="355" y="98" font-size="13" fill="#17202a">+ aplicar(valor): double</text>
+<polygon points="455,120 446,136 464,136" fill="#ffffff" stroke="#17202a" stroke-width="1.5"/>
+<line x1="455" y1="136" x2="455" y2="155" stroke="#17202a" stroke-width="1.5" stroke-dasharray="6,4"/>
+<line x1="345" y1="155" x2="535" y2="155" stroke="#17202a" stroke-width="1.5" stroke-dasharray="6,4"/>
+<line x1="345" y1="155" x2="345" y2="180" stroke="#17202a" stroke-width="1.5" stroke-dasharray="6,4"/>
+<line x1="535" y1="155" x2="535" y2="180" stroke="#17202a" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="270" y="180" width="150" height="50" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="345" y="201" font-size="14" fill="#2e7d32" text-anchor="middle">SemDesconto</text>
+<text x="345" y="220" font-size="12" fill="#17202a" text-anchor="middle">+ aplicar(v)</text>
+<rect x="460" y="180" width="150" height="50" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="535" y="201" font-size="14" fill="#2e7d32" text-anchor="middle">CotaUnica</text>
+<text x="535" y="220" font-size="12" fill="#17202a" text-anchor="middle">+ aplicar(v)</text>
+</svg>
+<pre><code>interface Desconto {
+    double aplicar(double valor);
+}
+
+class SemDesconto implements Desconto {
+    public double aplicar(double v) { return v; }
+}
+
+class CotaUnica implements Desconto {
+    public double aplicar(double v) { return v * 0.9; }
+}
+
+class Iptu {
+    private final Desconto desconto; // a interface
+    Iptu(Desconto d) { this.desconto = d; }
+    double total(double valor) {
+        return desconto.aplicar(valor);
+    }
+}
+
+public class Carne {
+    public static void main(String[] args) {
+        Iptu a = new Iptu(new SemDesconto());
+        Iptu b = new Iptu(new CotaUnica());
+        System.out.println(a.total(800));
+        System.out.println(b.total(800));
+    }
+}</code></pre>
+<p>Saída: <code>800.0</code> e <code>720.0</code>. Na figura, tracejado com triângulo vazio é realização (<code>implements</code>).</p>
+
+<h3>Code smells e refatoração</h3>
+<ul>
+<li><strong>Refatoração</strong>: mudar a estrutura interna do código para ficar mais fácil de entender e de alterar, <strong>sem mudar o comportamento observável</strong>. É feita em passos pequenos, com os testes rodando a cada passo.</li>
+<li><strong>Code smell</strong> ("mau cheiro"): sinal que costuma indicar um problema mais fundo. Não é bug.</li>
+</ul>
+<table>
+<thead><tr><th>Mau cheiro</th><th>Sinal</th><th>Refatoração típica</th></tr></thead>
+<tbody>
+<tr><td>Método longo</td><td>método enorme, faz várias coisas</td><td>Extrair Método</td></tr>
+<tr><td>Classe de dados</td><td>só atributos e get/set, sem comportamento</td><td>Mover Método para ela</td></tr>
+<tr><td>Inveja de recursos</td><td>método usa mais dados de outra classe que da sua</td><td>Mover Método</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>Sobrecarga muda a lista de parâmetros e é resolvida na compilação; sobrescrita mantém a assinatura e é resolvida pelo objeto real, na execução.</li>
+<li>Mudar só o tipo de retorno não cria sobrecarga válida em Java: dá erro de compilação.</li>
+<li>Uma classe Java estende uma só classe e implementa quantas interfaces quiser.</li>
+<li>O "D" do SOLID é inversão de dependência; não confunda com injeção de dependência, que é uma técnica para aplicá-la.</li>
+<li>Adapter converte uma interface em outra; Facade simplifica um subsistema; Decorator acrescenta comportamento; Proxy controla o acesso.</li>
+<li>Refatorar não muda o que o sistema faz; se mudou o comportamento, não foi refatoração.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Pilares da OO: abstração, encapsulamento, herança e polimorfismo.</li>
+<li>Sobrecarga: mesmo nome, parâmetros diferentes. Sobrescrita: mesma assinatura na subclasse.</li>
+<li>Interface é contrato; classe abstrata divide código entre classes parentes.</li>
+<li>Bom projeto: baixo acoplamento e alta coesão.</li>
+<li>SOLID: responsabilidade única, aberto-fechado, Liskov, segregação de interfaces, inversão de dependência.</li>
+<li>GRASP mais cobrados: especialista, criador, controlador, baixo acoplamento, alta coesão.</li>
+<li>GoF: 23 padrões; criacionais (5), estruturais (7) e comportamentais (11).</li>
+<li>Code smell é sintoma; refatoração corrige a estrutura sem mudar o comportamento.</li>
+</ul>
+</div>

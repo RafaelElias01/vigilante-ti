@@ -1,0 +1,195 @@
+<h2>Engenharia de requisitos</h2>
+
+<p>Requisito descreve algo que o sistema <strong>deve fazer</strong> ou uma <strong>restrição</strong> que ele deve respeitar. A engenharia de requisitos descobre, escreve, confere e controla esses requisitos. Requisito errado gera projeto, código e teste errados.</p>
+
+<h3>Funcional, não funcional e de domínio</h3>
+<table>
+<thead><tr><th>Tipo</th><th>O que diz</th><th>Exemplo (sistema de protocolo da prefeitura)</th></tr></thead>
+<tbody>
+<tr><td><strong>Funcional</strong></td><td>um <strong>serviço</strong> do sistema: o que ele faz diante de uma entrada</td><td>"O sistema deve gerar um número de protocolo ao registrar o pedido."</td></tr>
+<tr><td><strong>Não funcional</strong></td><td>uma <strong>restrição</strong> ou qualidade: como o serviço é entregue</td><td>"A consulta deve responder em até 2 segundos."</td></tr>
+<tr><td><strong>De domínio</strong></td><td>regra que vem da <strong>área de aplicação</strong> (lei, norma, regra do negócio)</td><td>"O prazo de resposta segue a lei municipal de processo administrativo."</td></tr>
+</tbody>
+</table>
+<p>Os não funcionais têm três origens comuns (Sommerville):</p>
+<ul>
+<li><strong>De produto</strong>: comportamento do produto. Desempenho, confiabilidade, segurança, usabilidade.</li>
+<li><strong>Organizacionais</strong>: políticas da organização. Linguagem obrigatória, método de trabalho.</li>
+<li><strong>Externos</strong>: fatores de fora. Lei (como a LGPD), interoperabilidade, ética.</li>
+</ul>
+<p>Requisito de domínio ignorado pode deixar o sistema <strong>inútil</strong>, mesmo que todo o resto funcione.</p>
+
+<h3>Requisito de usuário e requisito de sistema</h3>
+<ul>
+<li><strong>Requisito de usuário</strong>: alto nível, em linguagem natural, com tabelas e figuras simples. É escrito para o cliente e o gestor.</li>
+<li><strong>Requisito de sistema</strong>: descrição <strong>detalhada</strong> do que o sistema faz. É escrito para a equipe técnica e pode fazer parte do contrato.</li>
+</ul>
+<div class="exemplo">
+<p><strong>Usuário:</strong> "O cidadão deve poder acompanhar o andamento do seu protocolo."</p>
+<p><strong>Sistema:</strong> "RF-07.1 A consulta recebe o número do protocolo (12 dígitos) e o CPF. RF-07.2 Se conferem, lista os andamentos do mais recente ao mais antigo."</p>
+</div>
+
+<h3>O processo de engenharia de requisitos</h3>
+<p>O processo é <strong>iterativo</strong>: as atividades se repetem e se misturam. A gerência acontece o tempo todo.</p>
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Processo de engenharia de requisitos: quatro atividades em sequência, da esquerda para a direita: Elicitação (ouvir e descobrir), Análise e negociação, Especificação (escrever o documento) e Validação (conferir e aprovar). Uma seta tracejada volta da Validação para a Elicitação: o processo é iterativo. Embaixo, uma faixa sob todas as atividades: Gerência de requisitos, o tempo todo, com controle de mudanças, versões e rastreabilidade.</title>
+<defs><marker id="b4seta" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="60" width="134" height="64" rx="8" fill="#0b4f8f"/>
+<rect x="165" y="60" width="134" height="64" rx="8" fill="#2e7d32"/>
+<rect x="320" y="60" width="134" height="64" rx="8" fill="#b5562b"/>
+<rect x="475" y="60" width="134" height="64" rx="8" fill="#6a3d9a"/>
+<g fill="#ffffff" text-anchor="middle" font-size="14">
+<text x="77" y="88">Elicitação</text><text x="232" y="88">Análise e</text><text x="232" y="106">negociação</text>
+<text x="387" y="88">Especificação</text><text x="542" y="88">Validação</text>
+<text x="77" y="108" font-size="12">ouvir e descobrir</text><text x="387" y="108" font-size="12">escrever o documento</text><text x="542" y="108" font-size="12">conferir e aprovar</text>
+</g>
+<g stroke="#4a5868" stroke-width="2" fill="none" marker-end="url(#b4seta)">
+<line x1="144" y1="92" x2="163" y2="92"/><line x1="299" y1="92" x2="318" y2="92"/><line x1="454" y1="92" x2="473" y2="92"/>
+<polyline points="542,60 542,30 77,30 77,58" stroke-dasharray="6,4"/>
+</g>
+<text x="310" y="22" font-size="13" fill="#4a5868" text-anchor="middle">iterativo: volta e refina</text>
+<rect x="10" y="150" width="599" height="58" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="310" y="175" font-size="14" fill="#0b4f8f" text-anchor="middle">Gerência de requisitos (o tempo todo)</text>
+<text x="310" y="196" font-size="13" fill="#17202a" text-anchor="middle">controle de mudanças, versões e rastreabilidade</text>
+</svg>
+<ul>
+<li><strong>Elicitação</strong> (levantamento): descobrir necessidades com os interessados (<em>stakeholders</em>).</li>
+<li><strong>Análise e negociação</strong>: achar conflitos e fechar acordo sobre o que entra.</li>
+<li><strong>Validação</strong>: conferir se é o sistema que o cliente <strong>realmente quer</strong>.</li>
+</ul>
+
+<h3>Técnicas de elicitação</h3>
+<table>
+<thead><tr><th>Técnica</th><th>Como funciona</th></tr></thead>
+<tbody>
+<tr><td>Entrevista</td><td><strong>fechada</strong> (perguntas prontas) ou <strong>aberta</strong> (conversa livre)</td></tr>
+<tr><td>Questionário</td><td>perguntas escritas para um público grande</td></tr>
+<tr><td>Brainstorming</td><td>reunião para gerar ideias sem julgar</td></tr>
+<tr><td>JAD (oficina)</td><td>usuários e técnicos em sessões com facilitador</td></tr>
+<tr><td>Observação / etnografia</td><td>o analista acompanha o trabalho real; acha regras que ninguém fala</td></tr>
+<tr><td>Prototipação</td><td>tela de papel ou navegável para o usuário reagir</td></tr>
+<tr><td>Cenários / casos de uso</td><td>como o sistema será usado, passo a passo</td></tr>
+<tr><td>Análise de documentos</td><td>leis, manuais, sistema antigo (boa para requisitos de domínio)</td></tr>
+</tbody>
+</table>
+
+<h3>Documento de requisitos e a ISO/IEC/IEEE 29148</h3>
+<p>O documento de requisitos (<strong>SRS</strong>) diz <strong>o que</strong> o sistema faz, não <strong>como</strong> será construído. A norma de referência é a <strong>ISO/IEC/IEEE 29148</strong> (edições de 2011 e 2018): processos de requisitos e modelos de documento. A edição de 2011 <strong>substituiu a IEEE 830-1998</strong>.</p>
+
+<h3>Qualidade de um requisito</h3>
+<p>Características mais cobradas (SWEBOK v4 e guia de redação do INCOSE):</p>
+<ul>
+<li><strong>Não ambíguo</strong>: só uma interpretação possível.</li>
+<li><strong>Verificável</strong> (testável): dá para provar se foi atendido ou não. Pede números.</li>
+<li><strong>Completo</strong>: diz tudo o que é preciso, inclusive limites e exceções.</li>
+<li><strong>Consistente</strong>: não contradiz outro requisito.</li>
+<li><strong>Singular</strong>: uma só coisa por requisito (nada de "e também").</li>
+<li><strong>Viável</strong>: cabe no custo, no prazo e na tecnologia.</li>
+</ul>
+<div class="exemplo">
+<p><strong>Ruim:</strong> "O sistema deve ser rápido e fácil de usar." É ambíguo, não verificável e não singular.</p>
+<p><strong>Melhor (dois requisitos):</strong></p>
+<ol>
+<li>"A consulta de protocolo deve responder em até 2 segundos em 95% das requisições, com 500 usuários simultâneos."</li>
+<li>"Um cidadão sem treinamento deve concluir a consulta em até 3 minutos no teste com 10 usuários."</li>
+</ol>
+</div>
+<p>Na <strong>validação</strong> (Sommerville) confere-se: <strong>validade</strong>, <strong>consistência</strong>, <strong>completude</strong>, <strong>realismo</strong> (cabe no orçamento e na tecnologia?) e <strong>verificabilidade</strong>. Técnicas: revisão, protótipo e casos de teste.</p>
+
+<h3>Rastreabilidade</h3>
+<p>Rastreabilidade é <strong>seguir a vida de um requisito</strong>: de onde veio e onde foi parar. Mostra o impacto de uma mudança. Ferramenta simples: a <strong>matriz de rastreabilidade</strong> (requisitos × artefatos).</p>
+<svg viewBox="0 0 620 180" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cadeia de rastreabilidade em cinco caixas ligadas: Fonte (gestor, lei), Requisito RF-07, Projeto (classe Protocolo), Código (Protocolo.java) e Teste (caso CT-15). Seta verde em cima, do requisito até o teste: rastreabilidade para frente, do requisito ao projeto, ao código e ao teste. Seta laranja embaixo, do requisito até a fonte: rastreabilidade para trás, do requisito até a sua origem.</title>
+<defs>
+<marker id="b4verde" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="b4lar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b5562b"/></marker>
+</defs>
+<line x1="186" y1="38" x2="606" y2="38" stroke="#2e7d32" stroke-width="3" marker-end="url(#b4verde)"/>
+<text x="400" y="26" font-size="13" fill="#2e7d32" text-anchor="middle">para frente: requisito → projeto → código → teste</text>
+<g stroke="#4a5868" stroke-width="2"><line x1="114" y1="91" x2="506" y2="91"/></g>
+<rect x="10" y="60" width="104" height="62" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<rect x="134" y="60" width="104" height="62" rx="6" fill="#0b4f8f"/>
+<g fill="#e3eef9" stroke="#0b4f8f"><rect x="258" y="60" width="104" height="62" rx="6"/><rect x="382" y="60" width="104" height="62" rx="6"/></g>
+<rect x="506" y="60" width="104" height="62" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<g font-size="14" text-anchor="middle">
+<text x="62" y="86" fill="#6a3d9a">Fonte</text><text x="186" y="86" fill="#ffffff">Requisito</text>
+<text x="310" y="86" fill="#0b4f8f">Projeto</text><text x="434" y="86" fill="#0b4f8f">Código</text><text x="558" y="86" fill="#2e7d32">Teste</text>
+</g>
+<g font-size="12" text-anchor="middle" fill="#17202a">
+<text x="62" y="106">gestor, lei</text><text x="186" y="106" fill="#ffffff">RF-07</text><text x="310" y="106">classe Protocolo</text>
+<text x="434" y="106">Protocolo.java</text><text x="558" y="106">caso CT-15</text>
+</g>
+<line x1="186" y1="146" x2="16" y2="146" stroke="#b5562b" stroke-width="3" marker-end="url(#b4lar)"/>
+<text x="14" y="172" font-size="13" fill="#b5562b">para trás: do requisito até a sua origem</text>
+</svg>
+<p>Gotel e Finkelstein falam ainda em <strong>pré-rastreabilidade</strong> (antes de o requisito entrar na especificação) e <strong>pós-rastreabilidade</strong> (depois).</p>
+
+<h3>Histórias de usuário</h3>
+<p>No ágil, o requisito vira <strong>história de usuário</strong>: frase curta, do ponto de vista de quem usa.</p>
+<div class="exemplo">
+<p><strong>Formato:</strong> Como &lt;papel&gt;, quero &lt;capacidade&gt;, para &lt;benefício&gt;.</p>
+<p><strong>História:</strong> "Como cidadão, quero consultar o andamento do meu protocolo pelo número, para não precisar ir à prefeitura."</p>
+<p><strong>Critérios de aceitação:</strong></p>
+<ol>
+<li>Com número e CPF corretos, mostra os andamentos do mais recente ao mais antigo.</li>
+<li>Com número ou CPF errado, mostra "Protocolo não encontrado".</li>
+</ol>
+</div>
+<p>Os <strong>3 Cs</strong> de Ron Jeffries:</p>
+<ul>
+<li><strong>Cartão</strong> (Card): o cartão só representa o requisito; é um lembrete.</li>
+<li><strong>Conversa</strong> (Conversation): o detalhe passa do cliente para a equipe conversando.</li>
+<li><strong>Confirmação</strong> (Confirmation): o teste de aceitação que mostra que a história está pronta.</li>
+</ul>
+<p>O checklist <strong>INVEST</strong> (Bill Wake, 2003) diz se a história está boa:</p>
+<ul>
+<li><strong>I</strong>ndependente: não depende de outra história.</li>
+<li><strong>N</strong>egociável: é conversa, não contrato fechado.</li>
+<li><strong>V</strong>aliosa: entrega valor a quem usa.</li>
+<li><strong>E</strong>stimável: a equipe consegue estimar.</li>
+<li><strong>S</strong>mall (pequena): cabe em uma iteração.</li>
+<li><strong>T</strong>estável: dá para escrever o teste de aceitação.</li>
+</ul>
+<p>História grande demais é um <strong>épico</strong>: quebre em histórias menores. O formato Dado/Quando/Então fica no capítulo de testes (BDD).</p>
+
+<h3>Priorização MoSCoW</h3>
+<p>Vem do DSDM (Agile Business Consortium). Os "o" só tornam a sigla pronunciável.</p>
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Priorização MoSCoW em quatro faixas, da mais para a menos importante: M, Must have, obrigatório, sem ele a entrega não serve; S, Should have, importante, mas existe contorno; C, Could have, desejável, o primeiro a sair se o prazo apertar; W, Won't have this time, fica fora desta entrega, mas fica registrado. Rodapé: o DSDM recomenda em geral no máximo cerca de 60 por cento do esforço em Must.</title>
+<rect x="10" y="10" width="60" height="46" rx="6" fill="#2e7d32"/><rect x="80" y="10" width="530" height="46" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<rect x="10" y="66" width="60" height="46" rx="6" fill="#0b4f8f"/><rect x="80" y="66" width="530" height="46" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="10" y="122" width="60" height="46" rx="6" fill="#b5562b"/><rect x="80" y="122" width="530" height="46" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<rect x="10" y="178" width="60" height="46" rx="6" fill="#4a5868"/><rect x="80" y="178" width="530" height="46" rx="6" fill="#ffffff" stroke="#4a5868"/>
+<g font-size="15" fill="#ffffff" text-anchor="middle"><text x="40" y="40">M</text><text x="40" y="96">S</text><text x="40" y="152">C</text><text x="40" y="208">W</text></g>
+<g font-size="13" fill="#17202a">
+<text x="92" y="38">Must have: obrigatório. Sem ele, a entrega não serve.</text>
+<text x="92" y="94">Should have: importante, mas existe um contorno.</text>
+<text x="92" y="150">Could have: desejável. É o primeiro a sair se o prazo apertar.</text>
+<text x="92" y="206">Won't have this time: fica fora desta entrega, mas fica registrado.</text>
+</g>
+<text x="10" y="244" font-size="12" fill="#4a5868">DSDM: em geral, no máximo cerca de 60% do esforço em Must.</text>
+</svg>
+
+<div class="atencao">
+<ul>
+<li>"Fácil de usar" e "rápido" sem número não são verificáveis.</li>
+<li>Requisito de domínio vem da área de aplicação (lei, regra do negócio), não do gosto do usuário.</li>
+<li>Rastreabilidade para trás vai do requisito à sua origem; para frente, do requisito ao projeto e ao teste.</li>
+<li>No MoSCoW, o W é "não desta vez": o item fica registrado e pode voltar depois.</li>
+<li>A IEEE 830 foi substituída pela ISO/IEC/IEEE 29148 em 2011.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Funcional = serviço; não funcional = restrição ou qualidade; de domínio = regra da área de aplicação.</li>
+<li>Não funcionais: de produto, organizacionais e externos.</li>
+<li>Requisito de usuário é alto nível para o cliente; requisito de sistema é detalhado para a equipe.</li>
+<li>Processo: elicitação, análise e negociação, especificação, validação; gerência o tempo todo.</li>
+<li>Elicitação: entrevista, questionário, brainstorming, JAD, observação, protótipo, cenários.</li>
+<li>Bom requisito: não ambíguo, verificável, completo, consistente, singular e viável.</li>
+<li>Rastreabilidade liga requisito à origem (para trás) e ao projeto, código e teste (para frente).</li>
+<li>História de usuário: 3 Cs (cartão, conversa, confirmação) e INVEST.</li>
+<li>MoSCoW: Must, Should, Could, Won't (desta vez).</li>
+</ul>
+</div>

@@ -1,0 +1,212 @@
+<h2>Testes de software</h2>
+
+<p>Testar é avaliar o software para achar defeitos e ganhar confiança na qualidade. A terminologia deste capítulo segue o syllabus <strong>CTFL v4.0 do ISTQB</strong> (Certified Tester Foundation Level, versão 4.0, de 2023; revisão 4.0.1 de 2024), que o BSTQB adota no Brasil. Os termos em inglês vão entre parênteses.</p>
+
+<h3>Conceitos de base</h3>
+<ul>
+<li><strong>Verificação</strong>: o sistema atende aos requisitos especificados? ("construímos certo?")</li>
+<li><strong>Validação</strong>: o sistema atende às necessidades dos usuários no ambiente real? ("construímos a coisa certa?")</li>
+<li><strong>Erro</strong> (engano, <em>error/mistake</em>): ação humana errada. Gera um <strong>defeito</strong> (<em>defect</em>, falta, bug) no código ou num documento. O defeito executado pode causar uma <strong>falha</strong> (<em>failure</em>): o sistema faz o que não devia. A <strong>causa raiz</strong> é o motivo de fundo do erro.</li>
+</ul>
+<div class="exemplo">
+<p>O analista entende errado a regra do desconto (erro). Escreve <code>&gt;</code> no lugar de <code>&gt;=</code> (defeito). No balcão, quem tem 60 anos exatos fica sem desconto (falha).</p>
+</div>
+
+<h3>Os sete princípios (CTFL v4.0)</h3>
+<ol>
+<li>O teste mostra a <strong>presença</strong> de defeitos, não a ausência.</li>
+<li>Teste <strong>exaustivo</strong> é impossível (salvo casos triviais).</li>
+<li>Testar <strong>cedo</strong> economiza tempo e dinheiro.</li>
+<li>Defeitos se <strong>agrupam</strong>: poucos componentes concentram a maioria (Pareto).</li>
+<li>Os testes se <strong>desgastam</strong>: repetir sempre os mesmos deixa de achar defeitos novos (antes chamado "paradoxo do pesticida").</li>
+<li>O teste depende do <strong>contexto</strong>.</li>
+<li><strong>Falácia da ausência de defeitos</strong>: sem defeitos não quer dizer que o sistema atende ao usuário.</li>
+</ol>
+
+<h3>Teste estático e revisões</h3>
+<p>No teste <strong>estático</strong> o software não é executado: lemos e analisamos requisitos, código e modelos. No <strong>dinâmico</strong>, o código roda. O estático acha defeitos cedo, quando é mais barato corrigir.</p>
+<table>
+<thead><tr><th>Tipo de revisão</th><th>Quem conduz</th><th>Característica</th></tr></thead>
+<tbody>
+<tr><td>Informal</td><td>qualquer um</td><td>sem processo definido nem registro formal</td></tr>
+<tr><td>Walkthrough (acompanhamento)</td><td>o <strong>autor</strong></td><td>pode servir a vários objetivos</td></tr>
+<tr><td>Revisão técnica</td><td>um moderador</td><td>revisores com qualificação técnica</td></tr>
+<tr><td>Inspeção</td><td>um líder; o autor não pode ser líder nem escriba</td><td>a <strong>mais formal</strong>, segue o processo completo</td></tr>
+</tbody>
+</table>
+
+<h3>Níveis de teste e modelo V</h3>
+<p>O CTFL v4.0 lista cinco níveis: teste de <strong>componente</strong> (unidade), de <strong>integração de componentes</strong>, de <strong>sistema</strong>, de <strong>integração de sistemas</strong> e de <strong>aceite</strong>. O modelo V liga cada fase de construção ao nível de teste que a confere.</p>
+<svg viewBox="0 0 620 260" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Modelo V. Do lado esquerdo, descendo: requisitos do usuário, requisitos do sistema, projeto da arquitetura e projeto detalhado. No fundo do V, a codificação. Do lado direito, subindo: teste de componente, teste de integração, teste de sistema e teste de aceite. Linhas tracejadas ligam cada fase ao teste correspondente: projeto detalhado com componente, arquitetura com integração, requisitos do sistema com sistema e requisitos do usuário com aceite</title>
+<rect x="10" y="10" width="170" height="36" rx="6" fill="#0b4f8f"/>
+<text x="95" y="33" font-size="12" fill="#ffffff" text-anchor="middle">Requisitos do usuário</text>
+<rect x="40" y="60" width="170" height="36" rx="6" fill="#0b4f8f"/>
+<text x="125" y="83" font-size="12" fill="#ffffff" text-anchor="middle">Requisitos do sistema</text>
+<rect x="70" y="110" width="170" height="36" rx="6" fill="#0b4f8f"/>
+<text x="155" y="133" font-size="12" fill="#ffffff" text-anchor="middle">Projeto da arquitetura</text>
+<rect x="100" y="160" width="170" height="36" rx="6" fill="#0b4f8f"/>
+<text x="185" y="183" font-size="12" fill="#ffffff" text-anchor="middle">Projeto detalhado</text>
+<rect x="235" y="212" width="150" height="36" rx="6" fill="#4a5868"/>
+<text x="310" y="235" font-size="13" fill="#ffffff" text-anchor="middle">Codificação</text>
+<rect x="440" y="10" width="170" height="36" rx="6" fill="#2e7d32"/>
+<text x="525" y="33" font-size="12" fill="#ffffff" text-anchor="middle">Teste de aceite</text>
+<rect x="410" y="60" width="170" height="36" rx="6" fill="#2e7d32"/>
+<text x="495" y="83" font-size="12" fill="#ffffff" text-anchor="middle">Teste de sistema</text>
+<rect x="380" y="110" width="170" height="36" rx="6" fill="#2e7d32"/>
+<text x="465" y="133" font-size="12" fill="#ffffff" text-anchor="middle">Teste de integração</text>
+<rect x="350" y="160" width="170" height="36" rx="6" fill="#2e7d32"/>
+<text x="435" y="183" font-size="12" fill="#ffffff" text-anchor="middle">Teste de componente</text>
+<line x1="180" y1="28" x2="440" y2="28" stroke="#b5562b" stroke-width="1.5" stroke-dasharray="6,4"/>
+<line x1="210" y1="78" x2="410" y2="78" stroke="#b5562b" stroke-width="1.5" stroke-dasharray="6,4"/>
+<line x1="240" y1="128" x2="380" y2="128" stroke="#b5562b" stroke-width="1.5" stroke-dasharray="6,4"/>
+<line x1="270" y1="178" x2="350" y2="178" stroke="#b5562b" stroke-width="1.5" stroke-dasharray="6,4"/>
+<line x1="185" y1="196" x2="240" y2="214" stroke="#4a5868" stroke-width="2"/>
+<line x1="380" y1="214" x2="435" y2="196" stroke="#4a5868" stroke-width="2"/>
+<text x="310" y="20" font-size="12" fill="#b5562b" text-anchor="middle">cada fase tem seu teste</text>
+</svg>
+<ul>
+<li><strong>Componente</strong>: uma unidade isolada, feita em geral pelo desenvolvedor.</li>
+<li><strong>Integração</strong>: as interfaces e a conversa entre componentes ou entre sistemas.</li>
+<li><strong>Sistema</strong>: o sistema inteiro, de ponta a ponta, incluindo requisitos não funcionais.</li>
+<li><strong>Aceite</strong>: valida se o sistema está pronto para uso; inclui o teste de aceite do usuário, o operacional, o contratual, o regulatório e o alfa/beta.</li>
+</ul>
+
+<h3>Tipos de teste</h3>
+<ul>
+<li><strong>Funcional</strong>: o que o sistema faz. <strong>Não funcional</strong>: como faz (desempenho, segurança, usabilidade...).</li>
+<li><strong>Caixa-preta</strong>: baseado na especificação, sem olhar o código. <strong>Caixa-branca</strong>: baseado na estrutura interna (código).</li>
+<li><strong>Teste de confirmação</strong> (reteste): confere se o defeito corrigido foi mesmo resolvido.</li>
+<li><strong>Teste de regressão</strong>: confere se a mudança não estragou o que já funcionava.</li>
+<li><strong>Teste de fumaça</strong> (<em>smoke test</em>): bateria curta das funções críticas, antes de testes mais profundos. Se falha, o build volta.</li>
+</ul>
+
+<h3>Técnicas caixa-preta</h3>
+<h4>Partição de equivalência (PE)</h4>
+<p>Divide os dados em partições que o sistema deve tratar do mesmo jeito. Basta um valor de cada partição. Inscrição com idade de 18 a 65 anos: partições <strong>≤ 17</strong> (inválida), <strong>18 a 65</strong> (válida) e <strong>≥ 66</strong> (inválida). Três testes cobrem as três.</p>
+<h4>Análise de valor limite (AVL)</h4>
+<p>Defeitos gostam das bordas. Testamos os valores mínimo e máximo das partições ordenadas. No CTFL v4.0 há duas versões: <strong>2 valores</strong> (o limite e o vizinho mais próximo da partição ao lado) e <strong>3 valores</strong> (o limite e os dois vizinhos).</p>
+<svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Reta numérica da idade para a inscrição. Partição inválida até 17 em vermelho, partição válida de 18 a 65 em verde e partição inválida a partir de 66 em vermelho. Os valores limite marcados são 17, 18, 65 e 66. Na análise de 2 valores, testam-se 17, 18, 65 e 66. Na de 3 valores, no limite 18, testam-se 17, 18 e 19</title>
+<rect x="10" y="40" width="150" height="34" rx="4" fill="#b3261e"/>
+<text x="85" y="62" font-size="13" fill="#ffffff" text-anchor="middle">inválida: até 17</text>
+<rect x="165" y="40" width="290" height="34" rx="4" fill="#2e7d32"/>
+<text x="310" y="62" font-size="13" fill="#ffffff" text-anchor="middle">válida: 18 a 65</text>
+<rect x="460" y="40" width="150" height="34" rx="4" fill="#b3261e"/>
+<text x="535" y="62" font-size="13" fill="#ffffff" text-anchor="middle">inválida: 66 ou mais</text>
+<circle cx="150" cy="96" r="6" fill="#b5562b"/>
+<circle cx="175" cy="96" r="6" fill="#b5562b"/>
+<circle cx="445" cy="96" r="6" fill="#b5562b"/>
+<circle cx="470" cy="96" r="6" fill="#b5562b"/>
+<text x="140" y="122" font-size="13" fill="#17202a" text-anchor="middle">17</text>
+<text x="180" y="122" font-size="13" fill="#17202a" text-anchor="middle">18</text>
+<text x="440" y="122" font-size="13" fill="#17202a" text-anchor="middle">65</text>
+<text x="476" y="122" font-size="13" fill="#17202a" text-anchor="middle">66</text>
+<text x="310" y="24" font-size="13" fill="#17202a" text-anchor="middle">idade (anos inteiros)</text>
+<text x="10" y="150" font-size="13" fill="#b5562b">2 valores: 17, 18, 65, 66</text>
+<text x="330" y="150" font-size="13" fill="#b5562b">3 valores no limite 18: 17, 18, 19</text>
+</svg>
+<h4>Tabela de decisão</h4>
+<p>Registra regras de negócio com combinações de condições. Cada coluna (regra) é uma combinação e leva a uma ação. Com <em>n</em> condições sim/não, a tabela completa tem 2<sup>n</sup> regras: 3 condições dão 8.</p>
+<table>
+<thead><tr><th>Regra</th><th>Condições (servidor? em dia?)</th><th>Ação</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>sim, sim</td><td>empréstimo com juros reduzidos</td></tr>
+<tr><td>R2</td><td>sim, não</td><td>negar</td></tr>
+<tr><td>R3</td><td>não, sim</td><td>juros normais</td></tr>
+<tr><td>R4</td><td>não, não</td><td>negar</td></tr>
+</tbody>
+</table>
+<h4>Transição de estados</h4>
+<p>Modela estados e transições (diagrama ou tabela de estados). Os testes cobrem estados, transições válidas e, às vezes, as inválidas. Exemplo: protocolo aberto → em análise → deferido ou indeferido; "deferido → aberto" deve ser recusado.</p>
+
+<h3>Técnicas caixa-branca</h3>
+<ul>
+<li><strong>Cobertura de instrução</strong>: instruções executadas ÷ instruções executáveis.</li>
+<li><strong>Cobertura de ramo</strong> (<em>branch</em>): ramos exercitados ÷ total de ramos. No CTFL v4.0, ramo é toda passagem de controle no grafo, condicional (saída de decisão) ou incondicional.</li>
+<li>100% de ramo garante 100% de instrução; o contrário não.</li>
+</ul>
+<pre><code>public class Inscricao {
+    static boolean idadeValida(int idade) {
+        return idade &gt;= 18 &amp;&amp; idade &lt;= 65;
+    }
+
+    static double taxa(double valor, boolean urgente) {
+        double t = valor * 0.02;
+        if (urgente) {
+            t = t + 10;
+        }
+        return t;
+    }
+
+    public static void main(String[] args) {
+        int[] limites = {17, 18, 65, 66};
+        for (int i : limites) {
+            System.out.println(i + " -&gt; " + idadeValida(i));
+        }
+        System.out.println(taxa(100, true));
+        System.out.println(taxa(100, false));
+    }
+}</code></pre>
+<div class="exemplo">
+<p>Saída: <code>17 -&gt; false</code>, <code>18 -&gt; true</code>, <code>65 -&gt; true</code>, <code>66 -&gt; false</code>, <code>12.0</code> e <code>2.0</code>. Só <code>taxa(100, true)</code> já executa todas as instruções de <code>taxa</code> (100% de instrução), mas não passa pelo caminho em que o <code>if</code> é falso. Com <code>taxa(100, false)</code>, os dois ramos da decisão são cobertos.</p>
+</div>
+<p>Livros e provas antigas falam em "cobertura de decisão"; o CTFL v4.0 trata de cobertura de ramo.</p>
+
+<h3>TDD, BDD, pirâmide e dublês</h3>
+<ul>
+<li><strong>TDD</strong> (desenvolvimento guiado por testes): escreve o teste antes do código. Ciclo <strong>vermelho</strong> (teste falha) → <strong>verde</strong> (código mínimo que passa) → <strong>refatorar</strong>.</li>
+<li><strong>ATDD</strong>: os testes nascem dos critérios de aceite, combinados com o cliente.</li>
+<li><strong>BDD</strong>: descreve o comportamento em linguagem natural, no formato <strong>Dado / Quando / Então</strong> (Given/When/Then, do Gherkin).</li>
+</ul>
+<div class="exemplo">
+<p><strong>Dado</strong> um contribuinte com IPTU em dia, <strong>quando</strong> ele pede a certidão negativa, <strong>então</strong> o sistema emite o PDF da certidão.</p>
+</div>
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Pirâmide de testes em três faixas. Na base, larga, os testes de unidade: muitos, rápidos e baratos. No meio, os testes de integração ou de serviço. No topo, estreito, os testes de ponta a ponta pela interface gráfica: poucos, lentos e caros. Uma seta ao lado indica que, subindo, os testes ficam mais lentos e caros</title>
+<polygon points="230,10 296,80 164,80" fill="#b5562b"/>
+<polygon points="164,84 296,84 363,154 97,154" fill="#0b4f8f"/>
+<polygon points="97,158 363,158 430,226 30,226" fill="#2e7d32"/>
+<text x="230" y="68" font-size="12" fill="#ffffff" text-anchor="middle">E2E / UI</text>
+<text x="230" y="124" font-size="14" fill="#ffffff" text-anchor="middle">Integração / serviço</text>
+<text x="230" y="198" font-size="14" fill="#ffffff" text-anchor="middle">Unidade (componente)</text>
+<text x="445" y="52" font-size="13" fill="#b5562b">poucos, lentos, caros</text>
+<text x="445" y="124" font-size="13" fill="#0b4f8f">quantidade média</text>
+<text x="445" y="198" font-size="13" fill="#2e7d32">muitos, rápidos, baratos</text>
+<defs><marker id="c9p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<line x1="600" y1="215" x2="600" y2="20" stroke="#4a5868" stroke-width="2" marker-end="url(#c9p)"/>
+<text x="590" y="150" font-size="12" fill="#4a5868" text-anchor="end">mais lento</text>
+<text x="590" y="166" font-size="12" fill="#4a5868" text-anchor="end">e mais caro</text>
+</svg>
+<p><strong>Dublê de teste</strong> é um objeto de mentira que ocupa o lugar do real no teste (por exemplo, no lugar do serviço da Receita):</p>
+<ul>
+<li><strong>Dummy</strong>: só preenche parâmetro, nunca é usado.</li>
+<li><strong>Stub</strong>: devolve respostas prontas.</li>
+<li><strong>Spy</strong>: stub que também registra como foi chamado.</li>
+<li><strong>Mock</strong>: já vem programado com as chamadas que espera receber; o teste falha se elas não ocorrem.</li>
+<li><strong>Fake</strong>: implementação que funciona, com atalho (ex.: banco em memória).</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Erro é da pessoa, defeito está no artefato, falha aparece na execução.</li>
+<li>Verificação confere a especificação; validação confere a necessidade do usuário.</li>
+<li>Reteste (confirmação) olha o defeito corrigido; regressão olha o resto.</li>
+<li>Walkthrough é conduzido pelo autor; inspeção é a revisão mais formal.</li>
+<li>100% de instrução não garante 100% de ramo.</li>
+<li>Stub responde; mock confere se foi chamado do jeito esperado.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>CTFL v4.0: erro gera defeito, que pode causar falha.</li>
+<li>Sete princípios: presença de defeitos, exaustivo impossível, cedo, agrupamento, desgaste, contexto, falácia.</li>
+<li>Níveis: componente, integração de componentes, sistema, integração de sistemas, aceite.</li>
+<li>Caixa-preta: partição de equivalência, valor limite, tabela de decisão, transição de estados.</li>
+<li>Caixa-branca: cobertura de instrução e de ramo; ramo inclui instrução.</li>
+<li>TDD: vermelho, verde, refatorar. BDD: Dado, Quando, Então.</li>
+<li>Pirâmide: base larga de testes de unidade, topo estreito de testes pela interface.</li>
+<li>Dublês: dummy, stub, spy, mock e fake.</li>
+</ul>
+</div>

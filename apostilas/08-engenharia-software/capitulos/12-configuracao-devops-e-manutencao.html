@@ -1,0 +1,175 @@
+<h2>Gerência de configuração, DevOps e manutenção</h2>
+
+<p>Software muda o tempo todo. Este capítulo mostra como controlar essas mudanças (gerência de configuração e Git), como entregar com rapidez e segurança (CI/CD e DevOps) e como o sistema evolui depois de pronto (manutenção, leis de Lehman, reengenharia e dívida técnica).</p>
+
+<h3>Gerência de configuração de software (GCS)</h3>
+<ul>
+<li><strong>Item de configuração (IC)</strong>: tudo o que é controlado como uma unidade: código, requisitos, modelos, scripts de banco, manuais.</li>
+<li><strong>Baseline (linha de base)</strong>: versão de um conjunto de ICs que foi <strong>revisada e aprovada</strong> num ponto do tempo. Daí em diante, só muda por controle formal de mudanças.</li>
+<li><strong>Controle de mudanças</strong>: o pedido de mudança é registrado, analisado (impacto, custo) e aprovado ou recusado. Quem decide costuma ser o <strong>CCB</strong>, comitê de controle de configuração (ou de mudanças).</li>
+<li><strong>Relato (contabilização) de status</strong>: registrar e informar a situação de cada IC e de cada mudança.</li>
+<li><strong>Auditoria de configuração</strong>: conferir se o que está na baseline é o que foi aprovado e o que será entregue.</li>
+<li>Completam a lista a <strong>identificação</strong> dos ICs e a <strong>gerência de liberação e entrega</strong> (release).</li>
+</ul>
+
+<h3>Controle de versão</h3>
+<table>
+<thead><tr><th>Tipo</th><th>Como funciona</th><th>Exemplos</th></tr></thead>
+<tbody>
+<tr><td>Centralizado</td><td>um servidor guarda o histórico; cada um baixa só a versão de trabalho. O servidor é <strong>ponto único de falha</strong>.</td><td>CVS, Subversion, Perforce</td></tr>
+<tr><td>Distribuído</td><td>cada clone tem o <strong>repositório completo</strong>, com todo o histórico; dá para fazer commit sem rede.</td><td>Git, Mercurial</td></tr>
+</tbody>
+</table>
+
+<h3>Git no dia a dia</h3>
+<table>
+<thead><tr><th>Comando</th><th>O que faz</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>git clone URL</code></td><td>copia o repositório remoto inteiro</td><td>traz todo o histórico</td></tr>
+<tr><td><code>git add arq</code></td><td>coloca a mudança na área de preparação (stage)</td><td>escolhe o que vai no commit</td></tr>
+<tr><td><code>git commit -m "msg"</code></td><td>grava um retrato no repositório <strong>local</strong></td><td>não envia nada ao servidor</td></tr>
+<tr><td><code>git push</code> / <code>git pull</code></td><td>envia / traz e integra commits do remoto</td><td><code>pull</code> = <code>fetch</code> + <code>merge</code></td></tr>
+<tr><td><code>git checkout -b nome</code></td><td>cria um branch e passa para ele</td><td><code>git switch -c</code> faz o mesmo</td></tr>
+<tr><td><code>git merge ramo</code></td><td>junta o ramo no branch atual</td><td>pode criar commit de mesclagem</td></tr>
+<tr><td><code>git rebase main</code></td><td>reaplica os seus commits sobre o <code>main</code></td><td>histórico linear</td></tr>
+</tbody>
+</table>
+<pre><code>git checkout -b feature/login   # novo branch
+git add login.txt
+git commit -m "adiciona login"
+git checkout main
+git merge feature/login          # Fast-forward
+git branch -d feature/login      # apaga o branch
+git tag v1.2.0                   # marca a versão</code></pre>
+<ul>
+<li><strong>Fast-forward</strong>: se o <code>main</code> não andou, o Git só move o ponteiro. Não há commit novo.</li>
+<li><strong>Merge de três vias</strong>: se os dois lados andaram, o Git cria um <strong>commit de mesclagem com dois pais</strong>. Se os dois mexeram na mesma linha, há <strong>conflito</strong> e uma pessoa resolve.</li>
+<li><strong>Rebase</strong>: reescreve os seus commits em cima do outro ramo, deixando o histórico em linha reta. Regra de ouro: <strong>não faça rebase de commits que já existem fora do seu repositório</strong> (já enviados e usados por outros).</li>
+<li><strong>Pull request</strong>: pedido para que suas mudanças, num branch, sejam revisadas e integradas ao repositório principal. Abre espaço para discussão e revisão de código.</li>
+</ul>
+
+<h3>GitFlow × trunk-based</h3>
+<ul>
+<li><strong>GitFlow</strong> (Vincent Driessen): dois ramos permanentes, <code>main</code> (código de produção) e <code>develop</code> (próxima versão). Ramos de apoio: <strong>feature</strong> sai de <code>develop</code> e volta para <code>develop</code>; <strong>release</strong> sai de <code>develop</code> e volta para <code>main</code> e <code>develop</code>; <strong>hotfix</strong> sai de <code>main</code> e volta para <code>main</code> e <code>develop</code> (se houver um release aberto, vai para ele em vez do <code>develop</code>).</li>
+<li><strong>Trunk-based</strong>: todos integram num tronco único (<code>main</code>) com frequência. Branches, se houver, duram pouco (horas ou um dia). Trabalho inacabado fica escondido por <strong>feature flags</strong>. Combina melhor com entrega contínua.</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Linha do tempo do GitFlow com cinco ramos: main, hotfix, release, develop e feature. Um feature sai de develop, recebe dois commits e volta para develop. Um release sai de develop, recebe um ajuste e é mesclado no main, que recebe a tag v1.0.0, e também volta para develop. Depois um hotfix sai do main, corrige um defeito e é mesclado no main com a tag v1.0.1 e também em develop</title>
+<g font-size="13" fill="#17202a">
+<text x="8" y="44">main</text><text x="8" y="89">hotfix</text><text x="8" y="134">release</text><text x="8" y="179">develop</text><text x="8" y="224">feature</text>
+</g>
+<g stroke-width="2">
+<line x1="70" y1="40" x2="610" y2="40" stroke="#0b4f8f"/><line x1="70" y1="175" x2="610" y2="175" stroke="#2e7d32"/>
+<line x1="460" y1="85" x2="500" y2="85" stroke="#b3261e"/><line x1="320" y1="130" x2="360" y2="130" stroke="#b5562b"/>
+<line x1="180" y1="220" x2="230" y2="220" stroke="#6a3d9a"/>
+</g>
+<g stroke="#4a5868" stroke-width="1.5" stroke-dasharray="5,3">
+<line x1="140" y1="175" x2="180" y2="220"/><line x1="230" y1="220" x2="270" y2="175"/>
+<line x1="280" y1="175" x2="320" y2="130"/><line x1="360" y1="130" x2="400" y2="40"/><line x1="360" y1="130" x2="410" y2="175"/>
+<line x1="410" y1="40" x2="460" y2="85"/><line x1="500" y1="85" x2="540" y2="40"/><line x1="500" y1="85" x2="550" y2="175"/>
+</g>
+<g fill="#0b4f8f"><circle cx="100" cy="40" r="9"/><circle cx="400" cy="40" r="9"/><circle cx="540" cy="40" r="9"/></g>
+<g fill="#2e7d32"><circle cx="100" cy="175" r="9"/><circle cx="140" cy="175" r="9"/><circle cx="270" cy="175" r="9"/><circle cx="410" cy="175" r="9"/><circle cx="550" cy="175" r="9"/></g>
+<g fill="#6a3d9a"><circle cx="180" cy="220" r="9"/><circle cx="230" cy="220" r="9"/></g>
+<g fill="#b5562b"><circle cx="320" cy="130" r="9"/><circle cx="360" cy="130" r="9"/></g>
+<g fill="#b3261e"><circle cx="460" cy="85" r="9"/><circle cx="500" cy="85" r="9"/></g>
+<g font-size="12">
+<rect x="372" y="8" width="58" height="20" rx="4" fill="#0b4f8f"/><text x="401" y="22" fill="#ffffff" text-anchor="middle">v1.0.0</text>
+<rect x="512" y="8" width="58" height="20" rx="4" fill="#0b4f8f"/><text x="541" y="22" fill="#ffffff" text-anchor="middle">v1.0.1</text>
+<text x="246" y="244" fill="#4a5868">tracejado = criar ramo ou mesclar</text>
+</g>
+</svg>
+
+<h3>Versionamento semântico (SemVer 2.0.0)</h3>
+<ul>
+<li>Formato <strong>MAIOR.MENOR.CORREÇÃO</strong>, por exemplo 2.4.1.</li>
+<li><strong>MAIOR</strong>: mudança <strong>incompatível</strong> na API. <strong>MENOR</strong>: funcionalidade nova compatível. <strong>CORREÇÃO</strong>: correção de falha compatível.</li>
+<li>Ao subir um número, os da direita voltam a zero: 2.4.1 com função nova vira 2.5.0; com quebra de compatibilidade, vira 3.0.0.</li>
+<li>Versão <strong>0.y.z</strong> é desenvolvimento inicial: a API ainda não é estável.</li>
+<li>Pré-lançamento usa hífen e vem <strong>antes</strong> da versão normal: 1.0.0-alpha &lt; 1.0.0.</li>
+</ul>
+
+<h3>CI, entrega contínua e implantação contínua</h3>
+<ul>
+<li><strong>Integração contínua (CI)</strong>: cada pessoa integra seu código ao ramo principal pelo menos uma vez por dia; cada integração dispara build e testes automáticos. Build quebrado é prioridade máxima.</li>
+<li><strong>Entrega contínua</strong>: o software fica <strong>sempre pronto</strong> para ir à produção; a decisão de publicar é de negócio, com um clique.</li>
+<li><strong>Implantação contínua</strong>: toda mudança que passa na esteira vai <strong>sozinha</strong> para produção. Para ter implantação contínua, é preciso ter entrega contínua.</li>
+</ul>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Esteira de CI/CD com cinco etapas em sequência: commit, build, testes automáticos, homologação e produção. A integração contínua cobre de commit até testes. A entrega contínua vai até homologação e deixa a ida para a produção como decisão manual. A implantação contínua leva até a produção de forma automática</title>
+<defs><marker id="sD12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<g fill="#e3eef9" stroke="#0b4f8f"><rect x="10" y="20" width="96" height="40" rx="6"/><rect x="134" y="20" width="96" height="40" rx="6"/><rect x="258" y="20" width="96" height="40" rx="6"/><rect x="382" y="20" width="96" height="40" rx="6"/></g>
+<rect x="506" y="20" width="104" height="40" rx="6" fill="#2e7d32"/>
+<g font-size="13" text-anchor="middle" fill="#17202a"><text x="58" y="45">commit</text><text x="182" y="45">build</text><text x="306" y="45">testes autom.</text><text x="430" y="45">homologação</text></g>
+<text x="558" y="45" font-size="13" text-anchor="middle" fill="#ffffff">produção</text>
+<g stroke="#4a5868" stroke-width="2" marker-end="url(#sD12a)"><line x1="106" y1="40" x2="130" y2="40"/><line x1="230" y1="40" x2="254" y2="40"/><line x1="354" y1="40" x2="378" y2="40"/><line x1="478" y1="40" x2="502" y2="40"/></g>
+<text x="492" y="78" font-size="12" fill="#b3261e" text-anchor="middle">manual ou automático?</text>
+<rect x="10" y="92" width="344" height="26" rx="4" fill="#0b4f8f"/><text x="182" y="110" font-size="13" fill="#ffffff" text-anchor="middle">Integração contínua</text>
+<rect x="10" y="124" width="468" height="26" rx="4" fill="#b5562b"/><text x="244" y="142" font-size="13" fill="#ffffff" text-anchor="middle">Entrega contínua: produção por decisão manual</text>
+<rect x="10" y="156" width="600" height="26" rx="4" fill="#6a3d9a"/><text x="310" y="174" font-size="13" fill="#ffffff" text-anchor="middle">Implantação contínua: produção automática</text>
+</svg>
+
+<h3>DevOps</h3>
+<p>DevOps é cultura e prática que aproxima desenvolvimento (Dev) e operação (Ops) para entregar valor com rapidez e estabilidade. Dois modelos caem em prova:</p>
+<ul>
+<li><strong>CALMS</strong>: <strong>C</strong>ultura, <strong>A</strong>utomação, <strong>L</strong>ean (enxuto), <strong>M</strong>edição e compartilhamento (<strong>S</strong>haring).</li>
+<li><strong>As três maneiras</strong> (The DevOps Handbook): 1ª <strong>fluxo</strong> rápido da esquerda para a direita (Dev → Ops → cliente); 2ª <strong>feedback</strong> rápido e constante da direita para a esquerda; 3ª cultura de <strong>aprendizado contínuo e experimentação</strong>.</li>
+</ul>
+
+<h3>Manutenção</h3>
+<p>A norma de manutenção é a <strong>ISO/IEC/IEEE 14764</strong> (edição 2022, que substituiu a ISO/IEC 14764:2006). Os quatro tipos clássicos, mais a <strong>aditiva</strong>, que a edição 2022 define:</p>
+<table>
+<thead><tr><th>Tipo</th><th>Para quê</th><th>Exemplo no Banrisul</th></tr></thead>
+<tbody>
+<tr><td>Corretiva</td><td>corrigir defeito que já causou falha</td><td>extrato somando errado</td></tr>
+<tr><td>Adaptativa</td><td>manter o software útil num ambiente que mudou</td><td>nova versão do sistema operacional, nova regra do Pix</td></tr>
+<tr><td>Perfectiva</td><td>melhorar desempenho, manutenibilidade ou acrescentar melhorias</td><td>deixar a consulta mais rápida</td></tr>
+<tr><td>Preventiva</td><td>corrigir defeitos latentes <strong>antes</strong> que causem falhas em produção</td><td>tratar estouro de campo que ainda não ocorreu</td></tr>
+<tr><td>Aditiva (2022)</td><td>acrescentar funções ou recursos depois da entrega</td><td>nova tela de renegociação de dívidas</td></tr>
+</tbody>
+</table>
+<p>Atenção: função nova muda de nome conforme a fonte. A 14764:2022 chama de aditiva. Muitos livros a põem na perfectiva; outros falam em manutenção evolutiva. A norma define ainda a <strong>emergencial</strong>: mudança não programada que mantém o sistema no ar até a corretiva.</p>
+
+<h4>Leis de Lehman (as mais cobradas)</h4>
+<ul>
+<li><strong>Mudança contínua</strong>: sistema usado no mundo real precisa ser adaptado sempre, senão fica cada vez menos satisfatório.</li>
+<li><strong>Complexidade crescente</strong>: a complexidade aumenta, a menos que se trabalhe para reduzi-la.</li>
+<li><strong>Crescimento contínuo</strong>: as funções precisam crescer para manter o usuário satisfeito.</li>
+<li><strong>Qualidade declinante</strong>: a qualidade parece cair, a menos que o sistema seja mantido com rigor.</li>
+</ul>
+
+<h4>Engenharia reversa, reengenharia e dívida técnica</h4>
+<ul>
+<li><strong>Engenharia reversa</strong>: analisar um sistema para criar representações dele em nível mais alto de abstração (por exemplo, gerar um diagrama de classes a partir do código). Não muda o sistema.</li>
+<li><strong>Reestruturação</strong>: transformar no mesmo nível de abstração, mantendo o comportamento (refatoração é um caso).</li>
+<li><strong>Reengenharia</strong>: examinar e <strong>alterar</strong> o sistema para refazê-lo numa forma nova. Costuma juntar engenharia reversa e engenharia avante.</li>
+<li><strong>Dívida técnica</strong>: metáfora de Ward Cunningham. Atalhos de hoje deixam o código pior; o esforço extra para mudar depois são os <strong>juros</strong>.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Baseline é versão revisada e aprovada; depois dela, só com controle de mudanças.</li>
+<li>No Git, commit é local; só o push envia ao remoto.</li>
+<li>Rebase em commits já publicados é a regra de ouro violada.</li>
+<li>Na SemVer, nova função compatível sobe a MENOR e zera a CORREÇÃO.</li>
+<li>Entrega contínua deixa pronto; implantação contínua publica sozinha.</li>
+<li>Adaptativa é mudança de ambiente; preventiva trata defeito latente, antes que cause falha.</li>
+<li>Engenharia reversa só analisa; reengenharia altera.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>GCS: identificação, controle de mudanças, relato de status, auditoria e liberação.</li>
+<li>Controle de versão distribuído: cada clone tem o histórico completo.</li>
+<li>Merge preserva o histórico real; rebase deixa o histórico linear.</li>
+<li>GitFlow usa main, develop, feature, release e hotfix; trunk-based usa um tronco e branches curtos.</li>
+<li>SemVer: MAIOR (incompatível), MENOR (nova função compatível), CORREÇÃO (falha).</li>
+<li>CI integra pelo menos todo dia com build e testes automáticos.</li>
+<li>DevOps: CALMS e as três maneiras (fluxo, feedback, aprendizado).</li>
+<li>Manutenção corretiva, adaptativa, perfectiva e preventiva; a ISO/IEC/IEEE 14764:2022 acrescenta a aditiva.</li>
+<li>Lehman: mudança contínua e complexidade crescente são as leis mais cobradas.</li>
+</ul>
+</div>

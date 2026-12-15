@@ -1,0 +1,166 @@
+<h2>Modelos de processo de software</h2>
+
+<p>Um <strong>modelo de processo</strong> diz como organizar as quatro atividades fundamentais: em que ordem, quantas vezes e com quanta formalidade. Aqui estão os modelos que mais caem e quando usar cada um.</p>
+
+<h3>Cascata (waterfall)</h3>
+<p>No cascata, as fases são <strong>sequenciais</strong>: uma fase começa quando a anterior termina e é aprovada. Cada fase gera documentos que alimentam a seguinte. É o exemplo típico de processo <strong>dirigido a planos</strong>.</p>
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Modelo cascata desenhado em degraus que descem da esquerda para a direita: Requisitos, Projeto, Implementação, Integração e teste, Operação e manutenção. Setas cheias levam cada fase à seguinte. Setas tracejadas voltam de cada fase para a anterior, indicando correção, que é cara. Legenda: linha cheia significa que a fase seguinte começa; tracejada significa voltar, o que custa caro</title>
+<defs>
+<marker id="cs1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker>
+<marker id="cs2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b5562b"/></marker>
+</defs>
+<rect x="10" y="10" width="170" height="40" rx="6" fill="#0b4f8f"/>
+<text x="95" y="35" font-size="14" fill="#ffffff" text-anchor="middle">Requisitos</text>
+<rect x="115" y="70" width="170" height="40" rx="6" fill="#6a3d9a"/>
+<text x="200" y="95" font-size="14" fill="#ffffff" text-anchor="middle">Projeto</text>
+<rect x="220" y="130" width="170" height="40" rx="6" fill="#2e7d32"/>
+<text x="305" y="155" font-size="14" fill="#ffffff" text-anchor="middle">Implementação</text>
+<rect x="325" y="190" width="170" height="40" rx="6" fill="#b5562b"/>
+<text x="410" y="215" font-size="14" fill="#ffffff" text-anchor="middle">Integração e teste</text>
+<rect x="430" y="250" width="180" height="40" rx="6" fill="#4a5868"/>
+<text x="520" y="275" font-size="14" fill="#ffffff" text-anchor="middle">Operação e manutenção</text>
+<line x1="160" y1="50" x2="160" y2="67" stroke="#4a5868" stroke-width="2" marker-end="url(#cs1)"/>
+<line x1="265" y1="110" x2="265" y2="127" stroke="#4a5868" stroke-width="2" marker-end="url(#cs1)"/>
+<line x1="370" y1="170" x2="370" y2="187" stroke="#4a5868" stroke-width="2" marker-end="url(#cs1)"/>
+<line x1="475" y1="230" x2="475" y2="247" stroke="#4a5868" stroke-width="2" marker-end="url(#cs1)"/>
+<path d="M115,90 H70 V54" fill="none" stroke="#b5562b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#cs2)"/>
+<path d="M220,150 H175 V114" fill="none" stroke="#b5562b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#cs2)"/>
+<path d="M325,210 H280 V174" fill="none" stroke="#b5562b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#cs2)"/>
+<path d="M430,270 H385 V234" fill="none" stroke="#b5562b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#cs2)"/>
+<text x="10" y="262" font-size="13" fill="#4a5868">linha cheia: a fase seguinte começa</text>
+<text x="10" y="282" font-size="13" fill="#b5562b">tracejada: voltar custa caro</text>
+</svg>
+<ul>
+<li><strong>Vantagens</strong>: fácil de gerenciar (cada fase tem um marco) e bem documentado.</li>
+<li><strong>Problema central</strong>: exige requisitos estáveis e bem entendidos logo no início. O cliente só vê software funcionando no fim.</li>
+<li>Mudança tardia é cara: refaz documentos e fases já aprovadas.</li>
+<li>Curiosidade de prova: o artigo de <strong>Royce (1970)</strong>, citado como origem do cascata, já recomendava iterar entre as fases, fazer o trabalho "duas vezes" e envolver o cliente.</li>
+<li>O <strong>modelo V</strong> é uma variação do cascata que liga cada fase de construção a um nível de teste (detalhe no capítulo de testes).</li>
+</ul>
+
+<h3>Incremental</h3>
+<p>O sistema é entregue em <strong>partes (incrementos)</strong>. Cada incremento acrescenta funcionalidades a uma versão que já funciona. As partes mais importantes costumam vir primeiro.</p>
+<ul>
+<li><strong>Vantagens</strong>: custo menor para mudar requisitos, retorno frequente do cliente e entrega mais rápida de algo útil.</li>
+<li><strong>Problemas</strong>: o processo é menos visível para o gerente (pouca documentação por versão) e a estrutura tende a se degradar a cada incremento, se não houver refatoração.</li>
+<li>Exemplo: o portal da prefeitura sai primeiro com o IPTU; depois vêm alvará e certidões.</li>
+</ul>
+
+<h3>Evolucionário e prototipação</h3>
+<p>No modelo <strong>evolucionário</strong>, uma versão inicial é mostrada ao usuário e refinada várias vezes até virar o sistema. A <strong>prototipação</strong> serve para descobrir requisitos que o cliente ainda não sabe explicar.</p>
+<table>
+<thead><tr><th>Tipo de protótipo</th><th>O que acontece com ele</th><th>Quando usar</th></tr></thead>
+<tbody>
+<tr><td><strong>Descartável</strong> (throwaway)</td><td>é jogado fora depois de esclarecer os requisitos; o sistema real é feito do zero, com qualidade</td><td>requisitos confusos e telas que precisam de validação rápida</td></tr>
+<tr><td><strong>Evolutivo</strong></td><td>é melhorado a cada rodada até virar o produto final</td><td>requisitos que só ficam claros com o uso</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Risco do descartável: o cliente querer usar "do jeito que está". Risco do evolutivo: estrutura bagunçada.</li>
+</ul>
+
+<h3>Espiral de Boehm</h3>
+<p>Proposto por <strong>Barry Boehm</strong> (artigo de 1988), o modelo espiral é <strong>dirigido a riscos</strong>. Cada volta da espiral é uma fase do projeto e passa por quatro quadrantes. O custo acumulado cresce à medida que a espiral se abre.</p>
+<svg viewBox="0 0 620 320" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Modelo espiral de Boehm: dois eixos dividem a figura em quatro quadrantes, e uma espiral sai do centro e se abre a cada volta. Quadrante superior esquerdo, 1: definir objetivos, alternativas e restrições. Superior direito, 2: avaliar alternativas, identificar e resolver riscos. Inferior direito, 3: desenvolver e verificar o produto desta volta. Inferior esquerdo, 4: revisar e planejar a próxima volta. Abaixo, a nota: o custo acumulado cresce a cada volta, e a análise de riscos acontece em todas as voltas</title>
+<defs><marker id="es1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17202a"/></marker></defs>
+<rect x="10" y="10" width="295" height="145" fill="#e3eef9"/>
+<rect x="315" y="10" width="295" height="145" fill="#fdecd9"/>
+<rect x="315" y="165" width="295" height="125" fill="#e4f4ea"/>
+<rect x="10" y="165" width="295" height="125" fill="#efe6f6"/>
+<line x1="10" y1="160" x2="610" y2="160" stroke="#4a5868" stroke-width="2"/>
+<line x1="310" y1="10" x2="310" y2="290" stroke="#4a5868" stroke-width="2"/>
+<text font-size="13" fill="#0b4f8f"><tspan x="20" y="32">1. Definir objetivos,</tspan><tspan x="20" y="50">alternativas e restrições</tspan></text>
+<text font-size="13" fill="#b5562b"><tspan x="400" y="32">2. Avaliar alternativas,</tspan><tspan x="400" y="50">identificar e resolver</tspan><tspan x="400" y="68">riscos</tspan></text>
+<text font-size="13" fill="#2e7d32"><tspan x="400" y="262">3. Desenvolver e verificar</tspan><tspan x="400" y="280">o produto desta volta</tspan></text>
+<text font-size="13" fill="#6a3d9a"><tspan x="20" y="262">4. Revisar e planejar</tspan><tspan x="20" y="280">a próxima volta</tspan></text>
+<path d="M310,140 A20,20 0 0 1 310,180 A30,30 0 0 1 310,120 A40,40 0 0 1 310,200 A50,50 0 0 1 310,100 A60,60 0 0 1 310,220 A70,70 0 0 1 310,80 A80,80 0 0 1 380,198" fill="none" stroke="#17202a" stroke-width="2" marker-end="url(#es1)"/>
+<text x="310" y="310" font-size="13" fill="#17202a" text-anchor="middle">custo acumulado cresce a cada volta; análise de riscos em todas as voltas</text>
+</svg>
+<ul>
+<li>Não tem fases fixas: o que se faz em cada volta depende dos riscos mais altos naquele momento.</li>
+<li>Usa protótipos contra riscos e tem o cascata e a prototipação como casos particulares: é um <strong>metamodelo</strong>.</li>
+<li>Desvantagem: exige experiência em análise de riscos; é pesado para projeto pequeno.</li>
+</ul>
+
+<h3>RAD (Rapid Application Development)</h3>
+<p>Formalizado por <strong>James Martin</strong> (livro de 1991), o RAD busca entregar rápido com muita participação do usuário e uso intenso de protótipos e ferramentas. Fases: <strong>planejamento de requisitos</strong>, <strong>projeto com o usuário</strong> (user design), <strong>construção</strong> e <strong>transição</strong> (cutover: conversão de dados, testes, treinamento e entrada em produção).</p>
+
+<h3>Baseado em componentes e reúso</h3>
+<p>O sistema é montado <strong>integrando componentes já existentes</strong>: bibliotecas, serviços prontos, sistemas de prateleira (COTS) configurados. Etapas típicas: especificar requisitos, <strong>buscar componentes</strong>, ajustar os requisitos ao que existe, configurar e integrar.</p>
+<ul>
+<li>Ganha: menos código novo e componentes já testados. Perde: concessões nos requisitos e pouco controle sobre a evolução das partes de terceiros.</li>
+</ul>
+
+<h3>Processo Unificado (UP) e RUP</h3>
+<p>O <strong>Processo Unificado</strong> é um framework <strong>iterativo e incremental</strong>, <strong>dirigido por casos de uso</strong>, <strong>centrado na arquitetura</strong> e focado em atacar cedo os maiores riscos. O <strong>RUP</strong> (Rational Unified Process) é a versão comercial da Rational, depois IBM. Ele divide o projeto em <strong>4 fases</strong>, cada uma com várias iterações e um <strong>marco</strong> no fim.</p>
+<svg viewBox="0 0 620 290" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Esquema simplificado do RUP. Colunas: as fases Concepção, Elaboração, Construção e Transição. Linhas: seis disciplinas de engenharia, com azul escuro para muito esforço, azul claro para médio e branco para pouco. Modelagem de negócio: muito na concepção, médio na elaboração. Requisitos: muito na concepção e na elaboração. Análise e projeto: muito na elaboração, médio na construção. Implementação: médio na elaboração, muito na construção. Teste: médio na elaboração, muito na construção, médio na transição. Implantação: médio na construção, muito na transição</title>
+<g fill="#17202a">
+<rect x="150" y="10" width="112" height="34"/>
+<rect x="266" y="10" width="112" height="34"/>
+<rect x="382" y="10" width="112" height="34"/>
+<rect x="498" y="10" width="112" height="34"/>
+</g>
+<g font-size="13" fill="#ffffff" text-anchor="middle"><text x="206" y="32">Concepção</text><text x="322" y="32">Elaboração</text><text x="438" y="32">Construção</text><text x="554" y="32">Transição</text></g>
+<g stroke="#0b4f8f">
+<rect x="150" y="52" width="112" height="28" fill="#0b4f8f"/><rect x="266" y="52" width="112" height="28" fill="#e3eef9"/><rect x="382" y="52" width="112" height="28" fill="#ffffff"/><rect x="498" y="52" width="112" height="28" fill="#ffffff"/>
+<rect x="150" y="86" width="112" height="28" fill="#0b4f8f"/><rect x="266" y="86" width="112" height="28" fill="#0b4f8f"/><rect x="382" y="86" width="112" height="28" fill="#ffffff"/><rect x="498" y="86" width="112" height="28" fill="#ffffff"/>
+<rect x="150" y="120" width="112" height="28" fill="#ffffff"/><rect x="266" y="120" width="112" height="28" fill="#0b4f8f"/><rect x="382" y="120" width="112" height="28" fill="#e3eef9"/><rect x="498" y="120" width="112" height="28" fill="#ffffff"/>
+<rect x="150" y="154" width="112" height="28" fill="#ffffff"/><rect x="266" y="154" width="112" height="28" fill="#e3eef9"/><rect x="382" y="154" width="112" height="28" fill="#0b4f8f"/><rect x="498" y="154" width="112" height="28" fill="#ffffff"/>
+<rect x="150" y="188" width="112" height="28" fill="#ffffff"/><rect x="266" y="188" width="112" height="28" fill="#e3eef9"/><rect x="382" y="188" width="112" height="28" fill="#0b4f8f"/><rect x="498" y="188" width="112" height="28" fill="#e3eef9"/>
+<rect x="150" y="222" width="112" height="28" fill="#ffffff"/><rect x="266" y="222" width="112" height="28" fill="#ffffff"/><rect x="382" y="222" width="112" height="28" fill="#e3eef9"/><rect x="498" y="222" width="112" height="28" fill="#0b4f8f"/>
+</g>
+<text font-size="13" fill="#17202a"><tspan x="10" y="71">Modelagem de negócio</tspan><tspan x="10" y="105">Requisitos</tspan><tspan x="10" y="139">Análise e projeto</tspan><tspan x="10" y="173">Implementação</tspan><tspan x="10" y="207">Teste</tspan><tspan x="10" y="241">Implantação</tspan></text>
+<text x="10" y="270" font-size="12" fill="#4a5868">azul escuro = muito esforço; azul claro = médio; branco = pouco (esquema simplificado)</text>
+</svg>
+<table>
+<thead><tr><th>Fase</th><th>Objetivo principal</th><th>Marco no fim</th></tr></thead>
+<tbody>
+<tr><td>Concepção (iniciação)</td><td>escopo, caso de negócio e viabilidade</td><td>Objetivos do ciclo de vida</td></tr>
+<tr><td>Elaboração</td><td>tratar os riscos conhecidos e definir e validar a <strong>arquitetura</strong></td><td>Arquitetura do ciclo de vida</td></tr>
+<tr><td>Construção</td><td>programar e testar a maior parte do sistema</td><td>Capacidade operacional inicial</td></tr>
+<tr><td>Transição</td><td>entregar aos usuários: implantação, treinamento, ajustes</td><td>Lançamento do produto</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>9 disciplinas</strong>: 6 de engenharia (modelagem de negócio, requisitos, análise e projeto, implementação, teste, implantação) e 3 de apoio (gerência de projeto, gerência de configuração e mudança, ambiente).</li>
+<li><strong>6 boas práticas</strong>: desenvolver iterativamente, gerenciar requisitos, usar arquitetura baseada em componentes, modelar visualmente (UML), verificar a qualidade e controlar mudanças.</li>
+</ul>
+
+<h3>Quando usar cada modelo</h3>
+<table>
+<thead><tr><th>Modelo</th><th>Use quando</th><th>Evite quando</th></tr></thead>
+<tbody>
+<tr><td>Cascata</td><td>requisitos estáveis, contrato de escopo fechado, sistema embarcado ou crítico</td><td>o cliente ainda não sabe o que quer</td></tr>
+<tr><td>Incremental</td><td>precisa entregar valor cedo, por partes</td><td>a arquitetura não comporta crescer aos poucos</td></tr>
+<tr><td>Prototipação</td><td>requisitos confusos, muita interface com usuário</td><td>não há tempo do usuário para avaliar</td></tr>
+<tr><td>Espiral</td><td>projeto grande, caro e de alto risco</td><td>projeto pequeno e simples</td></tr>
+<tr><td>RAD</td><td>prazo curto, sistema modular, usuário disponível</td><td>sistema crítico ou muito grande</td></tr>
+<tr><td>RUP</td><td>projeto médio ou grande, guiado por casos de uso e arquitetura</td><td>equipe pequena que quer pouca cerimônia</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>Espiral é dirigido a riscos; RUP é dirigido por casos de uso e centrado na arquitetura.</li>
+<li>No RUP, a arquitetura é definida e validada na Elaboração, não na Construção.</li>
+<li>Fase não é disciplina: as 4 fases se sucedem; as 9 disciplinas atravessam as fases, com esforço maior ou menor em cada iteração.</li>
+<li>Protótipo descartável é jogado fora; o evolutivo vira o produto.</li>
+<li>Incremental entrega partes que já funcionam; o cascata só entrega no fim.</li>
+<li>O artigo de Royce de 1970 não defendia um cascata rígido sem retorno.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Cascata: fases em sequência, exige requisitos estáveis, mudança tardia é cara.</li>
+<li>Incremental: entregas por partes, retorno cedo do cliente, risco de degradar a estrutura.</li>
+<li>Prototipação: descartável (joga fora) ou evolutiva (vira o produto).</li>
+<li>Espiral de Boehm: quatro quadrantes por volta, foco em riscos, metamodelo.</li>
+<li>RAD (James Martin): planejamento de requisitos, projeto com usuário, construção e transição.</li>
+<li>Componentes: montar o sistema integrando partes prontas.</li>
+<li>RUP: Concepção, Elaboração, Construção e Transição; 9 disciplinas; iterativo e incremental.</li>
+</ul>
+</div>
