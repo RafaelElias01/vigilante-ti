@@ -1,0 +1,147 @@
+<h2>Arquitetura e organização de computadores</h2>
+
+<p>O capítulo "Hardware e software" mostrou as peças. Aqui você vê como elas trabalham juntas: como o processador executa uma instrução, qual a diferença entre processadores <strong>CISC</strong> e <strong>RISC</strong> e como o computador conversa com teclado, disco e rede (<strong>entrada e saída</strong>, ou E/S).</p>
+<p>Duas palavras que parecem iguais: <strong>arquitetura</strong> é o que o programador enxerga (o conjunto de instruções, os registradores, os tipos de dados); <strong>organização</strong> é como isso é construído por dentro (circuitos, tamanho da cache, frequência). Dois processadores podem ter a mesma arquitetura e organizações diferentes, como um modelo barato e um caro da mesma família.</p>
+
+<h3>O modelo de von Neumann</h3>
+<svg viewBox="0 0 620 162" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Modelo de von Neumann. Processador com unidade de controle, unidade lógica e aritmética e registradores. Memória principal guarda programa e dados juntos. Dispositivos de entrada e saída. Barramentos ligam tudo.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Von Neumann: programa e dados na mesma memória</text>
+<rect x="0" y="32" width="148" height="126" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
+<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">CPU</text>
+<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">unidade de</text>
+<text x="74" y="100" font-size="12" fill="#17202a" text-anchor="middle">controle</text>
+<text x="74" y="122" font-size="12" fill="#17202a" text-anchor="middle">ULA</text>
+<text x="74" y="144" font-size="12" fill="#17202a" text-anchor="middle">registradores</text>
+<rect x="158" y="32" width="148" height="126" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="158" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
+<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Memória</text>
+<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">programa e dados</text>
+<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">no mesmo lugar</text>
+<rect x="315" y="32" width="148" height="126" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="315" y="32" width="148" height="32" rx="8" fill="#b5562b"/>
+<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Entrada e saída</text>
+<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">teclado, disco,</text>
+<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">rede, vídeo</text>
+<rect x="472" y="32" width="148" height="126" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<rect x="472" y="32" width="148" height="32" rx="8" fill="#455a64"/>
+<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Barramentos</text>
+<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">dados, endereços</text>
+<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">e controle</text>
+</svg>
+<ul>
+<li>A ideia central é o <strong>programa armazenado</strong>: as instruções ficam na memória, junto com os dados, e o processador as busca uma a uma.</li>
+<li>A <strong>unidade de controle</strong> comanda o ciclo; a <strong>ULA</strong> (unidade lógica e aritmética) faz contas e comparações; os <strong>registradores</strong> são a memória mais rápida, dentro da CPU.</li>
+<li>Registradores que caem: <strong>PC</strong> (contador de programa), que guarda o endereço da próxima instrução, e <strong>IR</strong> (registrador de instrução), que guarda a instrução que está sendo executada.</li>
+<li>Na arquitetura <strong>Harvard</strong>, instruções e dados ficam em memórias separadas, com caminhos separados. É comum em microcontroladores e no nível das caches L1 (uma para instruções, outra para dados).</li>
+</ul>
+
+<h3>Ciclo de instrução</h3>
+<svg viewBox="0 0 620 148" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ciclo de instrução. Busca: o processador envia o endereço guardado no PC e a memória devolve a instrução, que vai para o IR; o PC avança. Decodificação: a unidade de controle descobre que operação é e quais operandos usa. Execução: a ULA ou outra unidade faz a operação. Escrita do resultado em registrador ou memória. Depois o ciclo recomeça; se houver interrupção pendente, ela é atendida entre um ciclo e outro.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Busca, decodifica, executa (e recomeça)</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="106" height="112" rx="8" fill="#0b4f8f"/>
+<text x="53" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Busca</text>
+<text x="53" y="76" font-size="12" fill="#ffffff" text-anchor="middle">PC aponta;</text>
+<text x="53" y="92" font-size="12" fill="#ffffff" text-anchor="middle">instrução vai</text>
+<text x="53" y="108" font-size="12" fill="#ffffff" text-anchor="middle">para o IR; PC</text>
+<text x="53" y="124" font-size="12" fill="#ffffff" text-anchor="middle">avança</text>
+<line x1="108" y1="88" x2="124" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="128" y="32" width="106" height="112" rx="8" fill="#2e7d32"/>
+<text x="182" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Decodifica</text>
+<text x="182" y="76" font-size="12" fill="#ffffff" text-anchor="middle">que operação?</text>
+<text x="182" y="92" font-size="12" fill="#ffffff" text-anchor="middle">quais</text>
+<text x="182" y="108" font-size="12" fill="#ffffff" text-anchor="middle">operandos?</text>
+<line x1="237" y1="88" x2="253" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="257" y="32" width="106" height="112" rx="8" fill="#b5562b"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Executa</text>
+<text x="310" y="76" font-size="12" fill="#ffffff" text-anchor="middle">ULA faz a</text>
+<text x="310" y="92" font-size="12" fill="#ffffff" text-anchor="middle">operação</text>
+<line x1="365" y1="88" x2="381" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="385" y="32" width="106" height="112" rx="8" fill="#6a3d9a"/>
+<text x="438" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Grava</text>
+<text x="438" y="76" font-size="12" fill="#ffffff" text-anchor="middle">resultado em</text>
+<text x="438" y="92" font-size="12" fill="#ffffff" text-anchor="middle">registrador</text>
+<text x="438" y="108" font-size="12" fill="#ffffff" text-anchor="middle">ou memória</text>
+<line x1="494" y1="88" x2="510" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="514" y="32" width="106" height="112" rx="8" fill="#b3261e"/>
+<text x="567" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Interrupção?</text>
+<text x="567" y="76" font-size="12" fill="#ffffff" text-anchor="middle">atendida</text>
+<text x="567" y="92" font-size="12" fill="#ffffff" text-anchor="middle">entre um</text>
+<text x="567" y="108" font-size="12" fill="#ffffff" text-anchor="middle">ciclo e outro</text>
+</svg>
+<ul>
+<li>O processador "solicita a leitura da memória enviando o endereço da instrução (PC)", recebe a instrução, decodifica e executa.</li>
+<li><strong>Pipeline</strong> é a linha de montagem: enquanto uma instrução executa, a seguinte já está sendo decodificada e outra está sendo buscada. Cada instrução não fica mais rápida, mas terminam mais instruções por segundo.</li>
+<li>Desvios (um "se" no programa) atrapalham o pipeline, porque o processador não sabe qual instrução buscar em seguida. Para isso existe a <strong>previsão de desvio</strong>.</li>
+</ul>
+
+<h3>CISC × RISC</h3>
+<table>
+<thead><tr><th>Ponto</th><th>CISC</th><th>RISC</th></tr></thead>
+<tbody>
+<tr><td>Nome</td><td>Complex Instruction Set Computer</td><td>Reduced Instruction Set Computer</td></tr>
+<tr><td>Instruções</td><td>Muitas, complexas, de tamanho variável</td><td>Poucas, simples, de tamanho fixo</td></tr>
+<tr><td>Acesso à memória</td><td>Muitas instruções operam direto na memória</td><td>Só carregar e armazenar (load/store) acessam a memória</td></tr>
+<tr><td>Registradores</td><td>Menos registradores</td><td>Mais registradores</td></tr>
+<tr><td>Controle</td><td>Muitas vezes microprogramado</td><td>Em geral por circuito (hardwired)</td></tr>
+<tr><td>Pipeline</td><td>Mais difícil</td><td>Mais fácil, porque as instruções se parecem</td></tr>
+<tr><td>Exemplos</td><td>x86 (Intel e AMD)</td><td>ARM (celulares), RISC-V, MIPS</td></tr>
+</tbody>
+</table>
+<p>Para memorizar: <strong>CISC</strong> faz muito com uma instrução; <strong>RISC</strong> faz pouco com cada uma, mas faz muito rápido. Hoje a fronteira é borrada: processadores x86 traduzem internamente as instruções CISC em micro-operações parecidas com RISC.</p>
+
+<h3>Entrada e saída</h3>
+<p>Cada dispositivo tem um <strong>controlador</strong> (hardware que "converte sinais entre processador e dispositivo") e o sistema operacional usa um <strong>driver</strong> (software que lida com as peculiaridades de cada dispositivo). Há três jeitos de a CPU conversar com o dispositivo:</p>
+<svg viewBox="0 0 620 151" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três técnicas de entrada e saída, da que mais ocupa a CPU para a que menos ocupa. E/S programada ou polling: a CPU fica perguntando se o dispositivo está pronto. E/S por interrupção: a CPU faz outra coisa e o dispositivo avisa quando terminou. DMA, acesso direto à memória: um controlador próprio copia o bloco inteiro para a memória e só avisa no fim, por interrupção.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quem trabalha na E/S? Da CPU mais ocupada para a mais livre</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="32" width="120" height="33" rx="8" fill="#b3261e"/>
+<text x="60" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Programada</text>
+<text x="132" y="52" font-size="12" fill="#17202a" text-anchor="start">CPU pergunta sem parar se está pronto (polling)</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#fdf6dc" stroke="#8a6d00" stroke-width="1.5"/>
+<rect x="0" y="73" width="120" height="33" rx="8" fill="#8a6d00"/>
+<text x="60" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Interrupção</text>
+<text x="132" y="94" font-size="12" fill="#17202a" text-anchor="start">CPU faz outra coisa; o dispositivo avisa</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="114" width="120" height="33" rx="8" fill="#2e7d32"/>
+<text x="60" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DMA</text>
+<text x="132" y="134" font-size="12" fill="#17202a" text-anchor="start">controlador copia o bloco direto na memória e avisa no fim</text>
+</svg>
+<ul>
+<li><strong>E/S programada</strong>: a CPU espera o dispositivo ficar pronto, palavra por palavra. Simples, mas desperdiça processador (espera ocupada).</li>
+<li><strong>E/S por interrupção</strong>: a CPU "executa outro processo até ser chamado por interrupção". Bom para dispositivos lentos, como o teclado.</li>
+<li><strong>DMA</strong> (acesso direto à memória): o controlador de DMA transfere o bloco inteiro entre o dispositivo e a memória e avisa por interrupção quando termina. Ideal para grandes volumes, como disco e rede.</li>
+<li>E/S <strong>mapeada em memória</strong>: os registradores do dispositivo aparecem como endereços de memória. E/S <strong>isolada</strong>: há instruções especiais de E/S (no x86, IN e OUT).</li>
+</ul>
+
+<div class="exemplo">
+<ul>
+<li>Teclado: cada tecla gera uma interrupção.</li>
+<li>Copiar um arquivo grande do SSD: DMA, para não prender a CPU em cada byte.</li>
+<li>Um microcontrolador simples lendo um botão em laço: E/S programada.</li>
+</ul>
+</div>
+
+<div class="atencao">
+<ul>
+<li>PC guarda o endereço da próxima instrução; IR guarda a instrução atual.</li>
+<li>RISC: instruções simples, tamanho fixo, load/store, muitos registradores.</li>
+<li>CISC: instruções complexas, tamanho variável, microprograma.</li>
+<li>x86 é CISC; ARM é RISC.</li>
+<li>DMA é a técnica que menos ocupa a CPU.</li>
+<li>Pipeline aumenta a vazão, não acelera uma instrução isolada.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Von Neumann: programa e dados na mesma memória; Harvard: separados.</li>
+<li>Ciclo: busca, decodificação, execução, escrita.</li>
+<li>CISC × RISC: complexidade da instrução contra simplicidade e velocidade.</li>
+<li>E/S: programada, por interrupção e por DMA.</li>
+</ul>
+</div>
