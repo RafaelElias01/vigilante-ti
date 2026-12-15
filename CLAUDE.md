@@ -26,6 +26,7 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
 - Senha única: PDFs e simulados vão ao ar cifrados (`modelo/cofre.mjs`: AES-256-GCM por arquivo, chave embrulhada em RSA-OAEP; a privada em `chave.json` fica protegida pela senha com PBKDF2 de 600 mil voltas). O Actions cifra só com a chave pública, sem secret. A senha não fica no repositório; trocar com `apostilas/senha.mjs`. Apostila nova: só entrar em `APOSTILAS` no `gerar.mjs` (e no laço do teste de equilíbrio).
 - O repositório é público: capítulos e `questoes.json` continuam legíveis no GitHub, e o histórico tem PDFs em claro de antes do cofre.
 - Apostila 03 (Direito Administrativo): cada regra de lei com trecho literal em `03-direito-administrativo/FONTES.md`. Valores de dispensa (Lei 14.133, art. 75) mudam todo ano por decreto: conferir em janeiro.
+- Apostila 05 (Segurança da Informação): aprofunda o cap. 11 da 04 sem repetir. Mudam com o tempo e devem ser conferidos: tipos de certificado da ICP-Brasil (Res. CG 211/2024 tirou A1, A2 e S1–S4), PNSI (Decreto 12.572/2025 revogou o 9.637/2018), OWASP Top 10 (edição 2025), NIST SP 800-61 (rev. 3 de 2025). Contagens da ISO 27002:2022 (37/8/14/34, 11 novos) só têm fonte secundária: a norma é paga, não citar cópia integral.
 
 ## Regras do projeto
 - Educação com o site: um pedido por vez, pausa (`pausaEntrePedidosMs`) e limite

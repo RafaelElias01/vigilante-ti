@@ -1,0 +1,210 @@
+<h2>Gestão de riscos e de incidentes</h2>
+
+<p>Ninguém protege tudo com a mesma força: a gestão de riscos decide <strong>onde</strong> gastar esforço. Quando algo dá errado, a gestão de incidentes decide <strong>como</strong> reagir. Este capítulo segue a ISO 31000 e a ISO/IEC 27005 (riscos), o NIST SP 800-61 e o NIST CSF 2.0 (incidentes). Ativo, ameaça, vulnerabilidade e incidente foram definidos no capítulo 01.</p>
+
+<h3>O processo de gestão de riscos</h3>
+<p>A <strong>ISO 31000:2018</strong> (gestão de riscos, diretrizes) vale para qualquer tipo de risco; a <strong>ISO/IEC 27005:2022</strong> aplica a mesma lógica à segurança da informação, apoiando o SGSI da 27001. O processo é iterativo: volta ao começo sempre que o contexto muda.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Processo de gestão de riscos da ISO 31000. No centro, em sequência: escopo, contexto e critérios; depois o processo de avaliação de riscos, formado por identificação, análise e avaliação; depois o tratamento de riscos. À esquerda, em toda a altura, comunicação e consulta. À direita, monitoramento e análise crítica. Embaixo, registro e relato.</title>
+<defs><marker id="seta-11-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="10" width="110" height="234" rx="6" fill="#6a3d9a"/>
+<text x="65" y="118" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Comunicação</text>
+<text x="65" y="138" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">e consulta</text>
+<rect x="500" y="10" width="110" height="234" rx="6" fill="#6a3d9a"/>
+<text x="555" y="118" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Monitoramento</text>
+<text x="555" y="138" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">e análise crítica</text>
+<rect x="140" y="10" width="340" height="34" rx="6" fill="#4a5868"/>
+<text x="310" y="32" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Escopo, contexto e critérios</text>
+<line x1="310" y1="44" x2="310" y2="58" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-11-a)"/>
+<rect x="140" y="60" width="340" height="132" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="310" y="78" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Processo de avaliação de riscos</text>
+<rect x="160" y="86" width="300" height="28" rx="5" fill="#0b4f8f"/>
+<text x="310" y="105" font-size="13" fill="#ffffff" text-anchor="middle">Identificação: achar e descrever</text>
+<rect x="160" y="120" width="300" height="28" rx="5" fill="#0b4f8f"/>
+<text x="310" y="139" font-size="13" fill="#ffffff" text-anchor="middle">Análise: nível = probabilidade × impacto</text>
+<rect x="160" y="154" width="300" height="28" rx="5" fill="#0b4f8f"/>
+<text x="310" y="173" font-size="13" fill="#ffffff" text-anchor="middle">Avaliação: comparar com os critérios</text>
+<line x1="310" y1="192" x2="310" y2="206" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-11-a)"/>
+<rect x="140" y="208" width="340" height="36" rx="6" fill="#2e7d32"/>
+<text x="310" y="231" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Tratamento de riscos</text>
+<rect x="10" y="256" width="600" height="34" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="310" y="278" font-size="13" font-weight="bold" fill="#4a5868" text-anchor="middle">Registro e relato</text>
+</svg>
+
+<div class="atencao">
+<ul>
+<li>"Processo de avaliação de riscos" (risk assessment) é o conjunto <strong>identificação + análise + avaliação</strong>; a etapa "avaliação" sozinha é só a última delas.</li>
+<li><strong>Análise</strong> mede o nível do risco; <strong>avaliação</strong> compara esse nível com os critérios e decide o que precisa de tratamento e com que prioridade.</li>
+<li>Comunicação e consulta, e monitoramento e análise crítica, acontecem durante <strong>todo</strong> o processo, não só no fim.</li>
+</ul>
+</div>
+
+<h3>Matriz de risco (análise qualitativa)</h3>
+<p>Na análise qualitativa, probabilidade e impacto recebem notas (de 1 a 5, por exemplo) e o <strong>nível de risco = probabilidade × impacto</strong>. O esquema usa as faixas do guia de gestão de riscos do Ministério da Gestão (MGI); cada organização define as suas.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Matriz de risco cinco por cinco. Linhas: probabilidade de 1 a 5, de baixo para cima. Colunas: impacto de 1 a 5. Cada célula mostra probabilidade vezes impacto. Faixas: 1 a 3 pequeno, em verde; 4 a 6 moderado, em azul; 8 a 12 alto, em laranja; 15 a 25 crítico, em vermelho. Exemplo marcado: probabilidade 4 e impacto 5 dá 20, risco crítico.</title>
+<text x="20" y="150" font-size="13" font-weight="bold" fill="#17202a" transform="rotate(-90 20 150)" text-anchor="middle">Probabilidade</text>
+<text x="230" y="290" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Impacto</text>
+<g font-size="12" fill="#17202a" text-anchor="middle">
+<text x="45" y="49">5</text><text x="45" y="99">4</text><text x="45" y="149">3</text><text x="45" y="199">2</text><text x="45" y="249">1</text>
+<text x="85" y="273">1</text><text x="157" y="273">2</text><text x="229" y="273">3</text><text x="301" y="273">4</text><text x="373" y="273">5</text>
+</g>
+<g font-size="13" font-weight="bold" text-anchor="middle">
+<rect x="55" y="20" width="70" height="46" fill="#0b4f8f" stroke="#ffffff"/><text x="90" y="48" fill="#ffffff">5</text><rect x="127" y="20" width="70" height="46" fill="#b5562b" stroke="#ffffff"/><text x="162" y="48" fill="#ffffff">10</text><rect x="199" y="20" width="70" height="46" fill="#b3261e" stroke="#ffffff"/><text x="234" y="48" fill="#ffffff">15</text><rect x="271" y="20" width="70" height="46" fill="#b3261e" stroke="#ffffff"/><text x="306" y="48" fill="#ffffff">20</text><rect x="343" y="20" width="70" height="46" fill="#b3261e" stroke="#ffffff"/><text x="378" y="48" fill="#ffffff">25</text>
+<rect x="55" y="70" width="70" height="46" fill="#0b4f8f" stroke="#ffffff"/><text x="90" y="98" fill="#ffffff">4</text><rect x="127" y="70" width="70" height="46" fill="#b5562b" stroke="#ffffff"/><text x="162" y="98" fill="#ffffff">8</text><rect x="199" y="70" width="70" height="46" fill="#b5562b" stroke="#ffffff"/><text x="234" y="98" fill="#ffffff">12</text><rect x="271" y="70" width="70" height="46" fill="#b3261e" stroke="#ffffff"/><text x="306" y="98" fill="#ffffff">16</text><rect x="343" y="70" width="70" height="46" fill="#b3261e" stroke="#17202a" stroke-width="3"/><text x="378" y="98" fill="#ffffff">20</text>
+<rect x="55" y="120" width="70" height="46" fill="#2e7d32" stroke="#ffffff"/><text x="90" y="148" fill="#ffffff">3</text><rect x="127" y="120" width="70" height="46" fill="#0b4f8f" stroke="#ffffff"/><text x="162" y="148" fill="#ffffff">6</text><rect x="199" y="120" width="70" height="46" fill="#b5562b" stroke="#ffffff"/><text x="234" y="148" fill="#ffffff">9</text><rect x="271" y="120" width="70" height="46" fill="#b5562b" stroke="#ffffff"/><text x="306" y="148" fill="#ffffff">12</text><rect x="343" y="120" width="70" height="46" fill="#b3261e" stroke="#ffffff"/><text x="378" y="148" fill="#ffffff">15</text>
+<rect x="55" y="170" width="70" height="46" fill="#2e7d32" stroke="#ffffff"/><text x="90" y="198" fill="#ffffff">2</text><rect x="127" y="170" width="70" height="46" fill="#0b4f8f" stroke="#ffffff"/><text x="162" y="198" fill="#ffffff">4</text><rect x="199" y="170" width="70" height="46" fill="#0b4f8f" stroke="#ffffff"/><text x="234" y="198" fill="#ffffff">6</text><rect x="271" y="170" width="70" height="46" fill="#b5562b" stroke="#ffffff"/><text x="306" y="198" fill="#ffffff">8</text><rect x="343" y="170" width="70" height="46" fill="#b5562b" stroke="#ffffff"/><text x="378" y="198" fill="#ffffff">10</text>
+<rect x="55" y="220" width="70" height="40" fill="#2e7d32" stroke="#ffffff"/><text x="90" y="245" fill="#ffffff">1</text><rect x="127" y="220" width="70" height="40" fill="#2e7d32" stroke="#ffffff"/><text x="162" y="245" fill="#ffffff">2</text><rect x="199" y="220" width="70" height="40" fill="#2e7d32" stroke="#ffffff"/><text x="234" y="245" fill="#ffffff">3</text><rect x="271" y="220" width="70" height="40" fill="#0b4f8f" stroke="#ffffff"/><text x="306" y="245" fill="#ffffff">4</text><rect x="343" y="220" width="70" height="40" fill="#0b4f8f" stroke="#ffffff"/><text x="378" y="245" fill="#ffffff">5</text>
+</g>
+<rect x="440" y="30" width="22" height="22" fill="#2e7d32"/><text x="470" y="46" font-size="13" fill="#17202a">1 a 3: pequeno</text>
+<rect x="440" y="64" width="22" height="22" fill="#0b4f8f"/><text x="470" y="80" font-size="13" fill="#17202a">4 a 6: moderado</text>
+<rect x="440" y="98" width="22" height="22" fill="#b5562b"/><text x="470" y="114" font-size="13" fill="#17202a">8 a 12: alto</text>
+<rect x="440" y="132" width="22" height="22" fill="#b3261e"/><text x="470" y="148" font-size="13" fill="#17202a">15 a 25: crítico</text>
+<text x="440" y="190" font-size="12" fill="#17202a">Contorno preto:</text>
+<text x="440" y="206" font-size="12" fill="#17202a">P = 4 e I = 5</text>
+<text x="440" y="222" font-size="12" fill="#17202a">4 × 5 = 20, crítico</text>
+</svg>
+
+<h3>Análise quantitativa: SLE, ARO e ALE</h3>
+<table>
+<thead><tr><th>Sigla</th><th>Nome</th><th>Como calcula</th></tr></thead>
+<tbody>
+<tr><td>AV</td><td>valor do ativo (asset value)</td><td>quanto vale o ativo, em dinheiro</td></tr>
+<tr><td>EF</td><td>fator de exposição</td><td>% do valor perdido se o risco acontecer uma vez</td></tr>
+<tr><td>SLE</td><td>expectativa de perda única</td><td><strong>SLE = AV × EF</strong></td></tr>
+<tr><td>ARO</td><td>taxa anual de ocorrência</td><td>quantas vezes por ano se espera o evento (0,5 = uma vez a cada 2 anos)</td></tr>
+<tr><td>ALE</td><td>expectativa de perda anual</td><td><strong>ALE = SLE × ARO</strong></td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p>Um servidor de banco de dados vale R$ 200.000 (AV). Um ataque destruiria 25% do valor (EF). Espera-se um ataque a cada 2 anos (ARO = 0,5).</p>
+<ol>
+<li>SLE = 200.000 × 0,25 = <strong>R$ 50.000</strong> por ocorrência.</li>
+<li>ALE = 50.000 × 0,5 = <strong>R$ 25.000</strong> por ano.</li>
+<li>Um controle de R$ 10.000 por ano baixa o ARO para 0,1: novo ALE = 50.000 × 0,1 = R$ 5.000.</li>
+<li>Ganho anual = 25.000 − 5.000 − 10.000 = <strong>R$ 10.000</strong>: o controle compensa.</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>Qualitativa usa escalas (baixo, médio, alto); quantitativa usa valores em dinheiro.</li>
+<li>O controle vale a pena quando a redução do ALE é maior que o custo anual do controle.</li>
+<li>ARO pode ser maior que 1: três ataques por ano é ARO = 3.</li>
+</ul>
+</div>
+
+<h3>Tratamento de riscos</h3>
+<table>
+<thead><tr><th>Opção</th><th>O que faz</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Mitigar (reduzir, modificar)</td><td>adota controles que reduzem a probabilidade ou o impacto</td><td>instalar MFA, fazer backup, aplicar patches</td></tr>
+<tr><td>Evitar</td><td>descontinua a atividade que gera o risco</td><td>desligar um sistema antigo exposto na internet</td></tr>
+<tr><td>Compartilhar (transferir)</td><td>passa parte do risco a terceiros</td><td>contratar seguro cibernético ou terceirizar com contrato</td></tr>
+<tr><td>Aceitar (reter)</td><td>assume o risco, sem nova medida</td><td>risco pequeno, abaixo do apetite</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Risco inerente:</strong> o risco antes de qualquer controle.</li>
+<li><strong>Risco residual:</strong> o que sobra depois dos controles. Na prática não chega a zero: o NIST lembra que eliminar todo o risco é, em geral, impraticável.</li>
+<li><strong>Apetite a risco:</strong> nível de exposição que a organização considera aceitável. Risco residual acima do apetite exige novo tratamento.</li>
+</ul>
+
+<h3>Gestão de incidentes: o NIST SP 800-61</h3>
+<p>A <strong>revisão 2</strong> (2012) descreve um ciclo de vida em quatro fases, ainda muito cobrado. A <strong>revisão 3</strong> (abril de 2025) substituiu a 2 e reorganizou a resposta a incidentes pelas seis funções do <strong>NIST CSF 2.0</strong>.</p>
+
+<svg viewBox="0 0 620 290" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação do NIST SP 800-61. À esquerda, revisão 2 de 2012, quatro fases em sequência: preparação; detecção e análise; contenção, erradicação e recuperação; atividade pós-incidente, com seta voltando à preparação. À direita, revisão 3 de 2025, baseada no CSF 2.0: preparação feita pelas funções Governar, Identificar e Proteger; resposta ao incidente feita por Detectar, Responder e Recuperar.</title>
+<defs><marker id="seta-11-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="150" y="20" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Rev. 2 (2012): 4 fases</text>
+<rect x="20" y="32" width="260" height="40" rx="6" fill="#0b4f8f"/>
+<text x="150" y="57" font-size="13" fill="#ffffff" text-anchor="middle">1 Preparação</text>
+<rect x="20" y="92" width="260" height="40" rx="6" fill="#0b4f8f"/>
+<text x="150" y="117" font-size="13" fill="#ffffff" text-anchor="middle">2 Detecção e análise</text>
+<rect x="20" y="152" width="260" height="40" rx="6" fill="#0b4f8f"/>
+<text x="150" y="171" font-size="13" fill="#ffffff" text-anchor="middle">3 Contenção, erradicação</text>
+<text x="150" y="186" font-size="13" fill="#ffffff" text-anchor="middle">e recuperação</text>
+<rect x="20" y="212" width="260" height="40" rx="6" fill="#0b4f8f"/>
+<text x="150" y="237" font-size="13" fill="#ffffff" text-anchor="middle">4 Atividade pós-incidente</text>
+<line x1="150" y1="72" x2="150" y2="88" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-11-b)"/>
+<line x1="150" y1="132" x2="150" y2="148" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-11-b)"/>
+<line x1="150" y1="192" x2="150" y2="208" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-11-b)"/>
+<path d="M20,232 L8,232 L8,52 L16,52" fill="none" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-11-b)"/>
+<text x="150" y="276" font-size="12" fill="#17202a" text-anchor="middle">lições aprendidas voltam à preparação</text>
+<text x="470" y="20" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Rev. 3 (2025): funções do CSF 2.0</text>
+<rect x="330" y="32" width="280" height="110" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="470" y="52" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Preparação (antes)</text>
+<rect x="345" y="62" width="250" height="22" rx="4" fill="#2e7d32"/><text x="470" y="78" font-size="13" fill="#ffffff" text-anchor="middle">Governar</text>
+<rect x="345" y="88" width="250" height="22" rx="4" fill="#2e7d32"/><text x="470" y="104" font-size="13" fill="#ffffff" text-anchor="middle">Identificar</text>
+<rect x="345" y="114" width="250" height="22" rx="4" fill="#2e7d32"/><text x="470" y="130" font-size="13" fill="#ffffff" text-anchor="middle">Proteger</text>
+<line x1="470" y1="142" x2="470" y2="156" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-11-b)"/>
+<rect x="330" y="158" width="280" height="110" rx="6" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="470" y="178" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">Resposta ao incidente</text>
+<rect x="345" y="188" width="250" height="22" rx="4" fill="#b3261e"/><text x="470" y="204" font-size="13" fill="#ffffff" text-anchor="middle">Detectar</text>
+<rect x="345" y="214" width="250" height="22" rx="4" fill="#b3261e"/><text x="470" y="230" font-size="13" fill="#ffffff" text-anchor="middle">Responder</text>
+<rect x="345" y="240" width="250" height="22" rx="4" fill="#b3261e"/><text x="470" y="256" font-size="13" fill="#ffffff" text-anchor="middle">Recuperar</text>
+</svg>
+
+<div class="exemplo">
+<p>Ransomware na prefeitura, pelas fases da rev. 2:</p>
+<ol>
+<li><strong>Preparação:</strong> equipe definida, plano escrito, backups offline testados.</li>
+<li><strong>Detecção e análise:</strong> o antimalware alerta; a equipe confirma que é incidente e mede o alcance.</li>
+<li><strong>Contenção, erradicação e recuperação:</strong> isola as máquinas da rede, remove o malware, restaura do backup.</li>
+<li><strong>Pós-incidente:</strong> reunião de lições aprendidas e ajuste do plano.</li>
+</ol>
+</div>
+
+<h3>NIST CSF 2.0</h3>
+<p>O <strong>Cybersecurity Framework 2.0</strong> (fevereiro de 2024) organiza a gestão de riscos cibernéticos em seis funções. <strong>Governar</strong> foi a novidade da versão 2.0 e fica no centro, porque orienta as outras cinco.</p>
+<table>
+<thead><tr><th>Função</th><th>Ideia central</th></tr></thead>
+<tbody>
+<tr><td>Governar (GV)</td><td>estratégia, expectativas e política de risco definidas, comunicadas e monitoradas</td></tr>
+<tr><td>Identificar (ID)</td><td>os riscos atuais da organização são entendidos</td></tr>
+<tr><td>Proteger (PR)</td><td>salvaguardas para gerir os riscos são usadas</td></tr>
+<tr><td>Detectar (DE)</td><td>possíveis ataques e comprometimentos são encontrados e analisados</td></tr>
+<tr><td>Responder (RS)</td><td>ações sobre um incidente detectado são tomadas</td></tr>
+<tr><td>Recuperar (RC)</td><td>ativos e operações afetados são restaurados</td></tr>
+</tbody>
+</table>
+
+<h3>Quem responde ao incidente</h3>
+<ul>
+<li><strong>CSIRT</strong> é o nome geral de um grupo de resposta a incidentes de segurança. No governo federal, cada órgão tem a sua <strong>ETIR</strong> (Equipe de Prevenção, Tratamento e Resposta a Incidentes Cibernéticos).</li>
+<li>O <strong>CTIR Gov</strong> (Centro de Prevenção, Tratamento e Resposta a Incidentes Cibernéticos de Governo), ligado ao <strong>GSI/PR</strong>, coordena a resposta a incidentes nas redes da administração pública federal.</li>
+<li>A família <strong>ISO/IEC 27035</strong> trata da gestão de incidentes: preparar, detectar, relatar, avaliar, responder e aplicar lições aprendidas.</li>
+</ul>
+
+<h3>Evidência digital e cadeia de custódia</h3>
+<p>Se o incidente pode virar processo, as provas precisam ser preservadas. O Código de Processo Penal (art. 158-A, incluído pela Lei 13.964/2019) define <strong>cadeia de custódia</strong> como o conjunto de procedimentos para manter e documentar a história cronológica do vestígio. A <strong>ISO/IEC 27037</strong> orienta identificação, coleta, aquisição e preservação de evidência digital. Na prática: registrar quem pegou, quando e onde; trabalhar sobre cópia; conferir a cópia por hash (capítulo 05).</p>
+
+<h3>Gestão de vulnerabilidades e patches</h3>
+<ol>
+<li><strong>Inventariar</strong> os ativos (não se protege o que não se conhece).</li>
+<li><strong>Varrer</strong> em busca de vulnerabilidades conhecidas.</li>
+<li><strong>Priorizar</strong> pela gravidade (CVSS) e pela exposição do ativo.</li>
+<li><strong>Corrigir</strong>: aplicar o patch (testado antes) ou um controle compensatório.</li>
+<li><strong>Verificar</strong> se a correção funcionou, e repetir o ciclo.</li>
+</ol>
+<ul>
+<li><strong>CVE:</strong> lista pública em que cada vulnerabilidade conhecida recebe um identificador único, uma descrição e ao menos uma referência; alimenta a NVD (base do NIST).</li>
+<li><strong>CVSS:</strong> sistema que dá nota de gravidade à vulnerabilidade; a versão atual é a 4.0 (novembro de 2023). Faixas: nenhuma 0,0; baixa 0,1 a 3,9; média 4,0 a 6,9; alta 7,0 a 8,9; crítica 9,0 a 10,0.</li>
+</ul>
+
+<div class="resumo">
+<ul>
+<li>Processo (ISO 31000/27005): contexto, identificação, análise, avaliação, tratamento; comunicação e monitoramento o tempo todo.</li>
+<li>Nível de risco = probabilidade × impacto; a matriz mostra as faixas de prioridade.</li>
+<li>SLE = AV × EF; ALE = SLE × ARO; controle compensa se reduz o ALE mais do que custa.</li>
+<li>Tratamento: mitigar, evitar, compartilhar/transferir, aceitar; risco residual comparado ao apetite.</li>
+<li>NIST SP 800-61 rev. 2: preparação; detecção e análise; contenção, erradicação e recuperação; pós-incidente.</li>
+<li>Rev. 3 (2025): usa as funções do CSF 2.0; preparação = Governar, Identificar, Proteger; resposta = Detectar, Responder, Recuperar.</li>
+<li>CSF 2.0: Governar (nova), Identificar, Proteger, Detectar, Responder, Recuperar.</li>
+<li>ETIR no órgão; CTIR Gov (GSI/PR) coordena; cadeia de custódia preserva a prova.</li>
+<li>CVE identifica a vulnerabilidade; CVSS 4.0 dá a nota de 0 a 10.</li>
+</ul>
+</div>

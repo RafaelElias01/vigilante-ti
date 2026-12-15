@@ -1,0 +1,206 @@
+<h2>Autenticação e controle de acesso</h2>
+
+<p>Controle de acesso responde a duas perguntas: <strong>quem é você?</strong> e <strong>o que você pode fazer?</strong> Este capítulo aprofunda o que a apostila 04 mostrou sobre senhas e verificação em duas etapas: as quatro etapas do acesso, os fatores, OTP, biometria, SSO e federação, os modelos DAC, MAC, RBAC e ABAC e a gestão de identidades. As definições seguem o glossário do NIST e as RFCs.</p>
+
+<h3>As quatro etapas: identificar, autenticar, autorizar, auditar</h3>
+<p>As provas cobram a ordem e a diferença entre as etapas. Identificar é só <strong>declarar</strong> quem se é. Autenticar é <strong>provar</strong>. Autorizar é <strong>decidir</strong> o que a identidade já provada pode fazer. Auditar é <strong>registrar</strong> para responsabilizar depois.</p>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo em quatro etapas com setas. Identificação (azul): o usuário declara quem é, por exemplo digitando a matrícula. Autenticação (verde): prova a identidade com um fator, como senha, token ou digital. Autorização (laranja): o sistema decide o que a identidade pode acessar, como ler processos mas não excluir. Auditoria ou responsabilização (roxo): registra quem fez o quê e quando, em trilhas e logs. Abaixo, a sigla AAA reúne autenticação, autorização e auditoria (accounting).</title>
+<defs><marker id="seta-07-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="10" width="130" height="40" rx="6" fill="#0b4f8f"/>
+<text x="75" y="35" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Identificação</text>
+<rect x="166" y="10" width="130" height="40" rx="6" fill="#2e7d32"/>
+<text x="231" y="35" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Autenticação</text>
+<rect x="322" y="10" width="130" height="40" rx="6" fill="#b5562b"/>
+<text x="387" y="35" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Autorização</text>
+<rect x="478" y="10" width="132" height="40" rx="6" fill="#6a3d9a"/>
+<text x="544" y="35" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Auditoria</text>
+<line x1="140" y1="30" x2="164" y2="30" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-07-a)"/>
+<line x1="296" y1="30" x2="320" y2="30" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-07-a)"/>
+<line x1="452" y1="30" x2="476" y2="30" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-07-a)"/>
+<rect x="10" y="60" width="130" height="86" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="75" y="82" font-size="12" fill="#17202a" text-anchor="middle">declara quem é</text>
+<text x="75" y="104" font-size="12" fill="#17202a" text-anchor="middle">ex.: digita a</text>
+<text x="75" y="120" font-size="12" fill="#17202a" text-anchor="middle">matrícula</text>
+<rect x="166" y="60" width="130" height="86" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="231" y="82" font-size="12" fill="#17202a" text-anchor="middle">prova quem é</text>
+<text x="231" y="104" font-size="12" fill="#17202a" text-anchor="middle">senha, token,</text>
+<text x="231" y="120" font-size="12" fill="#17202a" text-anchor="middle">digital</text>
+<rect x="322" y="60" width="130" height="86" rx="6" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="387" y="82" font-size="12" fill="#17202a" text-anchor="middle">decide o que pode</text>
+<text x="387" y="104" font-size="12" fill="#17202a" text-anchor="middle">ler processos,</text>
+<text x="387" y="120" font-size="12" fill="#17202a" text-anchor="middle">mas não excluir</text>
+<rect x="478" y="60" width="132" height="86" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="544" y="82" font-size="12" fill="#17202a" text-anchor="middle">registra quem fez</text>
+<text x="544" y="104" font-size="12" fill="#17202a" text-anchor="middle">o quê e quando</text>
+<text x="544" y="120" font-size="12" fill="#17202a" text-anchor="middle">(logs, trilhas)</text>
+<rect x="166" y="160" width="444" height="30" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="388" y="180" font-size="12" fill="#17202a" text-anchor="middle">AAA = autenticação + autorização + auditoria (accounting)</text>
+</svg>
+
+<ul>
+<li><strong>Autenticação</strong> (NIST): verificar a identidade de um usuário, processo ou dispositivo, em geral como pré-requisito para dar acesso.</li>
+<li><strong>Autorização</strong> (NIST): a decisão de permitir ou negar o acesso de um sujeito a objetos do sistema (rede, dados, aplicação, serviço).</li>
+<li><strong>Responsabilização (accountability)</strong>: propriedade que garante que as ações de uma entidade possam ser rastreadas de forma única até ela. Exige contas individuais: conta compartilhada destrói a responsabilização.</li>
+</ul>
+
+<h3>Fatores de autenticação</h3>
+<table>
+<thead><tr><th>Fator</th><th>Exemplos</th><th>Ponto fraco típico</th></tr></thead>
+<tbody>
+<tr><td>Algo que você <strong>sabe</strong> (conhecimento)</td><td>senha, PIN, frase secreta, resposta a pergunta secreta</td><td>pode ser adivinhado, vazado ou obtido por phishing</td></tr>
+<tr><td>Algo que você <strong>tem</strong> (posse)</td><td>token gerador de códigos, celular com aplicativo autenticador, cartão inteligente, lista de códigos</td><td>pode ser perdido ou roubado</td></tr>
+<tr><td>Algo que você <strong>é</strong> (inerência)</td><td>digital, face, íris, voz</td><td>não se troca se vazar; tem taxas de erro (FAR e FRR)</td></tr>
+</tbody>
+</table>
+<p>Alguns autores e bancas somam fatores de contexto, como <strong>onde você está</strong> (localização, rede de origem) e <strong>como você se comporta</strong> (ritmo de digitação). Em geral eles reforçam a decisão, sem substituir os três clássicos.</p>
+
+<svg viewBox="0 0 620 196" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação de três logins. Primeiro: senha mais PIN, dois itens do mesmo fator, algo que você sabe: são duas etapas, mas não é autenticação multifator. Segundo: senha mais código de um aplicativo no celular, fatores sabe e tem: é MFA. Terceiro: digital mais cartão inteligente, fatores é e tem: é MFA.</title>
+<rect x="10" y="10" width="600" height="52" rx="6" fill="#fbe3e3" stroke="#b3261e"/>
+<rect x="20" y="20" width="110" height="32" rx="6" fill="#0b4f8f"/>
+<text x="75" y="41" font-size="13" fill="#ffffff" text-anchor="middle">senha (sabe)</text>
+<text x="142" y="41" font-size="14" font-weight="bold" fill="#17202a">+</text>
+<rect x="158" y="20" width="110" height="32" rx="6" fill="#0b4f8f"/>
+<text x="213" y="41" font-size="13" fill="#ffffff" text-anchor="middle">PIN (sabe)</text>
+<text x="284" y="34" font-size="13" font-weight="bold" fill="#b3261e">duas etapas, mesmo fator:</text>
+<text x="284" y="51" font-size="13" font-weight="bold" fill="#b3261e">NÃO é MFA</text>
+<rect x="10" y="72" width="600" height="52" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<rect x="20" y="82" width="110" height="32" rx="6" fill="#0b4f8f"/>
+<text x="75" y="103" font-size="13" fill="#ffffff" text-anchor="middle">senha (sabe)</text>
+<text x="142" y="103" font-size="14" font-weight="bold" fill="#17202a">+</text>
+<rect x="158" y="82" width="110" height="32" rx="6" fill="#b5562b"/>
+<text x="213" y="103" font-size="13" fill="#ffffff" text-anchor="middle">app TOTP (tem)</text>
+<text x="284" y="103" font-size="13" font-weight="bold" fill="#2e7d32">fatores diferentes: é MFA</text>
+<rect x="10" y="134" width="600" height="52" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<rect x="20" y="144" width="110" height="32" rx="6" fill="#6a3d9a"/>
+<text x="75" y="165" font-size="13" fill="#ffffff" text-anchor="middle">digital (é)</text>
+<text x="142" y="165" font-size="14" font-weight="bold" fill="#17202a">+</text>
+<rect x="158" y="144" width="110" height="32" rx="6" fill="#b5562b"/>
+<text x="213" y="165" font-size="13" fill="#ffffff" text-anchor="middle">cartão (tem)</text>
+<text x="284" y="165" font-size="13" font-weight="bold" fill="#2e7d32">fatores diferentes: é MFA</text>
+</svg>
+
+<div class="atencao">
+<ul>
+<li><strong>MFA</strong> (NIST): autenticação que usa dois ou mais fatores <strong>diferentes</strong>. Senha + PIN são duas etapas do mesmo fator: não é MFA.</li>
+<li>A Cartilha do CERT.br trata "verificação em duas etapas" e "autenticação de dois fatores" como nomes do mesmo recurso. Na prova, a pegadinha é o mesmo fator repetido.</li>
+<li>O NIST só aceita biometria como parte de MFA junto com um autenticador físico (algo que você tem), nunca sozinha.</li>
+<li>O CERT.br recomenda usar código por SMS apenas se não houver outra opção (aplicativo ou token são preferíveis).</li>
+</ul>
+</div>
+
+<h3>Senhas de uso único (OTP): HOTP e TOTP</h3>
+<p>Um OTP vale uma vez só: quem copiar o código não consegue reutilizá-lo. Os dois algoritmos padronizados usam HMAC sobre um segredo compartilhado entre o token e o servidor.</p>
+<table>
+<thead><tr><th>Algoritmo</th><th>O que muda a cada código</th><th>Detalhes</th></tr></thead>
+<tbody>
+<tr><td><strong>HOTP</strong> (RFC 4226)</td><td>um <strong>contador</strong> (evento): cada uso avança o contador</td><td>baseado em HMAC-SHA-1; código de no mínimo 6 dígitos</td></tr>
+<tr><td><strong>TOTP</strong> (RFC 6238)</td><td>o <strong>tempo</strong>: é o HOTP com o contador trocado pela hora</td><td>passo padrão recomendado de 30 segundos; exige relógios sincronizados</td></tr>
+</tbody>
+</table>
+<p>O aplicativo autenticador do celular costuma usar TOTP: o código muda a cada 30 s (120 códigos por hora) e funciona sem internet, porque só depende do segredo e do relógio.</p>
+
+<h3>Biometria: FAR e FRR</h3>
+<ul>
+<li><strong>FAR</strong> (taxa de falsa aceitação): proporção de tentativas com identidade <strong>falsa</strong> que o sistema confirma por engano. Erro grave de segurança: deixa o impostor entrar.</li>
+<li><strong>FRR</strong> (taxa de falsa rejeição): proporção de tentativas com identidade <strong>verdadeira</strong> que o sistema nega por engano. Erro de conveniência: barra o dono legítimo.</li>
+<li>As duas andam em sentidos opostos: apertar o rigor do sistema diminui a FAR e aumenta a FRR; afrouxar faz o contrário. O ponto em que as duas se igualam é a taxa de erro igual (EER, equal error rate): quanto menor, melhor o leitor.</li>
+</ul>
+
+<div class="exemplo">
+<p>Num teste da catraca biométrica de um tribunal, houve 20.000 tentativas de impostores, com 4 aceitas, e 5.000 tentativas de servidores cadastrados, com 150 negadas.</p>
+<ol>
+<li>FAR = 4 ÷ 20.000 = 0,0002 = <strong>0,02%</strong>.</li>
+<li>FRR = 150 ÷ 5.000 = 0,03 = <strong>3%</strong>.</li>
+<li>Se o tribunal subir o rigor do leitor, a FAR tende a cair e a FRR tende a subir (mais servidores barrados).</li>
+</ol>
+</div>
+
+<h3>SSO, federação e protocolos</h3>
+<p><strong>SSO (single sign-on)</strong> é a autenticação em que uma conta e seus autenticadores dão acesso a várias aplicações de forma contínua, em geral por um protocolo de <strong>federação</strong>. Federação é a confiança entre domínios: um provedor de identidade (IdP) autentica o usuário e o provedor de serviço (SP) aceita essa afirmação.</p>
+<table>
+<thead><tr><th>Nome</th><th>Papel</th><th>Guarde</th></tr></thead>
+<tbody>
+<tr><td>SAML 2.0</td><td>estrutura em <strong>XML</strong> para trocar afirmações (assertions) de segurança entre parceiros</td><td>papéis IdP e SP; uso mais importante: SSO web entre domínios</td></tr>
+<tr><td>OAuth 2.0 (RFC 6749)</td><td><strong>autorização</strong>: permite que um aplicativo de terceiro obtenha acesso <strong>limitado</strong> a um serviço HTTP</td><td>o servidor de autorização emite tokens de acesso ao cliente; não é protocolo de autenticação</td></tr>
+<tr><td>OpenID Connect</td><td>camada de <strong>identidade</strong> sobre o OAuth 2.0</td><td>acrescenta o ID Token (um JWT com dados da autenticação)</td></tr>
+<tr><td>Kerberos (RFC 4120)</td><td>autenticação por <strong>terceira parte confiável</strong> com tíquetes</td><td>o KDC fornece tíquetes e chaves de sessão (servidor de autenticação + servidor de concessão de tíquetes); relógios sincronizados</td></tr>
+<tr><td>RADIUS (RFC 2865)</td><td>leva autenticação, autorização e configuração entre o servidor de acesso à rede (NAS) e um servidor central</td><td>porta oficial UDP 1812; usado em Wi-Fi corporativo e VPN</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>"Entrar com a conta Google" para dar a um app acesso à sua agenda é OAuth (delegação de acesso). Quando o app quer saber <strong>quem</strong> você é, entra o OpenID Connect.</li>
+<li>SSO aumenta a conveniência, mas cria um ponto único: a conta principal vazada abre todos os sistemas. Por isso SSO costuma vir com MFA.</li>
+<li>No Kerberos, o acesso aos serviços é feito com tíquetes emitidos pelo KDC; por isso os relógios das máquinas precisam estar sincronizados.</li>
+</ul>
+</div>
+
+<h3>Modelos de controle de acesso</h3>
+<svg viewBox="0 0 620 214" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro modelos de controle de acesso em cartões coloridos. DAC, discricionário, em azul: o dono do recurso decide quem acessa, exemplo permissões de compartilhamento de pasta. MAC, obrigatório, em vermelho: uma autoridade central decide por rótulos de sigilo e credencial; o usuário não muda os direitos; exemplo ambiente militar. RBAC, baseado em papéis, em verde: permissões ligadas ao cargo ou papel, exemplo perfil Analista de Folha. ABAC, baseado em atributos, em roxo: política combina atributos do usuário, do recurso e do ambiente, exemplo só no horário de expediente e na rede interna.</title>
+<rect x="10" y="10" width="295" height="94" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="22" y="32" font-size="14" font-weight="bold" fill="#0b4f8f">DAC: discricionário</text>
+<text x="22" y="54" font-size="12" fill="#17202a">o DONO do recurso decide quem acessa</text>
+<text x="22" y="74" font-size="12" fill="#17202a">ex.: compartilhar uma pasta e marcar</text>
+<text x="22" y="92" font-size="12" fill="#17202a">"leitura" para um colega</text>
+<rect x="315" y="10" width="295" height="94" rx="8" fill="#fbe3e3" stroke="#b3261e" stroke-width="2"/>
+<text x="327" y="32" font-size="14" font-weight="bold" fill="#b3261e">MAC: obrigatório</text>
+<text x="327" y="54" font-size="12" fill="#17202a">AUTORIDADE CENTRAL decide por rótulos</text>
+<text x="327" y="74" font-size="12" fill="#17202a">(sigilo do dado × credencial do usuário);</text>
+<text x="327" y="92" font-size="12" fill="#17202a">o usuário não muda os direitos</text>
+<rect x="10" y="114" width="295" height="94" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="22" y="136" font-size="14" font-weight="bold" fill="#2e7d32">RBAC: baseado em papéis</text>
+<text x="22" y="158" font-size="12" fill="#17202a">permissões ligadas ao PAPEL (cargo);</text>
+<text x="22" y="178" font-size="12" fill="#17202a">a pessoa herda o que o papel permite</text>
+<text x="22" y="196" font-size="12" fill="#17202a">ex.: perfil "Analista de Folha"</text>
+<rect x="315" y="114" width="295" height="94" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<text x="327" y="136" font-size="14" font-weight="bold" fill="#6a3d9a">ABAC: baseado em atributos</text>
+<text x="327" y="158" font-size="12" fill="#17202a">política combina ATRIBUTOS do usuário,</text>
+<text x="327" y="178" font-size="12" fill="#17202a">do recurso e do ambiente (hora, local)</text>
+<text x="327" y="196" font-size="12" fill="#17202a">ex.: só em expediente e na rede interna</text>
+</svg>
+
+<div class="exemplo">
+<p>Qual modelo aparece em cada caso?</p>
+<ol>
+<li>No Windows, a autora de uma planilha dá permissão de leitura a um colega: <strong>DAC</strong>.</li>
+<li>Documento rotulado "secreto" só é lido por quem tem credencial "secreto" ou superior, e o autor não pode baixar o rótulo: <strong>MAC</strong>.</li>
+<li>Todo servidor lotado como "Protocolista" recebe o mesmo conjunto de permissões: <strong>RBAC</strong>.</li>
+<li>O sistema libera o prontuário só a médico, do mesmo hospital, em horário de plantão: <strong>ABAC</strong>.</li>
+</ol>
+</div>
+
+<h3>Princípios e gestão de identidades</h3>
+<ul>
+<li><strong>Menor privilégio:</strong> cada usuário ou processo recebe só os acessos necessários para as tarefas atribuídas, nada além.</li>
+<li><strong>Necessidade de conhecer (need-to-know):</strong> mesmo com credencial alta, só acessa a informação específica de que precisa para a sua função.</li>
+<li><strong>Segregação de funções:</strong> nenhum usuário deve ter privilégios suficientes para abusar do sistema sozinho. Exemplo do NIST: quem autoriza o pagamento não deve ser quem o prepara.</li>
+</ul>
+<p>A gestão de identidades acompanha o <strong>ciclo de vida da conta</strong>:</p>
+<ol>
+<li><strong>Criar</strong> a conta com aprovação formal do responsável.</li>
+<li><strong>Habilitar</strong> e conceder o perfil do cargo.</li>
+<li><strong>Modificar</strong> quando a função muda (remover os acessos antigos, não só somar novos).</li>
+<li><strong>Desabilitar</strong> quando a pessoa é transferida ou desligada, ou quando conta temporária deixa de ser necessária.</li>
+<li><strong>Remover</strong> as contas sem uso, conforme a política.</li>
+</ol>
+<p>A <strong>revisão periódica de acessos</strong> confere se cada conta ainda está de acordo com as regras. Ela combate o "acúmulo de privilégios" de quem passou por vários setores.</p>
+<p>O <strong>controle de acesso físico</strong> segue a mesma lógica: catraca e crachá identificam e autenticam, a lista de áreas liberadas autoriza, e o registro da catraca e o CFTV (circuito fechado de TV) servem de trilha de auditoria.</p>
+
+<div class="resumo">
+<ul>
+<li>Identificação declara, autenticação prova, autorização decide, auditoria registra (responsabilização exige conta individual).</li>
+<li>Fatores: sabe, tem, é. MFA exige dois ou mais fatores diferentes; senha + PIN não é MFA.</li>
+<li>Biometria só como parte de MFA com algo que você tem (NIST); SMS só se não houver opção melhor (CERT.br).</li>
+<li>HOTP usa contador (RFC 4226); TOTP usa tempo, passo padrão de 30 s (RFC 6238).</li>
+<li>FAR aceita impostor; FRR barra o legítimo; mais rigor baixa a FAR e sobe a FRR.</li>
+<li>SSO: uma conta para várias aplicações; SAML usa XML (IdP e SP); OAuth 2.0 é autorização; OpenID Connect é identidade sobre OAuth.</li>
+<li>Kerberos: terceira parte confiável, KDC e tíquetes; RADIUS: porta UDP 1812.</li>
+<li>DAC: dono decide; MAC: autoridade central e rótulos; RBAC: papéis; ABAC: atributos e ambiente.</li>
+<li>Menor privilégio, need-to-know e segregação de funções; revisão periódica de acessos.</li>
+</ul>
+</div>

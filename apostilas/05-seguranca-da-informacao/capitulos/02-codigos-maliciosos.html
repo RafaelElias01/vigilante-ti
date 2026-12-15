@@ -1,0 +1,194 @@
+<h2>Códigos maliciosos (malware)</h2>
+
+<p>Malware é todo programa feito para executar ações danosas. A Apostila 04 apresentou os tipos principais; aqui o foco é o que as provas de TI cobram a mais: subtipos de vírus, tipos de cavalo de troia, ransomware moderno, malware sem arquivo e como o antimalware detecta cada um. As definições seguem a Cartilha de Segurança do CERT.br, o glossário do GSI e o guia de malware do NIST (SP 800-83).</p>
+
+<h3>Por onde o malware entra</h3>
+<p>A Cartilha do CERT.br lista cinco vias de infecção:</p>
+<ol>
+<li>exploração de <strong>vulnerabilidades</strong> nos programas instalados;</li>
+<li><strong>auto-execução de mídias removíveis</strong> infectadas, como pendrives;</li>
+<li>acesso a <strong>páginas web maliciosas</strong> com navegador vulnerável;</li>
+<li><strong>ação direta de atacantes</strong> que, depois de invadir, incluem arquivos maliciosos;</li>
+<li>execução de <strong>arquivos já infectados</strong>, vindos de anexos, redes sociais, links ou outros computadores.</li>
+</ol>
+
+<p>A primeira pergunta para classificar um malware é: <strong>ele se copia sozinho?</strong></p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa dos códigos maliciosos em dois grupos. À esquerda, os que se replicam: vírus, que insere cópias em arquivos hospedeiros e depende da execução do hospedeiro; worm, que se propaga sozinho pela rede; e bot, que se propaga como o worm e ainda é controlado a distância, formando botnets. À direita, os que não se replicam e dependem de serem instalados: cavalo de troia, ransomware, spyware, backdoor, rootkit e bomba lógica.</title>
+<rect x="10" y="10" width="290" height="232" rx="10" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="155" y="34" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Replicam-se (fazem cópias)</text>
+<rect x="24" y="48" width="262" height="56" rx="6" fill="#2e7d32"/>
+<text x="155" y="70" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Vírus</text>
+<text x="155" y="92" font-size="12" fill="#ffffff" text-anchor="middle">precisa de hospedeiro e de execução</text>
+<rect x="24" y="114" width="262" height="56" rx="6" fill="#2e7d32"/>
+<text x="155" y="136" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Worm</text>
+<text x="155" y="158" font-size="12" fill="#ffffff" text-anchor="middle">autossuficiente; espalha-se pela rede</text>
+<rect x="24" y="180" width="262" height="56" rx="6" fill="#2e7d32"/>
+<text x="155" y="202" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Bot</text>
+<text x="155" y="224" font-size="12" fill="#ffffff" text-anchor="middle">como o worm + controle remoto</text>
+<rect x="320" y="10" width="290" height="232" rx="10" fill="#fbe3e3" stroke="#b3261e" stroke-width="2"/>
+<text x="465" y="34" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">Não se replicam</text>
+<rect x="334" y="48" width="128" height="56" rx="6" fill="#b3261e"/>
+<text x="398" y="72" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Cavalo</text>
+<text x="398" y="92" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">de troia</text>
+<rect x="468" y="48" width="128" height="56" rx="6" fill="#b3261e"/>
+<text x="532" y="81" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Ransomware</text>
+<rect x="334" y="114" width="128" height="56" rx="6" fill="#b3261e"/>
+<text x="398" y="147" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Spyware</text>
+<rect x="468" y="114" width="128" height="56" rx="6" fill="#b3261e"/>
+<text x="532" y="147" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Backdoor</text>
+<rect x="334" y="180" width="128" height="56" rx="6" fill="#b3261e"/>
+<text x="398" y="213" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Rootkit</text>
+<rect x="468" y="180" width="128" height="56" rx="6" fill="#b3261e"/>
+<text x="532" y="213" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Bomba lógica</text>
+</svg>
+
+<h3>Vírus e seus tipos</h3>
+<p>O vírus se propaga inserindo cópias de si em programas ou arquivos (o <strong>hospedeiro</strong>) e só age quando esse hospedeiro é executado ou aberto.</p>
+<table>
+<thead><tr><th>Tipo</th><th>Como age</th><th>Detalhe de prova</th></tr></thead>
+<tbody>
+<tr><td>De boot</td><td>infecta o setor de inicialização (MBR) do disco</td><td>roda antes do sistema operacional</td></tr>
+<tr><td>De macro</td><td>escrito em linguagem de macro; infecta documentos (Word, Excel, PowerPoint)</td><td>é um tipo específico de vírus de script</td></tr>
+<tr><td>De script</td><td>escrito em VBScript, JavaScript etc.; chega ao abrir página web ou e-mail em HTML</td><td>pode rodar sozinho, conforme a configuração do navegador e do leitor de e-mail</td></tr>
+<tr><td>Propagado por e-mail</td><td>anexo que induz o usuário a clicar</td><td>ao executar, envia cópias aos contatos</td></tr>
+<tr><td>De celular</td><td>espalha-se por Bluetooth ou mensagens MMS</td><td>citado na Cartilha do CERT.br</td></tr>
+</tbody>
+</table>
+<p>Para fugir do antivírus, o vírus pode usar técnicas de <strong>ocultação</strong>:</p>
+<ul>
+<li><strong>Polimórfico:</strong> forma robusta de autocriptografia; cada cópia sai cifrada de um jeito diferente, então a assinatura muda.</li>
+<li><strong>Metamórfico:</strong> altera o próprio conteúdo do vírus, reescrevendo o código a cada infecção (não só cifra).</li>
+<li><strong>Stealth (furtivo):</strong> usa várias técnicas para esconder as características da infecção.</li>
+</ul>
+
+<h3>Worm, bot e botnet</h3>
+<ul>
+<li><strong>Worm:</strong> programa autossuficiente que se propaga automaticamente pela rede, enviando cópias de si, sem hospedeiro e sem ação do usuário. O NIST separa o <em>worm de serviço de rede</em> (explora uma vulnerabilidade num serviço de rede do sistema ou de um aplicativo) e o <em>worm de e-mail em massa</em> (parecido com o vírus de e-mail, mas autossuficiente, sem infectar arquivo). Consome muita rede e processamento.</li>
+<li><strong>Bot:</strong> infecta e se propaga como o worm, mas tem um canal de comunicação com o invasor (como IRC), que o controla <strong>remotamente</strong>.</li>
+<li><strong>Botnet:</strong> rede de computadores <strong>zumbis</strong>, controlados sem o conhecimento do dono. É usada em negação de serviço (DDoS), envio de spam, propagação de malware e coleta de dados.</li>
+</ul>
+
+<h3>Cavalo de troia e RAT</h3>
+<p>O cavalo de troia (trojan) parece útil (jogo, protetor de tela, "atualização") e executa, escondido, funções maliciosas. <strong>Não se replica</strong>: precisa ser executado pela vítima. A Cartilha cita os tipos Downloader, Dropper, Backdoor, DoS, Destrutivo, Clicker, Proxy, Spy e Banker. Os mais cobrados:</p>
+<table>
+<thead><tr><th>Tipo</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td>Trojan Downloader</td><td>instala outros malwares <strong>baixados da internet</strong></td></tr>
+<tr><td>Trojan Dropper</td><td>instala outros malwares <strong>embutidos no próprio código</strong></td></tr>
+<tr><td>Trojan Backdoor</td><td>inclui backdoors, dando acesso remoto ao atacante</td></tr>
+<tr><td>Trojan Banker</td><td>coleta dados bancários, instalando spyware ativado no acesso ao banco</td></tr>
+</tbody>
+</table>
+<p><strong>RAT</strong> (Remote Access Trojan ou ferramenta de administração remota) é o programa instalado para que um atacante remoto acesse as funções e os dados da máquina quando quiser: ver a tela, ligar a webcam, copiar arquivos.</p>
+
+<div class="atencao">
+<ul>
+<li>Downloader <strong>baixa</strong> o malware da internet; dropper já o traz <strong>dentro</strong> de si. A banca troca os dois.</li>
+<li>Vírus de macro infecta documentos, não programas; é um subtipo de vírus de script.</li>
+<li>Polimórfico muda a "embalagem" cifrada; metamórfico reescreve o próprio código.</li>
+<li>Worm não precisa de hospedeiro nem de clique; vírus precisa dos dois (hospedeiro e execução).</li>
+</ul>
+</div>
+
+<h3>Ransomware</h3>
+<p>Torna inacessíveis os dados ou o equipamento e cobra resgate, em geral em criptomoeda. A Cartilha separa dois tipos:</p>
+<ul>
+<li><strong>Locker:</strong> impede o acesso ao <strong>equipamento</strong> infectado (bloqueia a tela, o sistema).</li>
+<li><strong>Crypto:</strong> impede o acesso aos <strong>dados</strong> armazenados, geralmente com criptografia.</li>
+</ul>
+<p>Grupos atuais fazem <strong>dupla extorsão</strong>: antes de cifrar, copiam (exfiltram) os dados e ameaçam publicá-los num site de vazamento se a vítima não pagar.</p>
+
+<svg viewBox="0 0 620 160" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ataque de ransomware com dupla extorsão em quatro passos: 1, entrada por e-mail com anexo ou link, ou por vulnerabilidade sem atualização; 2, exfiltração, cópia dos dados para o criminoso; 3, criptografia dos dados e pedido de resgate; 4, ameaça de publicar os dados em site de vazamento. A defesa indicada é backup offline e imutável, testado.</title>
+<defs><marker id="seta-02-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="10" width="130" height="80" rx="8" fill="#4a5868"/>
+<text x="75" y="34" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Entrada</text>
+<text x="75" y="56" font-size="12" fill="#ffffff" text-anchor="middle">e-mail, link ou</text>
+<text x="75" y="74" font-size="12" fill="#ffffff" text-anchor="middle">falha sem patch</text>
+<line x1="140" y1="50" x2="163" y2="50" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-02-a)"/>
+<rect x="165" y="10" width="130" height="80" rx="8" fill="#6a3d9a"/>
+<text x="230" y="34" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Exfiltração</text>
+<text x="230" y="56" font-size="12" fill="#ffffff" text-anchor="middle">copia os dados</text>
+<text x="230" y="74" font-size="12" fill="#ffffff" text-anchor="middle">para o criminoso</text>
+<line x1="295" y1="50" x2="318" y2="50" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-02-a)"/>
+<rect x="320" y="10" width="130" height="80" rx="8" fill="#b3261e"/>
+<text x="385" y="34" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Cifra</text>
+<text x="385" y="56" font-size="12" fill="#ffffff" text-anchor="middle">bloqueia os dados</text>
+<text x="385" y="74" font-size="12" fill="#ffffff" text-anchor="middle">e pede resgate</text>
+<line x1="450" y1="50" x2="473" y2="50" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-02-a)"/>
+<rect x="475" y="10" width="135" height="80" rx="8" fill="#b5562b"/>
+<text x="542" y="34" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Ameaça</text>
+<text x="542" y="56" font-size="12" fill="#ffffff" text-anchor="middle">publicar no site</text>
+<text x="542" y="74" font-size="12" fill="#ffffff" text-anchor="middle">de vazamento</text>
+<rect x="10" y="104" width="600" height="48" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="310" y="125" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Defesa: backup offline e imutável, testado; atualizações em dia</text>
+<text x="310" y="143" font-size="12" fill="#17202a" text-anchor="middle">o backup recupera os dados (passo 3), mas não desfaz o vazamento (passo 2)</text>
+</svg>
+
+<h3>Espiões, ocultadores e outros</h3>
+<table>
+<thead><tr><th>Nome</th><th>O que faz</th><th>Detalhe de prova</th></tr></thead>
+<tbody>
+<tr><td>Spyware</td><td>monitora as atividades e envia os dados a terceiros</td><td>pode ser legítimo ou malicioso, conforme quem instala</td></tr>
+<tr><td>Keylogger</td><td>captura e armazena as teclas digitadas</td><td>tipo de spyware</td></tr>
+<tr><td>Screenlogger</td><td>grava a posição do cursor e a tela no momento do clique</td><td>feito para burlar o <strong>teclado virtual</strong> do banco</td></tr>
+<tr><td>Adware</td><td>projetado para apresentar propagandas</td><td>tipo de spyware</td></tr>
+<tr><td>Backdoor</td><td>mecanismo que permite acesso não documentado; o NIST o descreve como programa que escuta comandos numa porta TCP ou UDP</td><td>garante o <strong>retorno</strong> do invasor</td></tr>
+<tr><td>Rootkit</td><td>programas e técnicas que <strong>escondem e mantêm</strong> a presença do invasor ou de outro malware</td><td>não serve para <strong>obter</strong> privilégio de root, e sim para <strong>mantê-lo</strong></td></tr>
+<tr><td>Bomba lógica</td><td>código inserido de propósito que dispara a função maliciosa quando uma condição ocorre</td><td>ex.: apagar a base se o nome do programador sair da folha</td></tr>
+<tr><td>Fileless (sem arquivo)</td><td>usa ferramentas já existentes no sistema, como PowerShell e WMI, e roda em memória</td><td>escapa da varredura de arquivos por assinatura</td></tr>
+</tbody>
+</table>
+
+<h3>Como o antimalware detecta</h3>
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro técnicas de detecção, da mais simples à mais elaborada. Assinatura: compara com características de malware já conhecido; é rápida, mas não pega o desconhecido. Heurística: procura características suspeitas e pega variantes desconhecidas, com risco de falso positivo. Comportamento: observa o que o programa faz em execução, como cifrar muitos arquivos. Sandbox: executa o arquivo suspeito num ambiente isolado e observa o resultado. Acima delas, EDR monitora as estações e servidores e XDR junta dados de várias fontes.</title>
+<rect x="10" y="10" width="140" height="130" rx="8" fill="#0b4f8f"/>
+<text x="80" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Assinatura</text>
+<text x="80" y="58" font-size="12" fill="#ffffff" text-anchor="middle">compara com o</text>
+<text x="80" y="76" font-size="12" fill="#ffffff" text-anchor="middle">malware conhecido</text>
+<text x="80" y="104" font-size="12" fill="#ffffff" text-anchor="middle">rápida; não pega</text>
+<text x="80" y="122" font-size="12" fill="#ffffff" text-anchor="middle">o desconhecido</text>
+<rect x="160" y="10" width="140" height="130" rx="8" fill="#2e7d32"/>
+<text x="230" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Heurística</text>
+<text x="230" y="58" font-size="12" fill="#ffffff" text-anchor="middle">procura traços</text>
+<text x="230" y="76" font-size="12" fill="#ffffff" text-anchor="middle">suspeitos</text>
+<text x="230" y="104" font-size="12" fill="#ffffff" text-anchor="middle">pega variantes;</text>
+<text x="230" y="122" font-size="12" fill="#ffffff" text-anchor="middle">gera falso positivo</text>
+<rect x="310" y="10" width="140" height="130" rx="8" fill="#b5562b"/>
+<text x="380" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Comportamento</text>
+<text x="380" y="58" font-size="12" fill="#ffffff" text-anchor="middle">observa o que o</text>
+<text x="380" y="76" font-size="12" fill="#ffffff" text-anchor="middle">programa faz</text>
+<text x="380" y="104" font-size="12" fill="#ffffff" text-anchor="middle">ex.: cifrar mil</text>
+<text x="380" y="122" font-size="12" fill="#ffffff" text-anchor="middle">arquivos de vez</text>
+<rect x="460" y="10" width="150" height="130" rx="8" fill="#6a3d9a"/>
+<text x="535" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Sandbox</text>
+<text x="535" y="58" font-size="12" fill="#ffffff" text-anchor="middle">executa o suspeito</text>
+<text x="535" y="76" font-size="12" fill="#ffffff" text-anchor="middle">em área isolada</text>
+<text x="535" y="104" font-size="12" fill="#ffffff" text-anchor="middle">vê o efeito sem</text>
+<text x="535" y="122" font-size="12" fill="#ffffff" text-anchor="middle">risco à máquina</text>
+<rect x="10" y="152" width="600" height="40" rx="8" fill="#eef1f4" stroke="#4a5868" stroke-width="2"/>
+<text x="310" y="177" font-size="13" fill="#17202a" text-anchor="middle">EDR: monitora e responde nas estações e servidores · XDR: estende a várias fontes</text>
+</svg>
+
+<ul>
+<li><strong>Assinatura:</strong> busca características de malware já conhecido. Contra um malware novo (<strong>dia zero</strong>) ainda não existe assinatura.</li>
+<li><strong>Heurística:</strong> varre tanto o conhecido (assinatura) quanto o desconhecido (suspeito); o custo é o <strong>falso positivo</strong>.</li>
+<li><strong>Comportamento:</strong> compara a atividade com o comportamento esperado; é uma das defesas recomendadas contra o malware fileless.</li>
+<li><strong>EDR</strong> (Endpoint Detection and Response) monitora a atividade nos endpoints (estações e servidores) para detectar e responder a ameaças; <strong>XDR</strong> (Extended) estende isso a outras fontes, como e-mail, rede e nuvem.</li>
+</ul>
+
+<div class="resumo">
+<ul>
+<li>Vias de infecção: vulnerabilidade, mídia removível, página maliciosa, ação do invasor, arquivo infectado.</li>
+<li>Replicam-se: vírus (com hospedeiro), worm (sozinho pela rede) e bot (como worm, com controle remoto).</li>
+<li>Vírus de boot (MBR), de macro (documentos), de script; polimórfico, metamórfico e stealth fogem da detecção.</li>
+<li>Trojan não se replica; downloader baixa, dropper traz embutido, banker rouba dados bancários; RAT dá acesso remoto.</li>
+<li>Ransomware locker bloqueia o equipamento; crypto cifra os dados; dupla extorsão também ameaça vazar.</li>
+<li>Screenlogger burla teclado virtual; rootkit mantém (não obtém) privilégio; bomba lógica espera uma condição.</li>
+<li>Fileless usa ferramentas do próprio sistema e roda em memória.</li>
+<li>Detecção: assinatura, heurística, comportamento e sandbox; EDR nos endpoints, XDR em várias fontes.</li>
+</ul>
+</div>

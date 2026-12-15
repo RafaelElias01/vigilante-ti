@@ -1,0 +1,202 @@
+<h2>Normas ISO/IEC 27001 e 27002</h2>
+
+<p>As normas da família ISO/IEC 27000 são a referência internacional para organizar a segurança da informação de uma instituição. Em prova, o que mais cai é a diferença entre a <strong>27001</strong> (requisitos, certificável) e a <strong>27002</strong> (guia de controles, não certificável), a estrutura da 27001 e os <strong>93 controles</strong> da versão 2022.</p>
+
+<h3>A família ISO/IEC 27000</h3>
+<p>Todas são publicadas em conjunto pela ISO e pela IEC. No Brasil, a ABNT publica a tradução com o prefixo <strong>ABNT NBR</strong> (ex.: ABNT NBR ISO/IEC 27002:2022).</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Família ISO/IEC 27000. No topo, a 27000, visão geral e vocabulário. No meio, a 27001, requisitos do sistema de gestão da segurança da informação, certificável; e a 27002, guia de controles de segurança, não certificável; a seta mostra que o Anexo A da 27001 traz a lista de controles da 27002. Embaixo, normas de apoio: 27005, gestão de riscos; 27701, gestão da privacidade; 27035, gestão de incidentes.</title>
+<defs><marker id="seta-10-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="160" y="10" width="300" height="44" rx="6" fill="#4a5868"/>
+<text x="310" y="29" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ISO/IEC 27000</text>
+<text x="310" y="46" font-size="12" fill="#ffffff" text-anchor="middle">visão geral e vocabulário</text>
+<rect x="20" y="80" width="250" height="60" rx="6" fill="#2e7d32"/>
+<text x="145" y="102" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ISO/IEC 27001</text>
+<text x="145" y="118" font-size="12" fill="#ffffff" text-anchor="middle">requisitos do SGSI</text>
+<text x="145" y="133" font-size="12" fill="#ffffff" text-anchor="middle">CERTIFICÁVEL</text>
+<rect x="350" y="80" width="250" height="60" rx="6" fill="#0b4f8f"/>
+<text x="475" y="102" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ISO/IEC 27002</text>
+<text x="475" y="118" font-size="12" fill="#ffffff" text-anchor="middle">guia de controles</text>
+<text x="475" y="133" font-size="12" fill="#ffffff" text-anchor="middle">NÃO certificável</text>
+<line x1="348" y1="110" x2="274" y2="110" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-10-a)"/>
+<text x="310" y="100" font-size="12" fill="#17202a" text-anchor="middle">lista do</text>
+<text x="310" y="130" font-size="12" fill="#17202a" text-anchor="middle">Anexo A</text>
+<text x="310" y="172" font-size="13" font-weight="bold" fill="#4a5868" text-anchor="middle">Normas de apoio (orientação)</text>
+<rect x="20" y="182" width="180" height="56" rx="6" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="110" y="205" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">ISO/IEC 27005</text>
+<text x="110" y="224" font-size="12" fill="#17202a" text-anchor="middle">gestão de riscos</text>
+<rect x="220" y="182" width="180" height="56" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="310" y="205" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">ISO/IEC 27701</text>
+<text x="310" y="224" font-size="12" fill="#17202a" text-anchor="middle">gestão da privacidade</text>
+<rect x="420" y="182" width="180" height="56" rx="6" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="510" y="205" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">ISO/IEC 27035</text>
+<text x="510" y="224" font-size="12" fill="#17202a" text-anchor="middle">gestão de incidentes</text>
+</svg>
+
+<table>
+<thead><tr><th>Norma (edição)</th><th>Assunto</th><th>Para guardar</th></tr></thead>
+<tbody>
+<tr><td>27000:2018</td><td>visão geral e vocabulário do SGSI</td><td>define os termos usados pelas outras</td></tr>
+<tr><td>27001:2022</td><td>requisitos do Sistema de Gestão da Segurança da Informação (SGSI)</td><td>a única da lista que certifica a organização</td></tr>
+<tr><td>27002:2022</td><td>controles de segurança da informação</td><td>boas práticas; a própria ISO diz que não se certifica nela</td></tr>
+<tr><td>27005:2022</td><td>orientação para gerir riscos de segurança da informação</td><td>apoia o SGSI da 27001 (capítulo 11)</td></tr>
+<tr><td>27701:2025</td><td>sistema de gestão da informação de privacidade</td><td>desde 2025 é norma de gestão independente</td></tr>
+<tr><td>27035-1:2023</td><td>gestão de incidentes de segurança da informação</td><td>preparar, detectar, relatar, avaliar, responder e aprender</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li><strong>27001 × 27002:</strong> a 27001 diz <strong>o que</strong> o SGSI deve ter (requisitos); a 27002 orienta <strong>como</strong> aplicar cada controle.</li>
+<li>Certifica-se o SGSI de uma <strong>organização</strong> na 27001. Não existe certificação de empresa na 27002.</li>
+<li>Implantar a norma e buscar certificação são escolhas diferentes: a certificação é possível, mas não obrigatória.</li>
+<li>O certificado cita a versão: "certificado na ISO/IEC 27001:2022".</li>
+</ul>
+</div>
+
+<h3>A versão 2022</h3>
+<ul>
+<li>A <strong>27002:2022</strong> saiu em fevereiro de 2022; a <strong>27001:2022</strong>, em outubro de 2022. As duas ganharam o título geral "Segurança da informação, segurança cibernética e proteção à privacidade".</li>
+<li>Em 2024 a 27001:2022 recebeu a emenda <strong>Amd 1:2024</strong>, sobre mudança climática.</li>
+<li>Certificados na versão 2013 valeram, no máximo, até <strong>31/10/2025</strong> (transição).</li>
+</ul>
+
+<h3>Estrutura da ISO/IEC 27001</h3>
+<p>As seções 0 a 3 são introdução, escopo, referências e termos. Os <strong>requisitos</strong> estão nas cláusulas <strong>4 a 10</strong>, e a ordem em que aparecem não indica importância nem ordem de implantação. Depois vem o <strong>Anexo A</strong>, a lista de referência de controles.</p>
+
+<table>
+<thead><tr><th>Cláusula</th><th>Nome</th><th>O que pede (exemplos)</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>Contexto da organização</td><td>questões internas e externas, partes interessadas, escopo do SGSI</td></tr>
+<tr><td>5</td><td>Liderança</td><td>comprometimento da alta direção, política de segurança, papéis e responsabilidades</td></tr>
+<tr><td>6</td><td>Planejamento</td><td>avaliação e tratamento de riscos (6.1.2 e 6.1.3), objetivos, planejamento de mudanças (6.3)</td></tr>
+<tr><td>7</td><td>Apoio (suporte)</td><td>recursos, competência, conscientização, comunicação, informação documentada</td></tr>
+<tr><td>8</td><td>Operação</td><td>executar o planejado: avaliar riscos (8.2) e tratar riscos (8.3) de fato</td></tr>
+<tr><td>9</td><td>Avaliação de desempenho</td><td>monitoramento e medição, <strong>auditoria interna</strong> (9.2), <strong>análise crítica pela direção</strong> (9.3)</td></tr>
+<tr><td>10</td><td>Melhoria</td><td>melhoria contínua, não conformidade e ação corretiva</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ciclo PDCA como ideia para ler a 27001: Planejar corresponde às cláusulas 4 a 7 (contexto, liderança, planejamento, apoio); Fazer corresponde à cláusula 8 (operação); Checar corresponde à cláusula 9 (avaliação de desempenho, com auditoria interna e análise crítica); Agir corresponde à cláusula 10 (melhoria). As setas fecham um ciclo contínuo.</title>
+<defs><marker id="seta-10-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="20" y="20" width="260" height="96" rx="8" fill="#0b4f8f"/>
+<text x="150" y="44" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">P – Planejar</text>
+<text x="150" y="66" font-size="12" fill="#ffffff" text-anchor="middle">4 Contexto · 5 Liderança</text>
+<text x="150" y="84" font-size="12" fill="#ffffff" text-anchor="middle">6 Planejamento · 7 Apoio</text>
+<text x="150" y="102" font-size="12" fill="#ffffff" text-anchor="middle">(riscos, objetivos, recursos)</text>
+<rect x="340" y="20" width="260" height="96" rx="8" fill="#2e7d32"/>
+<text x="470" y="44" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">D – Fazer</text>
+<text x="470" y="66" font-size="12" fill="#ffffff" text-anchor="middle">8 Operação</text>
+<text x="470" y="84" font-size="12" fill="#ffffff" text-anchor="middle">executa a avaliação e o</text>
+<text x="470" y="102" font-size="12" fill="#ffffff" text-anchor="middle">tratamento de riscos</text>
+<rect x="340" y="154" width="260" height="96" rx="8" fill="#b5562b"/>
+<text x="470" y="178" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">C – Checar</text>
+<text x="470" y="200" font-size="12" fill="#ffffff" text-anchor="middle">9 Avaliação de desempenho</text>
+<text x="470" y="218" font-size="12" fill="#ffffff" text-anchor="middle">medição, auditoria interna,</text>
+<text x="470" y="236" font-size="12" fill="#ffffff" text-anchor="middle">análise crítica pela direção</text>
+<rect x="20" y="154" width="260" height="96" rx="8" fill="#6a3d9a"/>
+<text x="150" y="178" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">A – Agir</text>
+<text x="150" y="200" font-size="12" fill="#ffffff" text-anchor="middle">10 Melhoria</text>
+<text x="150" y="218" font-size="12" fill="#ffffff" text-anchor="middle">não conformidade, ação</text>
+<text x="150" y="236" font-size="12" fill="#ffffff" text-anchor="middle">corretiva, melhoria contínua</text>
+<line x1="282" y1="68" x2="336" y2="68" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-10-b)"/>
+<line x1="470" y1="118" x2="470" y2="150" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-10-b)"/>
+<line x1="338" y1="202" x2="284" y2="202" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-10-b)"/>
+<line x1="150" y1="152" x2="150" y2="120" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-10-b)"/>
+</svg>
+
+<div class="atencao">
+<ul>
+<li>O PDCA aqui é só uma forma de lembrar: a ligação entre as fases e as cláusulas 4 a 10 é didática.</li>
+<li>Para a certificação, os requisitos das cláusulas 4 a 10 são obrigatórios; o que se escolhe com justificativa são os controles do Anexo A.</li>
+<li>Auditoria interna é requisito da cláusula 9; quem audita para certificar é um organismo certificador externo.</li>
+</ul>
+</div>
+
+<h3>Anexo A: 93 controles em 4 temas</h3>
+<p>O Anexo A da 27001:2022 tem <strong>93 controles</strong>, a mesma lista da 27002:2022. Na 27002 cada controle vem com orientação de uso e cinco <strong>atributos</strong> (tipo de controle, propriedades de segurança, conceitos de cibersegurança, capacidades operacionais e domínios de segurança).</p>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os 93 controles da versão 2022 divididos em quatro temas: seção 5, controles organizacionais, 37; seção 6, controles de pessoas, 8; seção 7, controles físicos, 14; seção 8, controles tecnológicos, 34. As barras têm comprimento proporcional à quantidade.</title>
+<text x="10" y="22" font-size="14" font-weight="bold" fill="#17202a">93 controles = 37 + 8 + 14 + 34</text>
+<rect x="10" y="38" width="200" height="30" rx="5" fill="#0b4f8f"/>
+<text x="110" y="58" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5 Organizacionais</text>
+<rect x="220" y="38" width="333" height="30" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="563" y="58" font-size="14" font-weight="bold" fill="#0b4f8f">37</text>
+<rect x="10" y="80" width="200" height="30" rx="5" fill="#2e7d32"/>
+<text x="110" y="100" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6 Pessoas</text>
+<rect x="220" y="80" width="72" height="30" rx="5" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="302" y="100" font-size="14" font-weight="bold" fill="#2e7d32">8</text>
+<rect x="10" y="122" width="200" height="30" rx="5" fill="#b5562b"/>
+<text x="110" y="142" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7 Físicos</text>
+<rect x="220" y="122" width="126" height="30" rx="5" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="356" y="142" font-size="14" font-weight="bold" fill="#b5562b">14</text>
+<rect x="10" y="164" width="200" height="30" rx="5" fill="#6a3d9a"/>
+<text x="110" y="184" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">8 Tecnológicos</text>
+<rect x="220" y="164" width="306" height="30" rx="5" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="536" y="184" font-size="14" font-weight="bold" fill="#6a3d9a">34</text>
+</svg>
+
+<table>
+<thead><tr><th>Tema</th><th>Exemplos de controles</th></tr></thead>
+<tbody>
+<tr><td>Organizacionais (5.x)</td><td>5.1 políticas de segurança da informação; 5.15 controle de acesso; 5.24 planejamento da gestão de incidentes</td></tr>
+<tr><td>Pessoas (6.x)</td><td>6.1 seleção (checagem de antecedentes); 6.3 conscientização, educação e treinamento; 6.7 trabalho remoto</td></tr>
+<tr><td>Físicos (7.x)</td><td>7.1 perímetros de segurança física; 7.7 mesa limpa e tela limpa; 7.14 descarte ou reutilização segura de equipamentos</td></tr>
+<tr><td>Tecnológicos (8.x)</td><td>8.5 autenticação segura; 8.7 proteção contra malware; 8.8 gestão de vulnerabilidades técnicas; 8.13 backup; 8.24 uso de criptografia</td></tr>
+</tbody>
+</table>
+
+<h3>Os 11 controles novos de 2022</h3>
+<table>
+<thead><tr><th>Nº</th><th>Controle novo</th><th>Ideia</th></tr></thead>
+<tbody>
+<tr><td>5.7</td><td>Inteligência de ameaças</td><td>coletar e analisar informações sobre ameaças</td></tr>
+<tr><td>5.23</td><td>Segurança da informação no uso de serviços de nuvem</td><td>segurança ao contratar e usar serviços de nuvem</td></tr>
+<tr><td>5.30</td><td>Prontidão de TIC para a continuidade de negócios</td><td>a TI precisa estar pronta para a crise</td></tr>
+<tr><td>7.4</td><td>Monitoramento da segurança física</td><td>vigiar instalações (CFTV, alarmes)</td></tr>
+<tr><td>8.9</td><td>Gestão de configuração</td><td>configurações seguras registradas e controladas</td></tr>
+<tr><td>8.10</td><td>Exclusão de informação</td><td>apagar o que não é mais necessário</td></tr>
+<tr><td>8.11</td><td>Mascaramento de dados</td><td>esconder parte do dado (ex.: CPF ***.123.456-**)</td></tr>
+<tr><td>8.12</td><td>Prevenção de vazamento de dados (DLP)</td><td>impedir a saída indevida de informação</td></tr>
+<tr><td>8.16</td><td>Atividades de monitoramento</td><td>observar redes e sistemas em busca de comportamento anômalo</td></tr>
+<tr><td>8.23</td><td>Filtragem web</td><td>bloquear acesso a sites maliciosos</td></tr>
+<tr><td>8.28</td><td>Codificação segura</td><td>princípios de programação segura</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p>Como lembrar os 11 novos: <strong>3 organizacionais</strong> (ameaças, nuvem, prontidão de TIC), <strong>1 físico</strong> (monitoramento físico) e <strong>7 tecnológicos</strong> (configuração, exclusão, mascaramento, DLP, monitoramento, filtragem web, codificação segura). Nenhum é do tema pessoas. Conta: 3 + 1 + 7 = 11.</p>
+</div>
+
+<h3>Declaração de Aplicabilidade (SoA)</h3>
+<p>A <strong>Declaração de Aplicabilidade</strong> (Statement of Applicability, SoA) nasce do tratamento de riscos (6.1.3). Ela lista:</p>
+<ol>
+<li>os controles necessários (do Anexo A e de outras fontes);</li>
+<li>a justificativa para incluir cada um;</li>
+<li>se cada controle já está implementado ou não;</li>
+<li>a justificativa para excluir os controles do Anexo A que não serão usados.</li>
+</ol>
+<p>O auditor de certificação usa a SoA como mapa do SGSI.</p>
+
+<h3>Para quem estuda prova antiga (versão 2013)</h3>
+<ul>
+<li>A 27002:2013 (e o Anexo A da 27001:2013) tinha <strong>114 controles em 14 seções</strong>.</li>
+<li>A 2022 reorganizou a lista em 93 controles e 4 temas, juntou controles antigos e criou os 11 novos.</li>
+<li>Questão que fala em "14 seções" ou "114 controles" está usando a 2013.</li>
+</ul>
+
+<div class="resumo">
+<ul>
+<li>27000 = vocabulário; 27001 = requisitos do SGSI (certificável); 27002 = guia de controles (não certificável).</li>
+<li>27005 = riscos; 27701 = privacidade (2025, norma de gestão independente); 27035 = incidentes.</li>
+<li>27001:2022: requisitos nas cláusulas 4 a 10 (contexto, liderança, planejamento, apoio, operação, avaliação de desempenho, melhoria).</li>
+<li>PDCA é a ideia por trás: planejar (4 a 7), fazer (8), checar (9), agir (10).</li>
+<li>Anexo A 2022: 93 controles = 37 organizacionais + 8 de pessoas + 14 físicos + 34 tecnológicos.</li>
+<li>11 controles novos, como inteligência de ameaças, nuvem, DLP, mascaramento e codificação segura.</li>
+<li>SoA: controles necessários, justificativa de inclusão, situação de implementação e justificativa de exclusão.</li>
+<li>Versão 2013: 114 controles em 14 seções.</li>
+</ul>
+</div>
