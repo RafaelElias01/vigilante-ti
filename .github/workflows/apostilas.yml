@@ -1,0 +1,50 @@
+name: apostilas
+
+# Gera o PDF e o simulado das apostilas no GitHub (com o Chromium do Playwright),
+# roda todos os testes e grava apostilas/publicado/ de volta na própria branch.
+# Roda a cada push numa branch apostila/... que mexa em apostilas/, ou à mão (aba Actions).
+on:
+  push:
+    branches: ['apostila/**']
+    paths: ['apostilas/**', '!apostilas/publicado/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apostilas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: node apostilas/gerar.mjs --publicar
+      - run: npm test
+      - run: node --test apostilas/test/*.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apostilas
+          path: |
+            apostilas/saida/*.pdf
+            apostilas/saida/*.png
+      # O commit feito com o token do Actions não dispara outro workflow (não entra em laço).
+      - name: grava apostilas/publicado na branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apostilas/publicado
+          if git diff --cached --quiet; then echo 'nada mudou'; exit 0; fi
+          git commit -m 'Gera apostilas (GitHub Actions)'
+          git push

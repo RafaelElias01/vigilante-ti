@@ -1,0 +1,177 @@
+<h2>Proposições e conectivos lógicos</h2>
+
+<p>Raciocínio lógico começa com uma pergunta simples: esta frase pode ser chamada de verdadeira ou de falsa? Se pode, ela é uma <strong>proposição</strong>, e com proposições dá para fazer contas, como se faz com números. Neste capítulo você aprende a reconhecer proposições, a ligá-las com os <strong>conectivos</strong> e a descobrir se o resultado é verdadeiro (V) ou falso (F).</p>
+
+<h3>O que é proposição</h3>
+<p>Proposição é toda frase <strong>declarativa</strong> (que afirma ou nega algo) e que pode ser julgada como verdadeira ou falsa. Ela obedece a dois princípios:</p>
+<ul>
+<li><strong>Não contradição:</strong> nenhuma proposição é V e F ao mesmo tempo.</li>
+<li><strong>Terceiro excluído:</strong> toda proposição é V ou F; não existe terceira opção.</li>
+</ul>
+<p>Exemplos: "Porto Alegre é a capital do Rio Grande do Sul" (V). "Florianópolis fica no Paraná" (F). As duas são proposições: proposição não precisa ser verdadeira, só precisa <strong>poder</strong> ser julgada.</p>
+
+<h3>O que não é proposição</h3>
+<table>
+<thead><tr><th>Tipo de frase</th><th>Exemplo</th><th>Por que não é</th></tr></thead>
+<tbody>
+<tr><td>Pergunta (interrogativa)</td><td>O servidor já voltou?</td><td>Pergunta não afirma nada</td></tr>
+<tr><td>Ordem ou pedido (imperativa)</td><td>Desligue o computador.</td><td>Ordem se cumpre ou não; não é V nem F</td></tr>
+<tr><td>Exclamação</td><td>Que rede lenta!</td><td>Expressa emoção, não informação</td></tr>
+<tr><td>Sentença aberta</td><td>x + 3 = 10; Ele é analista.</td><td>Depende de quem é x ou de quem é "ele"</td></tr>
+<tr><td>Paradoxo</td><td>Esta frase é falsa.</td><td>Se for V, é F; se for F, é V</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p><strong>Classifique cada frase.</strong></p>
+<ol>
+<li>"O backup é feito toda sexta-feira." Declarativa, pode ser V ou F: <strong>é proposição</strong>.</li>
+<li>"Faça o backup hoje." Ordem: <strong>não é</strong>.</li>
+<li>"Quando sai o resultado?" Pergunta: <strong>não é</strong>.</li>
+<li>"y − 2 &gt; 5." Sentença aberta, depende de y: <strong>não é</strong>.</li>
+<li>"5 − 2 &gt; 5." Não há variável; 3 &gt; 5 é falso, mas a frase <strong>é proposição</strong> (falsa).</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li><strong>Pegadinha:</strong> frase falsa também é proposição. O que importa é poder julgar.</li>
+<li>Sentença aberta vira proposição quando a variável recebe um valor: "x + 3 = 10" não é; "7 + 3 = 10" é (V).</li>
+<li>Pronome sem dono ("ele", "aquela pessoa") deixa a frase aberta.</li>
+</ul>
+</div>
+
+<h3>Proposição simples e composta</h3>
+<p><strong>Simples</strong> é a que traz uma só afirmação, sem conectivo. Costuma ser representada por letras minúsculas: p, q, r, s. <strong>Composta</strong> é a que junta duas ou mais proposições simples por meio de conectivos.</p>
+<div class="exemplo">
+<p>"O servidor estudou e foi aprovado."</p>
+<ol>
+<li>Separe as ideias: p = "o servidor estudou"; q = "o servidor foi aprovado".</li>
+<li>Identifique o conectivo: "e".</li>
+<li>Escreva em símbolos: <strong>p ∧ q</strong> (proposição composta).</li>
+</ol>
+</div>
+
+<h3>Os conectivos e seus valores lógicos</h3>
+<p>O valor de uma proposição composta depende só de duas coisas: os valores das proposições simples e o conectivo usado.</p>
+<table>
+<thead><tr><th>Conectivo</th><th>Símbolo e leitura</th><th>Quando é V</th></tr></thead>
+<tbody>
+<tr><td>Negação</td><td>~p (alguns livros usam ¬p): "não p"</td><td>Quando p é F (a negação inverte o valor)</td></tr>
+<tr><td>Conjunção</td><td>p ∧ q: "p e q"</td><td>Só quando as duas são V</td></tr>
+<tr><td>Disjunção inclusiva</td><td>p ∨ q: "p ou q"</td><td>Quando pelo menos uma é V</td></tr>
+<tr><td>Disjunção exclusiva</td><td>p ⊻ q: "ou p, ou q"</td><td>Quando os valores são diferentes (uma V e a outra F)</td></tr>
+<tr><td>Condicional</td><td>p → q: "se p, então q"</td><td>Sempre, exceto quando p é V e q é F</td></tr>
+<tr><td>Bicondicional</td><td>p ↔ q: "p se e somente se q"</td><td>Quando os valores são iguais</td></tr>
+</tbody>
+</table>
+
+<h4>A tabela de cada conectivo</h4>
+<p>Com duas proposições há quatro combinações: VV, VF, FV e FF. Guarde estas tabelas, porque o resto da matéria se apoia nelas.</p>
+<table>
+<thead><tr><th>p</th><th>~p</th></tr></thead>
+<tbody>
+<tr><td>V</td><td>F</td></tr>
+<tr><td>F</td><td>V</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>p, q</th><th>p ∧ q</th><th>p ∨ q</th></tr></thead>
+<tbody>
+<tr><td>V, V</td><td>V</td><td>V</td></tr>
+<tr><td>V, F</td><td>F</td><td>V</td></tr>
+<tr><td>F, V</td><td>F</td><td>V</td></tr>
+<tr><td>F, F</td><td>F</td><td>F</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>p, q</th><th>p ⊻ q</th><th>p ↔ q</th></tr></thead>
+<tbody>
+<tr><td>V, V</td><td>F</td><td>V</td></tr>
+<tr><td>V, F</td><td>V</td><td>F</td></tr>
+<tr><td>F, V</td><td>V</td><td>F</td></tr>
+<tr><td>F, F</td><td>F</td><td>V</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>p</th><th>q</th><th>p → q</th></tr></thead>
+<tbody>
+<tr><td>V</td><td>V</td><td>V</td></tr>
+<tr><td>V</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>V</td><td>V</td></tr>
+<tr><td>F</td><td>F</td><td>V</td></tr>
+</tbody>
+</table>
+<p>Para lembrar o condicional, pense numa promessa: "Se eu for aprovado, então pago um almoço para a equipe". A promessa só é quebrada (F) se a pessoa for aprovada e <strong>não</strong> pagar. Se não for aprovada, ninguém pode acusá-la de mentir, pague ou não pague o almoço.</p>
+
+<div class="exemplo">
+<p><strong>Calcule</strong>, sabendo que p = V, q = F e r = V.</p>
+<ol>
+<li>~q: q é F, então ~q = <strong>V</strong>.</li>
+<li>p ∧ q: V e F = <strong>F</strong> (o "e" exige as duas V).</li>
+<li>p ∨ q: V ou F = <strong>V</strong> (basta uma V).</li>
+<li>p ⊻ r: V e V são iguais, então = <strong>F</strong>.</li>
+<li>q → r: F → V = <strong>V</strong> (antecedente F, o condicional é V).</li>
+<li>r → q: V → F = <strong>F</strong> (o único caso F do condicional).</li>
+<li>p ↔ r: V e V, valores iguais = <strong>V</strong>.</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>"Mas", "porém" e "embora" valem como "e" na lógica: "Estudou, mas não passou" = p ∧ ~q.</li>
+<li>"Ou" sozinho é, em regra, inclusivo (∨).</li>
+<li>É exclusivo (⊻) com "ou... ou" ou com "mas não ambos".</li>
+<li>No condicional, a ordem importa: p → q é diferente de q → p.</li>
+</ul>
+</div>
+
+<h3>As formas de ler o condicional</h3>
+<p>Em p → q, p é o <strong>antecedente</strong> e q é o <strong>consequente</strong>. Todas as frases abaixo dizem a mesma coisa, p → q:</p>
+<ul>
+<li>Se p, então q.</li>
+<li>Se p, q. / Quando p, q.</li>
+<li>p implica q.</li>
+<li>p é condição <strong>suficiente</strong> para q.</li>
+<li>q é condição <strong>necessária</strong> para p.</li>
+<li>q, se p.</li>
+<li>p somente se q (ou "p só se q").</li>
+</ul>
+
+<svg viewBox="0 0 400 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Condicional p → q: o círculo p fica inteiro dentro do círculo q</title>
+<circle cx="200" cy="115" r="105" fill="#dbeafe" stroke="#1d4ed8"/>
+<circle cx="200" cy="145" r="62" fill="#fde68a" stroke="#b45309"/>
+<text x="140" y="50" font-size="18" fill="#1d4ed8">q (necessária)</text>
+<text x="146" y="151" font-size="16" fill="#92400e">p (suficiente)</text>
+</svg>
+<p>O desenho ajuda: se p → q, todo caso de p fica dentro de q. Estar em p já <strong>basta</strong> para estar em q (suficiente). E não dá para estar em p fora de q: q é <strong>indispensável</strong> para p (necessária). Quando cada uma é necessária e suficiente para a outra, o conectivo é o bicondicional: p ↔ q.</p>
+
+<div class="exemplo">
+<p><strong>Traduza para símbolos.</strong> p = "o servidor entra no data center"; q = "o servidor usa crachá".</p>
+<ol>
+<li>"Usar crachá é necessário para entrar no data center." O necessário vai depois da seta: <strong>p → q</strong>.</li>
+<li>"O servidor entra no data center somente se usa crachá." O "somente se" aponta o consequente: <strong>p → q</strong>.</li>
+<li>"O servidor usa crachá, se entra no data center." O "se" marca o antecedente, mesmo no fim da frase: <strong>p → q</strong>.</li>
+<li>"Usar crachá é suficiente para entrar no data center." Agora o crachá é o suficiente e vai antes da seta: <strong>q → p</strong>, outra proposição.</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>"p somente se q" é p → q; "p se e somente se q" é p ↔ q. Uma palavra muda o conectivo.</li>
+<li>Suficiente fica <strong>antes</strong> da seta; necessário fica <strong>depois</strong>.</li>
+<li>Em "q, se p", o "se" marca o antecedente, onde quer que esteja na frase.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Proposição é frase declarativa que pode ser julgada V ou F (pode ser falsa).</li>
+<li>Não são proposições: perguntas, ordens, exclamações, sentenças abertas e paradoxos.</li>
+<li>∧ só é V com as duas V; ∨ só é F com as duas F.</li>
+<li>⊻ é V com valores diferentes; ↔ é V com valores iguais.</li>
+<li>p → q só é F quando p é V e q é F.</li>
+<li>Suficiente antes da seta, necessário depois; "p somente se q" = p → q.</li>
+</ul>
+</div>

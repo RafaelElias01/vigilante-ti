@@ -1,0 +1,183 @@
+<h2>Tabela-verdade, tautologia e contradição</h2>
+
+<p>A tabela-verdade é a "conta completa" de uma proposição composta: ela testa <strong>todas</strong> as combinações possíveis de V e F das proposições simples e mostra o resultado em cada uma. Com ela você descobre quando a proposição é verdadeira, compara proposições e reconhece tautologias e contradições.</p>
+
+<h3>Quantas linhas a tabela tem</h3>
+<p>Cada proposição simples tem 2 valores possíveis (V ou F). Com n proposições simples <strong>diferentes</strong>, o número de linhas é <strong>2<sup>n</sup></strong>, isto é, 2 multiplicado por ele mesmo n vezes.</p>
+<table>
+<thead><tr><th>Proposições simples diferentes</th><th>Conta</th><th>Linhas</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>2</td></tr>
+<tr><td>2</td><td>2 × 2</td><td>4</td></tr>
+<tr><td>3</td><td>2 × 2 × 2</td><td>8</td></tr>
+<tr><td>4</td><td>2 × 2 × 2 × 2</td><td>16</td></tr>
+<tr><td>5</td><td>2 × 2 × 2 × 2 × 2</td><td>32</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>Conte as letras <strong>diferentes</strong>, e não quantas vezes elas aparecem.</li>
+<li>(p ∧ q) → (p ∨ ~q) tem só p e q: 2<sup>2</sup> = 4 linhas.</li>
+<li>A negação não cria letra nova: ~p usa a mesma p.</li>
+</ul>
+</div>
+
+<h3>Como preencher as colunas das proposições simples</h3>
+<p>Para não esquecer nenhuma combinação, use a regra das metades:</p>
+<ol>
+<li>Na primeira coluna, a metade de cima é V e a metade de baixo é F.</li>
+<li>Na coluna seguinte, os blocos têm a metade do tamanho: V e F se alternam em blocos menores.</li>
+<li>Na última coluna, V e F se alternam um a um.</li>
+</ol>
+<p>Com três proposições (8 linhas), fica assim:</p>
+<table>
+<thead><tr><th>p</th><th>q</th><th>r</th></tr></thead>
+<tbody>
+<tr><td>V</td><td>V</td><td>V</td></tr>
+<tr><td>V</td><td>V</td><td>F</td></tr>
+<tr><td>V</td><td>F</td><td>V</td></tr>
+<tr><td>V</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>V</td><td>V</td></tr>
+<tr><td>F</td><td>V</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>V</td></tr>
+<tr><td>F</td><td>F</td><td>F</td></tr>
+</tbody>
+</table>
+<p>Na coluna p, blocos de 4; na coluna q, blocos de 2; na coluna r, blocos de 1.</p>
+
+<h3>Ordem de precedência</h3>
+<p>Assim como na conta 2 + 3 × 4 a multiplicação vem antes da soma, na lógica alguns conectivos são resolvidos primeiro. A ordem mais usada é:</p>
+<ol>
+<li>Parênteses (de dentro para fora).</li>
+<li>Negação (~).</li>
+<li>Conjunção (∧).</li>
+<li>Disjunções (∨ e ⊻).</li>
+<li>Condicional (→).</li>
+<li>Bicondicional (↔).</li>
+</ol>
+<p>Alguns livros dão o mesmo peso a ∧ e ∨; por isso as questões bem escritas usam parênteses. Quando há parênteses, eles mandam.</p>
+
+<div class="exemplo">
+<p><strong>Leia corretamente</strong> ~p ∨ q → r.</p>
+<ol>
+<li>A negação pega só o p: ~p.</li>
+<li>Depois vem o "ou": (~p ∨ q).</li>
+<li>Por último, a seta: (~p ∨ q) → r.</li>
+</ol>
+<p>Compare: ~(p ∧ q) nega o bloco inteiro; ~p ∧ q nega só o p. Com p = F e q = F, ~(p ∧ q) = ~F = V, mas ~p ∧ q = V ∧ F = F.</p>
+</div>
+
+<h3>Montando a tabela passo a passo</h3>
+<p>Faça uma coluna para cada pedaço da proposição, do menor para o maior. A última coluna é a resposta.</p>
+<div class="exemplo">
+<p><strong>Monte a tabela de ~p ∨ q.</strong></p>
+<ol>
+<li>Duas letras: 2<sup>2</sup> = 4 linhas.</li>
+<li>Preencha p (V, V, F, F) e q (V, F, V, F).</li>
+<li>Calcule ~p invertendo p: F, F, V, V.</li>
+<li>Faça ~p ∨ q linha a linha: F ∨ V = V; F ∨ F = F; V ∨ V = V; V ∨ F = V.</li>
+</ol>
+</div>
+<table>
+<thead><tr><th>p</th><th>q</th><th>~p ∨ q</th></tr></thead>
+<tbody>
+<tr><td>V</td><td>V</td><td>V</td></tr>
+<tr><td>V</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>V</td><td>V</td></tr>
+<tr><td>F</td><td>F</td><td>V</td></tr>
+</tbody>
+</table>
+<p>O resultado (V, F, V, V) é igual ao de p → q. Não é coincidência: as duas proposições são <strong>equivalentes</strong>, assunto do próximo capítulo.</p>
+
+<h3>Contando as linhas verdadeiras</h3>
+<p>Muitas questões não pedem a tabela, e sim quantas linhas dão V (ou F). Em vez de montar tudo, pense em quais combinações deixam a proposição verdadeira e conte.</p>
+<div class="exemplo">
+<p><strong>Em quantas linhas p ∧ (q ∨ r) é verdadeira?</strong></p>
+<ol>
+<li>São 3 letras: 2<sup>3</sup> = 8 linhas no total.</li>
+<li>O "e" exige as duas partes V: p tem de ser V, o que deixa só as 4 linhas de cima.</li>
+<li>Nessas 4 linhas, q ∨ r só é F quando q = F e r = F (uma linha).</li>
+<li>Sobram 4 − 1 = <strong>3 linhas V</strong> (e 8 − 3 = 5 linhas F).</li>
+</ol>
+</div>
+
+<h3>Tautologia, contradição e contingência</h3>
+<table>
+<thead><tr><th>Nome</th><th>Última coluna</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Tautologia</td><td>Só V</td><td>p ∨ ~p ("O sistema está no ar ou não está")</td></tr>
+<tr><td>Contradição</td><td>Só F</td><td>p ∧ ~p ("O sistema está no ar e não está")</td></tr>
+<tr><td>Contingência</td><td>V e F misturados</td><td>p → q</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p><strong>Mostre que (p ∧ q) → p é tautologia.</strong></p>
+<ol>
+<li>p = V, q = V: p ∧ q = V; V → V = V.</li>
+<li>p = V, q = F: p ∧ q = F; F → V = V.</li>
+<li>p = F, q = V: p ∧ q = F; F → F = V.</li>
+<li>p = F, q = F: p ∧ q = F; F → F = V.</li>
+</ol>
+<p>Todas as linhas deram V: <strong>tautologia</strong>.</p>
+</div>
+
+<div class="exemplo">
+<p><strong>Mostre que (p → q) ∧ (p ∧ ~q) é contradição.</strong></p>
+<ol>
+<li>p = V, q = V: p → q = V; p ∧ ~q = V ∧ F = F; V ∧ F = F.</li>
+<li>p = V, q = F: p → q = F; já basta, pois F ∧ (qualquer coisa) = F.</li>
+<li>p = F, q = V: p ∧ ~q = F; resultado F.</li>
+<li>p = F, q = F: p ∧ ~q = F; resultado F.</li>
+</ol>
+<p>Todas as linhas deram F: <strong>contradição</strong>. Faz sentido: p ∧ ~q descreve justamente o caso em que p → q é falsa, e as duas não podem valer juntas.</p>
+</div>
+
+<h3>Um exemplo com três proposições</h3>
+<p>Proposição: (p ∧ q) → r. São 2<sup>3</sup> = 8 linhas. Para caber na página, a tabela junta as três letras numa só coluna.</p>
+<table>
+<thead><tr><th>p, q, r</th><th>p ∧ q</th><th>(p ∧ q) → r</th></tr></thead>
+<tbody>
+<tr><td>V, V, V</td><td>V</td><td>V</td></tr>
+<tr><td>V, V, F</td><td>V</td><td>F</td></tr>
+<tr><td>V, F, V</td><td>F</td><td>V</td></tr>
+<tr><td>V, F, F</td><td>F</td><td>V</td></tr>
+<tr><td>F, V, V</td><td>F</td><td>V</td></tr>
+<tr><td>F, V, F</td><td>F</td><td>V</td></tr>
+<tr><td>F, F, V</td><td>F</td><td>V</td></tr>
+<tr><td>F, F, F</td><td>F</td><td>V</td></tr>
+</tbody>
+</table>
+<p>Resultado: 7 linhas V e 1 linha F. Como aparecem V e F, é <strong>contingência</strong>.</p>
+
+<h3>Atalho: tente tornar o condicional falso</h3>
+<p>Para saber se um condicional é tautologia, não é preciso montar a tabela inteira. Procure o único jeito de ele ser falso: antecedente V e consequente F. Se esse caso for impossível, é tautologia.</p>
+<div class="exemplo">
+<p><strong>[(p → q) ∧ p] → q é tautologia?</strong></p>
+<ol>
+<li>Para ser F, o consequente q precisa ser F.</li>
+<li>E o antecedente (p → q) ∧ p precisa ser V; então p = V e p → q = V.</li>
+<li>Mas, com p = V e q = F, p → q = F. Isso contradiz o passo 2.</li>
+<li>Nenhuma linha torna a proposição falsa: <strong>tautologia</strong>.</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>Basta <strong>uma</strong> linha F para não ser tautologia.</li>
+<li>Basta <strong>uma</strong> linha V para não ser contradição.</li>
+<li>Contingência não é erro: é a proposição comum, cujo valor depende das proposições simples.</li>
+<li>A negação de uma tautologia é uma contradição, e vice-versa.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Linhas da tabela = 2<sup>n</sup>, com n = número de proposições simples diferentes.</li>
+<li>Preencha as colunas pela regra das metades para não esquecer combinação.</li>
+<li>Precedência: parênteses, ~, ∧, ∨, →, ↔.</li>
+<li>Tautologia: só V. Contradição: só F. Contingência: V e F.</li>
+<li>Um condicional é tautologia quando é impossível ter antecedente V e consequente F.</li>
+</ul>
+</div>

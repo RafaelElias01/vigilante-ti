@@ -20,6 +20,8 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
 - Conteúdo em `apostilas/NN-materia/` (capítulos HTML, `questoes.json`, `FONTES.md`, `REVISAO.md`); genérico, escrito e revisado por Opus; toda apostila numerada.
 - `node apostilas/gerar.mjs --publicar` atualiza `apostilas/publicado/` (o que vai ao ar); sem isso `npm test` falha.
 - `node --test apostilas/test/*.test.mjs`: numeração, sumário, banco e simulado no celular (precisa de `pdftotext`).
+- Sem Chromium na máquina: numa branch `apostila/...`, o workflow `apostilas.yml` gera, testa e grava `apostilas/publicado/` na própria branch.
+- Apostila 02 (Raciocínio Lógico): sem fonte externa; contas conferidas em Python (ver `02-raciocinio-logico/FONTES.md`).
 
 ## Regras do projeto
 - Educação com o site: um pedido por vez, pausa (`pausaEntrePedidosMs`) e limite

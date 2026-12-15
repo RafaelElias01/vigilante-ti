@@ -1,0 +1,145 @@
+<h2>Conjuntos e diagramas de Venn</h2>
+
+<p>Conjunto é um agrupamento de objetos, chamados <strong>elementos</strong>. Os servidores de um setor, os números pares e os sistemas instalados num computador são exemplos de conjuntos. Este capítulo mostra a linguagem dos conjuntos, as operações entre eles e os problemas de pesquisa em que as pessoas marcam mais de uma opção.</p>
+
+<h3>Como escrever um conjunto</h3>
+<ul>
+<li><strong>Listando os elementos</strong> entre chaves: A = {1, 2, 3, 4}.</li>
+<li><strong>Por uma propriedade:</strong> A = {x | x é número inteiro de 1 a 4}. Lê-se "x tal que...".</li>
+<li><strong>Por um desenho:</strong> o diagrama de Venn, uma figura fechada com os elementos dentro.</li>
+</ul>
+<p>O <strong>conjunto vazio</strong>, sem nenhum elemento, é escrito ∅ ou { }. O <strong>conjunto universo</strong> (U) é o conjunto de tudo o que interessa no problema, por exemplo "todos os servidores entrevistados".</p>
+
+<h3>Pertinência e inclusão</h3>
+<table>
+<thead><tr><th>Símbolo</th><th>Lê-se</th><th>Exemplo com A = {1, 2, 3}</th></tr></thead>
+<tbody>
+<tr><td>∈</td><td>pertence</td><td>2 ∈ A</td></tr>
+<tr><td>∉</td><td>não pertence</td><td>5 ∉ A</td></tr>
+<tr><td>⊂</td><td>está contido</td><td>{1, 2} ⊂ A</td></tr>
+<tr><td>⊄</td><td>não está contido</td><td>{1, 5} ⊄ A</td></tr>
+</tbody>
+</table>
+<p>Regra prática: <strong>∈ liga elemento a conjunto</strong>; <strong>⊂ liga conjunto a conjunto</strong>. Por isso "2 ∈ A" está certo e "{2} ∈ A" está errado (o certo é {2} ⊂ A). B ⊂ A quer dizer que todo elemento de B também está em A; nesse caso, B é <strong>subconjunto</strong> de A.</p>
+
+<h3>Quantos subconjuntos existem</h3>
+<p>Um conjunto com n elementos tem <strong>2<sup>n</sup> subconjuntos</strong>. O motivo: para montar um subconjunto, cada elemento tem 2 escolhas, entrar ou não entrar.</p>
+
+<div class="exemplo">
+<p>Quais são os subconjuntos de A = {a, b, c}?</p>
+<ol>
+<li>n = 3, então são 2<sup>3</sup> = 8 subconjuntos.</li>
+<li>Sem elementos: ∅.</li>
+<li>Com 1 elemento: {a}, {b}, {c}.</li>
+<li>Com 2 elementos: {a, b}, {a, c}, {b, c}.</li>
+<li>Com 3 elementos: {a, b, c}, o próprio A.</li>
+<li>Total: 1 + 3 + 3 + 1 = <strong>8</strong>.</li>
+</ol>
+</div>
+
+<h3>Operações entre conjuntos</h3>
+<table>
+<thead><tr><th>Operação</th><th>Símbolo</th><th>Quem entra</th></tr></thead>
+<tbody>
+<tr><td>União</td><td>A ∪ B</td><td>quem está em A <strong>ou</strong> em B (ou nos dois)</td></tr>
+<tr><td>Interseção</td><td>A ∩ B</td><td>quem está em A <strong>e</strong> em B ao mesmo tempo</td></tr>
+<tr><td>Diferença</td><td>A − B</td><td>quem está em A e <strong>não</strong> está em B</td></tr>
+<tr><td>Complementar</td><td>A' (ou A<sup>c</sup>)</td><td>quem está no universo e não está em A</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p>Sejam U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, A = {1, 2, 3, 4, 5} e B = {4, 5, 6, 7}.</p>
+<ol>
+<li>A ∪ B = {1, 2, 3, 4, 5, 6, 7}. Os elementos repetidos (4 e 5) são escritos uma vez só.</li>
+<li>A ∩ B = {4, 5}.</li>
+<li>A − B = {1, 2, 3} e B − A = {6, 7}. A ordem importa.</li>
+<li>A' = {6, 7, 8, 9, 10}.</li>
+</ol>
+</div>
+<p>Quando A ∩ B = ∅, os conjuntos são chamados <strong>disjuntos</strong>: não têm nada em comum.</p>
+
+<h3>Contando elementos: inclusão-exclusão</h3>
+<p>n(A) é o número de elementos de A. Para contar a união de dois conjuntos:</p>
+<p><strong>n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</strong></p>
+<p>Subtrai-se a interseção porque quem está nos dois foi contado duas vezes: uma em n(A) e outra em n(B).</p>
+
+<div class="exemplo">
+<p>Num setor de 70 servidores, 40 usam Linux, 30 usam Windows e 12 usam os dois. Quantos usam pelo menos um? Quantos não usam nenhum?</p>
+<ol>
+<li>n(L ∪ W) = 40 + 30 − 12 = <strong>58</strong> usam pelo menos um.</li>
+<li>Nenhum: 70 − 58 = <strong>12</strong>.</li>
+<li>Só Linux: 40 − 12 = 28. Só Windows: 30 − 12 = 18.</li>
+<li>Conferência: 28 + 12 + 18 + 12 = 70.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 420 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Diagrama de Venn com dois conjuntos: só Linux 28, Linux e Windows 12, só Windows 18 e 12 fora dos dois círculos</title>
+<rect x="5" y="5" width="410" height="190" fill="none" stroke="#555"/>
+<circle cx="160" cy="105" r="75" fill="none" stroke="#1f4e79"/>
+<circle cx="260" cy="105" r="75" fill="none" stroke="#b5562b"/>
+<text x="95" y="25" font-size="14" fill="#1f4e79">Linux</text>
+<text x="290" y="25" font-size="14" fill="#b5562b">Windows</text>
+<text x="112" y="110" font-size="16" fill="#222">28</text>
+<text x="200" y="110" font-size="16" fill="#222">12</text>
+<text x="288" y="110" font-size="16" fill="#222">18</text>
+<text x="330" y="185" font-size="13" fill="#222">Nenhum: 12</text>
+</svg>
+
+<h3>Três conjuntos</h3>
+<p>Com três conjuntos, a fórmula ganha mais termos:</p>
+<p><strong>n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C)</strong></p>
+<p>Na prática, o caminho mais seguro é desenhar o diagrama e <strong>preencher do centro para fora</strong>: primeiro a região dos três, depois as regiões de exatamente dois, depois as de um só e, por fim, quem está fora de todos.</p>
+
+<div class="exemplo">
+<p>Numa pesquisa com 100 servidores sobre cursos já feitos: 45 fizeram Python (P), 40 Redes (R), 35 Segurança (S); 15 fizeram P e R, 12 fizeram P e S, 10 fizeram R e S; 5 fizeram os três.</p>
+<ol>
+<li>Centro (os três): <strong>5</strong>.</li>
+<li>Só P e R: 15 − 5 = 10. Só P e S: 12 − 5 = 7. Só R e S: 10 − 5 = 5.</li>
+<li>Só P: 45 − 10 − 7 − 5 = 23. Só R: 40 − 10 − 5 − 5 = 20. Só S: 35 − 7 − 5 − 5 = 18.</li>
+<li>Pelo menos um curso: 5 + 10 + 7 + 5 + 23 + 20 + 18 = 88. Pela fórmula: 45 + 40 + 35 − 15 − 12 − 10 + 5 = 88.</li>
+<li>Nenhum curso: 100 − 88 = <strong>12</strong>.</li>
+<li>Exatamente dois cursos: 10 + 7 + 5 = <strong>22</strong>. Exatamente um: 23 + 20 + 18 = <strong>61</strong>.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 420 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Diagrama de Venn com três conjuntos: centro 5; só Python e Redes 10; só Python e Segurança 7; só Redes e Segurança 5; só Python 23; só Redes 20; só Segurança 18; nenhum 12</title>
+<rect x="5" y="5" width="410" height="320" fill="none" stroke="#555"/>
+<circle cx="160" cy="120" r="85" fill="none" stroke="#1f4e79"/>
+<circle cx="260" cy="120" r="85" fill="none" stroke="#b5562b"/>
+<circle cx="210" cy="205" r="85" fill="none" stroke="#2e7d32"/>
+<text x="40" y="30" font-size="14" fill="#1f4e79">Python</text>
+<text x="330" y="30" font-size="14" fill="#b5562b">Redes</text>
+<text x="290" y="305" font-size="14" fill="#2e7d32">Segurança</text>
+<text x="112" y="105" font-size="16" fill="#222">23</text>
+<text x="290" y="105" font-size="16" fill="#222">20</text>
+<text x="202" y="265" font-size="16" fill="#222">18</text>
+<text x="200" y="90" font-size="16" fill="#222">10</text>
+<text x="150" y="190" font-size="16" fill="#222">7</text>
+<text x="255" y="190" font-size="16" fill="#222">5</text>
+<text x="205" y="155" font-size="16" fill="#222">5</text>
+<text x="20" y="310" font-size="13" fill="#222">Nenhum: 12</text>
+</svg>
+
+<div class="atencao">
+<ul>
+<li><strong>Pegadinha:</strong> "45 fizeram Python" inclui quem fez Python junto com outros cursos; "só Python" é outra conta.</li>
+<li>"Pelo menos um" = união; "nenhum" = total menos a união.</li>
+<li>"Exatamente dois" não inclui o centro; "pelo menos dois" inclui.</li>
+<li>Nunca comece pelas regiões de fora: sem descontar o centro, a conta sai errada.</li>
+<li>No fim, some todas as regiões e confira se dá o total da pesquisa.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>∈ e ∉ ligam elemento a conjunto; ⊂ e ⊄ ligam conjunto a conjunto.</li>
+<li>Um conjunto com n elementos tem 2<sup>n</sup> subconjuntos, incluindo ∅ e ele mesmo.</li>
+<li>União junta (ou), interseção pega o comum (e), diferença A − B tira de A o que está em B.</li>
+<li>Complementar: o que falta para completar o universo.</li>
+<li>n(A ∪ B) = n(A) + n(B) − n(A ∩ B).</li>
+<li>Com três conjuntos, preencha o diagrama do centro para fora e confira a soma.</li>
+</ul>
+</div>

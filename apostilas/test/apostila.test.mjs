@@ -102,8 +102,8 @@ test('PDF numerado em todas as páginas e simulado que funciona no celular', { t
 });
 
 // Já aconteceu: a certa em sequência fixa (A, C, E, B, D) e quase sempre a mais longa.
-test('o banco real não entrega a resposta pela posição nem pelo tamanho', async () => {
-  const q = JSON.parse(await readFile(new URL('../01-portugues/questoes.json', import.meta.url), 'utf8'));
+for (const pasta of ['01-portugues', '02-raciocinio-logico']) test(`o banco real não entrega a resposta pela posição nem pelo tamanho (${pasta})`, async () => {
+  const q = JSON.parse(await readFile(new URL(`../${pasta}/questoes.json`, import.meta.url), 'utf8'));
   for (let passo = 1; passo <= 10; passo++) {
     const iguais = q.slice(passo).filter((x, i) => x.correta === q[i].correta).length;
     assert.ok(iguais / (q.length - passo) < 0.5, `gabarito se repete a cada ${passo} questões`);

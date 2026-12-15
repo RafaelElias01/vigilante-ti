@@ -1,0 +1,116 @@
+<h2>Argumentos e validade</h2>
+
+<p>Um <strong>argumento</strong> é um conjunto de frases em que algumas (as <strong>premissas</strong>) servem de apoio para outra (a <strong>conclusão</strong>). A pergunta da lógica não é "a conclusão é verdadeira?", e sim "a conclusão <strong>decorre</strong> das premissas?". Neste capítulo, ~p é a negação de p (alguns livros escrevem ¬p), ∧ é "e", ∨ é "ou", → é "se... então".</p>
+
+<h3>Premissas e conclusão</h3>
+<p>A conclusão costuma vir depois de palavras como <strong>logo, portanto, então, assim, conclui-se que</strong>. As premissas costumam vir depois de <strong>pois, porque, já que, dado que</strong>. A ordem no texto não importa: a conclusão pode aparecer na primeira frase.</p>
+<div class="exemplo">
+<p>"O sistema está lento, <strong>pois</strong> o servidor está sobrecarregado e todo servidor sobrecarregado deixa o sistema lento."</p>
+<ul>
+<li>Premissa 1: o servidor está sobrecarregado.</li>
+<li>Premissa 2: todo servidor sobrecarregado deixa o sistema lento.</li>
+<li>Conclusão: o sistema está lento (veio antes do "pois").</li>
+</ul>
+</div>
+
+<h3>Validade não é verdade</h3>
+<p>Um argumento é <strong>válido</strong> quando é <strong>impossível</strong> ter todas as premissas verdadeiras e a conclusão falsa. Validade é questão de <strong>forma</strong>, não de conteúdo. Por isso, o que acontece no mundo real não decide a questão.</p>
+<table>
+<thead><tr><th>Premissas</th><th>Conclusão</th><th>Pode ser válido?</th></tr></thead>
+<tbody>
+<tr><td>Todas V</td><td>V</td><td>Sim (ou não)</td></tr>
+<tr><td>Alguma F</td><td>V</td><td>Sim (ou não)</td></tr>
+<tr><td>Alguma F</td><td>F</td><td>Sim (ou não)</td></tr>
+<tr><td>Todas V</td><td>F</td><td><strong>Nunca</strong></td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p><strong>Válido com premissas falsas:</strong> "Todo peixe voa. O gato é um peixe. Logo, o gato voa." A forma é perfeita; se as premissas fossem verdadeiras, a conclusão seria obrigatória.</p>
+<p><strong>Inválido com tudo verdadeiro:</strong> "Se Porto Alegre fica no Brasil, então fica na América. Porto Alegre fica na América. Logo, Porto Alegre fica no Brasil." Todas as frases são verdadeiras, mas a forma é falha: a mesma forma, com "Buenos Aires" no lugar de "Porto Alegre", tem premissas verdadeiras e conclusão falsa.</p>
+</div>
+
+<h3>As formas válidas mais usadas</h3>
+<table>
+<thead><tr><th>Nome</th><th>Forma</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Modus ponens</td><td>p → q; p; logo q</td><td>Se chover, a reunião é online. Choveu. Logo, a reunião é online.</td></tr>
+<tr><td>Modus tollens</td><td>p → q; ~q; logo ~p</td><td>Se chover, a reunião é online. A reunião não foi online. Logo, não choveu.</td></tr>
+<tr><td>Silogismo hipotético</td><td>p → q; q → r; logo p → r</td><td>Se chover, a reunião é online; se for online, o link vai por e-mail. Logo, se chover, o link vai por e-mail.</td></tr>
+<tr><td>Silogismo disjuntivo</td><td>p ∨ q; ~p; logo q</td><td>O erro está na rede ou no banco. Não está na rede. Logo, está no banco.</td></tr>
+<tr><td>Dilema construtivo</td><td>p → q; r → s; p ∨ r; logo q ∨ s</td><td>Se Ana vencer, haverá curso; se Beto vencer, haverá bônus. Ana ou Beto vence. Logo, haverá curso ou bônus.</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>No silogismo disjuntivo, quem é negado é uma das partes do "ou"; a outra é a conclusão.</li>
+<li>Com "ou" comum (∨), <strong>afirmar</strong> uma parte não permite negar a outra: as duas podem ser V.</li>
+<li>Só com "ou... ou" (⊻, exclusivo) vale "p; logo ~q".</li>
+<li>No dilema, a conclusão é um "ou", e não um "e".</li>
+</ul>
+</div>
+
+<h3>Falácias formais: as duas armadilhas do condicional</h3>
+<p>Uma <strong>falácia formal</strong> é um argumento que parece válido, mas tem forma inválida. Com o condicional p → q, só existem dois caminhos válidos (afirmar p ou negar q). Os outros dois são falácias:</p>
+<ul>
+<li><strong>Afirmar o consequente:</strong> p → q; q; logo p. Errado: q pode ser verdadeiro por outro motivo.</li>
+<li><strong>Negar o antecedente:</strong> p → q; ~p; logo ~q. Errado: q pode acontecer mesmo sem p.</li>
+</ul>
+<div class="exemplo">
+<p>"Se o servidor cair, o site fica fora do ar."</p>
+<ol>
+<li>"O site está fora do ar. Logo, o servidor caiu." <strong>Inválido</strong> (afirma o consequente): o site pode ter caído por falta de energia.</li>
+<li>"O servidor não caiu. Logo, o site não está fora do ar." <strong>Inválido</strong> (nega o antecedente): o site pode estar fora do ar por outro motivo.</li>
+<li>"O servidor caiu. Logo, o site está fora do ar." <strong>Válido</strong> (modus ponens).</li>
+<li>"O site não está fora do ar. Logo, o servidor não caiu." <strong>Válido</strong> (modus tollens).</li>
+</ol>
+</div>
+
+<h3>Método para testar a validade</h3>
+<p>Em vez de montar a tabela-verdade inteira, procure o único caso que torna o argumento inválido: <strong>premissas todas V e conclusão F</strong>.</p>
+<ol>
+<li>Suponha que a conclusão é <strong>falsa</strong>. Veja que valores isso obriga.</li>
+<li>Suponha que cada premissa é <strong>verdadeira</strong>. Comece pelas mais "presas" (uma letra sozinha, um "e").</li>
+<li>Se aparecer uma <strong>contradição</strong> (a mesma letra tendo de ser V e F), o caso ruim é impossível: o argumento é <strong>válido</strong>.</li>
+<li>Se der para atribuir valores sem contradição, você achou um contraexemplo: o argumento é <strong>inválido</strong>.</li>
+</ol>
+
+<div class="exemplo">
+<p><strong>Teste:</strong> p → q; q → r; logo p → r.</p>
+<ol>
+<li>Conclusão F: um condicional só é F com antecedente V e consequente F. Então p = V e r = F.</li>
+<li>Premissa 1 (p → q) tem de ser V. Como p = V, precisa q = V.</li>
+<li>Premissa 2 (q → r) fica V → F, que é F. Mas ela deveria ser V.</li>
+<li>Contradição. O caso ruim não existe: o argumento é <strong>válido</strong> (é o silogismo hipotético).</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p><strong>Teste:</strong> p ∨ q; p; logo ~q.</p>
+<ol>
+<li>Conclusão F: ~q = F, então q = V.</li>
+<li>Premissa 2 obriga p = V.</li>
+<li>Premissa 1: p ∨ q = V ∨ V = V. Tudo certo, sem contradição.</li>
+<li>Com p = V e q = V, as premissas são V e a conclusão é F: o argumento é <strong>inválido</strong>.</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>O método só procura um caso: premissas V com conclusão F.</li>
+<li>Achou esse caso: inválido. Provou que ele é impossível: válido.</li>
+<li>Em dúvida, a tabela-verdade completa sempre resolve; ela só dá mais trabalho.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Argumento = premissas que apoiam uma conclusão.</li>
+<li>Válido: impossível ter premissas V e conclusão F. Validade depende da forma, não do conteúdo.</li>
+<li>Formas válidas: modus ponens, modus tollens, silogismo hipotético, silogismo disjuntivo, dilema.</li>
+<li>Falácias: afirmar o consequente (q; logo p) e negar o antecedente (~p; logo ~q).</li>
+<li>Para testar: suponha conclusão F e premissas V; contradição significa válido.</li>
+<li>Com "ou" comum, afirmar uma parte não nega a outra.</li>
+</ul>
+</div>

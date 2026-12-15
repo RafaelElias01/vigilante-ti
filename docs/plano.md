@@ -1,6 +1,6 @@
 # Plano do Vigilante TI
 
-Atualizado em 2026-12-09.
+Atualizado em 2026-12-15.
 
 ## Feito (esqueleto, 2026-12-09)
 
@@ -16,6 +16,7 @@ Atualizado em 2026-12-09.
 - Primeira rodada real (2026-12-09): 178 concursos lidos, 40 notícias abertas, 7 de TI, 0 falhas.
 - Dados do cargo conferidos no edital oficial (7 concursos, 2026-12-12): `config/editais.json`, trechos em `docs/conferencia-editais.md`.
 - Apostila 01 (Português) e simulado na página pública (2026-12-12).
+- Apostila 02 (Raciocínio Lógico, 11 capítulos, 110 questões) e geração das apostilas pelo GitHub Actions (2026-12-15).
 
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)
 
