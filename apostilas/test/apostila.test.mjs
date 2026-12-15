@@ -85,7 +85,7 @@ test('PDF numerado em todas as páginas e simulado que funciona no celular', { t
             if (temTexto && parseFloat(getComputedStyle(e).fontSize) < 16) achados.push(`texto pequeno ${e.tagName}`);
           }
           for (const e of document.querySelectorAll('button, select, #prova label')) {
-            if (e.getBoundingClientRect().height < 44) achados.push(`toque pequeno ${e.tagName}`);
+            if (e.getClientRects().length && e.getBoundingClientRect().height < 44) achados.push(`toque pequeno ${e.tagName}`);
           }
           return [...new Set(achados)];
         });
