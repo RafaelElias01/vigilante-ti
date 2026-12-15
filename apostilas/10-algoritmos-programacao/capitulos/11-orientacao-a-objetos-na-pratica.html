@@ -1,0 +1,459 @@
+<h2>Orientação a objetos na prática</h2>
+
+<p>Classe, objeto, encapsulamento, herança, polimorfismo, sobrecarga × sobrescrita, classe abstrata × interface, SOLID e padrões de projeto estão na apostila 08 (Engenharia de Software), capítulo 7. Aqui o foco é o <strong>código</strong>: em que ordem as coisas rodam, o que o compilador aceita e qual é a saída. A banca adora pedir a saída de um programa com herança. Exemplos em Java 17 e Python 3.</p>
+
+<h3>Construtores, this e super</h3>
+<p>O <strong>construtor</strong> tem o nome da classe, não tem tipo de retorno e roda quando o objeto é criado com <code>new</code>. Se você não escreve nenhum, o Java cria um construtor padrão, sem parâmetros.</p>
+<ul>
+<li><code>this</code> é a referência ao objeto atual. Uso comum: <code>this.nome = nome</code>, quando o parâmetro tem o mesmo nome do atributo e o "esconde".</li>
+<li><code>this(...)</code> chama outro construtor da mesma classe.</li>
+<li><code>super(...)</code> chama um construtor da superclasse. <code>super.metodo()</code> chama a versão do pai de um método.</li>
+<li>No Java 17, <code>this(...)</code> ou <code>super(...)</code> tem que ser a <strong>primeira instrução</strong> do construtor. Se não houver nenhum dos dois, o compilador insere <code>super()</code> sem argumentos. Se o pai não tiver construtor sem argumentos, dá erro de compilação.</li>
+</ul>
+<p>Em Java, encadeamento de construtores:</p>
+<pre><code>class Pessoa {
+    String nome;
+    Pessoa(String nome) {
+        this.nome = nome;           // this: o atributo
+        System.out.println("1 Pessoa " + nome);
+    }
+}
+
+class Servidor extends Pessoa {
+    int matricula;
+    Servidor(String nome, int matricula) {
+        super(nome);                // 1ª instrução
+        this.matricula = matricula;
+        System.out.println("2 Servidor " + matricula);
+    }
+    Servidor(String nome) {
+        this(nome, 0);              // outro construtor
+        System.out.println("3 sem matrícula");
+    }
+}
+
+class Analista extends Servidor {
+    Analista(String nome) {
+        super(nome);
+        System.out.println("4 Analista");
+    }
+}
+
+public class Posse {
+    public static void main(String[] args) {
+        new Analista("Ana");
+    }
+}</code></pre>
+<p>Saída:</p>
+<pre><code>1 Pessoa Ana
+2 Servidor 0
+3 sem matrícula
+4 Analista</code></pre>
+
+<svg viewBox="0 0 620 390" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Encadeamento de construtores ao executar new Analista("Ana"). As chamadas descem: Analista(nome) chama super(nome), que é Servidor(nome); este chama this(nome, 0), que é Servidor(nome, matricula); este chama super(nome), que é Pessoa(nome); Pessoa chama implicitamente Object(). Os corpos terminam de baixo para cima, por isso a saída sai nesta ordem: 1 Pessoa Ana, 2 Servidor 0, 3 sem matrícula, 4 Analista.</title>
+<defs><marker id="c11seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="160" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Chamadas descem</text>
+<text x="470" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Saída sobe</text>
+<rect x="20" y="36" width="280" height="44" rx="6" fill="#6a3d9a"/>
+<text x="160" y="63" font-size="14" fill="#ffffff" text-anchor="middle">Analista(nome)</text>
+<rect x="20" y="110" width="280" height="44" rx="6" fill="#0b4f8f"/>
+<text x="160" y="137" font-size="14" fill="#ffffff" text-anchor="middle">Servidor(nome)</text>
+<rect x="20" y="184" width="280" height="44" rx="6" fill="#0b4f8f"/>
+<text x="160" y="211" font-size="14" fill="#ffffff" text-anchor="middle">Servidor(nome, matricula)</text>
+<rect x="20" y="258" width="280" height="44" rx="6" fill="#2e7d32"/>
+<text x="160" y="285" font-size="14" fill="#ffffff" text-anchor="middle">Pessoa(nome)</text>
+<rect x="20" y="332" width="280" height="44" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="160" y="359" font-size="14" fill="#17202a" text-anchor="middle">Object()</text>
+<line x1="60" y1="80" x2="60" y2="108" stroke="#4a5868" stroke-width="2" marker-end="url(#c11seta)"/>
+<text x="72" y="99" font-size="12" fill="#b5562b">super(nome)</text>
+<line x1="60" y1="154" x2="60" y2="182" stroke="#4a5868" stroke-width="2" marker-end="url(#c11seta)"/>
+<text x="72" y="173" font-size="12" fill="#b5562b">this(nome, 0)</text>
+<line x1="60" y1="228" x2="60" y2="256" stroke="#4a5868" stroke-width="2" marker-end="url(#c11seta)"/>
+<text x="72" y="247" font-size="12" fill="#b5562b">super(nome)</text>
+<line x1="60" y1="302" x2="60" y2="330" stroke="#4a5868" stroke-width="2" marker-end="url(#c11seta)"/>
+<text x="72" y="321" font-size="12" fill="#b5562b">super() implícito</text>
+<rect x="340" y="36" width="230" height="44" rx="6" fill="#efe6f7" stroke="#6a3d9a"/>
+<text x="455" y="63" font-size="14" fill="#17202a" text-anchor="middle">4º  "4 Analista"</text>
+<rect x="340" y="110" width="230" height="44" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="455" y="137" font-size="14" fill="#17202a" text-anchor="middle">3º  "3 sem matrícula"</text>
+<rect x="340" y="184" width="230" height="44" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="455" y="211" font-size="14" fill="#17202a" text-anchor="middle">2º  "2 Servidor 0"</text>
+<rect x="340" y="258" width="230" height="44" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="455" y="285" font-size="14" fill="#17202a" text-anchor="middle">1º  "1 Pessoa Ana"</text>
+<text x="455" y="359" font-size="13" fill="#4a5868" text-anchor="middle">não imprime nada</text>
+<line x1="595" y1="300" x2="595" y2="42" stroke="#b3261e" stroke-width="3" marker-end="url(#c11seta)"/>
+</svg>
+
+<p>Regra de ouro: <strong>o construtor do pai termina antes do corpo do filho</strong>. Por isso a primeira linha impressa é a da classe mais alta da hierarquia.</p>
+
+<h3>Modificadores de acesso</h3>
+<p>Em Java há quatro níveis. "Sem modificador" também é chamado de <em>default</em> ou <em>package-private</em>.</p>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tabela de visibilidade em Java. Colunas: própria classe, mesmo pacote, subclasse em outro pacote, qualquer classe. public: sim, sim, sim, sim. protected: sim, sim, sim, não. Sem modificador (default ou package-private): sim, sim, não, não. private: sim, não, não, não.</title>
+<rect x="10" y="10" width="140" height="50" fill="#17202a"/>
+<text x="80" y="40" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Modificador</text>
+<rect x="150" y="10" width="115" height="50" fill="#4a5868"/>
+<text x="207" y="31" font-size="13" fill="#ffffff" text-anchor="middle">própria</text>
+<text x="207" y="49" font-size="13" fill="#ffffff" text-anchor="middle">classe</text>
+<rect x="265" y="10" width="115" height="50" fill="#4a5868"/>
+<text x="322" y="31" font-size="13" fill="#ffffff" text-anchor="middle">mesmo</text>
+<text x="322" y="49" font-size="13" fill="#ffffff" text-anchor="middle">pacote</text>
+<rect x="380" y="10" width="115" height="50" fill="#4a5868"/>
+<text x="437" y="31" font-size="13" fill="#ffffff" text-anchor="middle">subclasse em</text>
+<text x="437" y="49" font-size="13" fill="#ffffff" text-anchor="middle">outro pacote</text>
+<rect x="495" y="10" width="115" height="50" fill="#4a5868"/>
+<text x="552" y="31" font-size="13" fill="#ffffff" text-anchor="middle">qualquer</text>
+<text x="552" y="49" font-size="13" fill="#ffffff" text-anchor="middle">classe</text>
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="60" width="140" height="40" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="80" y="85" fill="#17202a">public</text>
+<rect x="150" y="60" width="115" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="207" y="85" fill="#2e7d32">sim</text>
+<rect x="265" y="60" width="115" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="322" y="85" fill="#2e7d32">sim</text>
+<rect x="380" y="60" width="115" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="437" y="85" fill="#2e7d32">sim</text>
+<rect x="495" y="60" width="115" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="552" y="85" fill="#2e7d32">sim</text>
+<rect x="10" y="100" width="140" height="40" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="80" y="125" fill="#17202a">protected</text>
+<rect x="150" y="100" width="115" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="207" y="125" fill="#2e7d32">sim</text>
+<rect x="265" y="100" width="115" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="322" y="125" fill="#2e7d32">sim</text>
+<rect x="380" y="100" width="115" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="437" y="125" fill="#2e7d32">sim</text>
+<rect x="495" y="100" width="115" height="40" fill="#fbe4e2" stroke="#b3261e"/><text x="552" y="125" fill="#b3261e">não</text>
+<rect x="10" y="140" width="140" height="40" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="80" y="165" fill="#17202a">(sem modificador)</text>
+<rect x="150" y="140" width="115" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="207" y="165" fill="#2e7d32">sim</text>
+<rect x="265" y="140" width="115" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="322" y="165" fill="#2e7d32">sim</text>
+<rect x="380" y="140" width="115" height="40" fill="#fbe4e2" stroke="#b3261e"/><text x="437" y="165" fill="#b3261e">não</text>
+<rect x="495" y="140" width="115" height="40" fill="#fbe4e2" stroke="#b3261e"/><text x="552" y="165" fill="#b3261e">não</text>
+<rect x="10" y="180" width="140" height="40" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="80" y="205" fill="#17202a">private</text>
+<rect x="150" y="180" width="115" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="207" y="205" fill="#2e7d32">sim</text>
+<rect x="265" y="180" width="115" height="40" fill="#fbe4e2" stroke="#b3261e"/><text x="322" y="205" fill="#b3261e">não</text>
+<rect x="380" y="180" width="115" height="40" fill="#fbe4e2" stroke="#b3261e"/><text x="437" y="205" fill="#b3261e">não</text>
+<rect x="495" y="180" width="115" height="40" fill="#fbe4e2" stroke="#b3261e"/><text x="552" y="205" fill="#b3261e">não</text>
+</g>
+</svg>
+
+<p>Truque para decorar: cada linha "perde" uma coluna da direita para a esquerda. Duas pegadinhas: <code>protected</code> também libera o <strong>mesmo pacote</strong>, mesmo sem herança; e uma subclasse de outro pacote <strong>não</strong> enxerga membro sem modificador (o compilador acusa "is not public in Base; cannot be accessed from outside package", conferido compilando). A subclasse também não herda o que é <code>private</code>; ela usa os métodos públicos ou protegidos do pai.</p>
+<p><strong>Python não tem private de verdade.</strong> Há duas convenções:</p>
+<ul>
+<li><code>_setor</code> (um sublinhado): aviso de "uso interno". Nada impede o acesso.</li>
+<li><code>__senha</code> (dois sublinhados no início): o nome é <strong>desfigurado</strong> (<em>name mangling</em>) para <code>_Classe__senha</code>. <code>obj.__senha</code> de fora dá <code>AttributeError</code>, mas <code>obj._Classe__senha</code> funciona.</li>
+</ul>
+
+<h3>static e final</h3>
+<ul>
+<li>Atributo <strong>static</strong> (de classe): existe <strong>um só</strong>, compartilhado por todos os objetos. Acesse por <code>Classe.atributo</code>.</li>
+<li>Atributo comum (de instância): cada objeto tem o seu.</li>
+<li>Método <strong>static</strong>: não tem objeto atual, então não pode usar <code>this</code> nem acessar atributos de instância direto.</li>
+<li><strong>final</strong> em variável ou atributo: recebe valor uma vez só. Em método: não pode ser sobrescrito. Em classe: não pode ter subclasse (como <code>String</code>).</li>
+<li><code>static final</code> é a constante; o costume é escrever o nome em maiúsculas.</li>
+</ul>
+<p>Em Java:</p>
+<pre><code>class Processo {
+    static int total = 0;          // um só, da classe
+    final int numero;              // um por objeto
+    static final String ORGAO = "TRE-RS";
+
+    Processo() {
+        total++;
+        numero = total;            // final: recebe 1 vez
+    }
+
+    static String resumo() {       // não usa this
+        return ORGAO + ": " + total + " processos";
+    }
+}
+
+public class Protocolo {
+    public static void main(String[] args) {
+        Processo a = new Processo();
+        Processo b = new Processo();
+        Processo c = new Processo();
+        System.out.println(a.numero + " " + b.numero
+                           + " " + c.numero);
+        System.out.println(Processo.resumo());
+        System.out.println(a.total);   // é da classe
+    }
+}</code></pre>
+<p>Saída:</p>
+<pre><code>1 2 3
+TRE-RS: 3 processos
+3</code></pre>
+<p><code>a.total</code> compila (o compilador só avisa com <code>-Xlint</code>), mas lê o atributo da classe: o mesmo 3 de qualquer objeto. Atenção: <code>final</code> numa referência impede trocar de objeto, não impede mudar o objeto. Uma <code>final List</code> aceita <code>add</code>.</p>
+
+<h3>Associação, agregação e composição no código</h3>
+<ul>
+<li><strong>Associação</strong>: um objeto conhece outro (guarda uma referência). Ligação genérica.</li>
+<li><strong>Agregação</strong>: todo-parte em que a parte <strong>vive sem o todo</strong>. No código, a parte em geral vem de fora (parâmetro). Na UML, losango vazio.</li>
+<li><strong>Composição</strong>: todo-parte em que a parte <strong>nasce e morre com o todo</strong> e pertence a um só todo. No código, o todo cria a parte por dentro e não a entrega a ninguém. Na UML, losango cheio.</li>
+</ul>
+<pre><code>class Setor {
+    // agregação: recebe servidores que já existem
+    private final List&lt;Servidor&gt; equipe = new ArrayList&lt;&gt;();
+    // composição: a sala nasce e morre com o setor
+    private final Sala sala;
+
+    Setor(String numeroSala) {
+        sala = new Sala(numeroSala);   // criada aqui dentro
+    }
+    void lotar(Servidor s) { equipe.add(s); }
+}</code></pre>
+<p>Se o objeto <code>Setor</code> deixa de existir, a <code>Sala</code> vai junto (ninguém mais aponta para ela). O <code>Servidor</code> lotado continua existindo, porque o programa principal ainda o referencia.</p>
+
+<h3>Ligação dinâmica, upcast e downcast</h3>
+<p><strong>Ligação dinâmica</strong> (<em>dynamic dispatch</em>): em uma chamada de método de instância, quem decide qual versão roda é o <strong>objeto real</strong>, em tempo de execução, e não o tipo da variável. Mas isso vale só para métodos de instância. Atributos e métodos <code>static</code> são escolhidos pelo <strong>tipo da variável</strong>, na compilação.</p>
+<ul>
+<li><strong>Upcast</strong>: guardar o filho numa variável do tipo pai. É automático e sempre seguro.</li>
+<li><strong>Downcast</strong>: converter de volta para o tipo filho, com <code>(Filho) x</code>. Compila, mas é conferido na execução: se o objeto não for daquele tipo, sai <code>ClassCastException</code>.</li>
+<li><code>x instanceof T</code> testa o tipo antes. Desde o Java 16, <code>if (x instanceof T t)</code> já declara a variável convertida.</li>
+</ul>
+<pre><code>class Documento {
+    String tipo = "doc";
+    String nome() { return "Documento"; }
+    static String origem() { return "estático Documento"; }
+}
+
+class Oficio extends Documento {
+    String tipo = "ofício";          // esconde o do pai
+    @Override
+    String nome() { return "Ofício"; }
+    static String origem() { return "estático Ofício"; }
+    String numero() { return "Of. 12/2026"; }
+}
+
+public class Despacho {
+    public static void main(String[] args) {
+        Documento d = new Oficio();      // upcast
+        System.out.println(d.nome());    // objeto real
+        System.out.println(d.tipo);      // tipo da variável
+        System.out.println(d.origem());  // tipo da variável
+        if (d instanceof Oficio) {
+            Oficio o = (Oficio) d;       // downcast
+            System.out.println(o.numero());
+        }
+        Documento x = new Documento();
+        try {
+            Oficio y = (Oficio) x;       // compila, mas...
+            System.out.println(y.numero());
+        } catch (ClassCastException e) {
+            System.out.println("ClassCastException");
+        }
+    }
+}</code></pre>
+<p>Saída:</p>
+<pre><code>Ofício
+doc
+estático Documento
+Of. 12/2026
+ClassCastException</code></pre>
+<p>Pela variável <code>d</code>, do tipo <code>Documento</code>, não dá para chamar <code>d.numero()</code>: o compilador só conhece os métodos do tipo declarado. Por isso o downcast.</p>
+
+<div class="atencao">
+<ul>
+<li>Método de instância sobrescrito: vale o objeto real. Atributo e método static: vale o tipo da variável.</li>
+<li>Atributo com o mesmo nome no filho esconde o do pai (<em>hiding</em>); não é polimórfico.</li>
+<li>Downcast errado compila e só falha na execução, com ClassCastException.</li>
+<li>protected libera o mesmo pacote, até para quem não é subclasse.</li>
+<li>this(...) e super(...) não podem aparecer juntos: os dois exigem ser a primeira instrução.</li>
+</ul>
+</div>
+
+<h3>Classe abstrata e interface no código</h3>
+<p>Não se cria objeto de classe abstrata (<code>new Tarifa(80)</code> não compila), mas uma variável ou um vetor do tipo abstrato é permitido. O método concreto do pai pode chamar o método abstrato; quem responde é o filho.</p>
+<pre><code>interface Descontavel {
+    double desconto();                   // abstrato
+    default String selo() { return "com desconto"; }
+}
+
+abstract class Tarifa {
+    protected final double base;
+    Tarifa(double base) { this.base = base; }
+    abstract double valor();             // sem corpo
+    String recibo() {                    // concreto
+        return getClass().getSimpleName() + " " + valor();
+    }
+}
+
+class Comum extends Tarifa {
+    Comum(double b) { super(b); }
+    double valor() { return base; }
+}
+
+class Social extends Tarifa implements Descontavel {
+    Social(double b) { super(b); }
+    public double desconto() { return 0.5; }
+    double valor() { return base * (1 - desconto()); }
+}
+
+public class Tarifas {
+    public static void main(String[] args) {
+        Tarifa[] lista = { new Comum(80), new Social(80) };
+        for (Tarifa t : lista) {
+            System.out.println(t.recibo());
+            if (t instanceof Descontavel d) {
+                System.out.println("  " + d.selo());
+            }
+        }
+    }
+}</code></pre>
+<p>Saída:</p>
+<pre><code>Comum 80.0
+Social 40.0
+  com desconto</code></pre>
+<p>Repare: <code>desconto()</code> em <code>Social</code> precisa ser <code>public</code>, porque método de interface sem modificador é implicitamente público, e quem implementa não pode reduzir a visibilidade.</p>
+
+<h3>equals, hashCode e toString</h3>
+<ul>
+<li><code>==</code> entre objetos compara <strong>referências</strong>: é o mesmo objeto?</li>
+<li><code>equals</code> herdado de <code>Object</code> também usa <code>==</code>. Para comparar conteúdo, sobrescreva.</li>
+<li>Regra: sobrescreveu <code>equals</code>, sobrescreva <code>hashCode</code>. Objetos iguais por <code>equals</code> precisam ter o mesmo hash, senão <code>HashSet</code> e <code>HashMap</code> se perdem.</li>
+<li><code>toString</code> define o texto do objeto em <code>println</code> e na concatenação.</li>
+</ul>
+<pre><code>class Matricula {
+    final int numero;
+    Matricula(int numero) { this.numero = numero; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Matricula)) return false;
+        return numero == ((Matricula) o).numero;
+    }
+    @Override
+    public int hashCode() { return Objects.hash(numero); }
+    @Override
+    public String toString() { return "Mat-" + numero; }
+}
+// no main:
+Matricula m = new Matricula(7);
+Matricula n = new Matricula(7);
+System.out.println(m == n);           // false
+System.out.println(m.equals(n));      // true
+Set&lt;Matricula&gt; s = new HashSet&lt;&gt;();
+s.add(m);
+s.add(n);
+System.out.println(s.size() + " " + s);   // 1 [Mat-7]</code></pre>
+<p>Sem o <code>hashCode</code>, o mesmo teste deixa os dois objetos no conjunto (tamanho 2), apesar de <code>equals</code> dar <code>true</code> (conferido rodando).</p>
+
+<h3>Java passa a referência por valor</h3>
+<p>Em Java, <strong>toda passagem é por valor</strong>. Para tipo primitivo, vai uma cópia do número. Para objeto, vai uma <strong>cópia da referência</strong>: o método consegue mudar o objeto apontado, mas não consegue fazer a variável de quem chamou apontar para outro objeto.</p>
+<pre><code>static void deposita(Conta c, double v) {
+    c.saldo += v;              // muda o objeto
+}
+static void troca(Conta c) {
+    c = new Conta(999);        // muda só a cópia
+}
+static void dobra(int x) {
+    x = x * 2;                 // cópia do valor
+}
+// no main:
+Conta k = new Conta(100);
+int n = 5;
+deposita(k, 50);
+troca(k);
+dobra(n);
+System.out.println(k.saldo + " " + n);   // 150.0 5</code></pre>
+
+<svg viewBox="0 0 620 272" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Memória durante a passagem de parâmetros em Java. Na pilha, o quadro de main tem k, que aponta para o objeto Conta com saldo 150 no heap, e n igual a 5. O quadro de troca tem c, que começou com uma cópia da referência de k, seta tracejada para a mesma Conta, e depois passou a apontar para uma nova Conta com saldo 999, que vira lixo quando troca termina. O quadro de dobra tem x, cópia de n, que vai de 5 para 10 sem afetar n.</title>
+<defs><marker id="c11ref" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8f"/></marker></defs>
+<text x="130" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Pilha (variáveis)</text>
+<text x="470" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Heap (objetos)</text>
+<rect x="10" y="36" width="240" height="70" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="20" y="54" font-size="12" fill="#0b4f8f">main</text>
+<text x="30" y="80" font-size="14" fill="#17202a">k = ref</text>
+<text x="30" y="98" font-size="14" fill="#17202a">n = 5</text>
+<rect x="10" y="116" width="240" height="56" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="20" y="134" font-size="12" fill="#b5562b">troca(c)</text>
+<text x="30" y="160" font-size="14" fill="#17202a">c = cópia de k</text>
+<rect x="10" y="182" width="240" height="56" rx="6" fill="#efe6f7" stroke="#6a3d9a"/>
+<text x="20" y="200" font-size="12" fill="#6a3d9a">dobra(x)</text>
+<text x="30" y="226" font-size="14" fill="#17202a">x = 5, depois 10</text>
+<rect x="380" y="50" width="200" height="56" rx="6" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="480" y="74" font-size="14" fill="#17202a" text-anchor="middle">Conta</text>
+<text x="480" y="95" font-size="14" fill="#2e7d32" text-anchor="middle">saldo 100 → 150</text>
+<rect x="380" y="140" width="200" height="56" rx="6" fill="#fbe4e2" stroke="#b3261e"/>
+<text x="480" y="164" font-size="14" fill="#17202a" text-anchor="middle">Conta saldo 999</text>
+<text x="480" y="185" font-size="12" fill="#b3261e" text-anchor="middle">vira lixo ao sair de troca</text>
+<line x1="95" y1="76" x2="376" y2="76" stroke="#0b4f8f" stroke-width="2" marker-end="url(#c11ref)"/>
+<line x1="150" y1="150" x2="376" y2="96" stroke="#0b4f8f" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#c11ref)"/>
+<line x1="150" y1="162" x2="376" y2="168" stroke="#0b4f8f" stroke-width="2" marker-end="url(#c11ref)"/>
+<text x="300" y="262" font-size="12" fill="#17202a" text-anchor="middle">tracejado = valor inicial de c; contínuo = depois de c = new Conta(999)</text>
+</svg>
+
+<h3>Classes em Python</h3>
+<ul>
+<li><code>__init__</code> é chamado automaticamente ao criar o objeto; ele inicializa, não cria.</li>
+<li><code>self</code> é o primeiro parâmetro dos métodos e aponta para o objeto. É só convenção de nome, não palavra reservada.</li>
+<li>Herança: <code>class Filha(Pai):</code>. <code>super().__init__(...)</code> chama o inicializador do pai; se o filho define <code>__init__</code> e não chama o do pai, os atributos do pai não são criados.</li>
+<li><code>@property</code> transforma um método em atributo de leitura; com <code>@x.setter</code>, a atribuição passa por uma validação.</li>
+<li><code>__str__</code> é o texto do <code>print</code>; <code>__eq__</code> define o <code>==</code>.</li>
+</ul>
+<p>Em Python:</p>
+<pre><code>class Servidor:
+    orgao = 'Procergs'                  # atributo de classe
+
+    def __init__(self, nome, salario):
+        self.nome = nome                # atributo do objeto
+        self._setor = 'TI'              # convenção: interno
+        self.__senha = '1234'           # _Servidor__senha
+        self.salario = salario          # passa pelo setter
+
+    @property
+    def salario(self):
+        return self._salario
+
+    @salario.setter
+    def salario(self, valor):
+        if valor &lt; 0:
+            raise ValueError('salário negativo')
+        self._salario = valor
+
+    def __str__(self):
+        return f'{self.nome} ({self.orgao})'
+
+
+class Analista(Servidor):
+    def __init__(self, nome, salario, area):
+        super().__init__(nome, salario) # chama o pai
+        self.area = area
+
+    def __str__(self):
+        return super().__str__() + ' - ' + self.area
+
+
+a = Analista('Bia', 9000, 'Redes')
+print(a)
+print(a.salario, a._setor)
+print(a._Servidor__senha)
+try:
+    print(a.__senha)
+except AttributeError:
+    print('AttributeError')
+try:
+    a.salario = -1
+except ValueError as e:
+    print('ValueError:', e)
+print(isinstance(a, Servidor))</code></pre>
+<p>Saída:</p>
+<pre><code>Bia (Procergs) - Redes
+9000 TI
+1234
+AttributeError
+ValueError: salário negativo
+True</code></pre>
+
+<div class="resumo">
+<ul>
+<li>O construtor do pai roda antes do corpo do filho; this(...) ou super(...) é a primeira instrução (Java 17).</li>
+<li>Sem super(...) explícito, o compilador põe super() sem argumentos.</li>
+<li>Visibilidade em Java: private (classe), sem modificador (pacote), protected (pacote + subclasses), public (todos).</li>
+<li>Python não tem private: _x é convenção e __x sofre name mangling para _Classe__x.</li>
+<li>static é da classe, um só para todos; método static não usa this; final não deixa reatribuir, sobrescrever ou herdar.</li>
+<li>Agregação: a parte vive sem o todo; composição: a parte nasce e morre com o todo.</li>
+<li>Método sobrescrito segue o objeto real; atributo e método static seguem o tipo da variável.</li>
+<li>Sobrescreveu equals, sobrescreva hashCode; == compara referências.</li>
+<li>Java passa tudo por valor; com objeto, passa a cópia da referência.</li>
+</ul>
+</div>

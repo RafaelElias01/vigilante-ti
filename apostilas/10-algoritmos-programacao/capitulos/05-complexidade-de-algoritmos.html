@@ -1,0 +1,274 @@
+<h2>Complexidade de algoritmos</h2>
+
+<p>Dois programas podem resolver o mesmo problema e um deles ser milhares de vezes mais lento. A análise de complexidade mede <strong>como o custo cresce quando a entrada cresce</strong>. Não mede segundos, que dependem da máquina. Mede passos (comparações, atribuições, movimentos) em função do tamanho da entrada, chamado de <strong>n</strong>.</p>
+
+<h3>Contar passos</h3>
+<p>Em pseudocódigo, somar os n elementos de um vetor:</p>
+<pre><code>soma &lt;- 0
+para i de 1 ate n faca
+    soma &lt;- soma + v[i]
+fimpara</code></pre>
+<ul>
+<li>A primeira atribuição roda 1 vez. A de dentro do laço roda n vezes.</li>
+<li>Total: n + 1 atribuições. Rodando a tradução: n = 10 deu 11; n = 1000 deu 1001.</li>
+<li>Para n grande, o "+ 1" não importa. O que importa é crescer junto com n: custo <strong>linear</strong>.</li>
+</ul>
+
+<h3>Notações O, Ω e Θ</h3>
+<ul>
+<li><strong>O grande (teto)</strong>: f(n) = O(g(n)) se existem constantes positivas c e n₀ tais que f(n) ≤ c·g(n) para todo n ≥ n₀.</li>
+<li><strong>Ômega (piso)</strong>: f(n) = Ω(g(n)) se existem c e n₀ positivos com f(n) ≥ c·g(n) para todo n ≥ n₀.</li>
+<li><strong>Teta (justo)</strong>: f(n) = Θ(g(n)) se f é O(g) e também Ω(g). Ou seja, c₁·g(n) ≤ f(n) ≤ c₂·g(n) a partir de n₀.</li>
+<li>c e n₀ são fixos: não podem depender de n.</li>
+</ul>
+
+<svg viewBox="0 0 620 380" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>As três notações. O de g é o teto, limite superior: f menor ou igual a c vezes g para n maior ou igual a n zero; exemplo, 3n mais 4 é O de n e também O de n ao quadrado. Ômega de g é o piso, limite inferior: f maior ou igual a c vezes g para n maior ou igual a n zero; exemplo, n ao quadrado é Ômega de n e também Ômega de n ao quadrado. Teta de g é o limite justo, teto e piso juntos: c1 vezes g menor ou igual a f menor ou igual a c2 vezes g; exemplo, 3n ao quadrado mais 5n é Teta de n ao quadrado, mas não é Teta de n ao cubo. Embaixo, um gráfico com três curvas: c2 vezes g por cima, f no meio e c1 vezes g por baixo. Antes de n zero, f pode sair da faixa; depois da linha tracejada de n zero, f fica sempre entre as duas curvas.</title>
+<rect x="10" y="10" width="193" height="140" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="106" y="36" font-size="15" font-weight="bold" fill="#0b4f8f" text-anchor="middle">O(g): teto</text>
+<text x="106" y="62" font-size="13" fill="#17202a" text-anchor="middle">limite superior</text>
+<text x="106" y="86" font-size="13" fill="#17202a" text-anchor="middle">f ≤ c·g para n ≥ n₀</text>
+<text x="106" y="112" font-size="13" fill="#17202a" text-anchor="middle">3n + 4 é O(n)</text>
+<text x="106" y="134" font-size="13" fill="#17202a" text-anchor="middle">e também O(n²)</text>
+<rect x="213" y="10" width="193" height="140" rx="8" fill="#efe6f7" stroke="#6a3d9a"/>
+<text x="309" y="36" font-size="15" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Ω(g): piso</text>
+<text x="309" y="62" font-size="13" fill="#17202a" text-anchor="middle">limite inferior</text>
+<text x="309" y="86" font-size="13" fill="#17202a" text-anchor="middle">f ≥ c·g para n ≥ n₀</text>
+<text x="309" y="112" font-size="13" fill="#17202a" text-anchor="middle">n² é Ω(n)</text>
+<text x="309" y="134" font-size="13" fill="#17202a" text-anchor="middle">e também Ω(n²)</text>
+<rect x="416" y="10" width="194" height="140" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="513" y="36" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">Θ(g): justo</text>
+<text x="513" y="62" font-size="13" fill="#17202a" text-anchor="middle">teto e piso juntos</text>
+<text x="513" y="86" font-size="13" fill="#17202a" text-anchor="middle">c₁·g ≤ f ≤ c₂·g</text>
+<text x="513" y="112" font-size="13" fill="#17202a" text-anchor="middle">3n² + 5n é Θ(n²)</text>
+<text x="513" y="134" font-size="13" fill="#b3261e" text-anchor="middle">mas não é Θ(n³)</text>
+<line x1="50" y1="345" x2="600" y2="345" stroke="#4a5868" stroke-width="2"/>
+<line x1="50" y1="170" x2="50" y2="345" stroke="#4a5868" stroke-width="2"/>
+<text x="606" y="350" font-size="13" fill="#4a5868">n</text>
+<line x1="226" y1="170" x2="226" y2="345" stroke="#4a5868" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="226" y="366" font-size="13" fill="#17202a" text-anchor="middle">n₀</text>
+<polyline points="60,345 86,345 112,343 138,341 164,338 190,334 216,330 242,324 268,318 294,311 320,303 346,294 372,285 398,274 424,263 450,250 476,237 502,224 528,209" fill="none" stroke="#0b4f8f" stroke-width="2.5"/>
+<polyline points="60,289 86,308 112,319 138,326 164,329 190,330 216,329 242,327 268,323 294,318 320,313 346,306 372,299 398,292 424,283 450,274 476,264 502,254 528,243" fill="none" stroke="#b5562b" stroke-width="2.5"/>
+<polyline points="60,345 86,345 112,344 138,343 164,342 190,340 216,337 242,335 268,332 294,328 320,324 346,320 372,315 398,310 424,304 450,298 476,291 502,284 528,277" fill="none" stroke="#6a3d9a" stroke-width="2.5"/>
+<text x="536" y="207" font-size="13" fill="#0b4f8f">c₂·g(n)</text>
+<text x="536" y="247" font-size="13" fill="#b5562b">f(n)</text>
+<text x="536" y="283" font-size="13" fill="#6a3d9a">c₁·g(n)</text>
+<text x="62" y="186" font-size="13" fill="#17202a">antes de n₀:</text>
+<text x="62" y="206" font-size="13" fill="#17202a">f pode sair</text>
+<text x="240" y="186" font-size="13" fill="#2e7d32">depois de n₀, f fica entre as curvas</text>
+</svg>
+
+<div class="exemplo">
+<p>Por que 3n² + 5n + 2 é O(n²)? Para n ≥ 1, temos 5n ≤ 5n² e 2 ≤ 2n². Então 3n² + 5n + 2 ≤ 10n². Basta c = 10 e n₀ = 1. Como também 3n² + 5n + 2 ≥ 3n², vale Ω(n²) com c = 3. Logo, é Θ(n²).</p>
+</div>
+
+<h4>Regras práticas</h4>
+<ul>
+<li><strong>Constante some</strong>: 5n e n/2 são O(n).</li>
+<li><strong>Fica o termo dominante</strong>: n³ + 100n² + 7 é O(n³).</li>
+<li><strong>Soma</strong> (blocos um depois do outro): O(f) + O(g) = O(max(f, g)). Um laço O(n) seguido de outro O(n²) dá O(n²).</li>
+<li><strong>Produto</strong> (um dentro do outro): laço de n vezes com um O(g) dentro dá O(n·g).</li>
+<li>A base do log não importa no O: log₂ n e log₁₀ n diferem só por uma constante.</li>
+</ul>
+
+<h3>Melhor, pior e caso médio</h3>
+<p>Para o mesmo n, o custo pode mudar conforme os dados. Na busca sequencial num vetor de 100 elementos distintos (contado rodando o código):</p>
+<table>
+<thead><tr><th>Caso</th><th>Situação</th><th>Comparações</th></tr></thead>
+<tbody>
+<tr><td>Melhor</td><td>a chave é o 1º elemento</td><td>1 → O(1)</td></tr>
+<tr><td>Pior</td><td>a chave é o último ou não existe</td><td>100 → O(n)</td></tr>
+<tr><td>Médio</td><td>chave presente, posições igualmente prováveis</td><td>50,5 = (n + 1)/2 → O(n)</td></tr>
+</tbody>
+</table>
+<p>Não confunda: <strong>pior caso</strong> é uma situação dos dados; <strong>O</strong> é uma notação de limite. Dá para falar em "O do melhor caso" ou "Ω do pior caso".</p>
+
+<h3>Laços: quantas vezes roda?</h3>
+<p>Em C, cada laço conta suas repetições:</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n = 16;
+    long a = 0, b = 0, c = 0, d = 0, e = 0;
+    for (int i = 0; i &lt; n; i++)            /* A */
+        a++;
+    for (int i = 0; i &lt; n; i++)            /* B */
+        for (int j = 0; j &lt; n; j++)
+            b++;
+    for (int i = 0; i &lt; n; i++)            /* C */
+        for (int j = i + 1; j &lt; n; j++)
+            c++;
+    for (int i = n; i &gt; 0; i = i / 2)      /* D */
+        d++;
+    for (int i = 0; i &lt; n; i++)            /* E */
+        for (int j = 1; j &lt; n; j = j * 2)
+            e++;
+    printf("%ld %ld %ld %ld %ld\n", a, b, c, d, e);
+    return 0;
+}</code></pre>
+<p>Saída: <code>16 256 120 5 64</code>. Trocando n por 1000, saiu 1000, 1000000, 499500, 10 e 10000.</p>
+<table>
+<thead><tr><th>Laço</th><th>Repetições</th><th>Classe</th></tr></thead>
+<tbody>
+<tr><td>A: simples</td><td>n</td><td>O(n)</td></tr>
+<tr><td>B: dois aninhados até n</td><td>n · n</td><td>O(n²)</td></tr>
+<tr><td>C: j começa em i + 1</td><td>n(n − 1)/2</td><td>O(n²)</td></tr>
+<tr><td>D: i cai pela metade</td><td>⌊log₂ n⌋ + 1</td><td>O(log n)</td></tr>
+<tr><td>E: n vezes um laço que dobra j</td><td>n · ⌈log₂ n⌉</td><td>O(n log n)</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>Por que o laço D é log? Com n = 16, i vale 16, 8, 4, 2, 1: são 5 voltas. Cada volta divide por 2. Dobrar n acrescenta <strong>só uma</strong> volta: n = 1024 dá 11 voltas; n = 1.000.000 dá 20.</p>
+</div>
+
+<h3>Classes de complexidade</h3>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tabela de crescimento das classes, da que cresce mais devagar para a que cresce mais depressa, com o valor de cada função para n igual a 10, 20 e 100. O de 1, constante, exemplo acesso a v de i: 1, 1, 1. O de log n, exemplo busca binária: 3,3; 4,3; 6,6. O de n, busca sequencial: 10, 20, 100. O de n log n, mergesort e heapsort: 33, 86, 664. O de n ao quadrado, bolha ou dois laços: 100, 400, 10 mil. O de n ao cubo, três laços aninhados: mil, 8 mil, 1 milhão. O de 2 elevado a n, Hanói e subconjuntos: 1024; cerca de 1 milhão; 1,3 vezes 10 elevado a 30. O de n fatorial, permutações: 3,6 milhões; 2,4 vezes 10 elevado a 18; 9,3 vezes 10 elevado a 157. A um bilhão de passos por segundo, 2 elevado a 50 passos levam cerca de 13 dias, 2 elevado a 60 cerca de 36 anos e 20 fatorial cerca de 77 anos.</title>
+<rect x="10" y="10" width="600" height="30" fill="#17202a"/>
+<text x="70" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Classe</text>
+<text x="225" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Exemplo</text>
+<text x="380" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">n = 10</text>
+<text x="460" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">n = 20</text>
+<text x="555" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">n = 100</text>
+<rect x="10" y="40" width="600" height="30" fill="#e4f4ea"/>
+<text x="70" y="60" font-size="13" fill="#17202a" text-anchor="middle">O(1)</text>
+<text x="225" y="60" font-size="13" fill="#17202a" text-anchor="middle">acesso a v[i]</text>
+<text x="380" y="60" font-size="13" fill="#17202a" text-anchor="middle">1</text>
+<text x="460" y="60" font-size="13" fill="#17202a" text-anchor="middle">1</text>
+<text x="555" y="60" font-size="13" fill="#17202a" text-anchor="middle">1</text>
+<rect x="10" y="70" width="600" height="30" fill="#e4f4ea"/>
+<text x="70" y="90" font-size="13" fill="#17202a" text-anchor="middle">O(log n)</text>
+<text x="225" y="90" font-size="13" fill="#17202a" text-anchor="middle">busca binária</text>
+<text x="380" y="90" font-size="13" fill="#17202a" text-anchor="middle">3,3</text>
+<text x="460" y="90" font-size="13" fill="#17202a" text-anchor="middle">4,3</text>
+<text x="555" y="90" font-size="13" fill="#17202a" text-anchor="middle">6,6</text>
+<rect x="10" y="100" width="600" height="30" fill="#e3eef9"/>
+<text x="70" y="120" font-size="13" fill="#17202a" text-anchor="middle">O(n)</text>
+<text x="225" y="120" font-size="13" fill="#17202a" text-anchor="middle">busca sequencial</text>
+<text x="380" y="120" font-size="13" fill="#17202a" text-anchor="middle">10</text>
+<text x="460" y="120" font-size="13" fill="#17202a" text-anchor="middle">20</text>
+<text x="555" y="120" font-size="13" fill="#17202a" text-anchor="middle">100</text>
+<rect x="10" y="130" width="600" height="30" fill="#e3eef9"/>
+<text x="70" y="150" font-size="13" fill="#17202a" text-anchor="middle">O(n log n)</text>
+<text x="225" y="150" font-size="13" fill="#17202a" text-anchor="middle">mergesort, heapsort</text>
+<text x="380" y="150" font-size="13" fill="#17202a" text-anchor="middle">33</text>
+<text x="460" y="150" font-size="13" fill="#17202a" text-anchor="middle">86</text>
+<text x="555" y="150" font-size="13" fill="#17202a" text-anchor="middle">664</text>
+<rect x="10" y="160" width="600" height="30" fill="#fdecd9"/>
+<text x="70" y="180" font-size="13" fill="#17202a" text-anchor="middle">O(n²)</text>
+<text x="225" y="180" font-size="13" fill="#17202a" text-anchor="middle">bolha, dois laços</text>
+<text x="380" y="180" font-size="13" fill="#17202a" text-anchor="middle">100</text>
+<text x="460" y="180" font-size="13" fill="#17202a" text-anchor="middle">400</text>
+<text x="555" y="180" font-size="13" fill="#17202a" text-anchor="middle">10.000</text>
+<rect x="10" y="190" width="600" height="30" fill="#fdecd9"/>
+<text x="70" y="210" font-size="13" fill="#17202a" text-anchor="middle">O(n³)</text>
+<text x="225" y="210" font-size="13" fill="#17202a" text-anchor="middle">três laços aninhados</text>
+<text x="380" y="210" font-size="13" fill="#17202a" text-anchor="middle">1.000</text>
+<text x="460" y="210" font-size="13" fill="#17202a" text-anchor="middle">8.000</text>
+<text x="555" y="210" font-size="13" fill="#17202a" text-anchor="middle">1.000.000</text>
+<rect x="10" y="220" width="600" height="30" fill="#fbe4e2"/>
+<text x="70" y="240" font-size="13" fill="#17202a" text-anchor="middle">O(2ⁿ)</text>
+<text x="225" y="240" font-size="13" fill="#17202a" text-anchor="middle">Hanói, subconjuntos</text>
+<text x="380" y="240" font-size="13" fill="#17202a" text-anchor="middle">1.024</text>
+<text x="460" y="240" font-size="13" fill="#17202a" text-anchor="middle">1.048.576</text>
+<text x="555" y="240" font-size="13" fill="#17202a" text-anchor="middle">1,3 × 10³⁰</text>
+<rect x="10" y="250" width="600" height="30" fill="#fbe4e2"/>
+<text x="70" y="270" font-size="13" fill="#17202a" text-anchor="middle">O(n!)</text>
+<text x="225" y="270" font-size="13" fill="#17202a" text-anchor="middle">permutações</text>
+<text x="380" y="270" font-size="13" fill="#17202a" text-anchor="middle">3.628.800</text>
+<text x="460" y="270" font-size="13" fill="#17202a" text-anchor="middle">2,4 × 10¹⁸</text>
+<text x="555" y="270" font-size="13" fill="#17202a" text-anchor="middle">9,3 × 10¹⁵⁷</text>
+<line x1="140" y1="10" x2="140" y2="280" stroke="#ffffff" stroke-width="2"/>
+<line x1="320" y1="10" x2="320" y2="280" stroke="#ffffff" stroke-width="2"/>
+<line x1="420" y1="10" x2="420" y2="280" stroke="#ffffff" stroke-width="2"/>
+<line x1="500" y1="10" x2="500" y2="280" stroke="#ffffff" stroke-width="2"/>
+<text x="310" y="302" font-size="13" fill="#17202a" text-anchor="middle">A 1 bilhão de passos por segundo: 2⁵⁰ passos ≈ 13 dias;</text>
+<text x="310" y="322" font-size="13" fill="#b3261e" text-anchor="middle">2⁶⁰ passos ≈ 36 anos; 20! passos ≈ 77 anos.</text>
+</svg>
+
+<ul>
+<li>De O(1) a O(n³), e em geral O(n<sup>k</sup>) com k fixo, os algoritmos são <strong>polinomiais</strong>: costumam ser viáveis.</li>
+<li>O(2<sup>n</sup>) e O(n!) são <strong>exponencial</strong> e <strong>fatorial</strong>: inviáveis já para n de algumas dezenas.</li>
+<li>Ordem para decorar: 1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2<sup>n</sup> &lt; n! (para n grande).</li>
+</ul>
+
+<h3>Complexidade de espaço</h3>
+<ul>
+<li>Mede a <strong>memória extra</strong> que o algoritmo usa, além da entrada.</li>
+<li>Inverter um vetor trocando as pontas usa só uma variável auxiliar: espaço O(1).</li>
+<li>Copiar o vetor para um auxiliar usa espaço O(n).</li>
+<li>Recursão gasta pilha: o fatorial recursivo empilha n registros, espaço O(n). A versão com laço usa O(1).</li>
+</ul>
+
+<h3>Recorrências e teorema mestre</h3>
+<p>Algoritmo recursivo que divide o problema gera uma <strong>recorrência</strong>: T(n) = a·T(n/b) + f(n). Aqui a é o número de chamadas, n/b o tamanho de cada parte e f(n) o trabalho de dividir e juntar. O teorema mestre resolve os casos comuns comparando f(n) com n<sup>w</sup>, onde w = log<sub>b</sub> a.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Teorema mestre para T de n igual a a vezes T de n sobre b mais f de n, com a maior ou igual a 1 e b maior que 1. Calcule w igual a log na base b de a e compare f de n com n elevado a w. Caso 1, f cresce menos que n elevado a w: resultado Teta de n elevado a w; exemplos, 4T de n sobre 2 mais n tem w igual a 2 e dá Teta de n ao quadrado; 2T de n sobre 2 mais 1 tem w igual a 1 e dá Teta de n. Caso 2, f igual a n elevado a w: resultado Teta de n elevado a w vezes log n; exemplos, T de n sobre 2 mais 1, a busca binária, tem w igual a zero e dá Teta de log n; 2T de n sobre 2 mais n, o mergesort, tem w igual a 1 e dá Teta de n log n. Caso 3, f cresce mais: resultado Teta de f de n; exemplos, T de n sobre 2 mais n dá Teta de n; 2T de n sobre 2 mais n ao quadrado dá Teta de n ao quadrado. O caso 3 exige também a condição de regularidade.</title>
+<rect x="10" y="10" width="600" height="62" rx="8" fill="#eef1f4" stroke="#4a5868"/>
+<text x="310" y="35" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">T(n) = a·T(n/b) + f(n), com a ≥ 1 e b &gt; 1</text>
+<text x="310" y="60" font-size="13" fill="#17202a" text-anchor="middle">Calcule w = log<tspan dy="4" font-size="12">b</tspan><tspan dy="-4"> a e compare f(n) com n</tspan><tspan dy="-6" font-size="12">w</tspan></text>
+<rect x="10" y="84" width="193" height="210" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="106" y="108" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">1) f cresce menos</text>
+<text x="106" y="134" font-size="13" fill="#17202a" text-anchor="middle">resultado: Θ(n<tspan dy="-6" font-size="12">w</tspan><tspan dy="6">)</tspan></text>
+<text x="106" y="172" font-size="13" fill="#17202a" text-anchor="middle">4T(n/2) + n</text>
+<text x="106" y="194" font-size="13" fill="#0b4f8f" text-anchor="middle">w = 2 → Θ(n²)</text>
+<text x="106" y="232" font-size="13" fill="#17202a" text-anchor="middle">2T(n/2) + 1</text>
+<text x="106" y="254" font-size="13" fill="#0b4f8f" text-anchor="middle">w = 1 → Θ(n)</text>
+<rect x="213" y="84" width="193" height="210" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="309" y="108" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">2) f empata</text>
+<text x="309" y="134" font-size="13" fill="#17202a" text-anchor="middle">resultado: Θ(n<tspan dy="-6" font-size="12">w</tspan><tspan dy="6"> · log n)</tspan></text>
+<text x="309" y="172" font-size="13" fill="#17202a" text-anchor="middle">T(n/2) + 1 (busca binária)</text>
+<text x="309" y="194" font-size="13" fill="#2e7d32" text-anchor="middle">w = 0 → Θ(log n)</text>
+<text x="309" y="232" font-size="13" fill="#17202a" text-anchor="middle">2T(n/2) + n (mergesort)</text>
+<text x="309" y="254" font-size="13" fill="#2e7d32" text-anchor="middle">w = 1 → Θ(n log n)</text>
+<rect x="416" y="84" width="194" height="210" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="513" y="108" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">3) f cresce mais</text>
+<text x="513" y="134" font-size="13" fill="#17202a" text-anchor="middle">resultado: Θ(f(n))</text>
+<text x="513" y="172" font-size="13" fill="#17202a" text-anchor="middle">T(n/2) + n</text>
+<text x="513" y="194" font-size="13" fill="#b5562b" text-anchor="middle">w = 0 → Θ(n)</text>
+<text x="513" y="232" font-size="13" fill="#17202a" text-anchor="middle">2T(n/2) + n²</text>
+<text x="513" y="254" font-size="13" fill="#b5562b" text-anchor="middle">w = 1 → Θ(n²)</text>
+<text x="310" y="318" font-size="13" fill="#4a5868" text-anchor="middle">O caso 3 exige também a condição de regularidade: a·f(n/b) ≤ c·f(n), com c &lt; 1.</text>
+</svg>
+
+<p>Os seis exemplos da figura foram conferidos calculando a recorrência para n = 2<sup>10</sup>, 2<sup>15</sup> e 2<sup>20</sup>: a razão entre T(n) e o resultado do teorema ficou estável (perto de 1 ou de 2), como esperado para Θ.</p>
+<ul>
+<li>Fatorial e potência simples: T(n) = T(n − 1) + 1 → O(n). Não é forma do teorema mestre (n − 1, não n/b).</li>
+<li>Hanói: T(n) = 2T(n − 1) + 1 → 2<sup>n</sup> − 1, exponencial.</li>
+</ul>
+
+<h3>P, NP e NP-completo</h3>
+<ul>
+<li><strong>P</strong>: problemas de decisão (resposta sim/não) que um algoritmo <strong>resolve</strong> em tempo polinomial. Ex.: o vetor está ordenado?</li>
+<li><strong>NP</strong>: problemas cuja resposta "sim", dada com um certificado, se <strong>verifica</strong> em tempo polinomial. Ex.: dada uma rota, conferir se ela passa por todas as cidades com custo até K.</li>
+<li>Todo problema de P está em NP: se resolvo rápido, verifico rápido.</li>
+<li><strong>NP-completo</strong>: está em NP, e todo problema de NP se reduz a ele em tempo polinomial. Exemplos: satisfatibilidade (SAT), caixeiro-viajante e mochila (nas versões de decisão).</li>
+<li><strong>NP-difícil</strong>: pelo menos tão difícil quanto os NP-completos, mas não precisa estar em NP.</li>
+<li>Se um único NP-completo for resolvido em tempo polinomial, então P = NP. A pergunta "P = NP?" continua <strong>em aberto</strong>.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>O é teto, não "igual": 3n + 4 é O(n) e também O(n²). Para "igual", use Θ.</li>
+<li>Pior caso e O são coisas diferentes: um é situação dos dados, o outro é notação.</li>
+<li>Laço que divide (ou multiplica) por 2 é O(log n), não O(n/2).</li>
+<li>Dois laços aninhados com j começando em i ainda são O(n²): n(n + 1)/2.</li>
+<li>Nunca foi provado que P ≠ NP; também não se provou que P = NP.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Complexidade mede o crescimento do custo em função de n, não segundos.</li>
+<li>O = teto (≤), Ω = piso (≥), Θ = os dois juntos (justo).</li>
+<li>Descarte constantes e termos menores; blocos em sequência: vale o maior; aninhados: multiplica.</li>
+<li>Busca sequencial: melhor 1, pior n, médio (n + 1)/2 comparações.</li>
+<li>Laço que divide por 2 roda ⌊log₂ n⌋ + 1 vezes: O(log n).</li>
+<li>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2<sup>n</sup> &lt; n!.</li>
+<li>Espaço também conta: vetor auxiliar O(n); recursão gasta pilha.</li>
+<li>Teorema mestre: compare f(n) com n<sup>log<sub>b</sub> a</sup>. Busca binária Θ(log n); mergesort Θ(n log n).</li>
+<li>P ⊆ NP; NP-completo é o mais difícil de NP; P = NP está em aberto.</li>
+</ul>
+</div>

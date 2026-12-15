@@ -1,0 +1,352 @@
+<h2>Listas, pilhas e filas</h2>
+
+<p>Até aqui os dados ficaram em vetores. Agora vamos organizar os dados de outros jeitos. Cada jeito tem regras próprias de onde entra e de onde sai um elemento. As bancas cobram três coisas: o desenho da estrutura, o custo de cada operação e o rastreio de um código.</p>
+
+<h3>Tipo abstrato de dados (TAD)</h3>
+<p>Um <strong>tipo abstrato de dados</strong> é um conjunto de valores mais as operações sobre eles. Ele diz <em>o que</em> cada operação faz. Ele não diz <em>como</em> ela é feita.</p>
+<ul>
+<li>Exemplo: o TAD pilha tem as operações empilhar, desempilhar, ver o topo e testar se está vazia.</li>
+<li>A mesma pilha pode ser feita com vetor ou com lista encadeada. Quem usa não percebe a diferença.</li>
+<li>Essa separação é o encapsulamento aplicado a dados (os conceitos de OO estão na apostila 08).</li>
+</ul>
+
+<h3>Ponteiros em C: o mínimo necessário</h3>
+<p>Uma lista encadeada liga elementos espalhados na memória. Para isso, cada elemento guarda o endereço do próximo. Em C, endereço se guarda em <strong>ponteiro</strong>.</p>
+<ul>
+<li><code>&amp;x</code> dá o endereço da variável <code>x</code>.</li>
+<li><code>int *p</code> declara um ponteiro para inteiro.</li>
+<li><code>*p</code> é o valor guardado no endereço que <code>p</code> aponta.</li>
+<li><code>NULL</code> é um endereço inválido. Marca "não aponta para nada".</li>
+<li><code>p-&gt;campo</code> é atalho para <code>(*p).campo</code>, quando <code>p</code> aponta para uma struct.</li>
+</ul>
+<p>Em C:</p>
+<pre><code>int x = 10;
+int *p = &amp;x;          /* p guarda o endereco de x */
+printf("x = %d, *p = %d\n", x, *p);
+*p = 25;              /* muda x atraves de p */
+printf("x = %d\n", x);</code></pre>
+<p>Saída: <code>x = 10, *p = 10</code> e depois <code>x = 25</code>. Mudar <code>*p</code> mudou <code>x</code>, porque os dois são a mesma caixa de memória.</p>
+<p><strong>Memória dinâmica:</strong> <code>malloc(n)</code> reserva <code>n</code> bytes e devolve o endereço do bloco. Se faltar memória, devolve <code>NULL</code>. Use <code>sizeof</code> para saber quantos bytes pedir. Todo bloco pedido deve voltar com <code>free</code>. Esquecer o <code>free</code> causa <strong>vazamento de memória</strong>. Usar o bloco depois do <code>free</code>, ou liberar duas vezes, é comportamento indefinido.</p>
+
+<h3>Lista sequencial × lista encadeada</h3>
+<ul>
+<li><strong>Sequencial</strong> (vetor): elementos lado a lado. Acesso ao i-ésimo em O(1). Inserir ou remover no meio obriga a deslocar os vizinhos: O(n).</li>
+<li><strong>Encadeada</strong>: cada <strong>nó</strong> (célula) guarda o valor e um ponteiro para o próximo. O último aponta para <code>NULL</code>. Achar o i-ésimo exige andar nó a nó: O(n). Inserir ou remover, quando já se tem o nó certo, é só trocar ponteiros: O(1).</li>
+</ul>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Lista simplesmente encadeada. O ponteiro lista aponta para o nó 10, que aponta para o nó 20, que aponta para o nó 30, que aponta para NULL. Cada nó tem duas partes: valor e prox. Embaixo, a remoção do 20: o prox do nó 10 passa a apontar direto para o 30, e o nó 20, isolado, é liberado com free. Ao lado, os outros tipos: duplamente encadeada, com ponteiros ant e prox; circular, em que o último aponta para o primeiro; com nó cabeça, um nó fixo no início que não guarda dado.</title>
+<defs><marker id="c07seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8f"/></marker>
+<marker id="c07setav" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker></defs>
+<text x="310" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Lista simplesmente encadeada</text>
+<rect x="10" y="45" width="60" height="34" rx="5" fill="#4a5868"/>
+<text x="40" y="67" font-size="13" fill="#ffffff" text-anchor="middle">lista</text>
+<line x1="70" y1="62" x2="108" y2="62" stroke="#0b4f8f" stroke-width="2" marker-end="url(#c07seta)"/>
+<rect x="110" y="45" width="60" height="34" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="170" y="45" width="40" height="34" fill="#ffffff" stroke="#0b4f8f"/>
+<text x="140" y="67" font-size="14" fill="#17202a" text-anchor="middle">10</text>
+<circle cx="190" cy="62" r="4" fill="#0b4f8f"/>
+<line x1="190" y1="62" x2="248" y2="62" stroke="#0b4f8f" stroke-width="2" marker-end="url(#c07seta)"/>
+<rect x="250" y="45" width="60" height="34" fill="#fbe4e2" stroke="#b3261e"/>
+<rect x="310" y="45" width="40" height="34" fill="#ffffff" stroke="#b3261e"/>
+<text x="280" y="67" font-size="14" fill="#17202a" text-anchor="middle">20</text>
+<circle cx="330" cy="62" r="4" fill="#b3261e"/>
+<line x1="330" y1="62" x2="388" y2="62" stroke="#0b4f8f" stroke-width="2" marker-end="url(#c07seta)"/>
+<rect x="390" y="45" width="60" height="34" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="450" y="45" width="40" height="34" fill="#ffffff" stroke="#0b4f8f"/>
+<text x="420" y="67" font-size="14" fill="#17202a" text-anchor="middle">30</text>
+<circle cx="470" cy="62" r="4" fill="#0b4f8f"/>
+<line x1="470" y1="62" x2="528" y2="62" stroke="#0b4f8f" stroke-width="2" marker-end="url(#c07seta)"/>
+<text x="565" y="67" font-size="14" font-weight="bold" fill="#4a5868" text-anchor="middle">NULL</text>
+<text x="140" y="97" font-size="12" fill="#4a5868" text-anchor="middle">valor</text>
+<text x="190" y="97" font-size="12" fill="#4a5868" text-anchor="middle">prox</text>
+<path d="M190,79 Q300,150 405,81" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#c07setav)"/>
+<text x="300" y="148" font-size="13" fill="#2e7d32" text-anchor="middle">remover 20: ant-&gt;prox = p-&gt;prox; free(p)</text>
+<rect x="10" y="170" width="190" height="120" rx="8" fill="#efe6f7" stroke="#6a3d9a"/>
+<text x="105" y="194" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Duplamente encadeada</text>
+<text x="105" y="218" font-size="12" fill="#17202a" text-anchor="middle">cada nó: ant | valor | prox</text>
+<text x="105" y="240" font-size="12" fill="#17202a" text-anchor="middle">anda nos dois sentidos</text>
+<text x="105" y="262" font-size="12" fill="#17202a" text-anchor="middle">remove o nó sem achar</text>
+<text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">o anterior antes</text>
+<rect x="215" y="170" width="190" height="120" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="310" y="194" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">Circular</text>
+<text x="310" y="218" font-size="12" fill="#17202a" text-anchor="middle">o último aponta</text>
+<text x="310" y="240" font-size="12" fill="#17202a" text-anchor="middle">para o primeiro</text>
+<text x="310" y="262" font-size="12" fill="#17202a" text-anchor="middle">não há NULL no fim</text>
+<text x="310" y="280" font-size="12" fill="#17202a" text-anchor="middle">bom para rodízio</text>
+<rect x="420" y="170" width="190" height="120" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="515" y="194" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Com nó cabeça</text>
+<text x="515" y="218" font-size="12" fill="#17202a" text-anchor="middle">1º nó fixo, sem dado</text>
+<text x="515" y="240" font-size="12" fill="#17202a" text-anchor="middle">a lista nunca fica</text>
+<text x="515" y="262" font-size="12" fill="#17202a" text-anchor="middle">sem nó: some o caso</text>
+<text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">especial do início</text>
+</svg>
+
+<h4>Lista encadeada em C, completa</h4>
+<p>Em C (insere no início, remove por valor, imprime e libera tudo):</p>
+<pre><code>typedef struct no {
+    int valor;
+    struct no *prox;
+} No;
+
+No *insere_inicio(No *lista, int v) {
+    No *novo = malloc(sizeof(No));
+    if (novo == NULL) exit(1);
+    novo-&gt;valor = v;
+    novo-&gt;prox = lista;
+    return novo;          /* novo vira o primeiro */
+}
+
+No *remove_valor(No *lista, int v) {
+    No *ant = NULL, *p = lista;
+    while (p != NULL &amp;&amp; p-&gt;valor != v) {
+        ant = p;
+        p = p-&gt;prox;
+    }
+    if (p == NULL) return lista;      /* nao achou */
+    if (ant == NULL) lista = p-&gt;prox; /* era o 1o */
+    else ant-&gt;prox = p-&gt;prox;
+    free(p);
+    return lista;
+}
+
+void libera(No *lista) {
+    while (lista != NULL) {
+        No *prox = lista-&gt;prox;
+        free(lista);
+        lista = prox;
+    }
+}</code></pre>
+<p>O <code>main</code> insere 30, depois 20, depois 10, imprime, remove o 20 e imprime de novo. Saída:</p>
+<pre><code>10 -&gt; 20 -&gt; 30 -&gt; NULL
+10 -&gt; 30 -&gt; NULL</code></pre>
+<div class="exemplo">
+<p>Por que a lista saiu 10, 20, 30 se o 30 entrou primeiro? Porque cada inserção é no <strong>início</strong>. O último a entrar fica na frente. Repare também no <code>libera</code>: ele guarda <code>prox</code> <em>antes</em> do <code>free</code>. Depois do <code>free</code>, ler <code>lista-&gt;prox</code> seria usar memória já devolvida.</p>
+</div>
+
+<h3>Pilha (LIFO)</h3>
+<p><strong>Pilha</strong> é a estrutura em que só se mexe no <strong>topo</strong>. O último a entrar é o primeiro a sair: LIFO (<em>last in, first out</em>). Pense numa pilha de pratos.</p>
+<ul>
+<li><strong>push</strong> (empilhar): põe no topo.</li>
+<li><strong>pop</strong> (desempilhar): tira do topo e devolve o valor.</li>
+<li><strong>top</strong> ou <strong>peek</strong>: só olha o topo, sem tirar.</li>
+<li>Com vetor: um índice <code>t</code> marca a primeira posição livre. Vazia se <code>t == 0</code>; cheia se <code>t == N</code>.</li>
+<li>Desempilhar pilha vazia é erro (<em>underflow</em>); empilhar em pilha cheia é <em>overflow</em>.</li>
+</ul>
+<p>Aplicações que caem em prova:</p>
+<ul>
+<li><strong>Pilha de chamadas</strong>: cada função chamada empilha seu registro de ativação (capítulo 04).</li>
+<li><strong>Desfazer</strong> (Ctrl+Z) e o botão <strong>voltar</strong> do navegador.</li>
+<li><strong>Parênteses balanceados</strong>: quem abre empilha; quem fecha desempilha e confere o par.</li>
+<li><strong>Notação pós-fixa</strong> (polonesa reversa): o operador vem depois dos operandos.</li>
+<li>Busca em profundidade em grafos (capítulo 10).</li>
+</ul>
+<p>Em Python, conferindo parênteses:</p>
+<pre><code>def bem_formada(texto):
+    pares = {')': '(', ']': '[', '}': '{'}
+    pilha = []
+    for c in texto:
+        if c in '([{':
+            pilha.append(c)          # empilha
+        elif c in ')]}':
+            if not pilha or pilha.pop() != pares[c]:
+                return False
+    return not pilha                 # sobrou algo?</code></pre>
+<p>Saída para três testes: <code>(a[b]c) True</code>, <code>([)] False</code> (fechou na ordem errada) e <code>((x) False</code> (sobrou um "(" na pilha).</p>
+
+<h4>Avaliar uma expressão pós-fixa</h4>
+<p>A expressão comum (infixa) <code>5 + 3 * 2 - 4</code> vira, em pós-fixa, <code>5 3 2 * + 4 -</code>. A regra para avaliar:</p>
+<ul>
+<li>Número: empilha.</li>
+<li>Operador: desempilha dois. O primeiro a sair é o operando da <strong>direita</strong>. Calcula e empilha o resultado.</li>
+<li>No fim, o resultado é o único valor da pilha.</li>
+</ul>
+
+<svg viewBox="0 0 620 180" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Avaliação da expressão pós-fixa 5 3 2 vezes mais 4 menos, passo a passo. Lê 5: pilha 5. Lê 3: pilha 5, 3. Lê 2: pilha 5, 3, 2. Lê vezes: tira 2 e 3, empilha 6, pilha 5, 6. Lê mais: tira 6 e 5, empilha 11. Lê 4: pilha 11, 4. Lê menos: tira 4 e 11, calcula 11 menos 4, empilha 7. Resultado 7.</title>
+<g font-size="13" text-anchor="middle">
+<text x="45" y="22" font-weight="bold" fill="#0b4f8f">lê 5</text>
+<text x="130" y="22" font-weight="bold" fill="#0b4f8f">lê 3</text>
+<text x="215" y="22" font-weight="bold" fill="#0b4f8f">lê 2</text>
+<text x="300" y="22" font-weight="bold" fill="#b5562b">lê *</text>
+<text x="385" y="22" font-weight="bold" fill="#b5562b">lê +</text>
+<text x="470" y="22" font-weight="bold" fill="#0b4f8f">lê 4</text>
+<text x="560" y="22" font-weight="bold" fill="#b5562b">lê -</text>
+</g>
+<g fill="#e3eef9" stroke="#0b4f8f">
+<rect x="20" y="100" width="50" height="30"/>
+<rect x="105" y="100" width="50" height="30"/><rect x="105" y="70" width="50" height="30"/>
+<rect x="190" y="100" width="50" height="30"/><rect x="190" y="70" width="50" height="30"/><rect x="190" y="40" width="50" height="30"/>
+<rect x="275" y="100" width="50" height="30"/>
+<rect x="445" y="100" width="50" height="30"/>
+</g>
+<g fill="#fdecd9" stroke="#b5562b">
+<rect x="275" y="70" width="50" height="30"/>
+<rect x="360" y="100" width="50" height="30"/>
+<rect x="445" y="70" width="50" height="30"/>
+</g>
+<rect x="535" y="100" width="50" height="30" fill="#2e7d32" stroke="#2e7d32"/>
+<g font-size="14" fill="#17202a" text-anchor="middle">
+<text x="45" y="120">5</text>
+<text x="130" y="120">5</text><text x="130" y="90">3</text>
+<text x="215" y="120">5</text><text x="215" y="90">3</text><text x="215" y="60">2</text>
+<text x="300" y="120">5</text><text x="300" y="90">6</text>
+<text x="385" y="120">11</text>
+<text x="470" y="120">11</text><text x="470" y="90">4</text>
+</g>
+<text x="560" y="120" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+<g font-size="12" fill="#4a5868" text-anchor="middle">
+<text x="300" y="152">3 * 2 = 6</text>
+<text x="385" y="152">5 + 6 = 11</text>
+<text x="560" y="152">11 - 4 = 7</text>
+</g>
+<text x="310" y="172" font-size="12" fill="#17202a" text-anchor="middle">o topo é o retângulo de cima; o 1º que sai é o operando da direita</text>
+</svg>
+
+<p>Em Python:</p>
+<pre><code>def avalia(expr):
+    pilha = []
+    for t in expr.split():
+        if t in '+-*/':
+            b = pilha.pop()          # sai primeiro o 2o
+            a = pilha.pop()
+            if t == '+': pilha.append(a + b)
+            elif t == '-': pilha.append(a - b)
+            elif t == '*': pilha.append(a * b)
+            else: pilha.append(a // b)
+        else:
+            pilha.append(int(t))
+    return pilha.pop()
+
+print('resultado:', avalia('5 3 2 * + 4 -'))</code></pre>
+<p>Saída: <code>resultado: 7</code>, igual ao esquema.</p>
+
+<h3>Fila (FIFO)</h3>
+<p><strong>Fila</strong> é a estrutura em que se entra pelo <strong>fim</strong> e se sai pelo <strong>início</strong>. O primeiro a entrar é o primeiro a sair: FIFO (<em>first in, first out</em>). Pense na fila do banco.</p>
+<ul>
+<li><strong>enqueue</strong> (enfileirar): põe no fim.</li>
+<li><strong>dequeue</strong> (desenfileirar): tira do início.</li>
+<li>Aplicações: fila de impressão, atendimento por ordem de chegada, <em>buffer</em> de teclado, busca em largura (capítulo 10).</li>
+</ul>
+
+<h4>Fila circular com vetor</h4>
+<p>Num vetor comum, o início anda para a direita e as posições da esquerda ficam perdidas. A solução é dar a volta: depois da última posição vem a posição 0. O truque é o resto da divisão: <code>(i + 1) % N</code>.</p>
+<ul>
+<li><code>ini</code> aponta o primeiro elemento; <code>fim</code>, a primeira posição livre.</li>
+<li>Vazia: <code>ini == fim</code>.</li>
+<li>Cheia: <code>(fim + 1) % N == ini</code>. Uma posição fica sempre desocupada para não confundir cheia com vazia. Com N = 5, cabem só 4.</li>
+</ul>
+
+<svg viewBox="0 0 620 220" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fila circular num vetor de 5 posições, índices 0 a 4. Entraram 1, 2, 3 e 4; o 5 não coube, porque uma posição fica livre. Saíram 1 e 2. Entraram 6 e 7, e o 7 deu a volta para a posição 0. Estado final: posição 0 tem 7, posição 1 está livre, posições 2, 3 e 4 têm 3, 4 e 6. ini vale 2 e fim vale 1. A ordem de saída é 3, 4, 6, 7.</title>
+<defs><marker id="c07setal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b5562b"/></marker></defs>
+<text x="310" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Vetor de N = 5 depois das operações do programa</text>
+<g font-size="12" fill="#4a5868" text-anchor="middle">
+<text x="155" y="55">0</text><text x="235" y="55">1</text><text x="315" y="55">2</text><text x="395" y="55">3</text><text x="475" y="55">4</text>
+</g>
+<rect x="120" y="62" width="70" height="44" fill="#fdecd9" stroke="#b5562b"/>
+<rect x="200" y="62" width="70" height="44" fill="#ffffff" stroke="#4a5868" stroke-dasharray="5 3"/>
+<rect x="280" y="62" width="70" height="44" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="360" y="62" width="70" height="44" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="440" y="62" width="70" height="44" fill="#e3eef9" stroke="#0b4f8f"/>
+<g font-size="15" fill="#17202a" text-anchor="middle">
+<text x="155" y="90">7</text><text x="235" y="90">livre</text><text x="315" y="90">3</text><text x="395" y="90">4</text><text x="475" y="90">6</text>
+</g>
+<text x="315" y="135" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">ini = 2</text>
+<line x1="315" y1="122" x2="315" y2="110" stroke="#0b4f8f" stroke-width="2"/>
+<text x="235" y="135" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">fim = 1</text>
+<line x1="235" y1="122" x2="235" y2="110" stroke="#b3261e" stroke-width="2"/>
+<path d="M475,106 V152 H155 V112" fill="none" stroke="#b5562b" stroke-width="2" marker-end="url(#c07setal)"/>
+<text x="315" y="174" font-size="12" fill="#b5562b" text-anchor="middle">depois do 4 vem o 0: (4 + 1) % 5 = 0</text>
+<text x="310" y="205" font-size="13" fill="#17202a" text-anchor="middle">ordem de saída: 3, 4, 6, 7 (quem entrou antes sai antes)</text>
+</svg>
+
+<p>Em C (sem o <code>main</code>):</p>
+<pre><code>#define N 5
+int fila[N];
+int ini = 0, fim = 0;    /* fim = 1a posicao livre */
+
+int vazia(void) { return ini == fim; }
+int cheia(void) { return (fim + 1) % N == ini; }
+
+void enfileira(int v) {
+    if (cheia()) { printf("cheia\n"); return; }
+    fila[fim] = v;
+    fim = (fim + 1) % N;
+}
+
+int desenfileira(void) {
+    int v = fila[ini];
+    ini = (ini + 1) % N;
+    return v;
+}</code></pre>
+<p>O <code>main</code> enfileira 1 a 5, desenfileira duas vezes, enfileira 6 e 7 e esvazia a fila. Saída:</p>
+<pre><code>cheia
+saiu 1
+saiu 2
+ini=2 fim=1
+3 4 6 7</code></pre>
+
+<div class="atencao">
+<ul>
+<li>Pilha é LIFO (sai o último que entrou); fila é FIFO (sai o primeiro que entrou).</li>
+<li>Na pós-fixa, o primeiro valor desempilhado é o operando da direita: em "8 2 -" a conta é 8 - 2.</li>
+<li>Fila circular com a regra "uma posição livre" guarda no máximo N - 1 elementos.</li>
+<li>Lista encadeada não tem acesso direto ao i-ésimo: buscar custa O(n), mesmo que inserir custe O(1).</li>
+<li>Em C, ler um nó depois de dar free nele é comportamento indefinido: guarde o próximo antes.</li>
+</ul>
+</div>
+
+<h3>Deque e fila de prioridade</h3>
+<ul>
+<li><strong>Deque</strong> (<em>double-ended queue</em>): entra e sai pelas duas pontas. Serve como pilha e como fila ao mesmo tempo.</li>
+<li><strong>Fila de prioridade</strong>: sai primeiro o de maior prioridade, não o mais antigo. A implementação eficiente usa um <strong>heap</strong> (capítulo 08): inserir e remover custam O(log n).</li>
+</ul>
+<p>Em Python, <code>list</code> já serve de pilha (<code>append</code> e <code>pop</code> no fim). Para fila, a documentação manda usar <code>collections.deque</code>, porque <code>pop(0)</code> numa lista custa O(n). A fila de prioridade vem do módulo <code>heapq</code>, que tira sempre o <strong>menor</strong>:</p>
+<pre><code>from collections import deque
+import heapq
+
+fila = deque()
+fila.append('A'); fila.append('B'); fila.append('C')
+print(fila.popleft())        # FIFO: sai A
+
+pq = []
+heapq.heappush(pq, (3, 'imprimir'))
+heapq.heappush(pq, (1, 'urgente'))
+heapq.heappush(pq, (2, 'backup'))
+print(heapq.heappop(pq))     # menor prioridade sai</code></pre>
+<p>Saída: <code>A</code> e <code>(1, 'urgente')</code>.</p>
+<p>Em Java, a documentação diz que <code>ArrayDeque</code> tende a ser mais rápido que a antiga classe <code>Stack</code> (como pilha) e que <code>LinkedList</code> (como fila). Em Java:</p>
+<pre><code>Deque&lt;Integer&gt; pilha = new ArrayDeque&lt;&gt;();
+pilha.push(1); pilha.push(2); pilha.push(3);
+System.out.println(pilha.pop() + " " + pilha.peek());
+
+Deque&lt;Integer&gt; fila = new ArrayDeque&lt;&gt;();
+fila.offer(1); fila.offer(2); fila.offer(3);
+System.out.println(fila.poll() + " " + fila.peek());</code></pre>
+<p>Saída: <code>3 2</code> (a pilha tirou o 3 e o novo topo é 2) e <code>1 2</code> (a fila tirou o 1 e o próximo é 2).</p>
+
+<h3>Custo das operações</h3>
+<table>
+<thead><tr><th>Operação</th><th>Vetor (lista sequencial)</th><th>Lista encadeada</th></tr></thead>
+<tbody>
+<tr><td>Acessar o i-ésimo</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Buscar um valor</td><td>O(n); O(log n) se ordenado, com busca binária</td><td>O(n), mesmo ordenada</td></tr>
+<tr><td>Inserir ou remover no início</td><td>O(n): desloca todos</td><td>O(1)</td></tr>
+<tr><td>Inserir no fim</td><td>O(1) se há espaço</td><td>O(1) com ponteiro para o último; senão O(n)</td></tr>
+<tr><td>Push, pop, enqueue, dequeue</td><td>O(1) (fila circular)</td><td>O(1)</td></tr>
+</tbody>
+</table>
+
+<div class="resumo">
+<ul>
+<li>TAD define valores e operações sem dizer como são implementados.</li>
+<li>Em C, &amp; dá o endereço, * acessa o apontado e todo malloc pede um free.</li>
+<li>Lista encadeada: nós ligados por ponteiros; inserir e remover O(1) quando já se tem o nó, acessar o i-ésimo O(n).</li>
+<li>Variações: dupla (ant e prox), circular (último aponta o primeiro) e com nó cabeça.</li>
+<li>Pilha é LIFO: push e pop no topo; serve para chamadas, desfazer, parênteses e pós-fixa.</li>
+<li>Na pós-fixa, operador desempilha dois valores; o primeiro que sai é o da direita.</li>
+<li>Fila é FIFO: entra no fim e sai no início; fila circular usa (i + 1) % N.</li>
+<li>Deque mexe nas duas pontas; fila de prioridade tira o mais prioritário e usa heap.</li>
+</ul>
+</div>

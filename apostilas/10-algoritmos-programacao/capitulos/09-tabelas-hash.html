@@ -1,0 +1,303 @@
+<h2>Tabelas hash</h2>
+
+<p>Busca sequencial custa O(n). Busca binária custa O(log n), mas exige vetor ordenado. A <strong>tabela hash</strong> (tabela de dispersão, ou de espalhamento) faz melhor na média: encontra uma chave em tempo O(1). A ideia é calcular, a partir da própria chave, a posição onde ela deve ficar.</p>
+
+<h3>A ideia em três peças</h3>
+<ul>
+<li><strong>Tabela</strong>: um vetor com m posições (também chamadas <em>buckets</em> ou compartimentos), numeradas de 0 a m − 1.</li>
+<li><strong>Função hash</strong> h(k): transforma a chave k num índice entre 0 e m − 1.</li>
+<li><strong>Colisão</strong>: quando duas chaves diferentes dão o mesmo índice. Com mais chaves possíveis do que posições, colisão é inevitável; o que muda é como tratá-la.</li>
+</ul>
+<p>Uma boa função hash é rápida de calcular e <strong>espalha</strong> as chaves por igual. Se ela jogar quase tudo na mesma posição, a tabela vira uma lista e a busca volta a custar O(n).</p>
+
+<h4>Método da divisão</h4>
+<p><strong>h(k) = k mod m</strong>. É o mais cobrado. Exemplo com m = 11: h(29) = 29 mod 11 = 7, porque 29 = 2 × 11 + 7.</p>
+<ul>
+<li>Recomenda-se m <strong>primo</strong> e longe de potências de 2. Isso tende a reduzir colisões.</li>
+<li>Com m = 10, só o último dígito da chave importa. Chaves terminadas no mesmo dígito colidem sempre.</li>
+</ul>
+
+<h4>Método da multiplicação</h4>
+<p><strong>h(k) = ⌊m · (k · A mod 1)⌋</strong>, com 0 &lt; A &lt; 1 (de preferência um número irracional, ou uma aproximação dele). "mod 1" é a parte fracionária. No exemplo abaixo, A = 0,618... (raiz de 5, menos 1, dividido por 2).</p>
+<div class="exemplo">
+<p>m = 16, k = 100, A = 0,6180339887. Passo 1: k · A = 61,80339887. Passo 2: parte fracionária = 0,80339887. Passo 3: vezes m = 12,854... Passo 4: chão = <strong>12</strong>. O programa em Python com essa fórmula deu 12 para 100, 6 para 101 e 0 para 102.</p>
+</div>
+
+<h3>Tratamento de colisões 1: encadeamento separado</h3>
+<p>Cada posição da tabela guarda uma <strong>lista encadeada</strong> (capítulo 07). Chaves que colidem entram na mesma lista.</p>
+<ul>
+<li>Inserir: calcula h(k) e põe a chave no início da lista daquela posição. O(1).</li>
+<li>Buscar: calcula h(k) e percorre só aquela lista.</li>
+<li>A tabela nunca "enche": as listas crescem. O número de chaves pode passar de m.</li>
+</ul>
+
+<svg viewBox="0 0 620 290" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Encadeamento separado com m igual a 7 e h de k igual a k mod 7. Chaves inseridas, cada uma no início da lista: 10, 15, 3, 24, 5 e 12. Posição 0 vazia. Posição 1: 15. Posição 2 vazia. Posição 3: lista 24, 3, 10, porque 10, 3 e 24 deixam resto 3. Posição 4 vazia. Posição 5: lista 12, 5. Posição 6 vazia. Buscar 3: calcula 3 mod 7 igual a 3 e percorre a lista da posição 3, achando o 3 no segundo nó. Fator de carga: 6 chaves sobre 7 posições, cerca de 0,86.</title>
+<defs><marker id="c09seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8f"/></marker></defs>
+<text x="20" y="22" font-size="13" font-weight="bold" fill="#17202a">h(k) = k mod 7 · entram 10, 15, 3, 24, 5, 12 (cada uma no início da lista)</text>
+<g font-size="13" fill="#4a5868" text-anchor="middle">
+<text x="35" y="60">0</text><text x="35" y="92">1</text><text x="35" y="124">2</text><text x="35" y="156">3</text>
+<text x="35" y="188">4</text><text x="35" y="220">5</text><text x="35" y="252">6</text>
+</g>
+<g fill="#eef1f4" stroke="#4a5868">
+<rect x="55" y="40" width="50" height="30"/><rect x="55" y="72" width="50" height="30"/>
+<rect x="55" y="104" width="50" height="30"/><rect x="55" y="136" width="50" height="30"/>
+<rect x="55" y="168" width="50" height="30"/><rect x="55" y="200" width="50" height="30"/>
+<rect x="55" y="232" width="50" height="30"/>
+</g>
+<g font-size="12" fill="#4a5868" text-anchor="middle">
+<text x="80" y="60">NULL</text><text x="80" y="124">NULL</text><text x="80" y="188">NULL</text><text x="80" y="252">NULL</text>
+</g>
+<g stroke="#0b4f8f" stroke-width="2">
+<line x1="80" y1="87" x2="138" y2="87" marker-end="url(#c09seta)"/>
+<line x1="80" y1="151" x2="138" y2="151" marker-end="url(#c09seta)"/>
+<line x1="190" y1="151" x2="228" y2="151" marker-end="url(#c09seta)"/>
+<line x1="280" y1="151" x2="318" y2="151" marker-end="url(#c09seta)"/>
+<line x1="80" y1="215" x2="138" y2="215" marker-end="url(#c09seta)"/>
+<line x1="190" y1="215" x2="228" y2="215" marker-end="url(#c09seta)"/>
+</g>
+<circle cx="80" cy="87" r="4" fill="#0b4f8f"/><circle cx="80" cy="151" r="4" fill="#0b4f8f"/><circle cx="80" cy="215" r="4" fill="#0b4f8f"/>
+<g fill="#e3eef9" stroke="#0b4f8f">
+<rect x="140" y="74" width="50" height="26"/>
+<rect x="140" y="138" width="50" height="26"/><rect x="320" y="138" width="50" height="26"/>
+<rect x="140" y="202" width="50" height="26"/><rect x="230" y="202" width="50" height="26"/>
+</g>
+<rect x="230" y="138" width="50" height="26" fill="#e4f4ea" stroke="#2e7d32" stroke-width="3"/>
+<g font-size="14" fill="#17202a" text-anchor="middle">
+<text x="165" y="92">15</text>
+<text x="165" y="156">24</text><text x="255" y="156">3</text><text x="345" y="156">10</text>
+<text x="165" y="220">12</text><text x="255" y="220">5</text>
+</g>
+<rect x="400" y="60" width="210" height="110" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="505" y="84" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">buscar 3</text>
+<text x="505" y="108" font-size="12" fill="#17202a" text-anchor="middle">3 mod 7 = 3</text>
+<text x="505" y="128" font-size="12" fill="#17202a" text-anchor="middle">percorre só a lista 3</text>
+<text x="505" y="148" font-size="12" fill="#17202a" text-anchor="middle">24, depois 3: achou em 2</text>
+<rect x="400" y="190" width="210" height="60" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="505" y="214" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">fator de carga</text>
+<text x="505" y="236" font-size="12" fill="#17202a" text-anchor="middle">α = 6 / 7 ≈ 0,86</text>
+</svg>
+
+<p>Em C (o mesmo exemplo do esquema):</p>
+<pre><code>#define M 7
+typedef struct no {
+    int chave;
+    struct no *prox;
+} No;
+
+No *tabela[M];               /* comeca tudo NULL */
+
+int h(int k) { return k % M; }
+
+void insere(int k) {
+    No *novo = malloc(sizeof(No));
+    if (novo == NULL) exit(1);
+    novo-&gt;chave = k;
+    novo-&gt;prox = tabela[h(k)];   /* no inicio */
+    tabela[h(k)] = novo;
+}</code></pre>
+<p>Depois de inserir 10, 15, 3, 24, 5 e 12 e imprimir cada posição, a saída é:</p>
+<pre><code>0:
+1: 15
+2:
+3: 24 3 10
+4:
+5: 12 5
+6:
+busca 3: 1 em 2 passos
+carga = 0.86</code></pre>
+<p>O programa termina liberando cada nó com <code>free</code>, lista por lista.</p>
+
+<h3>Tratamento de colisões 2: endereçamento aberto</h3>
+<p>No <strong>endereçamento aberto</strong> não há listas: todas as chaves ficam dentro do próprio vetor. Se a posição está ocupada, a tabela tenta outra, numa sequência de <strong>sondagens</strong> (tentativas) i = 0, 1, 2...</p>
+<ul>
+<li><strong>Sondagem linear</strong>: h(k, i) = (h(k) + i) mod m. Tenta a próxima, e a próxima.</li>
+<li><strong>Sondagem quadrática</strong>: h(k, i) = (h(k) + i²) mod m, na forma mais simples. Os saltos crescem: +1, +4, +9...</li>
+<li><strong>Hash duplo</strong>: h(k, i) = (h1(k) + i · h2(k)) mod m. Uma segunda função dá o tamanho do salto, que muda de chave para chave. h2 nunca pode dar 0.</li>
+<li>Com endereçamento aberto, o número de chaves nunca passa de m.</li>
+</ul>
+
+<svg viewBox="0 0 620 262" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Endereçamento aberto com m igual a 11 e h1 igual a k mod 11. Chaves inseridas nesta ordem: 18, 29, 40, 8, 51 e 6. Os valores de h1 são 7, 7, 7, 8, 7 e 6. Sondagem linear: posições 0 a 10 ficam 51, vazia, vazia, vazia, vazia, vazia, 6, 18, 29, 40, 8; o 51 deu 4 colisões e deu a volta até a posição 0; forma-se um bloco contínuo ocupado de 6 a 10 que continua no 0. Sondagem quadrática: 40, vazia, vazia, vazia, vazia, 51, 6, 18, 29, 8, vazia. Hash duplo com h2 igual a 7 menos k mod 7: vazia, 51, 29, vazia, vazia, vazia, 6, 18, 8, 40, vazia.</title>
+<text x="20" y="20" font-size="13" font-weight="bold" fill="#17202a">m = 11 · h1(k) = k mod 11 · entram 18, 29, 40, 8, 51, 6</text>
+<text x="20" y="40" font-size="12" fill="#4a5868">h1: 18→7, 29→7, 40→7, 8→8, 51→7, 6→6 · hash duplo: h2(k) = 7 − (k mod 7)</text>
+<g font-size="12" fill="#4a5868" text-anchor="middle">
+<text x="133" y="66">0</text><text x="175" y="66">1</text><text x="217" y="66">2</text><text x="259" y="66">3</text>
+<text x="301" y="66">4</text><text x="343" y="66">5</text><text x="385" y="66">6</text><text x="427" y="66">7</text>
+<text x="469" y="66">8</text><text x="511" y="66">9</text><text x="553" y="66">10</text>
+</g>
+<text x="20" y="98" font-size="13" font-weight="bold" fill="#b3261e">Linear</text>
+<text x="20" y="158" font-size="13" font-weight="bold" fill="#0b4f8f">Quadrática</text>
+<text x="20" y="218" font-size="13" font-weight="bold" fill="#2e7d32">Hash duplo</text>
+<g fill="#ffffff" stroke="#4a5868">
+<rect x="112" y="76" width="42" height="34"/><rect x="154" y="76" width="42" height="34"/><rect x="196" y="76" width="42" height="34"/>
+<rect x="238" y="76" width="42" height="34"/><rect x="280" y="76" width="42" height="34"/><rect x="322" y="76" width="42" height="34"/>
+<rect x="364" y="76" width="42" height="34"/><rect x="406" y="76" width="42" height="34"/><rect x="448" y="76" width="42" height="34"/>
+<rect x="490" y="76" width="42" height="34"/><rect x="532" y="76" width="42" height="34"/>
+<rect x="112" y="136" width="42" height="34"/><rect x="154" y="136" width="42" height="34"/><rect x="196" y="136" width="42" height="34"/>
+<rect x="238" y="136" width="42" height="34"/><rect x="280" y="136" width="42" height="34"/><rect x="322" y="136" width="42" height="34"/>
+<rect x="364" y="136" width="42" height="34"/><rect x="406" y="136" width="42" height="34"/><rect x="448" y="136" width="42" height="34"/>
+<rect x="490" y="136" width="42" height="34"/><rect x="532" y="136" width="42" height="34"/>
+<rect x="112" y="196" width="42" height="34"/><rect x="154" y="196" width="42" height="34"/><rect x="196" y="196" width="42" height="34"/>
+<rect x="238" y="196" width="42" height="34"/><rect x="280" y="196" width="42" height="34"/><rect x="322" y="196" width="42" height="34"/>
+<rect x="364" y="196" width="42" height="34"/><rect x="406" y="196" width="42" height="34"/><rect x="448" y="196" width="42" height="34"/>
+<rect x="490" y="196" width="42" height="34"/><rect x="532" y="196" width="42" height="34"/>
+</g>
+<g fill="#fbe4e2" stroke="#b3261e">
+<rect x="112" y="76" width="42" height="34"/><rect x="364" y="76" width="42" height="34"/><rect x="406" y="76" width="42" height="34"/>
+<rect x="448" y="76" width="42" height="34"/><rect x="490" y="76" width="42" height="34"/><rect x="532" y="76" width="42" height="34"/>
+</g>
+<g fill="#e3eef9" stroke="#0b4f8f">
+<rect x="112" y="136" width="42" height="34"/><rect x="322" y="136" width="42" height="34"/><rect x="364" y="136" width="42" height="34"/>
+<rect x="406" y="136" width="42" height="34"/><rect x="448" y="136" width="42" height="34"/><rect x="490" y="136" width="42" height="34"/>
+</g>
+<g fill="#e4f4ea" stroke="#2e7d32">
+<rect x="154" y="196" width="42" height="34"/><rect x="196" y="196" width="42" height="34"/><rect x="364" y="196" width="42" height="34"/>
+<rect x="406" y="196" width="42" height="34"/><rect x="448" y="196" width="42" height="34"/><rect x="490" y="196" width="42" height="34"/>
+</g>
+<g font-size="14" fill="#17202a" text-anchor="middle">
+<text x="133" y="98">51</text><text x="385" y="98">6</text><text x="427" y="98">18</text><text x="469" y="98">29</text><text x="511" y="98">40</text><text x="553" y="98">8</text>
+<text x="133" y="158">40</text><text x="343" y="158">51</text><text x="385" y="158">6</text><text x="427" y="158">18</text><text x="469" y="158">29</text><text x="511" y="158">8</text>
+<text x="175" y="218">51</text><text x="217" y="218">29</text><text x="385" y="218">6</text><text x="427" y="218">18</text><text x="469" y="218">8</text><text x="511" y="218">40</text>
+</g>
+<text x="300" y="127" font-size="12" fill="#b3261e" text-anchor="middle">bloco contínuo 6 a 10 e 0 (agrupamento primário)</text>
+<text x="310" y="252" font-size="12" fill="#17202a" text-anchor="middle">mesmas chaves, mesma h1: só muda o caminho depois da colisão</text>
+</svg>
+
+<p>Rastreio da sondagem linear (conferido com um programa em Python que imprime cada inserção):</p>
+<table>
+<thead><tr><th>Chave e h(k)</th><th>Posições tentadas</th><th>Ficou em</th></tr></thead>
+<tbody>
+<tr><td>18, h = 7</td><td>7</td><td>7</td></tr>
+<tr><td>29, h = 7</td><td>7, 8</td><td>8</td></tr>
+<tr><td>40, h = 7</td><td>7, 8, 9</td><td>9</td></tr>
+<tr><td>8, h = 8</td><td>8, 9, 10</td><td>10</td></tr>
+<tr><td>51, h = 7</td><td>7, 8, 9, 10, 0</td><td>0</td></tr>
+<tr><td>6, h = 6</td><td>6</td><td>6</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>Olhe o 8. Ele não colidiu com outra chave de h = 8 na origem: colidiu com o 29, que só estava na posição 8 porque tinha sido empurrado. Esse efeito "bola de neve" se chama <strong>agrupamento primário</strong>: blocos contínuos de posições ocupadas que crescem e deixam a busca lenta. A quadrática quebra esses blocos, mas chaves com o mesmo h ainda seguem o mesmo caminho (<strong>agrupamento secundário</strong>). O hash duplo dá saltos diferentes a cada chave e evita os dois.</p>
+</div>
+
+<h4>Remoção no endereçamento aberto</h4>
+<p>Não dá para simplesmente esvaziar a posição. A busca para quando acha uma posição <strong>vazia</strong>. Se um buraco aparece no meio do caminho, chaves que estão depois dele ficam "invisíveis".</p>
+<ul>
+<li>A solução é marcar a posição como <strong>removida</strong> (marcador, também chamado de lápide ou <em>tombstone</em>).</li>
+<li>Na busca, posição removida é pulada: a busca continua.</li>
+<li>Na inserção, posição removida pode ser reaproveitada.</li>
+</ul>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Remoção com e sem marcador. Tabela com m igual a 11; 18, 29 e 40, todos com h igual a 7, estão nas posições 7, 8 e 9. Remove-se o 29, da posição 8. Sem marcador, a posição 8 fica vazia; a busca pelo 40 começa na 7, vê 18, passa para a 8, encontra vazio e para: diz que o 40 não existe, o que é errado. Com marcador X na posição 8, a busca pula o X, chega à 9 e acha o 40. Uma inserção posterior do 62, que também tem h igual a 7, reaproveita a posição 8 marcada.</title>
+<text x="150" y="22" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">Sem marcador (errado)</text>
+<text x="465" y="22" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Com marcador X (certo)</text>
+<g font-size="12" fill="#4a5868" text-anchor="middle">
+<text x="90" y="48">7</text><text x="150" y="48">8</text><text x="210" y="48">9</text>
+<text x="405" y="48">7</text><text x="465" y="48">8</text><text x="525" y="48">9</text>
+</g>
+<g fill="#e3eef9" stroke="#0b4f8f">
+<rect x="60" y="55" width="60" height="40"/><rect x="180" y="55" width="60" height="40"/>
+<rect x="375" y="55" width="60" height="40"/><rect x="495" y="55" width="60" height="40"/>
+</g>
+<rect x="120" y="55" width="60" height="40" fill="#ffffff" stroke="#b3261e" stroke-dasharray="5 3"/>
+<rect x="435" y="55" width="60" height="40" fill="#fdecd9" stroke="#b5562b"/>
+<g font-size="15" fill="#17202a" text-anchor="middle">
+<text x="90" y="81">18</text><text x="150" y="81">vazio</text><text x="210" y="81">40</text>
+<text x="405" y="81">18</text><text x="465" y="81">X</text><text x="525" y="81">40</text>
+</g>
+<text x="150" y="120" font-size="12" fill="#17202a" text-anchor="middle">busca 40: 7 (18), 8 (vazio) → PARA</text>
+<text x="150" y="140" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">"40 não existe" (falso)</text>
+<text x="465" y="120" font-size="12" fill="#17202a" text-anchor="middle">busca 40: 7 (18), 8 (X, pula), 9</text>
+<text x="465" y="140" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">achou na posição 9</text>
+<line x1="310" y1="15" x2="310" y2="150" stroke="#4a5868" stroke-dasharray="4 4"/>
+<rect x="60" y="160" width="500" height="32" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="310" y="181" font-size="12" fill="#17202a" text-anchor="middle">depois, inserir 62 (h = 62 mod 11 = 7): reaproveita a posição 8 marcada</text>
+</svg>
+
+<p>O programa em Python que simula os dois casos imprime <code>sem marcador, busca 40: None</code> e <code>com marcador, busca 40: 9</code>. Em seguida, o 62 foi inserido na posição 8.</p>
+
+<h3>Fator de carga e redimensionamento</h3>
+<p><strong>Fator de carga</strong> α = n / m: chaves guardadas divididas pelo número de posições.</p>
+<ul>
+<li>Encadeamento: α pode passar de 1; é o tamanho médio de cada lista. Quanto maior α, mais longa a busca média.</li>
+<li>Endereçamento aberto: α ≤ 1 sempre. Perto de 1, as sondagens disparam. Para sondagem linear, convém manter α ≤ 1/2.</li>
+<li><strong>Redimensionar</strong> (<em>rehash</em>): quando α passa do limite, cria-se uma tabela maior (em geral o dobro) e <strong>todas</strong> as chaves são reinseridas, porque h(k) depende de m. Essa operação custa O(n), mas é rara; em média cada inserção continua O(1).</li>
+<li>No <code>HashMap</code> do Java, a capacidade inicial padrão é 16 e o fator de carga padrão é 0,75. Passou de 75% de ocupação, a tabela é refeita com cerca do dobro de posições.</li>
+</ul>
+
+<table>
+<thead><tr><th>Operação</th><th>Caso médio (boa função, α limitado)</th><th>Pior caso</th></tr></thead>
+<tbody>
+<tr><td>Buscar</td><td>O(1)</td><td>O(n): todas as chaves colidem</td></tr>
+<tr><td>Inserir</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Remover</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Listar em ordem</td><td>O(n log n): é preciso ordenar</td><td>O(n log n)</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>O(1) da tabela hash é caso médio; o pior caso é O(n), quando tudo cai na mesma posição.</li>
+<li>Tabela hash não guarda as chaves em ordem: para mínimo, máximo ou intervalo, prefira árvore de busca.</li>
+<li>No endereçamento aberto, remover exige marcador; esvaziar a posição quebra buscas.</li>
+<li>Sondagem linear sofre agrupamento primário; quadrática, secundário; hash duplo reduz os dois.</li>
+<li>No redimensionamento, todas as chaves são reinseridas e muitas mudam de lugar, porque a função depende de m.</li>
+</ul>
+</div>
+
+<h3>Dicionários de Python e HashMap de Java</h3>
+<ul>
+<li>O <code>dict</code> e o <code>set</code> do Python são tabelas hash. Busca, inserção e remoção são O(1) em média e O(n) no pior caso.</li>
+<li>Chave de <code>dict</code> tem de ser <strong>hasheável</strong>: um valor de hash que não muda enquanto o objeto existe. <code>int</code>, <code>str</code> e <code>tuple</code> de imutáveis servem; <code>list</code> e <code>dict</code> não (<code>TypeError: unhashable type: 'list'</code>).</li>
+<li>O <code>dict</code> do Python devolve as chaves na ordem de inserção. O <code>HashMap</code> do Java não garante ordem nenhuma.</li>
+<li>No Java, quem vira chave precisa de <code>equals</code> e <code>hashCode</code> coerentes: objetos iguais pelo <code>equals</code> têm de dar o mesmo <code>hashCode</code>. O contrário não é exigido: <code>hashCode</code> igual não significa objetos iguais.</li>
+</ul>
+<p>Em Java:</p>
+<pre><code>record Placa(String letras, int num) {}
+
+static class Cpf {
+    final String n;
+    Cpf(String n) { this.n = n; }
+    @Override public boolean equals(Object o) {
+        return o instanceof Cpf c &amp;&amp; c.n.equals(n);
+    }
+    // sem hashCode: quebra o contrato
+}
+
+// dentro do main:
+Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();
+m.put("ana", 1);
+m.put("bia", 2);
+m.put("ana", 9);          // substitui
+System.out.println(m.get("ana") + " " + m.size());
+System.out.println(m.get("zeca"));
+
+Map&lt;Cpf, String&gt; c = new HashMap&lt;&gt;();
+c.put(new Cpf("123"), "Rui");
+System.out.println(c.get(new Cpf("123")));
+
+Map&lt;Placa, String&gt; p = new HashMap&lt;&gt;();
+p.put(new Placa("IAB", 1234), "Pelotas");
+System.out.println(p.get(new Placa("IAB", 1234)));</code></pre>
+<p>Saída na execução:</p>
+<pre><code>9 2
+null
+null
+Pelotas</code></pre>
+<p>A chave repetida "ana" substituiu o valor, sem aumentar o tamanho. Chave inexistente devolve <code>null</code>. O terceiro <code>null</code> é o problema: os dois objetos <code>Cpf("123")</code> são iguais pelo <code>equals</code>, mas sem <code>hashCode</code> próprio cada um usa o da classe <code>Object</code>, que em geral difere. O segundo objeto é procurado no compartimento errado. O <code>record</code> gera <code>equals</code> e <code>hashCode</code> automaticamente, por isso "Pelotas" foi achado.</p>
+<p><strong>Hash de tabela × hash criptográfico:</strong> a função de uma tabela só precisa ser rápida e espalhar bem; SHA-256 e afins, do módulo <code>hashlib</code>, precisam também ser difíceis de inverter e de forjar (assunto da apostila 05). Não se usa um no lugar do outro.</p>
+
+<div class="resumo">
+<ul>
+<li>Tabela hash calcula a posição a partir da chave: busca, inserção e remoção O(1) em média.</li>
+<li>Método da divisão: h(k) = k mod m, com m primo de preferência.</li>
+<li>Método da multiplicação: h(k) = ⌊m · (k · A mod 1)⌋, com A ≈ 0,618.</li>
+<li>Colisão é inevitável; trata-se por encadeamento (listas) ou endereçamento aberto (sondagem).</li>
+<li>Sondagem linear soma i, quadrática soma i², hash duplo soma i · h2(k).</li>
+<li>Agrupamento primário: blocos contínuos ocupados, típico da sondagem linear.</li>
+<li>Fator de carga α = n / m; passou do limite, redimensiona e reinsere tudo.</li>
+<li>Remoção em endereçamento aberto usa marcador de "removido" para não cortar buscas.</li>
+<li>Pior caso O(n); dict do Python exige chave hasheável; HashMap do Java exige equals e hashCode coerentes.</li>
+</ul>
+</div>

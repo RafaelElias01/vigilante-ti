@@ -1,0 +1,361 @@
+<h2>Árvores</h2>
+
+<p>Lista, pilha e fila são lineares: cada elemento tem no máximo um sucessor. Na <strong>árvore</strong>, um elemento pode ter vários filhos. É assim que se organizam pastas de arquivos, índices de banco de dados e expressões aritméticas. Em prova caem os termos, os quatro percursos, a árvore binária de busca, a AVL e o heap.</p>
+
+<h3>Vocabulário</h3>
+<ul>
+<li><strong>Nó</strong>: cada elemento. <strong>Aresta</strong>: a ligação entre pai e filho.</li>
+<li><strong>Raiz</strong>: o único nó sem pai, no topo.</li>
+<li><strong>Folha</strong>: nó sem filhos. Nó com pelo menos um filho é <strong>interno</strong>.</li>
+<li><strong>Grau</strong> de um nó: quantos filhos ele tem. Grau da árvore: o maior grau entre os nós.</li>
+<li><strong>Profundidade</strong> de um nó: quantas arestas há da raiz até ele. A raiz tem profundidade 0.</li>
+<li><strong>Nível</strong>: o conjunto dos nós com a mesma profundidade.</li>
+<li><strong>Altura</strong> de um nó: arestas do caminho mais longo dele até uma folha. Altura da árvore: altura da raiz. Uma folha tem altura 0.</li>
+<li><strong>Subárvore</strong>: um nó com todos os seus descendentes.</li>
+</ul>
+
+<h3>Árvore binária</h3>
+<p>Na <strong>árvore binária</strong>, cada nó tem no máximo dois filhos: o <strong>esquerdo</strong> e o <strong>direito</strong>. A ordem importa: ter só o filho esquerdo é diferente de ter só o direito.</p>
+<ul>
+<li><strong>Estritamente binária</strong> (ou <em>full</em>, própria): todo nó tem 0 ou 2 filhos.</li>
+<li><strong>Completa</strong>: todos os níveis cheios, menos talvez o último, que é preenchido da esquerda para a direita.</li>
+<li><strong>Cheia</strong> (perfeita): todos os níveis cheios; todas as folhas na mesma profundidade.</li>
+</ul>
+<p>Contas que caem muito (profundidade e altura começando em 0):</p>
+<ul>
+<li>No nível k cabem no máximo <strong>2<sup>k</sup></strong> nós: 1, 2, 4, 8...</li>
+<li>Uma árvore binária de altura h tem no máximo <strong>2<sup>h+1</sup> − 1</strong> nós (a cheia). Altura 3: até 15 nós.</li>
+<li>Com n nós, a altura fica entre ⌊log<sub>2</sub> n⌋ (árvore bem distribuída) e n − 1 (árvore que virou uma "lista").</li>
+</ul>
+
+<h3>Percursos</h3>
+<p>Percorrer é visitar todos os nós uma vez. Nos três percursos em profundidade, a esquerda vem sempre antes da direita. O que muda é <strong>quando a raiz é visitada</strong>:</p>
+<ul>
+<li><strong>Pré-ordem</strong> (raiz, esquerda, direita): a raiz <em>antes</em>.</li>
+<li><strong>Em ordem</strong> ou simétrica (esquerda, raiz, direita): a raiz <em>no meio</em>.</li>
+<li><strong>Pós-ordem</strong> (esquerda, direita, raiz): a raiz <em>depois</em>.</li>
+<li><strong>Em nível</strong> (largura): nível 0, depois nível 1, e assim por diante, da esquerda para a direita. Usa uma <strong>fila</strong>.</li>
+</ul>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Árvore binária de busca formada pela inserção de 50, 30, 70, 20, 40, 60, 80 e 45. Raiz 50, na profundidade 0. Filhos de 50: 30 à esquerda e 70 à direita, profundidade 1. Filhos de 30: 20 e 40. Filhos de 70: 60 e 80. Na profundidade 2 estão 20, 40, 60 e 80. O 40 tem filho direito 45, na profundidade 3. Folhas: 20, 45, 60 e 80. Altura da árvore: 3. Percursos: pré-ordem 50 30 20 40 45 70 60 80; em ordem 20 30 40 45 50 60 70 80; pós-ordem 20 45 40 30 60 80 70 50; em nível 50 30 70 20 40 60 80 45.</title>
+<g stroke="#4a5868" stroke-width="2">
+<line x1="200" y1="40" x2="110" y2="100"/>
+<line x1="200" y1="40" x2="290" y2="100"/>
+<line x1="110" y1="100" x2="60" y2="160"/>
+<line x1="110" y1="100" x2="160" y2="160"/>
+<line x1="290" y1="100" x2="240" y2="160"/>
+<line x1="290" y1="100" x2="340" y2="160"/>
+<line x1="160" y1="160" x2="200" y2="220"/>
+</g>
+<circle cx="200" cy="40" r="22" fill="#0b4f8f"/>
+<g fill="#e3eef9" stroke="#0b4f8f" stroke-width="2">
+<circle cx="110" cy="100" r="22"/><circle cx="290" cy="100" r="22"/>
+<circle cx="160" cy="160" r="22"/>
+</g>
+<g fill="#e4f4ea" stroke="#2e7d32" stroke-width="2">
+<circle cx="60" cy="160" r="22"/><circle cx="240" cy="160" r="22"/>
+<circle cx="340" cy="160" r="22"/><circle cx="200" cy="220" r="22"/>
+</g>
+<text x="200" y="45" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">50</text>
+<g font-size="14" fill="#17202a" text-anchor="middle">
+<text x="110" y="105">30</text><text x="290" y="105">70</text>
+<text x="60" y="165">20</text><text x="160" y="165">40</text>
+<text x="240" y="165">60</text><text x="340" y="165">80</text>
+<text x="200" y="225">45</text>
+</g>
+<g font-size="12" fill="#4a5868">
+<text x="395" y="45">profundidade 0 (raiz)</text>
+<text x="395" y="105">profundidade 1</text>
+<text x="395" y="165">profundidade 2</text>
+<text x="395" y="225">profundidade 3</text>
+</g>
+<text x="60" y="210" font-size="12" fill="#2e7d32" text-anchor="middle">folha</text>
+<text x="230" y="275" font-size="12" fill="#17202a" text-anchor="middle">azul claro: nó interno · verde: folha · altura da árvore = 3</text>
+<rect x="10" y="285" width="600" height="40" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="20" y="301" font-size="12" fill="#6a3d9a">pré: 50 30 20 40 45 70 60 80</text>
+<text x="315" y="301" font-size="12" fill="#2e7d32">em: 20 30 40 45 50 60 70 80</text>
+<text x="20" y="318" font-size="12" fill="#b5562b">pós: 20 45 40 30 60 80 70 50</text>
+<text x="315" y="318" font-size="12" fill="#0b4f8f">nível: 50 30 70 20 40 60 80 45</text>
+</svg>
+
+<p>Em C, os três percursos são a mesma função recursiva; só muda a linha do <code>printf</code>:</p>
+<pre><code>void pre(No *r) {
+    if (r == NULL) return;
+    printf("%d ", r-&gt;chave);   /* raiz primeiro */
+    pre(r-&gt;esq);
+    pre(r-&gt;dir);
+}
+
+void em(No *r) {
+    if (r == NULL) return;
+    em(r-&gt;esq);
+    printf("%d ", r-&gt;chave);   /* raiz no meio */
+    em(r-&gt;dir);
+}
+
+void pos(No *r) {
+    if (r == NULL) return;
+    pos(r-&gt;esq);
+    pos(r-&gt;dir);
+    printf("%d ", r-&gt;chave);   /* raiz por ultimo */
+}</code></pre>
+<p>O programa completo insere 50, 30, 70, 20, 40, 60, 80 e 45, imprime os percursos, calcula a altura e libera os nós com <code>free</code> em pós-ordem. Saída:</p>
+<pre><code>pre:   50 30 20 40 45 70 60 80
+em:    20 30 40 45 50 60 70 80
+pos:   20 45 40 30 60 80 70 50
+nivel: 50 30 70 20 40 60 80 45
+altura: 3</code></pre>
+<div class="exemplo">
+<p>Truque para conferir na prova: a pré-ordem <strong>começa</strong> pela raiz (50) e a pós-ordem <strong>termina</strong> nela (50). A em ordem de uma árvore de busca sai <strong>crescente</strong>. Se a sua em ordem não ficou crescente, algum nó foi visitado fora de hora.</p>
+</div>
+
+<h3>Árvore binária de busca (ABB)</h3>
+<p>Numa <strong>árvore binária de busca</strong> (BST), para todo nó: as chaves da subárvore esquerda são menores que a dele, e as da direita são maiores.</p>
+<ul>
+<li><strong>Busca</strong>: compara com a raiz. Menor, vai para a esquerda; maior, para a direita. Repete até achar ou cair em <code>NULL</code>.</li>
+<li><strong>Inserção</strong>: faz a busca; onde ela cai em <code>NULL</code>, o novo nó entra como <strong>folha</strong>.</li>
+<li>Busca, inserção e remoção custam tempo proporcional à <strong>altura</strong>. Árvore equilibrada: O(log n). Árvore degenerada (chaves inseridas já em ordem): O(n).</li>
+</ul>
+<h4>Remoção: três casos</h4>
+<ul>
+<li><strong>Folha</strong>: basta tirar o nó.</li>
+<li><strong>Um filho</strong>: o filho sobe e ocupa o lugar do nó.</li>
+<li><strong>Dois filhos</strong>: o nó recebe a chave do <strong>sucessor</strong> (o menor da subárvore direita) e o sucessor é removido de lá. Também vale usar o <strong>antecessor</strong> (o maior da subárvore esquerda); cada autor escolhe um.</li>
+</ul>
+
+<svg viewBox="0 0 620 220" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Remoção do 50, que tem dois filhos, na árvore 50 com filhos 30 e 70; 30 com filho direito 45; 70 com filhos 60 e 80. O sucessor do 50 é o menor da subárvore direita: desce uma vez à direita, para o 70, e depois tudo à esquerda, até o 60. O 60 ocupa o lugar do 50 e sai da posição antiga. Resultado: raiz 60, com filhos 30 e 70; 30 com filho direito 45; 70 com filho direito 80.</title>
+<defs><marker id="c08seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b5562b"/></marker></defs>
+<text x="150" y="20" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Antes: remover 50</text>
+<g stroke="#4a5868" stroke-width="2">
+<line x1="150" y1="50" x2="85" y2="105"/><line x1="150" y1="50" x2="215" y2="105"/>
+<line x1="85" y1="105" x2="120" y2="160"/>
+<line x1="215" y1="105" x2="180" y2="160"/><line x1="215" y1="105" x2="250" y2="160"/>
+</g>
+<circle cx="150" cy="50" r="20" fill="#fbe4e2" stroke="#b3261e" stroke-width="2"/>
+<g fill="#e3eef9" stroke="#0b4f8f" stroke-width="2">
+<circle cx="85" cy="105" r="20"/><circle cx="215" cy="105" r="20"/>
+<circle cx="120" cy="160" r="20"/><circle cx="250" cy="160" r="20"/>
+</g>
+<circle cx="180" cy="160" r="20" fill="#e4f4ea" stroke="#2e7d32" stroke-width="3"/>
+<g font-size="14" fill="#17202a" text-anchor="middle">
+<text x="150" y="55">50</text><text x="85" y="110">30</text><text x="215" y="110">70</text>
+<text x="120" y="165">45</text><text x="180" y="165">60</text><text x="250" y="165">80</text>
+</g>
+<text x="150" y="205" font-size="12" fill="#2e7d32" text-anchor="middle">sucessor = 1 passo à direita, depois só esquerda</text>
+<line x1="300" y1="105" x2="345" y2="105" stroke="#b5562b" stroke-width="3" marker-end="url(#c08seta)"/>
+<text x="470" y="20" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Depois: 60 sobe</text>
+<g stroke="#4a5868" stroke-width="2">
+<line x1="470" y1="50" x2="405" y2="105"/><line x1="470" y1="50" x2="535" y2="105"/>
+<line x1="405" y1="105" x2="440" y2="160"/>
+<line x1="535" y1="105" x2="570" y2="160"/>
+</g>
+<circle cx="470" cy="50" r="20" fill="#2e7d32"/>
+<g fill="#e3eef9" stroke="#0b4f8f" stroke-width="2">
+<circle cx="405" cy="105" r="20"/><circle cx="535" cy="105" r="20"/>
+<circle cx="440" cy="160" r="20"/><circle cx="570" cy="160" r="20"/>
+</g>
+<text x="470" y="55" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">60</text>
+<g font-size="14" fill="#17202a" text-anchor="middle">
+<text x="405" y="110">30</text><text x="535" y="110">70</text>
+<text x="440" y="165">45</text><text x="570" y="165">80</text>
+</g>
+<text x="470" y="205" font-size="12" fill="#17202a" text-anchor="middle">em ordem continua crescente</text>
+</svg>
+
+<p>Em Python, a remoção completa (os três casos):</p>
+<pre><code>def remove(r, k):
+    if r is None:
+        return None
+    if k &lt; r.k:
+        r.esq = remove(r.esq, k)
+    elif k &gt; r.k:
+        r.dir = remove(r.dir, k)
+    else:
+        if r.esq is None:        # 0 ou 1 filho
+            return r.dir
+        if r.dir is None:
+            return r.esq
+        s = r.dir                # 2 filhos: sucessor
+        while s.esq is not None:
+            s = s.esq
+        r.k = s.k
+        r.dir = remove(r.dir, s.k)
+    return r</code></pre>
+<p>Na árvore do primeiro esquema, removendo 20 (folha), depois 40 (um filho) e depois 50 (dois filhos), a pré-ordem fica, em cada passo:</p>
+<pre><code>[50, 30, 20, 40, 45, 70, 60, 80]
+[50, 30, 40, 45, 70, 60, 80]
+[50, 30, 45, 70, 60, 80]
+[60, 30, 45, 70, 80]</code></pre>
+
+<h3>Árvore AVL</h3>
+<p>A <strong>AVL</strong> é uma árvore de busca que se mantém equilibrada sozinha. Regra: em todo nó, as alturas das subárvores esquerda e direita diferem em no máximo 1.</p>
+<ul>
+<li><strong>Fator de balanceamento</strong> (FB) = altura(esquerda) − altura(direita). Na AVL, FB ∈ {−1, 0, +1}. Alguns autores fazem direita − esquerda; o sinal inverte, a regra é a mesma.</li>
+<li>Árvore vazia tem altura −1 nesta convenção; então uma folha tem FB 0.</li>
+<li>Depois de inserir ou remover, se algum nó ficar com FB +2 ou −2, faz-se uma <strong>rotação</strong>.</li>
+<li>Como a altura fica O(log n), busca, inserção e remoção custam O(log n) mesmo no pior caso.</li>
+</ul>
+<table>
+<thead><tr><th>Desequilíbrio (onde entrou o novo nó)</th><th>Sinais</th><th>Correção</th></tr></thead>
+<tbody>
+<tr><td>Esquerda da esquerda (LL)</td><td>nó +2, filho esq. +1</td><td>rotação simples à direita</td></tr>
+<tr><td>Direita da direita (RR)</td><td>nó −2, filho dir. −1</td><td>rotação simples à esquerda</td></tr>
+<tr><td>Direita da esquerda (LR)</td><td>nó +2, filho esq. −1</td><td>dupla: esquerda no filho, depois direita no nó</td></tr>
+<tr><td>Esquerda da direita (RL)</td><td>nó −2, filho dir. +1</td><td>dupla: direita no filho, depois esquerda no nó</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Rotações AVL com as chaves 10, 20 e 30. Caso LL: inserindo 30, 20 e 10, o 30 fica com fator mais 2 e o 20 com mais 1; uma rotação simples à direita no 30 deixa 20 na raiz, com 10 à esquerda e 30 à direita. Caso LR: inserindo 30, 10 e 20, o 30 fica com mais 2 e o 10 com menos 1; primeiro uma rotação à esquerda no 10, que vira o caso LL, depois uma rotação à direita no 30. O resultado é o mesmo: 20 na raiz, 10 e 30 como filhos.</title>
+<defs><marker id="c08setar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6a3d9a"/></marker></defs>
+<text x="150" y="20" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Caso LL: entra 30, 20, 10</text>
+<g stroke="#4a5868" stroke-width="2"><line x1="70" y1="50" x2="45" y2="100"/><line x1="45" y1="100" x2="20" y2="150"/></g>
+<circle cx="70" cy="50" r="18" fill="#fbe4e2" stroke="#b3261e" stroke-width="2"/>
+<circle cx="45" cy="100" r="18" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="20" cy="150" r="17" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<g font-size="13" fill="#17202a" text-anchor="middle"><text x="70" y="55">30</text><text x="45" y="105">20</text><text x="20" y="155">10</text></g>
+<text x="98" y="55" font-size="12" fill="#b3261e">+2</text>
+<text x="72" y="105" font-size="12" fill="#0b4f8f">+1</text>
+<line x1="115" y1="100" x2="165" y2="100" stroke="#6a3d9a" stroke-width="3" marker-end="url(#c08setar)"/>
+<text x="140" y="125" font-size="12" fill="#6a3d9a" text-anchor="middle">direita</text>
+<text x="140" y="140" font-size="12" fill="#6a3d9a" text-anchor="middle">no 30</text>
+<g stroke="#4a5868" stroke-width="2"><line x1="230" y1="80" x2="195" y2="130"/><line x1="230" y1="80" x2="265" y2="130"/></g>
+<circle cx="230" cy="80" r="18" fill="#2e7d32"/>
+<circle cx="195" cy="130" r="18" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<circle cx="265" cy="130" r="18" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="230" y="85" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">20</text>
+<g font-size="13" fill="#17202a" text-anchor="middle"><text x="195" y="135">10</text><text x="265" y="135">30</text></g>
+<line x1="305" y1="15" x2="305" y2="185" stroke="#4a5868" stroke-dasharray="4 4"/>
+<text x="465" y="20" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">Caso LR: entra 30, 10, 20</text>
+<g stroke="#4a5868" stroke-width="2"><line x1="360" y1="50" x2="335" y2="100"/><line x1="335" y1="100" x2="360" y2="150"/></g>
+<circle cx="360" cy="50" r="18" fill="#fbe4e2" stroke="#b3261e" stroke-width="2"/>
+<circle cx="335" cy="100" r="18" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<circle cx="360" cy="150" r="17" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<g font-size="13" fill="#17202a" text-anchor="middle"><text x="360" y="55">30</text><text x="335" y="105">10</text><text x="360" y="155">20</text></g>
+<text x="386" y="55" font-size="12" fill="#b3261e">+2</text>
+<text x="358" y="105" font-size="12" fill="#b5562b">−1</text>
+<line x1="395" y1="100" x2="440" y2="100" stroke="#6a3d9a" stroke-width="3" marker-end="url(#c08setar)"/>
+<text x="418" y="125" font-size="12" fill="#6a3d9a" text-anchor="middle">esq. no 10</text>
+<text x="418" y="140" font-size="12" fill="#6a3d9a" text-anchor="middle">+ dir. no 30</text>
+<g stroke="#4a5868" stroke-width="2"><line x1="525" y1="80" x2="490" y2="130"/><line x1="525" y1="80" x2="560" y2="130"/></g>
+<circle cx="525" cy="80" r="18" fill="#2e7d32"/>
+<circle cx="490" cy="130" r="18" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<circle cx="560" cy="130" r="18" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="525" y="85" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">20</text>
+<g font-size="13" fill="#17202a" text-anchor="middle"><text x="490" y="135">10</text><text x="560" y="135">30</text></g>
+<text x="310" y="210" font-size="13" fill="#17202a" text-anchor="middle">Sinais iguais (+2 e +1): simples. Sinais trocados (+2 e −1): dupla.</text>
+</svg>
+
+<p>Rodando a AVL (código em Python com as quatro rotações) para quatro ordens de inserção das mesmas chaves, a pré-ordem final e a rotação usada saem assim:</p>
+<pre><code>[10, 20, 30] -&gt; [20, 10, 30] 10: simples a esquerda (RR)
+[30, 20, 10] -&gt; [20, 10, 30] 30: simples a direita (LL)
+[30, 10, 20] -&gt; [20, 10, 30] 30: dupla esq.-dir. (LR)
+[10, 30, 20] -&gt; [20, 10, 30] 10: dupla dir.-esq. (RL)</code></pre>
+<p>Um caso maior: inserindo 50, 20, 70, 10, 30 e 25, o 25 desequilibra o 50 (+2) com o filho 20 em −1. É LR. Depois da rotação dupla, a pré-ordem é <code>30 20 10 25 50 70</code>: o 30 virou a raiz.</p>
+
+<div class="atencao">
+<ul>
+<li>Profundidade conta da raiz para baixo; altura conta do nó até a folha mais distante.</li>
+<li>Aqui a raiz está no nível 0 e uma folha tem altura 0; há bancas que começam em 1. Leia o enunciado.</li>
+<li>"Completa" e "cheia" mudam de sentido conforme o autor; confira a definição dada na questão.</li>
+<li>Árvore de busca sem balanceamento pode virar lista: busca O(n) no pior caso.</li>
+<li>Na AVL, sinais iguais no nó e no filho pedem rotação simples; sinais opostos, dupla.</li>
+</ul>
+</div>
+
+<h3>Heap binário guardado em vetor</h3>
+<p>O <strong>heap</strong> é uma árvore binária <strong>completa</strong> com uma regra de ordem entre pai e filhos:</p>
+<ul>
+<li><strong>Max-heap</strong>: todo pai ≥ seus filhos. O maior está na raiz.</li>
+<li><strong>Min-heap</strong>: todo pai ≤ seus filhos. O menor está na raiz.</li>
+<li>Entre irmãos não há ordem. Um heap <strong>não</strong> é árvore de busca.</li>
+</ul>
+<p>Por ser completa, a árvore cabe num vetor, nível por nível, sem ponteiros. As contas de índice dependem de onde o vetor começa:</p>
+<table>
+<thead><tr><th>Para o nó na posição i</th><th>Vetor a partir de 1</th><th>Vetor a partir de 0</th></tr></thead>
+<tbody>
+<tr><td>Filho esquerdo</td><td>2i</td><td>2i + 1</td></tr>
+<tr><td>Filho direito</td><td>2i + 1</td><td>2i + 2</td></tr>
+<tr><td>Pai</td><td>⌊i / 2⌋</td><td>⌊(i − 1) / 2⌋</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Max-heap 90, 70, 80, 30, 60, 50 guardado em vetor a partir do índice 1. Árvore: 90 na raiz, índice 1; filhos 70, índice 2, e 80, índice 3; filhos de 70: 30, índice 4, e 60, índice 5; filho de 80: 50, índice 6. Vetor: posição 1 tem 90, 2 tem 70, 3 tem 80, 4 tem 30, 5 tem 60, 6 tem 50. Os filhos do índice 2 estão em 4 e 5; o pai do índice 6 é o 3.</title>
+<g stroke="#4a5868" stroke-width="2">
+<line x1="130" y1="35" x2="70" y2="90"/><line x1="130" y1="35" x2="190" y2="90"/>
+<line x1="70" y1="90" x2="35" y2="145"/><line x1="70" y1="90" x2="105" y2="145"/>
+<line x1="190" y1="90" x2="160" y2="145"/>
+</g>
+<circle cx="130" cy="35" r="20" fill="#6a3d9a"/>
+<text x="130" y="40" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">90</text>
+<g fill="#efe6f7" stroke="#6a3d9a" stroke-width="2">
+<circle cx="70" cy="90" r="20"/><circle cx="190" cy="90" r="20"/>
+<circle cx="35" cy="145" r="20"/><circle cx="105" cy="145" r="20"/><circle cx="160" cy="145" r="20"/>
+</g>
+<g font-size="14" fill="#17202a" text-anchor="middle">
+<text x="70" y="95">70</text><text x="190" y="95">80</text>
+<text x="35" y="150">30</text><text x="105" y="150">60</text><text x="160" y="150">50</text>
+</g>
+<g font-size="12" fill="#b5562b" text-anchor="middle">
+<text x="160" y="25">i=1</text><text x="40" y="80">i=2</text><text x="222" y="80">i=3</text>
+<text x="35" y="182">i=4</text><text x="105" y="182">i=5</text><text x="160" y="182">i=6</text>
+</g>
+<g font-size="12" fill="#4a5868" text-anchor="middle">
+<text x="305" y="60">1</text><text x="355" y="60">2</text><text x="405" y="60">3</text>
+<text x="455" y="60">4</text><text x="505" y="60">5</text><text x="555" y="60">6</text>
+</g>
+<rect x="280" y="68" width="50" height="40" fill="#6a3d9a"/>
+<g fill="#efe6f7" stroke="#6a3d9a">
+<rect x="330" y="68" width="50" height="40"/><rect x="380" y="68" width="50" height="40"/>
+<rect x="430" y="68" width="50" height="40"/><rect x="480" y="68" width="50" height="40"/>
+<rect x="530" y="68" width="50" height="40"/>
+</g>
+<text x="305" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">90</text>
+<g font-size="14" fill="#17202a" text-anchor="middle">
+<text x="355" y="93">70</text><text x="405" y="93">80</text><text x="455" y="93">30</text>
+<text x="505" y="93">60</text><text x="555" y="93">50</text>
+</g>
+<text x="430" y="140" font-size="13" fill="#17202a" text-anchor="middle">filhos de i = 2: posições 4 e 5 (30 e 60)</text>
+<text x="430" y="165" font-size="13" fill="#17202a" text-anchor="middle">pai de i = 6: posição 6 div 2 = 3 (80)</text>
+</svg>
+
+<ul>
+<li>Inserir: põe no fim do vetor e "sobe" trocando com o pai enquanto violar a regra. O(log n).</li>
+<li>Remover a raiz: o último vai para a raiz e "desce" trocando com o filho certo. O(log n).</li>
+<li>Montar um heap a partir de um vetor qualquer (<em>heapify</em>): O(n).</li>
+<li>Usos: fila de prioridade (capítulo 07) e o <em>heapsort</em> (capítulo 06).</li>
+</ul>
+<p>Em Python, <code>heapq</code> faz um <strong>min-heap</strong> em lista a partir do índice 0:</p>
+<pre><code>import heapq
+
+v = [9, 4, 7, 1, 8, 2]
+heapq.heapify(v)
+print(v)
+print(heapq.heappop(v), v)</code></pre>
+<p>Saída: <code>[1, 4, 2, 9, 8, 7]</code> e depois <code>1 [2, 4, 7, 9, 8]</code>. Confira a regra: o índice 0 (valor 1) tem filhos nos índices 1 e 2 (valores 4 e 2), ambos maiores.</p>
+
+<h3>Árvore B (noção)</h3>
+<ul>
+<li>Árvore de busca <strong>balanceada</strong> em que cada nó guarda <strong>muitas chaves</strong> e tem muitos filhos, não só dois.</li>
+<li>Todas as folhas ficam na mesma profundidade.</li>
+<li>Foi feita para dados em <strong>disco</strong>: cada nó ocupa uma página; ler um nó é um acesso ao disco. Muitos filhos por nó deixam a árvore baixa, com poucos acessos.</li>
+<li>Na definição clássica de ordem m: cada nó interno tem no máximo m filhos e, fora a raiz, no mínimo ⌈m/2⌉. A raiz pode ter só 2 filhos.</li>
+<li>É a estrutura por trás de muitos bancos de dados e sistemas de arquivos. No PostgreSQL, o <code>CREATE INDEX</code> cria B-tree por padrão.</li>
+</ul>
+
+<div class="resumo">
+<ul>
+<li>Raiz não tem pai; folha não tem filhos; profundidade desce da raiz, altura sobe da folha.</li>
+<li>Árvore binária: nível k tem até 2^k nós; altura h tem até 2^(h+1) − 1 nós.</li>
+<li>Pré-ordem visita a raiz antes, em ordem no meio, pós-ordem depois; em nível usa fila.</li>
+<li>Em ordem de uma árvore de busca sai em ordem crescente.</li>
+<li>Busca, inserção e remoção na ABB custam O(altura): O(log n) equilibrada, O(n) degenerada.</li>
+<li>Remoção de nó com dois filhos: troca pelo sucessor (menor da direita) ou antecessor.</li>
+<li>AVL: fator de balanceamento entre −1 e +1; corrige com rotação simples (LL, RR) ou dupla (LR, RL).</li>
+<li>Heap é árvore completa em vetor: base 1, filhos 2i e 2i + 1; base 0, filhos 2i + 1 e 2i + 2.</li>
+<li>Árvore B: muitas chaves por nó, folhas no mesmo nível, feita para disco e índices de banco.</li>
+</ul>
+</div>
