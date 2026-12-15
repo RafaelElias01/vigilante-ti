@@ -1,0 +1,207 @@
+{
+  "concurso": "pge-rs-analista-informatica",
+  "programa": "programa-2021.json",
+  "conferidoEm": "2026-12-15",
+  "escopo": "Só Conhecimentos Específicos (o programa de Português e de Direito do Anexo II ainda não foi extraído; o módulo portugues não entra aqui por isso).",
+  "itens": {
+    "E1.1": {
+      "status": "coberto",
+      "capitulos": [
+        "governanca-gestao-ti/01-governanca-de-ti"
+      ]
+    },
+    "E1.2": {
+      "status": "coberto",
+      "capitulos": [
+        "governanca-gestao-ti/02-itil-v3",
+        "governanca-gestao-ti/03-iso-iec-20000",
+        "governanca-gestao-ti/04-cobit-4-1",
+        "governanca-gestao-ti/05-pmbok-5"
+      ]
+    },
+    "E1.3": {
+      "status": "parcial",
+      "capitulos": [
+        "governanca-gestao-ti/06-manifesto-agil-xp-scrum"
+      ],
+      "nota": "Scrum (Guia 2020: papéis, eventos, artefatos), Manifesto (4 valores e princípios) e XP só em valores, práticas, papéis e ciclo curto. Faltam as fases/atividades metodológicas do XP e o artefato \"documentação\"."
+    },
+    "E1.4": {
+      "status": "coberto",
+      "capitulos": [
+        "governanca-gestao-ti/06-manifesto-agil-xp-scrum",
+        "governanca-gestao-ti/07-kanban-lean-okr",
+        "governanca-gestao-ti/08-canvas-proposicao-de-valor-management-3-0",
+        "governanca-gestao-ti/09-devops"
+      ],
+      "nota": "Cada item nomeado tem seção própria; Lean, Project Model Canvas e Management 3.0 em nível de definição e lista (sem aprofundar)."
+    },
+    "E2.1": {
+      "status": "fora",
+      "nota": "módulo engenharia-software ainda não escrito"
+    },
+    "E2.2": {
+      "status": "fora",
+      "nota": "módulo engenharia-software ainda não escrito"
+    },
+    "E2.3": {
+      "status": "fora",
+      "nota": "módulo engenharia-software ainda não escrito"
+    },
+    "E2.4": {
+      "status": "fora",
+      "nota": "módulo engenharia-software ainda não escrito"
+    },
+    "E2.5": {
+      "status": "fora",
+      "nota": "módulo engenharia-software ainda não escrito"
+    },
+    "E2.6": {
+      "status": "fora",
+      "nota": "módulo engenharia-software ainda não escrito"
+    },
+    "E2.7": {
+      "status": "fora",
+      "nota": "módulo engenharia-software ainda não escrito"
+    },
+    "E3.1": {
+      "status": "fora",
+      "nota": "módulo desenvolvimento-software ainda não escrito"
+    },
+    "E3.2": {
+      "status": "fora",
+      "nota": "módulo desenvolvimento-software ainda não escrito"
+    },
+    "E3.3": {
+      "status": "fora",
+      "nota": "módulo desenvolvimento-software ainda não escrito"
+    },
+    "E3.4": {
+      "status": "fora",
+      "nota": "módulo desenvolvimento-software ainda não escrito"
+    },
+    "E3.5": {
+      "status": "fora",
+      "nota": "módulo desenvolvimento-software ainda não escrito"
+    },
+    "E3.6": {
+      "status": "fora",
+      "nota": "módulo desenvolvimento-software ainda não escrito"
+    },
+    "E3.7": {
+      "status": "fora",
+      "nota": "módulo desenvolvimento-software ainda não escrito"
+    },
+    "E3.8": {
+      "status": "parcial",
+      "capitulos": [
+        "governanca-gestao-ti/09-devops"
+      ],
+      "nota": "Cultura DevOps, CI, entrega e implantação contínuas, pipeline e IaC em nível conceitual; ambientes de build e testes automatizados e ferramentas de pipeline não tratados. O módulo desenvolvimento-software ainda não foi escrito."
+    },
+    "E3.9": {
+      "status": "fora",
+      "nota": "TDD só citado numa linha do capítulo de XP (06); BDD, tipos de teste e ferramentas (PHPUnit, MOCHA, UNITJS) ausentes. Módulo desenvolvimento-software não escrito."
+    },
+    "E4.1": {
+      "status": "fora",
+      "nota": "ISO/IEC 27001 só aparece numa linha da tabela de modelos (capítulo 01 de governança); a série 27000 não é tratada. Módulo seguranca-informacao não escrito."
+    },
+    "E4.2": {
+      "status": "fora",
+      "nota": "módulo seguranca-informacao ainda não escrito"
+    },
+    "E4.3": {
+      "status": "fora",
+      "nota": "módulo seguranca-informacao ainda não escrito"
+    },
+    "E5.1": {
+      "status": "fora",
+      "nota": "módulo redes ainda não escrito"
+    },
+    "E5.2": {
+      "status": "fora",
+      "nota": "módulo redes ainda não escrito"
+    },
+    "E5.3": {
+      "status": "fora",
+      "nota": "módulo redes ainda não escrito"
+    },
+    "E5.4": {
+      "status": "fora",
+      "nota": "módulo redes ainda não escrito"
+    },
+    "E5.5": {
+      "status": "fora",
+      "nota": "módulo redes ainda não escrito"
+    },
+    "E5.6": {
+      "status": "fora",
+      "nota": "módulo redes ainda não escrito"
+    },
+    "E5.7": {
+      "status": "fora",
+      "nota": "módulo redes ainda não escrito"
+    },
+    "E5.8": {
+      "status": "fora",
+      "nota": "módulo redes ainda não escrito"
+    },
+    "E5.9": {
+      "status": "fora",
+      "nota": "módulo redes ainda não escrito"
+    },
+    "E5.10": {
+      "status": "fora",
+      "nota": "módulo redes ainda não escrito"
+    },
+    "E6.1": {
+      "status": "fora",
+      "nota": "módulo sistemas-operacionais ainda não escrito"
+    },
+    "E6.2": {
+      "status": "fora",
+      "nota": "módulo sistemas-operacionais ainda não escrito"
+    },
+    "E7.1": {
+      "status": "fora",
+      "nota": "módulo bancos-de-dados ainda não escrito"
+    },
+    "E7.2": {
+      "status": "fora",
+      "nota": "módulo bancos-de-dados ainda não escrito"
+    },
+    "E7.3": {
+      "status": "fora",
+      "nota": "módulo bancos-de-dados ainda não escrito"
+    },
+    "E7.4": {
+      "status": "fora",
+      "nota": "módulo bancos-de-dados ainda não escrito"
+    },
+    "E7.5": {
+      "status": "fora",
+      "nota": "módulo bancos-de-dados ainda não escrito"
+    },
+    "E7.6": {
+      "status": "fora",
+      "nota": "módulo bancos-de-dados ainda não escrito"
+    },
+    "E8.1": {
+      "status": "fora",
+      "nota": "módulo sistemas-computacao ainda não escrito"
+    },
+    "E8.2": {
+      "status": "fora",
+      "nota": "módulo sistemas-computacao ainda não escrito"
+    },
+    "E8.3": {
+      "status": "fora",
+      "nota": "módulo sistemas-computacao ainda não escrito"
+    },
+    "E9": {
+      "status": "fora",
+      "nota": "módulo ingles-tecnico ainda não escrito"
+    }
+  }
+}

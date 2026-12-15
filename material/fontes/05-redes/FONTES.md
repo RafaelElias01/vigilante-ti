@@ -1,0 +1,147 @@
+# Fontes: 5 Redes de Computadores
+
+Coletado em 2026-12-15. Programa: ../../concursos/pge-rs-analista-informatica/edital/programa-especificos-analista-informatica-2021.txt. Arquivos .txt ao lado dos PDFs foram extraidos com pdftotext -layout -enc UTF-8.
+
+## Baixados (22)
+
+- **rfc4291.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc4291.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 53 KB (52897 bytes)
+  - sha256: 4d58dff6b432d5d524bf3a3b7f0337a4177fa65f92ed72f2a92e97b471de48b2
+  - Serve para: 5.4 enderecamento IPv6
+- **rfc1918.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc1918.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 22 KB (22271 bytes)
+  - sha256: 56c43465298772bc4d899923f1785b7b7bf8dd2c9f2f9a53422800ddc5cf9337
+  - Serve para: 5.4 enderecos privados/NAT
+- **rfc3411.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc3411.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 140 KB (140096 bytes)
+  - sha256: 5cae3a3d7ab2013b5ba9e285e3fc3c9001b7ccba8fafda48bd04b04e0e366016
+  - Serve para: 5.5 arquitetura SNMP
+- **rfc4632.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc4632.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 67 KB (66944 bytes)
+  - sha256: 13694a39f586eb2054407780edccdf7c39332e57f067c8008bba4326bfc24fa9
+  - Serve para: 5.4 CIDR/mascara
+- **rfc826.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc826.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 22 KB (21556 bytes)
+  - sha256: 01bc62fe6a37e90f1246ac43e8e145f1322b4ed1474836145c3da93d2bd3c8a6
+  - Serve para: 5.5 ARP
+- **rfc1035.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc1035.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 123 KB (122549 bytes)
+  - sha256: d14ae809fc9b41bbcae26bb38c937c9515808b944f3252b00de9fe0e95f4fdfb
+  - Serve para: 5.5 DNS implementacao
+- **rfc1034.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc1034.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 126 KB (126103 bytes)
+  - sha256: d6b10a71441df879cc2817d23f2dad120c8a5f87e74eba1e4ed4b743a76a891a
+  - Serve para: 5.5 DNS conceitos
+- **rfc4511.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc4511.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 150 KB (150116 bytes)
+  - sha256: 49c6aab64bd9835420f7fc83e9cc53fe7aea46de882daa4f99fafe20273b06fd
+  - Serve para: 5.2 LDAP
+- **rfc959.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc959.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 147 KB (147316 bytes)
+  - sha256: e2eb01566e64c12ed75a0c4bd02231e62f91eebb86f596abc40999d5e8bc5a91
+  - Serve para: 5.5 FTP
+- **rfc9051.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc9051.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 367 KB (367391 bytes)
+  - sha256: acf52a50eb748ea21b5ffdcb31c761d3fbba6242d53d4f53c2555de039c5c3cf
+  - Serve para: 5.5 IMAP4rev2
+- **rfc854.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc854.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 39 KB (38517 bytes)
+  - sha256: f9cb6d4a7d7a67e5a1ac5ae3c2962b1183fb26119632a1617f3c8379820dfb10
+  - Serve para: 5.5 Telnet
+- **rfc903.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc903.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 9 KB (9345 bytes)
+  - sha256: 74e97a29c12979734d4aec3df5b8d159b0987707338be1e299d90ecc3645b6fa
+  - Serve para: 5.5 RARP
+- **rfc8200.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc8200.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 93 KB (93162 bytes)
+  - sha256: 371ae3f133d562db5d6385e6def4ca9914c4f831be228ea7779fd28799c2f490
+  - Serve para: 5.5 IPv6
+- **rfc2131.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc2131.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 114 KB (113738 bytes)
+  - sha256: a043b705785b81762505ded4cf71d61392b2b1da2b4ce1e32c13bc984de5f4a5
+  - Serve para: 5.5 DHCP
+- **rfc792.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc792.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 29 KB (29186 bytes)
+  - sha256: 58714393ded142bacf188d7e8977eef98f4110c4c87ac94595f750df5664c2c6
+  - Serve para: 5.5 ICMP
+- **rfc791.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc791.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 95 KB (94892 bytes)
+  - sha256: 6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265
+  - Serve para: 5.5 IPv4
+- **rfc9293.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc9293.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 264 KB (263696 bytes)
+  - sha256: 6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9
+  - Serve para: 5.5 TCP
+- **rfc5321.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc5321.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 226 KB (225929 bytes)
+  - sha256: 7d560eddff1b213c17d4e1e5f95005728b2f05bc2b3947f0fcc91717c6707634
+  - Serve para: 5.5 SMTP
+- **rfc1939.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc1939.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 47 KB (47018 bytes)
+  - sha256: 1c02e8a3208e33416807597629dfab693354359563d4ae1a9b242374e05886c9
+  - Serve para: 5.5 POP3
+- **rfc768.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc768.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 6 KB (5896 bytes)
+  - sha256: 7dc8880e1ecef9c3f9da0db4b876a16e96bfa4f0953cc9d977d414f8f680c2f0
+  - Serve para: 5.5 UDP
+- **rfc3022.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc3022.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 38 KB (37675 bytes)
+  - sha256: c57fe60c46eff630d4d82eece5bf624ba3ac80f16711e7acdb44a28e01331d86
+  - Serve para: 5.5 NAT tradicional
+- **cnp3-bonaventure-computer-networking.pdf**
+  - URL: https://oer.uclouvain.be/jspui/bitstream/20.500.12279/37/1/cnp3bis.pdf
+  - Licenca/condicao: CC BY (Bonaventure/UCLouvain; ver pagina OER)
+  - Data: 2026-12-15 | Tamanho: 10.4 MB (10420747 bytes)
+  - sha256: 99049d8069000c18af5b08411b6fda04f5e9df88a20b2bcf5961ecf4bed841d9
+  - Serve para: 5.1/5.4/5.5/5.6 camadas, TCP/IP, Ethernet, WiFi (%%EOF fora dos ultimos 2KB, pdftotext abriu ok)
+
+## Pago ou bloqueado (nao baixado)
+
+- EIA/TIA 568 e ABNT NBR 14565 (cabeamento estruturado): normas pagas. ABNT: https://www.abntcatalogo.com.br/ ; TIA: https://tiaonline.org/
+- IEEE 802.3 (Ethernet) e 802.11 (Wi-Fi): GET Program publica gratis com atraso, https://ieeexplore.ieee.org/browse/standards/get-program/page (cadastro); nao baixado
+
+## Tentado e nao obtido / lacunas
+
+- LDAP/Samba/Active Directory/IIS: documentacao oficial online (https://www.samba.org/samba/docs/ , https://learn.microsoft.com/windows-server/); nao baixada

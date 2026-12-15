@@ -1,0 +1,29 @@
+{
+  "id": "fundatec",
+  "nome": "Fundatec",
+  "estilo": "material/estilo-fundatec/ESTILO.md",
+  "provas": "material/estilo-fundatec/manifest.tsv",
+  "baseEstilo": "545 questões de TI de 20 provas Fundatec (PGE/RS 2021 + 19 baixadas), 2021 a 2026; análise de 15/12/2026. Só 2 provas têm gabarito (BRDE 2025).",
+  "nAlternativasPadrao": 5,
+  "nAlternativasObservado": { "2021 a 2025": "5 (499 de 500 questões baixadas; 1 exceção provável de parser)", "2026": "4 (45 de 45 questões de TI em CRA-RS, IPAM Caxias do Sul e Prefeitura de Novo Hamburgo)" },
+  "aviso2026": "As provas Fundatec de 2026 baixadas vieram com 4 alternativas (A a D). O edital de cada concurso manda; no PGE/RS 2021 eram 5. Conferir no edital novo antes de gerar o caderno.",
+  "rotuloCaderno": "Exercícios no estilo da banca (Fundatec)",
+  "formatosAlvo": {
+    "direta": { "proporcao": 0.587, "fonteQuestao": "BRDE 2025, C.08, Q29 (product backlog; ESTILO.md seção 8, exemplo 1)" },
+    "situacao": { "proporcao": 0.119, "fonteQuestao": "BRDE 2025, C.10, Q56 (Nested Loops Join; exemplo 9)" },
+    "assertivas": { "proporcao": 0.116, "fonteQuestao": "IF-RS 2022, Q21 (componentes da CPU, assertivas I a III; exemplo 4)" },
+    "codigo": { "proporcao": 0.081, "fonteQuestao": "PGE/RS 2021, Q37 (Python 3.7, json.loads; exemplo 12)" },
+    "lacuna": { "proporcao": 0.042, "fonteQuestao": "IF-RS 2022, Q24 (Hyper-V; exemplo 14)" },
+    "vf": { "proporcao": 0.040, "fonteQuestao": "BRDE 2025, C.08, Q30 (tipos de testes, F – V – V; exemplo 6)" },
+    "associacao": { "proporcao": 0.015, "fonteQuestao": "Macambará 2023, Q38 (camadas TCP/IP; exemplo 7)" }
+  },
+  "formatosAlvoNota": "Proporções de ESTILO.md seção 4 (n = 545; heurística por regex, ordem de grandeza). A PGE 2021 foi mais 'mão na massa': 8 de 26 questões de TI com código/comando (31%).",
+  "formatoNovo": { "partes": "Enunciado dividido em (1ª parte), (2ª parte), (3ª parte); alternativas 'Apenas a 1ª e a 3ª partes'. 7 questões, todas de 2025/2026 (ex.: BRDE 2025 C.08 Q46).", "proporcao": null },
+  "negacaoAlvo": { "proporcao": 0.084, "fonteQuestao": "CREMERS 2024, Q39 ('NÃO', em caixa alta; exemplo 2); sobreposta aos formatos acima" },
+  "comandos": {
+    "lacuna": "Assinale a alternativa que preenche corretamente a lacuna do trecho acima.",
+    "assertivas": "Quais estão corretas?"
+  },
+  "proibido": ["todas as anteriores", "nenhuma das anteriores"],
+  "limites": { "corretaMaisLonga": 0.30, "letraMax": { "5": 0.30, "4": 0.35 } }
+}

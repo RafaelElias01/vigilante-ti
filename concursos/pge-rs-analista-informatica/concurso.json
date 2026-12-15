@@ -1,0 +1,42 @@
+{
+  "id": "pge-rs-analista-informatica",
+  "orgao": "Procuradoria-Geral do Estado do RS (PGE/RS)",
+  "cargo": "Analista de Informática (Tecnologia da Informação)",
+  "banca": "fundatec",
+  "situacao": "aguardando-edital",
+  "edital": {
+    "referencia": "01/2021 (7º concurso, serviços auxiliares)",
+    "referenciaArquivo": "edital/edital-01-2021-servidores.pdf",
+    "novo": "NÃO publicado em 15/12/2026 (8º concurso; previsão dezembro de 2026; Resolução nº 316, de 17/09/2026; banca Fundatec com contrato por formalizar)"
+  },
+  "programa": "programa-2021.json",
+  "programaNota": "O programa de 2021 serve de referência; NÃO vale para a prova nova.",
+  "nAlternativas": 5,
+  "nAlternativasNota": "Edital 01/2021, item 4.10.2: 5 alternativas (A a E). 2026: 4 em provas recentes (as 3 provas Fundatec de 2026 baixadas vieram com 4 em todas as questões); confirmar no edital novo.",
+  "aceitaTecnologo": "conferir no edital novo",
+  "requisitoBase": "Curso Superior, com habilitação na área de processamento eletrônico de dados ou equivalente (edital 01/2021)",
+  "vagas2021": 10,
+  "vencimento2021": "R$ 7.652,74 (ref. 09/2021)",
+  "materias": [
+    { "nome": "Língua Portuguesa", "questoes": 16, "modulos": ["portugues"] },
+    { "nome": "Noções de Direito e Legislação", "questoes": 8, "modulos": [] },
+    { "nome": "Conhecimentos Específicos", "questoes": 26, "modulos": ["governanca-gestao-ti"] }
+  ],
+  "materiasNota": "Nº de questões lido do quadro do item 4.2 do edital 01/2021 (o texto extraído da tabela desalinha: conferir na imagem da página) e conferido contra a prova de 2021 (50 objetivas: Português 1 a 16, Direito 17 a 24, TI 25 a 50). Prova discursiva além da objetiva.",
+  "minimos": "50% em cada matéria e 60% do total na objetiva; 60% na discursiva (edital 2021)",
+  "versoes": { "ITIL": "v3", "COBIT": "4.1", "PMBOK": "5", "CMMI-DEV": "1.3 ou superior", "PostgreSQL": "9", "Python": "3.7", "Java": "JDK 7 ou superior", "PHP": "5 ou superior" },
+  "trilha": [
+    { "n": 1, "modulo": "portugues", "estado": "pronto" },
+    { "n": 2, "modulo": "governanca-gestao-ti", "estado": "pronto" },
+    { "n": 8, "modulo": "bancos-de-dados", "estado": "planejado" }
+  ],
+  "provasReferencia": ["fundatec:2021_pge-rs_analista-informatica"],
+  "vigia": {
+    "ativo": true,
+    "pagina": "https://www.pge.rs.gov.br/concurso-publicos",
+    "consultas": ["PGE RS concurso edital servidores", "PGE RS edital publicado Fundatec analista tecnologia da informação"],
+    "filtroTitulo": "PGE"
+  },
+  "conferidoEm": "2026-12-15",
+  "fonte": "edital/edital-01-2021-servidores.pdf"
+}

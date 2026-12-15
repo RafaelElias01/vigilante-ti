@@ -1,0 +1,196 @@
+# Fontes: 4 Seguranca da Informacao
+
+Coletado em 2026-12-15. Programa: ../../concursos/pge-rs-analista-informatica/edital/programa-especificos-analista-informatica-2021.txt. Arquivos .txt ao lado dos PDFs foram extraidos com pdftotext -layout -enc UTF-8.
+
+## Baixados (30)
+
+- **cartilha-seguranca-internet.pdf**
+  - URL: https://cartilha.cert.br/livro/cartilha-seguranca-internet.pdf
+  - Licenca/condicao: CERT.br/NIC.br CC BY-NC-ND 4.0 (conferir rodape)
+  - Data: 2026-12-15 | Tamanho: 12.6 MB (12607309 bytes)
+  - sha256: 49ff9c787b8d81b5c512fd1b81ed84fd7c69ce5b67855fefafb677555b757cab
+  - Serve para: 4.2/4.3 golpes, ataques, malware, criptografia
+- **owasp-asvs-5.0.0-en.pdf**
+  - URL: https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/OWASP_Application_Security_Verification_Standard_5.0.0_en.pdf
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 514 KB (514062 bytes)
+  - sha256: a2fa1bbe38f12cac86d3a0f0023327e9772201f65a7f741f282f5e785d268fc5
+  - Serve para: 4 / 3 seguranca em aplicacoes
+- **rfc8446.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc8446.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 338 KB (337736 bytes)
+  - sha256: 47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd
+  - Serve para: 5.8 TLS 1.3
+- **rfc4253.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc4253.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 68 KB (68263 bytes)
+  - sha256: b471173305154f6c66facffcf7a4a25fc5c32765cb30542120be6c20a88f1ed3
+  - Serve para: 5.5/5.8 SSH transporte
+- **rfc5280.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc5280.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 353 KB (352580 bytes)
+  - sha256: a2f2628c0a83b873fc4786abd921f9b2c02395954b655d190bf16b831633345d
+  - Serve para: 4.2 X.509 PKI
+- **nist-sp800-61r2-incidentes.pdf**
+  - URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf
+  - Licenca/condicao: Dominio publico (US Gov, NIST)
+  - Data: 2026-12-15 | Tamanho: 1.7 MB (1744473 bytes)
+  - sha256: b1c5ead0632dcfb979c59d8c462b094ad2465ddaf62d5c246289d6d9b4419df1
+  - Serve para: 4.1 gestao de incidentes (pagina: https://csrc.nist.gov/pubs/sp/800/61/r2/final)
+- **nist-sp800-41r1-firewall.pdf**
+  - URL: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf
+  - Licenca/condicao: Dominio publico (US Gov, NIST)
+  - Data: 2026-12-15 | Tamanho: 340 KB (339557 bytes)
+  - sha256: 06642409a8f0dcc9de8725f2d76d6feedea2d4d1faa860c2ee18488863dd1f4f
+  - Serve para: 5.8 firewall, DMZ (pagina: https://csrc.nist.gov/pubs/sp/800/41/r1/final)
+- **nist-sp800-77r1-ipsec-vpn.pdf**
+  - URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf
+  - Licenca/condicao: Dominio publico (US Gov, NIST)
+  - Data: 2026-12-15 | Tamanho: 3.1 MB (3106924 bytes)
+  - sha256: bc2a36dcccf96476d4e0d09468901726c930f2554115c440988bae746074bd70
+  - Serve para: 5.8 VPN (pagina: https://csrc.nist.gov/pubs/sp/800/77/r1/final)
+- **nist-sp800-57-pt1r5-chaves.pdf**
+  - URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf
+  - Licenca/condicao: Dominio publico (US Gov, NIST)
+  - Data: 2026-12-15 | Tamanho: 1.7 MB (1688080 bytes)
+  - sha256: cc32391022c1382ac7c91490f6bcc8838e0f889925270da23ef4e800e2ecb7ad
+  - Serve para: 4.2 gerenciamento de chaves (pagina: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final)
+- **nist-sp800-83r1-malware.pdf**
+  - URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-83r1.pdf
+  - Licenca/condicao: Dominio publico (US Gov, NIST)
+  - Data: 2026-12-15 | Tamanho: 615 KB (614848 bytes)
+  - sha256: c9fbc3e92aab163e9140a72c3598ca62161a64821e3201e528b7a72f0d9285c1
+  - Serve para: 4.3 malware (pagina: https://csrc.nist.gov/pubs/sp/800/83/r1/final)
+- **nist-sp800-52r2-tls.pdf**
+  - URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf
+  - Licenca/condicao: Dominio publico (US Gov, NIST)
+  - Data: 2026-12-15 | Tamanho: 815 KB (814862 bytes)
+  - sha256: f9a4dbb9cc6ac6778bb9f4e6be9272c2f14d113f3ad241a295684ac6bd71f257
+  - Serve para: 5.8 TLS (pagina: https://csrc.nist.gov/pubs/sp/800/52/r2/final)
+- **lgpd-lei-13709.html**
+  - URL: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+  - Licenca/condicao: Texto legal, dominio publico (Planalto)
+  - Data: 2026-12-15 | Tamanho: 310 KB (310252 bytes)
+  - sha256: 6258128019e52023afab0fa6655557af6d3df1aa10ef9c15018be912e336d6ff
+  - Serve para: 4/LGPD
+- **lei-14063-assinaturas-eletronicas.html**
+  - URL: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14063.htm
+  - Licenca/condicao: Texto legal, dominio publico (Planalto)
+  - Data: 2026-12-15 | Tamanho: 25 KB (25084 bytes)
+  - sha256: 7882cf0ec9b2c32617351dce67994b1111ca805226bb24b99994a39c65889fae
+  - Serve para: 4.2-assinatura
+- **mp-2200-2-icp-brasil.html**
+  - URL: https://www.planalto.gov.br/ccivil_03/mpv/antigas_2001/2200-2.htm
+  - Licenca/condicao: Texto legal, dominio publico (Planalto)
+  - Data: 2026-12-15 | Tamanho: 23 KB (22917 bytes)
+  - sha256: c107a2836372d88b4cf5e1faeb23d418288c1046bb094ec0249d9f862e2c465d
+  - Serve para: 4.2-ICP-Brasil
+- **lei-12527-lai.html**
+  - URL: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm
+  - Licenca/condicao: Texto legal, dominio publico (Planalto)
+  - Data: 2026-12-15 | Tamanho: 109 KB (109489 bytes)
+  - sha256: aa113b1d19fc7c35c98be3343b25a4c6ea0986ae2b26902fabc3a44d75e13262
+  - Serve para: LAI
+- **owasp-top10-2017-en.pdf**
+  - URL: https://github.com/OWASP/Top10/raw/master/2017/OWASP%20Top%2010-2017%20(en).pdf
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 1.8 MB (1787737 bytes)
+  - sha256: 05e7709f31dd73ff49465ebb6a675281851cfe946e4c9720b0f2eb7f1b915c61
+  - Serve para: 4/3 vulnerabilidades web (edicao 2017; edicao 2021 abaixo em HTML)
+- **iti-doc-icp-01-compilada-res192.html**
+  - URL: https://repositorio.iti.gov.br/resolucoes/Resolucao192_DOC-ICP-01_compilada.htm
+  - Licenca/condicao: Documento oficial ITI
+  - Data: 2026-12-15 | Tamanho: 3.3 MB (3344182 bytes)
+  - sha256: 231ad4d5dd5786a8f3f2300bc2ac2449befca98dc2fabea4895b21fcb5dba73d
+  - Serve para: 4.2 ICP-Brasil: DPC da AC Raiz (DOC-ICP-01)
+- **iti-doc-icp-05-compilada-res177.html**
+  - URL: https://repositorio.iti.gov.br/resolucoes/Resolucao177_DOC-ICP-05_compilada.htm
+  - Licenca/condicao: Documento oficial ITI
+  - Data: 2026-12-15 | Tamanho: 3.1 MB (3129599 bytes)
+  - sha256: 49581df1921f9dba515d682fe11dcbfe7ed7d319988bce355e6ec924b0e61e38
+  - Serve para: 4.2 ICP-Brasil: requisitos minimos DPC (DOC-ICP-05)
+- **owasp-top10-2021-A00_2021_Introduction.html**
+  - URL: https://owasp.org/Top10/2021/A00_2021_Introduction/
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 47 KB (46638 bytes)
+  - sha256: 3dfe42aa322f0872aac421144b0edb6f96cc1b43f95101cbe327f41059331060
+  - Serve para: 4 OWASP Top 10 2021
+- **owasp-top10-2021-A01_2021-Broken_Access_Control.html**
+  - URL: https://owasp.org/Top10/2021/A01_2021-Broken_Access_Control/
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 37 KB (37030 bytes)
+  - sha256: 47aa0fef2d8a1ebe6e45c16ba3430d9e0465457f34475743a82e84739e37afa7
+  - Serve para: 4 OWASP Top 10 2021
+- **owasp-top10-2021-A02_2021-Cryptographic_Failures.html**
+  - URL: https://owasp.org/Top10/2021/A02_2021-Cryptographic_Failures/
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 39 KB (39096 bytes)
+  - sha256: 4f3d2e70555f21ad33eb5f6eaa7ab76a668c19df278c645e5043bb53a400a540
+  - Serve para: 4 OWASP Top 10 2021
+- **owasp-top10-2021-A03_2021-Injection.html**
+  - URL: https://owasp.org/Top10/2021/A03_2021-Injection/
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 38 KB (37555 bytes)
+  - sha256: 82eedcd56b9e31f797d508fafb20641bba7af1fced79b52af883226ae49350e9
+  - Serve para: 4 OWASP Top 10 2021
+- **owasp-top10-2021-A04_2021-Insecure_Design.html**
+  - URL: https://owasp.org/Top10/2021/A04_2021-Insecure_Design/
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 41 KB (40512 bytes)
+  - sha256: 4311f2025aee78c56ceff4c4868f00483afdf360bc5f9ff0a6a3f79576127ee3
+  - Serve para: 4 OWASP Top 10 2021
+- **owasp-top10-2021-A05_2021-Security_Misconfiguration.html**
+  - URL: https://owasp.org/Top10/2021/A05_2021-Security_Misconfiguration/
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 36 KB (35512 bytes)
+  - sha256: 6943e6cc677e4194ede1267b3c14e8ff193cff5911bec6594390f5d84f584434
+  - Serve para: 4 OWASP Top 10 2021
+- **owasp-top10-2021-A06_2021-Vulnerable_and_Outdated_Components.html**
+  - URL: https://owasp.org/Top10/2021/A06_2021-Vulnerable_and_Outdated_Components/
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 34 KB (33935 bytes)
+  - sha256: 78ff770e5f73b539ce46f32486936a9100cad67487d85d5ebfd118ae2df1f8d1
+  - Serve para: 4 OWASP Top 10 2021
+- **owasp-top10-2021-A07_2021-Identification_and_Authentication_Failures.html**
+  - URL: https://owasp.org/Top10/2021/A07_2021-Identification_and_Authentication_Failures/
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 36 KB (36365 bytes)
+  - sha256: 57aabdbf92ad7e29828a323cec5508067cb9f40c0f70da702da99523724da8b4
+  - Serve para: 4 OWASP Top 10 2021
+- **owasp-top10-2021-A08_2021-Software_and_Data_Integrity_Failures.html**
+  - URL: https://owasp.org/Top10/2021/A08_2021-Software_and_Data_Integrity_Failures/
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 34 KB (34269 bytes)
+  - sha256: a93f1c1572f41faa1e7a5417483a833ff5885cc823d67f84aac4df48af14e1f7
+  - Serve para: 4 OWASP Top 10 2021
+- **owasp-top10-2021-A09_2021-Security_Logging_and_Monitoring_Failures.html**
+  - URL: https://owasp.org/Top10/2021/A09_2021-Security_Logging_and_Monitoring_Failures/
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 35 KB (34707 bytes)
+  - sha256: 150bab420e6e131c9c0404fc07c721f684078f3e67ed9ea2ac66b71632112728
+  - Serve para: 4 OWASP Top 10 2021
+- **owasp-top10-2021-A10-SSRF.html**
+  - URL: https://owasp.org/Top10/2021/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/
+  - Licenca/condicao: CC BY-SA 4.0 (OWASP)
+  - Data: 2026-12-15 | Tamanho: 34 KB (34395 bytes)
+  - sha256: b1a778b2e1457960757892106be1b1dc41c8d03b84a6869161a9fc5af10b2a9b
+  - Serve para: 4 OWASP Top 10 2021
+- **nist-sp800-30r1-risco.pdf**
+  - URL: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf
+  - Licenca/condicao: Dominio publico (US Gov, NIST)
+  - Data: 2026-12-15 | Tamanho: 827 KB (826897 bytes)
+  - sha256: f214087f0bdb35932a28c16eb93932a33c67a6edfb5e6f1638866bd201c98e04
+  - Serve para: 4.1 riscos (pagina: https://csrc.nist.gov/pubs/sp/800/30/r1/final)
+
+## Pago ou bloqueado (nao baixado)
+
+- ABNT NBR ISO/IEC 27001, 27002, 27005, 27011, 22301: https://www.abntcatalogo.com.br/ (pagas); ISO: https://www.iso.org/isoiec-27001-information-security.html
+
+## Tentado e nao obtido / lacunas
+
+- NIST SP 800-53 r5, SP 800-63-3 e SP 800-34 r1: paginas em csrc.nist.gov nao expuseram link direto de PDF ao curl (503 intermitente / conteudo dinamico); nao baixados. Paginas: https://csrc.nist.gov/pubs/sp/800/53/r5/final , https://csrc.nist.gov/pubs/sp/800/63/3/final , https://csrc.nist.gov/pubs/sp/800/34/r1/final
+- GSI/PR Normas Complementares (NC05, NC08, NC12, NC17, NC18, NC21, IN01): links vindos de busca em gov.br/gsi/pt-br/ssic/legislacao/ davam 404; nao baixados
+- OWASP Top 10 2025 (nova edicao): https://owasp.org/Top10/ (baixada a edicao 2021)

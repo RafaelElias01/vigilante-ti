@@ -1,0 +1,66 @@
+<h2>ITIL v3</h2>
+
+<p>ITIL (Information Technology Infrastructure Library) é um conjunto de boas práticas de <strong>gerenciamento de serviços de TI</strong>. O edital cita a <strong>versão 3</strong>, organizada em um <strong>ciclo de vida de 5 estágios</strong>, cada um descrito em um livro.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Versões:</strong> a ITIL v3 (2007, atualizada em 2011) foi substituída pela ITIL 4 (fevereiro de 2019), que trabalha com Sistema de Valor de Serviço e cadeia de valor de serviço. Para esta prova, valem os conceitos da v3.</li>
+</ul>
+</div>
+
+<h3>Ciclo de vida e processos de cada estágio</h3>
+<table>
+<thead><tr><th>Estágio</th><th>Objetivo</th><th>Processos principais</th></tr></thead>
+<tbody>
+<tr><td>Estratégia de Serviço</td><td>Definir a perspectiva, a posição, os planos e os padrões do provedor</td><td>Estratégia, portfólio de serviços, financeiro, demanda, relacionamento com o negócio</td></tr>
+<tr><td>Desenho de Serviço</td><td>Projetar os serviços, práticas, processos e políticas que realizam a estratégia</td><td>Catálogo de serviços, nível de serviço, disponibilidade, capacidade, continuidade, segurança da informação, fornecedores</td></tr>
+<tr><td>Transição de Serviço</td><td>Garantir que serviços novos, modificados ou retirados atendam às expectativas do negócio</td><td>Mudança, configuração e ativo, liberação e implantação, validação e teste, avaliação, conhecimento</td></tr>
+<tr><td>Operação de Serviço</td><td>Entregar e gerenciar os serviços nos níveis acordados</td><td>Evento, incidente, requisição, acesso, problema</td></tr>
+<tr><td>Melhoria Contínua de Serviço</td><td>Identificar e implementar melhorias, alinhando os serviços às necessidades do negócio</td><td>Processo de melhoria em 7 passos</td></tr>
+</tbody>
+</table>
+
+<h3>Conceitos básicos</h3>
+<ul>
+<li><strong>Serviço:</strong> meio de entregar valor ao cliente, sem que ele assuma custos e riscos específicos. Valor = <strong>utilidade</strong> (o que faz) + <strong>garantia</strong> (como funciona: disponibilidade, capacidade, continuidade, segurança).</li>
+<li><strong>SLA</strong> (acordo de nível de serviço): entre o provedor e o cliente. <strong>OLA</strong>: acordo interno entre áreas do provedor. <strong>Contrato de apoio (UC)</strong>: com fornecedor externo.</li>
+<li><strong>CMDB:</strong> base de dados com os itens de configuração (ICs) e seus relacionamentos; faz parte do Sistema de Gerenciamento de Configuração.</li>
+<li><strong>Função x processo:</strong> processo é um conjunto de atividades com entrada e saída; função é uma equipe ou grupo de pessoas, com as ferramentas que usa, que executa processos ou atividades. Service Desk, Gerenciamento Técnico, Operações de TI e Gerenciamento de Aplicativos são <strong>funções</strong> da Operação de Serviço.</li>
+</ul>
+
+<h3>Operação de Serviço: o que a banca mais cobra</h3>
+<table>
+<thead><tr><th>Item</th><th>Definição</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Incidente</td><td>Interrupção não planejada ou redução da qualidade de um serviço. Meta: restaurar o serviço o mais rápido possível</td><td>O e-mail parou de funcionar</td></tr>
+<tr><td>Problema</td><td>Causa raiz de um ou mais incidentes. Meta: achar e remover a causa, prevenir recorrência</td><td>Falha recorrente do servidor de e-mail</td></tr>
+<tr><td>Requisição de serviço</td><td>Pedido de usuário por informação, conselho, acesso ou serviço padrão (tratada no Cumprimento de Requisição)</td><td>Pedir instalação de software homologado</td></tr>
+<tr><td>Mudança</td><td>Adição, modificação ou remoção de algo que possa afetar serviços (tratada no Gerenciamento de Mudança)</td><td>Atualizar versão do banco de dados</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Solução de contorno (workaround):</strong> restaura o serviço sem eliminar a causa. <strong>Erro conhecido:</strong> problema com causa raiz identificada e solução de contorno, registrado no <strong>KEDB</strong>.</li>
+<li><strong>Evento:</strong> mudança de estado relevante para a gestão de um serviço de TI ou de outro item de configuração; o termo também designa o alerta ou a notificação. Eventos muitas vezes, mas não sempre, levam ao registro de incidentes.</li>
+<li><strong>Service Desk:</strong> ponto único de contato entre usuários e a TI. Tipos: local, centralizado, virtual e "follow-the-sun".</li>
+<li><strong>Mudança:</strong> tipos normal, padrão (pré-autorizada, baixo risco) e emergencial. <strong>RFC</strong> é a requisição de mudança; o <strong>CAB</strong> apoia a avaliação, a priorização, a autorização e o agendamento das mudanças; o <strong>ECAB</strong>, subgrupo do CAB, decide sobre as mudanças emergenciais, que seguem procedimento específico do Gerenciamento de Mudança.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> o incidente é tratado para restaurar o serviço; o problema é tratado para eliminar a causa.</li>
+<li>Erro comum: achar que resolver o incidente com solução de contorno encerra o problema. A causa raiz continua até ser corrigida.</li>
+<li><strong>Fato:</strong> pedir informação sobre um software novo ou solicitar instalação padrão é requisição, tratada no Cumprimento de Requisição.</li>
+<li>Erro comum: tratar o Service Desk como processo. Ele é uma função.</li>
+<li><strong>Fato:</strong> o Gerenciamento de Mudança está na Transição de Serviço; o de Incidente e o de Problema, na Operação de Serviço.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>5 estágios: Estratégia, Desenho, Transição, Operação, Melhoria Contínua.</li>
+<li>Valor = utilidade + garantia.</li>
+<li>Incidente restaura; problema elimina a causa; requisição atende pedido padrão; mudança altera o ambiente com controle.</li>
+<li>Service Desk é função e ponto único de contato.</li>
+<li>CMDB guarda ICs; KEDB guarda erros conhecidos.</li>
+</ul>
+</div>
