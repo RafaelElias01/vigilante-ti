@@ -1,0 +1,172 @@
+<h2>UML: sequência, atividades, estados e outros diagramas</h2>
+
+<p>Os diagramas comportamentais mostram o sistema <strong>em ação</strong>: quem troca mensagens, em que ordem os passos ocorrem e como um objeto muda de estado.</p>
+
+<h3>Diagrama de sequência</h3>
+<p>Mostra mensagens entre objetos <strong>ao longo do tempo</strong>, de cima para baixo.</p>
+<ul>
+<li><strong>Linha de vida</strong>: caixa <code>nome:Classe</code> e linha tracejada vertical.</li>
+<li><strong>Ativação</strong> (especificação de execução): retângulo fino; o objeto está executando.</li>
+<li><strong>Destruição</strong>: um <strong>X</strong> no fim da linha de vida.</li>
+</ul>
+<svg viewBox="0 0 620 305" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Diagrama de sequência com linhas de vida :Portal, :Protocolos, :Banco e :Comprovante. :Portal chama abrir(pedido) em :Protocolos (síncrona, ponta cheia). :Protocolos chama salvar(p) em :Banco (síncrona) e recebe ok (retorno tracejado). Fragmento alt: em [pago], :Protocolos cria :Comprovante («create», tracejada, até a caixa); em [senão], envia registrarPendencia() a :Banco (assíncrona, ponta aberta). Por fim, :Protocolos devolve número a :Portal (retorno tracejado).</title>
+<defs>
+<marker id="b6cheia" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#17202a"/></marker>
+<marker id="b6aberta" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#17202a" stroke-width="1.5"/></marker>
+</defs>
+<g fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"><rect x="15" y="20" width="110" height="28"/><rect x="175" y="20" width="110" height="28"/><rect x="335" y="20" width="110" height="28"/><rect x="485" y="172" width="110" height="28"/></g>
+<g font-size="13" fill="#0b4f8f" text-anchor="middle"><text x="70" y="39">:Portal</text><text x="230" y="39">:Protocolos</text><text x="390" y="39">:Banco</text><text x="540" y="191">:Comprovante</text></g>
+<g stroke="#4a5868" stroke-dasharray="4,4"><line x1="70" y1="48" x2="70" y2="300"/><line x1="230" y1="48" x2="230" y2="300"/><line x1="390" y1="48" x2="390" y2="300"/><line x1="540" y1="200" x2="540" y2="300"/></g>
+<g fill="#ffffff" stroke="#17202a"><rect x="65" y="82" width="10" height="210"/><rect x="225" y="90" width="10" height="195"/><rect x="385" y="120" width="10" height="25"/></g>
+<rect x="150" y="160" width="458" height="102" fill="none" stroke="#6a3d9a" stroke-width="1.5"/>
+<polygon points="150,160 190,160 190,170 182,178 150,178" fill="#efe6f6" stroke="#6a3d9a"/>
+<line x1="150" y1="222" x2="608" y2="222" stroke="#6a3d9a" stroke-dasharray="6,4"/>
+<g font-size="12" fill="#6a3d9a"><text x="156" y="174">alt</text><text x="156" y="198">[pago]</text><text x="156" y="242">[senão]</text></g>
+<g stroke="#17202a" stroke-width="1.5" fill="none">
+<line x1="75" y1="90" x2="225" y2="90" marker-end="url(#b6cheia)"/>
+<line x1="235" y1="120" x2="385" y2="120" marker-end="url(#b6cheia)"/>
+<line x1="385" y1="145" x2="235" y2="145" stroke-dasharray="6,4" marker-end="url(#b6aberta)"/>
+<line x1="235" y1="186" x2="485" y2="186" stroke-dasharray="6,4" marker-end="url(#b6aberta)"/>
+<line x1="235" y1="248" x2="385" y2="248" marker-end="url(#b6aberta)"/>
+<line x1="225" y1="285" x2="75" y2="285" stroke-dasharray="6,4" marker-end="url(#b6aberta)"/>
+</g>
+<g font-size="12" fill="#17202a" text-anchor="middle"><text x="150" y="84">abrir(pedido)</text><text x="310" y="114">salvar(p)</text><text x="310" y="139">ok</text><text x="330" y="180">«create»</text><text x="312" y="242">registrarPendencia()</text><text x="150" y="279">número</text></g>
+</svg>
+<p><strong>Síncrona</strong>: linha cheia e ponta <strong>cheia</strong>; quem chama espera. <strong>Assíncrona</strong>: linha cheia e ponta <strong>aberta</strong>; quem chama segue. <strong>Retorno</strong> e <strong>criação</strong>: linha <strong>tracejada</strong> com ponta aberta (a criação chega na caixa do novo objeto).</p>
+<p><strong>Fragmentos combinados</strong> são molduras com um operador no canto:</p>
+<table>
+<thead><tr><th>Operador</th><th>Equivale a</th><th>Detalhe</th></tr></thead>
+<tbody>
+<tr><td>alt</td><td>if / else</td><td>vários operandos com guarda; roda um</td></tr>
+<tr><td>opt</td><td>if sem else</td><td>um operando; roda ou não</td></tr>
+<tr><td>loop</td><td>repetição</td><td>repete o trecho</td></tr>
+<tr><td>par</td><td>paralelo</td><td>operandos rodam ao mesmo tempo</td></tr>
+<tr><td>break</td><td>sair</td><td>roda o operando e abandona o resto</td></tr>
+<tr><td>ref</td><td>uso de interação</td><td>aponta uma interação desenhada à parte</td></tr>
+</tbody>
+</table>
+<p>O <strong>diagrama de comunicação</strong> (na UML 1.x, "de colaboração") mostra as mesmas mensagens com foco nas <strong>ligações entre objetos</strong>; a ordem vem de <strong>números</strong> (1, 1.1, 2...).</p>
+
+<h3>Diagrama de atividades</h3>
+<p>Fluxograma com paralelismo. As <strong>partições</strong> (raias) mostram quem faz cada ação.</p>
+<svg viewBox="0 0 620 470" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Diagrama de atividades com duas partições, Cidadão e Prefeitura. Nó inicial, nó de fusão, ação Enviar pedido (Cidadão), ação Conferir documentos (Prefeitura) e nó de decisão. Com a guarda [incompleto], o fluxo vai para Corrigir pedido (Cidadão) e volta ao nó de fusão antes de Enviar pedido. Com a guarda [completo], uma barra de bifurcação abre dois fluxos paralelos, Emitir parecer e Calcular taxa, que se encontram numa barra de junção; depois vem Publicar decisão e o nó final de atividade. Legenda dos símbolos: início, final de atividade, final de fluxo, decisão/fusão, bifurcação/junção.</title>
+<defs><marker id="b6seta" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17202a"/></marker></defs>
+<rect x="10" y="10" width="300" height="370" fill="#ffffff" stroke="#4a5868"/><rect x="310" y="10" width="300" height="370" fill="#ffffff" stroke="#4a5868"/>
+<rect x="10" y="10" width="300" height="26" fill="#0b4f8f"/><rect x="310" y="10" width="300" height="26" fill="#2e7d32"/>
+<g font-size="14" fill="#ffffff" text-anchor="middle"><text x="160" y="28">Cidadão</text><text x="460" y="28">Prefeitura</text></g>
+<circle cx="155" cy="46" r="8" fill="#17202a"/>
+<g fill="#ffffff" stroke="#17202a" stroke-width="1.5"><polygon points="155,72 169,86 155,100 141,86"/><polygon points="460,171 474,185 460,199 446,185"/></g>
+<g fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"><rect x="95" y="115" width="120" height="30" rx="12"/><rect x="95" y="170" width="120" height="30" rx="12"/></g>
+<g fill="#e4f4ea" stroke="#2e7d32" stroke-width="1.5"><rect x="385" y="115" width="150" height="30" rx="12"/><rect x="330" y="250" width="130" height="30" rx="12"/><rect x="470" y="250" width="110" height="30" rx="12"/><rect x="385" y="318" width="150" height="28" rx="12"/></g>
+<g font-size="13" fill="#17202a" text-anchor="middle"><text x="155" y="135">Enviar pedido</text><text x="155" y="190">Corrigir pedido</text><text x="460" y="135">Conferir documentos</text><text x="395" y="270">Emitir parecer</text><text x="525" y="270">Calcular taxa</text><text x="460" y="337">Publicar decisão</text></g>
+<g fill="#17202a"><rect x="360" y="222" width="200" height="6"/><rect x="360" y="300" width="200" height="6"/><circle cx="460" cy="368" r="6"/></g>
+<circle cx="460" cy="368" r="10" fill="none" stroke="#17202a" stroke-width="2"/>
+<g stroke="#17202a" stroke-width="1.5" fill="none" marker-end="url(#b6seta)">
+<line x1="155" y1="54" x2="155" y2="71"/><line x1="155" y1="100" x2="155" y2="114"/><line x1="215" y1="130" x2="384" y2="130"/><line x1="460" y1="145" x2="460" y2="170"/>
+<line x1="446" y1="185" x2="216" y2="185"/><polyline points="95,185 45,185 45,86 140,86"/><line x1="460" y1="199" x2="460" y2="221"/>
+<line x1="395" y1="228" x2="395" y2="249"/><line x1="525" y1="228" x2="525" y2="249"/><line x1="395" y1="280" x2="395" y2="299"/><line x1="525" y1="280" x2="525" y2="299"/>
+<line x1="460" y1="306" x2="460" y2="317"/><line x1="460" y1="346" x2="460" y2="357"/>
+</g>
+<g font-size="12" fill="#b5562b"><text x="440" y="178" text-anchor="end">[incompleto]</text><text x="468" y="216">[completo]</text></g>
+<rect x="10" y="392" width="600" height="70" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<circle cx="32" cy="411" r="7" fill="#17202a"/>
+<circle cx="152" cy="411" r="8" fill="none" stroke="#17202a" stroke-width="2"/><circle cx="152" cy="411" r="4" fill="#17202a"/>
+<circle cx="332" cy="411" r="8" fill="#ffffff" stroke="#17202a" stroke-width="2"/>
+<g stroke="#17202a" stroke-width="2"><line x1="326" y1="405" x2="338" y2="417"/><line x1="338" y1="405" x2="326" y2="417"/></g>
+<polygon points="32,433 41,442 32,451 23,442" fill="#ffffff" stroke="#17202a" stroke-width="1.5"/>
+<rect x="190" y="439" width="26" height="6" fill="#17202a"/>
+<g font-size="12" fill="#17202a"><text x="46" y="416">início</text><text x="166" y="416">final de atividade (tudo para)</text><text x="346" y="416">final de fluxo (só aquele ramo)</text><text x="48" y="447">decisão / fusão</text><text x="224" y="447">bifurcação / junção (fluxos paralelos)</text></g>
+</svg>
+<ul>
+<li><strong>Decisão</strong>: losango, uma entrada e várias saídas com <strong>guardas</strong> [entre colchetes]; só uma saída segue.</li>
+<li><strong>Fusão</strong> (merge): losango que junta caminhos alternativos, <strong>sem esperar</strong> nada.</li>
+<li><strong>Bifurcação</strong> (fork): barra que divide um fluxo em vários <strong>paralelos</strong>.</li>
+<li><strong>Junção</strong> (join): barra que <strong>espera</strong> todos os fluxos que chegam e segue com um só.</li>
+<li><strong>Final de atividade</strong> encerra tudo; <strong>final de fluxo</strong> encerra só o ramo que chegou nele.</li>
+</ul>
+
+<h3>Diagrama de máquina de estados</h3>
+<p>Mostra os <strong>estados</strong> de um objeto e as <strong>transições</strong>. Rótulo: <strong>evento [guarda] / ação</strong>, as três partes opcionais. Dispara se o evento ocorre <strong>e</strong> a guarda é verdadeira; então a ação executa.</p>
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Máquina de estados de um protocolo. Inicial leva a Aberto. Aberto, com analisar [docs ok] / atribuirAnalista(), vai ao estado composto Em análise, que contém Triagem e Parecer (inicial interno; concluir leva de Triagem a Parecer). Em análise: deferir leva a Deferido; indeferir / notificar() leva a Indeferido. Aberto: cancelar leva a Cancelado. Os três terminam em estados finais.</title>
+<defs><marker id="b6est" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17202a"/></marker></defs>
+<g fill="#17202a"><circle cx="20" cy="70" r="8"/><circle cx="85" cy="275" r="6"/><circle cx="320" cy="275" r="6"/><circle cx="450" cy="275" r="6"/></g>
+<g fill="none" stroke="#17202a" stroke-width="2"><circle cx="85" cy="275" r="10"/><circle cx="320" cy="275" r="10"/><circle cx="450" cy="275" r="10"/></g>
+<rect x="40" y="50" width="90" height="40" rx="14" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="250" y="20" width="230" height="130" rx="16" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<line x1="250" y1="44" x2="480" y2="44" stroke="#6a3d9a"/>
+<g fill="#ffffff" stroke="#6a3d9a" stroke-width="1.5"><rect x="295" y="70" width="68" height="34" rx="12"/><rect x="400" y="70" width="72" height="34" rx="12"/></g>
+<circle cx="262" cy="87" r="5" fill="#17202a"/>
+<g fill="#e4f4ea" stroke="#2e7d32" stroke-width="1.5"><rect x="270" y="200" width="100" height="40" rx="14"/></g>
+<g fill="#fdecd9" stroke="#b3261e" stroke-width="1.5"><rect x="400" y="200" width="100" height="40" rx="14"/><rect x="40" y="200" width="90" height="40" rx="14"/></g>
+<g font-size="13" fill="#17202a" text-anchor="middle"><text x="85" y="75">Aberto</text><text x="365" y="37">Em análise</text><text x="329" y="92">Triagem</text><text x="436" y="92">Parecer</text><text x="320" y="225">Deferido</text><text x="450" y="225">Indeferido</text><text x="85" y="225">Cancelado</text></g>
+<g stroke="#17202a" stroke-width="1.5" fill="none" marker-end="url(#b6est)">
+<line x1="28" y1="70" x2="39" y2="70"/><line x1="130" y1="70" x2="249" y2="70"/><line x1="268" y1="87" x2="294" y2="87"/><line x1="363" y1="87" x2="399" y2="87"/>
+<line x1="320" y1="150" x2="320" y2="199"/><line x1="450" y1="150" x2="450" y2="199"/><line x1="85" y1="90" x2="85" y2="199"/>
+<line x1="85" y1="240" x2="85" y2="264"/><line x1="320" y1="240" x2="320" y2="264"/><line x1="450" y1="240" x2="450" y2="264"/>
+</g>
+<g font-size="12" fill="#b5562b"><text x="190" y="62" text-anchor="middle">analisar [docs ok]</text><text x="190" y="86" text-anchor="middle">/ atribuirAnalista()</text><text x="381" y="65" text-anchor="middle">concluir</text><text x="326" y="180">deferir</text><text x="456" y="180">indeferir / notificar()</text><text x="91" y="150">cancelar</text></g>
+</svg>
+<ul>
+<li><strong>Início</strong> (pseudoestado inicial): círculo cheio. <strong>Estado final</strong>: círculo cheio dentro de outro círculo.</li>
+<li><strong>Estado composto</strong>: estado com subestados dentro (Em análise contém Triagem e Parecer).</li>
+<li>Atividades internas: <code>entry</code> (ao entrar), <code>do</code> (enquanto fica) e <code>exit</code> (ao sair).</li>
+</ul>
+<p>Em Python, a transição com guarda:</p>
+<pre><code>class Protocolo:
+    def __init__(self):
+        self.estado = "Aberto"
+        self.docs_ok = False
+        self.log = []
+
+    def analisar(self):
+        # evento analisar [docs_ok] / atribuir()
+        if self.estado == "Aberto" and self.docs_ok:
+            self.log.append("analista atribuído")
+            self.estado = "Em análise"
+
+
+p = Protocolo()
+p.analisar()      # guarda falsa: nada muda
+print(p.estado)
+p.docs_ok = True
+p.analisar()      # guarda verdadeira: transição
+print(p.estado, p.log)</code></pre>
+<p>Saída: <code>Aberto</code>, depois <code>Em análise</code> com o log.</p>
+
+<h3>Outros diagramas em uma linha</h3>
+<table>
+<thead><tr><th>Diagrama</th><th>Grupo</th><th>Mostra</th></tr></thead>
+<tbody>
+<tr><td>Visão geral de interação</td><td>interação</td><td>atividade cujos nós são interações</td></tr>
+<tr><td>Tempo (timing)</td><td>interação</td><td>mudança de estado num eixo de tempo</td></tr>
+<tr><td>Componentes</td><td>estrutural</td><td>peças de software e suas interfaces fornecidas e requeridas</td></tr>
+<tr><td>Implantação</td><td>estrutural</td><td><strong>nós</strong> (cubos 3D) e <strong>artefatos</strong> instalados neles</td></tr>
+<tr><td>Pacotes</td><td>estrutural</td><td>pastas com aba que agrupam elementos</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>Síncrona tem ponta cheia; assíncrona tem ponta aberta.</li>
+<li>alt pode ter vários operandos; opt tem um só.</li>
+<li>Fusão não espera; junção espera todos os fluxos.</li>
+<li>Final de fluxo para só um ramo; final de atividade para tudo.</li>
+<li>Rótulo de transição: evento [guarda] / ação, nessa ordem.</li>
+<li>Implantação mostra hardware e ambientes; componentes mostra peças de software.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Sequência: linhas de vida, ativações e mensagens em ordem de tempo.</li>
+<li>Mensagens: síncrona, assíncrona, retorno e criação.</li>
+<li>Fragmentos: alt, opt, loop, par, break e ref.</li>
+<li>Comunicação: mesmas mensagens, numeradas, com foco nas ligações.</li>
+<li>Atividades: inicial, ação, decisão/fusão, bifurcação/junção, finais e partições.</li>
+<li>Estados: estado, transição evento [guarda] / ação, estado composto, entry/do/exit.</li>
+<li>Componentes, implantação e pacotes: estruturais.</li>
+</ul>
+</div>

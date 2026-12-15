@@ -1,0 +1,179 @@
+<h2>Qualidade de software, normas e maturidade</h2>
+
+<p>Qualidade de software tem dois lados: o <strong>produto</strong> (o sistema entregue) e o <strong>processo</strong> (o jeito como a equipe trabalha). Aqui estão a ISO/IEC 25010, garantia e controle da qualidade, revisões, custo da qualidade, CMMI e MPS.BR.</p>
+
+<h3>Produto × processo</h3>
+<ul>
+<li><strong>Qualidade de produto</strong>: o software atende ao que se espera? É rápido, seguro, fácil de usar? A norma de referência é a <strong>ISO/IEC 25010</strong>.</li>
+<li><strong>Qualidade de processo</strong>: a organização planeja, mede e melhora seu modo de trabalhar? Os modelos de referência são o <strong>CMMI</strong> e o <strong>MPS.BR</strong>.</li>
+</ul>
+
+<h3>ISO/IEC 9126 e ISO/IEC 25010</h3>
+<p>A <strong>ISO/IEC 9126</strong> foi a antecessora: tinha 6 características (funcionalidade, confiabilidade, usabilidade, eficiência, manutenibilidade e portabilidade). Ela foi substituída pela <strong>ISO/IEC 25010</strong>, que faz parte da série ISO/IEC 25000 (SQuaRE).</p>
+
+<h4>Versão 2011: 8 características</h4>
+<table>
+<thead><tr><th>Característica</th><th>Pergunta</th><th>Subcaracterísticas (exemplos)</th></tr></thead>
+<tbody>
+<tr><td>Adequação funcional</td><td>Faz o que deve, completo e correto?</td><td>completude, correção</td></tr>
+<tr><td>Eficiência de desempenho</td><td>Responde rápido e usa bem os recursos?</td><td>comportamento no tempo, capacidade</td></tr>
+<tr><td>Compatibilidade</td><td>Convive e troca dados com outros?</td><td>coexistência, interoperabilidade</td></tr>
+<tr><td>Usabilidade</td><td>É fácil de aprender e de usar?</td><td>apreensibilidade, acessibilidade</td></tr>
+<tr><td>Confiabilidade</td><td>Funciona sem falhar e se recupera?</td><td>maturidade, disponibilidade</td></tr>
+<tr><td>Segurança (security)</td><td>Protege dados e acessos?</td><td>confidencialidade, integridade</td></tr>
+<tr><td>Manutenibilidade</td><td>É fácil de alterar e testar?</td><td>modularidade, testabilidade</td></tr>
+<tr><td>Portabilidade</td><td>Roda em outro ambiente?</td><td>adaptabilidade, instalabilidade</td></tr>
+</tbody>
+</table>
+<p>A versão 2011 tinha também um <strong>modelo de qualidade em uso</strong>, com 5 características vistas pelo usuário: efetividade, eficiência, satisfação, uso sem riscos e cobertura de contexto.</p>
+
+<h4>Versão 2023: 9 características</h4>
+<p>A ISO/IEC 25010:2023 (2ª edição) cobre o <strong>modelo de produto</strong>. A qualidade em uso saiu dela e foi para a ISO/IEC 25019. As mudanças principais:</p>
+<ul>
+<li><strong>Usabilidade</strong> virou <strong>capacidade de interação</strong>.</li>
+<li><strong>Portabilidade</strong> virou <strong>flexibilidade</strong> (ganhou a subcaracterística escalabilidade).</li>
+<li>Entrou uma característica nova: <strong>proteção (safety)</strong>, que trata de não causar dano a pessoas, bens ou ambiente. Subcaracterísticas: restrição operacional, identificação de riscos, falha segura, aviso de perigo e integração segura.</li>
+<li>Subcaracterísticas novas: inclusividade e autodescrição (na capacidade de interação) e resistência (na segurança).</li>
+<li>Maturidade virou <strong>ausência de falhas</strong>; estética da interface virou <strong>engajamento do usuário</strong>; acessibilidade virou inclusividade e assistência ao usuário.</li>
+</ul>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>ISO/IEC 25010: a versão 2011 tem 8 características (adequação funcional, eficiência de desempenho, compatibilidade, usabilidade, confiabilidade, segurança, manutenibilidade, portabilidade); a 2023 tem 9: usabilidade vira capacidade de interação, portabilidade vira flexibilidade e entra proteção (safety)</title>
+<defs><marker id="sD10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b5562b"/></marker></defs>
+<rect x="20" y="8" width="210" height="28" rx="5" fill="#0b4f8f"/>
+<text x="125" y="27" font-size="14" fill="#ffffff" text-anchor="middle">2011: 8 características</text>
+<rect x="390" y="8" width="210" height="28" rx="5" fill="#2e7d32"/>
+<text x="495" y="27" font-size="14" fill="#ffffff" text-anchor="middle">2023: 9 características</text>
+<g fill="#e3eef9" stroke="#0b4f8f"><rect x="20" y="46" width="210" height="26" rx="4"/><rect x="20" y="78" width="210" height="26" rx="4"/><rect x="20" y="110" width="210" height="26" rx="4"/><rect x="20" y="174" width="210" height="26" rx="4"/><rect x="20" y="206" width="210" height="26" rx="4"/><rect x="20" y="238" width="210" height="26" rx="4"/></g>
+<g fill="#fdecd9" stroke="#b5562b"><rect x="20" y="142" width="210" height="26" rx="4"/><rect x="20" y="270" width="210" height="26" rx="4"/></g>
+<g fill="#e4f4ea" stroke="#2e7d32"><rect x="390" y="46" width="210" height="26" rx="4"/><rect x="390" y="78" width="210" height="26" rx="4"/><rect x="390" y="110" width="210" height="26" rx="4"/><rect x="390" y="174" width="210" height="26" rx="4"/><rect x="390" y="206" width="210" height="26" rx="4"/><rect x="390" y="238" width="210" height="26" rx="4"/></g>
+<g fill="#b5562b"><rect x="390" y="142" width="210" height="26" rx="4"/><rect x="390" y="270" width="210" height="26" rx="4"/></g>
+<rect x="390" y="302" width="210" height="26" rx="4" fill="#6a3d9a"/>
+<g font-size="13" text-anchor="middle" fill="#17202a"><text x="125" y="64">Adequação funcional</text><text x="125" y="96">Eficiência de desempenho</text><text x="125" y="128">Compatibilidade</text><text x="125" y="160">Usabilidade</text><text x="125" y="192">Confiabilidade</text><text x="125" y="224">Segurança (security)</text><text x="125" y="256">Manutenibilidade</text><text x="125" y="288">Portabilidade</text><text x="495" y="64">Adequação funcional</text><text x="495" y="96">Eficiência de desempenho</text><text x="495" y="128">Compatibilidade</text><text x="495" y="192">Confiabilidade</text><text x="495" y="224">Segurança (security)</text><text x="495" y="256">Manutenibilidade</text></g>
+<g font-size="13" text-anchor="middle" fill="#ffffff"><text x="495" y="160">Capacidade de interação</text><text x="495" y="288">Flexibilidade</text><text x="495" y="320">Proteção (safety): NOVA</text></g>
+<g stroke="#4a5868" stroke-width="1.5">
+<line x1="230" y1="59" x2="390" y2="59"/><line x1="230" y1="91" x2="390" y2="91"/><line x1="230" y1="123" x2="390" y2="123"/>
+<line x1="230" y1="187" x2="390" y2="187"/><line x1="230" y1="219" x2="390" y2="219"/><line x1="230" y1="251" x2="390" y2="251"/>
+</g>
+<line x1="230" y1="155" x2="386" y2="155" stroke="#b5562b" stroke-width="2.5" marker-end="url(#sD10a)"/>
+<line x1="230" y1="283" x2="386" y2="283" stroke="#b5562b" stroke-width="2.5" marker-end="url(#sD10a)"/>
+<text x="310" y="148" font-size="12" fill="#b5562b" text-anchor="middle">renomeada</text>
+<text x="310" y="276" font-size="12" fill="#b5562b" text-anchor="middle">renomeada</text>
+<text x="20" y="320" font-size="12" fill="#4a5868">linha cinza: mesmo nome nas duas</text>
+</svg>
+
+<h3>Garantia × controle da qualidade</h3>
+<ul>
+<li><strong>Garantia da qualidade</strong> (QA): olha o <strong>processo</strong>. Dá confiança de que os requisitos de qualidade serão cumpridos. Foco em <strong>prevenir</strong> defeitos: padrões, auditorias de processo, treinamento.</li>
+<li><strong>Controle da qualidade</strong> (QC): olha o <strong>produto</strong>. Verifica se o resultado cumpre os requisitos. Foco em <strong>detectar</strong> defeitos: testes, inspeções do artefato.</li>
+<li>O controle é uma parte das atividades de garantia.</li>
+</ul>
+
+<h3>Revisões: do informal à inspeção</h3>
+<p>Revisão é examinar um artefato sem executá-lo, para achar defeitos cedo. Do menos ao mais formal:</p>
+<table>
+<thead><tr><th>Tipo</th><th>Quem conduz</th><th>Como é</th></tr></thead>
+<tbody>
+<tr><td>Revisão informal</td><td>um colega</td><td>sem processo definido nem registro formal</td></tr>
+<tr><td>Walkthrough</td><td>o <strong>autor</strong></td><td>o autor apresenta o artefato passo a passo e o grupo comenta</td></tr>
+<tr><td>Revisão técnica</td><td>um moderador</td><td>revisores com qualificação técnica avaliam o artefato e discutem soluções</td></tr>
+<tr><td>Inspeção</td><td>o <strong>moderador</strong> (nunca o autor)</td><td>a mais formal: papéis, checklist, métricas e registro de defeitos</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p><strong>Inspeção no estilo de Fagan.</strong> Papéis: <strong>moderador</strong> (lidera), <strong>autor</strong> (criou o artefato), <strong>leitor</strong> (apresenta na reunião), <strong>inspetores</strong> (procuram defeitos) e <strong>escriba</strong> (registra). Fases: planejamento, visão geral, preparação, reunião, retrabalho e acompanhamento.</p>
+</div>
+
+<h3>Custo da qualidade</h3>
+<table>
+<thead><tr><th>Categoria</th><th>Quando acontece</th><th>Exemplo em software</th></tr></thead>
+<tbody>
+<tr><td>Prevenção</td><td>antes, para evitar defeitos</td><td>treinar a equipe, definir padrões de código</td></tr>
+<tr><td>Avaliação</td><td>ao medir e verificar</td><td>testes, revisões, auditorias</td></tr>
+<tr><td>Falha interna</td><td>defeito achado <strong>antes</strong> da entrega</td><td>retrabalho, novo teste</td></tr>
+<tr><td>Falha externa</td><td>defeito achado <strong>depois</strong> da entrega</td><td>suporte, correção urgente, multa contratual</td></tr>
+</tbody>
+</table>
+<p>Prevenção e avaliação são o custo de fazer certo; as falhas são o custo da má qualidade.</p>
+
+<h3>CMMI</h3>
+<p>O CMMI reúne boas práticas de processo; hoje é mantido pelo CMMI Institute (ISACA). Duas fases caem em prova:</p>
+<ul>
+<li><strong>CMMI-DEV v1.3 (2010)</strong>: 22 áreas de processo e duas representações. A <strong>por estágios</strong> dá um <strong>nível de maturidade</strong> de 1 a 5 para a organização. A <strong>contínua</strong> dá um <strong>nível de capacidade</strong> de 0 a 3 para cada área de processo (0 incompleto, 1 executado, 2 gerenciado, 3 definido).</li>
+<li><strong>CMMI V2.0 (2018) e 3.0 (2023)</strong>: modelo único, com áreas de prática; acabou a separação das representações. A maturidade vai de <strong>0 (incompleto)</strong> a 5. A 3.0 trouxe domínios novos, como gestão de dados e de pessoas.</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Escada de maturidade do CMMI: 1 Inicial (imprevisível), 2 Gerenciado (por projeto), 3 Definido (padrão da organização), 4 Gerenciado quantitativamente (medido), 5 Em otimização (melhoria contínua); V2.0 e 3.0 têm também o nível 0, incompleto</title>
+<rect x="10" y="190" width="118" height="44" fill="#b3261e"/>
+<rect x="130" y="148" width="118" height="86" fill="#b5562b"/>
+<rect x="250" y="106" width="118" height="128" fill="#0b4f8f"/>
+<rect x="370" y="64" width="118" height="170" fill="#6a3d9a"/>
+<rect x="490" y="22" width="118" height="212" fill="#2e7d32"/>
+<g font-size="13" fill="#ffffff" text-anchor="middle">
+<text x="69" y="208">1 Inicial</text><text x="189" y="166">2 Gerenciado</text><text x="309" y="124">3 Definido</text><text x="429" y="82">4 Gerenciado</text><text x="549" y="40">5 Em otimização</text>
+</g>
+<g font-size="12" fill="#ffffff" text-anchor="middle">
+<text x="69" y="226">imprevisível</text><text x="189" y="184">por projeto</text><text x="309" y="142">padrão da</text><text x="309" y="157">organização</text><text x="429" y="98">quantitativamente</text><text x="429" y="116">medido</text><text x="549" y="58">melhoria contínua</text>
+</g>
+<g font-size="12" fill="#4a5868">
+<text x="12" y="30">Níveis de maturidade (por estágios)</text><text x="12" y="48">V2.0 e 3.0 acrescentam o nível 0</text><text x="12" y="66">(incompleto)</text>
+</g>
+<line x1="10" y1="236" x2="608" y2="236" stroke="#17202a" stroke-width="2"/>
+</svg>
+
+<h3>MPS.BR</h3>
+<p>O MPS.BR (Melhoria de Processo do Software Brasileiro) é o programa brasileiro coordenado pela <strong>Softex</strong>. Para software, o modelo de referência é o <strong>MR-MPS-SW</strong>. O guia vigente é o <strong>Guia Geral MPS de Software:2024</strong> (junho de 2024), alinhado ao CMMI 3.0. Há também modelos para serviços (MPS-SV) e gestão de pessoas (MPS-RH).</p>
+<p>O MR-MPS-SW tem <strong>7 níveis de maturidade</strong>, de <strong>G</strong> (o mais baixo) a <strong>A</strong> (o mais alto): mais degraus que o CMMI, para subir aos poucos. Cada nível inclui o que os de baixo exigem. Já no nível G há resultados esperados de Engenharia de Requisitos.</p>
+
+<svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os sete níveis do MR-MPS-SW como barras que crescem de baixo para cima: G Parcialmente Gerenciado, F Gerenciado, E Parcialmente Definido, D Largamente Definido, C Definido, B Gerenciado Quantitativamente e A Em Otimização; a seta indica maturidade crescente de G para A</title>
+<defs><marker id="sD10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<g font-size="14" fill="#ffffff" text-anchor="middle">
+<rect x="40" y="12" width="300" height="28" rx="4" fill="#6a3d9a"/><text x="56" y="31">A</text>
+<rect x="40" y="46" width="260" height="28" rx="4" fill="#6a3d9a"/><text x="56" y="65">B</text>
+<rect x="40" y="80" width="220" height="28" rx="4" fill="#0b4f8f"/><text x="56" y="99">C</text>
+<rect x="40" y="114" width="180" height="28" rx="4" fill="#0b4f8f"/><text x="56" y="133">D</text>
+<rect x="40" y="148" width="140" height="28" rx="4" fill="#0b4f8f"/><text x="56" y="167">E</text>
+<rect x="40" y="182" width="100" height="28" rx="4" fill="#2e7d32"/><text x="56" y="201">F</text>
+<rect x="40" y="216" width="60" height="28" rx="4" fill="#2e7d32"/><text x="56" y="235">G</text>
+</g>
+<g font-size="13" fill="#17202a">
+<text x="350" y="31">Em Otimização</text>
+<text x="310" y="65">Gerenciado Quantitativamente</text>
+<text x="270" y="99">Definido</text>
+<text x="230" y="133">Largamente Definido</text>
+<text x="190" y="167">Parcialmente Definido</text>
+<text x="150" y="201">Gerenciado</text>
+<text x="110" y="235">Parcialmente Gerenciado</text>
+</g>
+<line x1="20" y1="244" x2="20" y2="16" stroke="#4a5868" stroke-width="2" marker-end="url(#sD10b)"/>
+<text x="330" y="262" font-size="12" fill="#4a5868">Guia Geral MPS de Software:2024 (Softex)</text>
+</svg>
+
+<p>Fechando: a <strong>ISO/IEC 15504</strong> (SPICE), norma de avaliação de processos, foi substituída pela família <strong>ISO/IEC 330xx</strong>, aberta pela ISO/IEC 33001:2015.</p>
+
+<div class="atencao">
+<ul>
+<li>ISO/IEC 25010:2011 tem 8 características; a 2023 tem 9. Leia sempre a versão no enunciado.</li>
+<li>Na 2023, usabilidade virou capacidade de interação e portabilidade virou flexibilidade.</li>
+<li>Proteção (safety) é nova na 2023 e não é segurança (security).</li>
+<li>Na 2023 a qualidade em uso não está mais na 25010: foi para a ISO/IEC 25019.</li>
+<li>No walkthrough quem conduz é o autor; na inspeção quem conduz é o moderador.</li>
+<li>CMMI v1.3: maturidade de 1 a 5 (estágios) e capacidade de 0 a 3 (contínua). O nível 0 de maturidade só existe a partir da V2.0.</li>
+<li>No MPS.BR o nível mais alto é A e o mais baixo é G, ao contrário da ordem alfabética.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Qualidade de produto se avalia pela ISO/IEC 25010; qualidade de processo, pelo CMMI e pelo MPS.BR.</li>
+<li>A ISO/IEC 9126 (6 características) foi substituída pela ISO/IEC 25010.</li>
+<li>25010:2011 tem 8 características de produto e 5 de qualidade em uso; 25010:2023 tem 9 de produto.</li>
+<li>Garantia da qualidade: processo e prevenção; controle da qualidade: produto e detecção.</li>
+<li>Inspeção é a revisão mais formal, com moderador, leitor, escriba e inspetores.</li>
+<li>Custo da qualidade: prevenção, avaliação, falha interna e falha externa.</li>
+<li>CMMI: níveis de maturidade Inicial, Gerenciado, Definido, Gerenciado Quantitativamente e Em Otimização.</li>
+<li>MR-MPS-SW: 7 níveis, de G (Parcialmente Gerenciado) a A (Em Otimização); guia vigente de 2024.</li>
+</ul>
+</div>

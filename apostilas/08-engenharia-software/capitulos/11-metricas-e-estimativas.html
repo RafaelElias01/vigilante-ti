@@ -1,0 +1,184 @@
+<h2>Métricas e estimativas</h2>
+
+<p>Sem medir, não dá para estimar prazo, comparar propostas nem saber se o processo melhorou. Este capítulo mostra os conceitos de medição, a Análise de Pontos de Função, pontos de caso de uso, COCOMO II, estimativa ágil, complexidade ciclomática, métricas OO e GQM.</p>
+
+<h3>Medida, métrica e indicador</h3>
+<ul>
+<li><strong>Medição</strong>: o ato de obter o valor de um atributo. Exemplo: contar as linhas de um módulo.</li>
+<li><strong>Medida</strong>: o valor obtido. Exemplo: 1.200 linhas.</li>
+<li><strong>Métrica</strong>: a medida com uma regra de cálculo que permite comparar. Exemplo: defeitos por mil linhas.</li>
+<li><strong>Indicador</strong>: métrica (ou conjunto de métricas) que ajuda a decidir. Exemplo: "a densidade de defeitos subiu 30% nesta versão".</li>
+<li><strong>LOC</strong> (linhas de código) é a medida de tamanho mais simples, mas depende da linguagem e do estilo e só existe depois do código pronto.</li>
+</ul>
+
+<h3>Análise de Pontos de Função (APF)</h3>
+<p>A APF mede o <strong>tamanho funcional</strong>: o que o sistema entrega ao usuário, sem depender da linguagem. A regra é o manual do IFPUG, o <strong>CPM 4.3.1</strong>. No governo federal, o <strong>Roteiro de Métricas do SISP versão 3.0</strong> (Portaria SGD/MGI nº 3656, de 2026) adota o CPM 4.3.1 e acrescenta regras de contratação.</p>
+<h4>As cinco funções</h4>
+<table>
+<thead><tr><th>Função</th><th>O que é</th><th>Exemplo na Prefeitura</th></tr></thead>
+<tbody>
+<tr><td><strong>ALI</strong> (arquivo lógico interno)</td><td>dados mantidos <strong>pela</strong> aplicação contada</td><td>cadastro de protocolos</td></tr>
+<tr><td><strong>AIE</strong> (arquivo de interface externa)</td><td>dados só <strong>lidos</strong>; é ALI de outra aplicação</td><td>tabela de CEP mantida por outro sistema</td></tr>
+<tr><td><strong>EE</strong> (entrada externa)</td><td>dados entram e mantêm um ALI ou mudam o comportamento</td><td>incluir protocolo</td></tr>
+<tr><td><strong>SE</strong> (saída externa)</td><td>dados saem com cálculo, dado derivado ou atualização</td><td>relatório com total de taxas</td></tr>
+<tr><td><strong>CE</strong> (consulta externa)</td><td>dados saem <strong>sem</strong> cálculo e sem dado derivado</td><td>consultar protocolo pelo número</td></tr>
+</tbody>
+</table>
+<p>A complexidade de ALI e AIE depende de <strong>DER</strong> (dados elementares) e <strong>RLR</strong> (registros lógicos). A de EE, SE e CE depende de DER e <strong>ALR</strong> (arquivos referenciados). Depois, cada função vale um número fixo de pontos.</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>À esquerda, matriz de complexidade de ALI e AIE: linhas por RLR e colunas por DER (1 a 19, 20 a 50, mais de 50). Com 1 RLR: baixa, baixa, média. Com 2 a 5 RLR: baixa, média, alta. Com mais de 5 RLR: média, alta, alta. À direita, pontos por função em baixa, média e alta: ALI 7, 10, 15; AIE 5, 7, 10; EE 3, 4, 6; SE 4, 5, 7; CE 3, 4, 6</title>
+<g font-size="13" text-anchor="middle">
+<text x="190" y="20" fill="#17202a">DER</text>
+<rect x="90" y="28" width="66" height="28" fill="#4a5868"/><rect x="158" y="28" width="66" height="28" fill="#4a5868"/><rect x="226" y="28" width="66" height="28" fill="#4a5868"/>
+<text x="123" y="47" fill="#ffffff">1 a 19</text><text x="191" y="47" fill="#ffffff">20 a 50</text><text x="259" y="47" fill="#ffffff">51 ou +</text>
+<rect x="10" y="58" width="78" height="40" fill="#4a5868"/><rect x="10" y="100" width="78" height="40" fill="#4a5868"/><rect x="10" y="142" width="78" height="40" fill="#4a5868"/>
+<text x="49" y="83" fill="#ffffff">1 RLR</text><text x="49" y="125" fill="#ffffff">2 a 5 RLR</text><text x="49" y="167" fill="#ffffff">6 ou + RLR</text>
+</g>
+<g fill="#e4f4ea" stroke="#2e7d32"><rect x="90" y="58" width="66" height="40"/><rect x="158" y="58" width="66" height="40"/><rect x="90" y="100" width="66" height="40"/></g>
+<g fill="#fdecd9" stroke="#b5562b"><rect x="226" y="58" width="66" height="40"/><rect x="158" y="100" width="66" height="40"/><rect x="90" y="142" width="66" height="40"/></g>
+<g fill="#b3261e"><rect x="226" y="100" width="66" height="40"/><rect x="158" y="142" width="66" height="40"/><rect x="226" y="142" width="66" height="40"/></g>
+<g font-size="13" text-anchor="middle">
+<text x="123" y="83" fill="#2e7d32">Baixa</text><text x="191" y="83" fill="#2e7d32">Baixa</text><text x="259" y="83" fill="#b5562b">Média</text>
+<text x="123" y="125" fill="#2e7d32">Baixa</text><text x="191" y="125" fill="#b5562b">Média</text><text x="259" y="125" fill="#ffffff">Alta</text>
+<text x="123" y="167" fill="#b5562b">Média</text><text x="191" y="167" fill="#ffffff">Alta</text><text x="259" y="167" fill="#ffffff">Alta</text>
+</g>
+<text x="10" y="210" font-size="12" fill="#4a5868">Matriz de ALI e AIE (CPM 4.3.1)</text>
+<rect x="330" y="28" width="280" height="28" fill="#0b4f8f"/>
+<text x="470" y="47" font-size="13" fill="#ffffff" text-anchor="middle">PF por complexidade: baixa / média / alta</text>
+<g font-size="14" fill="#17202a">
+<rect x="330" y="58" width="280" height="150" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="350" y="84">ALI</text><text x="430" y="84">7 / 10 / 15</text>
+<text x="350" y="112">AIE</text><text x="430" y="112">5 / 7 / 10</text>
+<text x="350" y="140">EE</text><text x="430" y="140">3 / 4 / 6</text>
+<text x="350" y="168">SE</text><text x="430" y="168">4 / 5 / 7</text>
+<text x="350" y="196">CE</text><text x="430" y="196">3 / 4 / 6</text>
+</g>
+<text x="330" y="232" font-size="12" fill="#4a5868">SE vale mais que CE na mesma complexidade</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Contagem detalhada.</strong> Sistema de protocolo: 2 ALI baixa (2 × 7 = 14), 1 AIE baixa (5), 3 EE média (3 × 4 = 12), 2 CE baixa (2 × 3 = 6) e 1 SE média (5). Total: 14 + 5 + 12 + 6 + 5 = <strong>42 PF</strong>.</p>
+</div>
+
+<h4>Contagens rápidas: indicativa, estimada e SFP</h4>
+<ul>
+<li><strong>Indicativa (NESMA)</strong>: só olha os dados. Tamanho = <strong>35 × ALI + 15 × AIE</strong>. Com 4 ALI e 2 AIE: 140 + 30 = 170 PF.</li>
+<li><strong>Estimada (NESMA)</strong>: identifica todas as funções, mas assume <strong>dados de complexidade baixa</strong> (ALI 7, AIE 5) e <strong>transações de complexidade média</strong> (EE 4, SE 5, CE 4).</li>
+<li>Essas duas regras estão, por exemplo, no Guia de Contagem de Pontos de Função do antigo Ministério do Planejamento (v1.0, 2015).</li>
+<li><strong>SFP</strong> (Simple Function Point, do IFPUG): é o método rápido do Roteiro SISP 3.0. Fórmula: <strong>SFP = (EE + CE + SE) × 4,6 + (ALI + AIE) × 7</strong>.</li>
+</ul>
+
+<h3>Pontos de caso de uso (Karner)</h3>
+<ul>
+<li>Peso dos atores: sistema por API = 1; sistema por protocolo = 2; pessoa por interface gráfica = 3. A soma é o <strong>UAW</strong>.</li>
+<li>Peso dos casos de uso pelo número de transações: 1 a 3 = 5; 4 a 7 = 10; 8 ou mais = 15. A soma é o <strong>UUCW</strong>.</li>
+<li><strong>UUCP = UAW + UUCW</strong>. Ajustes: TCF = 0,6 + 0,01 × (fatores técnicos) e ECF = 1,4 − 0,03 × (fatores ambientais).</li>
+<li><strong>UCP = UUCP × TCF × ECF</strong>. Karner sugeriu 20 horas por UCP.</li>
+</ul>
+
+<h3>COCOMO II</h3>
+<p>Modelo de Boehm e da USC que estima esforço a partir do tamanho em milhares de linhas (KSLOC). Tem três submodelos: composição de aplicação, projeto inicial e pós-arquitetura. Na calibração <strong>COCOMO II.2000</strong>:</p>
+<ul>
+<li>Esforço: <strong>PM = A × Tamanho<sup>E</sup> × ΠEM</strong>, com A = 2,94. PM é pessoa-mês.</li>
+<li>Expoente: <strong>E = B + 0,01 × ΣSF</strong>, com B = 0,91 e 5 fatores de escala (SF).</li>
+<li>Multiplicadores de esforço (EM): 17 no pós-arquitetura e 7 no projeto inicial.</li>
+<li>Exemplo: 10 KSLOC, ΣSF = 19 e ΠEM = 1. E = 1,10 e PM = 2,94 × 10<sup>1,10</sup> ≈ 37 pessoas-mês.</li>
+</ul>
+
+<h3>Estimativa ágil</h3>
+<ul>
+<li><strong>Story points</strong>: medida <strong>relativa</strong> do esforço de um item, que soma volume de trabalho, complexidade, risco e incerteza. Não são horas.</li>
+<li><strong>Planning poker</strong>: cada pessoa escolhe uma carta (0, 1, 2, 3, 5, 8, 13, 20, 40, 100) em segredo; todos mostram ao mesmo tempo; quem deu o maior e o menor valor explica; o grupo vota de novo.</li>
+<li><strong>Velocidade</strong>: pontos de itens <strong>concluídos</strong> por sprint. Serve para prever, não para cobrar o time.</li>
+<li>Exemplo: velocidades 21, 18 e 24 dão média 21. Um backlog de 105 pontos pede 105 ÷ 21 = <strong>5 sprints</strong>.</li>
+</ul>
+
+<h3>Complexidade ciclomática de McCabe</h3>
+<p>Conta os caminhos independentes de um módulo no <strong>grafo de fluxo de controle</strong>. No teste estruturado de McCabe, é o número de caminhos básicos a testar.</p>
+<ul>
+<li><strong>V(G) = E − N + 2P</strong>: E arestas, N nós, P componentes conexos (P = 1 para um único método).</li>
+<li>Com decisões binárias: <strong>V(G) = decisões + 1</strong>.</li>
+<li>McCabe e Watson (NIST, 1996) recomendam limitar a 10 por módulo.</li>
+</ul>
+<pre><code>def taxa(itens, urgente):
+    total = 0
+    for v in itens:
+        if v &gt; 100:
+            total += 10
+        total += v
+    if urgente:
+        total *= 2
+    return total</code></pre>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Grafo de fluxo da função taxa com 8 nós e 10 arestas: 1 total igual a zero; 2 teste do for; 3 if v maior que 100; 4 soma 10; 5 soma v; 6 if urgente; 7 dobra o total; 8 return. Arestas: 1 para 2, 2 para 3, 2 para 6, 3 para 4, 3 para 5, 4 para 5, 5 volta para 2, 6 para 7, 6 para 8, 7 para 8. V(G) = 10 menos 8 mais 2 = 4, igual a 3 decisões mais 1</title>
+<defs><marker id="sD11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<g stroke="#4a5868" stroke-width="2" fill="none" marker-end="url(#sD11a)">
+<line x1="130" y1="46" x2="130" y2="72"/><line x1="130" y1="106" x2="130" y2="132"/>
+<line x1="145" y1="97" x2="286" y2="143"/><line x1="120" y1="164" x2="94" y2="194"/>
+<line x1="130" y1="166" x2="130" y2="252"/><line x1="94" y1="222" x2="118" y2="256"/>
+<path d="M114,262 C0,250 0,110 114,95"/>
+<line x1="310" y1="166" x2="346" y2="196"/><line x1="300" y1="166" x2="300" y2="252"/>
+<line x1="346" y1="224" x2="312" y2="257"/>
+</g>
+<g fill="#0b4f8f"><circle cx="130" cy="30" r="16"/><circle cx="130" cy="90" r="16"/><circle cx="130" cy="150" r="16"/><circle cx="84" cy="208" r="16"/><circle cx="130" cy="268" r="16"/></g>
+<g fill="#b5562b"><circle cx="300" cy="150" r="16"/><circle cx="356" cy="210" r="16"/><circle cx="300" cy="268" r="16"/></g>
+<g font-size="14" fill="#ffffff" text-anchor="middle">
+<text x="130" y="35">1</text><text x="130" y="95">2</text><text x="130" y="155">3</text><text x="84" y="213">4</text><text x="130" y="273">5</text>
+<text x="300" y="155">6</text><text x="356" y="215">7</text><text x="300" y="273">8</text>
+</g>
+<g font-size="13" fill="#17202a">
+<text x="400" y="30">2 = for (decisão)</text><text x="400" y="52">3 = if v &gt; 100 (decisão)</text><text x="400" y="74">6 = if urgente (decisão)</text>
+<text x="400" y="110">N = 8 nós</text><text x="400" y="132">E = 10 arestas</text>
+<text x="400" y="154">V(G) = 10 − 8 + 2 = 4</text><text x="400" y="186">3 decisões + 1 = 4</text>
+</g>
+<rect x="392" y="166" width="190" height="28" rx="4" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<text x="400" y="226" font-size="12" fill="#4a5868">a curva à esquerda é a volta</text>
+<text x="400" y="244" font-size="12" fill="#4a5868">do laço (5 para 2)</text>
+</svg>
+
+<h3>Métricas OO de Chidamber e Kemerer (CK)</h3>
+<table>
+<thead><tr><th>Sigla</th><th>O que mede</th><th>Valor alto indica</th></tr></thead>
+<tbody>
+<tr><td>WMC</td><td>soma ponderada da complexidade dos métodos da classe</td><td>classe complexa, difícil de manter</td></tr>
+<tr><td>DIT</td><td>profundidade da classe na árvore de herança</td><td>mais comportamento herdado, projeto mais complexo</td></tr>
+<tr><td>NOC</td><td>número de subclasses diretas</td><td>mais reúso da classe-mãe</td></tr>
+<tr><td>CBO</td><td>acoplamento: quantas outras classes ela usa</td><td>difícil de entender, testar e reutilizar</td></tr>
+<tr><td>RFC</td><td>métodos que podem rodar em resposta a uma mensagem</td><td>mais difícil de testar, maior chance de erro</td></tr>
+<tr><td>LCOM</td><td>falta de coesão entre os métodos</td><td>baixa coesão: a classe deveria ser dividida</td></tr>
+</tbody>
+</table>
+
+<h3>GQM: objetivo, pergunta, métrica</h3>
+<p>O GQM (Goal-Question-Metric, de Basili) evita medir por medir. Começa no <strong>objetivo</strong> (nível conceitual), desce para <strong>perguntas</strong> que dizem se o objetivo foi atingido (nível operacional) e só então escolhe <strong>métricas</strong> que respondem às perguntas (nível quantitativo).</p>
+<div class="exemplo">
+<p><strong>Na Celepar.</strong> Objetivo: reduzir defeitos que chegam à produção no app de agendamento. Pergunta: quantos defeitos escapam por versão? Métrica: defeitos abertos em produção nos 30 dias após cada versão.</p>
+</div>
+
+<div class="atencao">
+<ul>
+<li>AIE é só lido pela aplicação; quem mantém é outra aplicação (lá ele é ALI).</li>
+<li>CE não tem cálculo nem dado derivado; se tiver, é SE.</li>
+<li>Na contagem estimada, dados são baixa e transações são média.</li>
+<li>Indicativa: 35 por ALI e 15 por AIE; transações não entram.</li>
+<li>V(G) = E − N + 2P; para um único método, E − N + 2.</li>
+<li>Velocidade usa só itens concluídos; item pela metade vale zero.</li>
+<li>LCOM alto é ruim (pouca coesão); NOC alto indica reúso.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Medida é o valor; métrica permite comparar; indicador apoia decisão.</li>
+<li>APF mede tamanho funcional pelo IFPUG CPM 4.3.1, adotado pelo Roteiro SISP 3.0.</li>
+<li>Funções de dados: ALI e AIE; de transação: EE, SE e CE.</li>
+<li>Pesos baixa/média/alta: ALI 7/10/15, AIE 5/7/10, EE 3/4/6, SE 4/5/7, CE 3/4/6.</li>
+<li>Pontos de caso de uso: UCP = (UAW + UUCW) × TCF × ECF.</li>
+<li>COCOMO II.2000: PM = 2,94 × Tamanho<sup>E</sup> × ΠEM, com E = 0,91 + 0,01 × ΣSF.</li>
+<li>Velocidade média do time prevê quantas sprints o backlog consome.</li>
+<li>Complexidade ciclomática = caminhos independentes = decisões + 1.</li>
+<li>GQM parte do objetivo, passa por perguntas e chega às métricas.</li>
+</ul>
+</div>

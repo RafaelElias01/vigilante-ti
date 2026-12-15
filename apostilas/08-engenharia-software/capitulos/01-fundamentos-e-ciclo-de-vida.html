@@ -1,0 +1,160 @@
+<h2>Fundamentos e ciclo de vida do software</h2>
+
+<p>Este capítulo é a base de toda a apostila. Você vai ver o que é software, por que nasceu a engenharia de software, o que faz um software ser bom, as quatro atividades de qualquer processo, o ciclo de vida e os grupos de processos da norma ISO/IEC/IEEE 12207. No fim, papéis da equipe e ética profissional.</p>
+
+<h3>O que é software</h3>
+<ul>
+<li><strong>Software</strong> não é só o programa. É o conjunto dos programas <strong>mais a documentação</strong> associada (manuais, modelos, requisitos).</li>
+<li><strong>Produto genérico</strong>: feito para o mercado em geral e vendido a muitos clientes. Exemplo: um editor de planilhas.</li>
+<li><strong>Produto sob encomenda</strong> (customizado): feito para um cliente específico. Exemplo: o sistema de protocolo da Prefeitura de Caxias do Sul.</li>
+<li>No genérico, quem decide o que o produto faz é a empresa que o desenvolve. No sob encomenda, quem decide é o cliente.</li>
+</ul>
+
+<h3>Engenharia de software e a crise do software</h3>
+<p>A definição clássica do IEEE (glossário IEEE 610.12, de 1990) diz, em resumo: engenharia de software é aplicar uma abordagem <strong>sistemática, disciplinada e quantificável</strong> ao desenvolvimento, à operação e à manutenção do software. Ou seja: aplicar engenharia ao software.</p>
+<ul>
+<li>O termo ganhou força em <strong>1968</strong>, numa conferência da <strong>OTAN em Garmisch</strong> (Alemanha). O nome foi escolhido de propósito para provocar: era uma necessidade, ainda não uma realidade.</li>
+<li>Nessa época se falava em <strong>crise do software</strong>: projetos grandes atrasavam, estouravam o orçamento, entregavam com defeitos e eram difíceis de manter.</li>
+<li>A resposta foi tratar o software como obra de engenharia: método, medição, planejamento e controle de qualidade.</li>
+</ul>
+<table>
+<thead><tr><th>Área</th><th>Foco</th></tr></thead>
+<tbody>
+<tr><td>Ciência da computação</td><td>teoria e fundamentos (algoritmos, computabilidade)</td></tr>
+<tr><td>Engenharia de software</td><td>a parte prática de produzir e entregar software útil, no prazo e no custo</td></tr>
+<tr><td>Engenharia de sistemas</td><td>o sistema inteiro: hardware, software, pessoas e processos. A engenharia de software é uma parte dela</td></tr>
+</tbody>
+</table>
+
+<h3>Atributos de um bom software</h3>
+<p>Além de fazer o que foi pedido, um bom software tem quatro atributos essenciais (classificação de Sommerville, muito cobrada):</p>
+<table>
+<thead><tr><th>Atributo</th><th>O que significa</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>Manutenibilidade</strong></td><td>dá para mudar o software quando a necessidade muda</td><td>nova alíquota de imposto entra sem reescrever tudo</td></tr>
+<tr><td><strong>Confiança e proteção</strong> (dependabilidade)</td><td>é confiável, seguro e protegido: uma falha não causa dano, e um invasor não consegue entrar</td><td>sistema bancário não perde dados nem é invadido</td></tr>
+<tr><td><strong>Eficiência</strong></td><td>não desperdiça memória, processador e rede</td><td>consulta que responde rápido mesmo com muitos usuários</td></tr>
+<tr><td><strong>Aceitabilidade</strong></td><td>é aceito pelos usuários para quem foi feito: compreensível, usável e compatível</td><td>servidor consegue usar o sistema sem treinamento longo</td></tr>
+</tbody>
+</table>
+
+<h3>As quatro atividades fundamentais</h3>
+<p>Todo processo de software, do mais formal ao mais ágil, faz estas quatro coisas. O que muda é a ordem, a repetição e o quanto se documenta.</p>
+<svg viewBox="0 0 620 260" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ciclo das quatro atividades fundamentais do processo de software, ligadas por setas no sentido horário: Especificação, que define o que o sistema deve fazer; Projeto e implementação, que organiza e programa o sistema; Validação, que confere se o sistema faz o que o cliente quer; Evolução, que altera o software depois da entrega; e da evolução volta para a especificação, num ciclo que se repete</title>
+<defs><marker id="sa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="20" y="20" width="260" height="70" rx="8" fill="#0b4f8f"/>
+<text x="150" y="48" font-size="15" fill="#ffffff" text-anchor="middle">1. Especificação</text>
+<text x="150" y="72" font-size="12" fill="#ffffff" text-anchor="middle">define o que o sistema deve fazer</text>
+<rect x="340" y="20" width="260" height="70" rx="8" fill="#2e7d32"/>
+<text x="470" y="48" font-size="15" fill="#ffffff" text-anchor="middle">2. Projeto e implementação</text>
+<text x="470" y="72" font-size="12" fill="#ffffff" text-anchor="middle">organiza e programa o sistema</text>
+<rect x="340" y="165" width="260" height="70" rx="8" fill="#b5562b"/>
+<text x="470" y="193" font-size="15" fill="#ffffff" text-anchor="middle">3. Validação</text>
+<text x="470" y="217" font-size="12" fill="#ffffff" text-anchor="middle">confere se faz o que o cliente quer</text>
+<rect x="20" y="165" width="260" height="70" rx="8" fill="#6a3d9a"/>
+<text x="150" y="193" font-size="15" fill="#ffffff" text-anchor="middle">4. Evolução</text>
+<text x="150" y="217" font-size="12" fill="#ffffff" text-anchor="middle">altera o software após a entrega</text>
+<line x1="282" y1="55" x2="336" y2="55" stroke="#4a5868" stroke-width="2" marker-end="url(#sa1)"/>
+<line x1="470" y1="92" x2="470" y2="161" stroke="#4a5868" stroke-width="2" marker-end="url(#sa1)"/>
+<line x1="338" y1="200" x2="284" y2="200" stroke="#4a5868" stroke-width="2" marker-end="url(#sa1)"/>
+<line x1="150" y1="163" x2="150" y2="94" stroke="#4a5868" stroke-width="2" marker-end="url(#sa1)"/>
+<text x="310" y="124" font-size="13" fill="#17202a" text-anchor="middle">ciclo que se repete</text>
+<text x="310" y="143" font-size="12" fill="#4a5868" text-anchor="middle">enquanto o software estiver em uso</text>
+</svg>
+<ul>
+<li><strong>Especificação</strong>: o que o sistema deve fazer e com quais restrições (assunto do capítulo de requisitos).</li>
+<li><strong>Projeto e implementação</strong>: como o sistema se organiza (arquitetura, classes, banco) e a programação.</li>
+<li><strong>Validação</strong>: verificar se o sistema atende ao que o cliente precisa (testes, revisões).</li>
+<li><strong>Evolução</strong>: mudar o software depois de entregue, porque o negócio e as leis mudam.</li>
+</ul>
+
+<h3>Ciclo de vida do software</h3>
+<p><strong>Ciclo de vida</strong> é toda a existência do software: da ideia até ser desligado. Passa por concepção, desenvolvimento, operação, manutenção e <strong>descarte</strong> (retirada de uso).</p>
+<ul>
+<li><strong>Modelo de ciclo de vida</strong> (ou modelo de processo): é o "mapa" que diz em que ordem as atividades acontecem. Cascata, incremental, espiral e RUP estão no próximo capítulo.</li>
+<li><strong>Processo dirigido a planos</strong>: tudo é planejado antes, e o progresso é medido contra o plano.</li>
+<li><strong>Processo ágil</strong>: o planejamento é incremental, e fica mais fácil mudar no caminho.</li>
+<li>Para software sob encomenda, o custo de <strong>evolução</strong> costuma ser maior que o de desenvolvimento. A maior parte do custo vem depois que o sistema entra em uso.</li>
+</ul>
+
+<h3>ISO/IEC/IEEE 12207: processos do ciclo de vida</h3>
+<p>A norma <strong>ISO/IEC/IEEE 12207:2017</strong> cria um vocabulário comum para os processos do ciclo de vida do software. Ela vale para quem <strong>adquire</strong> e para quem <strong>fornece, desenvolve, opera, mantém e descarta</strong> software. Os processos ficam em quatro grupos:</p>
+<svg viewBox="0 0 620 350" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os quatro grupos de processos da ISO/IEC/IEEE 12207 de 2017. Acordo, com 2 processos: aquisição e fornecimento. Organizacionais de habilitação do projeto, com 6: modelo de ciclo de vida, infraestrutura, portfólio, recursos humanos, gestão da qualidade e conhecimento. Gestão técnica, com 8: planejamento, avaliação e controle, decisão, riscos, configuração, informação, medição e garantia da qualidade. Técnicos, com 14: análise de negócio ou missão, necessidades das partes interessadas, requisitos de software, arquitetura, projeto, análise de sistema, implementação, integração, verificação, transição, validação, operação, manutenção e descarte. Total de 30 processos</title>
+<rect x="8" y="10" width="110" height="52" rx="6" fill="#b5562b"/>
+<text x="63" y="32" font-size="14" fill="#ffffff" text-anchor="middle">Acordo</text>
+<text x="63" y="52" font-size="12" fill="#ffffff" text-anchor="middle">2 processos</text>
+<rect x="124" y="10" width="160" height="52" rx="6" fill="#6a3d9a"/>
+<text x="204" y="32" font-size="14" fill="#ffffff" text-anchor="middle">Organizacionais</text>
+<text x="204" y="52" font-size="12" fill="#ffffff" text-anchor="middle">6 processos</text>
+<rect x="290" y="10" width="160" height="52" rx="6" fill="#0b4f8f"/>
+<text x="370" y="32" font-size="14" fill="#ffffff" text-anchor="middle">Gestão técnica</text>
+<text x="370" y="52" font-size="12" fill="#ffffff" text-anchor="middle">8 processos</text>
+<rect x="456" y="10" width="156" height="52" rx="6" fill="#2e7d32"/>
+<text x="534" y="32" font-size="14" fill="#ffffff" text-anchor="middle">Técnicos</text>
+<text x="534" y="52" font-size="12" fill="#ffffff" text-anchor="middle">14 processos</text>
+<rect x="8" y="68" width="110" height="236" fill="#fdecd9" stroke="#b5562b"/>
+<rect x="124" y="68" width="160" height="236" fill="#efe6f6" stroke="#6a3d9a"/>
+<rect x="290" y="68" width="160" height="236" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="456" y="68" width="156" height="236" fill="#e4f4ea" stroke="#2e7d32"/>
+<text font-size="12" fill="#17202a"><tspan x="16" y="88">Aquisição</tspan><tspan x="16" y="104">Fornecimento</tspan></text>
+<text font-size="12" fill="#17202a"><tspan x="132" y="88">Modelo de ciclo de vida</tspan><tspan x="132" y="104">Infraestrutura</tspan><tspan x="132" y="120">Portfólio</tspan><tspan x="132" y="136">Recursos humanos</tspan><tspan x="132" y="152">Gestão da qualidade</tspan><tspan x="132" y="168">Conhecimento</tspan></text>
+<text font-size="12" fill="#17202a"><tspan x="298" y="88">Planejamento</tspan><tspan x="298" y="104">Avaliação e controle</tspan><tspan x="298" y="120">Decisão</tspan><tspan x="298" y="136">Riscos</tspan><tspan x="298" y="152">Configuração</tspan><tspan x="298" y="168">Informação</tspan><tspan x="298" y="184">Medição</tspan><tspan x="298" y="200">Garantia da qualidade</tspan></text>
+<text font-size="12" fill="#17202a"><tspan x="464" y="88">Análise de negócio</tspan><tspan x="464" y="104">Partes interessadas</tspan><tspan x="464" y="120">Requisitos de software</tspan><tspan x="464" y="136">Arquitetura</tspan><tspan x="464" y="152">Projeto (design)</tspan><tspan x="464" y="168">Análise de sistema</tspan><tspan x="464" y="184">Implementação</tspan><tspan x="464" y="200">Integração</tspan><tspan x="464" y="216">Verificação</tspan><tspan x="464" y="232">Transição</tspan><tspan x="464" y="248">Validação</tspan><tspan x="464" y="264">Operação</tspan><tspan x="464" y="280">Manutenção</tspan><tspan x="464" y="296">Descarte</tspan></text>
+<text x="310" y="332" font-size="14" fill="#17202a" text-anchor="middle">Total: 2 + 6 + 8 + 14 = 30 processos</text>
+</svg>
+<ul>
+<li><strong>Acordo</strong>: a relação entre quem compra e quem fornece (licitação e contrato entram aqui).</li>
+<li><strong>Organizacionais de habilitação do projeto</strong>: o que a organização oferece a todos os projetos (pessoas, infraestrutura, gestão da qualidade).</li>
+<li><strong>Gestão técnica</strong>: gerenciar o projeto (plano, riscos, configuração, medição). Atenção: <strong>gerência de configuração</strong> e <strong>garantia da qualidade</strong> estão aqui.</li>
+<li><strong>Técnicos</strong>: o trabalho de engenharia, do negócio ao descarte. <strong>Verificação</strong> e <strong>validação</strong> são processos separados.</li>
+<li>A 12207 diz <strong>o quê</strong> fazer (propósito e resultados de cada processo), não impõe um modelo de ciclo de vida nem um método.</li>
+<li>A edição de 2017 (conjunta ISO, IEC e IEEE) substituiu a de 2008. O IEEE já registra uma revisão de 2026; as provas recentes cobram a de 2017.</li>
+</ul>
+
+<h3>Papéis na equipe</h3>
+<table>
+<thead><tr><th>Papel</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td>Cliente e usuário</td><td>cliente paga e decide; usuário usa no dia a dia (podem ser pessoas diferentes)</td></tr>
+<tr><td>Analista de requisitos</td><td>levanta, escreve e valida o que o sistema deve fazer</td></tr>
+<tr><td>Arquiteto</td><td>define a estrutura geral e as decisões técnicas difíceis de mudar</td></tr>
+<tr><td>Desenvolvedor</td><td>projeta e programa os componentes</td></tr>
+<tr><td>Testador (analista de testes)</td><td>planeja e executa testes para achar defeitos</td></tr>
+<tr><td>Gerente de projeto</td><td>planeja prazo, custo, equipe e riscos</td></tr>
+</tbody>
+</table>
+
+<h3>Ética profissional</h3>
+<p>O <strong>Código de Ética e Prática Profissional da Engenharia de Software</strong> (ACM e IEEE Computer Society) tem <strong>8 princípios</strong>. O primeiro e mais forte: agir de acordo com o <strong>interesse público</strong>.</p>
+<ul>
+<li>Os 8: <strong>Público</strong>, Cliente e empregador, Produto, Julgamento, Gestão, Profissão, Colegas e Si mesmo.</li>
+<li><strong>Confidencialidade</strong>: guardar o sigilo do cliente e do empregador, mesmo sem contrato assinado.</li>
+<li><strong>Competência</strong>: não aceitar trabalho fingindo saber mais do que sabe.</li>
+<li><strong>Propriedade intelectual</strong>: respeitar licenças, patentes e direitos autorais.</li>
+<li><strong>Mau uso do computador</strong>: não usar o conhecimento técnico para invadir ou prejudicar sistemas de outras pessoas.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Software é programa mais documentação associada, não só código.</li>
+<li>A "crise do software" é dos anos 1960; o termo engenharia de software ganhou força na conferência da OTAN de 1968.</li>
+<li>Os quatro atributos de Sommerville são manutenibilidade, confiança e proteção, eficiência e aceitabilidade; "baixo custo" não é um deles.</li>
+<li>As quatro atividades são especificação, projeto e implementação, validação e evolução; "manutenção" aparece dentro de evolução.</li>
+<li>Na 12207:2017, gerência de configuração e garantia da qualidade são processos de gestão técnica, não processos técnicos.</li>
+<li>A 12207 não obriga cascata nem nenhum outro modelo de ciclo de vida.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Engenharia de software é aplicar abordagem sistemática, disciplinada e quantificável ao software.</li>
+<li>Produto genérico atende o mercado; sob encomenda atende um cliente.</li>
+<li>Bom software: manutenível, confiável e protegido, eficiente e aceitável.</li>
+<li>Atividades fundamentais: especificação, projeto e implementação, validação, evolução.</li>
+<li>Ciclo de vida vai da concepção ao descarte; a evolução costuma custar mais que o desenvolvimento.</li>
+<li>ISO/IEC/IEEE 12207:2017: 4 grupos (acordo, organizacionais, gestão técnica, técnicos) e 30 processos.</li>
+<li>Código de ética ACM/IEEE: 8 princípios, com o interesse público em primeiro lugar.</li>
+</ul>
+</div>

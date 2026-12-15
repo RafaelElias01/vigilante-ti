@@ -1,0 +1,196 @@
+<h2>Arquitetura de software</h2>
+
+<p>Arquitetura é a organização fundamental de um sistema: seus elementos, as relações entre eles e os princípios que guiam o projeto e a evolução. Na prática, são as decisões caras de mudar depois.</p>
+
+<h3>Atributos de qualidade e trade-offs</h3>
+<p>A arquitetura é escolhida, sobretudo, pelos <strong>atributos de qualidade</strong> (requisitos não funcionais): disponibilidade, desempenho, segurança, modificabilidade, testabilidade, usabilidade e interoperabilidade. Melhorar um costuma piorar outro. Isso é um <strong>trade-off</strong> (troca).</p>
+<ul>
+<li>Mais criptografia e mais checagens: ganha segurança, perde desempenho.</li>
+<li>Réplicas de servidor: ganha disponibilidade, aumenta custo e complexidade.</li>
+</ul>
+<p>O ATAM, do SEI, é um método para avaliar uma arquitetura contra esses objetivos e expor os trade-offs.</p>
+
+<h3>Estilos e padrões arquiteturais</h3>
+<table>
+<thead><tr><th>Estilo</th><th>Ideia central</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Camadas</td><td>cada camada oferece serviços à de cima e usa a de baixo</td><td>apresentação, negócio, persistência</td></tr>
+<tr><td>Cliente-servidor</td><td>o servidor oferece serviços e espera pedidos; o cliente pede</td><td>navegador e servidor web</td></tr>
+<tr><td>MVC</td><td>separa modelo (dados e regras), visão (tela) e controlador (trata a entrada); a visão observa o modelo</td><td>aplicação web com rotas e páginas</td></tr>
+<tr><td>MVVM</td><td>a visão se liga (data binding) a um ViewModel, um modelo feito para a tela</td><td>apps desktop e mobile</td></tr>
+<tr><td>Pipes and filters</td><td>filtros independentes transformam dados; pipes levam a saída de um à entrada do próximo</td><td><code>cat log | grep erro | sort</code></td></tr>
+<tr><td>Orientada a eventos</td><td>componentes reagem a eventos; quem avisa não espera resposta</td><td>"nota fiscal emitida" dispara outros serviços</td></tr>
+<tr><td>Publish-subscribe</td><td>o publicador envia ao canal (broker); todos os assinantes recebem a cópia</td><td>fila de mensagens com tópicos</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>À esquerda, arquitetura em camadas: Apresentação no topo, depois Negócio, depois Persistência e, na base, Banco de dados, com setas para baixo mostrando que cada camada usa a de baixo. À direita, o MVC: o usuário fala com o Controlador; o Controlador altera o Modelo; o Modelo notifica a Visão por uma seta tracejada, no estilo Observer, e a Visão mostra o resultado ao usuário</title>
+<defs><marker id="c8a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="10" width="260" height="40" rx="6" fill="#0b4f8f"/>
+<text x="140" y="35" font-size="14" fill="#ffffff" text-anchor="middle">Apresentação (telas, API)</text>
+<rect x="10" y="68" width="260" height="40" rx="6" fill="#2e7d32"/>
+<text x="140" y="93" font-size="14" fill="#ffffff" text-anchor="middle">Negócio (regras)</text>
+<rect x="10" y="126" width="260" height="40" rx="6" fill="#b5562b"/>
+<text x="140" y="151" font-size="14" fill="#ffffff" text-anchor="middle">Persistência (acesso a dados)</text>
+<rect x="10" y="184" width="260" height="40" rx="6" fill="#4a5868"/>
+<text x="140" y="209" font-size="14" fill="#ffffff" text-anchor="middle">Banco de dados</text>
+<line x1="140" y1="50" x2="140" y2="66" stroke="#4a5868" stroke-width="2" marker-end="url(#c8a)"/>
+<line x1="140" y1="108" x2="140" y2="124" stroke="#4a5868" stroke-width="2" marker-end="url(#c8a)"/>
+<line x1="140" y1="166" x2="140" y2="182" stroke="#4a5868" stroke-width="2" marker-end="url(#c8a)"/>
+<text x="140" y="244" font-size="12" fill="#4a5868" text-anchor="middle">cada camada usa a de baixo</text>
+<rect x="420" y="20" width="130" height="44" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="485" y="47" font-size="14" fill="#2e7d32" text-anchor="middle">Modelo</text>
+<rect x="320" y="170" width="130" height="44" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="385" y="197" font-size="14" fill="#b5562b" text-anchor="middle">Controlador</text>
+<rect x="480" y="170" width="130" height="44" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="545" y="197" font-size="14" fill="#0b4f8f" text-anchor="middle">Visão</text>
+<line x1="400" y1="170" x2="460" y2="68" stroke="#4a5868" stroke-width="2" marker-end="url(#c8a)"/>
+<text x="378" y="115" font-size="12" fill="#4a5868">altera</text>
+<line x1="510" y1="66" x2="545" y2="166" stroke="#4a5868" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#c8a)"/>
+<text x="535" y="115" font-size="12" fill="#4a5868">notifica</text>
+<text x="385" y="238" font-size="12" fill="#4a5868" text-anchor="middle">entrada do usuário</text>
+<text x="545" y="238" font-size="12" fill="#4a5868" text-anchor="middle">o que o usuário vê</text>
+</svg>
+
+<h3>Monólito, SOA e microsserviços</h3>
+<ul>
+<li><strong>Monólito</strong>: uma aplicação construída e implantada como uma unidade. Qualquer mudança pede nova implantação do todo, e a escala é do todo.</li>
+<li><strong>SOA</strong> (arquitetura orientada a serviços): sistemas expõem serviços reutilizáveis, muitas vezes integrados por um barramento corporativo (ESB) que concentra roteamento e regras.</li>
+<li><strong>Microsserviços</strong>: a aplicação vira um conjunto de serviços pequenos, cada um no seu processo, organizados por capacidade de negócio e <strong>implantados de forma independente</strong>. Comunicação leve (HTTP, mensagens), "pontas inteligentes e canos burros", e cada serviço cuida dos próprios dados.</li>
+</ul>
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação. À esquerda, um monólito: uma única caixa com os módulos Protocolo, Tributos e RH, implantada inteira, ligada a um único banco de dados. À direita, microsserviços: os clientes web e mobile chamam um API gateway, que é a porta única de entrada e roteia para os serviços Protocolo, Tributos e RH; cada serviço tem o seu próprio banco</title>
+<defs><marker id="c8b" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="130" y="20" font-size="14" fill="#17202a" text-anchor="middle">Monólito</text>
+<rect x="10" y="30" width="240" height="130" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="25" y="45" width="100" height="40" rx="4" fill="#ffffff" stroke="#0b4f8f"/>
+<text x="75" y="70" font-size="13" fill="#0b4f8f" text-anchor="middle">Protocolo</text>
+<rect x="135" y="45" width="100" height="40" rx="4" fill="#ffffff" stroke="#0b4f8f"/>
+<text x="185" y="70" font-size="13" fill="#0b4f8f" text-anchor="middle">Tributos</text>
+<rect x="80" y="100" width="100" height="40" rx="4" fill="#ffffff" stroke="#0b4f8f"/>
+<text x="130" y="125" font-size="13" fill="#0b4f8f" text-anchor="middle">RH</text>
+<line x1="130" y1="160" x2="130" y2="186" stroke="#4a5868" stroke-width="2" marker-end="url(#c8b)"/>
+<rect x="70" y="188" width="120" height="36" rx="6" fill="#4a5868"/>
+<text x="130" y="211" font-size="13" fill="#ffffff" text-anchor="middle">um só banco</text>
+<text x="130" y="244" font-size="12" fill="#4a5868" text-anchor="middle">implanta tudo junto</text>
+<text x="450" y="20" font-size="14" fill="#17202a" text-anchor="middle">Microsserviços</text>
+<rect x="300" y="32" width="90" height="34" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="345" y="54" font-size="13" fill="#6a3d9a" text-anchor="middle">Web</text>
+<rect x="300" y="76" width="90" height="34" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="345" y="98" font-size="13" fill="#6a3d9a" text-anchor="middle">Mobile</text>
+<rect x="410" y="40" width="70" height="62" rx="6" fill="#b5562b"/>
+<text x="445" y="66" font-size="13" fill="#ffffff" text-anchor="middle">API</text>
+<text x="445" y="84" font-size="13" fill="#ffffff" text-anchor="middle">gateway</text>
+<line x1="390" y1="49" x2="408" y2="60" stroke="#4a5868" stroke-width="2" marker-end="url(#c8b)"/>
+<line x1="390" y1="93" x2="408" y2="82" stroke="#4a5868" stroke-width="2" marker-end="url(#c8b)"/>
+<rect x="495" y="30" width="84" height="30" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<rect x="588" y="33" width="24" height="24" rx="3" fill="#4a5868"/>
+<line x1="579" y1="45" x2="588" y2="45" stroke="#4a5868" stroke-width="2"/>
+<text x="537" y="50" font-size="13" fill="#2e7d32" text-anchor="middle">Protocolo</text>
+<rect x="495" y="80" width="84" height="30" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<rect x="588" y="83" width="24" height="24" rx="3" fill="#4a5868"/>
+<line x1="579" y1="95" x2="588" y2="95" stroke="#4a5868" stroke-width="2"/>
+<text x="537" y="100" font-size="13" fill="#2e7d32" text-anchor="middle">Tributos</text>
+<rect x="495" y="130" width="84" height="30" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<rect x="588" y="133" width="24" height="24" rx="3" fill="#4a5868"/>
+<line x1="579" y1="145" x2="588" y2="145" stroke="#4a5868" stroke-width="2"/>
+<text x="537" y="150" font-size="13" fill="#2e7d32" text-anchor="middle">RH</text>
+<line x1="480" y1="60" x2="493" y2="47" stroke="#4a5868" stroke-width="2" marker-end="url(#c8b)"/>
+<line x1="480" y1="75" x2="493" y2="94" stroke="#4a5868" stroke-width="2" marker-end="url(#c8b)"/>
+<line x1="470" y1="102" x2="493" y2="142" stroke="#4a5868" stroke-width="2" marker-end="url(#c8b)"/>
+<text x="300" y="196" font-size="12" fill="#4a5868">cada serviço com seu banco</text>
+<text x="300" y="214" font-size="12" fill="#4a5868">e implantação independente</text>
+<text x="450" y="244" font-size="12" fill="#4a5868" text-anchor="middle">gateway: porta única, roteia e autentica</text>
+</svg>
+<p><strong>API gateway</strong> é a porta única de entrada para os clientes. Ele roteia o pedido ao serviço certo, pode juntar respostas de vários serviços e cuidar de autenticação. Custo: mais uma peça para manter e um salto de rede a mais.</p>
+<p><strong>Contêiner</strong> (Docker, por exemplo) é um processo isolado que leva junto os arquivos de que precisa para rodar. Divide o kernel do sistema hospedeiro, por isso é mais leve que uma máquina virtual.</p>
+
+<h3>API REST</h3>
+<p>REST (Representational State Transfer) é um estilo arquitetural descrito por Roy Fielding na sua tese de doutorado (2000). Ele é definido por restrições:</p>
+<ol>
+<li><strong>Cliente-servidor</strong>: separa interface e armazenamento.</li>
+<li><strong>Sem estado</strong> (stateless): cada pedido leva tudo o que o servidor precisa; o servidor não guarda a sessão do cliente.</li>
+<li><strong>Cache</strong>: a resposta diz se pode ou não ser guardada em cache.</li>
+<li><strong>Interface uniforme</strong>: identificação de recursos (URI), manipulação por representações (JSON, XML), mensagens autodescritivas e hipermídia como motor do estado da aplicação (HATEOAS).</li>
+<li><strong>Sistema em camadas</strong>: o cliente não sabe se fala com o servidor final ou com um intermediário (proxy, balanceador).</li>
+<li><strong>Código sob demanda</strong>: o servidor pode mandar código para o cliente rodar. É a única restrição <strong>opcional</strong>.</li>
+</ol>
+
+<h4>Métodos HTTP (RFC 9110)</h4>
+<ul>
+<li><strong>Seguro</strong>: só lê, não pede mudança no servidor.</li>
+<li><strong>Idempotente</strong>: repetir o mesmo pedido tem o mesmo efeito de fazê-lo uma vez.</li>
+<li>Todo método seguro é idempotente; o contrário não vale.</li>
+</ul>
+<table>
+<thead><tr><th>Método</th><th>Uso típico em API</th><th>Seguro / idempotente</th></tr></thead>
+<tbody>
+<tr><td>GET</td><td>ler um recurso</td><td>sim / sim</td></tr>
+<tr><td>HEAD</td><td>como GET, só os cabeçalhos</td><td>sim / sim</td></tr>
+<tr><td>OPTIONS</td><td>saber o que o recurso aceita</td><td>sim / sim</td></tr>
+<tr><td>PUT</td><td>criar ou substituir o recurso inteiro</td><td>não / sim</td></tr>
+<tr><td>DELETE</td><td>remover</td><td>não / sim</td></tr>
+<tr><td>POST</td><td>criar ou processar (ex.: abrir protocolo)</td><td>não / não</td></tr>
+<tr><td>PATCH</td><td>alterar parte do recurso (RFC 5789)</td><td>não / não garantido</td></tr>
+</tbody>
+</table>
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Conjuntos aninhados de métodos HTTP. O retângulo maior, dos idempotentes, contém o retângulo dos seguros, com GET, HEAD, OPTIONS e TRACE. Dentro dos idempotentes, mas fora dos seguros, ficam PUT e DELETE. Fora dos dois conjuntos ficam POST e PATCH</title>
+<rect x="10" y="10" width="420" height="180" rx="12" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="25" y="34" font-size="14" fill="#0b4f8f">Idempotentes</text>
+<rect x="30" y="50" width="230" height="120" rx="10" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="45" y="74" font-size="14" fill="#2e7d32">Seguros</text>
+<text x="45" y="104" font-size="14" fill="#17202a">GET, HEAD</text>
+<text x="45" y="132" font-size="14" fill="#17202a">OPTIONS, TRACE</text>
+<text x="290" y="104" font-size="14" fill="#17202a">PUT</text>
+<text x="290" y="132" font-size="14" fill="#17202a">DELETE</text>
+<rect x="450" y="50" width="160" height="120" rx="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="465" y="74" font-size="14" fill="#b5562b">Nenhum dos dois</text>
+<text x="465" y="104" font-size="14" fill="#17202a">POST</text>
+<text x="465" y="132" font-size="14" fill="#17202a">PATCH</text>
+</svg>
+
+<h4>Códigos de status</h4>
+<table>
+<thead><tr><th>Código</th><th>Nome</th><th>Quando aparece</th></tr></thead>
+<tbody>
+<tr><td>1xx a 5xx</td><td>classes</td><td>informativo, sucesso, redirecionamento, erro do cliente, erro do servidor</td></tr>
+<tr><td>200</td><td>OK</td><td>deu certo</td></tr>
+<tr><td>201</td><td>Created</td><td>recurso criado (após POST ou PUT)</td></tr>
+<tr><td>204</td><td>No Content</td><td>deu certo, sem corpo na resposta</td></tr>
+<tr><td>400</td><td>Bad Request</td><td>pedido malformado</td></tr>
+<tr><td>401</td><td>Unauthorized</td><td>falta autenticar (não se sabe quem é)</td></tr>
+<tr><td>403</td><td>Forbidden</td><td>sabe quem é, mas não tem permissão</td></tr>
+<tr><td>404 / 405</td><td>Not Found / Method Not Allowed</td><td>recurso não existe / método não aceito ali</td></tr>
+<tr><td>409</td><td>Conflict</td><td>conflita com o estado atual (ex.: CPF já cadastrado)</td></tr>
+<tr><td>500 / 503</td><td>Internal Server Error / Service Unavailable</td><td>erro genérico do servidor / fora do ar ou sobrecarregado</td></tr>
+</tbody>
+</table>
+
+<h3>The Twelve-Factor App</h3>
+<p>Doze práticas para aplicações entregues como serviço (nuvem): I base de código única no controle de versão; II dependências declaradas e isoladas; III <strong>configuração no ambiente</strong>; IV serviços de apoio como recursos anexados; V separar build, release e execução; VI <strong>processos sem estado</strong>; VII serviço exportado por porta; VIII escalar com mais processos; IX iniciar e parar rápido; X dev e produção parecidos; XI <strong>logs como fluxo de eventos</strong>; XII tarefas de administração como processos pontuais.</p>
+
+<div class="atencao">
+<ul>
+<li>Código sob demanda é a única restrição opcional do REST.</li>
+<li>PUT e DELETE são idempotentes, mas não são seguros.</li>
+<li>POST não é idempotente: repetir pode criar dois registros.</li>
+<li>401 = não autenticado; 403 = autenticado, sem permissão.</li>
+<li>Microsserviço não é "serviço pequeno" só no tamanho: a marca é a implantação independente.</li>
+<li>No MVC, o controlador trata a entrada; quem guarda dados e regras é o modelo.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Arquitetura: elementos, relações e princípios; decisões caras de mudar.</li>
+<li>Atributos de qualidade guiam a arquitetura e geram trade-offs.</li>
+<li>Estilos: camadas, cliente-servidor, MVC, MVVM, pipes and filters, eventos, publish-subscribe.</li>
+<li>Monólito implanta tudo junto; microsserviços implantam cada serviço separado.</li>
+<li>API gateway: porta única, roteia, agrega e autentica.</li>
+<li>REST: cliente-servidor, sem estado, cache, interface uniforme, camadas e código sob demanda (opcional).</li>
+<li>Seguros: GET, HEAD, OPTIONS, TRACE. Idempotentes: os seguros mais PUT e DELETE.</li>
+<li>Twelve-Factor: configuração no ambiente, processos sem estado, logs como fluxo.</li>
+</ul>
+</div>
