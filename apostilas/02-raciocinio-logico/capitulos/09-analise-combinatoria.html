@@ -1,0 +1,168 @@
+<h2>Princípio da contagem e análise combinatória</h2>
+
+<p>Análise combinatória é a parte da matemática que <strong>conta possibilidades</strong> sem precisar listar uma por uma: quantas senhas, quantas placas, quantas comissões, quantas filas. Quase tudo sai de uma ideia só, o <strong>princípio fundamental da contagem</strong>. As fórmulas (permutação, arranjo, combinação) são apenas atalhos para situações que se repetem.</p>
+
+<h3>Princípio multiplicativo: o "e" multiplica</h3>
+<p>Se uma tarefa é feita em etapas, com <strong>m</strong> opções na primeira etapa <strong>e</strong> <strong>n</strong> opções na segunda, o total de maneiras é <strong>m × n</strong>. Com mais etapas, continue multiplicando.</p>
+
+<div class="exemplo">
+<p><strong>Problema:</strong> um servidor tem 3 camisas e 2 calças. De quantas maneiras pode se vestir com uma camisa e uma calça?</p>
+<ol>
+<li>Etapa 1, escolher a camisa: 3 opções.</li>
+<li>Etapa 2, escolher a calça: 2 opções para cada camisa.</li>
+<li>Total: 3 × 2 = <strong>6</strong> maneiras (veja a árvore abaixo).</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 480 230" width="480" height="230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Árvore de possibilidades: 3 camisas, cada uma com 2 calças, dá 6 combinações</title>
+<text x="10" y="120" font-size="14" fill="#333">Início</text>
+<line x1="55" y1="115" x2="140" y2="45" stroke="#555"/>
+<line x1="55" y1="115" x2="140" y2="115" stroke="#555"/>
+<line x1="55" y1="115" x2="140" y2="185" stroke="#555"/>
+<text x="145" y="50" font-size="14" fill="#1a5fb4">Camisa 1</text>
+<text x="145" y="120" font-size="14" fill="#1a5fb4">Camisa 2</text>
+<text x="145" y="190" font-size="14" fill="#1a5fb4">Camisa 3</text>
+<line x1="210" y1="45" x2="290" y2="25" stroke="#555"/>
+<line x1="210" y1="45" x2="290" y2="65" stroke="#555"/>
+<line x1="210" y1="115" x2="290" y2="95" stroke="#555"/>
+<line x1="210" y1="115" x2="290" y2="135" stroke="#555"/>
+<line x1="210" y1="185" x2="290" y2="165" stroke="#555"/>
+<line x1="210" y1="185" x2="290" y2="205" stroke="#555"/>
+<text x="295" y="30" font-size="13" fill="#26a269">Calça A</text>
+<text x="295" y="70" font-size="13" fill="#26a269">Calça B</text>
+<text x="295" y="100" font-size="13" fill="#26a269">Calça A</text>
+<text x="295" y="140" font-size="13" fill="#26a269">Calça B</text>
+<text x="295" y="170" font-size="13" fill="#26a269">Calça A</text>
+<text x="295" y="210" font-size="13" fill="#26a269">Calça B</text>
+<text x="370" y="120" font-size="14" fill="#c01c28">3 × 2 = 6</text>
+</svg>
+
+<p>O método prático é o das <strong>caixinhas</strong>: desenhe um traço para cada posição, escreva em cada traço quantas opções existem para ele e multiplique.</p>
+
+<div class="exemplo">
+<p><strong>Senhas de 4 dígitos</strong> (algarismos de 0 a 9):</p>
+<ul>
+<li>Com repetição permitida: 10 × 10 × 10 × 10 = <strong>10.000</strong> senhas.</li>
+<li>Sem repetir dígito: 10 × 9 × 8 × 7 = <strong>5.040</strong> senhas (cada dígito usado sai da lista).</li>
+</ul>
+<p><strong>Placas</strong> no modelo antigo, com 3 letras (26 opções cada) seguidas de 4 algarismos:</p>
+<ul>
+<li>26 × 26 × 26 × 10 × 10 × 10 × 10 = 17.576 × 10.000 = <strong>175.760.000</strong> placas.</li>
+</ul>
+</div>
+
+<h3>Princípio aditivo: o "ou" soma</h3>
+<p>Se a escolha é feita de um jeito <strong>ou</strong> de outro, e os dois grupos de casos não se misturam, some as quantidades.</p>
+<div class="exemplo">
+<ul>
+<li>Ir ao trabalho de ônibus (3 linhas) ou de trem (2 horários): 3 + 2 = <strong>5</strong> maneiras.</li>
+<li>Senhas com 2 ou com 3 dígitos (repetição permitida): 10² + 10³ = 100 + 1.000 = <strong>1.100</strong>.</li>
+</ul>
+</div>
+
+<h3>Fatorial</h3>
+<p>O fatorial de n (escreve-se <strong>n!</strong>) é o produto de n até 1: n! = n × (n − 1) × ... × 2 × 1. Por definição, <strong>0! = 1</strong>.</p>
+<table>
+<thead><tr><th>n</th><th>n!</th></tr></thead>
+<tbody>
+<tr><td>0 e 1</td><td>1</td></tr>
+<tr><td>2</td><td>2</td></tr>
+<tr><td>3</td><td>6</td></tr>
+<tr><td>4</td><td>24</td></tr>
+<tr><td>5</td><td>120</td></tr>
+<tr><td>6</td><td>720</td></tr>
+</tbody>
+</table>
+<p>Para dividir fatoriais, não calcule tudo: corte o que se repete. Exemplo: 8! ÷ 6! = (8 × 7 × 6!) ÷ 6! = 8 × 7 = <strong>56</strong>.</p>
+
+<h3>Permutação simples: organizar todos os elementos</h3>
+<p>Permutar é <strong>trocar de lugar</strong> todos os elementos. Com n elementos diferentes, há <strong>n!</strong> ordens possíveis (n opções para o 1º lugar, n − 1 para o 2º, e assim por diante).</p>
+<div class="exemplo">
+<p><strong>Anagramas</strong> são as "palavras" (com ou sem sentido) formadas trocando as letras de lugar.</p>
+<ol>
+<li>PROVA tem 5 letras diferentes: 5! = <strong>120</strong> anagramas.</li>
+<li>Começando com vogal: a 1ª caixinha só aceita O ou A (2 opções); as outras 4 letras se organizam em 4! = 24 ordens. Total: 2 × 24 = <strong>48</strong>.</li>
+<li>Começando com P e terminando com A: as pontas estão fixas; as 3 letras do meio dão 3! = <strong>6</strong>.</li>
+</ol>
+</div>
+
+<h3>Permutação com repetição: letras repetidas</h3>
+<p>Se alguma letra se repete, trocar as letras iguais entre si não cria palavra nova. Por isso se divide pelo fatorial de cada repetição: <strong>n! ÷ (a! × b! × ...)</strong>.</p>
+<div class="exemplo">
+<ol>
+<li>ARARA: 5 letras, com A três vezes e R duas vezes. 5! ÷ (3! × 2!) = 120 ÷ 12 = <strong>10</strong>.</li>
+<li>BANANA: 6 letras, com A três vezes e N duas vezes. 6! ÷ (3! × 2!) = 720 ÷ 12 = <strong>60</strong>.</li>
+</ol>
+</div>
+
+<h3>Arranjo ou combinação? Pergunte se a ordem importa</h3>
+<p>Quando se escolhem <strong>p</strong> elementos de um grupo de <strong>n</strong>, faça o teste: <strong>troque dois escolhidos de lugar</strong>. Se o resultado mudou, a ordem importa e é <strong>arranjo</strong>. Se continuou o mesmo, a ordem não importa e é <strong>combinação</strong>.</p>
+<ul>
+<li>Arranjo: A(n, p) = n! ÷ (n − p)!, que é o mesmo que fazer as caixinhas.</li>
+<li>Combinação: C(n, p) = n! ÷ [p! × (n − p)!], ou seja, o arranjo dividido por p!.</li>
+<li>Alguns livros escrevem A<sub>n,p</sub> e C<sub>n,p</sub>; a ideia é a mesma.</li>
+</ul>
+<table>
+<thead><tr><th>Situação</th><th>A ordem importa?</th><th>Ferramenta</th></tr></thead>
+<tbody>
+<tr><td>Escolher presidente, vice e secretário</td><td>Sim: cargos diferentes</td><td>Arranjo</td></tr>
+<tr><td>Formar uma comissão de 3 membros</td><td>Não: todos têm a mesma função</td><td>Combinação</td></tr>
+<tr><td>Senha com dígitos distintos</td><td>Sim: 123 é diferente de 321</td><td>Arranjo</td></tr>
+<tr><td>Escolher 2 projetos para avaliar</td><td>Não: o par é o mesmo</td><td>Combinação</td></tr>
+<tr><td>Pódio com 1º, 2º e 3º lugares</td><td>Sim: posições diferentes</td><td>Arranjo</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p><strong>Problema:</strong> 10 servidores se candidatam.</p>
+<ol>
+<li>Para escolher presidente, vice e secretário (ordem importa): 10 × 9 × 8 = <strong>720</strong>.</li>
+<li>Para formar uma comissão de 3 membros (ordem não importa): cada grupo de 3 pessoas aparece 3! = 6 vezes entre os 720 arranjos.</li>
+<li>Logo, C(10, 3) = 720 ÷ 6 = <strong>120</strong> comissões.</li>
+</ol>
+</div>
+<div class="atencao">
+<ul>
+<li>Cargos, posições, senhas e filas: a ordem importa.</li>
+<li>Comissões, grupos, equipes e "escolher x itens": a ordem não importa.</li>
+<li>Na dúvida, faça as caixinhas e depois pergunte: preciso dividir pelas trocas?</li>
+</ul>
+</div>
+
+<h3>Problemas com restrição</h3>
+<p>Regra de ouro: <strong>atenda primeiro a restrição</strong>, depois distribua o resto.</p>
+<div class="exemplo">
+<p><strong>Juntos e separados:</strong> 5 servidores vão posar em fila para uma foto, entre eles Ana e Beto.</p>
+<ol>
+<li>Ana e Beto juntos: amarre os dois num "bloco". Agora há 4 itens para organizar: 4! = 24.</li>
+<li>Dentro do bloco, eles podem trocar de lugar (Ana-Beto ou Beto-Ana): 2! = 2.</li>
+<li>Juntos: 24 × 2 = <strong>48</strong>.</li>
+<li>Separados: total menos juntos = 5! − 48 = 120 − 48 = <strong>72</strong>.</li>
+</ol>
+</div>
+<div class="exemplo">
+<p><strong>Comissões com condição:</strong> um setor tem 5 analistas e 4 técnicos. Vai-se formar uma comissão de 3 pessoas.</p>
+<ol>
+<li>Exatamente 2 técnicos: escolha os técnicos <strong>e</strong> o analista. C(4, 2) × C(5, 1) = 6 × 5 = <strong>30</strong>.</li>
+<li>Pelo menos 1 técnico: total menos as comissões sem nenhum técnico. C(9, 3) − C(5, 3) = 84 − 10 = <strong>74</strong>.</li>
+</ol>
+</div>
+<div class="atencao">
+<ul>
+<li>"Pelo menos um" quase sempre sai mais fácil por <strong>total − nenhum</strong>.</li>
+<li>Armadilha: escolher "1 técnico garantido" e depois "2 quaisquer" dá 4 × C(8, 2) = 112, que conta a mesma comissão mais de uma vez.</li>
+<li>"Juntos": bloco e multiplique pelas trocas dentro do bloco.</li>
+<li>"Separados": total − juntos.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>"E" multiplica (etapas); "ou" soma (casos que não se misturam).</li>
+<li>Caixinhas: um traço por posição, opções em cada um, multiplique.</li>
+<li>Permutação de n elementos diferentes: n!; com repetições, divida pelo fatorial de cada repetição.</li>
+<li>Trocou a ordem e mudou o resultado: arranjo. Não mudou: combinação.</li>
+<li>Combinação = arranjo ÷ p!.</li>
+<li>Restrição primeiro; "pelo menos um" e "separados" saem pelo total menos o caso contrário.</li>
+</ul>
+</div>

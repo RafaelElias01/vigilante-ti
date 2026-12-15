@@ -11,7 +11,10 @@ import { origem } from './modelo/origem.mjs';
 import { validarBanco } from './modelo/sorteio.mjs';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
-export const APOSTILAS = [{ numero: 1, pasta: '01-portugues', titulo: 'Língua Portuguesa' }];
+export const APOSTILAS = [
+  { numero: 1, pasta: '01-portugues', titulo: 'Língua Portuguesa' },
+  { numero: 2, pasta: '02-raciocinio-logico', titulo: 'Raciocínio Lógico' },
+];
 const doisDigitos = (n) => String(n).padStart(2, '0');
 
 // Caixas de atenção e resumo, contando os <div> de dentro até fechar a certa.

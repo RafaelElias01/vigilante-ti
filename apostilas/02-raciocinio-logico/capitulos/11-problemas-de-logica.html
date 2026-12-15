@@ -1,0 +1,119 @@
+<h2>Problemas de lógica: verdades, mentiras e associações</h2>
+
+<p>Estes problemas não pedem fórmula nenhuma: pedem <strong>organização</strong>. Há dois tipos principais. No primeiro, algumas pessoas mentem e outras falam a verdade, e você descobre quem é quem. No segundo, é preciso <strong>associar</strong> pessoas a setores, cidades ou cargos a partir de pistas. Nos dois, o segredo é o mesmo: testar com calma e anotar tudo.</p>
+
+<h3>Verdades e mentiras: testar hipóteses uma a uma</h3>
+<p>O método que sempre funciona é a <strong>tentativa organizada</strong>:</p>
+<ol>
+<li>Liste as hipóteses possíveis (quem é o culpado, ou quem fala a verdade).</li>
+<li>Para cada hipótese, marque cada frase como V ou F.</li>
+<li>Compare com a regra do enunciado (por exemplo, "só um fala a verdade").</li>
+<li>Descarte as hipóteses que quebram a regra. A que sobra é a resposta.</li>
+</ol>
+
+<div class="exemplo">
+<p><strong>Problema:</strong> Uma impressora foi quebrada por uma só pessoa entre Ana, Bruno e Carla. Ana diz: "Foi o Bruno." Bruno diz: "Não fui eu." Carla diz: "Não fui eu." Só um deles fala a verdade. Quem quebrou?</p>
+<table>
+<thead><tr><th>Hipótese (culpado)</th><th>Frases (Ana, Bruno, Carla)</th><th>Nº de verdades</th></tr></thead>
+<tbody>
+<tr><td>Ana</td><td>F, V, V</td><td>2 (descarta)</td></tr>
+<tr><td>Bruno</td><td>V, F, V</td><td>2 (descarta)</td></tr>
+<tr><td>Carla</td><td>F, V, F</td><td>1 (serve)</td></tr>
+</tbody>
+</table>
+<p>Só a hipótese "Carla" deixa exatamente uma verdade. Resposta: <strong>Carla</strong>.</p>
+</div>
+
+<h4>Atalho: frases que se contradizem</h4>
+<p>Se uma pessoa diz "foi o Gil" e outra diz "não foi o Gil", uma das duas é V e a outra é F, sempre. Isso já "gasta" uma verdade e uma mentira e ajuda a descobrir o valor das outras frases.</p>
+
+<h4>Verazes e mentirosos</h4>
+<p>Outro formato: cada pessoa é <strong>veraz</strong> (sempre fala a verdade) ou <strong>mentirosa</strong> (sempre mente). Teste cada tipo possível e veja se a frase da pessoa combina com o tipo dela.</p>
+
+<div class="exemplo">
+<p><strong>Problema:</strong> Marta diz: "Nós dois somos do mesmo tipo." Nilo diz: "Marta é mentirosa." Qual é o tipo de cada um?</p>
+<ol>
+<li>Hipótese Marta veraz: a frase dela é V, então Nilo também é veraz. Mas Nilo diz que Marta mente, o que seria F. Um veraz não diz F: <strong>descarta</strong>.</li>
+<li>Hipótese Marta mentirosa: a frase dela é F, então os dois são de tipos diferentes, e Nilo é veraz.</li>
+<li>Confira Nilo: ele diz "Marta é mentirosa", o que é V. Combina com Nilo veraz.</li>
+<li>Resposta única: <strong>Marta é mentirosa e Nilo é veraz</strong>.</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>Um veraz nunca diz "eu sou mentiroso"; um mentiroso também não (seria verdade).</li>
+<li>Logo, ninguém desse tipo de problema consegue dizer "eu minto".</li>
+<li>A frase de um mentiroso é falsa <strong>inteira</strong>: a negação de "A e B" é "não A ou não B".</li>
+<li>Sempre confira a resposta voltando a todas as frases.</li>
+</ul>
+</div>
+
+<h3>Associações: a tabela de eliminação</h3>
+<p>Nos problemas de associação, cada pessoa tem exatamente uma característica de cada tipo, sem repetir. A ferramenta é uma tabela que mostra, para cada pessoa, o que <strong>ainda é possível</strong> e o que já foi <strong>eliminado</strong>.</p>
+
+<div class="exemplo">
+<p><strong>Problema:</strong> Joana, Lucas e Mara trabalham, cada um, em um setor diferente: Protocolo, Compras ou TI. Pistas: (1) Joana não trabalha em Compras. (2) Lucas não trabalha em TI nem em Compras. Onde trabalha cada um?</p>
+<p><strong>Passo 1.</strong> Comece com tudo possível e aplique as pistas diretas:</p>
+<table>
+<thead><tr><th>Pessoa</th><th>Ainda possível</th><th>Eliminado</th></tr></thead>
+<tbody>
+<tr><td>Joana</td><td>Protocolo, TI</td><td>Compras (pista 1)</td></tr>
+<tr><td>Lucas</td><td>Protocolo</td><td>TI, Compras (pista 2)</td></tr>
+<tr><td>Mara</td><td>Protocolo, Compras, TI</td><td>nada ainda</td></tr>
+</tbody>
+</table>
+<p><strong>Passo 2.</strong> Lucas só tem uma opção: Protocolo. Risque Protocolo dos outros:</p>
+<table>
+<thead><tr><th>Pessoa</th><th>Ainda possível</th><th>Eliminado</th></tr></thead>
+<tbody>
+<tr><td>Joana</td><td>TI</td><td>Compras, Protocolo</td></tr>
+<tr><td>Lucas</td><td>Protocolo</td><td>TI, Compras</td></tr>
+<tr><td>Mara</td><td>Compras, TI</td><td>Protocolo</td></tr>
+</tbody>
+</table>
+<p><strong>Passo 3.</strong> Joana ficou só com TI. Risque TI de Mara: sobra Compras.</p>
+<p><strong>Resposta:</strong> Joana, TI; Lucas, Protocolo; Mara, Compras.</p>
+</div>
+
+<h4>Quando há mais de uma característica</h4>
+<p>Se cada pessoa tem setor <strong>e</strong> cidade, por exemplo, não tente pôr tudo numa tabela larga. Faça uma tabela de eliminação para cada característica e uma lista de ligações:</p>
+<ul>
+<li>Tabela 1: pessoa × setor (ainda possível / eliminado).</li>
+<li>Tabela 2: pessoa × cidade (ainda possível / eliminado).</li>
+<li>Lista de ligações: pistas que unem setor e cidade, como "quem trabalha no RH mora em Esteio".</li>
+<li>Cada vez que uma pessoa fica com uma única opção numa tabela, use a lista para cortar opções na outra.</li>
+</ul>
+
+<h4>Pistas de ordem</h4>
+<p>Pistas como "Rita trabalha acima de Paulo" ou "Sônia fica logo abaixo de Tiago" funcionam melhor com uma <strong>linha de posições</strong> (1º, 2º, 3º, 4º andar). Pistas de "logo abaixo" ou "vizinho" formam blocos que só cabem em poucos lugares: comece por elas.</p>
+
+<h3>Dicas de organização</h3>
+<ul>
+<li>Leia todas as pistas uma vez antes de começar.</li>
+<li>Comece pelas pistas mais <strong>fortes</strong>: as que fixam uma resposta ("Davi trabalha em Compras") ou as que eliminam várias opções de uma vez.</li>
+<li>Pista negativa ("Joana não trabalha em Compras") vira um risco na tabela.</li>
+<li>Pista do tipo "quem trabalha no RH mora em Esteio" liga duas tabelas: anote na lista de ligações.</li>
+<li>Toda vez que uma linha ficar com uma única opção, risque essa opção das outras linhas.</li>
+<li>Se travar, escolha uma pessoa com duas opções e teste uma delas. Se der contradição, a certa é a outra.</li>
+<li>No fim, confira a resposta com <strong>cada pista</strong>. Uma pista não usada é sinal de erro ou de questão com informação sobrando.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Em prova, as alternativas ajudam: teste cada uma contra as pistas e descarte as que quebram alguma.</li>
+<li>Cuidado com "não é possível determinar": só marque depois de achar duas soluções diferentes que respeitam todas as pistas.</li>
+<li>Pergunta "quem certamente..." pede algo que vale em todas as soluções possíveis.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Verdades e mentiras: liste as hipóteses e teste uma a uma contra a regra do enunciado.</li>
+<li>Duas frases que se contradizem: uma é V e a outra é F.</li>
+<li>Veraz sempre diz V; mentiroso sempre diz F; confira a frase de cada um com o tipo dele.</li>
+<li>Associação: tabela "ainda possível / eliminado", uma por característica.</li>
+<li>Linha com uma única opção: fixe e risque essa opção das outras.</li>
+<li>Comece pelas pistas fortes e confira a resposta com todas as pistas.</li>
+</ul>
+</div>

@@ -1,0 +1,175 @@
+<h2>Equivalências lógicas e negações</h2>
+
+<p>Duas proposições são <strong>equivalentes</strong> quando têm a mesma tabela-verdade: em todas as linhas, dão o mesmo resultado. Usa-se o símbolo ≡ (alguns livros usam ⇔). Saber trocar uma frase por outra equivalente, e saber negar uma frase do jeito certo, resolve boa parte das questões de lógica.</p>
+
+<h3>Equivalências do condicional</h3>
+<p>O condicional p → q tem duas equivalências importantes:</p>
+<ul>
+<li><strong>Contrapositiva:</strong> p → q ≡ ~q → ~p (inverte a ordem e nega as duas partes).</li>
+<li><strong>Troca pelo "ou":</strong> p → q ≡ ~p ∨ q (nega a primeira parte, mantém a segunda e troca a seta por "ou").</li>
+</ul>
+<table>
+<thead><tr><th>p, q</th><th>p → q</th><th>~q → ~p</th></tr></thead>
+<tbody>
+<tr><td>V, V</td><td>V</td><td>V (F → F)</td></tr>
+<tr><td>V, F</td><td>F</td><td>F (V → F)</td></tr>
+<tr><td>F, V</td><td>V</td><td>V (F → V)</td></tr>
+<tr><td>F, F</td><td>V</td><td>V (V → V)</td></tr>
+</tbody>
+</table>
+<p>As colunas são iguais. A coluna de ~p ∨ q, montada no capítulo anterior, também deu V, F, V, V.</p>
+
+<div class="exemplo">
+<p>"Se o servidor tem senha, então acessa o sistema."</p>
+<ol>
+<li>Separe: p = "o servidor tem senha"; q = "o servidor acessa o sistema". Forma: p → q.</li>
+<li>Contrapositiva (~q → ~p): "Se o servidor não acessa o sistema, então não tem senha."</li>
+<li>Com "ou" (~p ∨ q): "O servidor não tem senha ou acessa o sistema."</li>
+</ol>
+<p>As três frases dizem a mesma coisa.</p>
+</div>
+
+<h3>Recíproca e inversa: NÃO são equivalentes</h3>
+<table>
+<thead><tr><th>Nome</th><th>Forma</th><th>Equivale a p → q?</th></tr></thead>
+<tbody>
+<tr><td>Contrapositiva</td><td>~q → ~p</td><td>Sim</td></tr>
+<tr><td>Recíproca</td><td>q → p</td><td>Não</td></tr>
+<tr><td>Inversa</td><td>~p → ~q</td><td>Não</td></tr>
+</tbody>
+</table>
+<p>Basta uma linha para provar: p = F e q = V. Então p → q = F → V = V, mas a recíproca q → p = V → F = F, e a inversa ~p → ~q = V → F = F. Os valores diferem, logo não há equivalência. A recíproca e a inversa são equivalentes entre si, porque uma é a contrapositiva da outra.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Pegadinha:</strong> "Se chove, a rua molha" não garante "Se a rua molha, choveu" (alguém pode ter lavado a rua).</li>
+<li>Também não garante "Se não chove, a rua não molha".</li>
+<li>Só a contrapositiva é segura: "Se a rua não molhou, não choveu".</li>
+</ul>
+</div>
+
+<h3>Equivalências do bicondicional</h3>
+<ul>
+<li>p ↔ q ≡ (p → q) ∧ (q → p): é um condicional "nos dois sentidos".</li>
+<li>p ↔ q ≡ (p ∧ q) ∨ (~p ∧ ~q): as duas V ou as duas F.</li>
+<li>p ↔ q ≡ ~p ↔ ~q: negar os dois lados não muda o valor.</li>
+</ul>
+<div class="exemplo">
+<p>"O ponto é liberado se e somente se há feriado."</p>
+<ol>
+<li>Nos dois sentidos: "Se o ponto é liberado, então há feriado, e se há feriado, então o ponto é liberado."</li>
+<li>Com "e" e "ou": "O ponto é liberado e há feriado, ou o ponto não é liberado e não há feriado."</li>
+</ol>
+</div>
+
+<h3>Propriedades distributivas</h3>
+<p>Funcionam como a distributiva da multiplicação, em que 2 × (3 + 4) = 2 × 3 + 2 × 4:</p>
+<ul>
+<li>p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)</li>
+<li>p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)</li>
+</ul>
+<div class="exemplo">
+<p>"Rui é técnico e trabalha em Pelotas ou em Rio Grande."</p>
+<ol>
+<li>Forma: p ∧ (q ∨ r).</li>
+<li>Distribua o "e": (p ∧ q) ∨ (p ∧ r).</li>
+<li>Em palavras: "Rui é técnico e trabalha em Pelotas, ou Rui é técnico e trabalha em Rio Grande."</li>
+</ol>
+</div>
+
+<h3>Leis de De Morgan</h3>
+<p>Servem para negar o "e" e o "ou". A regra: <strong>nega as duas partes e troca o conectivo</strong>.</p>
+<ul>
+<li>~(p ∧ q) ≡ ~p ∨ ~q</li>
+<li>~(p ∨ q) ≡ ~p ∧ ~q</li>
+</ul>
+<table>
+<thead><tr><th>p, q</th><th>~(p ∧ q)</th><th>~p ∨ ~q</th></tr></thead>
+<tbody>
+<tr><td>V, V</td><td>F</td><td>F</td></tr>
+<tr><td>V, F</td><td>V</td><td>V</td></tr>
+<tr><td>F, V</td><td>V</td><td>V</td></tr>
+<tr><td>F, F</td><td>V</td><td>V</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>Negue: "Ana é analista e Bia é técnica."</p>
+<ol>
+<li>Forma: p ∧ q.</li>
+<li>Negue cada parte: "Ana não é analista"; "Bia não é técnica".</li>
+<li>Troque "e" por "ou": "Ana não é analista ou Bia não é técnica."</li>
+</ol>
+</div>
+
+<h3>A negação de cada conectivo</h3>
+<table>
+<thead><tr><th>Proposição</th><th>Negação</th><th>Como pensar</th></tr></thead>
+<tbody>
+<tr><td>~p</td><td>p</td><td>Dupla negação: ~(~p) ≡ p</td></tr>
+<tr><td>p ∧ q</td><td>~p ∨ ~q</td><td>Nega as duas e troca por "ou"</td></tr>
+<tr><td>p ∨ q</td><td>~p ∧ ~q</td><td>Nega as duas e troca por "e"</td></tr>
+<tr><td>p ⊻ q</td><td>p ↔ q</td><td>"Ou... ou" vira "se e somente se"</td></tr>
+<tr><td>p → q</td><td>p ∧ ~q</td><td>Mantém a primeira, põe "e", nega a segunda</td></tr>
+<tr><td>p ↔ q</td><td>p ⊻ q, ou (p ∧ ~q) ∨ (~p ∧ q)</td><td>"Se e somente se" vira "ou... ou"</td></tr>
+</tbody>
+</table>
+<p>Por que a negação de p → q é p ∧ ~q? Porque o condicional só é falso quando p é V e q é F. Negar o condicional é afirmar exatamente esse caso.</p>
+
+<div class="exemplo">
+<p>Negue: "Se o firewall está ativo, então a rede está protegida."</p>
+<ol>
+<li>Forma: p → q.</li>
+<li>Mantenha p: "O firewall está ativo".</li>
+<li>Troque a seta por "e" e negue q: "e a rede não está protegida".</li>
+<li>Negação: "O firewall está ativo e a rede não está protegida."</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p>Negue: "Se Ana é aprovada, então viaja e compra um carro." Forma: p → (q ∧ r).</p>
+<ol>
+<li>Negação do condicional (mantém p, nega o resto): p ∧ ~(q ∧ r).</li>
+<li>De Morgan na parte de dentro: ~(q ∧ r) ≡ ~q ∨ ~r.</li>
+<li>Resultado: p ∧ (~q ∨ ~r).</li>
+<li>Em palavras: "Ana é aprovada e, além disso, não viaja ou não compra um carro." Ela é aprovada, mas deixa de fazer pelo menos uma das duas coisas.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p>Negue: "Ou o técnico vai a Caxias, ou vai a Santa Maria."</p>
+<ol>
+<li>Forma: p ⊻ q (exatamente uma das viagens acontece).</li>
+<li>A negação é p ↔ q: as duas acontecem ou nenhuma acontece.</li>
+<li>Em palavras: "O técnico vai a Caxias se e somente se vai a Santa Maria."</li>
+</ol>
+</div>
+
+<h3>Roteiro para negar qualquer frase</h3>
+<ol>
+<li>Separe as proposições simples e dê uma letra a cada uma.</li>
+<li>Escreva a frase em símbolos, com parênteses onde houver dúvida.</li>
+<li>Comece pelo conectivo principal (o "de fora") e aplique a regra da tabela acima.</li>
+<li>Se a negação cair sobre um "e" ou um "ou" de dentro, aplique De Morgan.</li>
+<li>Elimine as duplas negações e volte para as palavras.</li>
+</ol>
+
+<div class="atencao">
+<ul>
+<li>A negação do condicional <strong>não</strong> tem seta: é p ∧ ~q.</li>
+<li>"Se não chove, a rua não molha" é a inversa, e não a negação de "Se chove, a rua molha".</li>
+<li>A negação de p ↔ q também pode ser escrita como p ↔ ~q ou como ~p ↔ q.</li>
+<li>Negar não é dizer o contrário: a negação de "o sistema está rápido" é "o sistema não está rápido", e não "está lento".</li>
+<li>Dupla negação se anula: "Não é verdade que o servidor não estuda" = "o servidor estuda".</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Equivalentes: mesma tabela-verdade em todas as linhas.</li>
+<li>p → q ≡ ~q → ~p ≡ ~p ∨ q; a recíproca e a inversa não são equivalentes.</li>
+<li>De Morgan: nega as partes e troca ∧ por ∨ (e ∨ por ∧).</li>
+<li>~(p → q) ≡ p ∧ ~q.</li>
+<li>~(p ↔ q) ≡ p ⊻ q, e ~(p ⊻ q) ≡ p ↔ q.</li>
+<li>~(~p) ≡ p.</li>
+</ul>
+</div>
