@@ -30,6 +30,8 @@ Decisoes do dono: D1 2o concurso = IFFar (pasta so na E5); D3 mover agora; D4 se
 - [ ] Defeito real achado pelo `conferir.mjs` (E1), nao corrigido: apostila de Portugues, correta e a mais longa em 47,2% das questoes com empate (36,6% sem empate), acima do limite de 30%. A 02 (Governanca) passa (29,5% com empate).
 
 ## Pendente
+- [ ] QUALIDADE (dono, 15/12): toda apostila no padrao de cursinho profissional (ver skill). A 02 Governanca tem ~4.800 palavras de teoria (~20 pag.), abaixo do padrao (Portugues: 13.600): aprofundar capitulo por capitulo, com Sonnet escrevendo e 2 Opus conferindo, ANTES de publicar no site.
+- [ ] DESIGN do site (dono, 15/12): depois da publicacao das apostilas, melhorar o design de https://rafaelelias01.github.io/vigilante-ti/ com um agente de UI; mexe em src/pagina.mjs: exige `npm run visual`, code review e olhar os prints.
 - [ ] ENVIO: repositório local próprio nesta pasta (PGE/.git), sem remoto. Fazer code review do código, criar repositório PÚBLICO (nome a combinar) (dono mandou publicar tudo; fontes "não redistribuir" ficam no .gitignore) e push. Reaproveitar `.github/workflows/apostilas.yml` do vigilante-ti para PDF e simulado.
 - [ ] Apostila de Raciocínio Lógico do vigilante-ti (02-raciocinio-logico) pode servir se o edital novo cobrar a matéria.
 - [ ] Criar `apostilas/PADRAO-FUNDATEC.md` a partir de `material/estilo-fundatec/ESTILO.md` e do `REVISAO-OPUS.md` da 02 (inclui: provas de 2026 têm 4 alternativas; formato "1ª parte..3ª parte"; 31% das questões da PGE 2021 têm código).
