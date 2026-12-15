@@ -1,0 +1,185 @@
+<h2>Memória virtual</h2>
+
+<p>No capítulo 05 cada processo precisava estar inteiro na RAM. A <strong>memória virtual</strong> quebra essa regra: só uma parte do programa fica residente na RAM, e o resto espera no disco. Assim um programa pode ser maior que a RAM, e cabem mais processos ao mesmo tempo. Funciona porque os programas têm <strong>localidade de referência</strong>: em cada momento usam só um pequeno conjunto de páginas.</p>
+
+<h3>Paginação sob demanda</h3>
+<p>Na <strong>paginação sob demanda</strong>, uma página só é carregada na RAM quando o processo a acessa pela primeira vez. Nada é trazido "por via das dúvidas". Cada entrada da tabela de páginas ganha bits de controle:</p>
+<ul>
+<li><strong>Bit de validade</strong> ou <strong>de presença</strong>: 1 se a página está na RAM; 0 se está no disco (ou não pertence ao processo).</li>
+<li><strong>Bit de referência</strong> (R, <em>accessed</em>): a MMU liga quando a página é lida ou escrita. O sistema zera de tempos em tempos.</li>
+<li><strong>Bit de modificação</strong> (M, <em>dirty</em>, sujo): a MMU liga quando há escrita. Página suja precisa ser gravada no disco antes de sair da RAM; página limpa pode ser só descartada.</li>
+</ul>
+
+<h3>Falta de página (page fault)</h3>
+<p>Quando o processo acessa uma página com bit de presença 0, a MMU gera uma interrupção: a <strong>falta de página</strong>. Não é erro do programa; é o mecanismo normal da memória virtual. O tratamento segue estes passos:</p>
+<ol>
+<li>A MMU detecta o bit de presença 0 e desvia para o núcleo (interrupção, <em>trap</em>).</li>
+<li>O núcleo confere se o endereço é válido. Se não for, encerra o processo (falha de segmentação).</li>
+<li>O núcleo acha um quadro livre. Se não houver, escolhe uma vítima com o algoritmo de substituição; se ela estiver suja, grava-a no disco.</li>
+<li>Pede ao disco a leitura da página. Durante a E/S o processo fica <strong>bloqueado</strong> e outro usa a CPU.</li>
+<li>Terminada a leitura, atualiza a tabela de páginas (quadro e bit de presença = 1).</li>
+<li>O processo volta a pronto e a instrução que causou a falta é <strong>executada de novo</strong>.</li>
+</ol>
+<div class="exemplo">
+<p>Quanto custa? Tempo efetivo = (1 − p) × tRAM + p × tfalta, sendo p a probabilidade de falta.</p>
+<ul>
+<li>RAM de 100 ns, falta de 8 ms (8.000.000 ns), uma falta a cada 1.000 acessos (p = 0,001).</li>
+<li>TEA = 0,999 × 100 + 0,001 × 8.000.000 = 99,9 + 8.000 = <strong>8.099,9 ns</strong>.</li>
+<li>Uma falta em mil deixou a memória cerca de 80 vezes mais lenta. Para piorar só 10% (110 ns), seria preciso menos de uma falta a cada 800 mil acessos.</li>
+</ul>
+</div>
+
+<h3>Algoritmos de substituição de páginas</h3>
+<p>Com a RAM cheia, cada falta obriga a escolher uma página para sair (a <strong>vítima</strong>). Os algoritmos são comparados contando faltas numa <strong>cadeia de referências</strong> (a lista das páginas acessadas, em ordem). As faltas que enchem os quadros vazios no início também contam.</p>
+<ul>
+<li><strong>Ótimo</strong> (OPT, MIN ou de Belady): tira a página que vai demorar mais para ser usada de novo. Dá o menor número possível de faltas, mas exige conhecer o futuro: não é implementável. Serve de régua para comparar os outros.</li>
+<li><strong>FIFO</strong> (primeiro a entrar, primeiro a sair): tira a página que está há mais tempo na RAM, mesmo que seja muito usada. Simples, mas pode ir mal.</li>
+<li><strong>LRU</strong> (<em>least recently used</em>, menos recentemente usada): tira a página que está há mais tempo <strong>sem ser acessada</strong>. Olha o passado para prever o futuro. Bom resultado, mas caro de implementar exatamente em hardware.</li>
+<li><strong>Segunda chance</strong>: FIFO melhorado. Se a página mais antiga tem R = 1, o sistema zera R e a manda para o fim da fila (ganha uma segunda chance). Sai a primeira com R = 0.</li>
+<li><strong>Relógio</strong> (<em>clock</em>): a mesma segunda chance, com as páginas numa lista circular e um ponteiro que gira. Evita mover páginas na fila.</li>
+<li><strong>NRU</strong> (<em>not recently used</em>): usa os bits R e M para formar quatro classes e tira uma página da classe mais baixa: 0 (R=0, M=0), 1 (R=0, M=1), 2 (R=1, M=0), 3 (R=1, M=1).</li>
+<li><strong>LFU</strong> (menos frequentemente usada) e <strong>MFU</strong> (mais frequentemente usada): contam acessos. Aparecem só como citação em prova. O MFU, em especial, costuma ir mal porque ignora a localidade.</li>
+</ul>
+<p>Exemplo com 3 quadros e a cadeia 7, 0, 1, 2, 0, 3, 0, 4, 2, 3. A simulação dá 9 faltas no FIFO, 8 no LRU e 6 no ótimo (o relógio, na versão em que a página entra com R = 1, dá 7). No desenho, F marca falta e o número em vermelho é a página que acabou de entrar.</p>
+
+<svg viewBox="0 0 620 340" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quadros passo a passo para a cadeia 7, 0, 1, 2, 0, 3, 0, 4, 2, 3 com 3 quadros. Colunas com fundo vermelho e letra F são faltas; o número em vermelho é a página que acabou de entrar. FIFO: entram 7, 0, 1; o 2 expulsa o 7; o 0 é acerto; o 3 expulsa o 0; o 0 expulsa o 1; o 4 expulsa o 2; o 2 expulsa o 3; o 3 expulsa o 0. Total FIFO: 9 faltas. LRU: entram 7, 0, 1; o 2 expulsa o 7; o 0 é acerto; o 3 expulsa o 1; o 0 é acerto; o 4 expulsa o 2; o 2 expulsa o 3; o 3 expulsa o 0. Total LRU: 8 faltas.</title>
+<rect x="10" y="10" width="600" height="24" rx="4" fill="#0b4f8f"/>
+<text x="310" y="27" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">FIFO, 3 quadros: 9 faltas</text>
+<rect x="91" y="40" width="48" height="122" fill="#fbe3e3"/>
+<rect x="143" y="40" width="48" height="122" fill="#fbe3e3"/>
+<rect x="195" y="40" width="48" height="122" fill="#fbe3e3"/>
+<rect x="247" y="40" width="48" height="122" fill="#fbe3e3"/>
+<rect x="351" y="40" width="48" height="122" fill="#fbe3e3"/>
+<rect x="403" y="40" width="48" height="122" fill="#fbe3e3"/>
+<rect x="455" y="40" width="48" height="122" fill="#fbe3e3"/>
+<rect x="507" y="40" width="48" height="122" fill="#fbe3e3"/>
+<rect x="559" y="40" width="48" height="122" fill="#fbe3e3"/>
+<rect x="10" y="40" width="600" height="122" fill="none" stroke="#0b4f8f"/>
+<text x="20" y="58" font-size="13" font-weight="bold" fill="#17202a">ref</text>
+<text y="58" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle"><tspan x="115">7</tspan><tspan x="167">0</tspan><tspan x="219">1</tspan><tspan x="271">2</tspan><tspan x="323">0</tspan><tspan x="375">3</tspan><tspan x="427">0</tspan><tspan x="479">4</tspan><tspan x="531">2</tspan><tspan x="583">3</tspan></text>
+<line x1="10" y1="64" x2="610" y2="64" stroke="#0b4f8f"/>
+<text x="20" y="82" font-size="13" fill="#4a5868">quadro 1</text>
+<text y="82" font-size="13" fill="#17202a" text-anchor="middle"><tspan x="115" fill="#b3261e" font-weight="bold">7</tspan><tspan x="167">7</tspan><tspan x="219">7</tspan><tspan x="271" fill="#b3261e" font-weight="bold">2</tspan><tspan x="323">2</tspan><tspan x="375">2</tspan><tspan x="427">2</tspan><tspan x="479" fill="#b3261e" font-weight="bold">4</tspan><tspan x="531">4</tspan><tspan x="583">4</tspan></text>
+<text x="20" y="106" font-size="13" fill="#4a5868">quadro 2</text>
+<text y="106" font-size="13" fill="#17202a" text-anchor="middle"><tspan x="167" fill="#b3261e" font-weight="bold">0</tspan><tspan x="219">0</tspan><tspan x="271">0</tspan><tspan x="323">0</tspan><tspan x="375" fill="#b3261e" font-weight="bold">3</tspan><tspan x="427">3</tspan><tspan x="479">3</tspan><tspan x="531" fill="#b3261e" font-weight="bold">2</tspan><tspan x="583">2</tspan></text>
+<text x="20" y="130" font-size="13" fill="#4a5868">quadro 3</text>
+<text y="130" font-size="13" fill="#17202a" text-anchor="middle"><tspan x="219" fill="#b3261e" font-weight="bold">1</tspan><tspan x="271">1</tspan><tspan x="323">1</tspan><tspan x="375">1</tspan><tspan x="427" fill="#b3261e" font-weight="bold">0</tspan><tspan x="479">0</tspan><tspan x="531">0</tspan><tspan x="583" fill="#b3261e" font-weight="bold">3</tspan></text>
+<text x="20" y="154" font-size="13" fill="#b3261e">falta</text>
+<text y="154" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle"><tspan x="115">F</tspan><tspan x="167">F</tspan><tspan x="219">F</tspan><tspan x="271">F</tspan><tspan x="375">F</tspan><tspan x="427">F</tspan><tspan x="479">F</tspan><tspan x="531">F</tspan><tspan x="583">F</tspan></text>
+<rect x="10" y="178" width="600" height="24" rx="4" fill="#2e7d32"/>
+<text x="310" y="195" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">LRU, 3 quadros: 8 faltas</text>
+<rect x="91" y="208" width="48" height="122" fill="#fbe3e3"/>
+<rect x="143" y="208" width="48" height="122" fill="#fbe3e3"/>
+<rect x="195" y="208" width="48" height="122" fill="#fbe3e3"/>
+<rect x="247" y="208" width="48" height="122" fill="#fbe3e3"/>
+<rect x="351" y="208" width="48" height="122" fill="#fbe3e3"/>
+<rect x="455" y="208" width="48" height="122" fill="#fbe3e3"/>
+<rect x="507" y="208" width="48" height="122" fill="#fbe3e3"/>
+<rect x="559" y="208" width="48" height="122" fill="#fbe3e3"/>
+<rect x="10" y="208" width="600" height="122" fill="none" stroke="#2e7d32"/>
+<text x="20" y="226" font-size="13" font-weight="bold" fill="#17202a">ref</text>
+<text y="226" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle"><tspan x="115">7</tspan><tspan x="167">0</tspan><tspan x="219">1</tspan><tspan x="271">2</tspan><tspan x="323">0</tspan><tspan x="375">3</tspan><tspan x="427">0</tspan><tspan x="479">4</tspan><tspan x="531">2</tspan><tspan x="583">3</tspan></text>
+<line x1="10" y1="232" x2="610" y2="232" stroke="#2e7d32"/>
+<text x="20" y="250" font-size="13" fill="#4a5868">quadro 1</text>
+<text y="250" font-size="13" fill="#17202a" text-anchor="middle"><tspan x="115" fill="#b3261e" font-weight="bold">7</tspan><tspan x="167">7</tspan><tspan x="219">7</tspan><tspan x="271" fill="#b3261e" font-weight="bold">2</tspan><tspan x="323">2</tspan><tspan x="375">2</tspan><tspan x="427">2</tspan><tspan x="479" fill="#b3261e" font-weight="bold">4</tspan><tspan x="531">4</tspan><tspan x="583">4</tspan></text>
+<text x="20" y="274" font-size="13" fill="#4a5868">quadro 2</text>
+<text y="274" font-size="13" fill="#17202a" text-anchor="middle"><tspan x="167" fill="#b3261e" font-weight="bold">0</tspan><tspan x="219">0</tspan><tspan x="271">0</tspan><tspan x="323">0</tspan><tspan x="375">0</tspan><tspan x="427">0</tspan><tspan x="479">0</tspan><tspan x="531">0</tspan><tspan x="583" fill="#b3261e" font-weight="bold">3</tspan></text>
+<text x="20" y="298" font-size="13" fill="#4a5868">quadro 3</text>
+<text y="298" font-size="13" fill="#17202a" text-anchor="middle"><tspan x="219" fill="#b3261e" font-weight="bold">1</tspan><tspan x="271">1</tspan><tspan x="323">1</tspan><tspan x="375" fill="#b3261e" font-weight="bold">3</tspan><tspan x="427">3</tspan><tspan x="479">3</tspan><tspan x="531" fill="#b3261e" font-weight="bold">2</tspan><tspan x="583">2</tspan></text>
+<text x="20" y="322" font-size="13" fill="#b3261e">falta</text>
+<text y="322" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle"><tspan x="115">F</tspan><tspan x="167">F</tspan><tspan x="219">F</tspan><tspan x="271">F</tspan><tspan x="375">F</tspan><tspan x="479">F</tspan><tspan x="531">F</tspan><tspan x="583">F</tspan></text>
+</svg>
+
+<h4>Anomalia de Belady</h4>
+<p>O bom senso diz: mais quadros, menos faltas. No FIFO isso nem sempre vale. Com a cadeia clássica 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5, o FIFO tem 9 faltas com 3 quadros e 10 faltas com 4 quadros. É a <strong>anomalia de Belady</strong>. LRU e ótimo não sofrem dela: com mais quadros, a memória de N quadros está sempre contida na de N + 1 (propriedade de pilha).</p>
+
+<svg viewBox="0 0 620 198" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Anomalia de Belady com FIFO na cadeia 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5. Com 3 quadros há 9 faltas; os acertos são o 1 e o 2 logo depois do 5 e o último 5. Com 4 quadros há 10 faltas; os acertos são só o segundo 1 e o segundo 2. Aumentar a memória aumentou as faltas. LRU e o algoritmo ótimo não sofrem dessa anomalia.</title>
+<text x="310" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">FIFO na cadeia clássica: F = falta, · = acerto</text>
+<text x="20" y="54" font-size="13" font-weight="bold" fill="#17202a">referência</text>
+<text y="54" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle"><tspan x="140">1</tspan><tspan x="179">2</tspan><tspan x="218">3</tspan><tspan x="257">4</tspan><tspan x="296">1</tspan><tspan x="335">2</tspan><tspan x="374">5</tspan><tspan x="413">1</tspan><tspan x="452">2</tspan><tspan x="491">3</tspan><tspan x="530">4</tspan><tspan x="569">5</tspan></text>
+<rect x="10" y="70" width="600" height="34" rx="4" fill="#eef1f4" stroke="#b5562b"/>
+<rect x="125" y="75" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="164" y="75" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="203" y="75" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="242" y="75" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="281" y="75" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="320" y="75" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="359" y="75" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="476" y="75" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="515" y="75" width="30" height="24" rx="3" fill="#b3261e"/>
+<text x="20" y="92" font-size="13" font-weight="bold" fill="#b5562b">3 quadros: 9</text>
+<text y="92" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle"><tspan x="140">F</tspan><tspan x="179">F</tspan><tspan x="218">F</tspan><tspan x="257">F</tspan><tspan x="296">F</tspan><tspan x="335">F</tspan><tspan x="374">F</tspan><tspan x="491">F</tspan><tspan x="530">F</tspan></text>
+<text y="92" font-size="13" fill="#17202a" text-anchor="middle"><tspan x="413">·</tspan><tspan x="452">·</tspan><tspan x="569">·</tspan></text>
+<rect x="10" y="114" width="600" height="34" rx="4" fill="#eef1f4" stroke="#6a3d9a"/>
+<rect x="125" y="119" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="164" y="119" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="203" y="119" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="242" y="119" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="359" y="119" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="398" y="119" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="437" y="119" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="476" y="119" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="515" y="119" width="30" height="24" rx="3" fill="#b3261e"/>
+<rect x="554" y="119" width="30" height="24" rx="3" fill="#b3261e"/>
+<text x="20" y="136" font-size="13" font-weight="bold" fill="#6a3d9a">4 quadros: 10</text>
+<text y="136" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle"><tspan x="140">F</tspan><tspan x="179">F</tspan><tspan x="218">F</tspan><tspan x="257">F</tspan><tspan x="374">F</tspan><tspan x="413">F</tspan><tspan x="452">F</tspan><tspan x="491">F</tspan><tspan x="530">F</tspan><tspan x="569">F</tspan></text>
+<text y="136" font-size="13" fill="#17202a" text-anchor="middle"><tspan x="296">·</tspan><tspan x="335">·</tspan></text>
+<rect x="10" y="158" width="600" height="30" rx="4" fill="#b3261e"/>
+<text x="310" y="178" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Mais quadros (9 → 10 faltas): é a anomalia de Belady. LRU e OPT não sofrem dela.</text>
+</svg>
+
+<h3>Alocação de quadros: global × local</h3>
+<ul>
+<li><strong>Substituição local:</strong> cada processo tem seu conjunto de quadros e só escolhe vítimas entre as próprias páginas. Um processo não atrapalha o outro.</li>
+<li><strong>Substituição global:</strong> todos os quadros formam um único conjunto; a vítima pode ser de qualquer processo. Aproveita melhor a RAM, mas um processo "rouba" quadros dos outros.</li>
+</ul>
+
+<h3>Thrashing e conjunto de trabalho</h3>
+<p><strong>Thrashing</strong> (paginação excessiva) é quando o sistema passa mais tempo trocando páginas com o disco do que executando. Acontece quando os processos ativos precisam de mais páginas do que cabem na RAM. Cada falta expulsa uma página que logo será usada de novo, o que gera outra falta. A CPU fica ociosa esperando o disco. Armadilha: se o sistema reage aumentando a multiprogramação (mais processos para "ocupar a CPU"), o thrashing piora.</p>
+<p>O <strong>conjunto de trabalho</strong> (<em>working set</em>) de um processo é o conjunto de páginas que ele acessou nas últimas Δ referências (a janela). Se cada processo tiver seu conjunto de trabalho inteiro na RAM, quase não há faltas.</p>
+<div class="exemplo">
+<p>Cadeia 2, 6, 1, 5, 7, 7, 7, 7, 5, 1, ... com janela Δ = 5.</p>
+<ul>
+<li>Após a 5ª referência: janela 2, 6, 1, 5, 7 → conjunto {1, 2, 5, 6, 7}, tamanho 5.</li>
+<li>Após a 10ª referência: janela 7, 7, 7, 5, 1 → conjunto {1, 5, 7}, tamanho 3.</li>
+</ul>
+<p>Se a soma dos conjuntos de trabalho de todos os processos passa do número de quadros, é hora de <strong>suspender</strong> processos (tirá-los da memória) até a soma caber. Isso reduz a multiprogramação e acaba com o thrashing.</p>
+</div>
+
+<h3>Área de troca no Linux e no Windows</h3>
+<ul>
+<li><strong>Linux:</strong> a área de troca (<em>swap</em>) pode ser uma partição ou um arquivo. <code>mkswap</code> prepara a área; <code>swapon</code> ativa; <code>swapoff</code> desativa.</li>
+<li><strong>Windows:</strong> o arquivo de paginação (<em>page file</em>) é o <code>pagefile.sys</code>, oculto, na raiz de uma partição. Pode haver um por partição. Também pode guardar o despejo de memória quando o sistema trava.</li>
+</ul>
+<pre><code>cat /proc/swaps     # áreas de troca em uso
+swapon --show       # o mesmo, em formato de tabela
+free -h             # linha "Swap:" mostra total e uso</code></pre>
+<p>No contêiner de testes desta apostila não havia swap: <code>cat /proc/swaps</code> mostrou só o cabeçalho (Filename, Type, Size, Used, Priority), <code>swapon --show</code> não imprimiu nada e <code>free -h</code> mostrou <code>Swap: 0B</code>. Ativar ou criar swap exige root.</p>
+
+<div class="atencao">
+<ul>
+<li>Falta de página é evento normal; só é erro quando o endereço é inválido.</li>
+<li>O ótimo dá o mínimo de faltas, mas não é implementável; serve de comparação.</li>
+<li>LRU olha o passado (uso mais antigo); FIFO olha a chegada (entrada mais antiga).</li>
+<li>Anomalia de Belady: FIFO pode ter mais faltas com mais quadros; LRU e ótimo, não.</li>
+<li>Página suja (M = 1) precisa ser gravada no disco antes de ser substituída.</li>
+<li>No thrashing, aumentar o número de processos piora; a saída é reduzir a multiprogramação.</li>
+<li>Nas contas, as faltas que preenchem os quadros vazios no início também contam.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Memória virtual: só parte do programa fica na RAM; o resto fica no disco.</li>
+<li>Paginação sob demanda carrega a página no primeiro acesso.</li>
+<li>Bit de presença 0 gera falta de página; o processo fica bloqueado até a página chegar.</li>
+<li>Bit R marca uso recente; bit M (dirty) marca página modificada.</li>
+<li>OPT: sai a que demora mais para voltar; FIFO: a mais antiga; LRU: a usada há mais tempo.</li>
+<li>Segunda chance e relógio aproximam o LRU com o bit R; NRU usa R e M em quatro classes.</li>
+<li>Anomalia de Belady no FIFO: cadeia clássica dá 9 faltas com 3 quadros e 10 com 4.</li>
+<li>Thrashing: mais tempo paginando que executando; o conjunto de trabalho ajuda a evitar.</li>
+<li>Swap no Linux (partição ou arquivo); pagefile.sys no Windows.</li>
+</ul>
+</div>

@@ -1,0 +1,239 @@
+<h2>Windows: administração do sistema</h2>
+
+<p>A apostila 04 mostrou a área de trabalho, o Explorador, os atalhos e o Gerenciador de Tarefas. Este capítulo é para quem administra: arquitetura, edições, permissões NTFS, contas, Registro, serviços, logs, linha de comando, PowerShell e Active Directory.</p>
+
+<h3>Arquitetura em linhas gerais</h3>
+<p>O Windows separa o código em dois modos do processador:</p>
+<ul>
+<li><strong>Modo usuário</strong>: onde rodam os aplicativos. Cada processo tem o seu espaço de endereçamento virtual privado; um aplicativo não altera os dados de outro.</li>
+<li><strong>Modo núcleo</strong> (kernel): onde rodam os componentes centrais do sistema e os drivers. Todo código em modo núcleo compartilha um único espaço de endereçamento; um driver com defeito pode derrubar o sistema inteiro.</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Camadas do Windows. No alto, o modo usuário, com aplicativos, cada um no seu espaço de endereçamento privado. Uma linha separa o modo núcleo, que contém o executivo, com os gerentes de objetos, de memória, de processos e threads e de entrada e saída; o kernel, que escalona threads e trata interrupções; os drivers de dispositivo; e a HAL, camada de abstração de hardware, que esconde os detalhes do hardware. Embaixo de tudo, o hardware.</title>
+<rect x="10" y="10" width="600" height="60" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="20" y="30" font-size="13" font-weight="bold" fill="#0b4f8f">MODO USUÁRIO</text>
+<rect x="160" y="22" width="130" height="38" rx="5" fill="#0b4f8f"/>
+<text x="225" y="46" font-size="13" fill="#ffffff" text-anchor="middle">notepad.exe</text>
+<rect x="300" y="22" width="130" height="38" rx="5" fill="#0b4f8f"/>
+<text x="365" y="46" font-size="13" fill="#ffffff" text-anchor="middle">chrome.exe</text>
+<rect x="440" y="22" width="160" height="38" rx="5" fill="#0b4f8f"/>
+<text x="520" y="46" font-size="13" fill="#ffffff" text-anchor="middle">cada um isolado</text>
+<line x1="10" y1="82" x2="610" y2="82" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="10" y="94" width="600" height="110" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="20" y="114" font-size="13" font-weight="bold" fill="#6a3d9a">MODO NÚCLEO (um só espaço de endereçamento)</text>
+<rect x="20" y="124" width="300" height="34" rx="5" fill="#6a3d9a"/>
+<text x="170" y="146" font-size="13" fill="#ffffff" text-anchor="middle">Executivo: objetos, memória, E/S...</text>
+<rect x="330" y="124" width="130" height="34" rx="5" fill="#6a3d9a"/>
+<text x="395" y="146" font-size="13" fill="#ffffff" text-anchor="middle">Drivers</text>
+<rect x="470" y="124" width="130" height="34" rx="5" fill="#6a3d9a"/>
+<text x="535" y="146" font-size="13" fill="#ffffff" text-anchor="middle">Kernel</text>
+<rect x="20" y="164" width="580" height="32" rx="5" fill="#4a5868"/>
+<text x="310" y="185" font-size="13" fill="#ffffff" text-anchor="middle">HAL: camada de abstração de hardware (esconde os detalhes da máquina)</text>
+<rect x="10" y="212" width="600" height="32" rx="8" fill="#17202a"/>
+<text x="310" y="233" font-size="13" fill="#ffffff" text-anchor="middle">HARDWARE: processador, memória, discos, placas</text>
+</svg>
+
+<ul>
+<li><strong>Executivo</strong>: componentes que prestam serviços como gerência de objetos, de memória, de processos e threads, de entrada e saída e de configuração.</li>
+<li><strong>Kernel</strong>: operações de baixo nível, como escalonar threads e encaminhar interrupções.</li>
+<li><strong>HAL</strong>: esconde as diferenças entre modelos de hardware, para que o resto do sistema e os drivers não dependam delas.</li>
+</ul>
+
+<h3>Edições</h3>
+<ul>
+<li><strong>Home</strong>: uso doméstico. Não tem o Editor de Política de Grupo Local (<code>gpedit.msc</code>).</li>
+<li><strong>Pro</strong> e <strong>Enterprise</strong>: uso profissional e corporativo; trazem recursos como o BitLocker.</li>
+<li><strong>Windows Server</strong> (edições Standard e Datacenter): para servidores. Na instalação <strong>Server Core</strong> não há área de trabalho, de propósito: menos código, menos espaço em disco e menor superfície de ataque. Ele é administrado pela linha de comando, pelo PowerShell ou remotamente (RSAT, Windows Admin Center).</li>
+</ul>
+<p><strong>BitLocker</strong> criptografa volumes inteiros e protege os dados se o computador for perdido ou roubado; funciona melhor com o chip TPM.</p>
+
+<h3>Permissões NTFS</h3>
+<p>Em volumes NTFS, cada arquivo e pasta tem uma lista de controle de acesso (ACL). As permissões padrão são seis:</p>
+<table>
+<thead><tr><th>Permissão</th><th>O que libera</th></tr></thead>
+<tbody>
+<tr><td>Controle total</td><td>Tudo, inclusive mudar permissões e tomar posse</td></tr>
+<tr><td>Modificar</td><td>Ler, gravar, executar e excluir</td></tr>
+<tr><td>Ler e executar</td><td>Ler e rodar programas</td></tr>
+<tr><td>Listar conteúdo da pasta</td><td>Ver nomes de arquivos e subpastas (só para pastas)</td></tr>
+<tr><td>Leitura</td><td>Ver o conteúdo e os atributos</td></tr>
+<tr><td>Gravação</td><td>Criar e alterar conteúdo</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Herança</strong>: por padrão, um objeto herda as permissões da pasta-pai. Para dar a um objeto permissões diferentes das da pasta-pai, desativa-se a herança nele.</li>
+<li><strong>Soma</strong>: o usuário recebe a soma do que tem por conta própria e pelos grupos.</li>
+<li><strong>Negação</strong>: na ordem de avaliação, as entradas explícitas vêm antes das herdadas, e dentro delas a <strong>negação vem antes da permissão</strong>. Uma negação explícita de Gravação vence um Controle total explícito vindo de outro grupo.</li>
+</ul>
+
+<h4>NTFS × compartilhamento</h4>
+<p>Uma pasta compartilhada na rede tem duas camadas: a permissão de <strong>compartilhamento</strong> (Leitura, Alteração, Controle total) e a permissão <strong>NTFS</strong>. Uma não muda a outra. Para quem acessa <strong>pela rede</strong>, vale a <strong>mais restritiva</strong> das duas. Quem acessa sentado na máquina passa só pelo NTFS.</p>
+
+<svg viewBox="0 0 620 190" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Acesso a uma pasta compartilhada. Pela rede, o usuário passa por duas portas: a permissão de compartilhamento, que no exemplo é Alteração, e a permissão NTFS, que no exemplo é Leitura; o resultado efetivo é Leitura, a mais restritiva. Acesso local, sentado na máquina, passa só pela porta NTFS e também resulta em Leitura.</title>
+<defs><marker id="seta-09-11-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="65" y="60" font-size="13" fill="#17202a" text-anchor="middle">Pela rede</text>
+<line x1="120" y1="55" x2="158" y2="55" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-11-a)"/>
+<rect x="160" y="20" width="140" height="70" rx="6" fill="#b5562b"/>
+<text x="230" y="48" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Compartilhamento</text>
+<text x="230" y="70" font-size="13" fill="#ffffff" text-anchor="middle">Alteração</text>
+<line x1="300" y1="55" x2="338" y2="55" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-11-a)"/>
+<rect x="340" y="20" width="120" height="70" rx="6" fill="#0b4f8f"/>
+<text x="400" y="48" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">NTFS</text>
+<text x="400" y="70" font-size="13" fill="#ffffff" text-anchor="middle">Leitura</text>
+<line x1="460" y1="55" x2="488" y2="55" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-11-a)"/>
+<rect x="490" y="20" width="120" height="70" rx="6" fill="#2e7d32"/>
+<text x="550" y="48" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Efetiva</text>
+<text x="550" y="70" font-size="13" fill="#ffffff" text-anchor="middle">Leitura</text>
+<rect x="10" y="110" width="110" height="50" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="65" y="140" font-size="13" fill="#17202a" text-anchor="middle">Local</text>
+<line x1="120" y1="135" x2="338" y2="135" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-11-a)"/>
+<text x="230" y="127" font-size="12" fill="#4a5868" text-anchor="middle">não passa pelo compartilhamento</text>
+<rect x="340" y="110" width="120" height="50" rx="6" fill="#0b4f8f"/>
+<text x="400" y="140" font-size="13" fill="#ffffff" text-anchor="middle">NTFS: Leitura</text>
+<line x1="460" y1="135" x2="488" y2="135" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-11-a)"/>
+<rect x="490" y="110" width="120" height="50" rx="6" fill="#2e7d32"/>
+<text x="550" y="140" font-size="13" fill="#ffffff" text-anchor="middle">Leitura</text>
+<text x="310" y="182" font-size="13" fill="#b3261e" text-anchor="middle">pela rede vale a MAIS RESTRITIVA das duas</text>
+</svg>
+
+<h4>Mover × copiar</h4>
+<table>
+<thead><tr><th>Operação</th><th>O que acontece com as permissões</th></tr></thead>
+<tbody>
+<tr><td>Mover no mesmo volume</td><td>Mantém as permissões originais</td></tr>
+<tr><td>Mover para outro volume</td><td>Herda as da pasta de destino</td></tr>
+<tr><td>Copiar (qualquer volume)</td><td>Herda as da pasta de destino</td></tr>
+</tbody>
+</table>
+<p>Regra para decorar: só o <strong>mover dentro do mesmo volume</strong> preserva; todo o resto herda do destino.</p>
+
+<h3>Contas e UAC</h3>
+<ul>
+<li><strong>Conta local</strong>: existe só naquele computador, que é a própria autoridade de segurança. A conta Convidado vem desabilitada.</li>
+<li><strong>Conta Microsoft</strong>: ligada a um e-mail; sincroniza configurações e arquivos entre dispositivos.</li>
+<li><strong>Conta de domínio</strong>: guardada nos controladores de domínio do Active Directory; vale em todas as máquinas do domínio.</li>
+<li><strong>UAC</strong> (Controle de Conta de Usuário): mesmo um administrador trabalha com o token de usuário padrão. Quando algo exige privilégio, o UAC mostra um aviso para consentir a elevação.</li>
+</ul>
+
+<h3>Registro</h3>
+<p>O Registro é um banco de dados hierárquico central com as configurações do sistema, dos usuários, dos programas e do hardware. Abre-se com <code>regedit</code>. Chaves raiz:</p>
+<table>
+<thead><tr><th>Chave</th><th>Conteúdo</th></tr></thead>
+<tbody>
+<tr><td>HKEY_LOCAL_MACHINE (HKLM)</td><td>Configuração do computador, para qualquer usuário</td></tr>
+<tr><td>HKEY_CURRENT_USER (HKCU)</td><td>Preferências do usuário logado</td></tr>
+<tr><td>HKEY_USERS (HKU)</td><td>Perfis carregados; HKCU é uma subchave dela</td></tr>
+<tr><td>HKEY_CLASSES_ROOT (HKCR)</td><td>Associação de arquivos a programas (visão mesclada de HKLM e HKCU)</td></tr>
+<tr><td>HKEY_CURRENT_CONFIG (HKCC)</td><td>Perfil de hardware usado na inicialização</td></tr>
+</tbody>
+</table>
+
+<h3>Ferramentas gráficas de administração</h3>
+<ul>
+<li><strong>Serviços</strong> (<code>services.msc</code>): tipo de inicialização de cada serviço: <em>Automático</em> (sobe com o sistema), <em>Automático (atraso na inicialização)</em> (sobe logo depois do boot), <em>Manual</em> (só quando um usuário ou programa pede) e <em>Desativado</em> (não pode ser iniciado).</li>
+<li><strong>Visualizador de Eventos</strong> (<code>eventvwr.msc</code>): logs do Windows. <em>Aplicativo</em> registra eventos dos programas; <em>Segurança</em> registra auditoria, como logon bem-sucedido ou falho; <em>Sistema</em> registra eventos do Windows e dos serviços. Há ainda <em>Instalação</em> e <em>Eventos Encaminhados</em>.</li>
+<li><strong>Gerenciamento do Computador</strong> (<code>compmgmt.msc</code>): reúne discos, serviços, dispositivos, pastas compartilhadas e usuários.</li>
+<li><strong>Gerenciamento de Disco</strong> (<code>diskmgmt.msc</code>): iniciar disco novo, estender e reduzir volumes, trocar a letra da unidade.</li>
+<li><code>msconfig</code> (Configuração do Sistema): diagnosticar problemas na inicialização. <code>gpedit.msc</code>: diretivas locais (não existe no Home).</li>
+</ul>
+
+<h3>Linha de comando (cmd)</h3>
+<table>
+<thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td><code>ipconfig /all</code></td><td>Configuração TCP/IP completa de todos os adaptadores</td></tr>
+<tr><td><code>ipconfig /flushdns</code></td><td>Limpa o cache do resolvedor DNS</td></tr>
+<tr><td><code>ping /n 4 10.0.0.1</code></td><td>Envia 4 pedidos de eco ICMP</td></tr>
+<tr><td><code>tasklist</code></td><td>Lista os processos em execução</td></tr>
+<tr><td><code>taskkill /im notepad.exe /f</code></td><td>Encerra o processo à força, pelo nome da imagem</td></tr>
+<tr><td><code>sfc /scannow</code></td><td>Verifica e repara os arquivos protegidos do sistema</td></tr>
+<tr><td><code>chkdsk C: /f</code></td><td>Corrige erros do sistema de arquivos do volume</td></tr>
+<tr><td><code>gpupdate /force</code></td><td>Reaplica todas as diretivas de grupo</td></tr>
+<tr><td><code>net user maria /add</code></td><td>Cria a conta de usuário maria</td></tr>
+</tbody>
+</table>
+<ul>
+<li><code>ping</code> envia 4 pedidos por padrão; <code>/t</code> repete até ser interrompido.</li>
+<li><code>chkdsk</code> sem parâmetros só mostra o estado; <code>/f</code> corrige; <code>/r</code> também procura setores defeituosos.</li>
+<li><code>gpupdate</code> sozinho aplica só o que mudou; <code>/force</code> reaplica tudo.</li>
+</ul>
+
+<h3>PowerShell</h3>
+<p>No PowerShell, os comandos (cmdlets) têm nome <strong>Verbo-Substantivo</strong>: <code>Get-Process</code>, <code>Get-Service</code>, <code>Stop-Process</code>. A grande diferença para o cmd: o PowerShell passa <strong>objetos .NET</strong> pelo pipeline, e não texto. Por isso dá para filtrar por propriedade:</p>
+<pre><code>Get-Help Get-Service       # ajuda do cmdlet
+Get-Command *-Process      # acha comandos pelo nome
+Get-Service | Where-Object {$_.Status -eq "Running"}
+Get-Process | Get-Member   # propriedades do objeto
+Stop-Process -Name notepad -Force
+Get-ExecutionPolicy</code></pre>
+<p><strong>Política de execução</strong> controla se scripts rodam:</p>
+<ul>
+<li><em>Restricted</em>: não roda scripts; padrão nos Windows clientes.</li>
+<li><em>RemoteSigned</em>: scripts baixados da internet precisam de assinatura confiável; padrão no Windows Server.</li>
+<li><em>AllSigned</em>: todo script precisa de assinatura, até os locais. <em>Unrestricted</em> roda tudo (avisa nos baixados). <em>Bypass</em> não bloqueia nem avisa.</li>
+</ul>
+
+<h3>Active Directory e GPO</h3>
+<ul>
+<li><strong>Domínio</strong>: unidade de administração com contas e políticas comuns.</li>
+<li><strong>Controlador de domínio</strong> (DC): servidor que guarda as contas e autentica os usuários.</li>
+<li><strong>Árvore</strong>: domínios em hierarquia com nome DNS contíguo (ex.: <code>sefaz.local</code> e <code>ti.sefaz.local</code>).</li>
+<li><strong>Floresta</strong>: uma ou mais árvores (com um ou mais domínios) que compartilham esquema, configuração e catálogo global; é o limite de segurança.</li>
+<li><strong>UO</strong> (unidade organizacional): contêiner dentro do domínio para aplicar GPO ou delegar administração.</li>
+<li><strong>GPO</strong> (objeto de Política de Grupo): conjunto de configurações aplicado a usuários e computadores.</li>
+</ul>
+
+<svg viewBox="0 0 620 140" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ordem de aplicação das GPOs, LSDOU: primeiro a política Local, depois as GPOs do Site, depois as do Domínio e por último as da Unidade Organizacional, da UO pai para a UO filha. Cada uma sobrescreve a anterior; em conflito, vence a última aplicada, a da UO mais próxima do objeto.</title>
+<defs><marker id="seta-09-11-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="20" width="125" height="60" rx="8" fill="#4a5868"/>
+<text x="72" y="46" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">L</text>
+<text x="72" y="66" font-size="13" fill="#ffffff" text-anchor="middle">Local</text>
+<line x1="135" y1="50" x2="163" y2="50" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-11-b)"/>
+<rect x="165" y="20" width="125" height="60" rx="8" fill="#0b4f8f"/>
+<text x="227" y="46" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+<text x="227" y="66" font-size="13" fill="#ffffff" text-anchor="middle">Site</text>
+<line x1="290" y1="50" x2="318" y2="50" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-11-b)"/>
+<rect x="320" y="20" width="125" height="60" rx="8" fill="#6a3d9a"/>
+<text x="382" y="46" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">D</text>
+<text x="382" y="66" font-size="13" fill="#ffffff" text-anchor="middle">Domínio</text>
+<line x1="445" y1="50" x2="473" y2="50" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-11-b)"/>
+<rect x="475" y="20" width="135" height="60" rx="8" fill="#2e7d32"/>
+<text x="542" y="46" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">OU</text>
+<text x="542" y="66" font-size="13" fill="#ffffff" text-anchor="middle">UO pai → filha</text>
+<text x="310" y="108" font-size="13" fill="#17202a" text-anchor="middle">cada uma sobrescreve a anterior</text>
+<text x="310" y="128" font-size="13" fill="#b3261e" text-anchor="middle">em conflito vence a ÚLTIMA aplicada: a da UO</text>
+</svg>
+
+<h3>Windows Update</h3>
+<p>Atualizações de <strong>qualidade</strong> trazem correções de segurança e confiabilidade, todo mês, na segunda terça-feira (o "Patch Tuesday"). Atualizações de <strong>recursos</strong> (feature updates) saem uma vez por ano. Em empresas, o <strong>WSUS</strong> do Windows Server permite aprovar e adiar atualizações.</p>
+
+<div class="atencao">
+<ul>
+<li>Pela rede vale a mais restritiva entre compartilhamento e NTFS; localmente, só o NTFS.</li>
+<li>Mover no mesmo volume mantém as permissões; copiar ou mover para outro volume herda do destino.</li>
+<li>Negação explícita vence permissão explícita; entradas explícitas são avaliadas antes das herdadas.</li>
+<li>Na ordem LSDOU, a GPO da UO é aplicada por último e vence em conflito.</li>
+<li>Restricted é o padrão nos clientes; RemoteSigned é o padrão no Windows Server.</li>
+<li>Serviço Manual pode ser iniciado quando pedido; serviço Desativado não pode ser iniciado.</li>
+<li>Tentativas de logon aparecem no log Segurança, não no log Sistema.</li>
+<li><code>gpupdate /force</code> reaplica todas as diretivas; sem <code>/force</code>, só as alteradas.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Modo usuário isola aplicativos; modo núcleo tem executivo, kernel, drivers e HAL.</li>
+<li>Server Core não tem área de trabalho e é administrado por linha de comando ou remotamente.</li>
+<li>NTFS: Controle total, Modificar, Ler e executar, Listar conteúdo da pasta, Leitura, Gravação.</li>
+<li>Permissões se somam entre grupos, mas a negação explícita prevalece.</li>
+<li>HKLM vale para a máquina; HKCU para o usuário logado; HKCU fica dentro de HKU.</li>
+<li>Visualizador de Eventos: Aplicativo, Segurança e Sistema.</li>
+<li>sfc /scannow repara arquivos do sistema; chkdsk /f corrige o disco; gpupdate /force reaplica GPOs.</li>
+<li>PowerShell: Verbo-Substantivo e pipeline de objetos.</li>
+<li>AD: floresta contém árvores, árvores contêm domínios, domínios contêm UOs; GPO em ordem LSDOU.</li>
+</ul>
+</div>

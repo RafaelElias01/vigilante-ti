@@ -1,0 +1,213 @@
+<h2>Escalonamento de processos</h2>
+
+<p>Quando há mais processos prontos do que núcleos de CPU, alguém precisa decidir quem roda agora. Essa parte do SO é o <strong>escalonador</strong> (scheduler). O capítulo 02 mostrou os estados do processo; o escalonador é quem tira um processo de "pronto" e o põe em "executando". Este é o capítulo das contas: prepare lápis e papel.</p>
+
+<h3>Métricas: o que se quer medir</h3>
+<ul>
+<li><strong>Utilização da CPU</strong>: fração do tempo em que a CPU faz trabalho útil. Quanto maior, melhor.</li>
+<li><strong>Vazão</strong> (throughput): quantos processos terminam por unidade de tempo.</li>
+<li><strong>Tempo de retorno</strong> (turnaround, tempo de vida): do momento em que o processo chega até o momento em que termina. <strong>Retorno = término − chegada</strong>.</li>
+<li><strong>Tempo de espera</strong>: tempo total parado na fila de prontos. Sem E/S, <strong>espera = retorno − duração</strong>.</li>
+<li><strong>Tempo de resposta</strong>: da chegada até a <strong>primeira</strong> vez na CPU. Importa em sistemas interativos.</li>
+<li><strong>Justiça</strong>: processos parecidos devem receber tratamento parecido.</li>
+</ul>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Linha do tempo de um processo que dura 4 unidades. Chega no instante 2 e espera na fila de prontos, em cinza, até 5. Roda, em verde, de 5 a 7. Volta a esperar de 7 a 9. Roda de 9 a 11 e termina. Tempo de resposta: de 2 a 5, igual a 3. Tempo de retorno: de 2 a 11, igual a 9. Tempo de espera: soma dos trechos cinza, 3 mais 2, igual a 5, que é o retorno 9 menos a duração 4.</title>
+<defs><marker id="seta-09-03-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<line x1="40" y1="80" x2="590" y2="80" stroke="#4a5868" stroke-width="1"/>
+<rect x="120" y="50" width="120" height="30" fill="#eef1f4" stroke="#4a5868"/>
+<text x="180" y="70" font-size="12" fill="#17202a" text-anchor="middle">espera 3</text>
+<rect x="240" y="50" width="80" height="30" fill="#2e7d32"/>
+<text x="280" y="70" font-size="12" fill="#ffffff" text-anchor="middle">roda</text>
+<rect x="320" y="50" width="80" height="30" fill="#eef1f4" stroke="#4a5868"/>
+<text x="360" y="70" font-size="12" fill="#17202a" text-anchor="middle">espera 2</text>
+<rect x="400" y="50" width="80" height="30" fill="#2e7d32"/>
+<text x="440" y="70" font-size="12" fill="#ffffff" text-anchor="middle">roda</text>
+<text x="120" y="98" font-size="12" fill="#17202a" text-anchor="middle">2</text>
+<text x="240" y="98" font-size="12" fill="#17202a" text-anchor="middle">5</text>
+<text x="320" y="98" font-size="12" fill="#17202a" text-anchor="middle">7</text>
+<text x="400" y="98" font-size="12" fill="#17202a" text-anchor="middle">9</text>
+<text x="480" y="98" font-size="12" fill="#17202a" text-anchor="middle">11</text>
+<text x="120" y="38" font-size="12" fill="#0b4f8f" text-anchor="middle">chegada</text>
+<text x="480" y="38" font-size="12" fill="#b3261e" text-anchor="middle">término</text>
+<line x1="122" y1="122" x2="238" y2="122" stroke="#4a5868" stroke-width="2" marker-start="url(#seta-09-03-a)" marker-end="url(#seta-09-03-a)"/>
+<text x="180" y="140" font-size="12" fill="#6a3d9a" text-anchor="middle">resposta = 5 − 2 = 3</text>
+<line x1="122" y1="158" x2="478" y2="158" stroke="#4a5868" stroke-width="2" marker-start="url(#seta-09-03-a)" marker-end="url(#seta-09-03-a)"/>
+<text x="300" y="178" font-size="12" fill="#0b4f8f" text-anchor="middle">retorno = 11 − 2 = 9</text>
+<text x="300" y="194" font-size="12" fill="#17202a" text-anchor="middle">espera = 9 − 4 (duração) = 5 = soma dos trechos cinza</text>
+</svg>
+
+<p>Atenção ao nome "tempo de execução": alguns autores (como Maziero) usam "tempo de execução ou de vida" para o <strong>retorno</strong>; em outros textos, "tempo de execução" é só a duração na CPU (o burst). Confira pela definição dada no enunciado.</p>
+
+<h3>Conceitos de base</h3>
+<ul>
+<li><strong>Não preemptivo</strong> (cooperativo): quem está na CPU fica até terminar ou se bloquear. Windows 3.x e Mac OS 8 e 9 eram cooperativos.</li>
+<li><strong>Preemptivo</strong>: o SO pode tirar a CPU do processo, por fim de quantum ou porque chegou alguém mais prioritário. Depende da interrupção do temporizador.</li>
+<li><strong>CPU-bound</strong> (orientado a processamento): usa a CPU por longos períodos. Exemplo: compactar um arquivo grande.</li>
+<li><strong>I/O-bound</strong> (orientado a E/S): usa a CPU um pouco e logo espera disco, rede ou teclado. Exemplo: editor de texto.</li>
+<li><strong>Efeito comboio</strong>: processos curtos presos atrás de um longo, como carros atrás de um caminhão.</li>
+</ul>
+
+<h3>Os algoritmos</h3>
+<table>
+<thead><tr><th>Algoritmo</th><th>Regra</th><th>Preempção</th></tr></thead>
+<tbody>
+<tr><td>FCFS / FIFO</td><td>roda na ordem de chegada</td><td>não</td></tr>
+<tr><td>SJF (ou SPN)</td><td>escolhe o de menor duração entre os que já chegaram</td><td>não</td></tr>
+<tr><td>SRTF (ou SRT, PSJF, STCF)</td><td>escolhe o de menor tempo <strong>restante</strong>; quem chega mais curto toma a CPU</td><td>sim</td></tr>
+<tr><td>Prioridade</td><td>escolhe o de maior prioridade</td><td>pode ser das duas formas</td></tr>
+<tr><td>Round Robin (RR)</td><td>fila circular; cada um roda no máximo um quantum e volta ao fim da fila</td><td>sim</td></tr>
+</tbody>
+</table>
+<p>Os nomes variam: SJF (Shortest Job First) também aparece como SPN (Shortest Process Next). A versão preemptiva aparece como SRTF, SRT, PSJF ou STCF. Na prova, guie-se pela regra descrita.</p>
+<ul>
+<li><strong>FCFS</strong>: simples e justo na ordem, mas sofre efeito comboio.</li>
+<li><strong>SJF</strong>: quando todos chegam juntos, é ótimo (dá a menor espera média possível). Problema: o SO não sabe a duração antes; precisa estimar.</li>
+<li><strong>SRTF</strong>: dá os menores tempos médios de espera e de retorno. Problema: processos longos podem esperar para sempre se sempre chegam curtos.</li>
+<li><strong>RR</strong>: justo e com ótimo tempo de resposta, mas está entre os piores em tempo de retorno.</li>
+</ul>
+
+<h3>Exemplo resolvido</h3>
+<p>Quatro processos, tempos em milissegundos, troca de contexto de custo zero. Em empate, vence quem chegou antes.</p>
+<table>
+<thead><tr><th>Processo</th><th>Chegada</th><th>Duração</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>0</td><td>6</td></tr>
+<tr><td>P2</td><td>1</td><td>3</td></tr>
+<tr><td>P3</td><td>2</td><td>8</td></tr>
+<tr><td>P4</td><td>4</td><td>2</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 298" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Gráficos de Gantt dos processos P1 (chega em 0, dura 6, azul), P2 (chega em 1, dura 3, verde), P3 (chega em 2, dura 8, laranja) e P4 (chega em 4, dura 2, roxo). FCFS: P1 de 0 a 6, P2 de 6 a 9, P3 de 9 a 17, P4 de 17 a 19; espera média 6,25, retorno médio 11. SJF: P1 de 0 a 6, P4 de 6 a 8, P2 de 8 a 11, P3 de 11 a 19; espera média 4,5, retorno médio 9,25. SRTF: P1 de 0 a 1, P2 de 1 a 4, P4 de 4 a 6, P1 de 6 a 11, P3 de 11 a 19; espera média 3,5, retorno médio 8,25. RR q=2: P1 de 0 a 2, P2 de 2 a 4, P3 de 4 a 6, P1 de 6 a 8, P4 de 8 a 10, P2 de 10 a 11, P3 de 11 a 13, P1 de 13 a 15, P3 de 15 a 19; espera média 7,25, retorno médio 12.</title>
+<rect x="86" y="10" width="22" height="16" rx="3" fill="#0b4f8f"/>
+<text x="114" y="23" font-size="13" fill="#17202a">P1</text>
+<rect x="156" y="10" width="22" height="16" rx="3" fill="#2e7d32"/>
+<text x="184" y="23" font-size="13" fill="#17202a">P2</text>
+<rect x="226" y="10" width="22" height="16" rx="3" fill="#b5562b"/>
+<text x="254" y="23" font-size="13" fill="#17202a">P3</text>
+<rect x="296" y="10" width="22" height="16" rx="3" fill="#6a3d9a"/>
+<text x="324" y="23" font-size="13" fill="#17202a">P4</text>
+<text x="600" y="23" font-size="12" fill="#4a5868" text-anchor="end">números = instantes de tempo</text>
+<text x="10" y="66" font-size="13" font-weight="bold" fill="#17202a">FCFS</text>
+<g stroke="#ffffff"><rect x="86" y="46" width="162" height="30" fill="#0b4f8f"/><rect x="248" y="46" width="81" height="30" fill="#2e7d32"/><rect x="329" y="46" width="216" height="30" fill="#b5562b"/><rect x="545" y="46" width="54" height="30" fill="#6a3d9a"/></g>
+<g font-size="12" fill="#ffffff" text-anchor="middle"><text x="167" y="66">P1</text><text x="288.5" y="66">P2</text><text x="437" y="66">P3</text><text x="572" y="66">P4</text></g>
+<g font-size="12" fill="#4a5868" text-anchor="middle"><text x="86" y="90">0</text><text x="248" y="90">6</text><text x="329" y="90">9</text><text x="545" y="90">17</text><text x="599" y="90">19</text></g>
+<text x="10" y="128" font-size="13" font-weight="bold" fill="#17202a">SJF</text>
+<g stroke="#ffffff"><rect x="86" y="108" width="162" height="30" fill="#0b4f8f"/><rect x="248" y="108" width="54" height="30" fill="#6a3d9a"/><rect x="302" y="108" width="81" height="30" fill="#2e7d32"/><rect x="383" y="108" width="216" height="30" fill="#b5562b"/></g>
+<g font-size="12" fill="#ffffff" text-anchor="middle"><text x="167" y="128">P1</text><text x="275" y="128">P4</text><text x="342.5" y="128">P2</text><text x="491" y="128">P3</text></g>
+<g font-size="12" fill="#4a5868" text-anchor="middle"><text x="86" y="152">0</text><text x="248" y="152">6</text><text x="302" y="152">8</text><text x="383" y="152">11</text><text x="599" y="152">19</text></g>
+<text x="10" y="190" font-size="13" font-weight="bold" fill="#17202a">SRTF</text>
+<g stroke="#ffffff"><rect x="86" y="170" width="27" height="30" fill="#0b4f8f"/><rect x="113" y="170" width="81" height="30" fill="#2e7d32"/><rect x="194" y="170" width="54" height="30" fill="#6a3d9a"/><rect x="248" y="170" width="135" height="30" fill="#0b4f8f"/><rect x="383" y="170" width="216" height="30" fill="#b5562b"/></g>
+<g font-size="12" fill="#ffffff" text-anchor="middle"><text x="99.5" y="190">P1</text><text x="153.5" y="190">P2</text><text x="221" y="190">P4</text><text x="315.5" y="190">P1</text><text x="491" y="190">P3</text></g>
+<g font-size="12" fill="#4a5868" text-anchor="middle"><text x="86" y="214">0</text><text x="113" y="214">1</text><text x="194" y="214">4</text><text x="248" y="214">6</text><text x="383" y="214">11</text><text x="599" y="214">19</text></g>
+<text x="10" y="252" font-size="13" font-weight="bold" fill="#17202a">RR q=2</text>
+<g stroke="#ffffff"><rect x="86" y="232" width="54" height="30" fill="#0b4f8f"/><rect x="140" y="232" width="54" height="30" fill="#2e7d32"/><rect x="194" y="232" width="54" height="30" fill="#b5562b"/><rect x="248" y="232" width="54" height="30" fill="#0b4f8f"/><rect x="302" y="232" width="54" height="30" fill="#6a3d9a"/><rect x="356" y="232" width="27" height="30" fill="#2e7d32"/><rect x="383" y="232" width="54" height="30" fill="#b5562b"/><rect x="437" y="232" width="54" height="30" fill="#0b4f8f"/><rect x="491" y="232" width="108" height="30" fill="#b5562b"/></g>
+<g font-size="12" fill="#ffffff" text-anchor="middle"><text x="113" y="252">P1</text><text x="167" y="252">P2</text><text x="221" y="252">P3</text><text x="275" y="252">P1</text><text x="329" y="252">P4</text><text x="369.5" y="252">P2</text><text x="410" y="252">P3</text><text x="464" y="252">P1</text><text x="545" y="252">P3</text></g>
+<g font-size="12" fill="#4a5868" text-anchor="middle"><text x="86" y="276">0</text><text x="140" y="276">2</text><text x="194" y="276">4</text><text x="248" y="276">6</text><text x="302" y="276">8</text><text x="356" y="276">10</text><text x="383" y="276">11</text><text x="437" y="276">13</text><text x="491" y="276">15</text><text x="599" y="276">19</text></g>
+</svg>
+
+<div class="exemplo">
+<p><strong>FCFS, passo a passo.</strong> Término: P1 = 6, P2 = 9, P3 = 17, P4 = 19.</p>
+<p>Retorno (término − chegada): P1 = 6, P2 = 8, P3 = 15, P4 = 15. Média = 44 ÷ 4 = <strong>11</strong>.</p>
+<p>Espera (retorno − duração): P1 = 0, P2 = 5, P3 = 7, P4 = 13. Média = 25 ÷ 4 = <strong>6,25</strong>.</p>
+<p><strong>SRTF, o pulo do gato.</strong> Em 1, chega P2 (precisa de 3) e P1 ainda precisa de 5: P2 toma a CPU. Em 4, P2 termina; P4 chegou agora com 2, contra 5 de P1: roda P4. Em 6, P1 volta e termina em 11. P3 roda de 11 a 19. Esperas: P1 = 5, P2 = 0, P3 = 9, P4 = 0. Média = <strong>3,5</strong>.</p>
+<p><strong>RR com quantum 2.</strong> Regra de fila usada: quem chega no mesmo instante em que um quantum acaba entra na fila <strong>antes</strong> de quem acabou de sair da CPU. Em 2, a fila é P2, P3, P1. Esperas: P1 = 9, P2 = 7, P3 = 9, P4 = 4. Média = <strong>7,25</strong>.</p>
+</div>
+
+<table>
+<thead><tr><th>Algoritmo</th><th>Espera média</th><th>Retorno médio</th></tr></thead>
+<tbody>
+<tr><td>FCFS</td><td>6,25</td><td>11</td></tr>
+<tr><td>SJF</td><td>4,5</td><td>9,25</td></tr>
+<tr><td>SRTF</td><td>3,5</td><td>8,25</td></tr>
+<tr><td>RR (q = 2)</td><td>7,25</td><td>12</td></tr>
+</tbody>
+</table>
+<p>Repare: SRTF ganhou nas médias; RR perdeu nelas, mas foi o que deu a menor resposta média (1,75 contra 6,25 do FCFS). Todas as contas desta apostila foram conferidas num simulador.</p>
+
+<h3>Prioridade, inanição e envelhecimento</h3>
+<p>Cada processo recebe um número de prioridade. Atenção: em alguns sistemas número menor é prioridade maior; em outros, o contrário. O enunciado sempre precisa dizer qual.</p>
+<div class="exemplo">
+<p>Número menor = prioridade maior. P1 (chega 0, dura 5, prioridade 3), P2 (1, 2, prioridade 1), P3 (2, 4, prioridade 4), P4 (3, 1, prioridade 2).</p>
+<p><strong>Não preemptivo:</strong> P1 0–5, P2 5–7, P4 7–8, P3 8–12. Esperas 0, 4, 6 e 4: média <strong>3,5</strong>.</p>
+<p><strong>Preemptivo:</strong> P2 chega em 1 e toma a CPU de P1. Fica P1 0–1, P2 1–3, P4 3–4, P1 4–8, P3 8–12. Esperas 3, 0, 6 e 0: média <strong>2,25</strong>.</p>
+</div>
+<ul>
+<li><strong>Prioridade estática</strong>: não muda durante a vida do processo.</li>
+<li><strong>Prioridade dinâmica</strong>: o SO ajusta a prioridade conforme o comportamento ou a espera.</li>
+<li><strong>Inanição</strong> (starvation): um processo de baixa prioridade nunca chega à CPU porque sempre há alguém mais prioritário.</li>
+<li><strong>Envelhecimento</strong> (aging): a prioridade de quem espera sobe com o tempo de espera, até ele ser atendido. É a cura da inanição.</li>
+</ul>
+
+<h3>Round Robin e o tamanho do quantum</h3>
+<ul>
+<li><strong>Quantum muito grande</strong>: quase todo processo termina antes de o quantum acabar; o RR vira <strong>FCFS</strong>.</li>
+<li><strong>Quantum muito pequeno</strong>: a CPU passa boa parte do tempo em <strong>troca de contexto</strong>; a eficiência cai.</li>
+<li>O quantum deve ser bem maior que o custo da troca, para "diluir" esse custo, e pequeno o bastante para a resposta continuar boa.</li>
+</ul>
+
+<h3>Filas multinível</h3>
+<p><strong>Filas multinível</strong>: os prontos são separados em várias filas, cada uma com sua prioridade e seu próprio algoritmo (por exemplo, interativos em RR, lote em FCFS). Na versão simples, o processo fica sempre na mesma fila.</p>
+<p><strong>Filas multinível com realimentação</strong> (MLFQ, feedback): o processo <strong>muda de fila</strong> conforme o comportamento. O escalonador aprende com o passado para prever o futuro.</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Filas multinível com realimentação, com três filas. Fila 0, em verde, a de maior prioridade, com quantum pequeno; todo processo novo entra aqui. Fila 1, em azul, prioridade média, quantum maior. Fila 2, em laranja, menor prioridade, quantum ainda maior. Regras: a fila de cima sempre roda antes; dentro da mesma fila, Round Robin; quem gasta toda a sua cota de tempo num nível desce uma fila; processos interativos, que liberam a CPU cedo, tendem a ficar em cima; de tempos em tempos todos sobem para a fila 0, o que evita inanição.</title>
+<defs><marker id="seta-09-03-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker><marker id="seta-09-03-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6a3d9a"/></marker></defs>
+<text x="20" y="44" font-size="12" fill="#17202a">novo</text>
+<line x1="56" y1="40" x2="98" y2="40" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-03-b)"/>
+<rect x="100" y="20" width="320" height="40" rx="6" fill="#2e7d32"/>
+<text x="260" y="45" font-size="13" fill="#ffffff" text-anchor="middle">Fila 0: prioridade alta · quantum pequeno</text>
+<rect x="100" y="100" width="320" height="40" rx="6" fill="#0b4f8f"/>
+<text x="260" y="125" font-size="13" fill="#ffffff" text-anchor="middle">Fila 1: prioridade média · quantum maior</text>
+<rect x="100" y="180" width="320" height="40" rx="6" fill="#b5562b"/>
+<text x="260" y="205" font-size="13" fill="#ffffff" text-anchor="middle">Fila 2: prioridade baixa · quantum longo</text>
+<line x1="380" y1="62" x2="380" y2="97" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-03-b)"/>
+<line x1="380" y1="142" x2="380" y2="177" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-03-b)"/>
+<text x="430" y="78" font-size="12" fill="#17202a">gastou a cota</text>
+<text x="430" y="94" font-size="12" fill="#17202a">do nível: desce</text>
+<text x="430" y="158" font-size="12" fill="#17202a">gastou a cota</text>
+<text x="430" y="174" font-size="12" fill="#17202a">do nível: desce</text>
+<path d="M98,200 L70,200 L70,62 L98,52" fill="none" stroke="#6a3d9a" stroke-width="2" marker-end="url(#seta-09-03-c)"/>
+<text x="20" y="128" font-size="12" fill="#6a3d9a">a cada</text>
+<text x="20" y="144" font-size="12" fill="#6a3d9a">período:</text>
+<text x="20" y="160" font-size="12" fill="#6a3d9a">todos</text>
+<text x="20" y="176" font-size="12" fill="#6a3d9a">sobem</text>
+<text x="310" y="243" font-size="12" fill="#17202a" text-anchor="middle">fila de cima roda antes · mesma fila = Round Robin · interativos ficam em cima</text>
+</svg>
+
+<p>Resultado: processos interativos (I/O-bound) ficam nas filas de cima e respondem rápido; CPU-bound descem e rodam com quantum longo. A subida periódica de todos (boost) evita a inanição.</p>
+
+<h3>Tempo real e Linux, em uma linha cada</h3>
+<ul>
+<li><strong>Taxa monotônica</strong> (rate monotonic): prioridades fixas para tarefas periódicas; menor período = maior prioridade.</li>
+<li><strong>EDF</strong> (Earliest Deadline First): prioridade dinâmica; roda quem tem o prazo mais próximo. O Linux tem a classe <code>SCHED_DEADLINE</code>, baseada em EDF.</li>
+<li><strong>Linux</strong>: por muitos anos o escalonador padrão foi o <strong>CFS</strong> (Completely Fair Scheduler), que guarda os prontos numa árvore rubro-negra ordenada pelo tempo virtual de execução (vruntime). A partir do núcleo 6.6 ele passou a dar lugar ao <strong>EEVDF</strong>.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Retorno = término − chegada; espera = retorno − duração. Não esqueça de descontar a chegada.</li>
+<li>Resposta conta só até a primeira vez na CPU, não até o fim.</li>
+<li>SJF clássico é não preemptivo; o preemptivo é o SRTF.</li>
+<li>Quantum enorme faz o RR virar FCFS; quantum minúsculo afoga a CPU em trocas de contexto.</li>
+<li>Inanição é o problema; envelhecimento (aging) é a solução.</li>
+<li>Filas multinível simples não mudam o processo de fila; com realimentação, mudam.</li>
+<li>No RR, confira a regra de desempate: quem chega junto com o fim do quantum entra antes ou depois de quem sai.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Métricas: utilização, vazão, retorno, espera, resposta e justiça.</li>
+<li>Preemptivo pode tirar a CPU; não preemptivo espera o processo largar.</li>
+<li>FCFS sofre efeito comboio; SJF é ótimo quando todos chegam juntos.</li>
+<li>SRTF é o SJF preemptivo e dá as menores médias de espera e retorno.</li>
+<li>Prioridade causa inanição; envelhecimento resolve.</li>
+<li>RR é bom em resposta e ruim em retorno; o quantum decide o equilíbrio.</li>
+<li>MLFQ move processos entre filas conforme o uso da CPU e sobe todos de tempos em tempos.</li>
+<li>Tempo real: taxa monotônica (fixa) e EDF (dinâmica). Linux: CFS, hoje dando lugar ao EEVDF.</li>
+</ul>
+</div>

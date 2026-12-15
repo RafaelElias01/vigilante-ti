@@ -1,0 +1,251 @@
+<h2>Entrada/saída, discos e RAID</h2>
+
+<p>Entrada/saída (E/S) é toda troca de dados entre a CPU e os dispositivos: disco, teclado, rede, impressora. A apostila 04 apresentou as peças de hardware. Aqui vemos como o SO conversa com elas, como o disco gasta tempo e como o RAID junta vários discos.</p>
+
+<h3>Dispositivos, controladores e drivers</h3>
+<ul>
+<li><strong>Dispositivo de bloco</strong>: transfere blocos de tamanho fixo e permite ir direto a qualquer bloco. Ex.: HD, SSD, pen drive. No Linux aparece com <code>b</code> no <code>ls -l</code> (<code>/dev/sda</code>).</li>
+<li><strong>Dispositivo de caractere</strong>: transfere byte a byte, em sequência. Ex.: teclado, mouse, porta serial, terminal. Aparece com <code>c</code> (<code>/dev/tty</code>, <code>/dev/null</code>).</li>
+<li><strong>Controlador</strong> (controladora): o circuito eletrônico do dispositivo. Tem registradores de <strong>status</strong> (como está), de <strong>comando</strong> (o que fazer) e de <strong>dados</strong> (o que transferir).</li>
+<li><strong>Driver</strong>: o código do SO que sabe falar com um controlador específico. Roda dentro do núcleo, em modo privilegiado.</li>
+</ul>
+
+<h3>Três formas de fazer E/S</h3>
+<table>
+<thead><tr><th>Técnica</th><th>Como funciona</th><th>Custo para a CPU</th></tr></thead>
+<tbody>
+<tr><td>E/S programada (polling, PIO)</td><td>A CPU pergunta ao controlador, em laço, "já terminou?", e ela mesma copia cada dado.</td><td>Alto: <strong>espera ocupada</strong>, a CPU fica presa no laço.</td></tr>
+<tr><td>Por interrupção</td><td>A CPU manda a ordem e vai fazer outra coisa. O controlador gera uma <strong>interrupção</strong> (IRQ) quando termina.</td><td>Médio: sem espera, mas a CPU ainda copia os dados.</td></tr>
+<tr><td>DMA (acesso direto à memória)</td><td>Um controlador de DMA copia o bloco inteiro entre o dispositivo e a RAM e só interrompe a CPU no fim.</td><td>Baixo: ideal para blocos grandes (disco, rede).</td></tr>
+</tbody>
+</table>
+
+<h3>Buffer, cache e spooling</h3>
+<ul>
+<li><strong>Buffer</strong>: área de memória que guarda dados <strong>em trânsito</strong> entre dois lados de velocidades diferentes. Ex.: os pacotes que chegam pela placa de rede esperam num buffer.</li>
+<li><strong>Cache</strong>: memória rápida com <strong>cópias</strong> de dados usados com frequência, para não ir de novo ao disco. Foco em desempenho.</li>
+<li>Diferença que cai: o buffer pode ter a <strong>única</strong> cópia de um dado; o cache sempre tem uma <strong>cópia</strong> de algo que existe em outro lugar.</li>
+<li><strong>Spooling</strong>: fila em disco ou memória para um dispositivo que atende um trabalho por vez. Ex.: a impressora. Vários usuários mandam documentos; o spool guarda e entrega um de cada vez, sem misturar páginas.</li>
+</ul>
+
+<h3>Camadas do software de E/S</h3>
+<p>O código de E/S é organizado em camadas. Cada uma só conversa com a vizinha. De cima para baixo:</p>
+<ol>
+<li><strong>Programas do usuário e bibliotecas</strong>: chamam <code>read</code>, <code>write</code>, <code>printf</code>.</li>
+<li><strong>Software independente de dispositivo</strong> (subsistema de E/S do núcleo): dá nomes uniformes, faz buffer, cache e escalonamento de disco. No Linux, inclui a camada genérica de blocos.</li>
+<li><strong>Drivers de dispositivo</strong>: escondem os detalhes de cada hardware.</li>
+<li><strong>Tratadores de interrupção</strong>: acordam quem esperava a E/S terminar.</li>
+<li><strong>Hardware</strong>: controladores e dispositivos.</li>
+</ol>
+<p>A ideia central é a <strong>independência de dispositivo</strong>: o programa grava num pen drive ou num SSD do mesmo jeito. Os livros agrupam essas camadas de jeitos um pouco diferentes, mas a ordem é essa.</p>
+
+<h3>Disco rígido: geometria e tempo de acesso</h3>
+<ul>
+<li><strong>Trilha</strong>: círculo concêntrico na superfície do prato.</li>
+<li><strong>Setor</strong>: pedaço da trilha; tradicionalmente 512 bytes. É a menor unidade lida ou gravada.</li>
+<li><strong>Cilindro</strong>: o conjunto das trilhas na mesma posição em todas as faces. O braço move todas as cabeças juntas, então um cilindro é lido sem mover o braço.</li>
+</ul>
+<p><strong>Tempo de acesso = tempo de busca + latência rotacional + tempo de transferência.</strong></p>
+<ul>
+<li><strong>Busca</strong> (seek): mover o braço até o cilindro certo. É a parte mais cara.</li>
+<li><strong>Latência rotacional</strong>: esperar o setor passar sob a cabeça. Em média, <strong>meia volta</strong>.</li>
+<li><strong>Transferência</strong>: ler ou gravar os dados de fato.</li>
+</ul>
+<div class="exemplo">
+<p><strong>Conta.</strong> Disco de 7.200 RPM, busca média de 9 ms, leitura de 4 KB a 100 MB/s.</p>
+<ol>
+<li>Uma volta: 60.000 ms ÷ 7.200 = 8,33 ms.</li>
+<li>Latência média: meia volta = 4,17 ms.</li>
+<li>Transferência: 4.000 B ÷ 100.000.000 B/s = 0,04 ms.</li>
+<li>Total: 9 + 4,17 + 0,04 ≈ <strong>13,2 ms</strong>. A transferência quase não pesa; busca e rotação dominam.</li>
+</ol>
+</div>
+
+<h3>SSD</h3>
+<ul>
+<li>Feito de chips de memória flash: <strong>sem partes móveis</strong>. Não há busca nem latência rotacional, por isso o acesso aleatório é muito mais rápido.</li>
+<li>Cada célula aguenta um número limitado de apagamentos: há <strong>desgaste</strong>. O controlador faz <strong>nivelamento de desgaste</strong> (wear leveling), espalhando as gravações.</li>
+<li><strong>TRIM</strong>: comando com que o SO avisa ao SSD quais blocos foram liberados (arquivos apagados). Sem ele, o SSD trata como válidos dados que já não servem.</li>
+</ul>
+
+<h3>Escalonamento de disco</h3>
+<p>Com vários pedidos na fila, o SO escolhe a ordem para reduzir o movimento do braço:</p>
+<ul>
+<li><strong>FCFS</strong>: ordem de chegada. Justo, mas o braço vai e volta à toa.</li>
+<li><strong>SSTF</strong> (menor busca primeiro): atende o pedido mais próximo da cabeça. Pode causar <strong>inanição</strong> (starvation) dos pedidos distantes. Se dois pedidos estão à mesma distância, a regra de desempate muda o total: confira o enunciado.</li>
+<li><strong>SCAN</strong> (elevador): varre num sentido até a <strong>borda</strong> do disco, atendendo tudo no caminho, e depois volta.</li>
+<li><strong>C-SCAN</strong>: atende só num sentido; ao chegar à borda, volta direto ao início, sem atender na volta.</li>
+<li><strong>LOOK</strong> e <strong>C-LOOK</strong>: iguais a SCAN e C-SCAN, mas o braço só vai até o <strong>último pedido</strong>, não até a borda.</li>
+</ul>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Exemplo de SCAN num disco de cilindros 0 a 199. A cabeça está no cilindro 50, subindo. Fila: 82, 170, 43, 140, 24, 16 e 190. O braço vai 50, 82, 140, 170, 190, chega à borda 199 e volta atendendo 43, 24 e 16. Movimento total: 149 para subir até 199 mais 183 para descer até 16, igual a 332 cilindros. Com LOOK, ele vira no 190 e o total cai para 314.</title>
+<defs><marker id="seta-09-08-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8f"/></marker></defs>
+<g font-size="12" fill="#17202a">
+<line x1="40" y1="45" x2="577" y2="45" stroke="#4a5868" stroke-width="2"/>
+<g text-anchor="middle">
+<text x="40" y="35">0</text><text x="83" y="35">16</text><text x="105" y="35">24</text>
+<text x="156" y="35">43</text><text x="175" y="20" fill="#b3261e">50</text><text x="261" y="35">82</text>
+<text x="418" y="35">140</text><text x="499" y="35">170</text><text x="553" y="35">190</text>
+<text x="577" y="20">199</text>
+</g>
+<text x="600" y="49" fill="#4a5868" text-anchor="middle">cil.</text>
+<path d="M175,65 L261,89 L418,113 L499,137 L553,161 L577,185 L156,209 L105,233 L83,257" fill="none" stroke="#0b4f8f" stroke-width="2.5" marker-end="url(#seta-09-08-a)"/>
+<circle cx="175" cy="65" r="6" fill="#b3261e"/>
+<g fill="#2e7d32">
+<circle cx="261" cy="89" r="5"/><circle cx="418" cy="113" r="5"/><circle cx="499" cy="137" r="5"/>
+<circle cx="553" cy="161" r="5"/><circle cx="156" cy="209" r="5"/><circle cx="105" cy="233" r="5"/>
+<circle cx="83" cy="257" r="5"/>
+</g>
+<circle cx="577" cy="185" r="5" fill="#ffffff" stroke="#b5562b" stroke-width="2"/>
+<text x="600" y="228" fill="#b5562b" text-anchor="end">borda (199): SCAN vai até aqui</text>
+<text x="540" y="168" fill="#6a3d9a" text-anchor="end">LOOK vira aqui (190)</text>
+<rect x="15" y="275" width="590" height="48" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="310" y="295" font-size="13" text-anchor="middle">SCAN: (199 − 50) + (199 − 16) = 149 + 183 = 332 cilindros</text>
+<text x="310" y="314" font-size="13" text-anchor="middle">LOOK: (190 − 50) + (190 − 16) = 140 + 174 = 314 cilindros</text>
+</g>
+</svg>
+
+<table>
+<thead><tr><th>Algoritmo</th><th>Ordem de atendimento (início no 50, subindo)</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>FCFS</td><td>50, 82, 170, 43, 140, 24, 16, 190</td><td>642</td></tr>
+<tr><td>SSTF</td><td>50, 43, 24, 16, 82, 140, 170, 190</td><td>208</td></tr>
+<tr><td>SCAN</td><td>50, 82, 140, 170, 190, (199), 43, 24, 16</td><td>332</td></tr>
+<tr><td>LOOK</td><td>50, 82, 140, 170, 190, 43, 24, 16</td><td>314</td></tr>
+<tr><td>C-SCAN</td><td>50, 82, 140, 170, 190, (199), (0), 16, 24, 43</td><td>391 com a volta; 192 sem ela</td></tr>
+<tr><td>C-LOOK</td><td>50, 82, 140, 170, 190, 16, 24, 43</td><td>341 com o salto; 167 sem ele</td></tr>
+</tbody>
+</table>
+<p>Atenção às convenções: alguns autores somam o salto de volta do C-SCAN e do C-LOOK no movimento total, outros não. Leia o enunciado. Note também que o SSTF venceu aqui, mas pode deixar pedidos distantes esperando para sempre.</p>
+
+<h3>RAID</h3>
+<p>RAID junta vários discos para ganhar desempenho, tolerância a falhas ou as duas coisas. As técnicas são <strong>distribuição em faixas</strong> (striping), <strong>espelhamento</strong> (mirroring) e <strong>paridade</strong> (um XOR dos blocos que permite recalcular um bloco perdido).</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Níveis de RAID com blocos coloridos. RAID 0 com 2 discos: A1, A3, A5 no disco 1 e A2, A4, A6 no disco 2, sem redundância. RAID 1 com 2 discos: os dois guardam A1, A2, A3, cópias idênticas. RAID 10 com 4 discos: os discos 1 e 2 espelham A1, A3, A5; os discos 3 e 4 espelham A2, A4, A6. RAID 5 com 4 discos: cada faixa tem 3 blocos de dados e 1 de paridade P, e a paridade muda de disco a cada faixa. RAID 6 com 4 discos: cada faixa tem 2 blocos de dados e 2 de paridade, P e Q, também alternando entre os discos.</title>
+<g font-size="12" fill="#17202a">
+<g text-anchor="middle">
+<text x="63" y="18" font-size="14" font-weight="bold">RAID 0</text>
+<text x="263" y="18" font-size="14" font-weight="bold">RAID 1</text>
+<text x="511" y="18" font-size="14" font-weight="bold">RAID 10 (1+0)</text>
+<rect x="15" y="26" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="63" y="26" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="19" y="32" width="36" height="22" fill="#0b4f8f"/><text x="37" y="48" fill="#ffffff">A1</text>
+<rect x="67" y="32" width="36" height="22" fill="#2e7d32"/><text x="85" y="48" fill="#ffffff">A2</text>
+<rect x="19" y="59" width="36" height="22" fill="#0b4f8f"/><text x="37" y="75" fill="#ffffff">A3</text>
+<rect x="67" y="59" width="36" height="22" fill="#2e7d32"/><text x="85" y="75" fill="#ffffff">A4</text>
+<rect x="19" y="86" width="36" height="22" fill="#0b4f8f"/><text x="37" y="102" fill="#ffffff">A5</text>
+<rect x="67" y="86" width="36" height="22" fill="#2e7d32"/><text x="85" y="102" fill="#ffffff">A6</text>
+<text x="61" y="132">faixas, sem cópia</text>
+<rect x="215" y="26" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="263" y="26" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="219" y="32" width="36" height="22" fill="#0b4f8f"/><text x="237" y="48" fill="#ffffff">A1</text>
+<rect x="267" y="32" width="36" height="22" fill="#0b4f8f"/><text x="285" y="48" fill="#ffffff">A1</text>
+<rect x="219" y="59" width="36" height="22" fill="#0b4f8f"/><text x="237" y="75" fill="#ffffff">A2</text>
+<rect x="267" y="59" width="36" height="22" fill="#0b4f8f"/><text x="285" y="75" fill="#ffffff">A2</text>
+<rect x="219" y="86" width="36" height="22" fill="#0b4f8f"/><text x="237" y="102" fill="#ffffff">A3</text>
+<rect x="267" y="86" width="36" height="22" fill="#0b4f8f"/><text x="285" y="102" fill="#ffffff">A3</text>
+<text x="261" y="132">espelho idêntico</text>
+<rect x="415" y="26" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="463" y="26" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="515" y="26" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="563" y="26" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="419" y="32" width="36" height="22" fill="#0b4f8f"/><text x="437" y="48" fill="#ffffff">A1</text>
+<rect x="467" y="32" width="36" height="22" fill="#0b4f8f"/><text x="485" y="48" fill="#ffffff">A1</text>
+<rect x="519" y="32" width="36" height="22" fill="#2e7d32"/><text x="537" y="48" fill="#ffffff">A2</text>
+<rect x="567" y="32" width="36" height="22" fill="#2e7d32"/><text x="585" y="48" fill="#ffffff">A2</text>
+<rect x="419" y="59" width="36" height="22" fill="#0b4f8f"/><text x="437" y="75" fill="#ffffff">A3</text>
+<rect x="467" y="59" width="36" height="22" fill="#0b4f8f"/><text x="485" y="75" fill="#ffffff">A3</text>
+<rect x="519" y="59" width="36" height="22" fill="#2e7d32"/><text x="537" y="75" fill="#ffffff">A4</text>
+<rect x="567" y="59" width="36" height="22" fill="#2e7d32"/><text x="585" y="75" fill="#ffffff">A4</text>
+<rect x="419" y="86" width="36" height="22" fill="#0b4f8f"/><text x="437" y="102" fill="#ffffff">A5</text>
+<rect x="467" y="86" width="36" height="22" fill="#0b4f8f"/><text x="485" y="102" fill="#ffffff">A5</text>
+<rect x="519" y="86" width="36" height="22" fill="#2e7d32"/><text x="537" y="102" fill="#ffffff">A6</text>
+<rect x="567" y="86" width="36" height="22" fill="#2e7d32"/><text x="585" y="102" fill="#ffffff">A6</text>
+<text x="511" y="132">faixas sobre pares espelhados</text>
+<text x="111" y="166" font-size="14" font-weight="bold">RAID 5</text>
+<text x="418" y="166" font-size="14" font-weight="bold">RAID 6</text>
+<rect x="15" y="174" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="63" y="174" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="111" y="174" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="159" y="174" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="19" y="180" width="36" height="22" fill="#0b4f8f"/><text x="37" y="196" fill="#ffffff">A1</text>
+<rect x="67" y="180" width="36" height="22" fill="#0b4f8f"/><text x="85" y="196" fill="#ffffff">A2</text>
+<rect x="115" y="180" width="36" height="22" fill="#0b4f8f"/><text x="133" y="196" fill="#ffffff">A3</text>
+<rect x="163" y="180" width="36" height="22" fill="#b5562b"/><text x="181" y="196" fill="#ffffff">P</text>
+<rect x="19" y="207" width="36" height="22" fill="#2e7d32"/><text x="37" y="223" fill="#ffffff">B1</text>
+<rect x="67" y="207" width="36" height="22" fill="#2e7d32"/><text x="85" y="223" fill="#ffffff">B2</text>
+<rect x="115" y="207" width="36" height="22" fill="#b5562b"/><text x="133" y="223" fill="#ffffff">P</text>
+<rect x="163" y="207" width="36" height="22" fill="#2e7d32"/><text x="181" y="223" fill="#ffffff">B3</text>
+<rect x="19" y="234" width="36" height="22" fill="#4a5868"/><text x="37" y="250" fill="#ffffff">C1</text>
+<rect x="67" y="234" width="36" height="22" fill="#b5562b"/><text x="85" y="250" fill="#ffffff">P</text>
+<rect x="115" y="234" width="36" height="22" fill="#4a5868"/><text x="133" y="250" fill="#ffffff">C2</text>
+<rect x="163" y="234" width="36" height="22" fill="#4a5868"/><text x="181" y="250" fill="#ffffff">C3</text>
+<text x="109" y="282">paridade distribuída (P = XOR)</text>
+<rect x="322" y="174" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="370" y="174" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="418" y="174" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="466" y="174" width="44" height="88" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<rect x="326" y="180" width="36" height="22" fill="#0b4f8f"/><text x="344" y="196" fill="#ffffff">A1</text>
+<rect x="374" y="180" width="36" height="22" fill="#0b4f8f"/><text x="392" y="196" fill="#ffffff">A2</text>
+<rect x="422" y="180" width="36" height="22" fill="#b5562b"/><text x="440" y="196" fill="#ffffff">P</text>
+<rect x="470" y="180" width="36" height="22" fill="#6a3d9a"/><text x="488" y="196" fill="#ffffff">Q</text>
+<rect x="326" y="207" width="36" height="22" fill="#2e7d32"/><text x="344" y="223" fill="#ffffff">B1</text>
+<rect x="374" y="207" width="36" height="22" fill="#b5562b"/><text x="392" y="223" fill="#ffffff">P</text>
+<rect x="422" y="207" width="36" height="22" fill="#6a3d9a"/><text x="440" y="223" fill="#ffffff">Q</text>
+<rect x="470" y="207" width="36" height="22" fill="#2e7d32"/><text x="488" y="223" fill="#ffffff">B2</text>
+<rect x="326" y="234" width="36" height="22" fill="#b5562b"/><text x="344" y="250" fill="#ffffff">P</text>
+<rect x="374" y="234" width="36" height="22" fill="#6a3d9a"/><text x="392" y="250" fill="#ffffff">Q</text>
+<rect x="422" y="234" width="36" height="22" fill="#4a5868"/><text x="440" y="250" fill="#ffffff">C1</text>
+<rect x="470" y="234" width="36" height="22" fill="#4a5868"/><text x="488" y="250" fill="#ffffff">C2</text>
+<text x="416" y="282">duas paridades (P e Q)</text>
+<text x="570" y="200" fill="#b5562b">P, Q =</text>
+<text x="570" y="218" fill="#b5562b">paridade</text>
+</g>
+</g>
+</svg>
+
+<table>
+<thead><tr><th>Nível</th><th>Mínimo de discos e capacidade útil (N discos de C)</th><th>Falhas toleradas</th></tr></thead>
+<tbody>
+<tr><td>RAID 0 (faixas)</td><td>2; N × C (tudo)</td><td>nenhuma: um disco perdido derruba o conjunto</td></tr>
+<tr><td>RAID 1 (espelho)</td><td>2; com 2 discos, C (metade)</td><td>1 disco</td></tr>
+<tr><td>RAID 5 (paridade distribuída)</td><td>3; (N − 1) × C</td><td>1 disco</td></tr>
+<tr><td>RAID 6 (dupla paridade)</td><td>4; (N − 2) × C</td><td>2 discos ao mesmo tempo</td></tr>
+<tr><td>RAID 10 (faixas de espelhos)</td><td>4; N × C ÷ 2</td><td>1 garantido; mais, se cada falha cair num par diferente</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p><strong>Conta.</strong> 6 discos de 4 TB. RAID 0: 24 TB. RAID 5: 5 × 4 = 20 TB. RAID 6: 4 × 4 = 16 TB. RAID 10: 24 ÷ 2 = 12 TB.</p>
+<p><strong>Paridade.</strong> A = 1011, B = 0110, C = 1100. P = A XOR B XOR C = 0001. Perdeu o disco de B? B = A XOR C XOR P = 0110.</p>
+</div>
+<p>Detalhes que caem: no RAID 4 a paridade fica num disco só, que vira gargalo; o RAID 5 resolve isso <strong>distribuindo</strong> a paridade. O RAID 01 (0+1) é o contrário do 10: espelho de faixas. E o mais importante: <strong>RAID não é backup</strong>. Ele protege contra falha de disco, não contra exclusão por engano, vírus ou ransomware, que são copiados para todos os discos na hora.</p>
+<p><strong>LVM</strong> (Linux): discos ou partições viram <strong>volumes físicos</strong> (PV), que são somados num <strong>grupo de volumes</strong> (VG). Do grupo saem <strong>volumes lógicos</strong> (LV), discos virtuais que podem crescer sem reparticionar.</p>
+
+<div class="atencao">
+<ul>
+<li>Latência rotacional média é meia volta, não a volta inteira.</li>
+<li>No disco rígido, busca e rotação dominam; no SSD, não existem.</li>
+<li>SSTF pode causar inanição; SCAN vai até a borda; LOOK vira no último pedido.</li>
+<li>RAID 0 não tem redundância nenhuma, apesar de ter "RAID" no nome.</li>
+<li>RAID 5 exige 3 discos e perde 1 de capacidade; RAID 6 exige 4 e perde 2.</li>
+<li>RAID 10 exige 4 discos e aproveita só metade.</li>
+<li>RAID não é backup: exclusão e ransomware atingem todas as cópias.</li>
+<li>Buffer guarda dado em trânsito; cache guarda cópia para reuso.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Dispositivo de bloco (disco) × de caractere (teclado, terminal).</li>
+<li>Driver roda no núcleo e fala com o controlador pelos registradores.</li>
+<li>Polling gasta CPU em espera ocupada; interrupção libera a CPU; DMA copia blocos sem a CPU.</li>
+<li>Buffer (trânsito), cache (cópia rápida), spooling (fila, ex.: impressora).</li>
+<li>Tempo de acesso = busca + latência rotacional (meia volta) + transferência.</li>
+<li>SSD: sem partes móveis, sofre desgaste, usa TRIM.</li>
+<li>FCFS, SSTF, SCAN (elevador), C-SCAN, LOOK e C-LOOK; some os deslocamentos do braço.</li>
+<li>RAID 0, 1, 5, 6 e 10: mínimos 2, 2, 3, 4 e 4; RAID não é backup.</li>
+<li>LVM: PV somados num VG, do qual saem os LV.</li>
+</ul>
+</div>
