@@ -1,0 +1,236 @@
+<h2>Serviços de aplicação: DNS, DHCP, HTTP, e-mail e outros</h2>
+
+<p>A apostila 04 mostrou para que serve cada serviço. Aqui você vê como funcionam por dentro: quem pergunta a quem, em que porta e com que mensagem.</p>
+
+<h3>DNS: o catálogo de nomes da internet</h3>
+<p>O DNS (RFC 1034 e 1035) traduz nomes em endereços. O espaço de nomes é uma <strong>árvore</strong>: no topo, a <strong>raiz</strong>; abaixo, os TLD (<code>.br</code>, <code>.com</code>); depois, os domínios das organizações.</p>
+<ul>
+<li><strong>Zona</strong>: o pedaço da árvore que alguém administra. <code>gov.br</code> pode delegar <code>rs.gov.br</code>.</li>
+<li><strong>Autoritativo</strong>: tem os registros oficiais da zona. <strong>Primário</strong> (onde se edita) ou <strong>secundário</strong> (cópia).</li>
+<li><strong>Transferência de zona</strong>: o secundário pede a zona inteira com <code>AXFR</code>, sempre por TCP.</li>
+<li><strong>Resolvedor recursivo</strong>: o que o seu computador consulta. Busca a resposta e guarda em <strong>cache</strong>.</li>
+</ul>
+
+<h4>Consulta recursiva × iterativa</h4>
+<ul>
+<li><strong>Recursiva</strong>: o servidor busca a resposta por você. Devolve a resposta ou um erro, <strong>nunca</strong> uma indicação de outro servidor.</li>
+<li><strong>Iterativa</strong>: o servidor responde "pergunte àquele outro" (uma <strong>referência</strong>). Quem perguntou segue sozinho.</li>
+</ul>
+
+<svg viewBox="0 0 620 340" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Resolução DNS de www.exemplo.gov.br. Passo 1: o cliente faz consulta recursiva ao resolvedor. Passos 2 e 3: a raiz devolve referência ao .br. Passos 4 e 5: o TLD .br devolve referência ao autoritativo de exemplo.gov.br. Passos 6 e 7: o autoritativo devolve o registro A. Passo 8: o resolvedor responde ao cliente e guarda em cache. As consultas do resolvedor são iterativas.</title>
+<defs><marker id="s10a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="120" width="110" height="56" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="65" y="144" font-size="13" fill="#0b4f8f" text-anchor="middle">Cliente</text>
+<text x="65" y="163" font-size="12" fill="#0b4f8f" text-anchor="middle">(seu PC)</text>
+<rect x="200" y="110" width="150" height="76" rx="6" fill="#0b4f8f"/>
+<text x="275" y="138" font-size="14" fill="#ffffff" text-anchor="middle">Resolvedor</text>
+<text x="275" y="157" font-size="13" fill="#ffffff" text-anchor="middle">recursivo</text>
+<text x="275" y="175" font-size="12" fill="#ffffff" text-anchor="middle">(tem cache)</text>
+<line x1="120" y1="140" x2="196" y2="140" stroke="#0b4f8f" stroke-width="2" marker-end="url(#s10a)"/>
+<line x1="200" y1="160" x2="124" y2="160" stroke="#2e7d32" stroke-width="2" marker-end="url(#s10a)"/>
+<text x="160" y="133" font-size="12" fill="#0b4f8f" text-anchor="middle">1</text>
+<text x="160" y="178" font-size="12" fill="#2e7d32" text-anchor="middle">8</text>
+<rect x="440" y="20" width="170" height="50" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="525" y="50" font-size="13" fill="#b5562b" text-anchor="middle">Servidor raiz</text>
+<rect x="440" y="123" width="170" height="50" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="525" y="153" font-size="13" fill="#b5562b" text-anchor="middle">TLD .br</text>
+<rect x="440" y="226" width="170" height="50" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="525" y="246" font-size="13" fill="#2e7d32" text-anchor="middle">Autoritativo de</text>
+<text x="525" y="265" font-size="13" fill="#2e7d32" text-anchor="middle">exemplo.gov.br</text>
+<line x1="350" y1="120" x2="436" y2="52" stroke="#b5562b" stroke-width="2" marker-end="url(#s10a)"/>
+<text x="378" y="76" font-size="12" fill="#b5562b">2 e 3</text>
+<line x1="350" y1="148" x2="436" y2="148" stroke="#b5562b" stroke-width="2" marker-end="url(#s10a)"/>
+<text x="378" y="140" font-size="12" fill="#b5562b">4 e 5</text>
+<line x1="350" y1="176" x2="436" y2="244" stroke="#2e7d32" stroke-width="2" marker-end="url(#s10a)"/>
+<text x="378" y="226" font-size="12" fill="#2e7d32">6 e 7</text>
+<text x="160" y="106" font-size="12" fill="#0b4f8f" text-anchor="middle">recursiva</text>
+<text x="395" y="20" font-size="12" fill="#b5562b" text-anchor="middle">iterativas</text>
+<text x="10" y="306" font-size="13" fill="#b5562b">Raiz e .br só dão referência: "pergunte àquele outro".</text>
+<text x="10" y="328" font-size="13" fill="#2e7d32">O autoritativo dá o registro A; o resolvedor guarda em cache.</text>
+</svg>
+
+<h4>Registros (resource records) que mais caem</h4>
+<table>
+<thead><tr><th>Tipo</th><th>Para que serve</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>nome → endereço IPv4</td><td>www → 200.18.5.10</td></tr>
+<tr><td>AAAA</td><td>nome → endereço IPv6 (tipo 28, RFC 3596)</td><td>www → 2001:db8::10</td></tr>
+<tr><td>CNAME</td><td>apelido de outro nome (nome canônico)</td><td>portal → www.exemplo.gov.br</td></tr>
+<tr><td>MX</td><td>servidor de e-mail do domínio, com preferência</td><td>10 mx1; 20 mx2 (o 10 é tentado antes)</td></tr>
+<tr><td>NS</td><td>servidor autoritativo da zona</td><td>ns1.exemplo.gov.br</td></tr>
+<tr><td>PTR</td><td>endereço → nome (consulta reversa)</td><td>10.5.18.200.in-addr.arpa → www</td></tr>
+<tr><td>SOA</td><td>início da zona: serial (versão), refresh, retry, expire, TTL mínimo</td><td>serial 2026121501</td></tr>
+<tr><td>TXT</td><td>texto livre; o SPF (RFC 7208) mora aqui</td><td>"v=spf1 ..."</td></tr>
+</tbody>
+</table>
+<ul>
+<li>No <strong>MX</strong>, o <strong>menor</strong> número de preferência é o preferido.</li>
+<li>Um nome que tem <strong>CNAME</strong> não deve ter nenhum outro registro.</li>
+<li>Reverso IPv4: octetos <strong>invertidos</strong> + <code>in-addr.arpa</code>. No IPv6: <code>ip6.arpa</code>.</li>
+</ul>
+
+<ul>
+<li><strong>Porta 53</strong>: consulta comum por <strong>UDP</strong> (até 512 bytes sem EDNS0). Resposta truncada (bit TC) é repetida por <strong>TCP</strong>. A RFC 7766 exige os dois.</li>
+</ul>
+
+<h3>DHCP: configuração automática</h3>
+<p>O DHCP (RFC 2131) entrega IP, máscara, gateway e DNS. Usa <strong>UDP</strong>: servidor na porta <strong>67</strong>, cliente na <strong>68</strong>. O endereço é emprestado por um tempo: a <strong>concessão</strong> (lease).</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>DORA do DHCP. 1 DISCOVER: o cliente procura servidores por broadcast. 2 OFFER: o servidor oferece 10.20.1.50 por 8 horas. 3 REQUEST: o cliente aceita a oferta, por broadcast. 4 ACK: o servidor confirma e a concessão começa. Cliente para servidor: UDP 67; servidor para cliente: UDP 68. Em outra sub-rede, o relay no roteador repassa.</title>
+<defs><marker id="s10b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="60" y="10" width="120" height="36" rx="6" fill="#0b4f8f"/>
+<text x="120" y="33" font-size="14" fill="#ffffff" text-anchor="middle">Cliente</text>
+<rect x="440" y="10" width="140" height="36" rx="6" fill="#2e7d32"/>
+<text x="510" y="33" font-size="14" fill="#ffffff" text-anchor="middle">Servidor DHCP</text>
+<line x1="120" y1="46" x2="120" y2="260" stroke="#4a5868" stroke-width="2" stroke-dasharray="4,4"/>
+<line x1="510" y1="46" x2="510" y2="260" stroke="#4a5868" stroke-width="2" stroke-dasharray="4,4"/>
+<line x1="120" y1="70" x2="506" y2="100" stroke="#0b4f8f" stroke-width="2" marker-end="url(#s10b)"/>
+<text x="315" y="62" font-size="13" fill="#0b4f8f" text-anchor="middle">1 DISCOVER: há servidor aí? (broadcast)</text>
+<line x1="510" y1="120" x2="124" y2="150" stroke="#2e7d32" stroke-width="2" marker-end="url(#s10b)"/>
+<text x="315" y="112" font-size="13" fill="#2e7d32" text-anchor="middle">2 OFFER: ofereço 10.20.1.50 por 8 h</text>
+<line x1="120" y1="170" x2="506" y2="200" stroke="#0b4f8f" stroke-width="2" marker-end="url(#s10b)"/>
+<text x="315" y="162" font-size="13" fill="#0b4f8f" text-anchor="middle">3 REQUEST: quero essa oferta (broadcast)</text>
+<line x1="510" y1="220" x2="124" y2="250" stroke="#2e7d32" stroke-width="2" marker-end="url(#s10b)"/>
+<text x="315" y="212" font-size="13" fill="#2e7d32" text-anchor="middle">4 ACK: confirmado, a concessão começa</text>
+<text x="10" y="290" font-size="12" fill="#17202a">Cliente para servidor: UDP porta 67. Servidor para cliente: UDP porta 68.</text>
+<text x="10" y="310" font-size="12" fill="#b5562b">Servidor em outra sub-rede: o relay (no roteador) repassa as mensagens.</text>
+</svg>
+
+<ul>
+<li><strong>NAK</strong>: servidor recusa. <strong>DECLINE</strong>: cliente avisa que o IP já está em uso. <strong>RELEASE</strong>: cliente devolve o IP (<code>ipconfig /release</code>). <strong>INFORM</strong>: já tem IP, quer só os outros parâmetros.</li>
+<li><strong>Relay agent</strong>: broadcast não atravessa roteador. O relay repassa o pedido ao servidor e preenche o campo <code>giaddr</code> com a sub-rede de origem.</li>
+</ul>
+
+<div class="exemplo">
+<p>Concessão de 8 horas. Quando o cliente tenta renovar? Use os valores padrão da RFC 2131.</p>
+<ol>
+<li>T1 = 0,5 × 8 h = <strong>4 h</strong>. O cliente entra em RENEWING e pede renovação ao mesmo servidor (unicast).</li>
+<li>T2 = 0,875 × 8 h = <strong>7 h</strong>. Sem resposta até aqui, entra em REBINDING e pede a qualquer servidor (broadcast).</li>
+<li>Às 8 h, sem renovação, a concessão acaba e o cliente para de usar o endereço.</li>
+</ol>
+</div>
+
+<h3>HTTP: de 1.1 a 3</h3>
+<p>HTTP usa a porta <strong>80</strong>; HTTPS, a <strong>443</strong> (RFC 9110). Métodos e códigos são os mesmos nas três versões; muda o transporte.</p>
+<table>
+<thead><tr><th>Versão</th><th>Como transporta</th><th>Ponto de prova</th></tr></thead>
+<tbody>
+<tr><td>HTTP/1.1 (RFC 9112)</td><td>texto sobre TCP; conexão persistente por padrão</td><td>cabeçalho <code>Host</code> obrigatório em toda requisição</td></tr>
+<tr><td>HTTP/2 (RFC 9113)</td><td>quadros binários; várias requisições em streams numa só conexão TCP</td><td>cabeçalhos com HPACK; o bloqueio de cabeça de fila do TCP continua</td></tr>
+<tr><td>HTTP/3 (RFC 9114)</td><td>sobre QUIC, que roda em UDP e embute o TLS</td><td>perda num stream não trava os outros; QPACK; anunciado pelo <code>Alt-Svc</code></td></tr>
+</tbody>
+</table>
+
+<h4>Métodos</h4>
+<table>
+<thead><tr><th>Método</th><th>O que faz</th><th>Seguro? Idempotente?</th></tr></thead>
+<tbody>
+<tr><td>GET</td><td>pede a representação de um recurso</td><td>seguro e idempotente</td></tr>
+<tr><td>HEAD</td><td>igual ao GET, mas a resposta vem sem corpo</td><td>seguro e idempotente</td></tr>
+<tr><td>OPTIONS</td><td>pergunta as opções de comunicação do recurso</td><td>seguro e idempotente</td></tr>
+<tr><td>POST</td><td>envia dados para o recurso processar (cria, dispara ação)</td><td>não é seguro nem idempotente</td></tr>
+<tr><td>PUT</td><td>substitui o recurso inteiro pelo conteúdo enviado</td><td>não é seguro; é idempotente</td></tr>
+<tr><td>DELETE</td><td>apaga o recurso</td><td>não é seguro; é idempotente</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Seguro</strong>: só lê. <strong>Idempotente</strong>: repetir deixa o servidor como se fosse uma vez só.</li>
+<li>PATCH (altera parte) e CONNECT (abre túnel via proxy) não são idempotentes.</li>
+</ul>
+
+<h4>Códigos de status</h4>
+<table>
+<thead><tr><th>Classe</th><th>Significado</th><th>Exemplos</th></tr></thead>
+<tbody>
+<tr><td>1xx</td><td>informativo</td><td>100 Continue</td></tr>
+<tr><td>2xx</td><td>sucesso</td><td>200 OK; 201 Created; 204 No Content</td></tr>
+<tr><td>3xx</td><td>redirecionamento</td><td>301 permanente; 302 temporário; 304 use o cache</td></tr>
+<tr><td>4xx</td><td>erro do cliente</td><td>400 malformada; 401 falta autenticar; 403 proibido; 404 não achado; 405 método não aceito</td></tr>
+<tr><td>5xx</td><td>erro do servidor</td><td>500 interno; 502 gateway recebeu resposta inválida; 503 indisponível; 504 gateway sem resposta a tempo</td></tr>
+</tbody>
+</table>
+
+<h4>HTTPS e TLS 1.3</h4>
+<ul>
+<li>HTTPS é HTTP num canal TLS: <strong>autenticação</strong>, <strong>confidencialidade</strong> e <strong>integridade</strong>.</li>
+<li>TLS 1.3 (RFC 8446): handshake em <strong>1 RTT</strong>; numa retomada, dados já no primeiro envio (<strong>0-RTT</strong>), com garantias mais fracas.</li>
+<li>Sem RSA estático: toda troca de chaves por chave pública tem <strong>sigilo de encaminhamento</strong>. Roubar a chave depois não abre sessões antigas. Exceções: os dados 0-RTT e a retomada só com PSK, sem Diffie-Hellman.</li>
+</ul>
+
+<h3>E-mail: um protocolo para enviar, dois para ler</h3>
+
+<svg viewBox="0 0 620 100" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Caminho de um e-mail: remetente para o servidor de envio (MSA) na porta 587; MSA para o servidor do destino (MTA) na porta 25, ambos com SMTP; o destinatário lê a caixa com IMAP ou POP3.</title>
+<defs><marker id="s10c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="30" width="120" height="54" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="70" y="53" font-size="13" fill="#0b4f8f" text-anchor="middle">Remetente</text>
+<text x="70" y="72" font-size="12" fill="#0b4f8f" text-anchor="middle">(cliente MUA)</text>
+<rect x="170" y="30" width="120" height="54" rx="6" fill="#0b4f8f"/>
+<text x="230" y="53" font-size="13" fill="#ffffff" text-anchor="middle">Servidor de</text>
+<text x="230" y="72" font-size="13" fill="#ffffff" text-anchor="middle">envio (MSA)</text>
+<rect x="330" y="30" width="120" height="54" rx="6" fill="#2e7d32"/>
+<text x="390" y="53" font-size="13" fill="#ffffff" text-anchor="middle">Servidor do</text>
+<text x="390" y="72" font-size="13" fill="#ffffff" text-anchor="middle">destino (MTA)</text>
+<rect x="490" y="30" width="120" height="54" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="550" y="53" font-size="13" fill="#6a3d9a" text-anchor="middle">Destinatário</text>
+<text x="550" y="72" font-size="12" fill="#6a3d9a" text-anchor="middle">(cliente MUA)</text>
+<line x1="130" y1="57" x2="166" y2="57" stroke="#0b4f8f" stroke-width="2" marker-end="url(#s10c)"/>
+<text x="150" y="24" font-size="12" fill="#0b4f8f" text-anchor="middle">587</text>
+<line x1="290" y1="57" x2="326" y2="57" stroke="#2e7d32" stroke-width="2" marker-end="url(#s10c)"/>
+<text x="310" y="24" font-size="12" fill="#2e7d32" text-anchor="middle">25</text>
+<line x1="490" y1="57" x2="454" y2="57" stroke="#6a3d9a" stroke-width="2" marker-end="url(#s10c)"/>
+<text x="470" y="24" font-size="12" fill="#6a3d9a" text-anchor="middle">lê</text>
+</svg>
+
+<ul>
+<li><strong>SMTP</strong> (RFC 5321) só envia. Porta <strong>25</strong>: repasse entre servidores. Porta <strong>587</strong>: submissão pelo usuário (RFC 6409).</li>
+<li><strong>TLS implícito</strong> (RFC 8314): já começa cifrado, em porta própria: 465 (envio), 993 (IMAP), 995 (POP3). Em 587, 143 e 110 o TLS entra depois, por STARTTLS.</li>
+<li><strong>IMAP</strong> (RFC 9051, porta 143): manipula pastas no servidor. Bom para ler no celular e no PC.</li>
+<li><strong>POP3</strong> (RFC 1939, porta 110): baixa a caixa postal; em geral apaga do servidor.</li>
+</ul>
+
+<h3>FTP: duas conexões</h3>
+<p>O FTP separa <strong>controle</strong> (comandos, porta <strong>21</strong>) e <strong>dados</strong> (arquivos e listagens). A porta 20 é a porta de dados padrão do servidor.</p>
+<ul>
+<li><strong>Ativo</strong> (PORT): o <strong>servidor abre</strong> a conexão de dados até o cliente. O firewall do cliente vê uma entrada em porta aleatória e costuma barrar.</li>
+<li><strong>Passivo</strong> (PASV): o servidor escuta e informa a porta; o <strong>cliente abre</strong> a conexão de dados. Para o firewall do cliente é saída: modo "amigo de firewall".</li>
+</ul>
+
+<h3>Outros serviços e portas</h3>
+<table>
+<thead><tr><th>Serviço</th><th>Porta</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>SSH</td><td>22 TCP</td><td>acesso remoto cifrado; muito mais seguro que Telnet</td></tr>
+<tr><td>Telnet</td><td>23 TCP</td><td>acesso remoto sem criptografia (senha trafega aberta)</td></tr>
+<tr><td>NTP</td><td>123 UDP</td><td>acerta relógios; estrato 1 = ligado a relógio de referência; 16 = não sincronizado</td></tr>
+<tr><td>SNMP</td><td>161 e 162 UDP</td><td>gerência de equipamentos (detalhes no capítulo 11)</td></tr>
+<tr><td>LDAP</td><td>389 (LDAPS 636)</td><td>acesso a serviço de diretório no modelo X.500; LDAPS é a versão sobre TLS</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>O cliente faz consulta recursiva ao resolvedor; o resolvedor faz consultas iterativas.</li>
+<li>DNS usa UDP e TCP na porta 53; transferência de zona (AXFR) vai por TCP.</li>
+<li>No MX, vence o menor número de preferência, não o maior.</li>
+<li>DHCP: servidor na porta 67, cliente na 68, ambos UDP. DISCOVER e REQUEST são broadcast.</li>
+<li>401 é "falta autenticar"; 403 é "sei quem você é e mesmo assim não pode".</li>
+<li>PUT e DELETE são idempotentes, mas não são seguros. POST não é nenhum dos dois.</li>
+<li>HTTP/3 roda sobre QUIC, que usa UDP, não TCP.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>DNS: árvore (raiz, TLD, zonas); autoritativo tem os dados; resolvedor busca e guarda em cache.</li>
+<li>A (IPv4), AAAA (IPv6), CNAME (apelido), MX (e-mail), NS, PTR (reverso), SOA, TXT.</li>
+<li>DORA em UDP 67/68; relay atravessa roteadores; T1 = 50% e T2 = 87,5% da concessão.</li>
+<li>HTTP/1.1 texto e persistente; HTTP/2 binário com streams; HTTP/3 sobre QUIC/UDP.</li>
+<li>Métodos seguros: GET, HEAD, OPTIONS. Idempotentes: os seguros mais PUT e DELETE.</li>
+<li>Status: 1xx informa, 2xx sucesso, 3xx redireciona, 4xx erro do cliente, 5xx erro do servidor.</li>
+<li>TLS 1.3: handshake em 1 RTT, opção 0-RTT; troca por chave pública sempre com sigilo de encaminhamento.</li>
+<li>Portas: SMTP 25/587/465, IMAP 143/993, POP3 110/995, FTP 20/21, SSH 22, Telnet 23, DNS 53, NTP 123, LDAP 389.</li>
+</ul>
+</div>

@@ -1,0 +1,191 @@
+<h2>Conceitos e topologias de rede</h2>
+
+<p>Os tipos PAN, LAN, MAN e WAN (do alcance de uma pessoa ao de países) estão na apostila de Informática Básica. Aqui veremos o desenho da rede, a comutação, os sentidos e destinos da comunicação e as contas de atraso.</p>
+
+<h3>Topologia física e topologia lógica</h3>
+<ul>
+<li><strong>Topologia física</strong>: o desenho real dos cabos e equipamentos.</li>
+<li><strong>Topologia lógica</strong>: como os dados circulam e como cada estação acessa o meio.</li>
+<li>As duas podem ser diferentes. Com <strong>hub</strong>, os cabos formam <strong>estrela</strong>, mas a rede funciona como <strong>barramento</strong>: o hub repete o sinal para todas as portas.</li>
+</ul>
+
+<h4>As topologias que caem em prova</h4>
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Seis topologias em seis quadros. Barramento: quatro nós presos a um único cabo com terminadores nas pontas; cabo único compartilhado. Anel: seis nós em círculo, cada um ligado ao próximo. Estrela: cinco nós ligados a um equipamento central; a falha do centro para tudo. Malha completa: quatro nós, cada um ligado a todos os outros por seis enlaces; com n nós são n vezes n menos 1 sobre 2 enlaces. Árvore: um nó raiz com dois filhos e quatro folhas, estrelas em níveis. Híbrida: duas estrelas unidas por um enlace, mistura de topologias.</title>
+<rect x="10" y="10" width="190" height="150" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="105" y="32" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Barramento</text>
+<text x="105" y="152" font-size="12" fill="#17202a" text-anchor="middle">cabo único compartilhado</text>
+
+<line x1="25" y1="100" x2="185" y2="100" stroke="#0b4f8f" stroke-width="4"/>
+<g fill="#17202a"><rect x="18" y="92" width="8" height="16"/><rect x="184" y="92" width="8" height="16"/></g>
+<g stroke="#4a5868" stroke-width="2"><line x1="50" y1="70" x2="50" y2="100"/><line x1="90" y1="70" x2="90" y2="100"/><line x1="130" y1="70" x2="130" y2="100"/><line x1="165" y1="100" x2="165" y2="115"/></g>
+<g fill="#0b4f8f"><circle cx="50" cy="62" r="10"/><circle cx="90" cy="62" r="10"/><circle cx="130" cy="62" r="10"/><circle cx="165" cy="121" r="10"/></g>
+<rect x="215" y="10" width="190" height="150" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="310" y="32" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Anel</text>
+<text x="310" y="152" font-size="12" fill="#17202a" text-anchor="middle">cada nó liga ao próximo</text>
+
+<polygon points="346,92 328,123 292,123 274,92 292,61 328,61" fill="none" stroke="#2e7d32" stroke-width="3"/>
+<g fill="#2e7d32"><circle cx="346" cy="92" r="9"/><circle cx="328" cy="123" r="9"/><circle cx="292" cy="123" r="9"/><circle cx="274" cy="92" r="9"/><circle cx="292" cy="61" r="9"/><circle cx="328" cy="61" r="9"/></g>
+<rect x="420" y="10" width="190" height="150" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="515" y="32" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">Estrela</text>
+<text x="515" y="152" font-size="12" fill="#17202a" text-anchor="middle">falha do centro para tudo</text>
+
+<g stroke="#4a5868" stroke-width="2"><line x1="515" y1="90" x2="460" y2="58"/><line x1="515" y1="90" x2="570" y2="58"/><line x1="515" y1="90" x2="460" y2="122"/><line x1="515" y1="90" x2="570" y2="122"/><line x1="515" y1="90" x2="515" y2="48"/></g>
+<g fill="#b5562b"><rect x="497" y="78" width="36" height="24" rx="4"/><circle cx="460" cy="58" r="9"/><circle cx="570" cy="58" r="9"/><circle cx="460" cy="122" r="9"/><circle cx="570" cy="122" r="9"/><circle cx="515" cy="48" r="9"/></g>
+<rect x="10" y="170" width="190" height="150" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="105" y="192" font-size="14" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Malha completa</text>
+<text x="105" y="312" font-size="12" fill="#17202a" text-anchor="middle">n nós: n(n−1)/2 enlaces</text>
+
+<g stroke="#6a3d9a" stroke-width="2"><line x1="60" y1="212" x2="150" y2="212"/><line x1="60" y1="212" x2="60" y2="282"/><line x1="60" y1="212" x2="150" y2="282"/><line x1="150" y1="212" x2="60" y2="282"/><line x1="150" y1="212" x2="150" y2="282"/><line x1="60" y1="282" x2="150" y2="282"/></g>
+<g fill="#6a3d9a"><circle cx="60" cy="212" r="10"/><circle cx="150" cy="212" r="10"/><circle cx="60" cy="282" r="10"/><circle cx="150" cy="282" r="10"/></g>
+<rect x="215" y="170" width="190" height="150" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="310" y="192" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Árvore</text>
+<text x="310" y="312" font-size="12" fill="#17202a" text-anchor="middle">estrelas em níveis</text>
+
+<g stroke="#4a5868" stroke-width="2"><line x1="310" y1="210" x2="270" y2="245"/><line x1="310" y1="210" x2="350" y2="245"/><line x1="270" y1="245" x2="250" y2="285"/><line x1="270" y1="245" x2="290" y2="285"/><line x1="350" y1="245" x2="330" y2="285"/><line x1="350" y1="245" x2="370" y2="285"/></g>
+<g fill="#0b4f8f"><rect x="296" y="200" width="28" height="20" rx="4"/><rect x="256" y="236" width="28" height="20" rx="4"/><rect x="336" y="236" width="28" height="20" rx="4"/><circle cx="250" cy="287" r="8"/><circle cx="290" cy="287" r="8"/><circle cx="330" cy="287" r="8"/><circle cx="370" cy="287" r="8"/></g>
+<rect x="420" y="170" width="190" height="150" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="515" y="192" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Híbrida</text>
+<text x="515" y="312" font-size="12" fill="#17202a" text-anchor="middle">mistura de topologias</text>
+
+<line x1="465" y1="248" x2="565" y2="248" stroke="#b5562b" stroke-width="4"/>
+<g stroke="#4a5868" stroke-width="2"><line x1="465" y1="248" x2="440" y2="218"/><line x1="465" y1="248" x2="440" y2="282"/><line x1="465" y1="248" x2="490" y2="287"/><line x1="565" y1="248" x2="590" y2="218"/><line x1="565" y1="248" x2="590" y2="282"/><line x1="565" y1="248" x2="540" y2="287"/></g>
+<g fill="#2e7d32"><rect x="451" y="238" width="28" height="20" rx="4"/><rect x="551" y="238" width="28" height="20" rx="4"/><circle cx="440" cy="218" r="8"/><circle cx="440" cy="282" r="8"/><circle cx="490" cy="287" r="8"/><circle cx="590" cy="218" r="8"/><circle cx="590" cy="282" r="8"/><circle cx="540" cy="287" r="8"/></g>
+</svg>
+
+<table>
+<thead><tr><th>Topologia</th><th>Ponto forte</th><th>Ponto fraco</th></tr></thead>
+<tbody>
+<tr><td>Barramento</td><td>pouco cabo, barata</td><td>um defeito no cabo principal derruba todos</td></tr>
+<tr><td>Anel</td><td>caminho previsível, nó a nó</td><td>um trecho de cabo com problema para a rede</td></tr>
+<tr><td>Estrela</td><td>fácil de ampliar; cabo ruim só afeta uma estação</td><td>o equipamento central é ponto único de falha</td></tr>
+<tr><td>Malha</td><td>caminhos alternativos: mais proteção</td><td>muitos enlaces e portas: cara</td></tr>
+<tr><td>Árvore (estrela estendida)</td><td>organiza em níveis (prédio, andar, sala)</td><td>se um nível cai, o que está abaixo fica isolado</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p><strong>Conta da malha completa.</strong> Cada nó liga a todos os outros. Com <code>n</code> nós:</p>
+<ul>
+<li>enlaces = <strong>n × (n − 1) ÷ 2</strong> (cada par de nós é contado uma vez);</li>
+<li>portas por nó = <strong>n − 1</strong>.</li>
+</ul>
+<p>Seis sites da Procergs em malha completa: 6 × 5 ÷ 2 = <strong>15 enlaces</strong>; cada roteador usa <strong>5 portas</strong>.</p>
+</div>
+
+<h3>Comutação: como o dado atravessa a rede</h3>
+<h4>Comutação de circuitos</h4>
+<ul>
+<li>Antes de falar, a rede <strong>estabelece um caminho</strong> e <strong>reserva os recursos</strong> de ponta a ponta.</li>
+<li>Os recursos ficam dedicados à conversa toda, mesmo em silêncio.</li>
+<li>Ex.: telefonia fixa. O enlace é dividido por frequência (FDM: fração da banda o tempo todo) ou por tempo (TDM: banda toda em fatias).</li>
+</ul>
+<h4>Comutação de pacotes</h4>
+<ul>
+<li>A mensagem vira <strong>pacotes</strong>, sem reserva: eles disputam os enlaces.</li>
+<li>Cada roteador faz <strong>armazena-e-encaminha</strong> (store-and-forward): recebe o pacote <strong>inteiro</strong> antes de repassá-lo.</li>
+<li>Aproveita melhor o enlace, mas pode haver fila e perda.</li>
+</ul>
+<table>
+<thead><tr><th>Aspecto</th><th>Datagrama</th><th>Circuito virtual</th></tr></thead>
+<tbody>
+<tr><td>Antes de enviar</td><td>nada; cada pacote é independente</td><td>estabelece o circuito (caminho) primeiro</td></tr>
+<tr><td>Caminho</td><td>pacotes podem seguir rotas diferentes</td><td>todos seguem o mesmo caminho</td></tr>
+<tr><td>Ordem de chegada</td><td>pode chegar fora de ordem</td><td>chega em ordem</td></tr>
+<tr><td>Exemplo</td><td>IP (a internet)</td><td>X.25, Frame Relay, ATM</td></tr>
+</tbody>
+</table>
+
+<h3>Sentido da comunicação</h3>
+<ul>
+<li><strong>Simplex</strong>: um sentido só. Exemplo: transmissão de TV aberta.</li>
+<li><strong>Half-duplex</strong>: os dois sentidos, <strong>um de cada vez</strong>. Exemplo: rádio comunicador ("câmbio").</li>
+<li><strong>Full-duplex</strong>: os dois sentidos <strong>ao mesmo tempo</strong>. Exemplo: chamada telefônica.</li>
+</ul>
+
+<h3>Quem recebe: unicast, multicast, broadcast e anycast</h3>
+<table>
+<thead><tr><th>Tipo</th><th>Entrega para</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Unicast</td><td>um único destino</td><td>acessar o site do TRE-RS</td></tr>
+<tr><td>Multicast</td><td>todos de um grupo inscrito</td><td>vídeo de treinamento para um grupo</td></tr>
+<tr><td>Broadcast</td><td>todos da rede local</td><td>pedido DHCP de quem chegou à rede</td></tr>
+<tr><td>Anycast</td><td><strong>um</strong> de um grupo: o mais próximo pela métrica de roteamento</td><td>vários servidores DNS com o mesmo endereço</td></tr>
+</tbody>
+</table>
+<p>O IPv6 (RFC 4291) <strong>não tem broadcast</strong>: o multicast assumiu a função.</p>
+
+<h3>Cliente-servidor e P2P</h3>
+<ul>
+<li><strong>Cliente-servidor</strong>: o servidor fica sempre ligado, com IP fixo. Os clientes não falam entre si. Ex.: o portal da Prefeitura de Pelotas.</li>
+<li><strong>P2P (par a par)</strong>: sem servidor sempre ligado. Os pares falam direto entre si; cada um é cliente e servidor. Escala bem, mas é difícil de gerenciar.</li>
+</ul>
+
+<h3>Métricas: banda, vazão, atraso e jitter</h3>
+<ul>
+<li><strong>Largura de banda</strong>: capacidade nominal do enlace (taxa R, em bit/s).</li>
+<li><strong>Vazão (throughput)</strong>: taxa real com que o destino recebe os dados. O enlace mais lento do caminho (gargalo) limita a vazão.</li>
+<li><strong>Latência</strong>: tempo de ida de um ponto a outro; soma quatro atrasos.</li>
+<li><strong>Jitter</strong>: a <strong>variação</strong> do atraso entre pacotes. Atrasos de 40, 55 e 42 ms variam +15 e −13 ms. Atrapalha voz e vídeo.</li>
+</ul>
+
+<svg viewBox="0 0 620 260" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os quatro atrasos de um pacote em cada nó. Processamento: checar erros e ler o cabeçalho, em microssegundos. Fila: esperar a vez na saída, depende do congestionamento. Transmissão: pôr todos os bits no enlace, L dividido por R. Propagação: o sinal viajar pelo meio, d dividido por s, com s perto de 2 vezes 10 elevado a 8 metros por segundo. Atraso nodal é a soma dos quatro. Exemplo: 12 mil bits a 100 megabits por segundo dão 0,12 milissegundo de transmissão; 300 quilômetros de fibra dão 1,5 milissegundo de propagação.</title>
+<defs><marker id="seta1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="10" width="130" height="56" rx="6" fill="#4a5868"/>
+<rect x="165" y="10" width="130" height="56" rx="6" fill="#b5562b"/>
+<rect x="320" y="10" width="130" height="56" rx="6" fill="#0b4f8f"/>
+<rect x="475" y="10" width="135" height="56" rx="6" fill="#2e7d32"/>
+<g fill="#ffffff" text-anchor="middle"><text x="75" y="34" font-size="14">Processamento</text><text x="75" y="54" font-size="13">d_proc</text><text x="230" y="34" font-size="14">Fila</text><text x="230" y="54" font-size="13">d_fila</text><text x="385" y="34" font-size="14">Transmissão</text><text x="385" y="54" font-size="13">L ÷ R</text><text x="542" y="34" font-size="14">Propagação</text><text x="542" y="54" font-size="13">d ÷ s</text></g>
+<line x1="140" y1="38" x2="161" y2="38" stroke="#4a5868" stroke-width="2" marker-end="url(#seta1)"/>
+<line x1="295" y1="38" x2="316" y2="38" stroke="#4a5868" stroke-width="2" marker-end="url(#seta1)"/>
+<line x1="450" y1="38" x2="471" y2="38" stroke="#4a5868" stroke-width="2" marker-end="url(#seta1)"/>
+<g font-size="12" fill="#17202a" text-anchor="middle"><text x="75" y="88">checar erros e</text><text x="75" y="104">ler o cabeçalho;</text><text x="75" y="120">microssegundos</text><text x="230" y="88">esperar a vez</text><text x="230" y="104">na saída; depende</text><text x="230" y="120">do congestionamento</text><text x="385" y="88">pôr todos os bits</text><text x="385" y="104">no enlace;</text><text x="385" y="120">L bits ÷ R bit/s</text><text x="542" y="88">o sinal viajar</text><text x="542" y="104">pelo meio;</text><text x="542" y="120">s ≈ 2×10⁸ m/s</text></g>
+<rect x="10" y="140" width="600" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="25" y="166" font-size="14" font-weight="bold" fill="#0b4f8f">Atraso nodal = d_proc + d_fila + d_trans + d_prop</text>
+<text x="25" y="192" font-size="13" fill="#17202a">Pacote L = 12 000 bits; enlace R = 100 Mb/s; fibra d = 300 km</text>
+<text x="25" y="214" font-size="13" fill="#0b4f8f">transmissão = 12 000 ÷ 100 000 000 = 0,00012 s = 0,12 ms</text>
+<text x="25" y="236" font-size="13" fill="#2e7d32">propagação = 300 000 ÷ 200 000 000 = 0,0015 s = 1,5 ms</text>
+</svg>
+
+<h4>Transmissão não é propagação</h4>
+<ul>
+<li><strong>Transmissão</strong> depende do <strong>tamanho do pacote</strong> e da <strong>taxa</strong>, não da distância.</li>
+<li><strong>Propagação</strong> depende da <strong>distância</strong> e do <strong>meio</strong>, não do pacote nem da taxa.</li>
+<li>Pedágio: transmissão é a caravana inteira passar pela cancela; propagação é cada carro rodar até a próxima cidade.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Armazena-e-encaminha.</strong> Um servidor do Badesul manda um pacote de 12 000 bits por 2 roteadores: 3 enlaces de 10 Mb/s. Ignore fila, processamento e propagação.</p>
+<ol>
+<li>Um enlace: 12 000 ÷ 10 000 000 = 0,0012 s = <strong>1,2 ms</strong>.</li>
+<li>Cada roteador só repassa após receber o pacote inteiro: o tempo se repete em cada enlace.</li>
+<li>Total: 3 × 1,2 ms = <strong>3,6 ms</strong>.</li>
+</ol>
+<p>Regra: <code>N</code> enlaces iguais, um pacote: <code>N × L ÷ R</code>.</p>
+</div>
+
+<div class="atencao">
+<ul>
+<li>Hub forma estrela física, mas barramento lógico: física e lógica podem ser diferentes.</li>
+<li>Malha completa: n(n−1)/2 enlaces, não n². Para 8 nós são 28 enlaces.</li>
+<li>Circuito virtual também é comutação de pacotes, com caminho combinado antes.</li>
+<li>Atraso de transmissão não muda com a distância; atraso de propagação não muda com a taxa.</li>
+<li>Unidades: 1 byte = 8 bits; o "M" de Mb/s é 10⁶.</li>
+<li>Anycast entrega a um só membro do grupo (o mais próximo); multicast entrega a todos do grupo.</li>
+<li>IPv6 não tem broadcast.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Topologia física é o desenho dos cabos; a lógica é o caminho dos dados.</li>
+<li>Estrela: o centro é ponto único de falha. Malha: mais proteção e mais custo.</li>
+<li>Circuitos reservam recursos antes; pacotes disputam o enlace sem reserva.</li>
+<li>Datagrama: rotas independentes e possível desordem. Circuito virtual: mesmo caminho e ordem.</li>
+<li>Simplex: um sentido. Half: dois, alternados. Full: dois, simultâneos.</li>
+<li>Anycast entrega ao membro mais próximo; o IPv6 trocou broadcast por multicast.</li>
+<li>Latência = processamento + fila + transmissão (L/R) + propagação (d/s).</li>
+<li>Jitter é a variação do atraso e prejudica voz e vídeo.</li>
+</ul>
+</div>

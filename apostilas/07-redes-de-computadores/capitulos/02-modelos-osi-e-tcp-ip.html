@@ -1,0 +1,172 @@
+<h2>Modelos OSI e TCP/IP</h2>
+
+<p>Uma rede tem muitas tarefas: gerar o sinal, achar o caminho, recuperar perdas, entregar à aplicação certa. Para não virar bagunça, as tarefas são divididas em <strong>camadas</strong>. Cada camada resolve uma parte e usa o serviço da camada de baixo. Este capítulo compara os dois modelos de camadas que caem em toda prova.</p>
+
+<h3>Serviço, protocolo e interface</h3>
+<ul>
+<li><strong>Serviço</strong>: <strong>o que</strong> uma camada oferece à camada de cima. Ex.: "entrego seus bytes em ordem".</li>
+<li><strong>Protocolo</strong>: <strong>como</strong> camadas iguais de máquinas diferentes conversam (regras, formato, ordem das mensagens).</li>
+<li><strong>Interface</strong>: a fronteira entre duas camadas <strong>vizinhas na mesma máquina</strong>. O ponto onde o serviço é pedido chama-se <strong>SAP</strong> (ponto de acesso ao serviço).</li>
+<li>A conversa entre camadas iguais é <strong>lógica</strong> (par a par). Na prática, o dado desce a pilha, passa pelo meio físico e sobe do outro lado.</li>
+</ul>
+<div class="exemplo">
+<p><strong>Analogia do correio.</strong> O serviço é "entregar a carta". O protocolo é o acordo entre as agências (CEP, formato do envelope). A interface é a caixa de coleta onde você deposita a carta.</p>
+</div>
+
+<h3>O modelo OSI (ISO/IEC 7498-1, ITU-T X.200)</h3>
+<p>É um modelo de <strong>referência</strong>: organiza as ideias, mas não é a pilha que roda na internet. Tem <strong>7 camadas</strong>. Decore de baixo para cima: <strong>F</strong>ísica, <strong>E</strong>nlace, <strong>R</strong>ede, <strong>T</strong>ransporte, <strong>S</strong>essão, <strong>A</strong>presentação, <strong>A</strong>plicação ("FERTSAA").</p>
+<table>
+<thead><tr><th>Camada</th><th>Função principal</th><th>Palavra-chave</th></tr></thead>
+<tbody>
+<tr><td>7 Aplicação</td><td>serviços usados direto pelas aplicações do usuário</td><td>HTTP, DNS, SMTP</td></tr>
+<tr><td>6 Apresentação</td><td>formato padrão dos dados, compressão, criptografia</td><td>tradutor</td></tr>
+<tr><td>5 Sessão</td><td>organiza e sincroniza o diálogo; retoma do ponto onde parou</td><td>diálogo</td></tr>
+<tr><td>4 Transporte</td><td>primeira camada fim a fim: liga processo a processo</td><td>TCP, UDP, portas</td></tr>
+<tr><td>3 Rede</td><td>endereço lógico e encaminhamento entre redes</td><td>IP, roteador</td></tr>
+<tr><td>2 Enlace</td><td>monta quadros e cuida da troca entre vizinhos do mesmo enlace</td><td>quadro, MAC, switch</td></tr>
+<tr><td>1 Física</td><td>transforma bits em sinais no meio</td><td>bits, cabo, hub</td></tr>
+</tbody>
+</table>
+
+<h3>O modelo TCP/IP</h3>
+<ul>
+<li>A <strong>RFC 1122</strong> descreve a arquitetura da internet em <strong>4 camadas</strong>: Aplicação, Transporte, Internet e Enlace (<em>Link</em>).</li>
+<li>Livros nacionais chamam a camada de baixo de "Interface de Rede" ou "Acesso à Rede". É a mesma camada.</li>
+<li>Livros-texto como Kurose e Tanenbaum usam um <strong>modelo híbrido de 5 camadas</strong>: Aplicação, Transporte, Rede, Enlace e <strong>Física</strong>. Eles separam a camada física.</li>
+<li>No TCP/IP <strong>não existem</strong> camadas próprias de Sessão e Apresentação. Essas tarefas ficam dentro da aplicação.</li>
+</ul>
+
+<svg viewBox="0 0 620 312" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação das camadas em quatro colunas. OSI, de cima para baixo: 7 Aplicação, 6 Apresentação, 5 Sessão, 4 Transporte, 3 Rede, 2 Enlace, 1 Física. TCP/IP pela RFC 1122: Aplicação cobre as três de cima do OSI; Transporte; Internet; Enlace cobre enlace e física. Modelo híbrido de 5 camadas: Aplicação, Transporte, Rede, Enlace, Física. PDU de cada nível: mensagem nas três de cima; segmento no TCP ou datagrama no UDP; pacote ou datagrama IP na rede; quadro no enlace; bits na física.</title>
+<g font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">
+<text x="90" y="27">OSI (7)</text><text x="248" y="27">TCP/IP (RFC 1122)</text><text x="391" y="27">Híbrido (5)</text><text x="537" y="27">PDU</text>
+</g>
+<g stroke="#b5562b" fill="#fdecd9">
+<rect x="10" y="40" width="160" height="34" rx="4"/><rect x="10" y="78" width="160" height="34" rx="4"/><rect x="10" y="116" width="160" height="34" rx="4"/>
+<rect x="178" y="40" width="140" height="110" rx="4"/><rect x="326" y="40" width="130" height="110" rx="4"/><rect x="464" y="40" width="146" height="110" rx="4"/>
+</g>
+<g stroke="#2e7d32" fill="#e4f4ea">
+<rect x="10" y="154" width="160" height="34" rx="4"/><rect x="178" y="154" width="140" height="34" rx="4"/><rect x="326" y="154" width="130" height="34" rx="4"/><rect x="464" y="154" width="146" height="34" rx="4"/>
+</g>
+<g stroke="#0b4f8f" fill="#e3eef9">
+<rect x="10" y="192" width="160" height="34" rx="4"/><rect x="178" y="192" width="140" height="34" rx="4"/><rect x="326" y="192" width="130" height="34" rx="4"/><rect x="464" y="192" width="146" height="34" rx="4"/>
+</g>
+<g stroke="#6a3d9a" fill="#efe6f6">
+<rect x="10" y="230" width="160" height="34" rx="4"/><rect x="178" y="230" width="140" height="72" rx="4"/><rect x="326" y="230" width="130" height="34" rx="4"/><rect x="464" y="230" width="146" height="34" rx="4"/>
+</g>
+<g stroke="#4a5868" fill="#e3eef9">
+<rect x="10" y="268" width="160" height="34" rx="4"/><rect x="326" y="268" width="130" height="34" rx="4"/><rect x="464" y="268" width="146" height="34" rx="4"/>
+</g>
+<g font-size="13" fill="#17202a">
+<text x="22" y="62">7 Aplicação</text><text x="22" y="100">6 Apresentação</text><text x="22" y="138">5 Sessão</text>
+<text x="22" y="176">4 Transporte</text><text x="22" y="214">3 Rede</text><text x="22" y="252">2 Enlace</text><text x="22" y="290">1 Física</text>
+</g>
+<g font-size="13" fill="#17202a" text-anchor="middle">
+<text x="248" y="100">Aplicação</text><text x="248" y="176">Transporte</text><text x="248" y="214">Internet</text><text x="248" y="262">Enlace (Link)</text>
+<text x="391" y="100">Aplicação</text><text x="391" y="176">Transporte</text><text x="391" y="214">Rede</text><text x="391" y="252">Enlace</text><text x="391" y="290">Física</text>
+<text x="537" y="100">Mensagem</text><text x="537" y="214">Pacote / datagrama</text><text x="537" y="252">Quadro</text><text x="537" y="290">Bits</text>
+</g>
+<g font-size="12" fill="#17202a" text-anchor="middle">
+<text x="537" y="168">Segmento (TCP)</text><text x="537" y="183">datagrama (UDP)</text>
+</g>
+</svg>
+
+<h3>PDU e encapsulamento</h3>
+<ul>
+<li><strong>PDU</strong> (unidade de dados de protocolo) = <strong>informação de controle</strong> da camada (o cabeçalho) + os <strong>dados</strong> recebidos de cima.</li>
+<li>O que a camada recebe de cima é a <strong>SDU</strong> (unidade de dados de serviço). A camada não mexe no conteúdo da SDU; só põe o seu cabeçalho em volta.</li>
+<li><strong>Encapsular</strong>: ao descer no emissor, cada camada acrescenta seu cabeçalho. O enlace acrescenta também uma <strong>cauda</strong> (trailer).</li>
+<li><strong>Desencapsular</strong>: ao subir no receptor, cada camada lê e retira o cabeçalho da sua camada par.</li>
+</ul>
+
+<svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Encapsulamento no emissor, de cima para baixo. A aplicação gera os dados, que formam a mensagem. O transporte põe o cabeçalho TCP na frente e forma o segmento. A rede põe o cabeçalho IP na frente e forma o pacote. O enlace põe um cabeçalho na frente e uma cauda atrás e forma o quadro. A física envia tudo como bits. No receptor o caminho é o inverso: cada camada retira o seu cabeçalho, o que se chama desencapsular.</title>
+<defs><marker id="seta2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<g font-size="13" font-weight="bold" fill="#17202a">
+<text x="10" y="36">Aplicação</text><text x="10" y="80">Transporte</text><text x="10" y="124">Rede</text><text x="10" y="168">Enlace</text><text x="10" y="212">Física</text>
+</g>
+<g fill="#fdecd9" stroke="#b5562b">
+<rect x="340" y="14" width="130" height="34"/><rect x="340" y="58" width="130" height="34"/><rect x="340" y="102" width="130" height="34"/><rect x="340" y="146" width="130" height="34"/>
+</g>
+<g fill="#2e7d32"><rect x="270" y="58" width="70" height="34"/><rect x="270" y="102" width="70" height="34"/><rect x="270" y="146" width="70" height="34"/></g>
+<g fill="#0b4f8f"><rect x="200" y="102" width="70" height="34"/><rect x="200" y="146" width="70" height="34"/></g>
+<g fill="#6a3d9a"><rect x="120" y="146" width="80" height="34"/><rect x="470" y="146" width="50" height="34"/></g>
+<rect x="120" y="190" width="400" height="34" fill="#4a5868"/>
+<g font-size="13" fill="#b5562b" text-anchor="middle">
+<text x="405" y="36">Dados</text><text x="405" y="80">Dados</text><text x="405" y="124">Dados</text><text x="405" y="168">Dados</text>
+</g>
+<g font-size="13" fill="#ffffff" text-anchor="middle">
+<text x="305" y="80">TCP</text><text x="305" y="124">TCP</text><text x="305" y="168">TCP</text>
+<text x="235" y="124">IP</text><text x="235" y="168">IP</text>
+<text x="160" y="168">Cab. enl.</text><text x="495" y="168">Cauda</text>
+<text x="320" y="212">0 1 1 0 1 0 0 1 1 0 1 0 1 1 0 0 1 0</text>
+</g>
+<g font-size="13" fill="#17202a">
+<text x="530" y="36">Mensagem</text><text x="530" y="80">Segmento</text><text x="530" y="124">Pacote</text><text x="530" y="168">Quadro</text><text x="530" y="212">Bits</text>
+</g>
+<line x1="95" y1="40" x2="95" y2="205" stroke="#4a5868" stroke-width="2" marker-end="url(#seta2)"/>
+<text x="10" y="252" font-size="13" fill="#17202a">Emissor desce e encapsula. Receptor sobe e desencapsula (retira os cabeçalhos).</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Conta de encapsulamento.</strong> Uma consulta DNS gera 500 bytes de dados. Suponha cabeçalhos de 8 bytes (UDP), 20 bytes (IPv4) e 18 bytes de enlace (cabeçalho + cauda).</p>
+<ol>
+<li>Datagrama UDP: 500 + 8 = <strong>508 bytes</strong>.</li>
+<li>Pacote IP: 508 + 20 = <strong>528 bytes</strong>.</li>
+<li>Quadro: 528 + 18 = <strong>546 bytes</strong>.</li>
+</ol>
+<p>Dos 546 bytes, 46 são controle e 500 são dados úteis.</p>
+</div>
+
+<h3>Onde fica cada protocolo e cada equipamento</h3>
+<table>
+<thead><tr><th>Camada (OSI)</th><th>Protocolos típicos</th><th>Equipamento</th></tr></thead>
+<tbody>
+<tr><td>Aplicação (7)</td><td>HTTP, DNS, SMTP, SSH, DHCP</td><td>hosts (servidores e clientes)</td></tr>
+<tr><td>Transporte (4)</td><td>TCP (segmento), UDP (datagrama)</td><td>hosts: transporte é fim a fim</td></tr>
+<tr><td>Rede (3)</td><td>IP, ICMP</td><td>roteador</td></tr>
+<tr><td>Enlace (2)</td><td>Ethernet (IEEE 802.3), Wi-Fi (IEEE 802.11)</td><td>switch e bridge (ponte)</td></tr>
+<tr><td>Física (1)</td><td>sinais, cabos, conectores</td><td>hub e repetidor</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Roteadores e switches são <strong>comutadores de pacotes</strong>. O roteador lê até a camada de rede; o switch, até a de enlace.</li>
+<li>O hub é um <strong>repetidor multiporta</strong>: só regenera bits, não lê endereços.</li>
+<li>Transporte e aplicação rodam nas <strong>pontas</strong> (hosts). O roteador comum não abre o segmento para decidir a rota.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Um acesso ao portal do TRE-RS, camada a camada.</strong></p>
+<ol>
+<li>O navegador monta o pedido HTTP (aplicação).</li>
+<li>O TCP põe as portas e forma o segmento (transporte).</li>
+<li>O IP põe os endereços de origem e destino e forma o pacote (rede).</li>
+<li>A placa monta o quadro para o próximo vizinho, o roteador da rede local (enlace).</li>
+<li>Os bits saem como sinais no cabo (física). Cada roteador do caminho sobe até a camada 3, escolhe a saída e monta um quadro novo.</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>TCP/IP tem 4 camadas na RFC 1122; o modelo híbrido de Kurose e Tanenbaum tem 5. Veja de qual modelo a questão fala.</li>
+<li>No modelo de 4 camadas, "Internet" é a camada do IP; "Enlace" engloba também o meio físico.</li>
+<li>"Datagrama" serve para duas coisas: a PDU do UDP e o pacote IP.</li>
+<li>Sessão e Apresentação existem no OSI, não como camadas no TCP/IP.</li>
+<li>Criptografia e compressão são funções clássicas da Apresentação no OSI.</li>
+<li>A primeira camada fim a fim é a de Transporte, não a de Rede.</li>
+<li>Protocolo liga camadas iguais de máquinas diferentes; interface liga camadas vizinhas da mesma máquina.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>OSI: 7 camadas (Física, Enlace, Rede, Transporte, Sessão, Apresentação, Aplicação).</li>
+<li>TCP/IP pela RFC 1122: Aplicação, Transporte, Internet e Enlace.</li>
+<li>Modelo híbrido de 5 camadas: separa a Física do Enlace.</li>
+<li>PDUs: mensagem, segmento ou datagrama UDP, pacote, quadro e bits.</li>
+<li>Encapsular é pôr cabeçalhos ao descer; desencapsular é tirá-los ao subir.</li>
+<li>Serviço é o que a camada oferece; protocolo é como os pares conversam.</li>
+<li>Hub e repetidor: física. Switch e bridge: enlace. Roteador: rede.</li>
+<li>Transporte é a primeira camada fim a fim.</li>
+</ul>
+</div>

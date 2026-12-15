@@ -25,6 +25,7 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
 - Apostila 04 (Informática Básica): atalhos do Word são os da versão em português (Ctrl + N negrito, Ctrl + G à direita); a página de atalhos da Microsoft em pt-BR mistura teclas do inglês. Fórmulas conferidas no LibreOffice Calc headless (ver `04-informatica-basica/FONTES.md`).
 - Senha única: PDFs e simulados vão ao ar cifrados (`modelo/cofre.mjs`: AES-256-GCM por arquivo, chave embrulhada em RSA-OAEP; a privada em `chave.json` fica protegida pela senha com PBKDF2 de 600 mil voltas). O Actions cifra só com a chave pública, sem secret. A senha não fica no repositório; trocar com `apostilas/senha.mjs`. Apostila nova: só entrar em `APOSTILAS` no `gerar.mjs` (e no laço do teste de equilíbrio).
 - O repositório é público: capítulos e `questoes.json` continuam legíveis no GitHub, e o histórico tem PDFs em claro de antes do cofre.
+- Apostila 07 (Redes de Computadores): contas de sub-rede/IPv6 conferidas com `ipaddress` do Python; onde as fontes divergem (camadas do TCP/IP, sub-rede zero, janela inicial) está no topo de `07-redes-de-computadores/FONTES.md`.
 - Apostila 03 (Direito Administrativo): cada regra de lei com trecho literal em `03-direito-administrativo/FONTES.md`. Valores de dispensa (Lei 14.133, art. 75) mudam todo ano por decreto: conferir em janeiro.
 
 ## Regras do projeto

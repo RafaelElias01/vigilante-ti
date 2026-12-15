@@ -1,0 +1,246 @@
+<h2>Endereçamento IPv4 e sub-redes</h2>
+
+<p>O IPv4 (RFC 791) é o protocolo da camada de rede que leva o pacote da origem ao destino, passando por roteadores. O endereço tem <strong>32 bits</strong>, escritos em 4 octetos decimais. Este capítulo é o de mais contas da apostila: cada exemplo vem em passos curtos. Faça junto, com lápis.</p>
+
+<h3>O cabeçalho IPv4</h3>
+<p>O cabeçalho mínimo tem <strong>20 bytes</strong> (5 linhas de 32 bits). Com opções, chega a 60 bytes.</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cabeçalho IPv4 em linhas de 32 bits. Linha 1: versão (4 bits), IHL (4 bits), tipo de serviço (8 bits), comprimento total (16 bits). Linha 2, em laranja, campos de fragmentação: identificação (16 bits), flags (3 bits) e deslocamento do fragmento (13 bits). Linha 3: TTL (8 bits), protocolo (8 bits) e checksum do cabeçalho (16 bits). Linha 4: endereço de origem (32 bits). Linha 5: endereço de destino (32 bits). Linha 6, tracejada: opções, só se o IHL for maior que 5. As cinco primeiras linhas somam 20 bytes.</title>
+<text x="30" y="16" font-size="12" fill="#4a5868">bit 0</text>
+<text x="590" y="16" font-size="12" fill="#4a5868" text-anchor="end">bit 31</text>
+<rect x="30" y="24" width="70" height="32" fill="#0b4f8f"/>
+<text x="65" y="45" font-size="12" fill="#ffffff" text-anchor="middle">Versão</text>
+<rect x="100" y="24" width="70" height="32" fill="#0b4f8f" stroke="#ffffff"/>
+<text x="135" y="45" font-size="12" fill="#ffffff" text-anchor="middle">IHL</text>
+<rect x="170" y="24" width="140" height="32" fill="#4a5868" stroke="#ffffff"/>
+<text x="240" y="45" font-size="12" fill="#ffffff" text-anchor="middle">Tipo de serviço</text>
+<rect x="310" y="24" width="280" height="32" fill="#0b4f8f" stroke="#ffffff"/>
+<text x="450" y="45" font-size="12" fill="#ffffff" text-anchor="middle">Comprimento total (16)</text>
+<rect x="30" y="56" width="280" height="32" fill="#fdecd9" stroke="#b5562b"/>
+<text x="170" y="77" font-size="12" fill="#17202a" text-anchor="middle">Identificação (16)</text>
+<rect x="310" y="56" width="52" height="32" fill="#fdecd9" stroke="#b5562b"/>
+<text x="336" y="77" font-size="12" fill="#17202a" text-anchor="middle">Flags</text>
+<rect x="362" y="56" width="228" height="32" fill="#fdecd9" stroke="#b5562b"/>
+<text x="476" y="77" font-size="12" fill="#17202a" text-anchor="middle">Deslocamento do fragmento (13)</text>
+<rect x="30" y="88" width="140" height="32" fill="#b3261e"/>
+<text x="100" y="109" font-size="12" fill="#ffffff" text-anchor="middle">TTL</text>
+<rect x="170" y="88" width="140" height="32" fill="#6a3d9a" stroke="#ffffff"/>
+<text x="240" y="109" font-size="12" fill="#ffffff" text-anchor="middle">Protocolo</text>
+<rect x="310" y="88" width="280" height="32" fill="#4a5868" stroke="#ffffff"/>
+<text x="450" y="109" font-size="12" fill="#ffffff" text-anchor="middle">Checksum do cabeçalho (16)</text>
+<rect x="30" y="120" width="560" height="32" fill="#2e7d32" stroke="#ffffff"/>
+<text x="310" y="141" font-size="12" fill="#ffffff" text-anchor="middle">Endereço de origem (32)</text>
+<rect x="30" y="152" width="560" height="32" fill="#2e7d32" stroke="#ffffff"/>
+<text x="310" y="173" font-size="12" fill="#ffffff" text-anchor="middle">Endereço de destino (32)</text>
+<rect x="30" y="184" width="560" height="28" fill="#ffffff" stroke="#4a5868" stroke-dasharray="5,4"/>
+<text x="310" y="203" font-size="12" fill="#4a5868" text-anchor="middle">Opções (só se IHL &gt; 5)</text>
+<text x="600" y="110" font-size="12" fill="#17202a">20</text>
+<text x="600" y="126" font-size="12" fill="#17202a">B</text>
+<text x="30" y="236" font-size="13" fill="#b5562b">Laranja: campos da fragmentação.</text>
+<text x="300" y="236" font-size="13" fill="#b3261e">TTL: cai 1 a cada roteador.</text>
+</svg>
+
+<table>
+<thead><tr><th>Campo</th><th>Bits</th><th>Para que serve</th></tr></thead>
+<tbody>
+<tr><td>IHL</td><td>4</td><td>tamanho do cabeçalho em palavras de 32 bits; mínimo 5 (= 20 bytes), máximo 15 (= 60 bytes)</td></tr>
+<tr><td>Comprimento total</td><td>16</td><td>cabeçalho + dados; até 65.535 bytes</td></tr>
+<tr><td>Identificação</td><td>16</td><td>número igual em todos os fragmentos do mesmo datagrama</td></tr>
+<tr><td>Flags</td><td>3</td><td>DF = não fragmentar; MF = há mais fragmentos</td></tr>
+<tr><td>Deslocamento</td><td>13</td><td>posição do fragmento, em blocos de <strong>8 bytes</strong></td></tr>
+<tr><td>TTL</td><td>8</td><td>cada roteador diminui pelo menos 1; chegou a 0, o pacote é descartado</td></tr>
+<tr><td>Protocolo</td><td>8</td><td>o que vai nos dados: 1 = ICMP, 6 = TCP, 17 = UDP</td></tr>
+<tr><td>Checksum</td><td>16</td><td>confere <strong>só o cabeçalho</strong>, não os dados</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p>Fragmentação: datagrama de 4.000 bytes (20 de cabeçalho + 3.980 de dados) num enlace com MTU de 1.500.</p>
+<ol>
+<li>Cabe de dados por fragmento: 1.500 − 20 = 1.480 bytes. 1.480 é múltiplo de 8? Sim (1.480 ÷ 8 = 185).</li>
+<li>Fragmento 1: 1.480 de dados, deslocamento <strong>0</strong>, MF = 1.</li>
+<li>Fragmento 2: 1.480 de dados, deslocamento 1.480 ÷ 8 = <strong>185</strong>, MF = 1.</li>
+<li>Fragmento 3: sobram 3.980 − 2.960 = 1.020 de dados (1.040 com cabeçalho), deslocamento 2.960 ÷ 8 = <strong>370</strong>, MF = 0.</li>
+<li>Os três têm a mesma <strong>identificação</strong>. Quem remonta é o <strong>destino final</strong>.</li>
+</ol>
+</div>
+
+<h3>Classes: a história</h3>
+<p>No início, o primeiro octeto dizia a classe e o tamanho da rede. O <strong>CIDR</strong> (RFC 4632) aposentou as classes, mas elas ainda caem em prova.</p>
+<table>
+<thead><tr><th>Classe</th><th>Bits iniciais / 1º octeto</th><th>Uso e máscara padrão</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>0 / 0 a 127</td><td>redes grandes; 255.0.0.0 (/8)</td></tr>
+<tr><td>B</td><td>10 / 128 a 191</td><td>redes médias; 255.255.0.0 (/16)</td></tr>
+<tr><td>C</td><td>110 / 192 a 223</td><td>redes pequenas; 255.255.255.0 (/24)</td></tr>
+<tr><td>D</td><td>1110 / 224 a 239</td><td>multicast (sem máscara)</td></tr>
+<tr><td>E</td><td>1111 / 240 a 255</td><td>reservada</td></tr>
+</tbody>
+</table>
+
+<h3>CIDR, máscara e prefixo</h3>
+<p>O <strong>/n</strong> diz quantos bits, da esquerda, são de <strong>rede</strong>. O resto, <strong>32 − n</strong>, é de <strong>host</strong>. A máscara tem 1 nos bits de rede e 0 nos de host.</p>
+<ul>
+<li>Endereço de <strong>rede</strong>: todos os bits de host em 0.</li>
+<li>Endereço de <strong>broadcast</strong>: todos os bits de host em 1.</li>
+<li><strong>Hosts úteis</strong> = 2<sup>h</sup> − 2, onde h = bits de host. Tira-se a rede e o broadcast.</li>
+</ul>
+
+<table>
+<thead><tr><th>Prefixo</th><th>Máscara</th><th>Hosts úteis</th></tr></thead>
+<tbody>
+<tr><td>/24</td><td>255.255.255.0</td><td>2<sup>8</sup> − 2 = 254</td></tr>
+<tr><td>/25</td><td>255.255.255.128</td><td>126</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td>62</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>30</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td>14</td></tr>
+<tr><td>/29</td><td>255.255.255.248</td><td>6</td></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td>2</td></tr>
+</tbody>
+</table>
+
+<p>O atalho do <strong>tamanho do bloco</strong>: no octeto em que a máscara "quebra", bloco = <strong>256 − valor da máscara</strong>. As redes começam nos múltiplos do bloco.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Régua de bits do endereço 192.168.10.77/26. Os três primeiros octetos, 192.168.10, são todos de rede. O quarto octeto, 77, em binário é 01001101: os dois primeiros bits, 01, em azul, são de rede; os seis últimos, 001101, em verde, são de host. Passo 1: a máscara /26 é 11111111.11111111.11111111.11000000, ou 255.255.255.192. Passo 2: zerando os bits de host, 01000000 = 64, rede 192.168.10.64. Passo 3: pondo 1 nos bits de host, 01111111 = 127, broadcast 192.168.10.127. Passo 4: 6 bits de host dão 2 elevado a 6 menos 2 = 62 hosts, de .65 a .126.</title>
+<rect x="20" y="20" width="330" height="40" fill="#0b4f8f"/>
+<text x="185" y="46" font-size="14" fill="#ffffff" text-anchor="middle">192 . 168 . 10 .  (24 bits de rede)</text>
+<rect x="360" y="20" width="60" height="40" fill="#0b4f8f"/>
+<text x="390" y="46" font-size="15" fill="#ffffff" text-anchor="middle">0 1</text>
+<rect x="420" y="20" width="180" height="40" fill="#2e7d32"/>
+<text x="510" y="46" font-size="15" fill="#ffffff" text-anchor="middle">0 0 1 1 0 1</text>
+<text x="390" y="78" font-size="12" fill="#0b4f8f" text-anchor="middle">rede</text>
+<text x="510" y="78" font-size="12" fill="#2e7d32" text-anchor="middle">host: h = 6</text>
+<text x="480" y="96" font-size="12" fill="#17202a" text-anchor="middle">77 = 01001101</text>
+<rect x="20" y="108" width="580" height="38" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="32" y="132" font-size="13" fill="#0b4f8f">1. Máscara /26: 26 uns = 255.255.255.192. Bloco = 256 − 192 = 64.</text>
+<rect x="20" y="152" width="580" height="38" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="32" y="176" font-size="13" fill="#0b4f8f">2. Host todo em 0: 01|000000 = 64. Rede = 192.168.10.64</text>
+<rect x="20" y="196" width="580" height="38" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="32" y="220" font-size="13" fill="#2e7d32">3. Host todo em 1: 01|111111 = 127. Broadcast = 192.168.10.127</text>
+<rect x="20" y="240" width="580" height="38" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="32" y="264" font-size="13" fill="#17202a">4. Hosts: 2^6 − 2 = 62, do .65 ao .126 (77 está no bloco 64-127)</text>
+</svg>
+
+<div class="exemplo">
+<p>A estação 172.20.100.200/20, da Procergs, está em qual rede?</p>
+<ol>
+<li>/20 = 16 + 4: os dois primeiros octetos são de rede; no 3º octeto, 4 bits de rede.</li>
+<li>Máscara: 255.255.<strong>240</strong>.0. Bloco no 3º octeto: 256 − 240 = <strong>16</strong>.</li>
+<li>Múltiplos de 16: 0, 16, ..., 80, <strong>96</strong>, 112. O 100 cai no bloco que começa em 96.</li>
+<li>Rede: <strong>172.20.96.0</strong>. Broadcast: próximo bloco (112) menos 1 no 3º octeto, host todo 1: <strong>172.20.111.255</strong>.</li>
+<li>Hosts: h = 32 − 20 = 12; 2<sup>12</sup> − 2 = <strong>4.094</strong>.</li>
+</ol>
+</div>
+
+<h3>Dividir em sub-redes de tamanho fixo</h3>
+<p>Para criar sub-redes, "pegue emprestado" bits de host. Com <strong>s</strong> bits emprestados, há <strong>2<sup>s</sup></strong> sub-redes.</p>
+<div class="exemplo">
+<p>A Prefeitura de Pelotas tem 10.10.0.0/24 e quer 6 sub-redes iguais.</p>
+<ol>
+<li>2<sup>2</sup> = 4 não basta; 2<sup>3</sup> = 8 basta. Empreste <strong>3 bits</strong>: /24 + 3 = <strong>/27</strong>.</li>
+<li>Bloco: 256 − 224 = 32. Sub-redes: .0, .32, .64, .96, .128, .160, .192, .224.</li>
+<li>Cada uma tem 2<sup>5</sup> − 2 = <strong>30 hosts</strong>. Exemplo: 10.10.0.32/27 vai do .33 ao .62; broadcast .63.</li>
+</ol>
+</div>
+<p>A RFC 950 (1985) mandava não usar a primeira e a última sub-rede (2<sup>s</sup> − 2). Com o CIDR, todas são usadas (2<sup>s</sup>). Se a questão não disser nada, use <strong>2<sup>s</sup></strong>.</p>
+
+<h3>VLSM: cada sub-rede do tamanho certo</h3>
+<p>Com VLSM (máscara de tamanho variável), cada sub-rede tem o prefixo que precisa. Regra: <strong>comece pela maior</strong> e vá alocando em sequência.</p>
+
+<div class="exemplo">
+<p>192.168.50.0/24 para: setor A (100 hosts), setor B (50), setor C (20) e dois enlaces entre roteadores (2 cada).</p>
+<ol>
+<li>100 hosts: 2<sup>7</sup> − 2 = 126 basta → <strong>/25</strong>: 192.168.50.0/25 (.0 a .127).</li>
+<li>50 hosts: 2<sup>6</sup> − 2 = 62 → <strong>/26</strong>: 192.168.50.128/26 (.128 a .191).</li>
+<li>20 hosts: 2<sup>5</sup> − 2 = 30 → <strong>/27</strong>: 192.168.50.192/27 (.192 a .223).</li>
+<li>Enlaces: 2<sup>2</sup> − 2 = 2 → <strong>/30</strong>: .224/30 e .228/30.</li>
+<li>Sobra livre: de .232 a .255.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Barra que representa o bloco 192.168.50.0/24, do endereço 0 ao 255, dividido por VLSM. De 0 a 127, em azul, a /25 do setor A com 126 hosts. De 128 a 191, em verde, a /26 do setor B com 62 hosts. De 192 a 223, em roxo, a /27 do setor C com 30 hosts. De 224 a 227 e de 228 a 231, em laranja, duas /30 para enlaces de roteadores, com 2 hosts cada. De 232 a 255, em cinza claro, espaço livre.</title>
+<rect x="20" y="40" width="290" height="50" fill="#0b4f8f"/>
+<text x="165" y="62" font-size="13" fill="#ffffff" text-anchor="middle">Setor A: .0/25</text>
+<text x="165" y="80" font-size="12" fill="#ffffff" text-anchor="middle">126 hosts</text>
+<rect x="310" y="40" width="145" height="50" fill="#2e7d32"/>
+<text x="382" y="62" font-size="13" fill="#ffffff" text-anchor="middle">B: .128/26</text>
+<text x="382" y="80" font-size="12" fill="#ffffff" text-anchor="middle">62 hosts</text>
+<rect x="455" y="40" width="73" height="50" fill="#6a3d9a"/>
+<text x="491" y="62" font-size="12" fill="#ffffff" text-anchor="middle">C: .192</text>
+<text x="491" y="80" font-size="12" fill="#ffffff" text-anchor="middle">/27</text>
+<rect x="528" y="40" width="9" height="50" fill="#b5562b"/>
+<rect x="537" y="40" width="9" height="50" fill="#b5562b" stroke="#ffffff"/>
+<rect x="546" y="40" width="54" height="50" fill="#e3eef9" stroke="#4a5868"/>
+<text x="573" y="70" font-size="12" fill="#4a5868" text-anchor="middle">livre</text>
+<text x="20" y="30" font-size="12" fill="#17202a">0</text>
+<text x="310" y="30" font-size="12" fill="#17202a" text-anchor="middle">128</text>
+<text x="455" y="30" font-size="12" fill="#17202a" text-anchor="middle">192</text>
+<text x="528" y="30" font-size="12" fill="#17202a" text-anchor="middle">224</text>
+<text x="600" y="30" font-size="12" fill="#17202a" text-anchor="end">255</text>
+<line x1="537" y1="92" x2="520" y2="118" stroke="#b5562b" stroke-width="1.5"/>
+<text x="600" y="132" font-size="13" fill="#b5562b" text-anchor="end">.224/30 e .228/30: enlaces (2 hosts cada)</text>
+<text x="20" y="160" font-size="13" fill="#17202a">Maior primeiro: cada bloco começa num múltiplo do seu tamanho.</text>
+</svg>
+
+<h3>Sumarização (agregação de rotas)</h3>
+<p>Várias redes vizinhas viram uma rota só, com prefixo menor. Procure quantos bits iniciais todas têm em comum.</p>
+<div class="exemplo">
+<p>Resumir 172.16.8.0/24 até 172.16.15.0/24 (8 redes) para o roteador do Badesul.</p>
+<ol>
+<li>3º octeto: 8 = 00001<strong>000</strong> e 15 = 00001<strong>111</strong>. Os 5 primeiros bits (00001) são iguais.</li>
+<li>Bits comuns: 16 + 5 = <strong>21</strong>.</li>
+<li>Rota resumida: <strong>172.16.8.0/21</strong> (8 redes /24 = 2<sup>3</sup>, então /24 − 3 = /21).</li>
+<li>Confira: 8 é múltiplo de 8 (o tamanho do bloco). Se começasse em 9, não daria para resumir exato.</li>
+</ol>
+</div>
+
+<h3>Prefixos especiais e faixas reservadas</h3>
+<ul>
+<li><strong>/32</strong>: um único endereço (rota de host).</li>
+<li><strong>/31</strong>: em enlace ponto a ponto, os 2 endereços são de host, sem rede nem broadcast (RFC 3021).</li>
+<li><strong>/30</strong>: o jeito clássico de enlace ponto a ponto: 4 endereços, 2 úteis.</li>
+</ul>
+<table>
+<thead><tr><th>Faixa</th><th>Nome</th><th>Detalhe</th></tr></thead>
+<tbody>
+<tr><td>10.0.0.0/8</td><td>privado (RFC 1918)</td><td>10.0.0.0 a 10.255.255.255</td></tr>
+<tr><td>172.16.0.0/12</td><td>privado (RFC 1918)</td><td>172.16.0.0 a 172.31.255.255</td></tr>
+<tr><td>192.168.0.0/16</td><td>privado (RFC 1918)</td><td>192.168.0.0 a 192.168.255.255</td></tr>
+<tr><td>100.64.0.0/10</td><td>espaço compartilhado (RFC 6598)</td><td>para o CGNAT das operadoras; não é RFC 1918</td></tr>
+<tr><td>127.0.0.0/8</td><td>loopback</td><td>nunca sai do host; 127.0.0.1 é o mais usado</td></tr>
+<tr><td>169.254.0.0/16</td><td>link-local (APIPA)</td><td>autoconfigurado sem DHCP; não é roteado</td></tr>
+<tr><td>0.0.0.0</td><td>"este host"</td><td>só como origem, enquanto a máquina não sabe seu IP</td></tr>
+<tr><td>255.255.255.255</td><td>broadcast limitado</td><td>todos da rede local; o roteador não repassa</td></tr>
+<tr><td>192.0.2.0/24</td><td>documentação (TEST-NET-1)</td><td>usado em exemplos de livros e manuais</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>Hosts úteis = 2<sup>h</sup> − 2; sub-redes = 2<sup>s</sup> (sem o −2, salvo se a questão citar a regra antiga).</li>
+<li>Deslocamento do fragmento conta em blocos de 8 bytes, não em bytes.</li>
+<li>Checksum do IPv4 confere só o cabeçalho; ele é refeito a cada salto porque o TTL muda.</li>
+<li>172.16 a 172.31 é privado; 172.15 e 172.32 não são.</li>
+<li>100.64.0.0/10 não é privado da RFC 1918: é o espaço compartilhado do CGNAT.</li>
+<li>169.254.x.x indica que o DHCP falhou; 127.x.x.x é loopback.</li>
+<li>No VLSM, aloque da maior sub-rede para a menor.</li>
+<li>Para achar a rede: bloco = 256 − octeto da máscara; pegue o múltiplo do bloco logo abaixo.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>IPv4: 32 bits; cabeçalho de 20 a 60 bytes; TTL cai 1 por roteador.</li>
+<li>Fragmentação: identificação, flags DF/MF e deslocamento em blocos de 8 bytes.</li>
+<li>Classes A, B, C, D (multicast) e E (reservada) são históricas; hoje vale o CIDR.</li>
+<li>/n = bits de rede; 32 − n = bits de host; rede = host todo 0; broadcast = host todo 1.</li>
+<li>Hosts úteis = 2<sup>h</sup> − 2; bloco = 256 − octeto da máscara.</li>
+<li>Sub-redes fixas: empreste s bits e ganhe 2<sup>s</sup> sub-redes.</li>
+<li>VLSM: maior primeiro; sumarização: bits iniciais comuns.</li>
+<li>Privados: 10/8, 172.16/12, 192.168/16; CGNAT: 100.64/10.</li>
+<li>Loopback 127/8; link-local 169.254/16; broadcast limitado 255.255.255.255.</li>
+</ul>
+</div>

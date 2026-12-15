@@ -1,0 +1,204 @@
+<h2>Camada física e cabeamento</h2>
+
+<p>A camada física transforma bits em sinais: tensão no cobre, luz na fibra, ondas no ar. Ela não lê endereço nem confere erro. Este capítulo traz as contas de capacidade do canal, os meios de transmissão, o cabeamento estruturado e o PoE.</p>
+
+<h3>Sinal, banda e capacidade</h3>
+<ul>
+<li><strong>Largura de banda</strong> do meio, na física, é a faixa de frequências que ele deixa passar, em <strong>hertz (Hz)</strong>.</li>
+<li><strong>Taxa de dados</strong> é quantos bits por segundo passam, em <strong>bit/s</strong>. Mais banda permite mais taxa.</li>
+<li>Até um canal perfeito, sem ruído, tem capacidade finita. Com ruído, a capacidade cai.</li>
+</ul>
+
+<h4>Nyquist e Shannon</h4>
+<ul>
+<li><strong>Nyquist</strong> (canal <strong>sem ruído</strong>): C = 2 × B × log₂ V. B é a banda em Hz; V é o número de níveis do sinal.</li>
+<li><strong>Shannon</strong> (canal <strong>com ruído</strong>): C = B × log₂(1 + S/N). S/N é a relação sinal-ruído em <strong>vezes</strong>.</li>
+<li>A S/N costuma vir em <strong>decibéis</strong>: S/N(dB) = 10 × log₁₀(S/N). Para voltar a vezes: S/N = 10^(dB/10).</li>
+<li>Shannon é um teto: nenhuma codificação passa dele naquele canal, por mais níveis que use.</li>
+</ul>
+
+<svg viewBox="0 0 620 262" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Duas contas em passos. Nyquist, canal sem ruído: C igual a 2 vezes B vezes log na base 2 de V, com V níveis. Exemplo com B de 3 quilohertz e 4 níveis: log2 de 4 é 2; 2 vezes 3000 vezes 2; C igual a 12 mil bits por segundo. Shannon, canal com ruído: C igual a B vezes log na base 2 de 1 mais S sobre N, com S sobre N em vezes e não em decibéis. Exemplo com B de 3 quilohertz e 30 decibéis: 30 decibéis viram 1000 vezes; log2 de 1001 é cerca de 9,97; C é cerca de 29,9 quilobits por segundo. Tabela de conversão: 10 decibéis são 10 vezes, 20 são 100, 30 são 1000 e 40 são 10 mil.</title>
+<rect x="10" y="10" width="295" height="196" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="315" y="10" width="295" height="196" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<rect x="10" y="10" width="295" height="32" rx="8" fill="#0b4f8f"/>
+<rect x="315" y="10" width="295" height="32" rx="8" fill="#2e7d32"/>
+<g font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<text x="157" y="31">Nyquist (sem ruído)</text><text x="462" y="31">Shannon (com ruído)</text>
+</g>
+<g font-size="14" font-weight="bold">
+<text x="25" y="66" fill="#0b4f8f">C = 2 × B × log₂ V</text><text x="330" y="66" fill="#2e7d32">C = B × log₂(1 + S/N)</text>
+</g>
+<g font-size="13" fill="#17202a">
+<text x="25" y="88">V = número de níveis do sinal</text>
+<text x="25" y="116">B = 3 kHz e V = 4 níveis</text>
+<text x="25" y="140">1) log₂ 4 = 2</text>
+<text x="25" y="162">2) 2 × 3000 × 2</text>
+<text x="330" y="88">S/N em vezes, não em dB</text>
+<text x="330" y="116">B = 3 kHz e S/N = 30 dB</text>
+<text x="330" y="140">1) 10^(30/10) = 1000 vezes</text>
+<text x="330" y="162">2) log₂(1 + 1000) ≈ 9,97</text>
+</g>
+<g font-size="14" font-weight="bold">
+<text x="25" y="190" fill="#0b4f8f">3) C = 12 000 bit/s = 12 kb/s</text>
+<text x="330" y="190" fill="#2e7d32">3) C ≈ 3000 × 9,97 ≈ 29,9 kb/s</text>
+</g>
+<rect x="10" y="216" width="600" height="36" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="310" y="239" font-size="13" fill="#17202a" text-anchor="middle">dB em vezes: 10 dB = 10 | 20 dB = 100 | 30 dB = 1000 | 40 dB = 10 000</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Mais um treino.</strong> Canal de 3 kHz, sem ruído, sinal binário (V = 2): C = 2 × 3000 × log₂ 2 = <strong>6 kb/s</strong>. Para dobrar a taxa no mesmo canal, use 4 níveis (12 kb/s).</p>
+</div>
+
+<h3>Par trançado</h3>
+<ul>
+<li>Pares de fios de cobre trançados. A trança reduz a interferência entre os pares.</li>
+<li><strong>UTP</strong>: sem blindagem, o mais comum em escritório.</li>
+<li><strong>STP</strong>: com blindagem; indicado em ambiente com muito ruído elétrico.</li>
+<li><strong>FTP</strong> (F/UTP): blindagem de <strong>fita metálica</strong> em volta de todos os pares. Na nomenclatura ISO/IEC 11801, U = sem blindagem e F = fita.</li>
+</ul>
+<table>
+<thead><tr><th>Categoria</th><th>Frequência</th><th>Uso típico</th></tr></thead>
+<tbody>
+<tr><td>Cat 5e</td><td>100 MHz</td><td>1000BASE-T até 100 m; não suporta 10GBASE-T</td></tr>
+<tr><td>Cat 6</td><td>250 MHz</td><td>1000BASE-T até 100 m; 10GBASE-T só até 55 m</td></tr>
+<tr><td>Cat 6A</td><td>500 MHz</td><td>10GBASE-T até 100 m</td></tr>
+<tr><td>Cat 8</td><td>2000 MHz (2 GHz)</td><td>25G e 40GBASE-T em canais de até <strong>30 m</strong> (data center)</td></tr>
+</tbody>
+</table>
+
+<h4>Padrões de crimpagem T568A e T568B</h4>
+<svg viewBox="0 0 620 256" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ordem das cores nos pinos 1 a 8 do conector RJ-45. T568A: branco-verde, verde, branco-laranja, azul, branco-azul, laranja, branco-marrom, marrom. T568B: branco-laranja, laranja, branco-verde, azul, branco-azul, verde, branco-marrom, marrom. A diferença é a troca dos pares verde e laranja. Cabo direto usa o mesmo padrão nas duas pontas; cabo cruzado usa T568A numa ponta e T568B na outra.</title>
+<g font-size="13" fill="#17202a" text-anchor="middle">
+<text x="145" y="30">1</text><text x="203" y="30">2</text><text x="261" y="30">3</text><text x="319" y="30">4</text><text x="377" y="30">5</text><text x="435" y="30">6</text><text x="493" y="30">7</text><text x="551" y="30">8</text>
+</g>
+<g font-size="15" font-weight="bold" fill="#17202a"><text x="10" y="68">T568A</text><text x="10" y="148">T568B</text></g>
+<g fill="#ffffff" stroke-width="3">
+<rect x="120" y="40" width="50" height="46" stroke="#2e7d32"/><rect x="236" y="40" width="50" height="46" stroke="#b5562b"/><rect x="352" y="40" width="50" height="46" stroke="#0b4f8f"/><rect x="468" y="40" width="50" height="46" stroke="#4a5868"/>
+<rect x="120" y="120" width="50" height="46" stroke="#b5562b"/><rect x="236" y="120" width="50" height="46" stroke="#2e7d32"/><rect x="352" y="120" width="50" height="46" stroke="#0b4f8f"/><rect x="468" y="120" width="50" height="46" stroke="#4a5868"/>
+</g>
+<rect x="178" y="40" width="50" height="46" fill="#2e7d32"/><rect x="294" y="40" width="50" height="46" fill="#0b4f8f"/><rect x="410" y="40" width="50" height="46" fill="#b5562b"/><rect x="526" y="40" width="50" height="46" fill="#4a5868"/>
+<rect x="178" y="120" width="50" height="46" fill="#b5562b"/><rect x="294" y="120" width="50" height="46" fill="#0b4f8f"/><rect x="410" y="120" width="50" height="46" fill="#2e7d32"/><rect x="526" y="120" width="50" height="46" fill="#4a5868"/>
+<g font-size="13" font-weight="bold" text-anchor="middle">
+<text x="145" y="68" fill="#2e7d32">B-Vd</text><text x="261" y="68" fill="#b5562b">B-Lj</text><text x="377" y="68" fill="#0b4f8f">B-Az</text><text x="493" y="68" fill="#4a5868">B-Mr</text>
+<text x="145" y="148" fill="#b5562b">B-Lj</text><text x="261" y="148" fill="#2e7d32">B-Vd</text><text x="377" y="148" fill="#0b4f8f">B-Az</text><text x="493" y="148" fill="#4a5868">B-Mr</text>
+</g>
+<g font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<text x="203" y="68">Vd</text><text x="319" y="68">Az</text><text x="435" y="68">Lj</text><text x="551" y="68">Mr</text>
+<text x="203" y="148">Lj</text><text x="319" y="148">Az</text><text x="435" y="148">Vd</text><text x="551" y="148">Mr</text>
+</g>
+<g font-size="13" fill="#17202a">
+<text x="10" y="196">B- = branco com listra. Vd verde, Lj laranja, Az azul, Mr marrom.</text>
+<text x="10" y="220">Diferença: o par verde (pinos 1-2 no A) troca com o laranja (3-6).</text>
+<text x="10" y="244">Direto: mesmo padrão nas 2 pontas. Cruzado: A numa ponta, B na outra.</text>
+</g>
+</svg>
+<ul>
+<li><strong>Cabo direto</strong> (patch cord comum): mesmo padrão nas duas pontas. Liga computador ao switch.</li>
+<li><strong>Cabo cruzado</strong> (crossover): T568A numa ponta e T568B na outra. Era usado para ligar dois equipamentos iguais, como PC a PC.</li>
+<li><strong>Auto-MDIX</strong>: a porta detecta o cabo na negociação e faz o cruzamento por dentro. Dispensa o cabo cruzado.</li>
+</ul>
+
+<h3>Cabeamento estruturado</h3>
+<p>Padroniza o cabeamento do prédio para qualquer serviço. No Brasil vale a <strong>ABNT NBR 14565</strong>; nos EUA, a família <strong>ANSI/TIA-568</strong>.</p>
+<svg viewBox="0 0 620 272" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Subsistemas do cabeamento estruturado. A operadora chega à entrada de facilidades, que se liga à sala de equipamentos. O backbone desce da sala de equipamentos até a sala de telecomunicações, onde ficam patch panel e switch. O cabeamento horizontal, de até 90 metros, vai da sala de telecomunicações à tomada da área de trabalho, onde está o computador. O canal completo tem no máximo 100 metros: 90 metros fixos mais até 10 metros de cordões.</title>
+<g font-size="13" fill="#17202a"><text x="10" y="40">operadora</text></g>
+<line x1="80" y1="36" x2="150" y2="36" stroke="#4a5868" stroke-width="2"/>
+<line x1="350" y1="36" x2="400" y2="36" stroke="#4a5868" stroke-width="3"/>
+<line x1="505" y1="62" x2="505" y2="130" stroke="#6a3d9a" stroke-width="4"/>
+<line x1="170" y1="158" x2="400" y2="158" stroke="#0b4f8f" stroke-width="4"/>
+<rect x="150" y="12" width="200" height="50" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<rect x="400" y="12" width="210" height="50" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<rect x="10" y="130" width="160" height="56" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<rect x="400" y="130" width="210" height="56" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<g font-size="13" fill="#17202a" text-anchor="middle">
+<text x="250" y="34">Entrada de</text><text x="250" y="52">facilidades</text>
+<text x="505" y="34">Sala de</text><text x="505" y="52">equipamentos</text>
+<text x="90" y="152">Área de trabalho</text><text x="90" y="174">PC + tomada</text>
+<text x="505" y="152">Sala de telecom.</text><text x="505" y="174">patch panel + switch</text>
+</g>
+<text x="515" y="102" font-size="13" font-weight="bold" fill="#6a3d9a">backbone</text>
+<g font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle"><text x="285" y="148">cabeamento horizontal</text><text x="285" y="178">até 90 m</text></g>
+<g stroke="#b3261e" stroke-width="2"><line x1="10" y1="212" x2="610" y2="212"/><line x1="10" y1="204" x2="10" y2="220"/><line x1="610" y1="204" x2="610" y2="220"/></g>
+<text x="310" y="240" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">Canal par trançado: até 100 m = 90 m fixos + até 10 m de cordões</text>
+<text x="310" y="262" font-size="13" fill="#17202a" text-anchor="middle">enlace permanente (parede) + patch cords no rack e na mesa</text>
+</svg>
+<table>
+<thead><tr><th>Subsistema</th><th>O que é</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Entrada de facilidades</td><td>ponto de demarcação onde chega a rede da operadora</td><td>chegada da fibra do provedor</td></tr>
+<tr><td>Sala de equipamentos</td><td>abriga os equipamentos principais do prédio ou campus</td><td>núcleo da rede, servidores</td></tr>
+<tr><td>Backbone</td><td>interliga salas de telecomunicações, andares e prédios</td><td>fibra entre andares</td></tr>
+<tr><td>Sala de telecomunicações</td><td>liga o backbone ao cabeamento horizontal</td><td>rack do andar</td></tr>
+<tr><td>Cabeamento horizontal</td><td>do rack do andar até a tomada; máximo 90 m</td><td>cabo na parede</td></tr>
+<tr><td>Área de trabalho</td><td>onde o usuário liga seus equipamentos</td><td>mesa com PC e telefone</td></tr>
+</tbody>
+</table>
+
+<h3>Fibra óptica, coaxial e meios sem fio</h3>
+<table>
+<thead><tr><th>Aspecto</th><th>Multimodo</th><th>Monomodo</th></tr></thead>
+<tbody>
+<tr><td>Núcleo</td><td>maior: 50 ou 62,5 µm</td><td>pequeno: cerca de 9 µm (8 a 10)</td></tr>
+<tr><td>Luz</td><td>vários modos (ângulos); fonte LED ou VCSEL</td><td>um único modo; fonte laser</td></tr>
+<tr><td>Alcance</td><td>curto: prédio, data center</td><td>longo: campus, operadoras</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Fibra não sofre interferência eletromagnética e precisa de menos repetidores que o cobre.</li>
+<li><strong>Coaxial</strong>: tem blindagem melhor que o par trançado; resiste mais ao ruído e alcança distâncias maiores.</li>
+<li><strong>Rádio</strong>: vai longe e atravessa paredes.</li>
+<li><strong>Micro-ondas</strong>: seguem quase em linha reta; precisam de visada e de repetidores por causa da curvatura da Terra.</li>
+<li><strong>Infravermelho</strong>: curto alcance; não atravessa objetos sólidos.</li>
+</ul>
+
+<h3>Repetidor e hub</h3>
+<ul>
+<li>O <strong>repetidor</strong> regenera o sinal para vencer a distância. Atua só na camada física.</li>
+<li>O <strong>hub</strong> é um repetidor multiporta: o que entra numa porta sai em todas. Por isso a estrela física com hub funciona como barramento.</li>
+</ul>
+
+<h3>PoE: energia pelo cabo de rede</h3>
+<table>
+<thead><tr><th>Padrão IEEE</th><th>Potência máxima na porta (PSE)</th><th>Pares usados</th></tr></thead>
+<tbody>
+<tr><td>802.3af (PoE, Tipo 1)</td><td>15,4 W</td><td>2</td></tr>
+<tr><td>802.3at (PoE+, Tipo 2)</td><td>30 W</td><td>2</td></tr>
+<tr><td>802.3bt Tipo 3</td><td>60 W</td><td>4</td></tr>
+<tr><td>802.3bt Tipo 4</td><td>90 W</td><td>4</td></tr>
+</tbody>
+</table>
+<ul>
+<li>PSE é quem fornece energia (o switch). O aparelho alimentado (câmera, AP, telefone IP) recebe um pouco menos, por causa da perda no cabo.</li>
+<li>UPOE e UPOE+ são nomes comerciais da Cisco para potências de 60 e 90 W.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Nyquist é para canal sem ruído; Shannon, para canal com ruído.</li>
+<li>Em Shannon, converta dB para vezes antes: 30 dB = 1000, não 30.</li>
+<li>O limite de 100 m é do canal todo; o cabo fixo vai até 90 m.</li>
+<li>Cat 6 só leva 10 Gb/s até 55 m; Cat 6A leva até 100 m.</li>
+<li>Cat 8 tem canal de no máximo 30 m.</li>
+<li>T568A e T568B diferem só na troca dos pares verde e laranja; o azul e o marrom ficam no lugar.</li>
+<li>Monomodo tem núcleo menor e alcance maior; multimodo, o contrário.</li>
+<li>Hub e repetidor não leem endereço: são camada 1.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Nyquist: C = 2B log₂ V. Shannon: C = B log₂(1 + S/N).</li>
+<li>S/N em dB vira vezes com 10^(dB/10).</li>
+<li>UTP sem blindagem; STP e FTP blindados.</li>
+<li>Cat 5e 100 MHz, Cat 6 250 MHz, Cat 6A 500 MHz, Cat 8 2 GHz.</li>
+<li>Cabo direto: mesmo padrão; cruzado: T568A com T568B. Auto-MDIX dispensa o cruzado.</li>
+<li>Canal de par trançado: 100 m (90 m fixos + 10 m de cordões).</li>
+<li>Subsistemas: entrada, sala de equipamentos, backbone, sala de telecom., horizontal, área de trabalho.</li>
+<li>Monomodo: laser e longas distâncias. Multimodo: LED/VCSEL e curtas.</li>
+<li>PoE na porta: af 15,4 W; at 30 W; bt 60 W e 90 W.</li>
+</ul>
+</div>

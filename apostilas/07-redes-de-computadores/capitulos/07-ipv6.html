@@ -1,0 +1,209 @@
+<h2>IPv6</h2>
+
+<p>Os endereços IPv4 (32 bits) acabaram. O NAT segurou a falta, mas quebra a comunicação fim a fim. O <strong>IPv6</strong> resolve pela raiz: endereços de <strong>128 bits</strong>.</p>
+
+<h3>128 bits em hexadecimal</h3>
+<ul>
+<li>O endereço tem <strong>8 grupos de 16 bits</strong>, separados por dois-pontos.</li>
+<li>Cada grupo tem <strong>4 dígitos hexadecimais</strong> (0 a 9 e a a f). Cada dígito vale 4 bits.</li>
+<li>8 × 16 = 128 bits, ou 2<sup>128</sup> endereços.</li>
+<li>O endereço é da <strong>interface</strong>, que costuma ter vários.</li>
+<li>Exemplos usam <code>2001:db8::/32</code>, prefixo de documentação (RFC 3849).</li>
+</ul>
+
+<h4>Regras de abreviação (RFC 4291 e RFC 5952)</h4>
+<p>Regras 1 e 2: o que a RFC 4291 <strong>permite</strong>. Regras 3 a 5: a <strong>forma recomendada</strong> da RFC 5952.</p>
+<ol>
+<li><strong>Zeros à esquerda</strong> de cada grupo saem: <code>0db8</code> vira <code>db8</code>; <code>0000</code> vira <code>0</code>.</li>
+<li><strong>Uma sequência</strong> de grupos zerados vira <code>::</code>. O <code>::</code> aparece <strong>uma vez só</strong>; com dois, ninguém sabe quantos zeros há em cada lugar.</li>
+<li>O <code>::</code> vai na <strong>maior</strong> sequência de zeros; no empate, na <strong>primeira</strong>.</li>
+<li><code>::</code> <strong>não</strong> substitui um grupo zero sozinho: fica <code>:0:</code>.</li>
+<li>Letras em <strong>minúsculas</strong>.</li>
+</ol>
+
+<svg viewBox="0 0 620 214" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Abreviação de um endereço IPv6 em três passos. Passo 1, endereço completo: 2001:0db8:0000:0000:0000:0ff0:0000:0001, com os três grupos zerados seguidos em laranja e o zero isolado do sétimo grupo em roxo. Passo 2, tirar os zeros à esquerda: 2001:db8:0:0:0:ff0:0:1. Passo 3, trocar a maior sequência de zeros por dois-pontos duplos: 2001:db8::ff0:0:1; o zero isolado continua escrito como 0.</title>
+<rect x="10" y="8" width="600" height="60" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="22" y="28" font-size="13" fill="#0b4f8f">1. Completo: 8 grupos de 4 dígitos hexadecimais</text>
+<text x="22" y="54" font-size="15" fill="#17202a">2001:0db8:<tspan fill="#b5562b">0000:0000:0000</tspan>:0ff0:<tspan fill="#6a3d9a">0000</tspan>:0001</text>
+<rect x="10" y="76" width="600" height="60" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="22" y="96" font-size="13" fill="#2e7d32">2. Tira os zeros à esquerda de cada grupo</text>
+<text x="22" y="122" font-size="15" fill="#17202a">2001:db8:<tspan fill="#b5562b">0:0:0</tspan>:ff0:<tspan fill="#6a3d9a">0</tspan>:1</text>
+<rect x="10" y="144" width="600" height="62" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="22" y="164" font-size="13" fill="#b5562b">3. A maior sequência de zeros (laranja) vira :: uma vez só</text>
+<text x="22" y="192" font-size="15" fill="#17202a">2001:db8<tspan fill="#b5562b">::</tspan>ff0:<tspan fill="#6a3d9a">0</tspan>:1</text>
+<text x="250" y="192" font-size="13" fill="#6a3d9a">o zero isolado (roxo) continua :0:</text>
+</svg>
+
+<div class="exemplo">
+<p>Expandir <code>2001:db8:a::12</code> (o caminho inverso):</p>
+<ol>
+<li>Grupos escritos: 2001, db8, a, 12 = <strong>4</strong>.</li>
+<li>Faltam 8 − 4 = <strong>4 grupos zero</strong> no lugar do <code>::</code>.</li>
+<li>Complete com zeros à esquerda: <code>2001:0db8:000a:0000:0000:0000:0000:0012</code>.</li>
+</ol>
+</div>
+
+<h3>Prefixos e tipos de endereço</h3>
+<p>O prefixo usa a mesma ideia do CIDR: <code>endereço/tamanho</code>. Numa rede local, o padrão é <strong>/64</strong>: 64 bits de prefixo e 64 bits de identificador de interface (IID). Uma organização que recebe um <strong>/48</strong> tem 16 bits para sub-redes: 2<sup>16</sup> = <strong>65.536 redes /64</strong>. Um /56 dá 2<sup>8</sup> = 256 redes /64.</p>
+
+<table>
+<thead><tr><th>Tipo</th><th>Prefixo</th><th>Para que serve</th></tr></thead>
+<tbody>
+<tr><td>Unicast global</td><td><code>2000::/3</code></td><td>endereço público, roteável na internet (começa com 2 ou 3)</td></tr>
+<tr><td>Link-local</td><td><code>fe80::/10</code></td><td>só vale no enlace; roteador não encaminha. Toda interface IPv6 tem um</td></tr>
+<tr><td>ULA (local único)</td><td><code>fc00::/7</code> (na prática <code>fd00::/8</code>)</td><td>uso interno, parecido com o privado do IPv4; não roteável na internet</td></tr>
+<tr><td>Multicast</td><td><code>ff00::/8</code></td><td>um para um grupo: <code>ff02::1</code> todos os nós, <code>ff02::2</code> todos os roteadores</td></tr>
+<tr><td>Loopback</td><td><code>::1/128</code></td><td>a própria máquina (o 127.0.0.1 do IPv6)</td></tr>
+<tr><td>Não especificado</td><td><code>::/128</code></td><td>"ainda sem endereço", usado como origem antes de configurar</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li><strong>Não existe broadcast no IPv6.</strong> O multicast faz esse papel.</li>
+<li><strong>Anycast</strong>: mesmo endereço em várias interfaces; o pacote vai à mais próxima. Sai do espaço unicast, sem prefixo próprio.</li>
+<li><code>fe80::/10</code> vai de <code>fe80::</code> a <code>febf:ffff:...</code>: <code>fea0::1</code> também é link-local.</li>
+<li>Na ULA, o 8º bit (L) é 1 quando o prefixo é local: por isso as ULAs começam com <strong>fd</strong>, seguidas de 40 bits aleatórios.</li>
+</ul>
+
+<h3>Cabeçalho base de 40 bytes</h3>
+<p>O cabeçalho do IPv6 (RFC 8200) tem tamanho <strong>fixo de 40 bytes</strong>.</p>
+
+<svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cabeçalho base do IPv6 em linhas de 32 bits, total de 40 bytes. Linha 1: Versão 4 bits, Classe de Tráfego 8 bits, Rótulo de Fluxo 20 bits. Linha 2: Comprimento da Carga 16 bits, Próximo Cabeçalho 8 bits, Limite de Saltos 8 bits. Depois, Endereço de Origem e Endereço de Destino, 128 bits cada, quatro linhas cada. Ao lado: saíram checksum, fragmentação e opções.</title>
+<text x="20" y="18" font-size="12" fill="#4a5868">bit 0</text>
+<text x="400" y="18" font-size="12" fill="#4a5868" text-anchor="end">bit 31</text>
+<rect x="20" y="24" width="48" height="34" fill="#0b4f8f"/>
+<text x="44" y="46" font-size="12" fill="#ffffff" text-anchor="middle">Versão</text>
+<rect x="68" y="24" width="96" height="34" fill="#6a3d9a"/>
+<text x="116" y="46" font-size="12" fill="#ffffff" text-anchor="middle">Classe Tráfego</text>
+<rect x="164" y="24" width="236" height="34" fill="#2e7d32"/>
+<text x="282" y="46" font-size="13" fill="#ffffff" text-anchor="middle">Rótulo de Fluxo (20 bits)</text>
+<rect x="20" y="58" width="190" height="34" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="115" y="80" font-size="13" fill="#b5562b" text-anchor="middle">Comprimento da Carga</text>
+<rect x="210" y="58" width="95" height="34" fill="#4a5868"/>
+<text x="257" y="80" font-size="12" fill="#ffffff" text-anchor="middle">Próx. Cabeç.</text>
+<rect x="305" y="58" width="95" height="34" fill="#b3261e"/>
+<text x="352" y="80" font-size="12" fill="#ffffff" text-anchor="middle">Lim. Saltos</text>
+<rect x="20" y="92" width="380" height="80" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="210" y="136" font-size="14" fill="#0b4f8f" text-anchor="middle">Endereço de Origem (128 bits)</text>
+<rect x="20" y="172" width="380" height="80" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="210" y="216" font-size="14" fill="#2e7d32" text-anchor="middle">Endereço de Destino (128 bits)</text>
+<text x="420" y="46" font-size="12" fill="#17202a">linha 1: 4 + 8 + 20 = 32</text>
+<text x="420" y="80" font-size="12" fill="#17202a">linha 2: 16 + 8 + 8 = 32</text>
+<text x="420" y="136" font-size="12" fill="#17202a">4 linhas de 32 bits</text>
+<text x="420" y="216" font-size="12" fill="#17202a">4 linhas de 32 bits</text>
+<rect x="420" y="232" width="190" height="30" rx="4" fill="#fdecd9" stroke="#b5562b"/>
+<text x="515" y="252" font-size="13" fill="#b5562b" text-anchor="middle">10 linhas = 40 bytes</text>
+<text x="420" y="160" font-size="12" fill="#b3261e">saíram: checksum,</text>
+<text x="420" y="176" font-size="12" fill="#b3261e">fragmentação e opções</text>
+</svg>
+
+<ul>
+<li><strong>Próximo Cabeçalho</strong> (Next Header): diz o que vem depois. Usa os mesmos números do campo Protocolo do IPv4: 6 = TCP, 17 = UDP, 58 = ICMPv6.</li>
+<li><strong>Limite de Saltos</strong> (Hop Limit): o antigo TTL. Cada roteador tira 1; em zero, descarta.</li>
+<li><strong>Comprimento da Carga</strong>: tudo depois dos 40 bytes, extensões incluídas.</li>
+</ul>
+
+<h4>Cabeçalhos de extensão e fragmentação</h4>
+<p>O que era opção no IPv4 virou <strong>cabeçalho de extensão</strong>, encadeado pelo campo Próximo Cabeçalho. A RFC 8200 recomenda esta ordem: Hop-by-Hop, Destination Options, Routing, Fragment, Authentication (AH), ESP, Destination Options de novo (opções só para o destino final) e, por fim, o cabeçalho da camada superior. O Hop-by-Hop, quando existe, vem <strong>logo depois</strong> do cabeçalho base.</p>
+<ul>
+<li>No IPv6, <strong>só a origem fragmenta</strong>. Roteador no caminho não fragmenta.</li>
+<li>Pacote maior que a MTU: o roteador descarta e devolve ICMPv6 <strong>Packet Too Big</strong>; a origem diminui o tamanho.</li>
+<li>MTU mínima de todo enlace IPv6: <strong>1280 bytes</strong>.</li>
+</ul>
+
+<h3>ICMPv6 e NDP</h3>
+<p>O ICMPv6 (RFC 4443, Próximo Cabeçalho 58) é essencial ao IPv6. Tipos de 0 a 127 são <strong>erros</strong> (1 destino inalcançável, 2 Packet Too Big, 3 tempo excedido, 4 problema de parâmetro). De 128 a 255 são <strong>informativos</strong> (128 Echo Request e 129 Echo Reply, os do ping).</p>
+<p>O <strong>NDP</strong> (RFC 4861) usa ICMPv6 e junta três funções do IPv4: <strong>ARP</strong>, descoberta de roteador e redirecionamento. <strong>O IPv6 não tem ARP.</strong></p>
+
+<table>
+<thead><tr><th>Mensagem (tipo)</th><th>Quem envia</th><th>Para quê</th></tr></thead>
+<tbody>
+<tr><td>RS, Router Solicitation (133)</td><td>host</td><td>"tem roteador aí?" ao entrar na rede</td></tr>
+<tr><td>RA, Router Advertisement (134)</td><td>roteador</td><td>anuncia prefixo, gateway e flags M e O</td></tr>
+<tr><td>NS, Neighbor Solicitation (135)</td><td>qualquer nó</td><td>pede o MAC de um vizinho (o "ARP request"); também usado no DAD</td></tr>
+<tr><td>NA, Neighbor Advertisement (136)</td><td>qualquer nó</td><td>responde com o MAC (o "ARP reply")</td></tr>
+<tr><td>Redirect (137)</td><td>roteador</td><td>indica um primeiro salto melhor</td></tr>
+</tbody>
+</table>
+<ul>
+<li>O NS não vai para todos: vai para o <strong>multicast solicited-node</strong> do alvo, <code>ff02::1:ff</code> + os últimos 24 bits do endereço. Para <code>2001:db8::ff0:0:1</code>, é <code>ff02::1:ff00:1</code>.</li>
+<li>O NDP sai com Limite de Saltos <strong>255</strong>; se chegar menor, veio de fora do enlace e é descartado.</li>
+<li><strong>DAD</strong> (detecção de endereço duplicado): antes de usar um endereço, o nó o deixa "tentativo" e envia um NS. Se alguém responder, o endereço já está em uso.</li>
+</ul>
+
+<h3>Autoconfiguração: SLAAC × DHCPv6</h3>
+<ul>
+<li><strong>SLAAC</strong> (RFC 4862), sem estado: o host recebe o prefixo no RA e cria sozinho o próprio IID.</li>
+<li><strong>DHCPv6</strong> (RFC 8415), com estado: um servidor entrega o endereço e guarda o registro. Cliente na porta UDP <strong>546</strong>, servidor na <strong>547</strong>.</li>
+<li>O RA diz ao host o que fazer. Flag <strong>M</strong> (Managed) = há endereços disponíveis no DHCPv6; o host pede o seu lá. Flag <strong>O</strong> (Other) = pegue só outras informações (como o DNS) no DHCPv6.</li>
+<li>Os dois funcionam juntos: SLAAC para o endereço, DHCPv6 sem estado para o DNS.</li>
+<li>O gateway padrão vem do RA; o DHCPv6 não tem opção padronizada de gateway.</li>
+</ul>
+
+<h4>EUI-64 modificado</h4>
+<p>Cria o IID de 64 bits a partir do MAC de 48 bits:</p>
+
+<svg viewBox="0 0 620 240" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>EUI-64 modificado a partir do MAC 00:1A:2B:3C:4D:5E. Passo 1: partir o MAC ao meio e inserir FF:FE, ficando 00:1A:2B:FF:FE:3C:4D:5E. Passo 2: inverter o sétimo bit do primeiro byte; 00 em binário é 0000 0000 e vira 0000 0010, ou seja, 02. Resultado: identificador de interface 021a:2bff:fe3c:4d5e e endereço link-local fe80::21a:2bff:fe3c:4d5e.</title>
+<text x="10" y="22" font-size="13" fill="#17202a">MAC (48 bits):</text>
+<rect x="130" y="8" width="150" height="24" fill="#0b4f8f"/>
+<text x="205" y="25" font-size="13" fill="#ffffff" text-anchor="middle">00:1A:2B</text>
+<rect x="290" y="8" width="150" height="24" fill="#2e7d32"/>
+<text x="365" y="25" font-size="13" fill="#ffffff" text-anchor="middle">3C:4D:5E</text>
+<text x="10" y="62" font-size="13" fill="#17202a">1. Parte ao meio e põe FF:FE no centro</text>
+<rect x="10" y="72" width="150" height="24" fill="#0b4f8f"/>
+<text x="85" y="89" font-size="13" fill="#ffffff" text-anchor="middle">00:1A:2B</text>
+<rect x="160" y="72" width="80" height="24" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="200" y="89" font-size="13" fill="#b5562b" text-anchor="middle">FF:FE</text>
+<rect x="240" y="72" width="150" height="24" fill="#2e7d32"/>
+<text x="315" y="89" font-size="13" fill="#ffffff" text-anchor="middle">3C:4D:5E</text>
+<text x="10" y="126" font-size="13" fill="#17202a">2. Inverte o 7º bit (bit U/L) do 1º byte</text>
+<rect x="10" y="136" width="160" height="26" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="90" y="154" font-size="13" fill="#0b4f8f" text-anchor="middle">00 = 0000 0000</text>
+<line x1="170" y1="149" x2="214" y2="149" stroke="#4a5868" stroke-width="2"/>
+<polygon points="214,143 224,149 214,155" fill="#4a5868"/>
+<rect x="226" y="136" width="160" height="26" rx="4" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="306" y="154" font-size="13" fill="#6a3d9a" text-anchor="middle">02 = 0000 0010</text>
+<text x="400" y="154" font-size="12" fill="#4a5868">atalho: soma ou tira 2</text>
+<rect x="10" y="176" width="600" height="56" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="22" y="198" font-size="13" fill="#b5562b">IID: 021a:2bff:fe3c:4d5e</text>
+<text x="22" y="220" font-size="13" fill="#17202a">link-local: fe80::21a:2bff:fe3c:4d5e</text>
+</svg>
+
+<p>O EUI-64 expõe o MAC e permite rastrear o aparelho. Por isso a RFC 8064 recomenda, por padrão, IIDs <strong>sem</strong> o MAC (RFC 7217). Em prova, o EUI-64 ainda cai como conta.</p>
+
+<h3>Transição do IPv4 para o IPv6</h3>
+<ul>
+<li><strong>Pilha dupla</strong> (dual stack): o equipamento roda IPv4 e IPv6 completos ao mesmo tempo.</li>
+<li><strong>Túnel</strong>: o pacote IPv6 vai dentro de um pacote IPv4 (campo Protocolo = <strong>41</strong>) para atravessar um trecho só IPv4. O exemplo clássico é o túnel configurado manualmente entre dois roteadores de pilha dupla.</li>
+<li><strong>Tradução (NAT64 + DNS64)</strong>: deixa um cliente <strong>só IPv6</strong> falar com um servidor <strong>só IPv4</strong>. O DNS64 cria um AAAA sintético; o NAT64 traduz os pacotes.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>IPv6 não tem broadcast nem ARP. Quem faz o papel do ARP é o NDP (NS e NA).</li>
+<li>O "::" aparece uma vez só. "2001:db8::1::5" é inválido.</li>
+<li>Pela RFC 5952, um grupo zero sozinho fica ":0:", e não "::".</li>
+<li>Roteador IPv6 não fragmenta. Só a origem fragmenta.</li>
+<li>O cabeçalho base tem 40 bytes fixos e não tem checksum.</li>
+<li>fe80::/10 é link-local; fc00::/7 é ULA; ff00::/8 é multicast. fec0:: (site-local) está obsoleto.</li>
+<li>No EUI-64, o 7º bit do primeiro byte é invertido: 00 vira 02, e 02 vira 00.</li>
+<li>DHCPv6 não entrega gateway: o gateway vem no RA.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>IPv6: 128 bits, 8 grupos de 4 dígitos hexadecimais.</li>
+<li>Abreviação: tira zeros à esquerda; "::" uma vez, na maior sequência; minúsculas.</li>
+<li>Tipos: global 2000::/3, link-local fe80::/10, ULA fc00::/7, multicast ff00::/8, loopback ::1.</li>
+<li>Sem broadcast; anycast entrega ao mais próximo do grupo.</li>
+<li>Cabeçalho base de 40 bytes; extensões encadeadas pelo Próximo Cabeçalho.</li>
+<li>Só a origem fragmenta; MTU mínima de 1280 bytes.</li>
+<li>NDP (ICMPv6): RS 133, RA 134, NS 135, NA 136, Redirect 137; substitui o ARP.</li>
+<li>SLAAC sem estado (RA); DHCPv6 com estado (portas 546/547); flags M e O no RA.</li>
+<li>Transição: pilha dupla, túneis (protocolo 41) e NAT64 com DNS64.</li>
+</ul>
+</div>
