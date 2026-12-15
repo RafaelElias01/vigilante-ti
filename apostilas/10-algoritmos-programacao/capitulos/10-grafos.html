@@ -1,0 +1,401 @@
+<h2>Grafos</h2>
+
+<p>Um grafo representa ligações: cidades e estradas, computadores e cabos, disciplinas e pré-requisitos. Árvores (capítulo 8) são um caso particular de grafo. Neste capítulo: os termos, as duas formas de guardar um grafo na memória, as buscas em largura e em profundidade, a ordenação topológica, os caminhos mínimos (Dijkstra e Bellman-Ford) e a árvore geradora mínima (Prim e Kruskal).</p>
+
+<h3>Vocabulário</h3>
+<ul>
+<li><strong>Grafo</strong> G = (V, E): um conjunto de <strong>vértices</strong> (nós) e um conjunto de <strong>arestas</strong> (ligações). Nas fórmulas, V é o número de vértices e E o de arestas.</li>
+<li><strong>Dirigido</strong> (dígrafo): cada aresta tem sentido, de u para v (também chamada de arco). <strong>Não dirigido</strong>: a aresta u–v vale nos dois sentidos.</li>
+<li><strong>Ponderado</strong>: cada aresta tem um peso (custo, distância, tempo).</li>
+<li><strong>Adjacentes</strong> (vizinhos): dois vértices ligados por uma aresta.</li>
+<li><strong>Grau</strong>: número de arestas que tocam o vértice. No dirigido há <strong>grau de saída</strong> (arcos que saem) e <strong>grau de entrada</strong> (arcos que chegam).</li>
+<li><strong>Caminho</strong>: sequência de vértices em que cada um é vizinho do seguinte. <strong>Ciclo</strong>: caminho que volta ao vértice de partida.</li>
+<li><strong>Conexo</strong>: no não dirigido, existe caminho entre qualquer par de vértices.</li>
+<li><strong>Árvore</strong>: grafo conexo e sem ciclos. Com V vértices, tem exatamente V − 1 arestas.</li>
+<li><strong>DAG</strong> (grafo acíclico dirigido): dirigido e sem ciclo dirigido.</li>
+<li><strong>Esparso</strong>: poucas arestas, da ordem de V. <strong>Denso</strong>: muitas arestas, perto de V².</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Soma dos graus.</strong> Em um grafo não dirigido, cada aresta tem duas pontas e soma 1 ao grau de cada uma. Logo, a soma de todos os graus é 2 × E. Uma rede com 7 cabos tem soma de graus 14. Consequência: o número de vértices de grau ímpar é sempre par.</p>
+</div>
+
+<h3>Como guardar um grafo</h3>
+<p><strong>Matriz de adjacência:</strong> tabela V × V. A posição [i][j] vale 1 se existe aresta de i para j (ou guarda o peso, no ponderado). No não dirigido, a matriz é simétrica.</p>
+<p><strong>Listas de adjacência:</strong> um vetor com V listas. A lista do vértice i guarda os vizinhos de i.</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>O mesmo grafo dirigido de 4 vértices em duas representações. Arcos: 0 para 1, 0 para 2, 1 para 2 e 2 para 3. Matriz de adjacência 4 por 4: linha 0 tem 1 nas colunas 1 e 2; linha 1 tem 1 na coluna 2; linha 2 tem 1 na coluna 3; linha 3 só zeros. Soma da linha é o grau de saída; soma da coluna é o grau de entrada. Espaço proporcional a V ao quadrado. Listas de adjacência: 0 aponta para 1 e 2; 1 para 2; 2 para 3; 3 lista vazia. Espaço proporcional a V mais E.</title>
+<defs><marker id="c10seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="85" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Grafo</text>
+<circle cx="40" cy="70" r="18" fill="#0b4f8f"/>
+<text x="40" y="75" font-size="14" fill="#ffffff" text-anchor="middle">0</text>
+<circle cx="130" cy="70" r="18" fill="#0b4f8f"/>
+<text x="130" y="75" font-size="14" fill="#ffffff" text-anchor="middle">1</text>
+<circle cx="40" cy="170" r="18" fill="#0b4f8f"/>
+<text x="40" y="175" font-size="14" fill="#ffffff" text-anchor="middle">2</text>
+<circle cx="130" cy="170" r="18" fill="#0b4f8f"/>
+<text x="130" y="175" font-size="14" fill="#ffffff" text-anchor="middle">3</text>
+<line x1="58" y1="70" x2="110" y2="70" stroke="#4a5868" stroke-width="2" marker-end="url(#c10seta)"/>
+<line x1="40" y1="88" x2="40" y2="150" stroke="#4a5868" stroke-width="2" marker-end="url(#c10seta)"/>
+<line x1="117" y1="83" x2="55" y2="156" stroke="#4a5868" stroke-width="2" marker-end="url(#c10seta)"/>
+<line x1="58" y1="170" x2="110" y2="170" stroke="#4a5868" stroke-width="2" marker-end="url(#c10seta)"/>
+<text x="300" y="22" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">Matriz: espaço V²</text>
+<rect x="210" y="40" width="180" height="160" fill="#fdecd9" stroke="#b5562b"/>
+<text x="255" y="58" font-size="13" fill="#4a5868" text-anchor="middle">0</text>
+<text x="290" y="58" font-size="13" fill="#4a5868" text-anchor="middle">1</text>
+<text x="325" y="58" font-size="13" fill="#4a5868" text-anchor="middle">2</text>
+<text x="360" y="58" font-size="13" fill="#4a5868" text-anchor="middle">3</text>
+<text x="225" y="88" font-size="13" fill="#4a5868" text-anchor="middle">0</text>
+<text x="225" y="122" font-size="13" fill="#4a5868" text-anchor="middle">1</text>
+<text x="225" y="156" font-size="13" fill="#4a5868" text-anchor="middle">2</text>
+<text x="225" y="190" font-size="13" fill="#4a5868" text-anchor="middle">3</text>
+<text x="255" y="88" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="290" y="88" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">1</text>
+<text x="325" y="88" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">1</text>
+<text x="360" y="88" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="255" y="122" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="290" y="122" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="325" y="122" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">1</text>
+<text x="360" y="122" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="255" y="156" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="290" y="156" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="325" y="156" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="360" y="156" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">1</text>
+<text x="255" y="190" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="290" y="190" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="325" y="190" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="360" y="190" font-size="14" fill="#17202a" text-anchor="middle">0</text>
+<text x="300" y="222" font-size="12" fill="#17202a" text-anchor="middle">soma da linha = grau de saída</text>
+<text x="300" y="240" font-size="12" fill="#17202a" text-anchor="middle">soma da coluna = grau de entrada</text>
+<text x="510" y="22" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Listas: espaço V + E</text>
+<rect x="420" y="66" width="34" height="30" fill="#2e7d32"/>
+<text x="437" y="86" font-size="14" fill="#ffffff" text-anchor="middle">0</text>
+<rect x="470" y="66" width="34" height="30" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="487" y="86" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<rect x="520" y="66" width="34" height="30" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="537" y="86" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<rect x="420" y="102" width="34" height="30" fill="#2e7d32"/>
+<text x="437" y="122" font-size="14" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="470" y="102" width="34" height="30" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="487" y="122" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<rect x="420" y="138" width="34" height="30" fill="#2e7d32"/>
+<text x="437" y="158" font-size="14" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="470" y="138" width="34" height="30" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="487" y="158" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<rect x="420" y="174" width="34" height="30" fill="#2e7d32"/>
+<text x="437" y="194" font-size="14" fill="#ffffff" text-anchor="middle">3</text>
+<text x="490" y="194" font-size="13" fill="#4a5868" text-anchor="middle">vazia</text>
+<text x="510" y="234" font-size="12" fill="#17202a" text-anchor="middle">só guarda as arestas que existem</text>
+</svg>
+
+<table>
+<thead><tr><th>Pergunta</th><th>Matriz de adjacência</th><th>Listas de adjacência</th></tr></thead>
+<tbody>
+<tr><td>Espaço</td><td>proporcional a V²</td><td>proporcional a V + E</td></tr>
+<tr><td>"Existe aresta i–j?"</td><td>O(1): olha [i][j]</td><td>percorre a lista de i</td></tr>
+<tr><td>Visitar os vizinhos de i</td><td>percorre a linha toda: V passos</td><td>só os vizinhos: grau de i</td></tr>
+<tr><td>Melhor para</td><td>grafo denso</td><td>grafo esparso (o caso comum)</td></tr>
+</tbody>
+</table>
+
+<p>Em C, a matriz é um vetor bidimensional. O programa abaixo soma linhas e colunas do grafo da figura:</p>
+<pre><code>#include &lt;stdio.h&gt;
+#define N 4
+
+int main(void) {
+    int m[N][N] = {0};
+    m[0][1] = 1; m[0][2] = 1; m[1][2] = 1; m[2][3] = 1;
+    for (int v = 0; v &lt; N; v++) {
+        int saida = 0, entrada = 0;
+        for (int j = 0; j &lt; N; j++) {
+            saida += m[v][j];    /* soma da linha */
+            entrada += m[j][v];  /* soma da coluna */
+        }
+        printf("v%d: saida=%d entrada=%d\n",
+               v, saida, entrada);
+    }
+    return 0;
+}</code></pre>
+<p>Saída:</p>
+<pre><code>v0: saida=2 entrada=0
+v1: saida=1 entrada=1
+v2: saida=1 entrada=2
+v3: saida=0 entrada=1</code></pre>
+<p>O vértice 0 tem grau de entrada 0: é uma <strong>fonte</strong>. O 3 tem grau de saída 0: é um <strong>sumidouro</strong>.</p>
+
+<h3>Busca em largura (BFS)</h3>
+<p>A BFS (<em>breadth-first search</em>) parte de uma origem e visita o grafo em <strong>camadas</strong>: primeiro todos os vizinhos da origem, depois os vizinhos dos vizinhos, e assim por diante. A estrutura que garante essa ordem é a <strong>fila</strong> (FIFO).</p>
+<ol>
+<li>Marque a origem e coloque-a na fila.</li>
+<li>Tire o primeiro da fila e visite-o.</li>
+<li>Coloque no fim da fila cada vizinho ainda não marcado, marcando-o.</li>
+<li>Repita até a fila esvaziar.</li>
+</ol>
+<p>Em Python, com listas de adjacência em ordem alfabética:</p>
+<pre><code>from collections import deque
+
+grafo = {
+    'A': ['B', 'C'],      'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],      'D': ['B', 'G'],
+    'E': ['B', 'G'],      'F': ['C'],
+    'G': ['D', 'E'],
+}
+
+def bfs(g, origem):
+    dist = {origem: 0}
+    fila = deque([origem])
+    ordem = []
+    while fila:
+        v = fila.popleft()          # tira do início
+        ordem.append(v)
+        for w in g[v]:
+            if w not in dist:       # ainda não visto
+                dist[w] = dist[v] + 1
+                fila.append(w)      # entra no fim
+    return ordem, dist
+
+ordem, dist = bfs(grafo, 'A')
+print('ordem:', ' '.join(ordem))
+pares = [f'{v}={d}' for v, d in dist.items()]
+print('dist:', ' '.join(pares))</code></pre>
+<p>Saída:</p>
+<pre><code>ordem: A B C D E F G
+dist: A=0 B=1 C=1 D=2 E=2 F=2 G=3</code></pre>
+
+<svg viewBox="0 0 620 320" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Busca em largura a partir de A no grafo com arestas A-B, A-C, B-D, B-E, C-F, D-G e E-G. Camadas coloridas: distância 0, A em azul; distância 1, B e C em verde; distância 2, D, E e F em laranja; distância 3, G em roxo. À direita, a fila passo a passo: tira A, fila B C; tira B, fila C D E; tira C, fila D E F; tira D, fila E F G; tira E, fila F G; tira F, fila G; tira G, fila vazia. Ordem da largura: A B C D E F G. Embaixo, a ordem da busca em profundidade a partir de A: A B D G E C F.</title>
+<text x="10" y="45" font-size="13" fill="#0b4f8f">dist 0</text>
+<text x="10" y="115" font-size="13" fill="#2e7d32">dist 1</text>
+<text x="10" y="185" font-size="13" fill="#b5562b">dist 2</text>
+<text x="10" y="255" font-size="13" fill="#6a3d9a">dist 3</text>
+<line x1="230" y1="40" x2="150" y2="110" stroke="#4a5868" stroke-width="2"/>
+<line x1="230" y1="40" x2="310" y2="110" stroke="#4a5868" stroke-width="2"/>
+<line x1="150" y1="110" x2="100" y2="180" stroke="#4a5868" stroke-width="2"/>
+<line x1="150" y1="110" x2="200" y2="180" stroke="#4a5868" stroke-width="2"/>
+<line x1="310" y1="110" x2="340" y2="180" stroke="#4a5868" stroke-width="2"/>
+<line x1="100" y1="180" x2="150" y2="250" stroke="#4a5868" stroke-width="2"/>
+<line x1="200" y1="180" x2="150" y2="250" stroke="#4a5868" stroke-width="2"/>
+<circle cx="230" cy="40" r="20" fill="#0b4f8f"/>
+<text x="230" y="45" font-size="15" fill="#ffffff" text-anchor="middle">A</text>
+<circle cx="150" cy="110" r="20" fill="#2e7d32"/>
+<text x="150" y="115" font-size="15" fill="#ffffff" text-anchor="middle">B</text>
+<circle cx="310" cy="110" r="20" fill="#2e7d32"/>
+<text x="310" y="115" font-size="15" fill="#ffffff" text-anchor="middle">C</text>
+<circle cx="100" cy="180" r="20" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="100" y="185" font-size="15" fill="#17202a" text-anchor="middle">D</text>
+<circle cx="200" cy="180" r="20" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="200" y="185" font-size="15" fill="#17202a" text-anchor="middle">E</text>
+<circle cx="340" cy="180" r="20" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="340" y="185" font-size="15" fill="#17202a" text-anchor="middle">F</text>
+<circle cx="150" cy="250" r="20" fill="#6a3d9a"/>
+<text x="150" y="255" font-size="15" fill="#ffffff" text-anchor="middle">G</text>
+<rect x="395" y="20" width="215" height="230" rx="8" fill="#eef1f4" stroke="#4a5868"/>
+<text x="502" y="44" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Fila (início ... fim)</text>
+<text x="410" y="74" font-size="13" fill="#17202a">tira A  →  B C</text>
+<text x="410" y="100" font-size="13" fill="#17202a">tira B  →  C D E</text>
+<text x="410" y="126" font-size="13" fill="#17202a">tira C  →  D E F</text>
+<text x="410" y="152" font-size="13" fill="#17202a">tira D  →  E F G</text>
+<text x="410" y="178" font-size="13" fill="#17202a">tira E  →  F G</text>
+<text x="410" y="204" font-size="13" fill="#17202a">tira F  →  G</text>
+<text x="410" y="230" font-size="13" fill="#17202a">tira G  →  vazia</text>
+<rect x="10" y="280" width="600" height="32" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="310" y="301" font-size="13" fill="#17202a" text-anchor="middle">Largura: A B C D E F G     |     Profundidade: A B D G E C F</text>
+</svg>
+
+<p><strong>Menor caminho em número de arestas:</strong> como a BFS anda por camadas, a distância que ela calcula (dist) é o menor número de arestas da origem até cada vértice. Isso vale para grafo <strong>sem peso</strong>. Com pesos, use Dijkstra.</p>
+
+<h3>Busca em profundidade (DFS)</h3>
+<p>A DFS (<em>depth-first search</em>) vai o mais fundo possível por um caminho e só volta (<em>backtracking</em>) quando não há vizinho novo. A estrutura é a <strong>pilha</strong>: a pilha de chamadas da recursão ou uma pilha explícita.</p>
+<p>Em Python, recursiva, no mesmo grafo:</p>
+<pre><code>def dfs(g, v, visitado, ordem):
+    visitado.add(v)
+    ordem.append(v)
+    for w in g[v]:
+        if w not in visitado:
+            dfs(g, w, visitado, ordem)  # desce antes
+    return ordem
+
+print('ordem:', ' '.join(dfs(grafo, 'A', set(), [])))</code></pre>
+<p>Saída: <code>ordem: A B D G E C F</code>. Rastreio: A desce para B; B desce para D; D desce para G; G tem E novo e desce; E não tem vizinho novo e volta. A volta sobe até A, que ainda tem C; C desce para F.</p>
+<p>Usos da DFS: detectar ciclo, achar componentes conexos, fazer ordenação topológica e resolver labirintos.</p>
+
+<div class="atencao">
+<ul>
+<li>Largura usa FILA; profundidade usa PILHA (ou recursão). Bancas trocam as duas.</li>
+<li>A ordem de visita depende da ordem dos vizinhos nas listas; a questão precisa dizer qual é (em geral, crescente ou alfabética).</li>
+<li>BFS dá o menor caminho em número de arestas só em grafo sem peso.</li>
+<li>Com listas de adjacência, BFS e DFS custam O(V + E); com matriz, O(V²).</li>
+</ul>
+</div>
+
+<h3>Ordenação topológica</h3>
+<p>Em um DAG, uma <strong>ordenação topológica</strong> é uma fila de todos os vértices em que, para todo arco u → v, u aparece antes de v. Exemplo: disciplinas com pré-requisitos. Só existe se o grafo não tem ciclo. Pode haver mais de uma ordem válida.</p>
+<p><strong>Algoritmo de Kahn</strong> (remoção de fontes): calcule o grau de entrada de cada vértice; ponha na fila os de grau 0; tire um, escreva-o e diminua 1 no grau de entrada de cada vizinho; quem chegar a 0 entra na fila. Se sobrar vértice, há ciclo. Outra forma: a ordem inversa de término da DFS.</p>
+<p>Em Python:</p>
+<pre><code>from collections import deque
+
+g = {
+    'Algoritmos': ['Estruturas', 'POO'],
+    'Estruturas': ['Grafos', 'BD'],
+    'POO': ['BD'],
+    'Grafos': [],
+    'BD': [],
+}
+
+def kahn(g):
+    grau = {v: 0 for v in g}
+    for v in g:
+        for w in g[v]:
+            grau[w] += 1
+    fila = deque(v for v in g if grau[v] == 0)
+    ordem = []
+    while fila:
+        v = fila.popleft()
+        ordem.append(v)
+        for w in g[v]:
+            grau[w] -= 1
+            if grau[w] == 0:
+                fila.append(w)
+    if len(ordem) &lt; len(g):
+        return None              # sobrou vértice: há ciclo
+    return ordem
+
+print(kahn(g))
+g['BD'].append('Algoritmos')     # cria um ciclo
+print(kahn(g))</code></pre>
+<p>Saída:</p>
+<pre><code>['Algoritmos', 'Estruturas', 'POO', 'Grafos', 'BD']
+None</code></pre>
+
+<h3>Caminho mínimo com pesos: Dijkstra</h3>
+<p>O algoritmo de <strong>Dijkstra</strong> calcula a menor distância de <strong>uma origem para todos</strong> os vértices em um grafo com pesos <strong>não negativos</strong>. É guloso:</p>
+<ol>
+<li>Distância da origem = 0; de todos os outros = infinito.</li>
+<li>Escolha o vértice ainda aberto com a menor distância e <strong>feche-o</strong>: a distância dele não muda mais.</li>
+<li><strong>Relaxe</strong> as arestas que saem dele: se dist[v] + peso &lt; dist[w], troque dist[w].</li>
+<li>Repita até fechar todos.</li>
+</ol>
+<p>Em Python, com fila de prioridade (<code>heapq</code>), no grafo da figura abaixo:</p>
+<pre><code>import heapq
+
+def dijkstra(g, s):
+    dist = {v: float('inf') for v in g}
+    dist[s] = 0
+    heap = [(0, s)]
+    fechados = []
+    while heap:
+        d, v = heapq.heappop(heap)
+        if d &gt; dist[v]:
+            continue                 # entrada velha
+        fechados.append(v)
+        for w, peso in g[v]:
+            if d + peso &lt; dist[w]:   # relaxa a aresta
+                dist[w] = d + peso
+                heapq.heappush(heap, (dist[w], w))
+    return dist, fechados</code></pre>
+<p>Saída para a origem A: fecha na ordem <code>A C B D E F</code> e termina com <code>{'A': 0, 'B': 3, 'C': 2, 'D': 8, 'E': 9, 'F': 12}</code>. Repare em B: a aresta direta A–B pesa 4, mas A–C–B custa 2 + 1 = 3.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>O mesmo grafo ponderado em dois painéis. Arestas: A-B 4, A-C 2, B-C 1, B-D 5, C-D 8, C-E 7, D-E 2, D-F 6, E-F 3. Painel da esquerda, Dijkstra a partir de A: distâncias A 0, C 2, B 3, D 8, E 9, F 12; arestas do caminho mínimo em azul: A-C, C-B, B-D, C-E, E-F. Painel da direita, árvore geradora mínima, igual em Kruskal e Prim: arestas verdes B-C 1, A-C 2, D-E 2, E-F 3, B-D 5; peso total 13. A aresta C-E está nos caminhos mínimos, mas não na árvore geradora mínima, que usa D-E.</title>
+<rect x="5" y="5" width="300" height="290" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="315" y="5" width="300" height="290" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="155" y="28" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Dijkstra a partir de A</text>
+<text x="465" y="28" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Árvore geradora mínima</text>
+<g stroke-width="2">
+<line x1="45" y1="160" x2="115" y2="90" stroke="#4a5868" stroke-dasharray="5,4"/>
+<line x1="45" y1="160" x2="115" y2="230" stroke="#0b4f8f" stroke-width="5"/>
+<line x1="115" y1="90" x2="115" y2="230" stroke="#0b4f8f" stroke-width="5"/>
+<line x1="115" y1="90" x2="205" y2="90" stroke="#0b4f8f" stroke-width="5"/>
+<line x1="115" y1="230" x2="205" y2="90" stroke="#4a5868" stroke-dasharray="5,4"/>
+<line x1="115" y1="230" x2="205" y2="230" stroke="#0b4f8f" stroke-width="5"/>
+<line x1="205" y1="90" x2="205" y2="230" stroke="#4a5868" stroke-dasharray="5,4"/>
+<line x1="205" y1="90" x2="270" y2="160" stroke="#4a5868" stroke-dasharray="5,4"/>
+<line x1="205" y1="230" x2="270" y2="160" stroke="#0b4f8f" stroke-width="5"/>
+</g>
+<g stroke-width="2">
+<line x1="355" y1="160" x2="425" y2="90" stroke="#4a5868" stroke-dasharray="5,4"/>
+<line x1="355" y1="160" x2="425" y2="230" stroke="#2e7d32" stroke-width="5"/>
+<line x1="425" y1="90" x2="425" y2="230" stroke="#2e7d32" stroke-width="5"/>
+<line x1="425" y1="90" x2="515" y2="90" stroke="#2e7d32" stroke-width="5"/>
+<line x1="425" y1="230" x2="515" y2="90" stroke="#4a5868" stroke-dasharray="5,4"/>
+<line x1="425" y1="230" x2="515" y2="230" stroke="#4a5868" stroke-dasharray="5,4"/>
+<line x1="515" y1="90" x2="515" y2="230" stroke="#2e7d32" stroke-width="5"/>
+<line x1="515" y1="90" x2="580" y2="160" stroke="#4a5868" stroke-dasharray="5,4"/>
+<line x1="515" y1="230" x2="580" y2="160" stroke="#2e7d32" stroke-width="5"/>
+</g>
+<g font-size="13" fill="#b3261e" font-weight="bold" text-anchor="middle">
+<text x="70" y="118">4</text><text x="70" y="212">2</text><text x="104" y="165">1</text>
+<text x="160" y="82">5</text><text x="150" y="168">8</text><text x="160" y="248">7</text>
+<text x="216" y="165">2</text><text x="246" y="118">6</text><text x="246" y="212">3</text>
+<text x="380" y="118">4</text><text x="380" y="212">2</text><text x="414" y="165">1</text>
+<text x="470" y="82">5</text><text x="460" y="168">8</text><text x="470" y="248">7</text>
+<text x="526" y="165">2</text><text x="556" y="118">6</text><text x="556" y="212">3</text>
+</g>
+<g font-size="14" text-anchor="middle">
+<circle cx="45" cy="160" r="16" fill="#0b4f8f"/><text x="45" y="165" fill="#ffffff">A</text>
+<circle cx="115" cy="90" r="16" fill="#0b4f8f"/><text x="115" y="95" fill="#ffffff">B</text>
+<circle cx="115" cy="230" r="16" fill="#0b4f8f"/><text x="115" y="235" fill="#ffffff">C</text>
+<circle cx="205" cy="90" r="16" fill="#0b4f8f"/><text x="205" y="95" fill="#ffffff">D</text>
+<circle cx="205" cy="230" r="16" fill="#0b4f8f"/><text x="205" y="235" fill="#ffffff">E</text>
+<circle cx="270" cy="160" r="16" fill="#0b4f8f"/><text x="270" y="165" fill="#ffffff">F</text>
+<circle cx="355" cy="160" r="16" fill="#2e7d32"/><text x="355" y="165" fill="#ffffff">A</text>
+<circle cx="425" cy="90" r="16" fill="#2e7d32"/><text x="425" y="95" fill="#ffffff">B</text>
+<circle cx="425" cy="230" r="16" fill="#2e7d32"/><text x="425" y="235" fill="#ffffff">C</text>
+<circle cx="515" cy="90" r="16" fill="#2e7d32"/><text x="515" y="95" fill="#ffffff">D</text>
+<circle cx="515" cy="230" r="16" fill="#2e7d32"/><text x="515" y="235" fill="#ffffff">E</text>
+<circle cx="580" cy="160" r="16" fill="#2e7d32"/><text x="580" y="165" fill="#ffffff">F</text>
+</g>
+<g font-size="13" fill="#17202a" text-anchor="middle">
+<text x="45" y="190">0</text><text x="115" y="66">3</text><text x="115" y="262">2</text>
+<text x="205" y="66">8</text><text x="205" y="262">9</text><text x="270" y="190">12</text>
+</g>
+<text x="155" y="284" font-size="12" fill="#17202a" text-anchor="middle">número preto = distância final</text>
+<text x="465" y="284" font-size="12" fill="#17202a" text-anchor="middle">peso total = 1+2+2+3+5 = 13</text>
+</svg>
+
+<p><strong>Peso negativo quebra o Dijkstra.</strong> Ele fecha um vértice confiando que nenhum caminho futuro será mais barato. Com aresta negativa, isso falha. No grafo A→B (2), A→C (3), C→B (−2), a versão clássica fecha B com 2, mas o certo é A→C→B = 1 (conferido rodando as duas versões).</p>
+<p><strong>Bellman-Ford</strong> aceita pesos negativos. Ele faz V − 1 passadas relaxando <strong>todas</strong> as arestas. Uma passada extra que ainda consiga melhorar alguma distância revela um <strong>ciclo negativo</strong> (aí não existe caminho mínimo). Custo: O(V · E), mais lento que o Dijkstra.</p>
+
+<h3>Árvore geradora mínima (AGM)</h3>
+<p>Em um grafo não dirigido, conexo e ponderado, a <strong>árvore geradora mínima</strong> liga todos os V vértices com V − 1 arestas e a menor soma de pesos possível. Uso típico: ligar todas as agências com o mínimo de cabo. Dois algoritmos gulosos:</p>
+<ul>
+<li><strong>Kruskal</strong>: ordena as arestas por peso e vai pegando da mais leve para a mais pesada, <strong>pulando a que fecharia ciclo</strong>. Usa conjuntos disjuntos (<em>union-find</em>). No exemplo: B–C 1, A–C 2, D–E 2, E–F 3; A–B 4 é pulada (ciclo A–B–C); B–D 5 entra e completa as 5 arestas.</li>
+<li><strong>Prim</strong>: começa em um vértice e, a cada passo, acrescenta a aresta mais leve que liga a árvore a um vértice de fora. Partindo de A: A–C 2, C–B 1, B–D 5, D–E 2, E–F 3.</li>
+</ul>
+<p>Os dois chegam ao mesmo peso, 13 (conferido rodando os dois). Se houver pesos repetidos, pode haver mais de uma AGM, todas com o mesmo peso.</p>
+
+<div class="atencao">
+<ul>
+<li>Árvore de caminhos mínimos (Dijkstra) não é a árvore geradora mínima: no exemplo, Dijkstra usa C–E e a AGM usa D–E.</li>
+<li>Dijkstra exige pesos não negativos; Bellman-Ford aceita negativos e detecta ciclo negativo.</li>
+<li>Kruskal olha arestas (ordena todas); Prim cresce a partir de um vértice.</li>
+</ul>
+</div>
+
+<h3>Complexidades que caem</h3>
+<table>
+<thead><tr><th>Algoritmo</th><th>Estrutura principal</th><th>Tempo</th></tr></thead>
+<tbody>
+<tr><td>BFS e DFS</td><td>fila / pilha</td><td>O(V + E) com listas; O(V²) com matriz</td></tr>
+<tr><td>Ordenação topológica</td><td>fila de fontes ou DFS</td><td>O(V + E)</td></tr>
+<tr><td>Dijkstra</td><td>fila de prioridade (heap)</td><td>O((V + E) log V); O(V²) na versão com vetor</td></tr>
+<tr><td>Bellman-Ford</td><td>V − 1 passadas nas arestas</td><td>O(V · E)</td></tr>
+<tr><td>Kruskal</td><td>ordenação + union-find</td><td>O(E log E), o mesmo que O(E log V)</td></tr>
+<tr><td>Prim</td><td>heap</td><td>O((V + E) log V); O(V²) com vetor</td></tr>
+</tbody>
+</table>
+
+<div class="resumo">
+<ul>
+<li>Grafo = vértices + arestas; pode ser dirigido, ponderado, conexo; árvore é conexa e sem ciclo, com V − 1 arestas.</li>
+<li>No grafo não dirigido, a soma dos graus é 2 × E.</li>
+<li>Matriz de adjacência ocupa V² e serve a grafo denso; listas ocupam V + E e servem a grafo esparso.</li>
+<li>BFS usa fila, anda por camadas e acha o menor caminho em número de arestas.</li>
+<li>DFS usa pilha ou recursão e vai fundo antes de voltar.</li>
+<li>Ordenação topológica só existe em DAG; Kahn remove fontes usando o grau de entrada.</li>
+<li>Dijkstra: uma origem, pesos não negativos, guloso, relaxa arestas.</li>
+<li>Bellman-Ford: aceita negativos, V − 1 passadas, detecta ciclo negativo, O(V · E).</li>
+<li>Kruskal e Prim dão a árvore geradora mínima; Kruskal ordena arestas, Prim cresce de um vértice.</li>
+</ul>
+</div>

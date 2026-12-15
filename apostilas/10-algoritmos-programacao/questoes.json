@@ -1,0 +1,1682 @@
+[
+ {
+  "id": "A001",
+  "capitulo": "01-algoritmos-tipos-e-operadores",
+  "enunciado": "Na Procergs, um analista revisa um procedimento escrito por um estagiário. Para certas entradas, o procedimento repete os mesmos passos para sempre e nunca entrega resultado. Das cinco propriedades de um algoritmo listadas por Knuth, a que esse procedimento deixa de cumprir é a",
+  "alternativas": [
+   "saída",
+   "definição",
+   "entrada",
+   "efetividade",
+   "finitude"
+  ],
+  "correta": 4,
+  "comentario": "Certa: finitude exige que o algoritmo termine depois de um número finito de passos; um processo que repete para sempre viola essa propriedade. As outras: efetividade trata de cada passo ser simples o bastante para ser feito de fato, e repetir não torna o passo impossível; definição trata de cada passo ser preciso e sem ambiguidade, o que não está em questão; entrada admite zero ou mais dados, então não é violada; saída é afetada como consequência, mas a propriedade que descreve o defeito de não parar é a finitude."
+ },
+ {
+  "id": "A002",
+  "capitulo": "01-algoritmos-tipos-e-operadores",
+  "enunciado": "Um técnico do TRE-RS testou o trecho em Java abaixo.\n\nint a = -17, b = 5;\nSystem.out.println(a / b + \" \" + a % b);\n\nA saída exibida é",
+  "alternativas": [
+   "-3 -2",
+   "-4 3",
+   "-4 -2",
+   "-3 2",
+   "-3.4 -2"
+  ],
+  "correta": 0,
+  "comentario": "Certa: em Java, a divisão entre inteiros trunca em direção ao zero, então -17 / 5 = -3; o resto segue a regra a = (a / b) × b + resto, logo -17 = -3 × 5 + (-2), e o resto é -2. As outras: -4 3 é o resultado do Python, que usa piso (-17 // 5 = -4 e -17 % 5 = 3); -3 2 erra o sinal do resto, que em Java acompanha o dividendo; -4 -2 mistura piso no quociente com o resto truncado, e -4 × 5 + (-2) nem dá -17; -3.4 -2 trata a divisão como real, mas os dois operandos são int."
+ },
+ {
+  "id": "A003",
+  "capitulo": "01-algoritmos-tipos-e-operadores",
+  "enunciado": "Em Python 3, a linha abaixo foi executada num terminal da Celepar.\n\nprint(7 // -2, 7 % -2)\n\nA saída é",
+  "alternativas": [
+   "-3 -1",
+   "-4 -1",
+   "-3.5 -1",
+   "-3 1",
+   "-4 1"
+  ],
+  "correta": 1,
+  "comentario": "Certa: o // do Python arredonda para baixo (piso): 7 / -2 = -3,5 e o piso é -4; o resto tem o sinal do divisor e fecha a conta 7 = -4 × (-2) + (-1), logo -1. As outras: -3 1 é o resultado de C e Java, que truncam em direção ao zero; -4 1 usa o quociente certo com o resto errado, e -4 × (-2) + 1 dá 9, não 7; -3 -1 usa o quociente truncado, e -3 × (-2) + (-1) dá 5; -3.5 -1 confunde // com /, mas // entre inteiros devolve inteiro."
+ },
+ {
+  "id": "A004",
+  "capitulo": "01-algoritmos-tipos-e-operadores",
+  "enunciado": "Considere o trecho em C abaixo, usado num teste da Prefeitura de Pelotas.\n\nint a = 4, b = 3, c = 2;\nint r = a + b * c % 4 - 1;\nprintf(\"%d\\n\", r);\n\nO valor impresso é",
+  "alternativas": [
+   "3",
+   "1",
+   "9",
+   "5",
+   "2"
+  ],
+  "correta": 3,
+  "comentario": "Certa: * e % têm a mesma precedência, maior que + e -, e são feitos da esquerda para a direita: b * c = 6, 6 % 4 = 2; depois 4 + 2 - 1 = 5. As outras: 1 surge de somar a + b antes, como em (a + b) * c % 4 - 1; 9 surge de calcular c % 4 antes da multiplicação, como em a + b * (c % 4) - 1; 2 e 3 não saem de nenhuma ordem válida de avaliação, pois a soma a + 2 já dá 6 antes de subtrair 1."
+ },
+ {
+  "id": "A005",
+  "capitulo": "01-algoritmos-tipos-e-operadores",
+  "enunciado": "Em lógica de programação, sejam A e B duas proposições. A expressão (A ou B) e nao (A e B) resulta em VERDADEIRO exatamente quando",
+  "alternativas": [
+   "A é verdadeiro, qualquer que seja B",
+   "A e B são ambos verdadeiros",
+   "A e B são ambos falsos",
+   "pelo menos um de A e B é falso",
+   "A e B têm valores lógicos diferentes"
+  ],
+  "correta": 4,
+  "comentario": "Certa: (A ou B) exige pelo menos um verdadeiro e nao (A e B) proíbe os dois verdadeiros; sobra exatamente um verdadeiro, que é o ou exclusivo (xou). As outras: com A e B ambos verdadeiros, nao (A e B) é falso; ter pelo menos um falso inclui o caso dos dois falsos, em que (A ou B) é falso; com os dois falsos, (A ou B) já é falso; com A verdadeiro e B verdadeiro a expressão dá falso, então não vale para qualquer B."
+ },
+ {
+  "id": "A006",
+  "capitulo": "01-algoritmos-tipos-e-operadores",
+  "enunciado": "Um programador do Badesul escreveu o trecho em C abaixo.\n\nint x = 0, y = 5;\nif (x != 0 && y / x > 1) y = 1;\nif (x == 0 || y++ > 0) y = y + 10;\nprintf(\"%d\\n\", y);\n\nAo executar, o programa",
+  "alternativas": [
+   "imprime 11",
+   "é interrompido por divisão por zero",
+   "imprime 15",
+   "imprime 16",
+   "imprime 5"
+  ],
+  "correta": 2,
+  "comentario": "Certa: no primeiro if, x != 0 é falso e o && não avalia o lado direito, então não há divisão por zero e y continua 5; no segundo, x == 0 é verdadeiro e o || não avalia y++, então y apenas recebe 5 + 10 = 15. As outras: 16 supõe que o y++ foi executado, o que o curto-circuito impede; 11 supõe que y virou 1 no primeiro if; 5 supõe que nenhum dos dois if entrou no bloco; a divisão por zero só ocorreria sem curto-circuito."
+ },
+ {
+  "id": "A007",
+  "capitulo": "01-algoritmos-tipos-e-operadores",
+  "enunciado": "Sobre tipos de dados e constantes, analise as afirmações.\n\nI. Em Java, o tipo int tem 32 bits e o tipo long tem 64 bits.\nII. Em Python 3, o tipo int tem limite de 64 bits, como o long do Java.\nIII. Em Java, um campo declarado com final não pode ter o seu valor alterado depois de atribuído.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "II, apenas",
+   "I e III, apenas",
+   "II e III, apenas",
+   "I, apenas",
+   "I, II e III"
+  ],
+  "correta": 1,
+  "comentario": "Certa: I e III estão corretas: a especificação do Java fixa int em 32 bits e long em 64; final indica que o valor não pode mudar. As outras: II está errada porque o int do Python 3 tem precisão ilimitada, então qualquer combinação que inclua II é falsa; marcar só I deixa de fora a III, que também é verdadeira."
+ },
+ {
+  "id": "A008",
+  "capitulo": "01-algoritmos-tipos-e-operadores",
+  "enunciado": "Considere o algoritmo em pseudocódigo abaixo, em que div é a divisão inteira e mod é o resto.\n\nn <- 3725\na <- n div 100\nb <- n mod 100\nc <- a mod 10 + b div 10\nescreva(a, \" \", b, \" \", c)\n\nA saída é",
+  "alternativas": [
+   "37.25 25 9",
+   "372 5 9",
+   "3 725 10",
+   "37 25 9",
+   "37 25 12"
+  ],
+  "correta": 3,
+  "comentario": "Certa: 3725 div 100 = 37 e 3725 mod 100 = 25; depois, mod e div têm precedência maior que +, então c = (37 mod 10) + (25 div 10) = 7 + 2 = 9. As outras: 3 725 10 divide por 1000 em vez de 100; 37 25 12 usa 25 mod 10 = 5 no lugar de 25 div 10 = 2; 372 5 9 divide por 10 em vez de 100; 37.25 25 9 trata div como divisão real, mas div descarta a parte decimal."
+ },
+ {
+  "id": "A009",
+  "capitulo": "01-algoritmos-tipos-e-operadores",
+  "enunciado": "Em Python 3, a linha abaixo foi executada.\n\nprint(2 ** 3 ** 2, -2 ** 2)\n\nA saída é",
+  "alternativas": [
+   "512 -4",
+   "512 4",
+   "64 4",
+   "64 -4",
+   "81 -4"
+  ],
+  "correta": 0,
+  "comentario": "Certa: a potência agrupa da direita para a esquerda, então 2 ** 3 ** 2 = 2 ** 9 = 512; e ela tem precedência maior que o sinal de menos à sua esquerda, então -2 ** 2 = -(2 ** 2) = -4. As outras: 64 vem de calcular (2 ** 3) ** 2, da esquerda para a direita; 4 vem de elevar (-2) ao quadrado, como se o menos fosse aplicado antes; 81 seria 3 ** 4, que não aparece na expressão; 64 -4 erra só o agrupamento da potência, e 512 4 erra só o sinal."
+ },
+ {
+  "id": "A010",
+  "capitulo": "01-algoritmos-tipos-e-operadores",
+  "enunciado": "Num fluxograma que segue a simbologia usual, o símbolo usado para representar uma decisão, isto é, um teste com saídas sim e não, é o",
+  "alternativas": [
+   "círculo",
+   "oval",
+   "losango",
+   "paralelogramo",
+   "retângulo"
+  ],
+  "correta": 2,
+  "comentario": "Certa: a decisão é representada pelo losango, de onde saem dois ou mais caminhos. As outras: o retângulo representa processamento, como cálculo e atribuição; o oval marca o início e o fim (terminal); o paralelogramo representa entrada ou saída de dados; o círculo pequeno é o conector, que liga partes do mesmo desenho."
+ },
+ {
+  "id": "A011",
+  "capitulo": "02-estruturas-de-controle",
+  "enunciado": "Um analista do Banrisul precisa prever o resultado do trecho em Java abaixo.\n\nint op = 2, r = 0;\nswitch (op) {\n    case 1: r += 1;\n    case 2: r += 10;\n    case 3: r += 100; break;\n    default: r += 1000;\n}\nSystem.out.println(r);\n\nO valor impresso é",
+  "alternativas": [
+   "1010",
+   "10",
+   "111",
+   "1110",
+   "110"
+  ],
+  "correta": 4,
+  "comentario": "Certa: a execução entra no case 2 e soma 10; como não há break, cai no case 3 e soma 100; o break do case 3 encerra o switch: r = 110. As outras: 10 supõe que cada case sai sozinho, o que só ocorre com break ou com o switch de seta; 1110 supõe que a execução passou também pelo default, mas o break vem antes; 111 supõe entrada no case 1; 1010 supõe que o case 3 foi pulado e o default executado."
+ },
+ {
+  "id": "A012",
+  "capitulo": "02-estruturas-de-controle",
+  "enunciado": "Considere o algoritmo em pseudocódigo abaixo.\n\ni <- 1\ncont <- 0\nrepita\n    cont <- cont + 1\n    i <- i * 3\nate i > 50\nescreva(i, \" \", cont)\n\nA saída é",
+  "alternativas": [
+   "27 3",
+   "27 4",
+   "81 4",
+   "243 5",
+   "81 3"
+  ],
+  "correta": 2,
+  "comentario": "Certa: o repita testa depois do corpo e para quando a condição fica verdadeira. As voltas dão i = 3, 9, 27 e 81, com cont = 1, 2, 3 e 4; só depois de i = 81 o teste i > 50 é verdadeiro. As outras: 27 3 para uma volta antes, como se 27 já fosse maior que 50; 81 3 acerta o i mas esquece de contar a última volta; 243 5 dá uma volta a mais; 27 4 mistura o i de uma volta com o contador de outra."
+ },
+ {
+  "id": "A013",
+  "capitulo": "02-estruturas-de-controle",
+  "enunciado": "Sobre as estruturas de repetição, assinale a afirmação correta.",
+  "alternativas": [
+   "Em C, o do-while testa a condição antes de executar o corpo pela primeira vez.",
+   "No enquanto...faca, o bloco roda pelo menos uma vez, pois a condição só é testada depois dele.",
+   "O comando para...faca só pode ser usado com passo 1, sem a opção de outro incremento.",
+   "No repita...ate, o laço continua enquanto a condição for verdadeira, exatamente como o do-while de C.",
+   "No repita...ate, o bloco roda pelo menos uma vez, e o laço termina quando a condição fica verdadeira."
+  ],
+  "correta": 4,
+  "comentario": "Certa: o repita testa no fim, então roda pelo menos uma vez, e o ate traz a condição de parada. As outras: o enquanto testa antes, podendo rodar zero vezes; o do-while de C continua enquanto a condição é verdadeira, o contrário do repita...ate; o para aceita passo diferente de 1 (no VisuAlg, com a palavra passo); o do-while testa depois do corpo, por isso roda ao menos uma vez."
+ },
+ {
+  "id": "A014",
+  "capitulo": "02-estruturas-de-controle",
+  "enunciado": "Considere o trecho em C abaixo.\n\nint i, s = 0;\nfor (i = 2; i <= 20; i += 4) {\n    s += i;\n}\nprintf(\"%d %d\\n\", s, i);\n\nA saída é",
+  "alternativas": [
+   "72 26",
+   "50 20",
+   "50 18",
+   "50 22",
+   "32 18"
+  ],
+  "correta": 3,
+  "comentario": "Certa: i assume 2, 6, 10, 14 e 18, que somam 50; depois do 18, i vira 22, o teste 22 <= 20 falha e o laço acaba com i = 22. As outras: 50 18 esquece que o incremento acontece antes do último teste; 72 26 soma também o 22, que não passa no teste; 32 18 para uma volta antes; 50 20 supõe que i para no limite do teste, mas ele anda de 4 em 4."
+ },
+ {
+  "id": "A015",
+  "capitulo": "02-estruturas-de-controle",
+  "enunciado": "Num sistema da Ciasc, o trecho em Java abaixo foi executado.\n\nint s = 0;\nfor (int i = 1; i <= 10; i++) {\n    if (i % 2 == 0) continue;\n    if (i > 6) break;\n    s += i;\n}\nSystem.out.println(s);\n\nO valor impresso é",
+  "alternativas": [
+   "6",
+   "9",
+   "15",
+   "16",
+   "25"
+  ],
+  "correta": 1,
+  "comentario": "Certa: os pares são pulados pelo continue; os ímpares 1, 3 e 5 são somados (9); quando i = 7, o teste i > 6 dispara o break. As outras: 16 inclui o 7, mas o break vem antes da soma; 25 soma todos os ímpares até 9, ignorando o break; 15 soma de 1 a 5 sem pular os pares; 6 soma os pares 2 e 4, que o continue pula."
+ },
+ {
+  "id": "A016",
+  "capitulo": "02-estruturas-de-controle",
+  "enunciado": "Considere o trecho em C abaixo.\n\nint a = 3, b, c;\nb = a++ * 2;\nc = ++a + b;\nprintf(\"%d %d %d\\n\", a, b, c);\n\nA saída é",
+  "alternativas": [
+   "5 8 13",
+   "4 6 10",
+   "5 6 10",
+   "5 6 11",
+   "4 8 12"
+  ],
+  "correta": 3,
+  "comentario": "Certa: a++ devolve o valor antigo (3), então b = 6, e a passa a 4; ++a soma antes e devolve 5, então c = 5 + 6 = 11, com a = 5. As outras: 4 6 10 esquece o segundo incremento; 5 8 13 usa o valor novo de a no pós-incremento (b = 4 × 2); 5 6 10 trata ++a como pós-incremento, somando 4; 4 8 12 usa o pré-incremento no primeiro (b = 4 × 2 = 8), o pós no segundo (c = 4 + 8) e ainda esquece o último incremento de a."
+ },
+ {
+  "id": "A017",
+  "capitulo": "02-estruturas-de-controle",
+  "enunciado": "Considere o algoritmo em pseudocódigo abaixo.\n\ncont <- 0\npara i de 1 ate 4 faca\n    para j de i ate 4 faca\n        cont <- cont + 1\n    fimpara\nfimpara\nescreva(cont)\n\nO valor escrito é",
+  "alternativas": [
+   "10",
+   "16",
+   "6",
+   "15",
+   "4"
+  ],
+  "correta": 0,
+  "comentario": "Certa: o laço de dentro começa em i; com i = 1, 2, 3 e 4, ele roda 4, 3, 2 e 1 vezes, total 4 + 3 + 2 + 1 = 10. As outras: 16 seria 4 × 4, como se j sempre começasse em 1; 6 trata o ate como exclusivo (3 + 2 + 1), mas no pseudocódigo o valor final entra; 4 conta só as voltas do laço de fora; 15 dá uma volta a mais em cada laço, como se fossem até 5."
+ },
+ {
+  "id": "A018",
+  "capitulo": "02-estruturas-de-controle",
+  "enunciado": "Sobre variáveis usadas em laços, analise as afirmações.\n\nI. Um acumulador soma um valor variável a cada volta e, numa soma, costuma começar em zero.\nII. O valor sentinela é processado como um dado comum antes de o laço terminar.\nIII. Uma flag é uma variável lógica que indica se um certo evento ocorreu durante o processamento.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "II e III, apenas",
+   "II, apenas",
+   "I e III, apenas",
+   "I, II e III",
+   "I, apenas"
+  ],
+  "correta": 2,
+  "comentario": "Certa: I e III descrevem corretamente o acumulador e a flag. As outras: II está errada porque a sentinela só avisa o fim da entrada e não entra na conta; por isso, qualquer combinação com II é falsa; marcar só I deixa de fora a III, que também é verdadeira."
+ },
+ {
+  "id": "A019",
+  "capitulo": "02-estruturas-de-controle",
+  "enunciado": "Considere o trecho em C abaixo.\n\nint k = 5, s = 0;\nwhile (k-- > 2) {\n    s += k;\n}\nprintf(\"%d %d\\n\", s, k);\n\nA saída é",
+  "alternativas": [
+   "9 1",
+   "7 1",
+   "9 2",
+   "12 1",
+   "12 2"
+  ],
+  "correta": 0,
+  "comentario": "Certa: o teste compara o valor antigo de k e só depois decrementa. Testes: 5 > 2 (k = 4, s = 4), 4 > 2 (k = 3, s = 7), 3 > 2 (k = 2, s = 9) e 2 > 2, que falha, mas ainda decrementa: k = 1. As outras: 12 2 e 12 1 somam os valores antigos 5, 4 e 3, mas o corpo já vê k decrementado; 9 2 esquece o decremento do teste que falha; 7 1 para uma volta antes."
+ },
+ {
+  "id": "A020",
+  "capitulo": "02-estruturas-de-controle",
+  "enunciado": "Considere o trecho em C abaixo, em que a divisão é entre inteiros.\n\nint i, n = 0;\nfor (i = 100; i > 1; i = i / 3) {\n    n++;\n}\nprintf(\"%d\\n\", n);\n\nO valor impresso é",
+  "alternativas": [
+   "3",
+   "4",
+   "33",
+   "5",
+   "2"
+  ],
+  "correta": 1,
+  "comentario": "Certa: i vale 100, 33, 11 e 3 nas voltas; em seguida vira 1, e o teste 1 > 1 falha: 4 voltas. As outras: 3 esquece a volta com i = 3; 5 conta também o i = 1, que não passa no teste; 33 confunde o número de voltas com o valor de i depois da primeira divisão; 2 para cedo demais."
+ },
+ {
+  "id": "A021",
+  "capitulo": "03-vetores-matrizes-e-strings",
+  "enunciado": "Uma matriz A, declarada com linhas de 1 a 5 e colunas de 1 a 8, guarda elementos de 4 bytes. Ela é armazenada por linha (row-major) a partir do endereço 1000. O endereço do elemento A[4,6] é",
+  "alternativas": [
+   "1080",
+   "1152",
+   "1112",
+   "1029",
+   "1116"
+  ],
+  "correta": 4,
+  "comentario": "Certa: antes de A[4,6] há 3 linhas inteiras (3 × 8 = 24 elementos) e mais 5 elementos na linha 4; são 29 elementos × 4 bytes = 116, logo 1000 + 116 = 1116. As outras: 1112 é o cálculo por coluna, (5 × 5 + 3) × 4; 1152 esquece de descontar 1 dos índices, (4 × 8 + 6) × 4; 1029 esquece de multiplicar pelo tamanho do elemento; 1080 usa o número de linhas no lugar do de colunas, (3 × 5 + 5) × 4."
+ },
+ {
+  "id": "A022",
+  "capitulo": "03-vetores-matrizes-e-strings",
+  "enunciado": "Considere o trecho em C abaixo, executado num servidor da Ciasc.\n\nchar s[20] = \"Ciasc\";\nprintf(\"%zu %zu\\n\", sizeof s, strlen(s));\n\nA saída é",
+  "alternativas": [
+   "20 6",
+   "6 6",
+   "6 5",
+   "20 5",
+   "5 5"
+  ],
+  "correta": 3,
+  "comentario": "Certa: sizeof mede o vetor declarado, que tem 20 bytes; strlen conta os caracteres até o '\\0', sem contá-lo: 5. As outras: 6 5 seria o caso de char s[] = \"Ciasc\", em que o vetor tem o tamanho exato com o '\\0'; 20 6 conta o '\\0' no strlen; 5 5 e 6 6 ignoram que o vetor foi declarado com 20 posições."
+ },
+ {
+  "id": "A023",
+  "capitulo": "03-vetores-matrizes-e-strings",
+  "enunciado": "Considere o trecho em Java abaixo.\n\nString a = \"pr\";\nString b = new String(\"pr\");\nString c = b;\nSystem.out.println((a == b) + \" \"\n    + a.equals(b) + \" \" + (b == c));\n\nA saída é",
+  "alternativas": [
+   "true true false",
+   "false true true",
+   "false false true",
+   "false true false",
+   "true true true"
+  ],
+  "correta": 1,
+  "comentario": "Certa: new cria um objeto novo, então a == b é false; equals compara o conteúdo, que é igual: true; c recebe a mesma referência de b, então b == c é true. As outras: true true true supõe que == compara conteúdo; false false true supõe que equals também compara referência; false true false ignora que c e b apontam para o mesmo objeto; true true false inverte as duas comparações com ==."
+ },
+ {
+  "id": "A024",
+  "capitulo": "03-vetores-matrizes-e-strings",
+  "enunciado": "Considere o algoritmo em pseudocódigo abaixo, em que o vetor v, declarado como vetor[1..6] de inteiro, contém 4, 8, 1, 9, 3 e 7, nessa ordem.\n\nx <- 0\npara i de 1 ate 6 faca\n    se v[i] mod 2 = 1 entao\n        x <- x + v[i]\n    senao\n        x <- x - 1\n    fimse\nfimpara\nescreva(x)\n\nO valor escrito é",
+  "alternativas": [
+   "18",
+   "16",
+   "19",
+   "22",
+   "20"
+  ],
+  "correta": 0,
+  "comentario": "Certa: os ímpares 1, 9, 3 e 7 somam 20; os pares 4 e 8 tiram 1 cada: 20 - 2 = 18. As outras: 20 ignora o senao; 22 soma 1 para cada par em vez de subtrair; 16 subtrai 2 por par; 19 começa o laço em 2 e deixa de fora o primeiro elemento, 4."
+ },
+ {
+  "id": "A025",
+  "capitulo": "03-vetores-matrizes-e-strings",
+  "enunciado": "Em Python 3, a linha abaixo foi executada.\n\ns = \"BANRISUL\"; print(s[2:6], s[-3:])\n\nA saída é",
+  "alternativas": [
+   "NRISU UL",
+   "NRISU SUL",
+   "NRIS SUL",
+   "NRIS USUL",
+   "ANRI SUL"
+  ],
+  "correta": 2,
+  "comentario": "Certa: o índice começa em 0 e a fatia exclui o fim: s[2:6] pega as posições 2, 3, 4 e 5, que são N, R, I e S; s[-3:] pega os três últimos caracteres: SUL. As outras: NRISU inclui a posição 6, mas o fim fica de fora; ANRI começa a contar do 1; USUL pega quatro caracteres no lugar de três; UL pega só os dois últimos."
+ },
+ {
+  "id": "A026",
+  "capitulo": "03-vetores-matrizes-e-strings",
+  "enunciado": "Sobre strings, analise as afirmações.\n\nI. Em Java, a chamada s.toUpperCase() altera o próprio objeto referenciado por s.\nII. Em Python, a atribuição s[0] = \"X\" sobre uma string causa erro (TypeError).\nIII. Em C, uma string é um vetor de char terminado pelo caractere nulo '\\0'.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "III, apenas",
+   "II e III, apenas",
+   "I, apenas",
+   "I e II, apenas",
+   "I e III, apenas"
+  ],
+  "correta": 1,
+  "comentario": "Certa: II e III estão corretas: a string do Python é imutável e não aceita atribuição por índice; em C, o '\\0' marca o fim da string. As outras: I está errada porque String em Java é imutável e toUpperCase devolve uma nova string, sem mudar s; qualquer combinação com I é falsa; marcar só III deixa de fora a II, que também é verdadeira."
+ },
+ {
+  "id": "A027",
+  "capitulo": "03-vetores-matrizes-e-strings",
+  "enunciado": "Considere o trecho em C abaixo.\n\nint m[4][4], s = 0;\nfor (int i = 0; i < 4; i++) {\n    for (int j = 0; j < 4; j++) {\n        m[i][j] = i * j + j;\n    }\n}\nfor (int i = 0; i < 4; i++) {\n    s += m[i][3 - i];\n}\nprintf(\"%d\\n\", s);\n\nO valor impresso é",
+  "alternativas": [
+   "10",
+   "4",
+   "30",
+   "6",
+   "20"
+  ],
+  "correta": 0,
+  "comentario": "Certa: m[i][3 - i] percorre a diagonal secundária: m[0][3] = 3, m[1][2] = 4, m[2][1] = 3 e m[3][0] = 0; a soma é 10. As outras: 20 é a soma da diagonal principal (0 + 2 + 6 + 12); 4 esquece a parcela + j do preenchimento e soma só i * j; 6 esquece a parcela i * j e soma só os j (3 + 2 + 1 + 0); 30 seria a soma numa matriz preenchida com i * 4 + j."
+ },
+ {
+  "id": "A028",
+  "capitulo": "03-vetores-matrizes-e-strings",
+  "enunciado": "Sobre vetores, assinale a afirmação correta.",
+  "alternativas": [
+   "Em Java, um vetor criado com new int[5] tem índices de 1 a 5.",
+   "Em C, o compilador sempre impede o acesso a um índice fora do vetor.",
+   "Em Java, acessar v[v.length] lança ArrayIndexOutOfBoundsException.",
+   "Em C, num vetor declarado como int v[10], o último índice válido é 10.",
+   "Em Python, o índice -1 causa IndexError em qualquer lista não vazia."
+  ],
+  "correta": 2,
+  "comentario": "Certa: em Java os índices vão de 0 a length - 1, então v[v.length] passa do fim e lança ArrayIndexOutOfBoundsException. As outras: C não confere os limites do vetor, e o erro passa sem aviso; em Python, o índice -1 é válido e devolve o último elemento; new int[5] tem índices de 0 a 4; int v[10] vai de 0 a 9, então o último índice válido é 9."
+ },
+ {
+  "id": "A029",
+  "capitulo": "03-vetores-matrizes-e-strings",
+  "enunciado": "Em C, uma matriz foi declarada como double x[5][6]. Considerando que um double ocupa 8 bytes e que C armazena a matriz por linha, a diferença, em bytes, entre o endereço de x[3][4] e o de x[0][0] é",
+  "alternativas": [
+   "152",
+   "22",
+   "184",
+   "176",
+   "144"
+  ],
+  "correta": 3,
+  "comentario": "Certa: antes de x[3][4] há 3 linhas de 6 elementos (18) mais 4 elementos: 22 elementos × 8 bytes = 176. As outras: 22 é o número de elementos, sem multiplicar pelo tamanho; 184 usa 23 elementos, contando o próprio x[3][4]; 152 usa o número de linhas (5) no lugar do de colunas, (3 × 5 + 4) × 8; 144 conta só as 3 linhas inteiras (18 × 8) e esquece os 4 elementos da linha 3."
+ },
+ {
+  "id": "A030",
+  "capitulo": "03-vetores-matrizes-e-strings",
+  "enunciado": "Considere o trecho em C abaixo.\n\nstruct Item { int cod; double preco; };\nstruct Item lista[3] = {{1, 10.0}, {2, 20.0}, {3, 40.0}};\ndouble total = 0;\nlista[1].preco = lista[0].preco + lista[2].preco / 2;\nfor (int i = 0; i < 3; i++) {\n    total += lista[i].preco;\n}\nprintf(\"%.1f\\n\", total);\n\nO valor impresso é",
+  "alternativas": [
+   "90.0",
+   "75.0",
+   "70.0",
+   "30.0",
+   "80.0"
+  ],
+  "correta": 4,
+  "comentario": "Certa: a divisão tem precedência sobre a soma, então lista[1].preco = 10 + 40 / 2 = 30; o total é 10 + 30 + 40 = 80.0. As outras: 70.0 ignora a atribuição e soma os preços originais; 75.0 calcula (10 + 40) / 2 = 25; 30.0 é só o novo preço de lista[1], não o total; 90.0 soma 40 duas vezes, como se lista[1] recebesse 40."
+ },
+ {
+  "id": "A031",
+  "capitulo": "04-modularizacao-e-recursao",
+  "enunciado": "Na padronização de algoritmos da Procergs, a equipe distingue procedimento e função em pseudocódigo. Sobre esses dois tipos de módulo, assinale a afirmação correta.",
+  "alternativas": [
+   "O procedimento devolve sempre um valor lógico, e a função devolve sempre um valor numérico.",
+   "A função devolve um valor com retorne e por isso pode aparecer dentro de uma expressão; o procedimento não devolve valor dessa forma.",
+   "O procedimento é obrigado a ter ao menos um parâmetro, e a função não pode ter parâmetros.",
+   "A função só pode ser chamada pelo programa principal, nunca por outro módulo.",
+   "Procedimento e função são sinônimos; a diferença é só a palavra usada por cada banca."
+  ],
+  "correta": 1,
+  "comentario": "Certa: a função calcula e devolve um valor ao ponto da chamada (retorne/return), então pode ser usada em expressões e atribuições; o procedimento executa uma tarefa sem devolver valor dessa forma (em C, a função void; em Java, o método void). As outras: nenhum dos dois é obrigado a ter parâmetros, e função pode ter vários; qualquer módulo pode chamar uma função, inclusive ela mesma (recursão); procedimento não devolve valor, muito menos sempre lógico, e função pode devolver qualquer tipo; não são sinônimos, pois só a função tem valor de retorno."
+ },
+ {
+  "id": "A032",
+  "capitulo": "04-modularizacao-e-recursao",
+  "enunciado": "Um analista do TRE-RS revisa o programa em C abaixo.\n\n#include <stdio.h>\nvoid f(int a, int *b) {\n    a = a + 10;\n    *b = *b + 10;\n}\nint main(void) {\n    int x = 1, y = 2;\n    f(x, &y);\n    printf(\"%d %d\", x, y);\n    return 0;\n}\n\nAo executar o programa, a saída é",
+  "alternativas": [
+   "11 12",
+   "11 2",
+   "1 2",
+   "10 12",
+   "1 12"
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"1 12\". O parâmetro a recebe uma cópia de x; somar 10 em a não muda x, que continua 1. O parâmetro b recebe o endereço de y, e *b = *b + 10 altera o próprio y, que vai a 12. As outras: \"11 12\" trata a como se fosse referência; \"1 2\" esquece que o ponteiro permite alterar y; \"11 2\" inverte os papéis de valor e endereço; \"10 12\" confunde o valor somado (10) com o valor final de x."
+ },
+ {
+  "id": "A033",
+  "capitulo": "04-modularizacao-e-recursao",
+  "enunciado": "Em um sistema da Celepar, o método abaixo foi escrito em Java 17.\n\npublic class Teste {\n    static void altera(int[] v, int k) {\n        v[0] = v[0] + k;\n        k = 0;\n        v = new int[] {0, 0};\n    }\n    public static void main(String[] args) {\n        int[] v = {5, 6};\n        int k = 3;\n        altera(v, k);\n        System.out.println(v[0] + \" \" + v[1] + \" \" + k);\n    }\n}\n\nA saída do programa é",
+  "alternativas": [
+   "8 6 0",
+   "0 0 3",
+   "8 6 3",
+   "5 6 3",
+   "0 0 0"
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"8 6 3\". Java passa tudo por valor; para o vetor, o valor copiado é a referência, então v[0] = v[0] + k altera o vetor original (5 + 3 = 8). Zerar o parâmetro k não muda o k do main, que segue 3. Depois de v = new int[]{0, 0}, o parâmetro aponta para outro vetor, sem efeito no main. As outras: \"5 6 3\" ignora que o conteúdo do vetor pode ser alterado pelo método; \"0 0 0\" e \"0 0 3\" supõem que reatribuir o parâmetro troca o vetor do chamador; \"8 6 0\" supõe que o int foi passado por referência."
+ },
+ {
+  "id": "A034",
+  "capitulo": "04-modularizacao-e-recursao",
+  "enunciado": "Considere a função recursiva em pseudocódigo abaixo, usada em um treinamento da Prefeitura de Pelotas.\n\nfuncao f(n: inteiro): inteiro\ninicio\n    se n = 0 entao\n        retorne 0\n    senao\n        retorne (n mod 10) + f(n div 10)\n    fimse\nfimfuncao\n\nO valor escrito por escreva(f(4072)) é",
+  "alternativas": [
+   "4",
+   "2704",
+   "9",
+   "13",
+   "2"
+  ],
+  "correta": 3,
+  "comentario": "Certa: 13. A função soma os dígitos: f(4072) = 2 + f(407) = 2 + 7 + f(40) = 2 + 7 + 0 + f(4) = 2 + 7 + 0 + 4 + f(0) = 13, e f(0) é o caso base, que devolve 0. As outras: 2704 seria o número com os dígitos invertidos, o que a função não monta; 4 é só o primeiro dígito; 9 esquece de somar o 4, como se o caso base fosse n < 10 devolvendo 0; 2 é só n mod 10 da primeira chamada, ignorando a parte recursiva."
+ },
+ {
+  "id": "A035",
+  "capitulo": "04-modularizacao-e-recursao",
+  "enunciado": "Na Torre de Hanói, com três pinos, move-se um disco por vez e nunca se coloca disco maior sobre menor. Pela solução recursiva ótima, o número mínimo de movimentos para transferir 7 discos de um pino para outro é",
+  "alternativas": [
+   "127",
+   "49",
+   "64",
+   "14",
+   "128"
+  ],
+  "correta": 0,
+  "comentario": "Certa: 127. A recorrência M(n) = 2·M(n − 1) + 1, com M(1) = 1, resulta em M(n) = 2^n − 1; para n = 7, 2^7 − 1 = 128 − 1 = 127. As outras: 128 é 2^7, esquecendo o menos 1; 49 é 7²; 14 é 2·7, como se o custo fosse linear; 64 é 2^6, que corresponde a outro número de discos e ainda sem o menos 1."
+ },
+ {
+  "id": "A036",
+  "capitulo": "04-modularizacao-e-recursao",
+  "enunciado": "Observe o programa em C abaixo, usado no Ciasc para ilustrar o custo da recursão.\n\n#include <stdio.h>\nint cont = 0;\nint fib(int n) {\n    cont++;\n    if (n < 2)\n        return n;\n    return fib(n - 1) + fib(n - 2);\n}\nint main(void) {\n    int r = fib(5);\n    printf(\"%d %d\", r, cont);\n    return 0;\n}\n\nA saída do programa é",
+  "alternativas": [
+   "8 31",
+   "8 15",
+   "5 5",
+   "5 15",
+   "5 9"
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"5 15\". fib(5) vale 5 e a árvore de chamadas tem 15 nós: fib(4) gera 9 chamadas, fib(3) gera 5, e somando a chamada inicial 1 + 9 + 5 = 15. As outras: \"5 5\" conta como se houvesse uma chamada por valor de n, como se cada valor fosse calculado uma vez só; nem com memoização isso daria 5, pois seriam 6 valores distintos (de 0 a 5); \"8 15\" e \"8 31\" erram o valor de fib(5), confundindo com fib(6) = 8; \"5 9\" é o número de chamadas de fib(4), não de fib(5)."
+ },
+ {
+  "id": "A037",
+  "capitulo": "04-modularizacao-e-recursao",
+  "enunciado": "Sobre recursão, analise as afirmações.\n\nI. Para terminar, toda função recursiva precisa de ao menos um caso base, resolvido sem nova chamada recursiva, que seja alcançado a partir de qualquer entrada válida.\nII. Na recursão de cauda, a chamada recursiva é a última operação da função, o que permite ao compilador reaproveitar o registro de ativação quando faz essa otimização.\nIII. A memoização torna o Fibonacci recursivo linear no número de cálculos sem usar nenhuma memória adicional.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I, II e III.",
+   "II e III, apenas.",
+   "I e III, apenas.",
+   "I, apenas.",
+   "I e II, apenas."
+  ],
+  "correta": 4,
+  "comentario": "Certa: I e II. I está correta: sem caso base alcançável, as chamadas não terminam e a pilha estoura. II está correta: como nada resta a fazer depois da chamada, o frame atual pode ser reutilizado (nem toda linguagem faz isso; o Python, por exemplo, não faz). III está errada: a memoização guarda os resultados já calculados, ou seja, troca memória por tempo; o ganho existe, mas com gasto de memória. As outras: \"I, apenas\" descarta II, que é verdadeira; \"II e III\" e \"I e III\" incluem a III, que é falsa; \"I, II e III\" também inclui a III."
+ },
+ {
+  "id": "A038",
+  "capitulo": "04-modularizacao-e-recursao",
+  "enunciado": "Considere o programa em C abaixo, analisado em uma auditoria do Badesul.\n\n#include <stdio.h>\nint x = 5;\nvoid g(void) {\n    int x = 1;\n    x = x + 1;\n    printf(\"%d \", x);\n}\nvoid h(void) {\n    x = x * 2;\n}\nint main(void) {\n    g();\n    h();\n    printf(\"%d\", x);\n    return 0;\n}\n\nA saída do programa é",
+  "alternativas": [
+   "2 4",
+   "6 12",
+   "2 10",
+   "2 5",
+   "2 12"
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"2 10\". Dentro de g, a variável local x (valor 1) esconde a global; g soma 1 e imprime 2, sem tocar na global. Em h não há local com esse nome, então h usa a global: 5 · 2 = 10, que o main imprime. As outras: \"2 5\" esquece que h altera a global; \"6 12\" supõe que g usou e alterou a global; \"2 4\" supõe que a atribuição da local de g mudou a global para 2; \"2 12\" mistura as duas confusões."
+ },
+ {
+  "id": "A039",
+  "capitulo": "04-modularizacao-e-recursao",
+  "enunciado": "Em um script Python 3 do Banrisul, uma lista é passada como argumento a uma função. Dentro da função, primeiro se faz um append(9) no parâmetro e, em seguida, o parâmetro recebe uma lista nova, à qual se acrescenta outro elemento. Sobre o que o chamador vê depois da chamada, é correto afirmar que",
+  "alternativas": [
+   "ocorre erro, porque não se pode alterar um parâmetro dentro da função.",
+   "a lista original passa a conter o 9, mas não o elemento acrescentado depois da reatribuição.",
+   "a lista original fica sem nenhuma mudança, porque o Python sempre copia os argumentos.",
+   "a lista original passa a ser a lista nova criada dentro da função.",
+   "a lista original recebe os dois elementos, porque o Python passa tudo por referência."
+  ],
+  "correta": 1,
+  "comentario": "Certa: o Python passa por atribuição. O parâmetro é mais um nome para o mesmo objeto, então o append(9) altera a lista que o chamador enxerga. Quando o parâmetro recebe uma lista nova, só esse nome local muda de objeto; o que se acrescenta depois vai para a lista nova, que o chamador não vê. As outras: o Python não copia a lista ao chamar a função; a reatribuição do parâmetro não troca a variável de quem chamou; alterar parâmetro é permitido e não gera erro; se fosse passagem por referência de verdade, a reatribuição também apareceria fora, e não aparece."
+ },
+ {
+  "id": "A040",
+  "capitulo": "04-modularizacao-e-recursao",
+  "enunciado": "Considere a função em pseudocódigo abaixo.\n\nfuncao pot(b, n: inteiro): inteiro\ninicio\n    se n = 0 entao\n        retorne 1\n    senao\n        retorne b * pot(b, n - 1)\n    fimse\nfimfuncao\n\nAo executar escreva(pot(3, 4)), quantas chamadas de pot ocorrem (contando a primeira) e qual valor é escrito?",
+  "alternativas": [
+   "5 chamadas e 81",
+   "4 chamadas e 64",
+   "5 chamadas e 12",
+   "5 chamadas e 64",
+   "4 chamadas e 81"
+  ],
+  "correta": 0,
+  "comentario": "Certa: 5 chamadas e 81. As chamadas são pot(3,4), pot(3,3), pot(3,2), pot(3,1) e pot(3,0), que é o caso base; o resultado é 3·3·3·3·1 = 81. As outras: 4 chamadas esquece a chamada do caso base com n = 0; 12 é 3·4, como se fosse multiplicação; 64 é 4³, invertendo base e expoente."
+ },
+ {
+  "id": "A041",
+  "capitulo": "05-complexidade-de-algoritmos",
+  "enunciado": "Uma rotina do Ciasc executa f(n) = 3n² + 5n + 2 operações para uma entrada de tamanho n. Sobre a ordem de crescimento de f(n), assinale a correta.",
+  "alternativas": [
+   "f(n) é Ω(n³), pois O(n³) também é válido.",
+   "f(n) é Θ(n²) e também é O(n³).",
+   "f(n) é Θ(n³), já que n³ é limite superior de f(n).",
+   "f(n) é O(n), pois as constantes 3, 5 e 2 são descartadas.",
+   "f(n) só é O(n²) para n menor que 10."
+  ],
+  "correta": 1,
+  "comentario": "Certa: para n ≥ 1, 3n² ≤ f(n) ≤ 10n², então f é Θ(n²); como O é só limite superior, f também é O(n³). As outras: descartar constantes não elimina o termo n², então não é O(n); Ω(n³) exigiria f ≥ c·n³ para n grande, o que é falso; Θ(n³) exigiria também piso n³; O vale para todo n a partir de um n₀, não só para n pequeno."
+ },
+ {
+  "id": "A042",
+  "capitulo": "05-complexidade-de-algoritmos",
+  "enunciado": "Considere o trecho em C abaixo.\n\n#include <stdio.h>\nint main(void) {\n    int n = 10, cont = 0;\n    for (int i = 1; i <= n; i++)\n        for (int j = i; j <= n; j++)\n            cont++;\n    printf(\"%d\", cont);\n    return 0;\n}\n\nO valor impresso é",
+  "alternativas": [
+   "100",
+   "10",
+   "50",
+   "45",
+   "55"
+  ],
+  "correta": 4,
+  "comentario": "Certa: 55. Para i = 1 o laço interno roda 10 vezes, para i = 2 roda 9, e assim até 1 vez para i = 10: 10 + 9 + ... + 1 = 10·11/2 = 55. As outras: 100 supõe que o laço interno sempre roda n vezes; 45 seria n(n − 1)/2, que vale se j começar em i + 1; 10 conta só o laço externo; 50 é n²/2, uma aproximação que esquece o termo n/2."
+ },
+ {
+  "id": "A043",
+  "capitulo": "05-complexidade-de-algoritmos",
+  "enunciado": "Observe o trecho em C abaixo.\n\n#include <stdio.h>\nint main(void) {\n    int n = 100, c = 0;\n    while (n > 1) {\n        n = n / 2;\n        c++;\n    }\n    printf(\"%d\", c);\n    return 0;\n}\n\nO valor impresso é",
+  "alternativas": [
+   "6",
+   "50",
+   "5",
+   "7",
+   "10"
+  ],
+  "correta": 0,
+  "comentario": "Certa: 6. Com divisão inteira, n passa por 100, 50, 25, 12, 6, 3 e 1; são 6 divisões até a condição n > 1 falhar. É o comportamento de laço O(log n). As outras: 7 conta também o valor inicial como volta do laço; 50 é n/2, como se o laço fosse linear; 10 é a raiz de 100; 5 esquece a última divisão, de 3 para 1."
+ },
+ {
+  "id": "A044",
+  "capitulo": "05-complexidade-de-algoritmos",
+  "enunciado": "No sistema de folha de uma prefeitura gaúcha, um relatório executa o trecho em C abaixo, em que n é o número de servidores.\n\nfor (int i = 0; i < n; i++)\n    for (int j = n; j > 1; j = j / 2)\n        s++;\n\nA complexidade de tempo do trecho, em função de n, é",
+  "alternativas": [
+   "O(log n)",
+   "O(n)",
+   "O(n log n)",
+   "O(n²)",
+   "O(2ⁿ)"
+  ],
+  "correta": 2,
+  "comentario": "Certa: O(n log n). O laço externo roda n vezes; o interno começa em n e divide j por 2 até chegar a 1, rodando cerca de log₂ n vezes. Pela regra do produto, n · log n. Rodando com contador: n = 16 dá 64 passos e n = 256 dá 2048. As outras: O(n) ignora o laço interno; O(n²) trata o laço interno como linear; O(log n) ignora o laço externo; O(2ⁿ) seria crescimento exponencial, que não ocorre com laços fixos assim."
+ },
+ {
+  "id": "A045",
+  "capitulo": "05-complexidade-de-algoritmos",
+  "enunciado": "Um sistema da Procergs faz busca sequencial em um vetor de 1.000 matrículas distintas. Suponha que a matrícula procurada sempre está no vetor e que todas as posições são igualmente prováveis. O número médio de comparações é",
+  "alternativas": [
+   "500,5",
+   "1",
+   "10",
+   "500",
+   "1.000"
+  ],
+  "correta": 0,
+  "comentario": "Certa: 500,5. Se a chave está na posição i, a busca faz i comparações; a média de 1 a n é (n + 1)/2 = 1001/2 = 500,5. As outras: 1.000 é o pior caso; 1 é o melhor caso; 500 é n/2, que esquece o +1 da média; 10 seria log₂ n, número da busca binária, não da sequencial."
+ },
+ {
+  "id": "A046",
+  "capitulo": "05-complexidade-de-algoritmos",
+  "enunciado": "Um algoritmo de dividir e conquistar usado pela Celepar divide o problema em 4 subproblemas de metade do tamanho e gasta tempo linear para dividir e combinar, ou seja, T(n) = 4T(n/2) + n. Pelo teorema mestre, T(n) é",
+  "alternativas": [
+   "Θ(n log n)",
+   "Θ(n² log n)",
+   "Θ(n)",
+   "Θ(n²)",
+   "Θ(4n)"
+  ],
+  "correta": 3,
+  "comentario": "Certa: Θ(n²). Com a = 4 e b = 2, n elevado a log₂ 4 dá n²; como f(n) = n cresce menos que n², vale o caso 1: Θ(n²). Calculando a recorrência para n = 2^10, 2^15 e 2^20, a razão T(n)/n² ficou estável em 2. As outras: Θ(n log n) é o resultado de 2T(n/2) + n, caso 2; Θ(n) seria o caso 3, que exigiria f crescendo mais que n²; Θ(n² log n) seria o caso 2 com f = n²; Θ(4n) é o mesmo que Θ(n) e ignora a recursão."
+ },
+ {
+  "id": "A047",
+  "capitulo": "05-complexidade-de-algoritmos",
+  "enunciado": "Sobre as classes de complexidade P, NP e NP-completo, analise as afirmações.\n\nI. Todo problema da classe P também pertence à classe NP.\nII. Um problema NP-completo pertence a NP, e todo problema de NP pode ser reduzido a ele em tempo polinomial.\nIII. Já foi demonstrado que P é diferente de NP, por isso os problemas NP-completos não têm algoritmo polinomial.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "III, apenas.",
+   "II e III, apenas.",
+   "I, apenas.",
+   "I, II e III.",
+   "I e II, apenas."
+  ],
+  "correta": 4,
+  "comentario": "Certa: I e II. I está correta: se um problema se resolve em tempo polinomial, sua resposta também se verifica em tempo polinomial. II traz a definição de NP-completo. III está errada: a questão P = NP continua em aberto; não se provou nem a igualdade nem a diferença. As outras: \"I, apenas\" descarta a II, que é a definição correta; \"III, apenas\", \"II e III\" e \"I, II e III\" incluem a III, que é falsa."
+ },
+ {
+  "id": "A048",
+  "capitulo": "05-complexidade-de-algoritmos",
+  "enunciado": "Para valores grandes de n, assinale a sequência de funções em ordem crescente de taxa de crescimento.",
+  "alternativas": [
+   "log n, n, √n, n log n, n², n!, 2ⁿ",
+   "log n, √n, n, n², n log n, 2ⁿ, n!",
+   "1, log n, n log n, n, n², n!, 2ⁿ",
+   "log n, √n, n, n log n, n², 2ⁿ, n!",
+   "1, n, log n, n log n, n², 2ⁿ, n!"
+  ],
+  "correta": 3,
+  "comentario": "Certa: log n < √n < n < n log n < n² < 2ⁿ < n!. As outras: na sequência com n antes de √n, a raiz cresce menos que n e deveria vir antes, e n! aparece antes de 2ⁿ, quando o fatorial cresce mais; na que põe n antes de log n, o logaritmo cresce menos que n; na que põe n² antes de n log n, n log n cresce menos que n²; na que põe n log n antes de n e n! antes de 2ⁿ, as duas trocas estão erradas."
+ },
+ {
+  "id": "A049",
+  "capitulo": "05-complexidade-de-algoritmos",
+  "enunciado": "Sobre complexidade de espaço, assinale a afirmação correta.",
+  "alternativas": [
+   "Complexidade de espaço conta só as variáveis globais do programa.",
+   "O fatorial recursivo usa espaço O(n) por causa da pilha de chamadas, e a versão com laço usa O(1).",
+   "Inverter um vetor trocando os elementos das pontas exige espaço extra O(n).",
+   "Algoritmo recursivo não gasta memória além das variáveis declaradas no código.",
+   "O mergesort na versão usual ordena no próprio vetor com espaço extra O(1)."
+  ],
+  "correta": 1,
+  "comentario": "Certa: cada chamada recursiva empilha um registro de ativação; fat(n) chega a n registros ao mesmo tempo, então usa espaço O(n), enquanto o laço usa só algumas variáveis, O(1). As outras: trocar as pontas usa só uma variável auxiliar, O(1); espaço conta toda memória extra que o algoritmo usa, não só globais; a recursão gasta a pilha de execução, que é memória além das variáveis visíveis; o mergesort usual usa vetor auxiliar, espaço O(n)."
+ },
+ {
+  "id": "A050",
+  "capitulo": "05-complexidade-de-algoritmos",
+  "enunciado": "Considere o trecho em Java 17 abaixo.\n\nint c = 0;\nfor (int i = 0; i < 4; i++)\n    for (int j = 0; j < i; j++)\n        c += 2;\nSystem.out.println(c);\n\nO valor impresso é",
+  "alternativas": [
+   "6",
+   "16",
+   "12",
+   "20",
+   "32"
+  ],
+  "correta": 2,
+  "comentario": "Certa: 12. Para i = 0, 1, 2 e 3 o laço interno roda 0, 1, 2 e 3 vezes: 6 voltas, cada uma somando 2, então c = 12. As outras: 32 supõe 4 · 4 voltas somando 2; 16 supõe 4 · 4 voltas somando 1, ou 8 voltas; 6 conta as voltas e esquece que cada uma soma 2; 20 seria o resultado com i indo até 4 (0 + 1 + 2 + 3 + 4 = 10 voltas)."
+ },
+ {
+  "id": "A051",
+  "capitulo": "06-busca-e-ordenacao",
+  "enunciado": "O cadastro de contribuintes de um município do Paraná tem 2.000 registros em um vetor ordenado pelo CPF. Usando busca binária, o número máximo de comparações da chave com o elemento do meio, numa busca, é",
+  "alternativas": [
+   "10",
+   "2.000",
+   "20",
+   "11",
+   "1.000"
+  ],
+  "correta": 3,
+  "comentario": "Certa: 11. O pior caso da busca binária é ⌊log₂ n⌋ + 1 comparações; log₂ 2000 ≈ 10,97, piso 10, mais 1 = 11. Conferido rodando a busca para todas as chaves possíveis. As outras: 1.000 é o caso médio aproximado da busca sequencial; 2.000 é o pior caso da sequencial; 10 esquece o +1 da última comparação; 20 seria o valor para cerca de um milhão de registros."
+ },
+ {
+  "id": "A052",
+  "capitulo": "06-busca-e-ordenacao",
+  "enunciado": "Em pseudocódigo, um vetor v[1..8] contém 4, 9, 13, 18, 25, 31, 40, 47. A busca binária usa ini <- 1, fim <- 8 e, a cada passo, meio <- (ini + fim) div 2; se v[meio] < x, faz ini <- meio + 1; se v[meio] > x, faz fim <- meio - 1. Ao procurar x = 31, os valores de meio examinados, em ordem, são",
+  "alternativas": [
+   "6",
+   "5 e 6",
+   "4, 5 e 6",
+   "4, 6 e 7",
+   "4 e 6"
+  ],
+  "correta": 4,
+  "comentario": "Certa: 4 e 6. Primeiro meio = (1 + 8) div 2 = 4, v[4] = 18 < 31, então ini = 5. Depois meio = (5 + 8) div 2 = 6, v[6] = 31: achou. As outras: \"4, 6 e 7\" continua depois de achar; \"5 e 6\" arredonda (1 + 8)/2 para cima, mas div trunca; \"4, 5 e 6\" avança uma posição por vez, como na busca sequencial; \"6\" supõe que o primeiro meio já cai na chave."
+ },
+ {
+  "id": "A053",
+  "capitulo": "06-busca-e-ordenacao",
+  "enunciado": "O programa em C abaixo ordena com o método da bolha usando uma flag.\n\n#include <stdio.h>\nint main(void) {\n    int v[6] = {10, 20, 30, 40, 50, 60};\n    int n = 6, comp = 0, trocou = 1;\n    for (int p = 0; p < n - 1 && trocou; p++) {\n        trocou = 0;\n        for (int j = 0; j < n - 1 - p; j++) {\n            comp++;\n            if (v[j] > v[j + 1]) {\n                int t = v[j];\n                v[j] = v[j + 1];\n                v[j + 1] = t;\n                trocou = 1;\n            }\n        }\n    }\n    printf(\"%d\", comp);\n    return 0;\n}\n\nO valor impresso é",
+  "alternativas": [
+   "5",
+   "15",
+   "0",
+   "25",
+   "6"
+  ],
+  "correta": 0,
+  "comentario": "Certa: 5. O vetor já está ordenado: a primeira passada faz n − 1 = 5 comparações, nenhuma troca, e a flag encerra o laço externo. É o melhor caso da bolha com flag, O(n). As outras: 15 é n(n − 1)/2, o total sem a flag; 6 conta uma comparação a mais, como se j fosse até n − 1; 0 supõe que a flag impede até a primeira passada; 25 seria (n − 1)², passadas completas sem encurtar."
+ },
+ {
+  "id": "A054",
+  "capitulo": "06-busca-e-ordenacao",
+  "enunciado": "Uma equipe do TRE-RS precisa ordenar eleitores por zona eleitoral mantendo, dentro de cada zona, a ordem alfabética já existente. Considerando as implementações usuais, dos algoritmos I (inserção), II (seleção), III (mergesort) e IV (heapsort), são estáveis",
+  "alternativas": [
+   "I, II e III, apenas.",
+   "II e IV, apenas.",
+   "III e IV, apenas.",
+   "I e III, apenas.",
+   "I e II, apenas."
+  ],
+  "correta": 3,
+  "comentario": "Certa: I e III. A inserção só desloca elementos maiores, então um elemento nunca passa por cima de outro igual; o mergesort é estável quando, no empate, pega primeiro o da metade esquerda. As outras: incluir a seleção (II) está errado, pois a troca do menor com a posição i pode inverter elementos iguais; incluir o heapsort (IV) está errado, pois a retirada do heap pode trocar a ordem de chaves iguais; por isso nenhuma combinação com II ou IV serve."
+ },
+ {
+  "id": "A055",
+  "capitulo": "06-busca-e-ordenacao",
+  "enunciado": "Um quicksort que sempre escolhe o último elemento como pivô é aplicado a um vetor de n elementos já ordenado em ordem crescente. Nesse caso, o número de comparações é",
+  "alternativas": [
+   "O(n), porque o vetor já está ordenado e nada é trocado.",
+   "O(n²), porque cada partição separa só o pivô e deixa n − 1 elementos de um lado.",
+   "O(n log n), porque a partição divide o vetor ao meio.",
+   "O(n log n) no pior caso, como no mergesort.",
+   "O(log n), porque cada chamada descarta metade do vetor."
+  ],
+  "correta": 1,
+  "comentario": "Certa: com vetor ordenado e pivô no último, o pivô é sempre o maior; a partição deixa um lado vazio e outro com n − 1 elementos, e o total de comparações é (n − 1) + (n − 2) + ... + 1 = n(n − 1)/2, O(n²). Rodando com n = 1000, foram 499.500 comparações. As outras: a divisão ao meio só ocorre com pivô bom, que não é o caso; o quicksort não detecta vetor ordenado e compara do mesmo jeito; O(log n) descreve a busca binária; o pior caso do quicksort é O(n²), diferente do mergesort."
+ },
+ {
+  "id": "A056",
+  "capitulo": "06-busca-e-ordenacao",
+  "enunciado": "Considere o programa em C abaixo.\n\n#include <stdio.h>\nint main(void) {\n    int v[5] = {7, 4, 9, 2, 5};\n    for (int i = 0; i < 2; i++) {\n        int m = i;\n        for (int j = i + 1; j < 5; j++)\n            if (v[j] < v[m])\n                m = j;\n        int t = v[i];\n        v[i] = v[m];\n        v[m] = t;\n    }\n    for (int k = 0; k < 5; k++)\n        printf(\"%d \", v[k]);\n    return 0;\n}\n\nOs números impressos, em ordem, são",
+  "alternativas": [
+   "2 4 5 7 9",
+   "4 7 9 2 5",
+   "4 2 5 7 9",
+   "2 4 7 9 5",
+   "2 4 9 7 5"
+  ],
+  "correta": 4,
+  "comentario": "Certa: 2 4 9 7 5. São duas passadas da seleção. Na primeira, o menor é 2 (posição 3), que troca com o 7: 2 4 9 7 5. Na segunda, o menor do trecho 4 9 7 5 é o próprio 4, que fica no lugar. As outras: \"4 2 5 7 9\" é o resultado de duas passadas da bolha; \"4 7 9 2 5\" é o de dois passos da inserção; \"2 4 5 7 9\" é o vetor totalmente ordenado, que exigiria mais passadas; \"2 4 7 9 5\" desloca os elementos como na inserção em vez de trocar."
+ },
+ {
+  "id": "A057",
+  "capitulo": "06-busca-e-ordenacao",
+  "enunciado": "Sobre o mergesort na sua versão usual (recursiva, com intercalação em vetor auxiliar), assinale a afirmação correta.",
+  "alternativas": [
+   "Faz O(n) comparações quando o vetor já está ordenado.",
+   "É in-place, pois não usa memória extra além de variáveis simples.",
+   "Tem tempo Θ(n log n) em todos os casos e usa espaço extra O(n).",
+   "Não é estável, porque a intercalação embaralha elementos iguais.",
+   "Tem pior caso O(n²) quando o vetor já está ordenado."
+  ],
+  "correta": 2,
+  "comentario": "Certa: o mergesort sempre divide ao meio e intercala, o que dá T(n) = 2T(n/2) + n = Θ(n log n) em qualquer entrada, e a intercalação usa um vetor auxiliar de tamanho n. As outras: O(n²) com vetor ordenado é o pior caso do quicksort com pivô ruim; o vetor auxiliar faz com que não seja in-place; ele é estável quando, no empate, pega o elemento da metade esquerda; a versão usual não detecta vetor ordenado e mantém n log n."
+ },
+ {
+  "id": "A058",
+  "capitulo": "06-busca-e-ordenacao",
+  "enunciado": "A Procergs precisa ordenar 5 milhões de registros pela idade do cidadão, um inteiro de 0 a 120. Sobre o uso do counting sort (ordenação por contagem) nesse caso, assinale a correta.",
+  "alternativas": [
+   "Ele exige que os registros estejam quase ordenados para ter custo linear.",
+   "Ele não compara elementos e roda em O(n + k), sendo k o maior valor da chave; é vantajoso porque k é pequeno perto de n.",
+   "Ele só funciona com chaves de ponto flutuante entre 0 e 1.",
+   "Ele é uma ordenação por comparação e, por isso, não pode ser melhor que O(n log n).",
+   "Ele roda em O(k²), o que o torna inviável para 5 milhões de registros."
+  ],
+  "correta": 1,
+  "comentario": "Certa: o counting sort conta quantas vezes cada valor de 0 a k aparece e usa essas contagens como posições, sem comparar elementos; o custo é O(n + k), e aqui k = 120 é muito menor que n. As outras: o limite Ω(n log n) vale só para ordenação por comparação, que não é o caso; o custo não depende de o vetor estar quase ordenado; o custo é linear em n e k, não O(k²); a contagem usa chaves inteiras como índices do vetor de contagem, e aqui a idade é inteira."
+ },
+ {
+  "id": "A059",
+  "capitulo": "06-busca-e-ordenacao",
+  "enunciado": "Considere o programa em C abaixo, que implementa a ordenação por inserção e conta os deslocamentos.\n\n#include <stdio.h>\nint main(void) {\n    int v[4] = {5, 1, 4, 2};\n    int desl = 0;\n    for (int i = 1; i < 4; i++) {\n        int x = v[i];\n        int j = i - 1;\n        while (j >= 0 && v[j] > x) {\n            v[j + 1] = v[j];\n            j--;\n            desl++;\n        }\n        v[j + 1] = x;\n    }\n    for (int k = 0; k < 4; k++)\n        printf(\"%d \", v[k]);\n    printf(\"%d\", desl);\n    return 0;\n}\n\nA saída do programa é",
+  "alternativas": [
+   "1 2 4 5 6",
+   "5 4 2 1 4",
+   "1 2 4 5 4",
+   "1 2 4 5 3",
+   "1 2 4 5 2"
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"1 2 4 5 4\". Inserir o 1 desloca o 5 (1 deslocamento); inserir o 4 desloca o 5 (mais 1); inserir o 2 desloca 5 e 4 (mais 2). Total 4, igual ao número de pares fora de ordem: (5,1), (5,4), (5,2) e (4,2). As outras: 6 é n(n − 1)/2, o pior caso de 4 elementos; 3 esquece um dos deslocamentos ao inserir o 2; \"5 4 2 1 4\" é a ordem decrescente, mas o teste v[j] > x ordena em ordem crescente; 2 conta só os deslocamentos da última inserção."
+ },
+ {
+  "id": "A060",
+  "capitulo": "06-busca-e-ordenacao",
+  "enunciado": "Sobre as rotinas de ordenação das bibliotecas padrão de Python 3, Java 17 e C, assinale a afirmação correta.",
+  "alternativas": [
+   "Em Java, Arrays.sort de int[] usa o Dual-Pivot Quicksort; para vetor de objetos, a ordenação é garantidamente estável.",
+   "O qsort do C é obrigado pela norma a usar o quicksort e a ser estável.",
+   "Em Java, Arrays.sort de vetor de objetos usa o heapsort, que não é estável.",
+   "Em Python, sorted() usa o quicksort com pivô aleatório.",
+   "Em Python, list.sort() não é estável, por isso se recomenda sorted() quando há chaves iguais."
+  ],
+  "correta": 0,
+  "comentario": "Certa: a documentação do Java 17 informa o Dual-Pivot Quicksort para int[] e garante estabilidade no sort de objetos, implementado como um mergesort adaptativo derivado do Timsort. As outras: a norma do C não exige que o qsort seja quicksort nem garante estabilidade ou complexidade; em Python, list.sort() e sorted() são garantidamente estáveis; o Java não usa heapsort para objetos e garante estabilidade; o Python usa o Timsort, não o quicksort."
+ },
+ {
+  "id": "A061",
+  "capitulo": "07-listas-pilhas-e-filas",
+  "enunciado": "Um editor de documentos da Procergs deve permitir que o usuário desfaça as alterações uma a uma, sempre começando pela mais recente e voltando até a mais antiga. A estrutura de dados mais adequada para guardar o histórico de alterações e a política de acesso que ela segue são, respectivamente,",
+  "alternativas": [
+   "fila de prioridade, ordenada pelo horário da alteração",
+   "árvore binária de busca, ordenada pelo nome da alteração",
+   "fila, com política FIFO",
+   "pilha, com política FIFO",
+   "pilha, com política LIFO"
+  ],
+  "correta": 4,
+  "comentario": "Certa: a última alteração feita é a primeira desfeita; isso é LIFO (último a entrar, primeiro a sair), a política da pilha. As outras: a fila é FIFO e desfaria primeiro a alteração mais antiga; pilha com FIFO mistura a estrutura com a política da fila; fila de prioridade resolveria com custo O(log n) por operação algo que a pilha faz em O(1), sem ganho; árvore de busca ordenada pelo nome não respeita a ordem cronológica das alterações."
+ },
+ {
+  "id": "A062",
+  "capitulo": "07-listas-pilhas-e-filas",
+  "enunciado": "Considere o trecho em C a seguir, que usa um vetor como pilha (t indica a primeira posição livre).\n\nint p[10], t = 0;\np[t++] = 4; p[t++] = 7; p[t++] = 1;\nint a = p[--t];\np[t++] = 9;\nint b = p[--t];\nint c = p[--t];\nprintf(\"%d %d %d %d\", a, b, c, t);\n\nO que é impresso?",
+  "alternativas": [
+   "1 9 7 1",
+   "4 9 7 1",
+   "1 7 9 1",
+   "1 9 4 1",
+   "1 9 7 2"
+  ],
+  "correta": 0,
+  "comentario": "Certa: empilham-se 4, 7 e 1 (t = 3); a recebe o topo, 1 (t = 2); 9 é empilhado na posição 2 (t = 3); b recebe 9 (t = 2); c recebe 7 (t = 1). Saída: 1 9 7 1. As outras: \"4 9 7 1\" trata o vetor como fila e tira o primeiro inserido; \"1 9 4 1\" pula o 7, como se o 9 tivesse sobrescrito outra posição; \"1 7 9 1\" inverte a ordem de b e c, ignorando que o 9 está no topo; \"1 9 7 2\" esquece que cada --t diminui t antes de ler, deixando t uma unidade acima do real."
+ },
+ {
+  "id": "A063",
+  "capitulo": "07-listas-pilhas-e-filas",
+  "enunciado": "Na avaliação de expressões em notação pós-fixa com uma pilha, considere a expressão a seguir, com números inteiros e divisão inteira:\n\n6 2 3 + * 8 4 / -\n\nO valor da expressão é",
+  "alternativas": [
+   "-28",
+   "13",
+   "28",
+   "30",
+   "-30"
+  ],
+  "correta": 2,
+  "comentario": "Certa: 2 3 + dá 5; 6 5 * dá 30; 8 4 / dá 2; 30 2 - dá 28. Em cada operador, o primeiro valor desempilhado é o operando da direita. As outras: -28 surge ao inverter os operandos só da subtração (2 - 30); 30 surge ao inverter só a divisão (4 / 8 = 0 na divisão inteira, e 30 - 0); 13 é o resultado de ler a expressão como infixa da esquerda para a direita, 6 * 2 + 3 - 8 / 4; -30 surge ao inverter os operandos da divisão e da subtração (0 - 30)."
+ },
+ {
+  "id": "A064",
+  "capitulo": "07-listas-pilhas-e-filas",
+  "enunciado": "Um analista do TRE-RS implementou uma fila circular em C com vetor de 4 posições, em que fim indica a primeira posição livre e não há teste de fila cheia:\n\n#define N 4\nint f[N], ini = 0, fim = 0;\nvoid enf(int v) { f[fim] = v; fim = (fim + 1) % N; }\nint des(void) { int v = f[ini]; ini = (ini + 1) % N; return v; }\n\nNo main, executa-se:\n\nenf(5); enf(6); enf(7);\ndes(); des();\nenf(8); enf(9);\nprintf(\"%d %d %d\", ini, fim, f[0]);\n\nO que é impresso?",
+  "alternativas": [
+   "2 1 9",
+   "2 0 8",
+   "0 1 9",
+   "2 5 9",
+   "2 1 5"
+  ],
+  "correta": 0,
+  "comentario": "Certa: após enfileirar 5, 6 e 7, fim = 3; os dois des() levam ini a 2; enf(8) grava na posição 3 e fim vira (3 + 1) % 4 = 0; enf(9) grava na posição 0, sobrescrevendo o 5 que já tinha saído, e fim vira 1. Saída: 2 1 9. As outras: \"2 5 9\" esquece o % N só no valor final de fim, que seria 5 (o total de inserções); \"2 1 5\" supõe que a posição 0 ainda guarda o 5, mas o 9 foi gravado lá; \"0 1 9\" esquece que des() avança ini; \"2 0 8\" para antes do último enf(9)."
+ },
+ {
+  "id": "A065",
+  "capitulo": "07-listas-pilhas-e-filas",
+  "enunciado": "Considere o trecho em C:\n\nint x = 3, y = 8;\nint *p = &x, *q = &y;\n*p = *q + 1;\np = q;\n*p = *p * 2;\nprintf(\"%d %d\", x, y);\n\nO que é impresso?",
+  "alternativas": [
+   "18 8",
+   "9 16",
+   "18 16",
+   "3 16",
+   "9 8"
+  ],
+  "correta": 1,
+  "comentario": "Certa: *p = *q + 1 grava 9 em x (p aponta para x); p = q faz p apontar para y; *p = *p * 2 dobra y, que vira 16. Saída: 9 16. As outras: \"18 8\" supõe que p continuou apontando para x depois de p = q; \"9 8\" ignora a última linha, que altera y por meio de p; \"3 16\" ignora que a primeira atribuição por *p mudou x; \"18 16\" aplica a duplicação às duas variáveis, mas p só aponta para uma de cada vez."
+ },
+ {
+  "id": "A066",
+  "capitulo": "07-listas-pilhas-e-filas",
+  "enunciado": "Sobre listas sequenciais (vetores) e listas encadeadas, analise as afirmações.\n\nI. Em uma lista simplesmente encadeada, inserir um novo nó no início custa O(1), qualquer que seja o tamanho da lista.\nII. Em um vetor com n elementos nas posições iniciais, inserir um elemento na primeira posição mantendo a ordem dos demais exige deslocar os n elementos.\nIII. Em uma lista simplesmente encadeada ordenada, a busca binária encontra um elemento em O(log n), assim como em um vetor ordenado.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I, II e III",
+   "I, apenas",
+   "I e II, apenas",
+   "II e III, apenas",
+   "I e III, apenas"
+  ],
+  "correta": 2,
+  "comentario": "Certa: I e II são verdadeiras. I: basta criar o nó, apontá-lo para o antigo primeiro e atualizar o ponteiro de início. II: cada um dos n elementos sobe uma posição para abrir espaço, custo O(n). III é falsa: a busca binária precisa chegar ao meio em O(1), e na lista encadeada chegar ao meio exige andar nó a nó, O(n). As outras: \"I, apenas\" descarta II, que é verdadeira; \"II e III, apenas\" e \"I e III, apenas\" incluem III; \"I, II e III\" também inclui III."
+ },
+ {
+  "id": "A067",
+  "capitulo": "07-listas-pilhas-e-filas",
+  "enunciado": "Na Celepar, um validador usa uma pilha para conferir se parênteses e colchetes estão balanceados: cada símbolo de abertura é empilhado e cada símbolo de fechamento desempilha o topo e confere se ele forma par com o símbolo lido. Ao processar a expressão [(a+b]*c), da esquerda para a direita, o validador",
+  "alternativas": [
+   "detecta o erro ao ler (, porque não pode haver parêntese dentro de colchete",
+   "detecta o erro ao ler ), porque a pilha está vazia nesse momento",
+   "detecta o erro só no fim, porque a pilha termina com um símbolo sobrando",
+   "aceita a expressão, porque há dois símbolos de abertura e dois de fechamento",
+   "detecta o erro ao ler ], porque o topo da pilha é ("
+  ],
+  "correta": 4,
+  "comentario": "Certa: lidos [ e (, a pilha tem ( no topo; ao ler ], o validador desempilha ( e vê que não forma par com ], e rejeita ali mesmo. As outras: contar quantidades iguais não basta, a ordem de fechamento tem de ser a inversa da abertura; a pilha não termina com sobra, o erro aparece antes do fim; parêntese dentro de colchete é permitido, o problema é fechar o colchete antes do parêntese; o validador para na leitura de ], antes de chegar ao ) final."
+ },
+ {
+  "id": "A068",
+  "capitulo": "07-listas-pilhas-e-filas",
+  "enunciado": "Considere o trecho em Java, em que push e pop operam no início do deque e offer insere no fim:\n\nDeque<String> d = new ArrayDeque<>();\nd.offer(\"A\"); d.push(\"B\"); d.offer(\"C\"); d.push(\"D\");\nSystem.out.println(d.poll() + d.pollLast() + d.pop() + d.peek());\n\nO que é impresso?",
+  "alternativas": [
+   "DCAB",
+   "ABCD",
+   "DBAC",
+   "DCBA",
+   "ACBD"
+  ],
+  "correta": 3,
+  "comentario": "Certa: após as inserções, o deque fica D, B, A, C (do início para o fim). poll tira D do início; pollLast tira C do fim; pop tira B do início; peek mostra A sem remover. Saída: DCBA. As outras: \"ABCD\" ignora que push insere no início; \"DBAC\" é só o conteúdo do deque, lido do início ao fim, não o resultado das remoções; \"DCAB\" troca pop e peek de lugar; \"ACBD\" trata todas as operações como uma fila simples."
+ },
+ {
+  "id": "A069",
+  "capitulo": "07-listas-pilhas-e-filas",
+  "enunciado": "No Badesul, os pedidos de suporte devem ser atendidos pela gravidade, e não pela ordem de chegada: a cada atendimento, sai o pedido mais grave entre os pendentes. A estrutura de dados indicada, e a implementação eficiente usual dela, são",
+  "alternativas": [
+   "deque, implementado com lista duplamente encadeada",
+   "fila de prioridade, implementada com heap, com inserção e remoção em O(log n)",
+   "pilha, implementada com vetor e índice do topo",
+   "lista simplesmente encadeada, com inserção sempre no início",
+   "fila circular, implementada com vetor e índices de início e fim"
+  ],
+  "correta": 1,
+  "comentario": "Certa: fila de prioridade é o tipo abstrato em que sai o item de maior prioridade; com heap, inserir e remover o mais prioritário custam O(log n). As outras: fila circular segue a ordem de chegada (FIFO); deque permite entrar e sair pelas duas pontas, mas não escolhe pela gravidade; pilha devolveria o pedido mais recente; lista com inserção no início também não ordena por gravidade e exigiria percorrer tudo para achar o mais grave."
+ },
+ {
+  "id": "A070",
+  "capitulo": "07-listas-pilhas-e-filas",
+  "enunciado": "Em C, um programador escreveu esta função para liberar uma lista simplesmente encadeada:\n\nvoid libera(No *lista) {\n    No *p = lista;\n    while (p != NULL) {\n        free(p);\n        p = p->prox;\n    }\n}\n\nSobre essa função, é correto afirmar que",
+  "alternativas": [
+   "está correta, pois free não altera o conteúdo do nó e p->prox continua válido",
+   "entra em laço infinito, porque free atribui NULL a p",
+   "deveria chamar malloc em vez de free, para reaproveitar os nós",
+   "lê p->prox depois de liberar p, o que é comportamento indefinido; o próximo deve ser guardado antes do free",
+   "provoca vazamento de memória, porque o último nó da lista nunca é liberado"
+  ],
+  "correta": 3,
+  "comentario": "Certa: depois de free(p), o bloco foi devolvido e acessá-lo é comportamento indefinido; o certo é guardar p->prox numa variável auxiliar e só então chamar free. Ao rodar, o valgrind acusou leitura inválida e o gcc avisou uso após free. As outras: o padrão não garante que o conteúdo do bloco continue legível depois do free; o laço tenta liberar todos os nós, inclusive o último, o problema não é vazamento; free não altera a variável p, ela continua com o endereço antigo; malloc reserva memória nova e não serve para liberar a lista."
+ },
+ {
+  "id": "A071",
+  "capitulo": "08-arvores",
+  "enunciado": "Em um sistema da Prefeitura de Pelotas, as chaves 40, 25, 60, 10, 30, 50, 70 e 35 são inseridas, nessa ordem, em uma árvore binária de busca inicialmente vazia, sem balanceamento. O percurso em pré-ordem da árvore resultante é",
+  "alternativas": [
+   "40 25 10 30 60 50 70 35",
+   "40 25 60 10 30 50 70 35",
+   "10 25 30 35 40 50 60 70",
+   "10 35 30 25 50 70 60 40",
+   "40 25 10 30 35 60 50 70"
+  ],
+  "correta": 4,
+  "comentario": "Certa: a árvore tem raiz 40; à esquerda, 25 com filhos 10 e 30, e o 35 como filho direito do 30; à direita, 60 com filhos 50 e 70. Pré-ordem visita raiz, esquerda, direita: 40 25 10 30 35 60 50 70. As outras: \"10 25 30 35 40 50 60 70\" é o percurso em ordem, crescente; \"10 35 30 25 50 70 60 40\" é a pós-ordem, que termina na raiz; \"40 25 60 10 30 50 70 35\" é o percurso em nível; \"40 25 10 30 60 50 70 35\" coloca o 35 no fim, como se ele estivesse num nível abaixo da subárvore direita, mas na pré-ordem ele vem logo depois do 30."
+ },
+ {
+  "id": "A072",
+  "capitulo": "08-arvores",
+  "enunciado": "Considere a árvore binária de busca formada pela inserção de 40, 25, 60, 10, 30, 50, 70 e 35, nessa ordem, e a função em C a seguir, chamada com a raiz:\n\nvoid f(No *r) {\n    if (r == NULL) return;\n    f(r->dir);\n    printf(\"%d \", r->chave);\n    f(r->esq);\n}\n\nO que é impresso?",
+  "alternativas": [
+   "40 60 70 50 25 30 35 10",
+   "40 25 10 30 35 60 50 70",
+   "70 50 60 35 30 10 25 40",
+   "70 60 50 40 35 30 25 10",
+   "10 25 30 35 40 50 60 70"
+  ],
+  "correta": 3,
+  "comentario": "Certa: a função é um percurso em ordem espelhado (direita, raiz, esquerda); numa árvore de busca isso lista as chaves em ordem decrescente: 70 60 50 40 35 30 25 10. As outras: \"10 25 30 35 40 50 60 70\" é o em ordem comum, que começa pela esquerda; \"40 60 70 50 25 30 35 10\" é uma pré-ordem espelhada, que imprime a raiz antes; \"70 50 60 35 30 10 25 40\" é uma pós-ordem espelhada, com a raiz no fim; \"40 25 10 30 35 60 50 70\" é a pré-ordem comum."
+ },
+ {
+  "id": "A073",
+  "capitulo": "08-arvores",
+  "enunciado": "Considere árvores binárias em que a raiz está no nível 0 e a altura é contada em arestas, do nó raiz até a folha mais profunda. Uma árvore binária de altura 4 pode ter, no máximo,",
+  "alternativas": [
+   "31 nós, dos quais 15 são folhas",
+   "32 nós, dos quais 16 são folhas",
+   "31 nós, dos quais 16 são folhas",
+   "15 nós, dos quais 8 são folhas",
+   "16 nós, dos quais 8 são folhas"
+  ],
+  "correta": 2,
+  "comentario": "Certa: o máximo ocorre na árvore cheia; os níveis 0 a 4 têm 1, 2, 4, 8 e 16 nós, total 2^5 − 1 = 31; as folhas são as 16 do último nível. As outras: 16 nós e 8 folhas é o máximo do nível 4 sozinho e do nível 3; 32 nós soma uma unidade a mais (2^5 sem o −1); 15 nós e 8 folhas é a árvore cheia de altura 3; 31 nós com 15 folhas confunde folhas com nós internos, que são 15."
+ },
+ {
+  "id": "A074",
+  "capitulo": "08-arvores",
+  "enunciado": "Na árvore binária de busca formada pela inserção de 40, 25, 60, 10, 30, 50, 70 e 35, nessa ordem, remove-se a raiz 40. Na remoção de nó com dois filhos, o algoritmo usado copia para o nó a chave do sucessor (a menor chave da subárvore direita) e remove o sucessor da posição antiga. O percurso em pré-ordem após a remoção é",
+  "alternativas": [
+   "50 25 10 30 35 60 70",
+   "60 25 10 30 35 50 70",
+   "50 25 10 30 35 70 60",
+   "25 10 30 35 60 50 70",
+   "35 25 10 30 60 50 70"
+  ],
+  "correta": 0,
+  "comentario": "Certa: o sucessor de 40 é 50 (desce para o 60 e depois tudo à esquerda); 50 vai para a raiz e sai de baixo do 60, que fica só com o 70. Pré-ordem: 50 25 10 30 35 60 70. As outras: \"35 25 10 30 60 50 70\" usa o antecessor (maior da esquerda), que não é o algoritmo descrito; \"60 25 10 30 35 50 70\" sobe o filho direito inteiro, o que não é o sucessor; \"25 10 30 35 60 50 70\" sobe o filho esquerdo como se o nó tivesse um filho só; \"50 25 10 30 35 70 60\" põe o 70 antes do 60, como se o 70 tivesse virado pai do 60."
+ },
+ {
+  "id": "A075",
+  "capitulo": "08-arvores",
+  "enunciado": "Em uma árvore AVL inicialmente vazia, inserem-se as chaves 20, 10, 30, 25 e 28, nessa ordem, com o rebalanceamento usual. Ao inserir o 28, ocorre desequilíbrio. A operação de rebalanceamento e a pré-ordem final da árvore são",
+  "alternativas": [
+   "nenhuma rotação, pois a raiz continua com fator 0; pré-ordem 20 10 30 25 28",
+   "rotação dupla esquerda-direita no nó 30; pré-ordem 20 10 28 25 30",
+   "rotação simples à direita no nó 30; pré-ordem 20 10 25 30 28",
+   "rotação simples à esquerda no nó 20; pré-ordem 30 20 10 25 28",
+   "rotação dupla direita-esquerda no nó 20; pré-ordem 25 20 10 30 28"
+  ],
+  "correta": 1,
+  "comentario": "Certa: o 28 entra como filho direito do 25, que é filho esquerdo do 30. O 30 fica com fator +2 (esquerda mais alta) e o filho 25 com −1: sinais trocados, caso LR. Gira à esquerda no 25 e à direita no 30; o 28 sobe com filhos 25 e 30. Pré-ordem: 20 10 28 25 30 (conferido rodando uma AVL). As outras: a rotação simples à direita no 30 serve para o caso LL; aqui ela deixaria o 25 com fator −2; a rotação no 20 não é a escolhida, porque a AVL corrige o nó desequilibrado mais próximo do 28, que é o 30; corrigido o 30, o 20 volta a ter fator −1; a dupla direita-esquerda é para o caso RL; dizer que não há rotação ignora o fator +2 no nó 30."
+ },
+ {
+  "id": "A076",
+  "capitulo": "08-arvores",
+  "enunciado": "Um max-heap está guardado em um vetor indexado a partir de 1:\n\nposição: 1  2  3  4  5  6  7\nvalor:   95 80 90 40 75 60 85\n\nOs filhos do elemento da posição 3 e o pai do elemento da posição 5 são, respectivamente,",
+  "alternativas": [
+   "60 e 85; e 80",
+   "40 e 75; e 95",
+   "75 e 60; e 80",
+   "40 e 75; e 80",
+   "60 e 85; e 95"
+  ],
+  "correta": 0,
+  "comentario": "Certa: com índice a partir de 1, os filhos de i ficam em 2i e 2i + 1; para i = 3, posições 6 e 7, valores 60 e 85. O pai de i fica em i div 2; para i = 5, posição 2, valor 80. As outras: 40 e 75 são os filhos da posição 2, não da 3; 75 e 60 estão nas posições 5 e 6, e não em 2i e 2i + 1 para i = 3; 95 é a raiz, pai das posições 2 e 3, não da 5; a última mistura os filhos da posição 2 com o pai certo."
+ },
+ {
+  "id": "A077",
+  "capitulo": "08-arvores",
+  "enunciado": "Sobre árvores de busca, analise as afirmações.\n\nI. Em uma árvore binária de busca sem balanceamento, se as chaves forem inseridas já em ordem crescente, a busca passa a custar O(n) no pior caso.\nII. Em uma árvore AVL, o fator de balanceamento de todo nó é −1, 0 ou +1, e a busca custa O(log n) mesmo no pior caso.\nIII. A árvore B é usada em índices de bancos de dados porque cada nó guarda no máximo duas chaves, o que reduz os acessos ao disco.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I, apenas",
+   "I e II, apenas",
+   "II e III, apenas",
+   "II, apenas",
+   "I e III, apenas"
+  ],
+  "correta": 1,
+  "comentario": "Certa: I e II são verdadeiras. I: inserir em ordem crescente gera uma árvore que é uma lista à direita, com altura n − 1. II: é a definição da AVL, e a altura limitada a O(log n) garante a busca logarítmica. III é falsa: a árvore B reduz acessos ao disco justamente por guardar muitas chaves por nó, o que deixa a árvore baixa. As outras: \"I, apenas\" e \"II, apenas\" descartam uma afirmação verdadeira; \"I e III, apenas\" e \"II e III, apenas\" incluem a III."
+ },
+ {
+  "id": "A078",
+  "capitulo": "08-arvores",
+  "enunciado": "Considere o programa em C que insere um valor em um min-heap guardado em vetor a partir do índice 0:\n\nint h[10] = {3, 5, 8, 9, 6};\nint n = 5;\nvoid sobe(int i) {\n    while (i > 0 && h[(i - 1) / 2] > h[i]) {\n        int p = (i - 1) / 2;\n        int t = h[p]; h[p] = h[i]; h[i] = t;\n        i = p;\n    }\n}\n\nNo main: h[n] = 4; sobe(n); n++; e depois imprime h[0] a h[n − 1], separados por espaço. O que é impresso?",
+  "alternativas": [
+   "4 5 3 9 6 8",
+   "3 5 4 9 8 6",
+   "3 5 4 9 6 8",
+   "3 4 5 9 6 8",
+   "3 5 8 9 6 4"
+  ],
+  "correta": 2,
+  "comentario": "Certa: o 4 entra no índice 5; o pai é (5 − 1) / 2 = 2, valor 8, maior que 4, então trocam; no índice 2, o pai é o índice 0, valor 3, menor que 4, e o laço para. Vetor: 3 5 4 9 6 8. As outras: \"3 5 8 9 6 4\" não executa a subida; \"4 5 3 9 6 8\" sobe o 4 até a raiz, mas 3 é menor e fica; \"3 4 5 9 6 8\" troca o 4 com o índice 1, que não é o pai do índice 5; \"3 5 4 9 8 6\" faz o 8 descer para o índice 4, posição que não participou da troca."
+ },
+ {
+  "id": "A079",
+  "capitulo": "08-arvores",
+  "enunciado": "Considere a árvore em que a raiz A tem os filhos B e C, o nó B tem os filhos D e E e os nós C, D e E não têm filhos. Com a raiz na profundidade 0 e altura contada em arestas, é correto afirmar que",
+  "alternativas": [
+   "o grau da árvore é 3, pois a raiz tem três descendentes diretos e indiretos",
+   "a árvore não é binária, porque C não tem filhos",
+   "a altura da árvore é 3 e há duas folhas, D e E",
+   "a altura da árvore é 2 e o nó C está na profundidade 2",
+   "a altura da árvore é 2, há três folhas (C, D e E) e E está na profundidade 2"
+  ],
+  "correta": 4,
+  "comentario": "Certa: o caminho mais longo da raiz a uma folha é A, B, D (ou A, B, E), com 2 arestas; folhas são nós sem filhos: C, D e E; E fica a 2 arestas da raiz. As outras: altura 3 conta nós no lugar de arestas, e C também é folha; C é filho da raiz, profundidade 1; grau conta só filhos diretos, e nenhum nó tem mais de 2; árvore binária admite nós com 0, 1 ou 2 filhos."
+ },
+ {
+  "id": "A080",
+  "capitulo": "08-arvores",
+  "enunciado": "Considere a árvore binária de busca formada pela inserção de 40, 25, 60, 10, 30, 50, 70 e 35, nessa ordem, e a função em C a seguir, chamada com a raiz:\n\nint g(No *r) {\n    if (r == NULL) return 0;\n    if (r->esq == NULL && r->dir == NULL) return 1;\n    return g(r->esq) + g(r->dir);\n}\n\nO valor devolvido é",
+  "alternativas": [
+   "2",
+   "8",
+   "3",
+   "4",
+   "5"
+  ],
+  "correta": 3,
+  "comentario": "Certa: g conta as folhas, nós sem filho esquerdo nem direito: 10, 35, 50 e 70, total 4. O 30 não é folha, porque tem o 35 à direita. As outras: 8 é o total de nós; 3 é a altura da árvore em arestas; 5 contaria o 30 como folha; 2 contaria só as folhas da subárvore direita."
+ },
+ {
+  "id": "A081",
+  "capitulo": "09-tabelas-hash",
+  "enunciado": "Uma tabela hash com 7 posições (0 a 6) usa h(k) = k mod 7 e trata colisões por sondagem linear. Inserem-se, nessa ordem, as chaves 15, 22, 8, 29, 4 e 11 na tabela vazia. As posições ocupadas pelas chaves 29 e 11 são, respectivamente,",
+  "alternativas": [
+   "1 e 4",
+   "5 e 6",
+   "4 e 0",
+   "4 e 5",
+   "4 e 6"
+  ],
+  "correta": 4,
+  "comentario": "Certa: 15, 22, 8 e 29 têm h = 1 e ocupam 1, 2, 3 e 4, em sequência; o 4 tem h = 4, já ocupada, e vai para 5; o 11 tem h = 4, tenta 4 e 5 e fica na 6. As outras: 1 e 4 são os valores de h, sem sondagem; 4 e 5 esquece que o 4 entrou antes do 11 e tomou a posição 5; 5 e 6 erra a posição do 29, que encontra a 4 livre; 4 e 0 dá a volta na tabela antes de testar a posição 6, que estava livre."
+ },
+ {
+  "id": "A082",
+  "capitulo": "09-tabelas-hash",
+  "enunciado": "Na Ciasc, uma tabela hash com 11 posições usa h(k) = k mod 11 e sondagem quadrática na forma h(k, i) = (h(k) + i²) mod 11, com i = 0, 1, 2, ... Inserem-se 14, 25, 36 e 47, nessa ordem, na tabela vazia. A posição ocupada pela chave 47 é",
+  "alternativas": [
+   "10",
+   "12",
+   "1",
+   "6",
+   "5"
+  ],
+  "correta": 2,
+  "comentario": "Certa: as quatro chaves têm h = 3. O 14 fica na 3; o 25 tenta 3 e vai para 3 + 1 = 4; o 36 tenta 3, 4 e vai para 3 + 4 = 7; o 47 tenta 3, 4, 7 e depois (3 + 9) mod 11 = 1. As outras: 6 é o resultado da sondagem linear (3, 4, 5, 6); 12 esquece o mod 11; 10 soma 7 ao h no último passo (como se o salto fosse 3 + 4), em vez de i² = 9; 5 é a posição do 36 na sondagem linear."
+ },
+ {
+  "id": "A083",
+  "capitulo": "09-tabelas-hash",
+  "enunciado": "Uma tabela hash com 13 posições usa hash duplo: h(k, i) = (h1(k) + i · h2(k)) mod 13, com h1(k) = k mod 13 e h2(k) = 1 + (k mod 11). Inserem-se 27, 40 e 53, nessa ordem, na tabela vazia. A posição ocupada pela chave 53 é",
+  "alternativas": [
+   "9",
+   "3",
+   "2",
+   "11",
+   "10"
+  ],
+  "correta": 3,
+  "comentario": "Certa: as três chaves têm h1 = 1. O 27 fica na 1. O 40 tem h2 = 1 + 7 = 8 e vai para 1 + 8 = 9. O 53 tem h2 = 1 + 9 = 10; tenta 1 (ocupada) e depois 1 + 10 = 11, livre. As outras: 3 é o resultado da sondagem linear (1, 2, 3); 9 é a posição do 40; 10 é o valor de h2(53), não a posição; 2 é a posição do 40 na sondagem linear."
+ },
+ {
+  "id": "A084",
+  "capitulo": "09-tabelas-hash",
+  "enunciado": "Em Java, um HashMap criado com o construtor padrão tem capacidade inicial 16 e fator de carga 0,75; a tabela é refeita quando o número de entradas passa do produto entre o fator de carga e a capacidade. Inserindo chaves distintas uma a uma, a primeira reconstrução acontece",
+  "alternativas": [
+   "na 13ª inserção, quando o número de entradas passa de 12",
+   "na 9ª inserção, quando passa da metade da capacidade",
+   "na 17ª inserção, quando não há mais posição livre",
+   "na 16ª inserção, quando a tabela fica totalmente ocupada",
+   "na 12ª inserção, quando o número de entradas chega a 12"
+  ],
+  "correta": 0,
+  "comentario": "Certa: 0,75 × 16 = 12; a reconstrução ocorre quando as entradas passam de 12, ou seja, na 13ª inserção, e a tabela passa a ter cerca do dobro de compartimentos. As outras: na 12ª o número chega a 12, mas ainda não passou do limite; 16 e 17 ignoram o fator de carga, e no encadeamento a tabela nem precisa estar cheia para receber chaves; metade da capacidade (8) corresponderia a fator 0,5, não 0,75."
+ },
+ {
+  "id": "A085",
+  "capitulo": "09-tabelas-hash",
+  "enunciado": "Sobre tabelas hash, analise as afirmações.\n\nI. No encadeamento separado, o fator de carga pode ser maior que 1.\nII. No endereçamento aberto com sondagem linear, remover uma chave simplesmente esvaziando a posição pode fazer buscas posteriores falharem para chaves que ainda estão na tabela.\nIII. Com uma boa função hash, o pior caso da busca em tabela hash é O(log n).\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "II e III, apenas",
+   "I e II, apenas",
+   "I, apenas",
+   "I e III, apenas",
+   "I, II e III"
+  ],
+  "correta": 1,
+  "comentario": "Certa: I e II são verdadeiras. I: cada posição guarda uma lista, então pode haver mais chaves que posições. II: a busca para na primeira posição vazia; um buraco no meio do caminho esconde as chaves que foram empurradas para depois dele, por isso se usa um marcador de removido. III é falsa: o O(1) é caso médio; no pior caso, todas as chaves colidem e a busca é O(n). As outras: \"I, apenas\" descarta II; \"II e III, apenas\", \"I e III, apenas\" e \"I, II e III\" incluem III."
+ },
+ {
+  "id": "A086",
+  "capitulo": "09-tabelas-hash",
+  "enunciado": "Considere o programa em C com encadeamento separado (M = 5), em que cada chave é inserida no início da lista da posição k % M:\n\nint v[] = {12, 7, 22, 3, 17};\nfor (int i = 0; i < 5; i++) insere(v[i]);\nint cont = 0;\nfor (No *p = t[2]; p != NULL; p = p->prox)\n    printf(\"%d \", p->chave);\nfor (No *p = t[2]; p != NULL; p = p->prox) {\n    cont++;\n    if (p->chave == 7) break;\n}\nprintf(\"| %d\", cont);\n\nO que é impresso?",
+  "alternativas": [
+   "12 7 22 17 | 2",
+   "17 22 7 12 | 2",
+   "17 22 7 12 | 3",
+   "17 22 7 3 12 | 4",
+   "12 7 22 17 | 3"
+  ],
+  "correta": 2,
+  "comentario": "Certa: 12, 7, 22 e 17 deixam resto 2 e vão para a lista da posição 2; o 3 vai para a posição 3. Como cada uma entra no início, a lista fica 17, 22, 7, 12. Para achar o 7, o segundo laço visita 17, 22 e 7: cont = 3. As outras: \"12 7 22 17\" é a ordem de inserção, que só valeria inserindo no fim; \"| 2\" para a contagem um nó antes do 7; \"17 22 7 3 12\" põe o 3 na lista 2, mas 3 % 5 = 3."
+ },
+ {
+  "id": "A087",
+  "capitulo": "09-tabelas-hash",
+  "enunciado": "No TRE-RS, os números de processo de um lote terminam sempre em 00 (por exemplo, 20230100, 20240100 e 20230200). Um analista guardou esses números em uma tabela hash com h(k) = k mod 100. O resultado esperado e a correção mais indicada são",
+  "alternativas": [
+   "todas as chaves caem na posição 0; usar como m um número primo, que não dependa só dos últimos dígitos",
+   "espalhamento uniforme, mas a tabela fica lenta porque 100 é pequeno",
+   "espalhamento uniforme, pois o método da divisão sempre distribui bem as chaves",
+   "todas as chaves caem na posição 100; aumentar m para 1000",
+   "todas as chaves caem na posição 0; trocar o encadeamento por sondagem linear, que elimina colisões"
+  ],
+  "correta": 0,
+  "comentario": "Certa: k mod 100 é o número formado pelos dois últimos dígitos, que são sempre 00; tudo colide na posição 0 e a busca degrada para O(n). Com m primo, o resto depende de todos os dígitos da chave. As outras: o método da divisão distribui mal quando m combina com um padrão das chaves; a sondagem linear não elimina colisões, só muda onde as chaves ficam, e formaria um bloco enorme; o problema não é o tamanho de m, é o padrão; k mod 100 vai de 0 a 99, nunca dá 100, e com m = 1000 as chaves terminadas em 100 e 200 continuariam a colidir entre si."
+ },
+ {
+  "id": "A088",
+  "capitulo": "09-tabelas-hash",
+  "enunciado": "Considere o trecho em Java, lembrando que put devolve o valor que estava associado à chave antes da chamada (ou null):\n\nMap<String, Integer> m = new HashMap<>();\nSystem.out.print(m.put(\"rs\", 1) + \" \");\nSystem.out.print(m.put(\"sc\", 2) + \" \");\nSystem.out.print(m.put(\"rs\", 3) + \" \");\nSystem.out.println(m.getOrDefault(\"pr\", 0) + \" \" + m.size());\n\nO que é impresso?",
+  "alternativas": [
+   "1 2 3 0 3",
+   "null null 1 0 3",
+   "null null 1 null 2",
+   "null null 3 0 2",
+   "null null 1 0 2"
+  ],
+  "correta": 4,
+  "comentario": "Certa: os dois primeiros put não tinham valor anterior e devolvem null; o terceiro substitui o valor de \"rs\" e devolve o antigo, 1; \"pr\" não existe, então getOrDefault devolve 0; há duas chaves, \"rs\" e \"sc\". Saída: null null 1 0 2. As outras: devolver 3 confunde o valor novo com o antigo; null no lugar de 0 ignora o valor padrão de getOrDefault; tamanho 3 conta a chave repetida duas vezes; \"1 2 3\" supõe que put devolve o valor inserido."
+ },
+ {
+  "id": "A089",
+  "capitulo": "09-tabelas-hash",
+  "enunciado": "Em Python, d é um dicionário vazio. Qual das instruções a seguir gera TypeError?",
+  "alternativas": [
+   "d['12'] = 'x'",
+   "d[[1, 2]] = 'x'",
+   "d[12] = 'x'",
+   "d[(1, 2)] = 'x'",
+   "d[frozenset({1, 2})] = 'x'"
+  ],
+  "correta": 1,
+  "comentario": "Certa: lista é mutável e não é hasheável; usá-la como chave gera TypeError: unhashable type: 'list'. As outras: tupla de inteiros é imutável e hasheável; string e inteiro são imutáveis e servem de chave; frozenset é a versão imutável do conjunto e também é hasheável."
+ },
+ {
+  "id": "A090",
+  "capitulo": "09-tabelas-hash",
+  "enunciado": "Em uma tabela hash com endereçamento aberto, observa-se que blocos contínuos de posições ocupadas tendem a crescer, porque qualquer chave que caia dentro de um bloco vai parar no fim dele e o aumenta, o que eleva o número de sondagens. Esse fenômeno, típico da sondagem linear, chama-se",
+  "alternativas": [
+   "hash duplo",
+   "agrupamento secundário",
+   "redimensionamento (rehash)",
+   "agrupamento primário",
+   "encadeamento separado"
+  ],
+  "correta": 3,
+  "comentario": "Certa: agrupamento primário é a formação de longas sequências de posições ocupadas, característica da sondagem linear. As outras: agrupamento secundário é o efeito de chaves com o mesmo valor inicial de hash seguirem a mesma sequência de sondagem, como na quadrática; redimensionamento é a reconstrução da tabela com mais posições; encadeamento separado é outra forma de tratar colisões, com listas; hash duplo é uma técnica que reduz o agrupamento, não o nome do fenômeno."
+ },
+ {
+  "id": "A091",
+  "capitulo": "10-grafos",
+  "enunciado": "A Procergs modelou parte de sua rede como um grafo não dirigido simples: cada switch é um vértice e cada cabo entre dois switches é uma aresta. Há 8 switches e 11 cabos. A soma dos graus de todos os vértices desse grafo é",
+  "alternativas": [
+   "22",
+   "11",
+   "19",
+   "88",
+   "16"
+  ],
+  "correta": 0,
+  "comentario": "Certa: cada aresta tem duas pontas e soma 1 ao grau de cada uma, então a soma dos graus é 2 × 11 = 22. As outras: 11 é só o número de arestas, sem contar as duas pontas; 19 soma vértices e arestas (8 + 11), o que não tem sentido aqui; 88 multiplica vértices por arestas; 16 dobra o número de vértices em vez do de arestas."
+ },
+ {
+  "id": "A092",
+  "capitulo": "10-grafos",
+  "enunciado": "Considere o programa em C abaixo, que monta um grafo não dirigido em matriz de adjacência e faz uma busca a partir do vértice 0.\n\n#include <stdio.h>\n\nint main(void) {\n    int m[6][6] = {0};\n    int a[][2] = {{0,3},{0,1},{3,2},{1,5},{3,4},{5,4}};\n    for (int k = 0; k < 6; k++) {\n        m[a[k][0]][a[k][1]] = 1;\n        m[a[k][1]][a[k][0]] = 1;\n    }\n    int fila[6], ini = 0, fim = 0, vis[6] = {0};\n    fila[fim++] = 0;\n    vis[0] = 1;\n    while (ini < fim) {\n        int v = fila[ini++];\n        printf(\"%d \", v);\n        for (int j = 0; j < 6; j++) {\n            if (m[v][j] && !vis[j]) {\n                vis[j] = 1;\n                fila[fim++] = j;\n            }\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}\n\nA saída do programa é",
+  "alternativas": [
+   "0 3 1 2 4 5",
+   "0 1 5 4 3 2",
+   "0 1 2 3 4 5",
+   "0 1 3 5 2 4",
+   "0 1 3 2 4 5"
+  ],
+  "correta": 3,
+  "comentario": "Certa: é uma busca em largura com fila. Sai 0 e entram 1 e 3 (vizinhos em ordem crescente de índice); sai 1 e entra 5; sai 3 e entram 2 e 4; depois saem 5, 2 e 4. Saída: 0 1 3 5 2 4 (conferida rodando). As outras: 0 1 5 4 3 2 é a ordem da busca em profundidade, que usaria pilha ou recursão; 0 1 2 3 4 5 só lista os índices em ordem; 0 3 1 2 4 5 segue a ordem em que as arestas foram escritas, mas o laço percorre j de 0 a 5; 0 1 3 2 4 5 tira o 2 da fila antes do 5, que entrou primeiro."
+ },
+ {
+  "id": "A093",
+  "capitulo": "10-grafos",
+  "enunciado": "Na Celepar, um analista testou a busca abaixo, em C, sobre um grafo não dirigido guardado em matriz de adjacência.\n\n#include <stdio.h>\n\nint m[6][6], vis[6];\n\nvoid dfs(int v) {\n    vis[v] = 1;\n    printf(\"%d \", v);\n    for (int j = 0; j < 6; j++)\n        if (m[v][j] && !vis[j])\n            dfs(j);\n}\n\nint main(void) {\n    int a[][2] = {{0,2},{0,4},{2,1},{2,3},{4,3},{1,5}};\n    for (int k = 0; k < 6; k++) {\n        m[a[k][0]][a[k][1]] = 1;\n        m[a[k][1]][a[k][0]] = 1;\n    }\n    dfs(0);\n    printf(\"\\n\");\n    return 0;\n}\n\nO que o programa imprime?",
+  "alternativas": [
+   "0 2 4 1 3 5",
+   "0 2 1 5 3 4",
+   "0 1 2 3 4 5",
+   "0 4 3 2 1 5",
+   "0 2 1 3 4 5"
+  ],
+  "correta": 1,
+  "comentario": "Certa: é uma busca em profundidade recursiva. De 0 desce para 2 (menor vizinho); de 2 desce para 1; de 1 desce para 5; 5 não tem vizinho novo e a recursão volta até 2, que ainda tem o 3; de 3 desce para 4. Saída: 0 2 1 5 3 4 (conferida rodando). As outras: 0 2 4 1 3 5 é a ordem da busca em largura; 0 2 1 3 4 5 esquece de descer de 1 para 5 antes de voltar; 0 4 3 2 1 5 percorre os vizinhos do maior para o menor; 0 1 2 3 4 5 só lista os índices."
+ },
+ {
+  "id": "A094",
+  "capitulo": "10-grafos",
+  "enunciado": "Um grafo dirigido com pesos representa o tempo, em minutos, entre servidores do Banrisul. Os arcos são: S→A (7), S→B (2), B→A (3), A→C (1), A→D (6), B→C (8), B→D (9) e C→D (2). Aplicando o algoritmo de Dijkstra a partir de S, a distância final calculada para D é",
+  "alternativas": [
+   "12",
+   "11",
+   "8",
+   "10",
+   "13"
+  ],
+  "correta": 2,
+  "comentario": "Certa: o melhor caminho é S→B→A→C→D = 2 + 3 + 1 + 2 = 8. Dijkstra fecha S (0), B (2), A (5, por B), C (6) e D (8), conferido rodando. As outras: 11 é S→B→D, que pega o arco direto mais caro; 12 é S→B→C→D (2 + 8 + 2); 10 é S→A→C→D, que usa o arco S→A (7) e ignora o atalho por B; 13 é S→A→D (7 + 6)."
+ },
+ {
+  "id": "A095",
+  "capitulo": "10-grafos",
+  "enunciado": "O Ciasc quer ligar seis polos (P, Q, R, S, T e U) com o menor custo total de fibra. Os trechos possíveis e seus custos são: P–Q 3, P–R 1, Q–R 7, Q–S 5, R–S 4, R–T 6, S–T 2, S–U 8 e T–U 9. Pelo algoritmo de Kruskal, o custo da árvore geradora mínima é",
+  "alternativas": [
+   "15",
+   "10",
+   "45",
+   "19",
+   "18"
+  ],
+  "correta": 4,
+  "comentario": "Certa: em ordem de custo, Kruskal aceita P–R 1, S–T 2, P–Q 3 e R–S 4; rejeita Q–S 5, R–T 6 e Q–R 7, que fechariam ciclo; aceita S–U 8 e para com 5 arestas. Total 1 + 2 + 3 + 4 + 8 = 18 (conferido rodando). As outras: 15 soma as cinco arestas mais baratas, mas Q–S fecha ciclo; 10 para com 4 arestas e deixa U isolado; 19 troca S–U por T–U, mais cara; 45 é a soma de todos os trechos."
+ },
+ {
+  "id": "A096",
+  "capitulo": "10-grafos",
+  "enunciado": "Sobre algoritmos de caminho mínimo, analise as afirmações.\n\nI. O algoritmo de Dijkstra pode dar resultado errado se houver aresta de peso negativo, mesmo sem ciclo negativo.\nII. O algoritmo de Bellman-Ford faz V − 1 passadas relaxando as arestas e consegue detectar ciclo de peso negativo.\nIII. A busca em largura calcula o caminho de menor soma de pesos em qualquer grafo ponderado.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "II e III, apenas",
+   "I, II e III",
+   "III, apenas",
+   "I e II, apenas",
+   "I, apenas"
+  ],
+  "correta": 3,
+  "comentario": "Certa: I e II estão corretas. I: Dijkstra fecha um vértice supondo que nenhum caminho futuro será mais barato, o que uma aresta negativa pode desmentir. II: Bellman-Ford faz V − 1 passadas, e uma passada extra que ainda melhore alguma distância revela ciclo negativo. III está errada: a busca em largura dá o menor número de arestas, não a menor soma de pesos. As outras: só I esquece que II é verdadeira; II e III e I, II e III aceitam a III, que é falsa; \"III, apenas\" marca justamente a única falsa."
+ },
+ {
+  "id": "A097",
+  "capitulo": "10-grafos",
+  "enunciado": "Um projeto da Prefeitura de Pelotas tem as etapas L (levantamento), M (modelagem), B (banco de dados), T (telas), I (integração) e H (homologação). As dependências são: L antes de M, L antes de T, M antes de B, B antes de I, T antes de I e I antes de H. Uma ordenação topológica válida dessas etapas é",
+  "alternativas": [
+   "L, T, M, B, I, H",
+   "L, B, M, T, I, H",
+   "L, M, B, I, T, H",
+   "M, L, T, B, I, H",
+   "L, M, T, I, B, H"
+  ],
+  "correta": 0,
+  "comentario": "Certa: L, T, M, B, I, H respeita todas as seis dependências (conferido por programa). As outras: L, M, B, I, T, H põe I antes de T; M, L, T, B, I, H põe M antes de L; L, M, T, I, B, H põe I antes de B; L, B, M, T, I, H põe B antes de M."
+ },
+ {
+  "id": "A098",
+  "capitulo": "10-grafos",
+  "enunciado": "Um sistema do TRE-RS executa uma busca em largura em um grafo com V vértices e E arestas. Em termos de tempo no pior caso, a busca custa",
+  "alternativas": [
+   "O(E log V) com listas e O(V²) com matriz",
+   "O(V + E) com qualquer representação",
+   "O(V + E) com listas de adjacência e O(V²) com matriz",
+   "O(V · E) com qualquer representação",
+   "O(V²) com listas de adjacência e O(V + E) com matriz"
+  ],
+  "correta": 2,
+  "comentario": "Certa: com listas, cada vértice entra uma vez na fila e cada lista é percorrida uma vez, O(V + E); com matriz, ver os vizinhos de um vértice exige percorrer uma linha inteira de V posições, O(V²). As outras: a troca entre listas e matriz inverte os custos; O(V · E) é o custo do Bellman-Ford; dizer O(V + E) em qualquer representação esquece a varredura da linha da matriz; O(E log V) é custo típico de Dijkstra com heap ou de Kruskal, não da busca em largura."
+ },
+ {
+  "id": "A099",
+  "capitulo": "10-grafos",
+  "enunciado": "O Badesul vai interligar suas 12 unidades com cabos, de modo que exista exatamente um caminho entre quaisquer duas unidades e nenhum cabo sobre. No grafo que modela essa rede, o número de cabos (arestas) será",
+  "alternativas": [
+   "13",
+   "11",
+   "24",
+   "12",
+   "66"
+  ],
+  "correta": 1,
+  "comentario": "Certa: um caminho único entre quaisquer dois vértices é a definição de árvore, e uma árvore com V vértices tem V − 1 arestas: 12 − 1 = 11. As outras: 12 arestas em 12 vértices conexos sempre formam um ciclo; 66 é o número de arestas do grafo completo, 12 × 11 / 2; 13 tem ainda mais arestas que 12; 24 é o dobro de vértices, que lembra a soma dos graus, não o número de arestas."
+ },
+ {
+  "id": "A100",
+  "capitulo": "10-grafos",
+  "enunciado": "Analise o programa em C abaixo, que trabalha com a matriz de adjacência de um grafo dirigido.\n\n#include <stdio.h>\n\nint main(void) {\n    int m[4][4] = {{0,1,1,0},\n                   {0,0,1,0},\n                   {1,0,0,1},\n                   {0,0,0,0}};\n    int total = 0, fontes = 0;\n    for (int j = 0; j < 4; j++) {\n        int entrada = 0;\n        for (int i = 0; i < 4; i++)\n            entrada += m[i][j];\n        if (entrada == 0)\n            fontes++;\n        total += entrada;\n    }\n    printf(\"%d %d\\n\", total, fontes);\n    return 0;\n}\n\nA saída do programa é",
+  "alternativas": [
+   "4 0",
+   "5 2",
+   "5 1",
+   "16 0",
+   "5 0"
+  ],
+  "correta": 4,
+  "comentario": "Certa: o programa soma cada coluna (grau de entrada). As colunas valem 1, 1, 2 e 1, total 5 arcos; nenhuma coluna soma zero, então não há fonte e fontes fica 0. Saída: 5 0 (conferida rodando). As outras: 5 1 confunde linha com coluna e conta a linha 3, só de zeros, que indica sumidouro e não fonte; 4 0 esquece a coluna 2, que tem dois arcos; 16 0 conta todas as posições da matriz 4 × 4; 5 2 conta como fonte também o vértice 0, que recebe arco de 2."
+ },
+ {
+  "id": "A101",
+  "capitulo": "11-orientacao-a-objetos-na-pratica",
+  "enunciado": "Considere o programa Java abaixo.\n\nclass A {\n    A() { System.out.print(\"A\"); }\n    A(int x) {\n        this();\n        System.out.print(x);\n    }\n}\nclass B extends A {\n    B() {\n        super(5);\n        System.out.print(\"B\");\n    }\n}\nclass C extends B {\n    C() { System.out.print(\"C\"); }\n}\npublic class Posse {\n    public static void main(String[] args) {\n        new C();\n        System.out.println();\n    }\n}\n\nAo ser executado, o programa imprime",
+  "alternativas": [
+   "ABC",
+   "BCA5",
+   "A5BC",
+   "CBA5",
+   "5ABC"
+  ],
+  "correta": 2,
+  "comentario": "Certa: new C() chama C(), que começa com super() implícito; B() chama super(5); A(int) chama this(), que imprime A; volta e A(int) imprime 5; depois B() imprime B e, por fim, C() imprime C. Saída A5BC (conferida rodando). As outras: CBA5 imprime do filho para o pai, ao contrário da regra de que o construtor do pai termina antes; 5ABC imprime o x antes de terminar o this(); ABC esquece o construtor A(int), que imprime o 5; BCA5 põe o corpo de B antes do construtor de A."
+ },
+ {
+  "id": "A102",
+  "capitulo": "11-orientacao-a-objetos-na-pratica",
+  "enunciado": "Em Java 17, a classe pública Base, do pacote p1, declara três atributos: um private, um protected e um sem modificador de acesso. Analise as afirmações.\n\nI. O atributo private só pode ser acessado dentro da própria classe Base.\nII. Uma subclasse de Base declarada no pacote p2 pode acessar diretamente o atributo sem modificador.\nIII. Uma classe do pacote p1 que não é subclasse de Base pode acessar o atributo protected.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I e II, apenas",
+   "II, apenas",
+   "I, apenas",
+   "I, II e III",
+   "I e III, apenas"
+  ],
+  "correta": 4,
+  "comentario": "Certa: I e III estão corretas. I: private vale só dentro da classe. III: protected libera o mesmo pacote, com ou sem herança, além das subclasses de outros pacotes. II está errada: sem modificador (package-private) só vale dentro do pacote; uma subclasse em p2 recebe erro de compilação (conferido compilando). As outras: só I esquece a III; só II e I e II aceitam a II, que é falsa; I, II e III também inclui a II."
+ },
+ {
+  "id": "A103",
+  "capitulo": "11-orientacao-a-objetos-na-pratica",
+  "enunciado": "Na Prefeitura de Pelotas, o sistema de senhas de atendimento tem o código Java abaixo.\n\nclass Senha {\n    static int prox = 1;\n    int num;\n    Senha() { num = prox++; }\n}\npublic class Fila {\n    public static void main(String[] args) {\n        Senha a = new Senha();\n        Senha b = new Senha();\n        a.prox = 10;\n        Senha c = new Senha();\n        System.out.println(a.num + \" \" + b.num + \" \"\n            + c.num + \" \" + b.prox);\n    }\n}\n\nA saída do programa é",
+  "alternativas": [
+   "1 1 1 2",
+   "1 2 10 11",
+   "1 2 10 10",
+   "1 2 11 12",
+   "1 2 3 4"
+  ],
+  "correta": 1,
+  "comentario": "Certa: prox é static, um só para todos. a recebe 1 e b recebe 2 (pós-incremento: usa e depois soma), deixando prox em 3. a.prox = 10 muda o atributo da classe, então c recebe 10 e prox vai a 11, que é o valor lido por b.prox. Saída 1 2 10 11 (conferida rodando). As outras: 1 2 3 4 supõe que a.prox = 10 mudou só uma cópia de a; 1 2 11 12 trata prox++ como pré-incremento; 1 1 1 2 trata prox como atributo de instância, um por objeto; 1 2 10 10 esquece que o construtor de c também incrementa prox."
+ },
+ {
+  "id": "A104",
+  "capitulo": "11-orientacao-a-objetos-na-pratica",
+  "enunciado": "Considere o código Java abaixo.\n\nclass Veiculo {\n    int rodas = 4;\n    String tipo() { return \"Veiculo\"; }\n}\nclass Moto extends Veiculo {\n    int rodas = 2;\n    String tipo() { return \"Moto\"; }\n}\npublic class Frota {\n    public static void main(String[] args) {\n        Veiculo v = new Moto();\n        System.out.println(v.tipo() + \" \" + v.rodas\n            + \" \" + ((Moto) v).rodas);\n    }\n}\n\nO que é impresso?",
+  "alternativas": [
+   "Moto 4 2",
+   "Moto 2 2",
+   "Moto 4 4",
+   "Veiculo 4 2",
+   "Veiculo 4 4"
+  ],
+  "correta": 0,
+  "comentario": "Certa: tipo() é método de instância sobrescrito, então vale o objeto real, Moto. Atributo não é polimórfico: v.rodas usa o tipo da variável, Veiculo, e dá 4; após o cast, ((Moto) v).rodas lê o atributo de Moto, 2. Saída Moto 4 2 (conferida rodando). As outras: Moto 2 2 trata o atributo como se fosse polimórfico; Veiculo 4 2 ignora a ligação dinâmica do método; Veiculo 4 4 erra o método e o cast; Moto 4 4 supõe que o cast não muda qual atributo é lido."
+ },
+ {
+  "id": "A105",
+  "capitulo": "11-orientacao-a-objetos-na-pratica",
+  "enunciado": "Na Celepar, a classe Protocolo, em Java, sobrescreve equals para comparar o número do protocolo, mas não sobrescreve hashCode. Dois objetos com o mesmo número são criados e incluídos, um após o outro, no mesmo HashSet. Sobre essa situação, assinale a correta.",
+  "alternativas": [
+   "O segundo add lança exceção, porque o conjunto detecta o elemento repetido.",
+   "O HashSet fica com um só elemento, porque equals é sempre usado antes do hash.",
+   "equals passa a devolver false, já que hashCode não foi sobrescrito.",
+   "O compilador recusa a classe, pois equals e hashCode devem ser sobrescritos juntos.",
+   "O HashSet tende a ficar com dois elementos, pois o hashCode herdado de Object costuma diferir para objetos distintos."
+  ],
+  "correta": 4,
+  "comentario": "Certa: o HashSet procura primeiro pelo hash; com o hashCode de Object, os dois objetos costumam cair em posições diferentes e o equals nem é consultado. No teste rodado, equals deu true e o conjunto ficou com 2 elementos. Por isso a regra: sobrescreveu equals, sobrescreva hashCode. As outras: o compilador aceita a classe, a regra é um contrato e não uma checagem de compilação; o HashSet não usa equals antes do hash; add de elemento repetido não lança exceção, só devolve false; equals continua comparando o número, como foi escrito."
+ },
+ {
+  "id": "A106",
+  "capitulo": "11-orientacao-a-objetos-na-pratica",
+  "enunciado": "Analise o programa Java abaixo.\n\npublic class Vetor {\n    static void altera(int[] v, int x) {\n        v[0] = 9;\n        x = 9;\n        v = new int[] {7, 7};\n        v[1] = 7;\n    }\n    public static void main(String[] args) {\n        int[] a = {1, 2};\n        int b = 1;\n        altera(a, b);\n        System.out.println(a[0] + \" \" + a[1] + \" \" + b);\n    }\n}\n\nA saída é",
+  "alternativas": [
+   "9 7 1",
+   "1 2 1",
+   "7 7 1",
+   "9 2 1",
+   "9 7 9"
+  ],
+  "correta": 3,
+  "comentario": "Certa: Java passa tudo por valor. v recebe a cópia da referência do vetor a, então v[0] = 9 altera o vetor de main. x = 9 muda só a cópia de b. Depois v passa a apontar para um vetor novo, e v[1] = 7 altera esse vetor novo, não o de main. Saída 9 2 1 (conferida rodando). As outras: 9 7 1 acha que v[1] = 7 ainda mexe no vetor original; 7 7 1 acha que a atribuição v = new int[] troca o vetor de main; 9 7 9 trata também o int como passado por referência; 1 2 1 acha que o vetor é copiado inteiro na chamada."
+ },
+ {
+  "id": "A107",
+  "capitulo": "11-orientacao-a-objetos-na-pratica",
+  "enunciado": "Sobre classes em Python 3, assinale a afirmativa correta.",
+  "alternativas": [
+   "self é palavra reservada e não pode ser trocado por outro nome.",
+   "Dentro da classe Conta, o atributo __saldo é guardado como _Conta__saldo, o que dificulta o acesso externo sem impedi-lo.",
+   "Um atributo de nome _saldo provoca erro quando é acessado de fora da classe.",
+   "O método __init__ precisa ser chamado explicitamente depois de criar o objeto.",
+   "super() só pode ser usado em classes com herança múltipla."
+  ],
+  "correta": 1,
+  "comentario": "Certa: dois sublinhados no início ativam o name mangling, e o nome vira _Conta__saldo; o acesso por obj._Conta__saldo funciona (conferido rodando um exemplo equivalente). As outras: um sublinhado é só convenção de uso interno, não gera erro; self é convenção, não palavra reservada; __init__ é chamado automaticamente na criação do objeto; super() serve também, e principalmente, na herança simples, para chamar o método do pai."
+ },
+ {
+  "id": "A108",
+  "capitulo": "11-orientacao-a-objetos-na-pratica",
+  "enunciado": "Em um sistema do Banrisul, escrito em Java, a classe Extrato cria, dentro do próprio construtor, a lista de objetos Lancamento que o compõem e nunca a entrega a outra classe. Já a classe Agencia recebe, por um método lotar(Funcionario f), funcionários que foram criados antes e que continuam no sistema se a agência for fechada. Os relacionamentos Extrato–Lancamento e Agencia–Funcionario são, respectivamente,",
+  "alternativas": [
+   "agregação e composição",
+   "herança e associação simples",
+   "composição e agregação",
+   "composição e herança",
+   "agregação e agregação"
+  ],
+  "correta": 2,
+  "comentario": "Certa: os lançamentos nascem dentro do Extrato e morrem com ele: é composição (losango cheio). Os funcionários existem antes e sobrevivem ao fim da agência: é agregação (losango vazio). As outras: agregação e composição inverte os dois casos; herança é relação é-um, e nenhum dos casos diz que Agencia é um Funcionario; herança e associação simples erram o primeiro caso, que é todo-parte; agregação e agregação ignora que os lançamentos não vivem sem o extrato."
+ },
+ {
+  "id": "A109",
+  "capitulo": "11-orientacao-a-objetos-na-pratica",
+  "enunciado": "Em Java 17, considere as declarações:\n\ninterface Medivel { double medida(); }\nabstract class Forma { abstract double area(); }\nclass Circulo extends Forma implements Medivel { ... }\n\nSuponha que Circulo implementa corretamente area() e medida() e tem o construtor Circulo(double r). Dentro do main, logo antes da linha testada, há a declaração Forma x = new Circulo(2); e cada linha abaixo é testada sozinha. Qual das linhas NÃO compila?",
+  "alternativas": [
+   "Medivel m = new Circulo(1);",
+   "Forma[] v = new Forma[3];",
+   "Forma f = new Circulo(1);",
+   "Forma g = new Forma();",
+   "Circulo c = (Circulo) x;"
+  ],
+  "correta": 3,
+  "comentario": "Certa: Forma é abstrata e não pode ser instanciada; o compilador acusa \"Forma is abstract; cannot be instantiated\" (conferido compilando). As outras compilam: guardar um Circulo em variável do tipo Forma é upcast; criar um vetor do tipo abstrato é permitido, porque ele só guarda referências, todas null no início; o downcast (Circulo) x compila e, como x aponta para um Circulo, também roda; Circulo implementa Medivel, então pode ser guardado numa variável Medivel."
+ },
+ {
+  "id": "A110",
+  "capitulo": "11-orientacao-a-objetos-na-pratica",
+  "enunciado": "Considere o código Java abaixo.\n\nabstract class Relatorio {\n    String gerar() {\n        return \"[\" + titulo() + \"]\" + rodape();\n    }\n    abstract String titulo();\n    String rodape() { return \"fim\"; }\n}\nclass Mensal extends Relatorio {\n    String titulo() { return \"Mensal\"; }\n    String rodape() { return \"ok\"; }\n}\npublic class Mes {\n    public static void main(String[] args) {\n        Relatorio r = new Mensal();\n        System.out.println(r.gerar());\n    }\n}\n\nO que o programa imprime?",
+  "alternativas": [
+   "[Mensal]ok",
+   "[Mensal]fim",
+   "[]ok",
+   "Nada: há erro de compilação, pois Relatorio é abstrata.",
+   "[Relatorio]fim"
+  ],
+  "correta": 0,
+  "comentario": "Certa: o objeto é um Mensal. Dentro de gerar(), definido em Relatorio, as chamadas titulo() e rodape() seguem o objeto real: titulo() devolve Mensal e rodape() usa a versão sobrescrita, ok. Saída [Mensal]ok (conferida rodando). As outras: [Mensal]fim acha que, dentro do método do pai, vale a versão do pai de rodape(); []ok imagina que o método abstrato devolve vazio; não há erro de compilação, porque o código não instancia Relatorio, só declara uma variável desse tipo; [Relatorio]fim ignora a ligação dinâmica nas duas chamadas."
+ },
+ {
+  "id": "A111",
+  "capitulo": "12-paradigmas-linguagens-e-excecoes",
+  "enunciado": "Em uma capacitação da Procergs, o instrutor descreveu um paradigma em que o programa é escrito como um conjunto de fatos e regras, e a execução consiste em responder a consultas por dedução, sem que o programador descreva o passo a passo. Esse é o paradigma",
+  "alternativas": [
+   "imperativo, como em C",
+   "estruturado, como em Pascal",
+   "orientado a objetos, como em Java",
+   "lógico, como em Prolog",
+   "funcional, como em Haskell"
+  ],
+  "correta": 3,
+  "comentario": "Certa: fatos, regras e consultas respondidas por dedução definem o paradigma lógico, cujo exemplo clássico é Prolog. As outras: o funcional compõe funções e evita estado mutável, mas não trabalha com fatos e regras; o imperativo descreve justamente o passo a passo, com comandos que mudam o estado; o orientado a objetos organiza o programa em objetos que trocam mensagens; o estruturado é imperativo, com sequência, decisão, repetição e sub-rotinas."
+ },
+ {
+  "id": "A112",
+  "capitulo": "12-paradigmas-linguagens-e-excecoes",
+  "enunciado": "Considere o programa Java abaixo.\n\npublic class Fin {\n    static String f(int x) {\n        try {\n            if (x == 0) {\n                throw new IllegalStateException(\"zero\");\n            }\n            return \"A\";\n        } catch (IllegalStateException e) {\n            return \"B\";\n        } finally {\n            System.out.print(\"F\");\n        }\n    }\n    public static void main(String[] args) {\n        System.out.print(f(1));\n        System.out.print(f(0));\n        System.out.println();\n    }\n}\n\nO que o programa imprime?",
+  "alternativas": [
+   "AB",
+   "ABFF",
+   "FAFB",
+   "FAB",
+   "AFBF"
+  ],
+  "correta": 2,
+  "comentario": "Certa: em f(1), o try prepara o retorno A, mas o finally roda antes de o valor chegar ao main e imprime F; depois o main imprime A. Em f(0), a exceção cai no catch, que prepara B; o finally imprime F e o main imprime B. Saída FAFB (conferida rodando). As outras: AFBF imprime o retorno antes do finally, mas o return espera o finally terminar; AB esquece que o finally roda sempre, até com return; FAB supõe que o finally não roda quando o catch devolve o valor; ABFF junta os dois finally no fim, como se rodassem depois do main."
+ },
+ {
+  "id": "A113",
+  "capitulo": "12-paradigmas-linguagens-e-excecoes",
+  "enunciado": "Sobre exceções em Java 17, analise as afirmações.\n\nI. IOException é uma exceção verificada (checked): quem chama um método que a lança precisa tratá-la com catch ou declará-la com throws.\nII. Error, RuntimeException e as subclasses delas são exceções não verificadas (unchecked).\nIII. Em um mesmo try, um catch (Exception e) escrito antes de um catch (IOException e) compila normalmente, e o segundo bloco trata as IOException.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I e III, apenas",
+   "I, apenas",
+   "II, apenas",
+   "II e III, apenas",
+   "I e II, apenas"
+  ],
+  "correta": 4,
+  "comentario": "Certa: I e II estão corretas. I: IOException herda de Exception sem passar por RuntimeException, então é verificada e obriga catch ou throws. II: Error, RuntimeException e suas subclasses são as não verificadas. III está errada: o catch da superclasse antes do da subclasse torna o segundo inalcançável, e o compilador recusa com a mensagem de que a exceção já foi capturada (conferido compilando um caso equivalente com ArithmeticException). As outras: só I e só II deixam de fora uma afirmação verdadeira; I e III e II e III aceitam a III, que é falsa."
+ },
+ {
+  "id": "A114",
+  "capitulo": "12-paradigmas-linguagens-e-excecoes",
+  "enunciado": "Em Python 3, um bloco try tenta executar int('abc') e tem, nesta ordem, uma cláusula except ValueError, uma cláusula else e uma cláusula finally, cada uma com um print. Quais cláusulas imprimem, e em que ordem?",
+  "alternativas": [
+   "except, else e, depois, finally",
+   "except e, depois, finally",
+   "finally e, depois, except",
+   "apenas except",
+   "else e, depois, finally"
+  ],
+  "correta": 1,
+  "comentario": "Certa: int('abc') lança ValueError, então roda o except; o else só roda quando o try termina sem exceção, logo não roda; o finally roda sempre, por último. Saída: except e finally (conferido rodando). As outras: incluir o else ignora a regra de que ele exige um try sem exceção; else e finally seria o caso de uma conversão válida, como int('12'); finally não roda antes do except; apenas except esquece o finally, que sempre executa."
+ },
+ {
+  "id": "A115",
+  "capitulo": "12-paradigmas-linguagens-e-excecoes",
+  "enunciado": "Sobre sistemas de tipos das linguagens de programação, assinale a correta.",
+  "alternativas": [
+   "JavaScript tem tipagem estática, já que 1 + '1' produz sempre a string \"11\".",
+   "Java tem tipagem dinâmica, pois a JVM confere os tipos durante a execução do bytecode.",
+   "Python tem tipagem dinâmica e forte: a expressão 1 + '1' gera TypeError em vez de converter.",
+   "C tem tipagem forte, pois a instrução int t = 3.99; é recusada pelo compilador.",
+   "Tipagem estática significa que o valor de uma variável não pode mudar depois de atribuído."
+  ],
+  "correta": 2,
+  "comentario": "Certa: em Python o tipo é do valor e é conferido na execução (dinâmica), e a linguagem não mistura int com str sozinha (forte): 1 + '1' gera TypeError (conferido rodando). As outras: Java confere o tipo das variáveis na compilação, por isso é estática; em C, int t = 3.99; compila e guarda 3, uma conversão implícita típica de tipagem fraca (conferido compilando com -Wall -Wextra); JavaScript é dinâmica, e o \"11\" mostra conversão automática, ou seja, tipagem fraca; tipagem estática fala do tipo, não proíbe mudar o valor da variável."
+ },
+ {
+  "id": "A116",
+  "capitulo": "12-paradigmas-linguagens-e-excecoes",
+  "enunciado": "Um lote de processos do TRE-RS é tratado com o trecho Java abaixo.\n\nimport java.util.List;\n\npublic class Lote {\n    public static void main(String[] args) {\n        List<Integer> v = List.of(3, 8, 5, 12, 7);\n        int r = v.stream()\n            .filter(n -> n % 2 == 1)\n            .map(n -> n * n)\n            .reduce(0, Integer::sum);\n        System.out.println(r);\n    }\n}\n\nO valor impresso é",
+  "alternativas": [
+   "105",
+   "83",
+   "291",
+   "208",
+   "15"
+  ],
+  "correta": 1,
+  "comentario": "Certa: filter mantém os ímpares 3, 5 e 7; map eleva ao quadrado (9, 25 e 49); reduce soma a partir de 0: 9 + 25 + 49 = 83 (conferido rodando). As outras: 15 soma os ímpares sem o map; 208 soma os quadrados dos pares, invertendo o filtro; 291 soma o quadrado de todos, ignorando o filter; 105 multiplica 3 × 5 × 7, como se o reduce fosse um produto e o map não existisse."
+ },
+ {
+  "id": "A117",
+  "capitulo": "12-paradigmas-linguagens-e-excecoes",
+  "enunciado": "Sobre a execução de programas Java, assinale a correta.",
+  "alternativas": [
+   "O javac gera código de máquina do processador, e por isso o .class precisa ser recompilado em cada sistema operacional.",
+   "A JVM apenas interpreta o bytecode, instrução a instrução, sem nunca gerar código nativo.",
+   "O compilador JIT traduz todo o programa para código nativo antes da execução, do mesmo modo que o gcc faz com um programa em C.",
+   "O bytecode é executado diretamente pela CPU, dispensando a máquina virtual.",
+   "O javac gera bytecode em arquivos .class, que a JVM executa, podendo compilar os trechos mais usados para código nativo durante a execução."
+  ],
+  "correta": 4,
+  "comentario": "Certa: javac produz bytecode (.class), a JVM o executa, e a HotSpot compila para código nativo os trechos mais usados durante a execução, o que se chama compilação just-in-time. As outras: o .class não é código de máquina do processador, e o mesmo arquivo roda em sistemas diferentes por meio da JVM; a JVM HotSpot não só interpreta, ela também compila os pontos quentes; a CPU não entende bytecode, que precisa da máquina virtual; o JIT age durante a execução e só nos trechos escolhidos, não antes, como um compilador tradicional."
+ },
+ {
+  "id": "A118",
+  "capitulo": "12-paradigmas-linguagens-e-excecoes",
+  "enunciado": "Sobre as estruturas de dados nativas do Python 3, assinale a correta.",
+  "alternativas": [
+   "Uma tupla de elementos imutáveis pode ser chave de dicionário, mas uma lista não pode.",
+   "Um dicionário guarda os dois valores quando a mesma chave é inserida duas vezes.",
+   "Uma lista é imutável: para incluir um item, é preciso criar outra lista.",
+   "Uma tupla pode ter um item trocado por atribuição, como em t[0] = 9.",
+   "Um set mantém elementos repetidos e garante a ordem de inserção."
+  ],
+  "correta": 0,
+  "comentario": "Certa: chave de dicionário precisa ser hasheável; a tupla de números serve, e a lista gera TypeError: unhashable type: 'list' (conferido rodando). As outras: set descarta repetidos e não garante ordem; tupla é imutável e t[0] = 9 gera TypeError; no dicionário, a segunda inserção da mesma chave substitui o valor; lista é mutável e aceita append."
+ },
+ {
+  "id": "A119",
+  "capitulo": "12-paradigmas-linguagens-e-excecoes",
+  "enunciado": "Na Celepar, uma equipe adotou o estilo funcional e passou a exigir funções puras nos cálculos de folha de pagamento. Qual das funções descritas abaixo é pura?",
+  "alternativas": [
+   "Uma que devolve o valor da base multiplicado pela hora atual do servidor.",
+   "Uma que imprime o resultado na tela e devolve o mesmo valor.",
+   "Uma que grava o resultado em um arquivo de log antes de devolvê-lo.",
+   "Uma que recebe a base de cálculo e a alíquota e devolve o produto das duas.",
+   "Uma que soma 1 a um contador global a cada chamada e devolve o novo valor desse contador."
+  ],
+  "correta": 3,
+  "comentario": "Certa: o produto depende só das entradas e a função não altera nada fora dela; mesma entrada, mesma saída, sempre. As outras: mexer em contador global é efeito colateral e faz a mesma chamada devolver valores diferentes; depender da hora do servidor faz a saída variar sem mudar a entrada; gravar em arquivo é efeito colateral; imprimir na tela também é efeito colateral."
+ },
+ {
+  "id": "A120",
+  "capitulo": "12-paradigmas-linguagens-e-excecoes",
+  "enunciado": "Analise o programa Java abaixo.\n\nimport java.util.*;\n\npublic class Col {\n    public static void main(String[] args) {\n        List<Integer> l = new ArrayList<>(List.of(5, 3, 5, 1));\n        Set<Integer> s = new TreeSet<>(l);\n        Map<Integer, String> m = new HashMap<>();\n        for (int x : l) {\n            m.put(x, \"v\" + x);\n        }\n        l.remove(Integer.valueOf(5));\n        System.out.println(l + \" \" + s + \" \" + m.size());\n    }\n}\n\nA saída é",
+  "alternativas": [
+   "[3, 5, 1] [1, 3, 5] 3",
+   "[3, 5, 1] [1, 3, 5] 4",
+   "[5, 3, 5, 1] [1, 3, 5] 3",
+   "[3, 5, 1] [5, 3, 1] 4",
+   "[3, 1] [1, 3, 5] 3"
+  ],
+  "correta": 0,
+  "comentario": "Certa: remove(Integer.valueOf(5)) tira só a primeira ocorrência do objeto 5, e a lista fica [3, 5, 1]; o TreeSet foi montado antes, sem repetidos e em ordem crescente, [1, 3, 5]; no HashMap, a chave 5 foi posta duas vezes e só trocou o valor, então há 3 chaves. Saída [3, 5, 1] [1, 3, 5] 3 (conferida rodando). As outras: [3, 1] supõe que remove tira todas as ocorrências; [5, 3, 1] ignora que o TreeSet ordena e 4 conta a chave repetida; manter [5, 3, 5, 1] ignora a remoção; o 4 no fim conta a chave 5 duas vezes, mas Map não repete chave."
+ }
+]

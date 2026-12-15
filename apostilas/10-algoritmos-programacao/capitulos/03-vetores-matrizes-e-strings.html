@@ -1,0 +1,275 @@
+<h2>Vetores, matrizes e strings</h2>
+
+<p>Até aqui, cada variável guardava um valor só. Agora vamos guardar muitos valores sob um único nome. As bancas cobram três coisas neste assunto: <strong>o índice começa em 0 ou em 1?</strong>, <strong>o cálculo do endereço de um elemento da matriz</strong> e <strong>as regras de string</strong> em cada linguagem.</p>
+
+<h3>Vetor (array)</h3>
+<p>Vetor é um conjunto de elementos do <strong>mesmo tipo</strong>, guardados lado a lado na memória, e acessados por um <strong>índice</strong>. Vetor também é chamado de arranjo ou array unidimensional.</p>
+<ul>
+<li><strong>Pseudocódigo (VisuAlg):</strong> você escolhe a faixa. <code>v : vetor[1..5] de inteiro</code> vai de 1 a 5.</li>
+<li><strong>C, Java e Python:</strong> o primeiro índice é sempre <strong>0</strong>. Um vetor de 5 elementos vai de 0 a 4.</li>
+<li>O tamanho de um vetor em C e Java é fixo depois de criado. Em Java, ele está em <code>v.length</code>.</li>
+<li>Em Java, <code>new int[4]</code> já nasce com zeros.</li>
+</ul>
+
+<svg viewBox="0 0 620 210" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Um vetor com cinco elementos: 7, 3, 9, 2 e 6. Acima, em azul, os índices em C, Java e Python, de 0 a 4. Abaixo, em roxo, os índices no pseudocódigo com vetor de 1 a 5, de 1 a 5. O elemento 9, em laranja, é v[2] em C e v[3] no pseudocódigo. O último índice é n menos 1 com base 0, ou n com base 1.</title>
+<text x="10" y="45" font-size="13" font-weight="bold" fill="#0b4f8f">base 0</text>
+<text x="10" y="135" font-size="13" font-weight="bold" fill="#6a3d9a">base 1</text>
+<g font-size="14" font-weight="bold" text-anchor="middle" fill="#0b4f8f">
+<text x="155" y="45">0</text><text x="245" y="45">1</text><text x="335" y="45">2</text><text x="425" y="45">3</text><text x="515" y="45">4</text>
+</g>
+<rect x="110" y="55" width="90" height="55" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="200" y="55" width="90" height="55" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="290" y="55" width="90" height="55" fill="#fdecd9" stroke="#b5562b" stroke-width="3"/>
+<rect x="380" y="55" width="90" height="55" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="470" y="55" width="90" height="55" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<g font-size="15" font-weight="bold" text-anchor="middle" fill="#17202a">
+<text x="155" y="88">7</text><text x="245" y="88">3</text><text x="335" y="88">9</text><text x="425" y="88">2</text><text x="515" y="88">6</text>
+</g>
+<g font-size="14" font-weight="bold" text-anchor="middle" fill="#6a3d9a">
+<text x="155" y="135">1</text><text x="245" y="135">2</text><text x="335" y="135">3</text><text x="425" y="135">4</text><text x="515" y="135">5</text>
+</g>
+<text x="310" y="170" font-size="13" fill="#b5562b" text-anchor="middle">o 9 é v[2] em C, Java e Python, e v[3] no pseudocódigo</text>
+<text x="310" y="195" font-size="13" fill="#17202a" text-anchor="middle">último índice: n − 1 (base 0) ou n (base 1)</text>
+</svg>
+
+<h4>Percorrer: maior, menor e soma</h4>
+<p>O padrão é um laço <code>para</code> que visita cada posição. Em pseudocódigo, com <code>v</code> valendo 7, 3, 9, 2 e 6:</p>
+<pre><code>maior &lt;- v[1]
+menor &lt;- v[1]
+soma &lt;- 0
+para i de 1 ate 5 faca
+    se v[i] &gt; maior entao
+        maior &lt;- v[i]
+    fimse
+    se v[i] &lt; menor entao
+        menor &lt;- v[i]
+    fimse
+    soma &lt;- soma + v[i]
+fimpara
+escreva(maior, " ", menor, " ", soma / 5)</code></pre>
+<table>
+<thead><tr><th>i e v[i]</th><th>maior e menor</th><th>soma</th></tr></thead>
+<tbody>
+<tr><td>i = 1, v[1] = 7</td><td>7 e 7</td><td>7</td></tr>
+<tr><td>i = 2, v[2] = 3</td><td>7 e 3</td><td>10</td></tr>
+<tr><td>i = 3, v[3] = 9</td><td>9 e 3</td><td>19</td></tr>
+<tr><td>i = 4, v[4] = 2</td><td>9 e 2</td><td>21</td></tr>
+<tr><td>i = 5, v[5] = 6</td><td>9 e 2</td><td>27</td></tr>
+</tbody>
+</table>
+<p>Saída: <code>9 2 5.4</code>. Por que começar <code>maior</code> com <code>v[1]</code> e não com 0? Se todos os valores fossem negativos, o 0 nunca seria superado e a resposta sairia errada.</p>
+<p>O mesmo em C, guardando a <strong>posição</strong> do maior:</p>
+<pre><code>int v[5] = {7, 3, 9, 2, 6};
+int n = sizeof v / sizeof v[0];
+int soma = 0, pos_maior = 0;
+for (int i = 0; i &lt; n; i++) {
+    soma += v[i];
+    if (v[i] &gt; v[pos_maior]) pos_maior = i;
+}
+printf("n=%d soma=%d maior=%d na posicao %d\n",
+       n, soma, v[pos_maior], pos_maior);</code></pre>
+<p>Saída: <code>n=5 soma=27 maior=9 na posicao 2</code>. A conta <code>sizeof v / sizeof v[0]</code> (bytes do vetor ÷ bytes de um elemento) dá o número de elementos.</p>
+<p>E se o índice passar do fim? Java lança <code>ArrayIndexOutOfBoundsException</code> (<code>v[5]</code> num vetor de 5: "Index 5 out of bounds for length 5"). Python lança <code>IndexError</code>. C não confere o limite: o programa lê ou estraga outra área da memória, sem aviso.</p>
+
+<h4>Vetores paralelos</h4>
+<p>Dois vetores do mesmo tamanho em que a mesma posição fala da mesma coisa. Em Python:</p>
+<pre><code>nomes = ["Ana", "Bruno", "Carla"]
+notas = [8.5, 6.0, 9.5]
+melhor = 0
+for i in range(len(notas)):
+    if notas[i] &gt; notas[melhor]:
+        melhor = i
+print(nomes[melhor], notas[melhor])</code></pre>
+<p>Saída: <code>Carla 9.5</code>. O índice 2 liga o nome à nota.</p>
+
+<h3>Matriz</h3>
+<p>Matriz é um vetor de duas dimensões: <strong>linhas</strong> e <strong>colunas</strong>. Em <code>m[i][j]</code>, o primeiro índice é a linha e o segundo é a coluna. Em C, <code>int t[3][4]</code> tem 3 linhas e 4 colunas: 12 elementos.</p>
+<ul>
+<li><strong>Diagonal principal</strong> (matriz quadrada): elementos com <code>i == j</code>.</li>
+<li><strong>Diagonal secundária</strong> (n × n, base 0): <code>i + j == n − 1</code>. Com base 1: <code>i + j = n + 1</code>.</li>
+<li>Percorrer uma matriz pede dois laços aninhados: o de fora nas linhas, o de dentro nas colunas.</li>
+</ul>
+<p>Em C:</p>
+<pre><code>int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+int dp = 0, ds = 0;
+for (int i = 0; i &lt; 3; i++) {
+    for (int j = 0; j &lt; 3; j++) {
+        if (i == j) dp += m[i][j];
+        if (i + j == 2) ds += m[i][j];
+    }
+}
+printf("principal=%d secundaria=%d\n", dp, ds);</code></pre>
+<p>Saída: <code>principal=15 secundaria=15</code> (1 + 5 + 9 e 3 + 5 + 7).</p>
+
+<h4>Armazenamento por linha e cálculo de endereço</h4>
+<p>A memória é uma fila de bytes, não uma tabela. Por isso, C guarda a matriz <strong>linha por linha</strong> (row-major): primeiro toda a linha 0, depois toda a linha 1, e assim por diante.</p>
+
+<svg viewBox="0 0 620 320" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Matriz t com 3 linhas e 4 colunas em C. Cada célula mostra sua posição na memória, de 0 a 11, contando linha por linha: linha 0 tem 0, 1, 2, 3; linha 1 tem 4, 5, 6, 7; linha 2 tem 8, 9, 10, 11. O elemento t[1][2], em laranja, fica na posição 6. À direita, a fórmula: endereço igual a base mais, entre parênteses, i vezes número de colunas mais j, vezes o tamanho do elemento. Para t[1][2]: 1 vezes 4 mais 2 dá 6 posições; 6 vezes 4 bytes dá 24 bytes; com base 1000, o endereço é 1024. Embaixo, a mesma matriz como uma fila de 12 posições na memória: linha 0, depois linha 1, depois linha 2.</title>
+<text x="150" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">int t[3][4]</text>
+<g font-size="12" fill="#4a5868" text-anchor="middle">
+<text x="82" y="44">j=0</text><text x="127" y="44">j=1</text><text x="172" y="44">j=2</text><text x="217" y="44">j=3</text>
+</g>
+<g font-size="12" fill="#4a5868" text-anchor="end">
+<text x="54" y="73">i=0</text><text x="54" y="109">i=1</text><text x="54" y="145">i=2</text>
+</g>
+<g stroke="#ffffff" stroke-width="2">
+<rect x="60" y="50" width="45" height="36" fill="#e3eef9"/><rect x="105" y="50" width="45" height="36" fill="#e3eef9"/><rect x="150" y="50" width="45" height="36" fill="#e3eef9"/><rect x="195" y="50" width="45" height="36" fill="#e3eef9"/>
+<rect x="60" y="86" width="45" height="36" fill="#e4f4ea"/><rect x="105" y="86" width="45" height="36" fill="#e4f4ea"/><rect x="150" y="86" width="45" height="36" fill="#fdecd9"/><rect x="195" y="86" width="45" height="36" fill="#e4f4ea"/>
+<rect x="60" y="122" width="45" height="36" fill="#efe6f7"/><rect x="105" y="122" width="45" height="36" fill="#efe6f7"/><rect x="150" y="122" width="45" height="36" fill="#efe6f7"/><rect x="195" y="122" width="45" height="36" fill="#efe6f7"/>
+</g>
+<rect x="150" y="86" width="45" height="36" fill="none" stroke="#b5562b" stroke-width="3"/>
+<g font-size="14" text-anchor="middle" fill="#17202a">
+<text x="82" y="73">0</text><text x="127" y="73">1</text><text x="172" y="73">2</text><text x="217" y="73">3</text>
+<text x="82" y="109">4</text><text x="127" y="109">5</text><text x="172" y="109" font-weight="bold">6</text><text x="217" y="109">7</text>
+<text x="82" y="145">8</text><text x="127" y="145">9</text><text x="172" y="145">10</text><text x="217" y="145">11</text>
+</g>
+<rect x="270" y="40" width="340" height="125" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="285" y="64" font-size="13" font-weight="bold" fill="#b5562b">end = base + (i × ncol + j) × tam</text>
+<text x="285" y="90" font-size="13" fill="#17202a">t[1][2]: 1 × 4 + 2 = 6 posições</text>
+<text x="285" y="114" font-size="13" fill="#17202a">6 × 4 bytes (int) = 24 bytes</text>
+<text x="285" y="138" font-size="13" fill="#17202a">base 1000 → endereço 1024</text>
+<text x="310" y="196" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Na memória: uma fila só</text>
+<g stroke="#ffffff" stroke-width="2">
+<rect x="22" y="206" width="48" height="36" fill="#e3eef9"/><rect x="70" y="206" width="48" height="36" fill="#e3eef9"/><rect x="118" y="206" width="48" height="36" fill="#e3eef9"/><rect x="166" y="206" width="48" height="36" fill="#e3eef9"/>
+<rect x="214" y="206" width="48" height="36" fill="#e4f4ea"/><rect x="262" y="206" width="48" height="36" fill="#e4f4ea"/><rect x="310" y="206" width="48" height="36" fill="#fdecd9"/><rect x="358" y="206" width="48" height="36" fill="#e4f4ea"/>
+<rect x="406" y="206" width="48" height="36" fill="#efe6f7"/><rect x="454" y="206" width="48" height="36" fill="#efe6f7"/><rect x="502" y="206" width="48" height="36" fill="#efe6f7"/><rect x="550" y="206" width="48" height="36" fill="#efe6f7"/>
+</g>
+<rect x="310" y="206" width="48" height="36" fill="none" stroke="#b5562b" stroke-width="3"/>
+<g font-size="14" text-anchor="middle" fill="#17202a">
+<text x="46" y="229">0</text><text x="94" y="229">1</text><text x="142" y="229">2</text><text x="190" y="229">3</text>
+<text x="238" y="229">4</text><text x="286" y="229">5</text><text x="334" y="229" font-weight="bold">6</text><text x="382" y="229">7</text>
+<text x="430" y="229">8</text><text x="478" y="229">9</text><text x="526" y="229">10</text><text x="574" y="229">11</text>
+</g>
+<g font-size="13" font-weight="bold" text-anchor="middle">
+<text x="118" y="264" fill="#0b4f8f">linha 0</text><text x="310" y="264" fill="#2e7d32">linha 1</text><text x="502" y="264" fill="#6a3d9a">linha 2</text>
+</g>
+<text x="310" y="295" font-size="13" fill="#17202a" text-anchor="middle">Por linha (row-major): a linha 0 inteira, depois a 1, depois a 2.</text>
+</svg>
+
+<p>A fórmula, com índices começando em 0:</p>
+<ul>
+<li><strong>endereço = base + (i × número de colunas + j) × tamanho do elemento</strong></li>
+<li>Com índices começando em 1, desconte 1 de cada: base + ((i − 1) × ncol + (j − 1)) × tam.</li>
+<li>O número de <strong>linhas</strong> não entra na conta; só o de colunas.</li>
+</ul>
+<div class="exemplo">
+<p>Uma matriz M com índices de 1 a 4 nas linhas e de 1 a 5 nas colunas, elementos de 2 bytes, começa no endereço 200 e é guardada por linha. Onde está M[3,2]?</p>
+<ol>
+<li>Linhas inteiras antes dela: 3 − 1 = 2. São 2 × 5 = 10 elementos.</li>
+<li>Na linha 3, antes da coluna 2: 2 − 1 = 1 elemento.</li>
+<li>Total: 11 elementos × 2 bytes = 22 bytes.</li>
+<li>Endereço: 200 + 22 = <strong>222</strong>.</li>
+</ol>
+</div>
+<p>Se a questão disser que a matriz é guardada <strong>por coluna</strong> (column-major), troque os papéis: base + (j × número de linhas + i) × tam.</p>
+
+<h3>Strings</h3>
+<p>String é uma sequência de caracteres. Cada linguagem a trata de um jeito, e é aí que mora a pegadinha.</p>
+
+<h4>Em C: vetor de char terminado em '\0'</h4>
+<p>Em C, string é um vetor de <code>char</code> que termina com o byte nulo <code>'\0'</code> (valor 0). Ele marca o fim. Por isso, <code>"ABC"</code> ocupa 4 bytes.</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Duas strings na memória. Em cima, a string C "ABC": quatro bytes, A com código 65, B com 66, C com 67 e o terminador barra zero com valor 0, em vermelho; sizeof dá 4 e strlen dá 3. Embaixo, a string Python "VIGILANTE" com nove letras. Acima de cada letra, em azul, os índices positivos de 0 a 8; abaixo, em laranja, os índices negativos de menos 9 a menos 1. As três primeiras letras, V, I, G, em verde, formam s[0:3], que vale VIG: o índice 3 fica de fora.</title>
+<text x="10" y="24" font-size="14" font-weight="bold" fill="#17202a">C: char s[] = "ABC";</text>
+<rect x="40" y="36" width="70" height="46" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="110" y="36" width="70" height="46" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="180" y="36" width="70" height="46" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="250" y="36" width="70" height="46" fill="#fbe4e2" stroke="#b3261e" stroke-width="3"/>
+<g font-size="15" font-weight="bold" text-anchor="middle" fill="#17202a">
+<text x="75" y="65">'A'</text><text x="145" y="65">'B'</text><text x="215" y="65">'C'</text>
+</g>
+<text x="285" y="65" font-size="15" font-weight="bold" text-anchor="middle" fill="#b3261e">'\0'</text>
+<g font-size="12" text-anchor="middle" fill="#4a5868">
+<text x="75" y="98">65</text><text x="145" y="98">66</text><text x="215" y="98">67</text><text x="285" y="98">0</text>
+</g>
+<text x="350" y="56" font-size="13" fill="#17202a">sizeof(s) = 4 (conta o '\0')</text>
+<text x="350" y="78" font-size="13" fill="#17202a">strlen(s) = 3 (para no '\0')</text>
+<text x="10" y="132" font-size="14" font-weight="bold" fill="#17202a">Python: s = "VIGILANTE"</text>
+<g font-size="12" font-weight="bold" text-anchor="middle" fill="#0b4f8f">
+<text x="70" y="152">0</text><text x="130" y="152">1</text><text x="190" y="152">2</text><text x="250" y="152">3</text><text x="310" y="152">4</text><text x="370" y="152">5</text><text x="430" y="152">6</text><text x="490" y="152">7</text><text x="550" y="152">8</text>
+</g>
+<g stroke="#4a5868" stroke-width="1.5">
+<rect x="40" y="158" width="60" height="40" fill="#e4f4ea"/><rect x="100" y="158" width="60" height="40" fill="#e4f4ea"/><rect x="160" y="158" width="60" height="40" fill="#e4f4ea"/>
+<rect x="220" y="158" width="60" height="40" fill="#eef1f4"/><rect x="280" y="158" width="60" height="40" fill="#eef1f4"/><rect x="340" y="158" width="60" height="40" fill="#eef1f4"/><rect x="400" y="158" width="60" height="40" fill="#eef1f4"/><rect x="460" y="158" width="60" height="40" fill="#eef1f4"/><rect x="520" y="158" width="60" height="40" fill="#eef1f4"/>
+</g>
+<g font-size="15" font-weight="bold" text-anchor="middle" fill="#17202a">
+<text x="70" y="184">V</text><text x="130" y="184">I</text><text x="190" y="184">G</text><text x="250" y="184">I</text><text x="310" y="184">L</text><text x="370" y="184">A</text><text x="430" y="184">N</text><text x="490" y="184">T</text><text x="550" y="184">E</text>
+</g>
+<g font-size="12" font-weight="bold" text-anchor="middle" fill="#b5562b">
+<text x="70" y="214">-9</text><text x="130" y="214">-8</text><text x="190" y="214">-7</text><text x="250" y="214">-6</text><text x="310" y="214">-5</text><text x="370" y="214">-4</text><text x="430" y="214">-3</text><text x="490" y="214">-2</text><text x="550" y="214">-1</text>
+</g>
+<text x="310" y="240" font-size="13" fill="#2e7d32" text-anchor="middle">s[0:3] = "VIG": começa no 0 e para antes do 3</text>
+</svg>
+
+<p>Em C:</p>
+<pre><code>char s[] = "ABC";
+printf("sizeof=%zu strlen=%zu\n", sizeof s, strlen(s));
+char t[10] = "ABC";
+printf("sizeof=%zu strlen=%zu\n", sizeof t, strlen(t));</code></pre>
+<p>Saída: <code>sizeof=4 strlen=3</code> e depois <code>sizeof=10 strlen=3</code>. O <code>sizeof</code> mede o vetor; o <code>strlen</code> conta os caracteres até o <code>'\0'</code>, sem contá-lo. Para comparar textos em C, use <code>strcmp(s, u)</code>, que devolve 0 quando são iguais. Comparar com <code>==</code> compara endereços, não letras.</p>
+
+<h4>Em Java: String imutável, e == × equals</h4>
+<p>Em Java, um objeto <code>String</code> não muda depois de criado. Métodos como <code>toUpperCase()</code> devolvem uma <strong>nova</strong> string. E <code>==</code> entre objetos compara se são o <strong>mesmo objeto</strong>; para comparar o conteúdo, use <code>equals</code>. Em Java:</p>
+<pre><code>String a = "TRE";
+String b = "TRE";
+String c = new String("TRE");
+System.out.println(a == b);
+System.out.println(a == c);
+System.out.println(a.equals(c));
+String s = "procergs";
+s.toUpperCase();
+System.out.println(s);
+s = s.toUpperCase();
+System.out.println(s);</code></pre>
+<p>Saída: <code>true</code>, <code>false</code>, <code>true</code>, <code>procergs</code>, <code>PROCERGS</code>. As duas strings literais iguais viram o mesmo objeto (por isso <code>a == b</code> deu <code>true</code>); o <code>new</code> cria outro objeto. A chamada <code>s.toUpperCase()</code> sozinha não muda <code>s</code>: o resultado se perdeu. Só a atribuição guardou o texto novo.</p>
+
+<h4>Em Python: imutável e com fatiamento</h4>
+<p>Em Python, string também é imutável: <code>s[0] = "X"</code> dá <code>TypeError</code>. O índice começa em 0, e índices negativos contam do fim (-1 é o último). O <strong>fatiamento</strong> <code>s[ini:fim:passo]</code> inclui o <code>ini</code> e <strong>exclui</strong> o <code>fim</code>. Em Python:</p>
+<pre><code>s = "VIGILANTE"
+print(s[0], s[-1], len(s))
+print(s[0:3], s[3:], s[-4:])
+print(s[1:7:2], s[::-1])</code></pre>
+<p>Saída: <code>V E 9</code>, depois <code>VIG ILANTE ANTE</code>, depois <code>IIA ETNALIGIV</code>. O <code>s[1:7:2]</code> pega os índices 1, 3 e 5. O <code>s[::-1]</code> inverte o texto. Uma fatia fora dos limites não dá erro: <code>s[:100]</code> devolve a string inteira.</p>
+
+<div class="atencao">
+<ul>
+<li>C, Java e Python começam em 0; o pseudocódigo começa onde a declaração mandar (<code>vetor[1..5]</code> começa em 1).</li>
+<li>Vetor de n elementos com base 0: o último índice é n − 1.</li>
+<li>Na fórmula do endereço por linha entra o número de COLUNAS, não o de linhas.</li>
+<li>Em C, "ABC" ocupa 4 bytes por causa do '\0'; strlen dá 3.</li>
+<li>Em Java, == compara referências; equals compara o conteúdo.</li>
+<li>No fatiamento do Python, o índice do fim fica de fora: s[0:3] tem 3 caracteres.</li>
+</ul>
+</div>
+
+<h3>Registro (struct)</h3>
+<p>Registro agrupa variáveis de <strong>tipos diferentes</strong> sob um nome. Cada parte é um <strong>campo</strong>, acessado com ponto. É diferente do vetor, em que todos os elementos têm o mesmo tipo. Em C:</p>
+<pre><code>struct Servidor {
+    int matricula;
+    char nome[30];
+    double salario;
+};
+
+struct Servidor equipe[2] = {
+    {1, "Ana", 4000.0}, {2, "Davi", 4500.0}
+};
+equipe[1].salario += 500.0;
+printf("%s %.2f\n", equipe[1].nome, equipe[1].salario);</code></pre>
+<p>Saída: <code>Davi 5000.00</code>. Um vetor de registros junta as duas ideias e substitui os vetores paralelos. Em Java e Python, o papel do registro é feito por classes, assunto da apostila 08.</p>
+
+<div class="resumo">
+<ul>
+<li>Vetor: elementos do mesmo tipo, lado a lado, acessados por índice.</li>
+<li>Base 0 em C, Java e Python; no pseudocódigo, a faixa é declarada (ex.: 1..5).</li>
+<li>Comece maior e menor com o primeiro elemento, nunca com 0.</li>
+<li>Fora do limite: Java lança ArrayIndexOutOfBoundsException, Python lança IndexError, C não confere.</li>
+<li>Matriz m[i][j]: i é a linha, j é a coluna; diagonal principal i == j; secundária i + j == n − 1 (base 0).</li>
+<li>C guarda por linha: endereço = base + (i × ncol + j) × tam.</li>
+<li>String em C termina em '\0'; compare com strcmp, não com ==.</li>
+<li>String é imutável em Java e em Python; em Java, compare conteúdo com equals.</li>
+<li>Registro (struct): campos de tipos diferentes, acessados com ponto.</li>
+</ul>
+</div>

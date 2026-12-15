@@ -1,0 +1,294 @@
+<h2>Algoritmos, tipos de dados e operadores</h2>
+
+<p>Este capítulo é a base de toda a apostila. Você vai ver o que é um algoritmo, como ele é escrito (texto, desenho e pseudocódigo), quais tipos de dados existem e como os operadores funcionam. As bancas adoram duas coisas aqui: a <strong>conta com div e mod</strong> e a <strong>ordem em que uma expressão é calculada</strong>.</p>
+
+<h3>O que é um algoritmo</h3>
+<p>Algoritmo é uma sequência finita de passos bem definidos que resolve um problema. Uma receita de bolo é um algoritmo. Um programa é um algoritmo escrito numa linguagem que o computador entende.</p>
+<p>Donald Knuth listou cinco propriedades que todo algoritmo tem. Decore os cinco nomes:</p>
+<ul>
+<li><strong>Finitude:</strong> termina depois de um número finito de passos. Laço infinito não é algoritmo.</li>
+<li><strong>Definição</strong> (precisão): cada passo é exato, sem ambiguidade. "Coloque um pouco de sal" não serve.</li>
+<li><strong>Entrada:</strong> zero ou mais dados de entrada.</li>
+<li><strong>Saída:</strong> uma ou mais saídas, ligadas às entradas.</li>
+<li><strong>Efetividade:</strong> cada passo é simples o bastante para ser feito de verdade, em tempo finito.</li>
+</ul>
+
+<h3>Três formas de representar um algoritmo</h3>
+<p>O mesmo problema, escrito de três jeitos: ler duas notas, calcular a média e dizer se o aluno foi aprovado (média 6 ou mais).</p>
+<p><strong>1. Descrição narrativa</strong> (linguagem natural): fácil de escrever, mas pode ficar ambígua.</p>
+<ol>
+<li>Ler as duas notas.</li>
+<li>Calcular a média das notas.</li>
+<li>Se a média for pelo menos 6, escrever "aprovado"; senão, escrever "reprovado".</li>
+</ol>
+<p><strong>2. Fluxograma:</strong> um desenho com símbolos padronizados (norma ISO 5807). Cada forma tem um significado.</p>
+
+<svg viewBox="0 0 620 430" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxograma do algoritmo de aprovação e legenda dos símbolos. Fluxo: Início, em forma oval; leia n1 e n2, em paralelogramo; media recebe n1 mais n2 dividido por 2, em retângulo; losango com a pergunta media maior ou igual a 6. Pelo caminho sim, escreva aprovado; pelo caminho não, escreva reprovado, os dois em forma de tela. Os dois caminhos se juntam e chegam ao Fim, em forma oval. Legenda: oval é terminal, início ou fim; paralelogramo é entrada ou saída de dados; retângulo é processamento, cálculo ou atribuição; losango é decisão, sim ou não; forma de tela é exibição, saída no monitor; círculo é conector, liga partes do desenho.</title>
+<defs><marker id="c01seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<ellipse cx="150" cy="30" rx="60" ry="20" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="150" y="35" font-size="13" fill="#17202a" text-anchor="middle">Início</text>
+<line x1="150" y1="50" x2="150" y2="68" stroke="#4a5868" stroke-width="2" marker-end="url(#c01seta)"/>
+<polygon points="85,70 235,70 215,110 65,110" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="150" y="95" font-size="13" fill="#17202a" text-anchor="middle">leia n1, n2</text>
+<line x1="150" y1="110" x2="150" y2="128" stroke="#4a5868" stroke-width="2" marker-end="url(#c01seta)"/>
+<rect x="60" y="130" width="180" height="40" rx="3" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="150" y="155" font-size="13" fill="#17202a" text-anchor="middle">media ← (n1+n2)/2</text>
+<line x1="150" y1="170" x2="150" y2="188" stroke="#4a5868" stroke-width="2" marker-end="url(#c01seta)"/>
+<polygon points="150,190 240,235 150,280 60,235" fill="#efe6f7" stroke="#6a3d9a" stroke-width="2"/>
+<text x="150" y="240" font-size="13" fill="#17202a" text-anchor="middle">media &gt;= 6 ?</text>
+<line x1="150" y1="280" x2="150" y2="303" stroke="#4a5868" stroke-width="2" marker-end="url(#c01seta)"/>
+<text x="160" y="297" font-size="12" fill="#2e7d32">sim</text>
+<polyline points="240,235 325,235 325,303" fill="none" stroke="#4a5868" stroke-width="2" marker-end="url(#c01seta)"/>
+<text x="280" y="228" font-size="12" fill="#b3261e">não</text>
+<path d="M70,325 L92,305 L208,305 Q232,325 208,345 L92,345 Z" fill="#fbe4e2" stroke="#b3261e" stroke-width="2"/>
+<text x="150" y="330" font-size="12" fill="#17202a" text-anchor="middle">escreva "aprovado"</text>
+<path d="M245,325 L267,305 L383,305 Q407,325 383,345 L267,345 Z" fill="#fbe4e2" stroke="#b3261e" stroke-width="2"/>
+<text x="325" y="330" font-size="12" fill="#17202a" text-anchor="middle">escreva "reprovado"</text>
+<polyline points="150,345 150,368 325,368 325,345" fill="none" stroke="#4a5868" stroke-width="2"/>
+<line x1="237" y1="368" x2="237" y2="380" stroke="#4a5868" stroke-width="2" marker-end="url(#c01seta)"/>
+<ellipse cx="237" cy="400" rx="55" ry="18" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="237" y="405" font-size="13" fill="#17202a" text-anchor="middle">Fim</text>
+<rect x="415" y="10" width="195" height="405" rx="8" fill="#eef1f4" stroke="#4a5868"/>
+<text x="512" y="34" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Símbolos</text>
+<ellipse cx="455" cy="70" rx="28" ry="14" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="495" y="66" font-size="13" font-weight="bold" fill="#2e7d32">Terminal</text>
+<text x="495" y="84" font-size="12" fill="#17202a">início ou fim</text>
+<polygon points="438,118 482,118 472,142 428,142" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="495" y="126" font-size="13" font-weight="bold" fill="#b5562b">Entrada/saída</text>
+<text x="495" y="144" font-size="12" fill="#17202a">de dados</text>
+<rect x="428" y="178" width="54" height="26" rx="2" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="495" y="186" font-size="13" font-weight="bold" fill="#0b4f8f">Processamento</text>
+<text x="495" y="204" font-size="12" fill="#17202a">cálculo, ←</text>
+<polygon points="455,232 480,250 455,268 430,250" fill="#efe6f7" stroke="#6a3d9a" stroke-width="2"/>
+<text x="495" y="246" font-size="13" font-weight="bold" fill="#6a3d9a">Decisão</text>
+<text x="495" y="264" font-size="12" fill="#17202a">sim ou não</text>
+<path d="M428,310 L438,298 L472,298 Q484,310 472,322 L438,322 Z" fill="#fbe4e2" stroke="#b3261e" stroke-width="2"/>
+<text x="495" y="306" font-size="13" font-weight="bold" fill="#b3261e">Exibição</text>
+<text x="495" y="324" font-size="12" fill="#17202a">saída na tela</text>
+<circle cx="455" cy="370" r="14" fill="#ffffff" stroke="#4a5868" stroke-width="2"/>
+<text x="495" y="366" font-size="13" font-weight="bold" fill="#4a5868">Conector</text>
+<text x="495" y="384" font-size="12" fill="#17202a">liga partes</text>
+</svg>
+
+<p><strong>3. Pseudocódigo</strong> (português estruturado, estilo VisuAlg): parece uma linguagem de programação, mas em português. Em pseudocódigo:</p>
+<pre><code>algoritmo "aprovacao"
+var
+    n1, n2, media : real
+inicio
+    leia(n1, n2)
+    media &lt;- (n1 + n2) / 2
+    se media &gt;= 6 entao
+        escreva("aprovado")
+    senao
+        escreva("reprovado")
+    fimse
+fimalgoritmo</code></pre>
+<p>Com as notas 7 e 6, a média é 6,5 e a saída é <code>aprovado</code>. Com 5 e 6, a média é 5,5 e a saída é <code>reprovado</code>.</p>
+<p>Cada banca e cada livro tem a sua variação. O VisuAlg usa <code>\</code> para divisão inteira e <code>mod</code> (ou <code>%</code>) para resto. Outros materiais usam <code>div</code>. Leia o enunciado com calma: a prova sempre diz o que cada símbolo faz, ou usa o estilo mais comum.</p>
+
+<h3>Tipos primitivos de dados</h3>
+<p>O tipo diz que valores a variável guarda e que operações ela aceita.</p>
+<table>
+<thead><tr><th>Pseudocódigo</th><th>Python</th><th>C e Java</th></tr></thead>
+<tbody>
+<tr><td><code>inteiro</code>: sem casas decimais</td><td><code>int</code>, com precisão ilimitada</td><td><code>int</code>; em Java tem 32 bits; em C tem pelo menos 16 (quase sempre 32)</td></tr>
+<tr><td><code>real</code>: com casas decimais</td><td><code>float</code></td><td><code>float</code> e <code>double</code> (precisão dupla)</td></tr>
+<tr><td><code>caractere</code>: texto</td><td><code>str</code></td><td><code>char</code> (um caractere); texto é vetor de <code>char</code> em C e <code>String</code> em Java</td></tr>
+<tr><td><code>logico</code>: VERDADEIRO ou FALSO</td><td><code>bool</code>: <code>True</code> e <code>False</code></td><td>Java: <code>boolean</code>; C: <code>_Bool</code>/<code>bool</code>, e as condições usam 0 e 1</td></tr>
+</tbody>
+</table>
+<p>Em Java os inteiros têm tamanho fixo: <code>byte</code> 8 bits, <code>short</code> 16, <code>int</code> 32, <code>long</code> 64. O <code>char</code> do Java tem 16 bits.</p>
+
+<h3>Variável e constante</h3>
+<ul>
+<li><strong>Variável:</strong> um nome para um espaço de memória. O valor pode mudar durante a execução.</li>
+<li><strong>Atribuição:</strong> guarda um valor na variável. Pseudocódigo: <code>x &lt;- 5</code>. Python, C e Java: <code>x = 5</code>.</li>
+<li><strong>Constante:</strong> valor que não muda. C: <code>const int N = 10;</code>. Java: <code>final int N = 10;</code>.</li>
+<li>Python não tem constante de verdade. Por convenção (PEP 8), o nome todo em maiúsculas avisa: <code>TAXA = 0.05</code>.</li>
+</ul>
+
+<h3>Operadores aritméticos</h3>
+<table>
+<thead><tr><th>Operação</th><th>Pseudocódigo</th><th>Python / C e Java</th></tr></thead>
+<tbody>
+<tr><td>soma, subtração, multiplicação</td><td><code>+ - *</code></td><td><code>+ - *</code></td></tr>
+<tr><td>divisão real</td><td><code>/</code></td><td>Python: <code>/</code> sempre dá real; C e Java: <code>/</code> com pelo menos um operando real</td></tr>
+<tr><td>divisão inteira</td><td><code>div</code> (VisuAlg: <code>\</code>)</td><td>Python: <code>//</code>; C e Java: <code>/</code> entre dois inteiros</td></tr>
+<tr><td>resto</td><td><code>mod</code> (ou <code>%</code>)</td><td><code>%</code> nas três</td></tr>
+<tr><td>potência</td><td><code>^</code></td><td>Python: <code>**</code></td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>Separar os dígitos de 47: <code>47 div 10 = 4</code> (dezena) e <code>47 mod 10 = 7</code> (unidade). Confira sempre: quociente × divisor + resto = número. 4 × 10 + 7 = 47.</p>
+</div>
+
+<h4>Divisão inteira e resto com números negativos</h4>
+<p>Com números positivos, as três linguagens dão o mesmo resultado. Com negativos, não. Python arredonda o quociente <strong>para baixo</strong> (piso). C e Java <strong>cortam a parte decimal</strong> (truncam em direção ao zero).</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Menos 7 dividido por 2 dá menos 3,5. Numa reta de menos 5 a 0, o ponto menos 3,5 fica entre menos 4 e menos 3. Python arredonda para baixo, o piso, e dá menos 4. C e Java truncam em direção ao zero e dão menos 3. Quadro do Python: menos 7 divisão inteira 2 igual a menos 4; menos 7 resto 2 igual a 1; conferência: menos 4 vezes 2 mais 1 igual a menos 7; o resto tem o sinal do divisor. Quadro de C e Java: menos 7 dividido por 2 igual a menos 3; menos 7 resto 2 igual a menos 1; conferência: menos 3 vezes 2 mais menos 1 igual a menos 7; o resto tem o sinal do dividendo.</title>
+<defs><marker id="c01setaB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17202a"/></marker></defs>
+<text x="310" y="26" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">-7 dividido por 2 = -3,5. Para onde vai a parte inteira?</text>
+<line x1="50" y1="90" x2="570" y2="90" stroke="#4a5868" stroke-width="2"/>
+<line x1="60" y1="82" x2="60" y2="98" stroke="#4a5868" stroke-width="2"/>
+<line x1="160" y1="82" x2="160" y2="98" stroke="#4a5868" stroke-width="2"/>
+<line x1="260" y1="82" x2="260" y2="98" stroke="#4a5868" stroke-width="2"/>
+<line x1="360" y1="82" x2="360" y2="98" stroke="#4a5868" stroke-width="2"/>
+<line x1="460" y1="82" x2="460" y2="98" stroke="#4a5868" stroke-width="2"/>
+<line x1="560" y1="82" x2="560" y2="98" stroke="#4a5868" stroke-width="2"/>
+<text x="60" y="116" font-size="13" fill="#17202a" text-anchor="middle">-5</text>
+<text x="160" y="116" font-size="13" fill="#17202a" text-anchor="middle">-4</text>
+<text x="260" y="116" font-size="13" fill="#17202a" text-anchor="middle">-3</text>
+<text x="360" y="116" font-size="13" fill="#17202a" text-anchor="middle">-2</text>
+<text x="460" y="116" font-size="13" fill="#17202a" text-anchor="middle">-1</text>
+<text x="560" y="116" font-size="13" fill="#17202a" text-anchor="middle">0</text>
+<circle cx="210" cy="90" r="7" fill="#17202a"/>
+<text x="210" y="70" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">-3,5</text>
+<line x1="205" y1="140" x2="166" y2="140" stroke="#b5562b" stroke-width="3" marker-end="url(#c01setaB)"/>
+<line x1="215" y1="140" x2="254" y2="140" stroke="#0b4f8f" stroke-width="3" marker-end="url(#c01setaB)"/>
+<text x="200" y="166" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="end">Python: -4 (piso)</text>
+<text x="220" y="166" font-size="13" font-weight="bold" fill="#0b4f8f">C e Java: -3 (trunca)</text>
+<rect x="10" y="185" width="295" height="105" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="157" y="207" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">Python</text>
+<text x="25" y="230" font-size="13" fill="#17202a">-7 // 2 = -4</text>
+<text x="165" y="230" font-size="13" fill="#17202a">-7 % 2 = 1</text>
+<text x="25" y="253" font-size="13" fill="#17202a">conferência: -4 × 2 + 1 = -7</text>
+<text x="25" y="276" font-size="13" fill="#b5562b">resto tem o sinal do DIVISOR</text>
+<rect x="315" y="185" width="295" height="105" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="462" y="207" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">C e Java</text>
+<text x="330" y="230" font-size="13" fill="#17202a">-7 / 2 = -3</text>
+<text x="470" y="230" font-size="13" fill="#17202a">-7 % 2 = -1</text>
+<text x="330" y="253" font-size="13" fill="#17202a">conferência: -3 × 2 + (-1) = -7</text>
+<text x="330" y="276" font-size="13" fill="#0b4f8f">resto tem o sinal do DIVIDENDO</text>
+</svg>
+
+<p>Em Python:</p>
+<pre><code>print(7 // 2, -7 // 2, 7 % 3, -7 % 3, 7 % -3)
+print(7 / 2)</code></pre>
+<p>Saída: <code>3 -4 1 2 -2</code> e depois <code>3.5</code>.</p>
+<p>Em C (o Java dá os mesmos quatro números):</p>
+<pre><code>printf("%d %d %d %d\n", 7 / 2, -7 / 2, -7 % 3, 7 % -3);
+printf("%.1f\n", 7 / 2.0);</code></pre>
+<p>Saída: <code>3 -3 -1 1</code> e depois <code>3.5</code>. Em Java, <code>Math.floorDiv(-7, 2)</code> dá -4 e <code>Math.floorMod(-7, 3)</code> dá 2: são as versões "piso", iguais ao Python.</p>
+
+<div class="atencao">
+<ul>
+<li>Em C e Java, <code>7 / 2</code> vale 3: os dois operandos são inteiros, então a divisão é inteira. <code>7 / 2.0</code> vale 3.5.</li>
+<li>Em Python 3, <code>/</code> sempre dá real: <code>7 / 2</code> é 3.5. A divisão inteira é <code>//</code>.</li>
+<li>Com negativos: Python faz piso (<code>-7 // 2</code> = -4); C e Java truncam (<code>-7 / 2</code> = -3).</li>
+<li>O resto segue o quociente: em Python tem o sinal do divisor; em C e Java, o sinal do dividendo.</li>
+<li>Em Python, <code>-2 ** 2</code> vale -4: a potência é feita antes do sinal de menos.</li>
+</ul>
+</div>
+
+<h3>Operadores relacionais e lógicos</h3>
+<p>Relacionais comparam e dão um valor lógico: <code>&gt; &gt;= &lt; &lt;=</code>, igual e diferente. No pseudocódigo, igual é <code>=</code> e diferente é <code>&lt;&gt;</code>. Em Python, C e Java, igual é <code>==</code> e diferente é <code>!=</code>.</p>
+<p>Lógicos juntam condições: <strong>e</strong> (<code>and</code>, <code>&amp;&amp;</code>), <strong>ou</strong> (<code>or</code>, <code>||</code>), <strong>não</strong> (<code>not</code>, <code>!</code>). O VisuAlg tem ainda o <strong>xou</strong> (ou exclusivo): verdadeiro só quando os dois lados são diferentes.</p>
+
+<svg viewBox="0 0 620 260" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tabela-verdade com seis colunas: A, B, não B, A e não B, A ou B, A xou B. Linha 1, A verdadeiro e B verdadeiro: não B falso, A e não B falso, A ou B verdadeiro, A xou B falso. Linha 2, A verdadeiro e B falso: não B verdadeiro, A e não B verdadeiro, A ou B verdadeiro, A xou B verdadeiro. Linha 3, A falso e B verdadeiro: não B falso, A e não B falso, A ou B verdadeiro, A xou B verdadeiro. Linha 4, A falso e B falso: não B verdadeiro, A e não B falso, A ou B falso, A xou B falso. Células V em verde e F em vermelho. Nota: A xou B é verdadeiro só quando A e B são diferentes.</title>
+<rect x="10" y="10" width="600" height="36" fill="#0b4f8f"/>
+<text x="60" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">A</text>
+<text x="160" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">B</text>
+<text x="260" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">não B</text>
+<text x="360" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">A e não B</text>
+<text x="460" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">A ou B</text>
+<text x="560" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">A xou B</text>
+<g font-size="14" font-weight="bold" text-anchor="middle">
+<rect x="10" y="46" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="60" y="71" fill="#2e7d32">V</text>
+<rect x="110" y="46" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="160" y="71" fill="#2e7d32">V</text>
+<rect x="210" y="46" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="260" y="71" fill="#b3261e">F</text>
+<rect x="310" y="46" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="360" y="71" fill="#b3261e">F</text>
+<rect x="410" y="46" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="460" y="71" fill="#2e7d32">V</text>
+<rect x="510" y="46" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="560" y="71" fill="#b3261e">F</text>
+<rect x="10" y="86" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="60" y="111" fill="#2e7d32">V</text>
+<rect x="110" y="86" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="160" y="111" fill="#b3261e">F</text>
+<rect x="210" y="86" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="260" y="111" fill="#2e7d32">V</text>
+<rect x="310" y="86" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="360" y="111" fill="#2e7d32">V</text>
+<rect x="410" y="86" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="460" y="111" fill="#2e7d32">V</text>
+<rect x="510" y="86" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="560" y="111" fill="#2e7d32">V</text>
+<rect x="10" y="126" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="60" y="151" fill="#b3261e">F</text>
+<rect x="110" y="126" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="160" y="151" fill="#2e7d32">V</text>
+<rect x="210" y="126" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="260" y="151" fill="#b3261e">F</text>
+<rect x="310" y="126" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="360" y="151" fill="#b3261e">F</text>
+<rect x="410" y="126" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="460" y="151" fill="#2e7d32">V</text>
+<rect x="510" y="126" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="560" y="151" fill="#2e7d32">V</text>
+<rect x="10" y="166" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="60" y="191" fill="#b3261e">F</text>
+<rect x="110" y="166" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="160" y="191" fill="#b3261e">F</text>
+<rect x="210" y="166" width="100" height="40" fill="#e4f4ea" stroke="#ffffff"/><text x="260" y="191" fill="#2e7d32">V</text>
+<rect x="310" y="166" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="360" y="191" fill="#b3261e">F</text>
+<rect x="410" y="166" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="460" y="191" fill="#b3261e">F</text>
+<rect x="510" y="166" width="100" height="40" fill="#fbe4e2" stroke="#ffffff"/><text x="560" y="191" fill="#b3261e">F</text>
+</g>
+<text x="310" y="236" font-size="13" fill="#17202a" text-anchor="middle">A xou B é verdadeiro só quando A e B são diferentes.</text>
+</svg>
+
+<p>Como montar uma tabela-verdade: com n variáveis há 2<sup>n</sup> linhas (2 variáveis, 4 linhas; 3 variáveis, 8 linhas). Faça uma coluna para cada pedaço da expressão, do menor para o maior.</p>
+
+<h3>Precedência: quem é calculado primeiro</h3>
+<p>Do mais forte (feito antes) para o mais fraco, a ordem vale nas três linguagens, com pequenas diferenças:</p>
+<ol>
+<li>Parênteses.</li>
+<li>Potência (<code>**</code> no Python).</li>
+<li>Operadores de um só operando: <code>-x</code>; em C e Java, também o <code>!</code>.</li>
+<li><code>*</code>, <code>/</code>, <code>%</code> (e <code>div</code>, <code>mod</code>).</li>
+<li><code>+</code> e <code>-</code>.</li>
+<li>Relacionais (<code>&lt;</code>, <code>==</code>...).</li>
+<li><strong>não</strong> (<code>not</code> no Python).</li>
+<li><strong>e</strong> (<code>and</code>, <code>&amp;&amp;</code>).</li>
+<li><strong>ou</strong> (<code>or</code>, <code>||</code>).</li>
+</ol>
+<p>Operadores do mesmo nível são feitos da esquerda para a direita. A exceção é a potência do Python, feita da direita para a esquerda. Em Python:</p>
+<pre><code>print(2 + 3 * 4 ** 2)
+print(-2 ** 2)
+print(not True or True)
+print(10 - 4 - 3)
+print(2 ** 3 ** 2)</code></pre>
+<p>Saída, linha a linha: <code>50</code> (4² = 16, vezes 3 = 48, mais 2), <code>-4</code>, <code>True</code> (o <code>not</code> vem antes do <code>or</code>), <code>3</code> (10 − 4 = 6, depois 6 − 3) e <code>512</code> (3² = 9, depois 2⁹).</p>
+<p>No VisuAlg, a regra é mais rígida: uma expressão como <code>2*5&gt;3 ou 5+1&lt;2</code> dá erro. Coloque cada comparação entre parênteses: <code>(2*5&gt;3) ou (5+1&lt;2)</code>.</p>
+
+<h3>Curto-circuito</h3>
+<p>No <strong>e</strong>, se o primeiro lado já é falso, o resultado é falso: o segundo lado <strong>nem é calculado</strong>. No <strong>ou</strong>, se o primeiro lado já é verdadeiro, o segundo também é pulado. Isso vale para <code>and</code>/<code>or</code> do Python e para <code>&amp;&amp;</code>/<code>||</code> de C e Java. Serve para evitar erro. Em C:</p>
+<pre><code>int x = 0;
+if (x != 0 &amp;&amp; 10 / x &gt; 1) {
+    printf("grande\n");
+} else {
+    printf("seguro\n");
+}</code></pre>
+<p>Saída: <code>seguro</code>. Como <code>x != 0</code> é falso, a divisão por zero nunca acontece.</p>
+<p>Em Python, <code>and</code> e <code>or</code> devolvem um dos operandos, não necessariamente <code>True</code> ou <code>False</code>: <code>0 or 5</code> dá <code>5</code> e <code>3 and 4</code> dá <code>4</code>. Em C, <code>&amp;&amp;</code> e <code>||</code> sempre dão o inteiro 0 ou 1.</p>
+
+<h3>Teste de mesa</h3>
+<p>Teste de mesa é executar o algoritmo "à mão", linha por linha, anotando o valor de cada variável. É o jeito de resolver as questões de "qual é a saída". Exemplo clássico: trocar os valores de duas variáveis usando uma auxiliar. Em pseudocódigo:</p>
+<pre><code>a &lt;- 5
+b &lt;- 8
+aux &lt;- a
+a &lt;- b
+b &lt;- aux
+escreva(a, " ", b)</code></pre>
+<table>
+<thead><tr><th>Linha</th><th>Instrução</th><th>a, b, aux depois da linha</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>a &lt;- 5</code></td><td>5, ?, ?</td></tr>
+<tr><td>2</td><td><code>b &lt;- 8</code></td><td>5, 8, ?</td></tr>
+<tr><td>3</td><td><code>aux &lt;- a</code></td><td>5, 8, 5</td></tr>
+<tr><td>4</td><td><code>a &lt;- b</code></td><td>8, 8, 5</td></tr>
+<tr><td>5</td><td><code>b &lt;- aux</code></td><td>8, 5, 5</td></tr>
+</tbody>
+</table>
+<p>Saída: <code>8 5</code>. Sem a auxiliar, fazer <code>a &lt;- b</code> e depois <code>b &lt;- a</code> deixaria as duas com 8: o 5 se perderia na linha 4.</p>
+
+<div class="resumo">
+<ul>
+<li>Propriedades de Knuth: finitude, definição, entrada (zero ou mais), saída (uma ou mais) e efetividade.</li>
+<li>Formas de representar: descrição narrativa, fluxograma (oval, paralelogramo, retângulo, losango) e pseudocódigo.</li>
+<li>Tipos primitivos: inteiro, real, caractere e lógico; em Java, int tem 32 bits; em Python, int não tem limite.</li>
+<li>Atribuição no pseudocódigo é <code>&lt;-</code>; igualdade é <code>=</code> no pseudocódigo e <code>==</code> nas linguagens.</li>
+<li>Quociente × divisor + resto = dividendo, sempre.</li>
+<li>Negativos: Python faz piso (-7 // 2 = -4, -7 % 2 = 1); C e Java truncam (-7 / 2 = -3, -7 % 2 = -1).</li>
+<li>Precedência: parênteses, potência, unários, * / %, + -, relacionais, não, e, ou.</li>
+<li>Curto-circuito: no e com lado esquerdo falso, ou no ou com lado esquerdo verdadeiro, o lado direito não é calculado.</li>
+<li>Teste de mesa: anote cada variável linha por linha; para trocar dois valores, use uma auxiliar.</li>
+</ul>
+</div>

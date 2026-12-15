@@ -1,0 +1,361 @@
+<h2>Modularização e recursão</h2>
+
+<p>Modularizar é quebrar um programa grande em pedaços pequenos, cada um com uma tarefa. Cada pedaço tem nome, recebe dados e pode devolver um resultado. Isso evita repetir código e facilita testar. A ideia de classe e objeto está na apostila 08. Aqui o foco é o mecanismo: como o dado entra, como sai e o que acontece na memória a cada chamada.</p>
+
+<h3>Procedimento × função</h3>
+<ul>
+<li><strong>Procedimento</strong>: executa uma tarefa e <strong>não devolve valor</strong>. Em C, é a função <code>void</code>; em Java, o método <code>void</code>.</li>
+<li><strong>Função</strong>: calcula e <strong>devolve um valor</strong> com <code>retorne</code> (<code>return</code>). Por isso pode aparecer dentro de uma expressão.</li>
+<li>Uma chamada de procedimento é um comando sozinho. Ela não pode ficar do lado direito de uma atribuição.</li>
+</ul>
+<p>Em pseudocódigo estilo VisuAlg (cada banca tem sua variação de palavras):</p>
+<pre><code>algoritmo "modulos"
+var
+    a, b: inteiro
+procedimento linha(n: inteiro)
+var i: inteiro
+inicio
+    para i de 1 ate n faca
+        escreva("-")
+    fimpara
+    escreval("")
+fimprocedimento
+funcao maior(x, y: inteiro): inteiro
+inicio
+    se x &gt; y entao
+        retorne x
+    senao
+        retorne y
+    fimse
+fimfuncao
+inicio
+    a &lt;- 7
+    b &lt;- 4
+    linha(5)
+    escreval(maior(a, b))
+fimalgoritmo</code></pre>
+<p>Saída: uma linha com <code>-----</code> e, embaixo, <code>7</code>.</p>
+
+<h4>Parâmetro formal × parâmetro real</h4>
+<ul>
+<li><strong>Formal</strong>: o nome na declaração. Em <code>maior(x, y: inteiro)</code>, são <code>x</code> e <code>y</code>.</li>
+<li><strong>Real</strong> (argumento): o valor ou a variável na chamada. Em <code>maior(a, b)</code>, são <code>a</code> e <code>b</code>.</li>
+<li>Eles se casam pela <strong>posição</strong>: o 1º real vai para o 1º formal, e assim por diante.</li>
+</ul>
+
+<h3>Passagem por valor × por referência</h3>
+<ul>
+<li><strong>Por valor</strong>: o módulo recebe uma <strong>cópia</strong>. Mudar o parâmetro não muda a variável de quem chamou.</li>
+<li><strong>Por referência</strong>: o módulo recebe o <strong>endereço</strong>. Mudar o parâmetro muda a variável original.</li>
+<li>No VisuAlg e no Pascal, a palavra <code>var</code> antes do parâmetro pede referência: <code>procedimento dobra(var x: inteiro)</code>. Sem <code>var</code>, é por valor.</li>
+</ul>
+
+<svg viewBox="0 0 620 320" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Passagem por valor e por referência. À esquerda, por valor: main tem x igual a 1; a função trocaValor recebe uma cópia em a, que muda de 1 para 2; x continua 1 e o chamador não vê a mudança. À direita, por referência: main tem x igual a 1; a função trocaRef recebe p igual ao endereço de x, que aponta para x; asterisco p igual a 2 altera o próprio x, que passa a 2, e o chamador vê a mudança. Embaixo, regra de cada linguagem: C sempre por valor, com efeito de referência pelo ponteiro; Java sempre por valor, e num objeto o valor copiado é a referência; Python por atribuição, o parâmetro é mais um nome para o mesmo objeto; VisuAlg e Pascal por valor, e com var antes do parâmetro, por referência.</title>
+<defs><marker id="c04seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="10" width="295" height="180" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="157" y="34" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Por valor: vai uma cópia</text>
+<rect x="25" y="50" width="110" height="60" rx="6" fill="#ffffff" stroke="#4a5868"/>
+<text x="80" y="72" font-size="12" fill="#4a5868" text-anchor="middle">main</text>
+<text x="80" y="98" font-size="14" fill="#17202a" text-anchor="middle">x = 1</text>
+<rect x="180" y="50" width="110" height="60" rx="6" fill="#ffffff" stroke="#4a5868"/>
+<text x="235" y="72" font-size="12" fill="#4a5868" text-anchor="middle">trocaValor</text>
+<text x="235" y="98" font-size="14" fill="#17202a" text-anchor="middle">a = 1 → 2</text>
+<line x1="135" y1="80" x2="178" y2="80" stroke="#4a5868" stroke-width="2" marker-end="url(#c04seta)"/>
+<text x="157" y="102" font-size="12" fill="#0b4f8f" text-anchor="middle">cópia</text>
+<text x="157" y="140" font-size="13" fill="#17202a" text-anchor="middle">a muda; x continua 1</text>
+<text x="157" y="164" font-size="13" fill="#b3261e" text-anchor="middle">o chamador não vê a mudança</text>
+<rect x="315" y="10" width="295" height="180" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="462" y="34" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Por referência: vai o endereço</text>
+<rect x="330" y="50" width="110" height="60" rx="6" fill="#ffffff" stroke="#4a5868"/>
+<text x="385" y="72" font-size="12" fill="#4a5868" text-anchor="middle">main</text>
+<text x="385" y="98" font-size="14" fill="#17202a" text-anchor="middle">x = 1 → 2</text>
+<rect x="485" y="50" width="110" height="60" rx="6" fill="#ffffff" stroke="#4a5868"/>
+<text x="540" y="72" font-size="12" fill="#4a5868" text-anchor="middle">trocaRef</text>
+<text x="540" y="98" font-size="14" fill="#17202a" text-anchor="middle">p = &amp;x</text>
+<line x1="485" y1="80" x2="442" y2="80" stroke="#4a5868" stroke-width="2" marker-end="url(#c04seta)"/>
+<text x="462" y="102" font-size="12" fill="#2e7d32" text-anchor="middle">aponta</text>
+<text x="462" y="140" font-size="13" fill="#17202a" text-anchor="middle">*p = 2 altera o próprio x</text>
+<text x="462" y="164" font-size="13" fill="#2e7d32" text-anchor="middle">o chamador vê a mudança</text>
+<rect x="10" y="200" width="600" height="110" rx="8" fill="#eef1f4" stroke="#4a5868"/>
+<text x="22" y="224" font-size="13" fill="#17202a">C: sempre por valor; o efeito de referência vem do ponteiro (&amp;x e *p).</text>
+<text x="22" y="248" font-size="13" fill="#17202a">Java: sempre por valor; num objeto, o valor copiado é a referência.</text>
+<text x="22" y="272" font-size="13" fill="#17202a">Python: por atribuição; o parâmetro é mais um nome para o mesmo objeto.</text>
+<text x="22" y="296" font-size="13" fill="#17202a">VisuAlg e Pascal: por valor; com var antes do parâmetro, por referência.</text>
+</svg>
+
+<h4>Em C: só existe passagem por valor</h4>
+<p>Para alterar a variável de quem chama, o C passa o <strong>endereço</strong> (<code>&amp;x</code>) e a função mexe no conteúdo com <code>*</code>. O ponteiro também é copiado, mas a cópia aponta para o mesmo lugar. Em C:</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+void trocaValor(int a, int b) {
+    int t = a;
+    a = b;
+    b = t;
+}
+
+void trocaRef(int *a, int *b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int main(void) {
+    int x = 1, y = 2;
+    trocaValor(x, y);
+    printf("valor: x=%d y=%d\n", x, y);
+    trocaRef(&amp;x, &amp;y);
+    printf("ref:   x=%d y=%d\n", x, y);
+    return 0;
+}</code></pre>
+<p>Saída:</p>
+<pre><code>valor: x=1 y=2
+ref:   x=2 y=1</code></pre>
+
+<h4>Em Java: sempre por valor, inclusive objetos</h4>
+<p>Tipo primitivo (<code>int</code>, <code>double</code>) vai copiado. Para objeto e vetor, o que se copia é a <strong>referência</strong>. Então o método consegue mudar o <strong>conteúdo</strong> do objeto, mas não troca o objeto de quem chamou. Em Java:</p>
+<pre><code>public class Cap04Passagem {
+    static void mexe(int n, int[] v) {
+        n = 99;
+        v[0] = 99;
+        v = new int[] {7, 7};
+        v[1] = 7;
+    }
+
+    public static void main(String[] args) {
+        int n = 1;
+        int[] v = {1, 2};
+        mexe(n, v);
+        System.out.println(n + " " + v[0] + " " + v[1]);
+    }
+}</code></pre>
+<p>Saída: <code>1 99 2</code>. O <code>n = 99</code> morreu com a cópia. O <code>v[0] = 99</code> mexeu no vetor original. Depois do <code>new</code>, o parâmetro passou a apontar para outro vetor, e o <code>v[1] = 7</code> não chegou ao <code>main</code>.</p>
+
+<h4>Em Python: passagem por atribuição</h4>
+<p>O parâmetro vira mais um nome para o mesmo objeto. Alterar o objeto por dentro (como <code>append</code>) aparece fora. Reatribuir o nome (<code>lista = [0]</code>) não aparece. Em Python:</p>
+<pre><code>def mexe(n, lista):
+    n = 99
+    lista.append(4)
+    lista = [0]
+    lista.append(5)
+
+n = 1
+dados = [1, 2, 3]
+mexe(n, dados)
+print(n, dados)</code></pre>
+<p>Saída: <code>1 [1, 2, 3, 4]</code>.</p>
+
+<h3>Escopo: local × global</h3>
+<ul>
+<li><strong>Variável local</strong>: declarada dentro do módulo. Nasce na chamada e some no retorno.</li>
+<li><strong>Variável global</strong>: declarada fora de todos os módulos. Todos enxergam.</li>
+<li>Se a local tem o mesmo nome da global, a local <strong>esconde</strong> a global dentro do módulo.</li>
+<li>Em Python, quem recebe atribuição dentro da função é local, a menos que se declare <code>global</code>.</li>
+</ul>
+<p>Em Python:</p>
+<pre><code>total = 10
+
+def soma_local():
+    total = 5
+    return total
+
+def soma_global():
+    global total
+    total = total + 1
+    return total
+
+print(soma_local(), total)
+print(soma_global(), total)</code></pre>
+<p>Saída: <code>5 10</code> e depois <code>11 11</code>. Sem o <code>global</code>, uma função que lê <code>x</code> e depois faz <code>x = x + 1</code> dá <code>UnboundLocalError</code>: o Python já trata <code>x</code> como local desde o início da função.</p>
+
+<h3>Pilha de chamadas e registro de ativação</h3>
+<p>Cada chamada ganha um <strong>registro de ativação</strong> (frame) na <strong>pilha de execução</strong>. Ele guarda os parâmetros, as variáveis locais e o endereço de retorno. A chamada nova fica no topo. Quando ela termina, o registro sai da pilha e o controle volta para quem chamou. É uma pilha porque a última chamada a entrar é a primeira a sair.</p>
+
+<h3>Recursão</h3>
+<p>Uma função é <strong>recursiva</strong> quando chama a si mesma com um problema menor. Ela precisa de duas partes:</p>
+<ul>
+<li><strong>Caso base</strong>: o problema pequeno, resolvido direto, sem nova chamada.</li>
+<li><strong>Passo recursivo</strong>: reduz o problema e chama de novo, chegando cada vez mais perto do caso base.</li>
+</ul>
+<p>Sem caso base (ou sem chegar a ele), as chamadas não param: a pilha enche e ocorre estouro de pilha (<em>stack overflow</em>). O Python avisa com <code>RecursionError</code>.</p>
+
+<h4>Fatorial</h4>
+<p>n! = n × (n − 1)!, com 0! = 1! = 1. Em pseudocódigo:</p>
+<pre><code>funcao fat(n: inteiro): inteiro
+inicio
+    se n &lt;= 1 entao
+        retorne 1
+    senao
+        retorne n * fat(n - 1)
+    fimse
+fimfuncao</code></pre>
+<p>Rastreio de <code>fat(4)</code>, gerado pela tradução em Python (cada recuo é um nível da pilha):</p>
+<pre><code>fat(4) chamada
+  fat(3) chamada
+    fat(2) chamada
+      fat(1) chamada
+      fat(1) devolve 1
+    fat(2) devolve 2
+  fat(3) devolve 6
+fat(4) devolve 24</code></pre>
+<p>As multiplicações só acontecem <strong>na volta</strong>. Na ida, cada chamada fica esperando a de cima.</p>
+
+<svg viewBox="0 0 620 350" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Pilha de chamadas de fat(4) no ponto mais fundo. De baixo para cima: main, que chamou fat(4); fat(4) com n igual a 4, esperando fat(3); fat(3) com n igual a 3, esperando fat(2); fat(2) com n igual a 2, esperando fat(1); e no topo fat(1) com n igual a 1, caso base. À direita, a ordem da volta, de cima para baixo: primeiro fat(1) devolve 1; segundo, fat(2) devolve 2 vezes 1 igual a 2; terceiro, fat(3) devolve 3 vezes 2 igual a 6; quarto, fat(4) devolve 4 vezes 6 igual a 24; por fim main escreve 24. Cada chamada empilha um registro de ativação com parâmetros, variáveis locais e endereço de retorno.</title>
+<defs><marker id="c04setb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="150" y="30" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Pilha no ponto mais fundo</text>
+<text x="465" y="30" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Volta: cada um devolve e sai</text>
+<rect x="20" y="50" width="260" height="40" rx="5" fill="#fbe4e2" stroke="#b3261e"/>
+<text x="150" y="75" font-size="13" fill="#17202a" text-anchor="middle">fat(1): n = 1, caso base</text>
+<rect x="20" y="98" width="260" height="40" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="150" y="123" font-size="13" fill="#17202a" text-anchor="middle">fat(2): n = 2, espera fat(1)</text>
+<rect x="20" y="146" width="260" height="40" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="150" y="171" font-size="13" fill="#17202a" text-anchor="middle">fat(3): n = 3, espera fat(2)</text>
+<rect x="20" y="194" width="260" height="40" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="150" y="219" font-size="13" fill="#17202a" text-anchor="middle">fat(4): n = 4, espera fat(3)</text>
+<rect x="20" y="242" width="260" height="40" rx="5" fill="#eef1f4" stroke="#4a5868"/>
+<text x="150" y="267" font-size="13" fill="#17202a" text-anchor="middle">main: chamou fat(4)</text>
+<line x1="282" y1="70" x2="326" y2="70" stroke="#4a5868" stroke-width="2" marker-end="url(#c04setb)"/>
+<line x1="282" y1="118" x2="326" y2="118" stroke="#4a5868" stroke-width="2" marker-end="url(#c04setb)"/>
+<line x1="282" y1="166" x2="326" y2="166" stroke="#4a5868" stroke-width="2" marker-end="url(#c04setb)"/>
+<line x1="282" y1="214" x2="326" y2="214" stroke="#4a5868" stroke-width="2" marker-end="url(#c04setb)"/>
+<line x1="282" y1="262" x2="326" y2="262" stroke="#4a5868" stroke-width="2" marker-end="url(#c04setb)"/>
+<rect x="330" y="50" width="240" height="40" rx="5" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="450" y="75" font-size="13" fill="#17202a" text-anchor="middle">1º devolve 1</text>
+<rect x="330" y="98" width="240" height="40" rx="5" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="450" y="123" font-size="13" fill="#17202a" text-anchor="middle">2º devolve 2 × 1 = 2</text>
+<rect x="330" y="146" width="240" height="40" rx="5" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="450" y="171" font-size="13" fill="#17202a" text-anchor="middle">3º devolve 3 × 2 = 6</text>
+<rect x="330" y="194" width="240" height="40" rx="5" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="450" y="219" font-size="13" fill="#17202a" text-anchor="middle">4º devolve 4 × 6 = 24</text>
+<rect x="330" y="242" width="240" height="40" rx="5" fill="#2e7d32"/>
+<text x="450" y="267" font-size="13" fill="#ffffff" text-anchor="middle">main escreve 24</text>
+<line x1="595" y1="55" x2="595" y2="278" stroke="#2e7d32" stroke-width="2" marker-end="url(#c04setb)"/>
+<text x="310" y="312" font-size="13" fill="#17202a" text-anchor="middle">Cada chamada empilha um registro de ativação (frame):</text>
+<text x="310" y="334" font-size="13" fill="#17202a" text-anchor="middle">parâmetros, variáveis locais e endereço de retorno.</text>
+</svg>
+
+<h4>Fibonacci: a recursão que repete trabalho</h4>
+<p>fib(0) = 0, fib(1) = 1 e fib(n) = fib(n − 1) + fib(n − 2). A versão recursiva direta recalcula os mesmos valores muitas vezes. O número de chamadas cresce de forma exponencial. Contado rodando o código:</p>
+<table>
+<thead><tr><th>Chamada</th><th>Resultado</th><th>Nº de chamadas</th></tr></thead>
+<tbody>
+<tr><td>fib(4)</td><td>3</td><td>9</td></tr>
+<tr><td>fib(5)</td><td>5</td><td>15</td></tr>
+<tr><td>fib(10)</td><td>55</td><td>177</td></tr>
+<tr><td>fib(30)</td><td>832040</td><td>2.692.537</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Árvore de chamadas de fib(4), com 9 chamadas. fib(4) chama fib(3) e fib(2). fib(3) chama fib(2) e fib(1). O fib(2) de baixo chama fib(1) e fib(0). O fib(2) da direita chama fib(1) e fib(0). Os dois fib(2), em laranja, são o mesmo cálculo feito duas vezes. As folhas, em verde, são casos base fib(1) e fib(0). Contagem: fib(4) faz 9 chamadas, fib(5) faz 15, fib(10) faz 177 e fib(30) faz 2.692.537. Com memoização, cada fib(k) é calculado uma vez só.</title>
+<line x1="310" y1="58" x2="170" y2="102" stroke="#4a5868" stroke-width="2"/>
+<line x1="310" y1="58" x2="450" y2="102" stroke="#4a5868" stroke-width="2"/>
+<line x1="170" y1="128" x2="90" y2="172" stroke="#4a5868" stroke-width="2"/>
+<line x1="170" y1="128" x2="250" y2="172" stroke="#4a5868" stroke-width="2"/>
+<line x1="450" y1="128" x2="390" y2="172" stroke="#4a5868" stroke-width="2"/>
+<line x1="450" y1="128" x2="510" y2="172" stroke="#4a5868" stroke-width="2"/>
+<line x1="90" y1="198" x2="45" y2="232" stroke="#4a5868" stroke-width="2"/>
+<line x1="90" y1="198" x2="140" y2="232" stroke="#4a5868" stroke-width="2"/>
+<ellipse cx="310" cy="40" rx="44" ry="18" fill="#0b4f8f"/>
+<text x="310" y="45" font-size="13" fill="#ffffff" text-anchor="middle">fib(4)</text>
+<ellipse cx="170" cy="110" rx="44" ry="18" fill="#0b4f8f"/>
+<text x="170" y="115" font-size="13" fill="#ffffff" text-anchor="middle">fib(3)</text>
+<ellipse cx="450" cy="110" rx="44" ry="18" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="450" y="115" font-size="13" fill="#17202a" text-anchor="middle">fib(2)</text>
+<ellipse cx="90" cy="180" rx="44" ry="18" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="90" y="185" font-size="13" fill="#17202a" text-anchor="middle">fib(2)</text>
+<ellipse cx="250" cy="180" rx="44" ry="18" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="250" y="185" font-size="13" fill="#17202a" text-anchor="middle">fib(1)</text>
+<ellipse cx="390" cy="180" rx="44" ry="18" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="390" y="185" font-size="13" fill="#17202a" text-anchor="middle">fib(1)</text>
+<ellipse cx="510" cy="180" rx="44" ry="18" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="510" y="185" font-size="13" fill="#17202a" text-anchor="middle">fib(0)</text>
+<ellipse cx="50" cy="250" rx="44" ry="18" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="50" y="255" font-size="13" fill="#17202a" text-anchor="middle">fib(1)</text>
+<ellipse cx="145" cy="250" rx="44" ry="18" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="145" y="255" font-size="13" fill="#17202a" text-anchor="middle">fib(0)</text>
+<rect x="250" y="222" width="360" height="56" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="430" y="245" font-size="13" fill="#17202a" text-anchor="middle">laranja: fib(2) calculado 2 vezes</text>
+<text x="430" y="267" font-size="13" fill="#17202a" text-anchor="middle">verde: casos base (folhas)</text>
+<text x="310" y="302" font-size="13" fill="#17202a" text-anchor="middle">fib(4): 9 chamadas · fib(5): 15 · fib(10): 177 · fib(30): 2.692.537</text>
+<text x="310" y="322" font-size="13" fill="#2e7d32" text-anchor="middle">Com memoização, cada fib(k) é calculado uma vez só.</text>
+</svg>
+
+<h4>Memoização</h4>
+<p><strong>Memoizar</strong> é guardar um resultado já calculado para reaproveitar, em vez de calcular de novo. Gasta memória extra, mas o Fibonacci passa a calcular cada valor uma só vez. Em Python:</p>
+<pre><code>from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fibm(n):
+    if n &lt; 2:
+        return n
+    return fibm(n - 1) + fibm(n - 2)
+
+print(fibm(30), fibm.cache_info())</code></pre>
+<p>Saída: <code>832040 CacheInfo(hits=28, misses=31, maxsize=None, currsize=31)</code>. São 31 cálculos (fib(0) a fib(30)), contra 2.692.537 chamadas sem cache.</p>
+
+<h4>Potência</h4>
+<ul>
+<li>Versão simples: b<sup>n</sup> = b × b<sup>n−1</sup>, com b<sup>0</sup> = 1. Faz n multiplicações e n + 1 chamadas.</li>
+<li>Versão rápida: calcula m = b<sup>n div 2</sup> uma vez e devolve m × m (vezes b se n for ímpar). O expoente cai pela metade a cada chamada.</li>
+<li>Rodando com n = 64: a simples fez 64 multiplicações; a rápida, 8.</li>
+</ul>
+
+<h4>Torre de Hanói</h4>
+<p>Três pinos e n discos de tamanhos diferentes. Regra: mover um disco por vez e nunca pôr disco maior sobre menor. A solução recursiva para levar n discos de A para C:</p>
+<ol>
+<li>Leve n − 1 discos de A para B (usando C).</li>
+<li>Mova o disco maior de A para C.</li>
+<li>Leve n − 1 discos de B para C (usando A).</li>
+</ol>
+<p>Em C:</p>
+<pre><code>void hanoi(int n, char ori, char dest, char aux) {
+    if (n == 0)
+        return;
+    hanoi(n - 1, ori, aux, dest);
+    printf("disco %d de %c para %c\n", n, ori, dest);
+    hanoi(n - 1, aux, dest, ori);
+}</code></pre>
+<p>Com <code>hanoi(3, 'A', 'C', 'B')</code>, saem 7 linhas: disco 1 de A para C; 2 de A para B; 1 de C para B; 3 de A para C; 1 de B para A; 2 de B para C; 1 de A para C.</p>
+<div class="exemplo">
+<p>Quantos movimentos? M(n) = 2·M(n − 1) + 1, com M(1) = 1. Isso dá <strong>M(n) = 2<sup>n</sup> − 1</strong>. Conferido com contador para n de 1 a 20: n = 3 dá 7; n = 4 dá 15; n = 10 dá 1.023; n = 20 dá 1.048.575. Com 64 discos, 2<sup>64</sup> − 1 ≈ 1,8 × 10<sup>19</sup> movimentos.</p>
+</div>
+
+<h4>Recursão de cauda</h4>
+<p>É de <strong>cauda</strong> quando a chamada recursiva é a <strong>última operação</strong> da função: nada fica para fazer na volta. Assim, o compilador pode reaproveitar o registro atual em vez de empilhar outro, economizando memória. Nem toda linguagem faz essa otimização. Em Python:</p>
+<pre><code>def soma(n):              # não é de cauda
+    if n == 0:
+        return 0
+    return n + soma(n - 1)
+
+def soma_cauda(n, acc=0):  # é de cauda
+    if n == 0:
+        return acc
+    return soma_cauda(n - 1, acc + n)</code></pre>
+<p>As duas dão 5050 para n = 100. Em <code>soma</code>, a soma <code>n + ...</code> ainda espera a volta. O limite padrão de recursão do Python (<code>sys.getrecursionlimit()</code>) é 1000, e <code>soma_cauda(5000)</code> dá <code>RecursionError</code>: o Python não faz a otimização de cauda.</p>
+
+<div class="atencao">
+<ul>
+<li>Java não tem passagem por referência: objetos e vetores vão com a referência copiada.</li>
+<li>Em Java, mudar <code>v[0]</code> dentro do método aparece fora; trocar <code>v</code> por um <code>new</code> não aparece.</li>
+<li>Em C, ponteiro como parâmetro continua sendo passagem por valor (do endereço).</li>
+<li>Toda recursão precisa de caso base alcançável; sem ele, estouro de pilha.</li>
+<li>Hanói: 2<sup>n</sup> − 1 movimentos, não 2<sup>n</sup>.</li>
+<li>Fibonacci recursivo puro é exponencial; com memoização, cada valor é calculado uma vez.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Procedimento não devolve valor; função devolve com retorne e entra em expressões.</li>
+<li>Parâmetro formal está na declaração; real (argumento) está na chamada; casam pela posição.</li>
+<li>Por valor vai cópia; por referência vai endereço. No VisuAlg, var indica referência.</li>
+<li>C e Java só passam por valor; Python passa por atribuição de objeto.</li>
+<li>Local nasce e morre com a chamada; local com mesmo nome esconde a global.</li>
+<li>Cada chamada empilha um registro de ativação: parâmetros, locais e endereço de retorno.</li>
+<li>Recursão = caso base + passo que se aproxima dele.</li>
+<li>Hanói: 2<sup>n</sup> − 1 movimentos. Fibonacci ingênuo: chamadas exponenciais.</li>
+<li>Recursão de cauda permite reaproveitar o frame; memoização troca memória por tempo.</li>
+</ul>
+</div>

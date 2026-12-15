@@ -1,0 +1,364 @@
+<h2>Paradigmas, linguagens e exceções</h2>
+
+<p>Este capítulo fecha a apostila com o que as bancas perguntam sobre as linguagens em si: paradigmas, como o código vira execução (compilação, interpretação, bytecode), tipos de tipagem, programação funcional, tratamento de exceções e as coleções de Java e Python.</p>
+
+<h3>Paradigmas de programação</h3>
+<p>Paradigma é o <strong>estilo</strong> de organizar a solução. Uma linguagem pode aceitar vários: Python, C++ e Lisp são <strong>multiparadigma</strong>.</p>
+<table>
+<thead><tr><th>Paradigma</th><th>Ideia central</th><th>Exemplos</th></tr></thead>
+<tbody>
+<tr><td>Imperativo</td><td>sequência de comandos que muda o estado (variáveis) passo a passo; diz <strong>como</strong> fazer</td><td>C, Pascal</td></tr>
+<tr><td>Estruturado (procedural)</td><td>imperativo organizado em sequência, decisão, repetição e sub-rotinas, sem desvios soltos (goto)</td><td>C, Pascal</td></tr>
+<tr><td>Orientado a objetos</td><td>objetos que juntam dados e comportamento e trocam mensagens</td><td>Java, Smalltalk</td></tr>
+<tr><td>Funcional</td><td>composição de funções; evita estado mutável e efeitos colaterais</td><td>Haskell, família ML (OCaml)</td></tr>
+<tr><td>Lógico</td><td>fatos e regras; o programa responde a perguntas por dedução</td><td>Prolog</td></tr>
+<tr><td>Declarativo</td><td>descreve <strong>o que</strong> se quer, não o passo a passo</td><td>SQL; funcional e lógico são declarativos</td></tr>
+</tbody>
+</table>
+<p>Atalho de prova: imperativo responde "como"; declarativo responde "o quê". O funcional e o lógico ficam do lado declarativo; o OO normalmente é imperativo por dentro dos métodos.</p>
+
+<h3>Compilação, interpretação e bytecode</h3>
+<ul>
+<li><strong>Compilador</strong>: traduz o programa inteiro antes de rodar e gera outro arquivo (em C, um executável em código de máquina). Erros de sintaxe e de tipo aparecem antes da execução.</li>
+<li><strong>Interpretador</strong>: lê e executa o programa durante a execução, instrução a instrução. Erro numa linha só aparece quando ela é alcançada.</li>
+<li><strong>Bytecode</strong>: um meio-termo. O fonte é compilado para um código intermediário, que uma <strong>máquina virtual</strong> executa. Em Java, o <code>javac</code> gera arquivos <code>.class</code> com bytecode, e a <strong>JVM</strong> os executa. O mesmo <code>.class</code> roda em Windows, Linux ou macOS: "escreva uma vez, rode em qualquer lugar".</li>
+<li><strong>JIT</strong> (<em>just-in-time</em>): a JVM HotSpot começa interpretando o bytecode, descobre os trechos mais usados (os "pontos quentes") e os compila para código nativo durante a execução.</li>
+<li>O CPython também compila o <code>.py</code> para bytecode (guardado em <code>.pyc</code>) e o executa numa máquina virtual. Mesmo assim, Python é chamado de linguagem interpretada.</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três caminhos do código-fonte até a execução. C: arquivo ponto c, compilador gcc, executável em código de máquina, roda direto na CPU. Java: arquivo ponto java, compilador javac, bytecode em arquivo ponto class, JVM que interpreta e usa o JIT para compilar os trechos quentes em código nativo. Python, no CPython: arquivo ponto py, compilado para bytecode ponto pyc, executado pela máquina virtual do interpretador.</title>
+<defs><marker id="c12seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="10" y="30" font-size="14" font-weight="bold" fill="#0b4f8f">C</text>
+<rect x="40" y="12" width="110" height="34" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="95" y="34" font-size="13" fill="#17202a" text-anchor="middle">fonte .c</text>
+<rect x="190" y="12" width="110" height="34" rx="6" fill="#0b4f8f"/>
+<text x="245" y="34" font-size="13" fill="#ffffff" text-anchor="middle">gcc</text>
+<rect x="340" y="12" width="270" height="34" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="475" y="34" font-size="13" fill="#17202a" text-anchor="middle">executável nativo → CPU</text>
+<line x1="150" y1="29" x2="187" y2="29" stroke="#4a5868" stroke-width="2" marker-end="url(#c12seta)"/>
+<line x1="300" y1="29" x2="337" y2="29" stroke="#4a5868" stroke-width="2" marker-end="url(#c12seta)"/>
+<text x="10" y="108" font-size="14" font-weight="bold" fill="#b5562b">Java</text>
+<rect x="40" y="90" width="110" height="34" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="95" y="112" font-size="13" fill="#17202a" text-anchor="middle">fonte .java</text>
+<rect x="190" y="90" width="110" height="34" rx="6" fill="#fdecd9" stroke="#b5562b" stroke-width="3"/>
+<text x="245" y="112" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">javac</text>
+<rect x="340" y="90" width="110" height="34" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="395" y="112" font-size="13" fill="#17202a" text-anchor="middle">bytecode .class</text>
+<rect x="476" y="74" width="140" height="66" rx="6" fill="#4a5868"/>
+<text x="546" y="96" font-size="13" fill="#ffffff" text-anchor="middle">JVM</text>
+<text x="546" y="114" font-size="12" fill="#ffffff" text-anchor="middle">interpreta + JIT</text>
+<text x="546" y="130" font-size="12" fill="#ffffff" text-anchor="middle">nos trechos quentes</text>
+<line x1="150" y1="107" x2="187" y2="107" stroke="#4a5868" stroke-width="2" marker-end="url(#c12seta)"/>
+<line x1="300" y1="107" x2="337" y2="107" stroke="#4a5868" stroke-width="2" marker-end="url(#c12seta)"/>
+<line x1="450" y1="107" x2="473" y2="107" stroke="#4a5868" stroke-width="2" marker-end="url(#c12seta)"/>
+<text x="10" y="186" font-size="14" font-weight="bold" fill="#2e7d32">Py</text>
+<rect x="40" y="168" width="110" height="34" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="95" y="190" font-size="13" fill="#17202a" text-anchor="middle">fonte .py</text>
+<rect x="190" y="168" width="110" height="34" rx="6" fill="#2e7d32"/>
+<text x="245" y="190" font-size="13" fill="#ffffff" text-anchor="middle">CPython</text>
+<rect x="340" y="168" width="110" height="34" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="395" y="190" font-size="13" fill="#17202a" text-anchor="middle">bytecode .pyc</text>
+<rect x="476" y="160" width="140" height="50" rx="6" fill="#4a5868"/>
+<text x="546" y="181" font-size="12" fill="#ffffff" text-anchor="middle">máquina virtual</text>
+<text x="546" y="198" font-size="12" fill="#ffffff" text-anchor="middle">do interpretador</text>
+<line x1="150" y1="185" x2="187" y2="185" stroke="#4a5868" stroke-width="2" marker-end="url(#c12seta)"/>
+<line x1="300" y1="185" x2="337" y2="185" stroke="#4a5868" stroke-width="2" marker-end="url(#c12seta)"/>
+<line x1="450" y1="185" x2="473" y2="185" stroke="#4a5868" stroke-width="2" marker-end="url(#c12seta)"/>
+<text x="310" y="238" font-size="13" fill="#17202a" text-anchor="middle">bytecode não é código de máquina da CPU: precisa da máquina virtual</text>
+</svg>
+
+<h3>Tipagem: estática × dinâmica, forte × fraca</h3>
+<ul>
+<li><strong>Estática</strong>: o tipo é da <strong>variável</strong> e é conferido na compilação (C, Java). Em Java, <code>int n = "10";</code> nem compila: "incompatible types: String cannot be converted to int".</li>
+<li><strong>Dinâmica</strong>: o tipo é do <strong>valor</strong> e é conferido na execução; a mesma variável pode guardar um inteiro e depois um texto (Python, JavaScript).</li>
+<li><strong>Forte</strong>: a linguagem evita misturar tipos por conta própria. Em Python, <code>1 + '1'</code> dá <code>TypeError</code>; é preciso converter: <code>1 + int('1')</code> dá 2.</li>
+<li><strong>Fraca</strong>: a linguagem converte sozinha. Em JavaScript, <code>1 + '1'</code> dá <code>"11"</code> e <code>'5' * 2</code> dá 10. Em C, <code>int t = 3.99;</code> guarda 3 sem reclamar.</li>
+</ul>
+<p>Os dois eixos são independentes. "Forte" e "fraca" não têm definição oficial única; as bancas usam a classificação da figura.</p>
+
+<svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quadro de tipagem com dois eixos independentes. Na horizontal, estática (tipo conferido na compilação) à esquerda e dinâmica (tipo conferido na execução) à direita. Na vertical, forte em cima (não converte sozinha) e fraca embaixo (converte sozinha). Estática e forte: Java. Dinâmica e forte: Python, onde 1 mais string 1 dá TypeError. Estática e fraca: C, onde int t igual a 3,99 guarda 3. Dinâmica e fraca: JavaScript, onde 1 mais string 1 dá a string 11.</title>
+<text x="230" y="22" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">ESTÁTICA (compilação)</text>
+<text x="470" y="22" font-size="14" font-weight="bold" fill="#6a3d9a" text-anchor="middle">DINÂMICA (execução)</text>
+<text x="55" y="100" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">FORTE</text>
+<text x="55" y="118" font-size="12" fill="#17202a" text-anchor="middle">não converte</text>
+<text x="55" y="134" font-size="12" fill="#17202a" text-anchor="middle">sozinha</text>
+<text x="55" y="210" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">FRACA</text>
+<text x="55" y="228" font-size="12" fill="#17202a" text-anchor="middle">converte</text>
+<text x="55" y="244" font-size="12" fill="#17202a" text-anchor="middle">sozinha</text>
+<rect x="115" y="36" width="230" height="110" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="230" y="80" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">Java</text>
+<text x="230" y="106" font-size="13" fill="#17202a" text-anchor="middle">int n = "10";  →  não compila</text>
+<rect x="355" y="36" width="255" height="110" rx="8" fill="#efe6f7" stroke="#6a3d9a"/>
+<text x="482" y="80" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">Python</text>
+<text x="482" y="106" font-size="13" fill="#17202a" text-anchor="middle">1 + '1'  →  TypeError</text>
+<rect x="115" y="156" width="230" height="104" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="230" y="198" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">C</text>
+<text x="230" y="224" font-size="13" fill="#17202a" text-anchor="middle">int t = 3.99;  →  guarda 3</text>
+<rect x="355" y="156" width="255" height="104" rx="8" fill="#fbe4e2" stroke="#b3261e"/>
+<text x="482" y="198" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">JavaScript</text>
+<text x="482" y="224" font-size="13" fill="#17202a" text-anchor="middle">1 + '1'  →  "11"</text>
+</svg>
+
+<p>Em C, o programa abaixo compila sem aviso com <code>-Wall -Wextra</code>:</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n = 'A' + 1;       /* char vira int: 66 */
+    double d = 7 / 2;      /* 7 / 2 entre int: 3 */
+    int t = 3.99;          /* double vira int: trunca */
+    printf("%d %.1f %d\n", n, d, t);
+    return 0;
+}</code></pre>
+<p>Saída: <code>66 3.0 3</code>. Repare no 3.0: <code>7 / 2</code> é feita entre inteiros (dá 3) e só depois vira <code>double</code>.</p>
+
+<h3>Programação funcional</h3>
+<ul>
+<li><strong>Função de primeira classe</strong>: função é um valor. Pode ir para uma variável, ser passada como argumento e ser devolvida por outra função.</li>
+<li><strong>Função de ordem superior</strong>: recebe ou devolve função (<code>map</code>, <code>filter</code>, <code>reduce</code>).</li>
+<li><strong>Lambda</strong>: função anônima de uma expressão. Python: <code>lambda x: x * 2</code>. Java: <code>x -&gt; x * 2</code>.</li>
+<li><strong>Função pura</strong>: o resultado depende só da entrada e não há efeito colateral (não muda variável de fora, não imprime, não grava arquivo). Mesma entrada, mesma saída, sempre.</li>
+<li><strong>Imutabilidade</strong>: em vez de alterar um dado, cria-se um novo.</li>
+<li><code>map</code> transforma cada item; <code>filter</code> mantém os que passam no teste; <code>reduce</code> acumula tudo num valor só.</li>
+</ul>
+<p>Em Python:</p>
+<pre><code>from functools import reduce
+
+notas = [4, 7, 9, 5, 10]
+
+dobro = lambda n: n * 2             # função anônima
+aprovadas = list(filter(lambda n: n &gt;= 6, notas))
+bonus = list(map(lambda n: n + 1, aprovadas))
+soma = reduce(lambda acc, n: acc + n, bonus, 0)
+print(aprovadas, bonus, soma)
+print([n + 1 for n in notas if n &gt;= 6])   # o mesmo
+
+def aplica(f, valor):               # recebe função
+    return f(valor)
+
+print(aplica(dobro, 21))
+
+total = 0
+def soma_impura(n):                 # muda estado de fora
+    global total
+    total += n
+    return total
+
+def soma_pura(a, b):                # só depende da entrada
+    return a + b
+
+print(soma_impura(5), soma_impura(5), soma_pura(5, 5))</code></pre>
+<p>Saída:</p>
+<pre><code>[7, 9, 10] [8, 10, 11] 29
+[8, 10, 11]
+42
+5 10 10</code></pre>
+<p>A função impura devolveu 5 e depois 10 para a <strong>mesma</strong> entrada. Em Python 3, <code>map</code> e <code>filter</code> devolvem iteradores; por isso o <code>list(...)</code>. O <code>reduce</code> mora no módulo <code>functools</code>.</p>
+<p>Em Java (desde o 8), o mesmo com <em>streams</em> e lambdas:</p>
+<pre><code>List&lt;Integer&gt; notas = List.of(4, 7, 9, 5, 10);
+List&lt;Integer&gt; bonus = notas.stream()
+    .filter(n -&gt; n &gt;= 6)
+    .map(n -&gt; n + 1)
+    .collect(Collectors.toList());
+int soma = bonus.stream().reduce(0, (a, n) -&gt; a + n);
+System.out.println(bonus + " " + soma);   // [8, 10, 11] 29</code></pre>
+<p>Uma lambda Java implementa uma <strong>interface funcional</strong>: interface com um único método abstrato.</p>
+
+<h3>Exceções em Java</h3>
+<p>Exceção é um objeto que sinaliza um erro durante a execução. Ela interrompe o fluxo normal e "sobe" pela pilha de chamadas até achar um <code>catch</code> compatível; se ninguém tratar, o programa termina com a mensagem de erro.</p>
+<ul>
+<li><code>try</code>: o bloco que pode falhar.</li>
+<li><code>catch (Tipo e)</code>: trata a exceção daquele tipo ou de subtipos. O primeiro <code>catch</code> compatível vence.</li>
+<li><code>finally</code>: roda <strong>sempre</strong> que o <code>try</code> termina: sem erro, com erro tratado e até com <code>return</code>. (Só não roda se a JVM for encerrada no meio.)</li>
+<li><code>throw</code> (no corpo do método): <strong>lança</strong> uma exceção, como em <code>throw new IOException("nome vazio")</code>.</li>
+<li><code>throws</code> (na assinatura): <strong>avisa</strong> que o método pode lançar aquele tipo: <code>void abre() throws IOException</code>.</li>
+</ul>
+
+<svg viewBox="0 0 620 280" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Hierarquia de exceções do Java. Throwable no topo, com dois filhos: Error e Exception. Error, não verificada, inclui OutOfMemoryError e StackOverflowError. Exception tem RuntimeException, não verificada, com NullPointerException, ArithmeticException, ArrayIndexOutOfBoundsException, ClassCastException e NumberFormatException; e as demais exceções, verificadas, como IOException, FileNotFoundException e SQLException, que precisam ser tratadas com catch ou declaradas com throws.</title>
+<rect x="235" y="10" width="150" height="36" rx="6" fill="#17202a"/>
+<text x="310" y="33" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Throwable</text>
+<line x1="280" y1="46" x2="115" y2="80" stroke="#4a5868" stroke-width="2"/>
+<line x1="340" y1="46" x2="420" y2="80" stroke="#4a5868" stroke-width="2"/>
+<rect x="20" y="80" width="190" height="36" rx="6" fill="#b3261e"/>
+<text x="115" y="103" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Error</text>
+<rect x="20" y="124" width="190" height="78" rx="6" fill="#fbe4e2" stroke="#b3261e"/>
+<text x="115" y="146" font-size="12" fill="#b3261e" text-anchor="middle">NÃO verificada</text>
+<text x="115" y="168" font-size="13" fill="#17202a" text-anchor="middle">OutOfMemoryError</text>
+<text x="115" y="190" font-size="13" fill="#17202a" text-anchor="middle">StackOverflowError</text>
+<rect x="325" y="80" width="190" height="36" rx="6" fill="#0b4f8f"/>
+<text x="420" y="103" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Exception</text>
+<line x1="380" y1="116" x2="320" y2="140" stroke="#4a5868" stroke-width="2"/>
+<line x1="460" y1="116" x2="520" y2="140" stroke="#4a5868" stroke-width="2"/>
+<rect x="225" y="140" width="200" height="36" rx="6" fill="#fdecd9" stroke="#b5562b" stroke-width="3"/>
+<text x="325" y="163" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">RuntimeException</text>
+<rect x="225" y="180" width="200" height="94" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="325" y="198" font-size="12" fill="#b5562b" text-anchor="middle">NÃO verificadas</text>
+<text x="325" y="216" font-size="12" fill="#17202a" text-anchor="middle">NullPointerException</text>
+<text x="325" y="232" font-size="12" fill="#17202a" text-anchor="middle">ArithmeticException</text>
+<text x="325" y="248" font-size="12" fill="#17202a" text-anchor="middle">ArrayIndexOutOfBounds...</text>
+<text x="325" y="264" font-size="12" fill="#17202a" text-anchor="middle">ClassCast, NumberFormat</text>
+<rect x="435" y="140" width="175" height="36" rx="6" fill="#2e7d32"/>
+<text x="522" y="163" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">demais exceções</text>
+<rect x="435" y="180" width="175" height="94" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="522" y="198" font-size="12" fill="#2e7d32" text-anchor="middle">VERIFICADAS (checked)</text>
+<text x="522" y="216" font-size="12" fill="#17202a" text-anchor="middle">IOException</text>
+<text x="522" y="232" font-size="12" fill="#17202a" text-anchor="middle">FileNotFoundException</text>
+<text x="522" y="248" font-size="12" fill="#17202a" text-anchor="middle">SQLException</text>
+<text x="522" y="264" font-size="12" fill="#17202a" text-anchor="middle">catch ou throws</text>
+</svg>
+
+<p><strong>Verificada (checked)</strong>: o compilador exige "trate ou declare" (<code>catch</code> ou <code>throws</code>). <strong>Não verificada (unchecked)</strong>: <code>RuntimeException</code>, <code>Error</code> e suas subclasses; o compilador não exige nada. Se um método lança <code>IOException</code> e quem chama não trata nem declara, o erro é de compilação: "unreported exception IOException; must be caught or declared to be thrown".</p>
+<p>Em Java, rastreio com <code>finally</code> e <code>return</code>:</p>
+<pre><code>public class Excecoes {
+    static int divide(int a, int b) {
+        try {
+            System.out.println("try");
+            return a / b;
+        } catch (ArithmeticException e) {
+            System.out.println("catch: " + e.getMessage());
+            return -1;
+        } finally {
+            System.out.println("finally");
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(divide(10, 2));
+        System.out.println(divide(10, 0));
+    }
+}</code></pre>
+<p>Saída:</p>
+<pre><code>try
+finally
+5
+try
+catch: / by zero
+finally
+-1</code></pre>
+<p>O <code>finally</code> imprime <strong>antes</strong> do valor devolvido aparecer no <code>main</code>: o <code>return</code> espera o <code>finally</code> terminar. Divisão inteira por zero lança <code>ArithmeticException</code>.</p>
+
+<div class="atencao">
+<ul>
+<li>throw lança a exceção (no corpo); throws declara na assinatura do método.</li>
+<li>RuntimeException e Error são não verificadas; IOException e SQLException são verificadas.</li>
+<li>catch da superclasse antes do da subclasse não compila: "exception ArithmeticException has already been caught".</li>
+<li>finally roda mesmo quando o try ou o catch executa return.</li>
+<li>Python: else roda só se o try NÃO lançou exceção; finally roda sempre.</li>
+</ul>
+</div>
+
+<h3>Exceções em Python</h3>
+<ul>
+<li><code>try</code> / <code>except Tipo</code>: igual ao try/catch. Vários tipos juntos: <code>except (ValueError, TypeError) as e</code>.</li>
+<li><code>else</code>: roda só se o <code>try</code> terminou <strong>sem</strong> exceção. Fica depois de todos os <code>except</code>.</li>
+<li><code>finally</code>: roda sempre, por último.</li>
+<li><code>raise</code>: lança uma exceção. Exceção própria: uma classe que herda de <code>Exception</code>.</li>
+<li>Python não tem exceção verificada: nada obriga a tratar ou declarar.</li>
+</ul>
+<pre><code>def converte(texto):
+    try:
+        n = int(texto)
+    except ValueError:
+        print('não é número')
+        return None
+    else:
+        print('ok')
+        return n
+    finally:
+        print('fim')
+
+print(converte('12'))
+print(converte('x'))
+
+class SaldoInsuficiente(Exception):
+    pass
+
+def saque(saldo, valor):
+    if valor &gt; saldo:
+        raise SaldoInsuficiente(f'faltam {valor - saldo}')
+    return saldo - valor
+
+try:
+    saque(100, 150)
+except SaldoInsuficiente as e:
+    print('erro:', e)</code></pre>
+<p>Saída:</p>
+<pre><code>ok
+fim
+12
+não é número
+fim
+None
+erro: faltam 50</code></pre>
+
+<h3>Coleções</h3>
+<p>Em Java, as coleções são interfaces <strong>genéricas</strong>: o tipo vai entre <code>&lt; &gt;</code> e precisa ser classe (<code>Integer</code>, não <code>int</code>).</p>
+<table>
+<thead><tr><th>Interface Java</th><th>Regra</th><th>Implementações comuns</th></tr></thead>
+<tbody>
+<tr><td><code>List&lt;E&gt;</code></td><td>ordenada por posição, aceita repetidos, acesso por índice</td><td>ArrayList, LinkedList</td></tr>
+<tr><td><code>Set&lt;E&gt;</code></td><td>não aceita repetidos</td><td>HashSet (sem ordem), TreeSet (ordenado)</td></tr>
+<tr><td><code>Map&lt;K,V&gt;</code></td><td>chave → valor; chave não se repete</td><td>HashMap, TreeMap</td></tr>
+</tbody>
+</table>
+<pre><code>List&lt;String&gt; lista =
+    new ArrayList&lt;&gt;(List.of("RS", "SC", "RS"));
+Set&lt;String&gt; conj = new TreeSet&lt;&gt;(lista);
+Map&lt;String, Integer&gt; mapa = new TreeMap&lt;&gt;();
+mapa.put("RS", 497);
+mapa.put("SC", 295);
+mapa.put("RS", 500);            // mesma chave: troca
+System.out.println(lista + " " + lista.get(0));
+System.out.println(conj + " " + conj.size());
+System.out.println(mapa + " " + mapa.get("RS"));</code></pre>
+<p>Saída:</p>
+<pre><code>[RS, SC, RS] RS
+[RS, SC] 2
+{RS=500, SC=295} 500</code></pre>
+
+<table>
+<thead><tr><th>Python</th><th>Escrita</th><th>Características</th></tr></thead>
+<tbody>
+<tr><td><code>list</code></td><td><code>[3, 1, 3]</code></td><td>mutável, ordenada, aceita repetidos</td></tr>
+<tr><td><code>tuple</code></td><td><code>(3, 1, 3)</code></td><td><strong>imutável</strong>, ordenada, aceita repetidos; pode ser chave de dict se os itens forem imutáveis</td></tr>
+<tr><td><code>set</code></td><td><code>{3, 1, 3}</code></td><td>mutável, sem ordem garantida, sem repetidos (vira {1, 3})</td></tr>
+<tr><td><code>dict</code></td><td><code>{'RS': 497}</code></td><td>mutável; chave → valor; chave precisa ser imutável (hasheável)</td></tr>
+</tbody>
+</table>
+<p>Em Python:</p>
+<pre><code>lista = [3, 1, 3]
+tupla = (3, 1, 3)
+conj = {3, 1, 3}
+dic = {'RS': 497, 'SC': 295}
+lista.append(2)
+dic['RS'] = 500
+print(lista, tupla, conj, dic)
+try:
+    tupla[0] = 9
+except TypeError as e:
+    print('TypeError:', e)
+coord = {(30, 51): 'Porto Alegre'}     # tupla é chave
+try:
+    coord[[30, 51]] = 'x'
+except TypeError as e:
+    print('TypeError:', e)</code></pre>
+<p>Saída:</p>
+<pre><code>[3, 1, 3, 2] (3, 1, 3) {1, 3} {'RS': 500, 'SC': 295}
+TypeError: 'tuple' object does not support item assignment
+TypeError: unhashable type: 'list'</code></pre>
+<p>Strings e números também são imutáveis em Python; listas, conjuntos e dicionários são mutáveis.</p>
+
+<div class="resumo">
+<ul>
+<li>Imperativo diz como (comandos que mudam estado); declarativo diz o quê (SQL, funcional, lógico).</li>
+<li>Funcional: Haskell, ML; lógico: Prolog; OO: Java, Smalltalk; Python é multiparadigma.</li>
+<li>javac gera bytecode (.class); a JVM interpreta e o JIT compila os trechos quentes para código nativo.</li>
+<li>Estática × dinâmica: quando o tipo é conferido. Forte × fraca: se a linguagem converte sozinha.</li>
+<li>Função pura não tem efeito colateral; map transforma, filter seleciona, reduce acumula.</li>
+<li>Java: checked (IOException) exige catch ou throws; RuntimeException e Error são unchecked.</li>
+<li>throw lança; throws declara; finally roda sempre, até com return.</li>
+<li>Python: try/except/else/finally; else só sem exceção; raise lança.</li>
+<li>List aceita repetidos, Set não, Map tem chaves únicas; tuple de imutáveis pode ser chave de dict, list não.</li>
+</ul>
+</div>

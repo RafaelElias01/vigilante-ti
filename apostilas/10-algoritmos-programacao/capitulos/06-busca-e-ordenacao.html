@@ -1,0 +1,487 @@
+<h2>Busca e ordenação</h2>
+
+<p>Buscar e ordenar são as tarefas mais comuns com vetores. As bancas cobram três coisas: o <strong>passo a passo</strong> de uma passada, o <strong>número de comparações</strong> e a tabela de <strong>complexidade, estabilidade e in-place</strong>. As notações O, Ω e Θ estão no capítulo 05.</p>
+
+<h3>Busca sequencial</h3>
+<ul>
+<li>Olha um elemento por vez, do início ao fim, até achar ou acabar o vetor.</li>
+<li>Funciona em vetor <strong>desordenado</strong>.</li>
+<li>Comparações: melhor caso 1; pior caso n (chave no fim ou ausente); caso médio (n + 1)/2. É O(n).</li>
+<li><strong>Sentinela</strong>: copiar a chave para uma posição extra no fim garante que o laço para, e cada volta deixa de testar o fim do vetor.</li>
+</ul>
+
+<h3>Busca binária</h3>
+<p><strong>Pré-condição: o vetor tem de estar ordenado.</strong> A cada passo, compara a chave com o elemento do meio e descarta a metade onde ela não pode estar. Em C:</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int binaria(int v[], int n, int x) {
+    int ini = 0, fim = n - 1;
+    while (ini &lt;= fim) {
+        int meio = (ini + fim) / 2;
+        printf("ini=%d fim=%d meio=%d\n", ini, fim, meio);
+        if (v[meio] == x)
+            return meio;
+        if (v[meio] &lt; x)
+            ini = meio + 1;
+        else
+            fim = meio - 1;
+    }
+    return -1;
+}
+
+int main(void) {
+    int v[] = {3, 8, 12, 15, 21, 27, 33, 40, 46, 52, 60};
+    printf("achou em %d\n", binaria(v, 11, 46));
+    return 0;
+}</code></pre>
+<p>Saída:</p>
+<pre><code>ini=0 fim=10 meio=5
+ini=6 fim=10 meio=8
+achou em 8</code></pre>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Busca binária de 46 no vetor ordenado 3, 8, 12, 15, 21, 27, 33, 40, 46, 52, 60, índices 0 a 10. Passo 1: ini 0, fim 10, meio 5, valor 27; como 27 é menor que 46, descarta a metade esquerda. Passo 2: ini 6, fim 10, meio 8, valor 46: achou em 2 passos. Pior caso: piso de log na base 2 de n, mais 1 passos; n igual a mil dá 10, n igual a 1024 dá 11, um milhão dá 20. Pré-condição: o vetor precisa estar ordenado.</title>
+<text x="310" y="24" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Busca binária de 46 (vetor ordenado, 11 elementos)</text>
+<text x="60" y="50" font-size="12" fill="#4a5868" text-anchor="middle">0</text>
+<text x="110" y="50" font-size="12" fill="#4a5868" text-anchor="middle">1</text>
+<text x="160" y="50" font-size="12" fill="#4a5868" text-anchor="middle">2</text>
+<text x="210" y="50" font-size="12" fill="#4a5868" text-anchor="middle">3</text>
+<text x="260" y="50" font-size="12" fill="#4a5868" text-anchor="middle">4</text>
+<text x="310" y="50" font-size="12" fill="#4a5868" text-anchor="middle">5</text>
+<text x="360" y="50" font-size="12" fill="#4a5868" text-anchor="middle">6</text>
+<text x="410" y="50" font-size="12" fill="#4a5868" text-anchor="middle">7</text>
+<text x="460" y="50" font-size="12" fill="#4a5868" text-anchor="middle">8</text>
+<text x="510" y="50" font-size="12" fill="#4a5868" text-anchor="middle">9</text>
+<text x="560" y="50" font-size="12" fill="#4a5868" text-anchor="middle">10</text>
+<rect x="37" y="58" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="60" y="80" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<rect x="87" y="58" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="110" y="80" font-size="14" fill="#17202a" text-anchor="middle">8</text>
+<rect x="137" y="58" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="160" y="80" font-size="14" fill="#17202a" text-anchor="middle">12</text>
+<rect x="187" y="58" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="210" y="80" font-size="14" fill="#17202a" text-anchor="middle">15</text>
+<rect x="237" y="58" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="260" y="80" font-size="14" fill="#17202a" text-anchor="middle">21</text>
+<rect x="287" y="58" width="46" height="34" rx="4" fill="#fdecd9" stroke="#b5562b"/>
+<text x="310" y="80" font-size="14" fill="#17202a" text-anchor="middle">27</text>
+<rect x="337" y="58" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="360" y="80" font-size="14" fill="#17202a" text-anchor="middle">33</text>
+<rect x="387" y="58" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="410" y="80" font-size="14" fill="#17202a" text-anchor="middle">40</text>
+<rect x="437" y="58" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="460" y="80" font-size="14" fill="#17202a" text-anchor="middle">46</text>
+<rect x="487" y="58" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="510" y="80" font-size="14" fill="#17202a" text-anchor="middle">52</text>
+<rect x="537" y="58" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="560" y="80" font-size="14" fill="#17202a" text-anchor="middle">60</text>
+<text x="310" y="114" font-size="13" fill="#17202a" text-anchor="middle">Passo 1: ini = 0, fim = 10, meio = 5 → 27 &lt; 46: descarta a metade esquerda</text>
+<rect x="37" y="126" width="46" height="34" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<text x="60" y="148" font-size="14" fill="#4a5868" text-anchor="middle">3</text>
+<rect x="87" y="126" width="46" height="34" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<text x="110" y="148" font-size="14" fill="#4a5868" text-anchor="middle">8</text>
+<rect x="137" y="126" width="46" height="34" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<text x="160" y="148" font-size="14" fill="#4a5868" text-anchor="middle">12</text>
+<rect x="187" y="126" width="46" height="34" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<text x="210" y="148" font-size="14" fill="#4a5868" text-anchor="middle">15</text>
+<rect x="237" y="126" width="46" height="34" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<text x="260" y="148" font-size="14" fill="#4a5868" text-anchor="middle">21</text>
+<rect x="287" y="126" width="46" height="34" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<text x="310" y="148" font-size="14" fill="#4a5868" text-anchor="middle">27</text>
+<rect x="337" y="126" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="360" y="148" font-size="14" fill="#17202a" text-anchor="middle">33</text>
+<rect x="387" y="126" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="410" y="148" font-size="14" fill="#17202a" text-anchor="middle">40</text>
+<rect x="437" y="126" width="46" height="34" rx="4" fill="#2e7d32" stroke="#2e7d32"/>
+<text x="460" y="148" font-size="14" fill="#ffffff" text-anchor="middle">46</text>
+<rect x="487" y="126" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="510" y="148" font-size="14" fill="#17202a" text-anchor="middle">52</text>
+<rect x="537" y="126" width="46" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="560" y="148" font-size="14" fill="#17202a" text-anchor="middle">60</text>
+<text x="310" y="182" font-size="13" fill="#2e7d32" text-anchor="middle">Passo 2: ini = 6, fim = 10, meio = 8 → achou o 46 em 2 passos</text>
+<rect x="10" y="200" width="600" height="90" rx="8" fill="#eef1f4" stroke="#4a5868"/>
+<text x="310" y="226" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Pior caso: ⌊log₂ n⌋ + 1 passos</text>
+<text x="310" y="250" font-size="13" fill="#17202a" text-anchor="middle">n = 1.000 → 10 · n = 1.024 → 11 · n = 1.000.000 → 20</text>
+<text x="310" y="274" font-size="13" fill="#b3261e" text-anchor="middle">Pré-condição: o vetor precisa estar ordenado.</text>
+</svg>
+
+<div class="exemplo">
+<p>Quantos passos no pior caso? <strong>⌊log₂ n⌋ + 1</strong> comparações com o meio. Conferido rodando a busca para todas as chaves possíveis: n = 8 → 4; n = 10 → 4; n = 16 → 5; n = 100 → 7; n = 1.000 → 10; n = 1.024 → 11; n = 1.000.000 → 20. Buscar 10 no vetor acima (ausente) levou 4 passos: meio 5, 2, 0 e 1.</p>
+</div>
+<ul>
+<li>Complexidade: O(log n) no pior caso; O(1) no melhor (a chave está bem no meio).</li>
+<li>Em pseudocódigo com vetor de 1 a n, o meio é <code>(ini + fim) div 2</code>.</li>
+<li>Em vetor desordenado o resultado não tem garantia, mesmo que às vezes acerte.</li>
+</ul>
+
+<h3>Ordenações simples: O(n²)</h3>
+<h4>Bolha (bubble sort)</h4>
+<p>Compara vizinhos e troca se estiverem fora de ordem. Ao fim de cada passada, o maior da parte ainda desordenada "borbulha" até o fim. Com a <strong>flag</strong> <code>trocou</code>, para quando uma passada inteira não faz troca. Em C:</p>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+
+int main(void) {
+    int v[] = {3, 1, 2, 5, 4, 6};
+    int n = 6, comp = 0;
+    for (int p = 0; p &lt; n - 1; p++) {
+        bool trocou = false;
+        for (int j = 0; j &lt; n - 1 - p; j++) {
+            comp++;
+            if (v[j] &gt; v[j + 1]) {
+                int t = v[j];
+                v[j] = v[j + 1];
+                v[j + 1] = t;
+                trocou = true;
+            }
+        }
+        printf("passada %d:", p + 1);
+        for (int k = 0; k &lt; n; k++)
+            printf(" %d", v[k]);
+        printf("\n");
+        if (!trocou)
+            break;
+    }
+    printf("comparacoes: %d\n", comp);
+    return 0;
+}</code></pre>
+<p>Saída:</p>
+<pre><code>passada 1: 1 2 3 4 5 6
+passada 2: 1 2 3 4 5 6
+comparacoes: 9</code></pre>
+<p>A passada 2 não trocou nada, então parou: 5 + 4 = 9 comparações. Sem a flag seriam 5 + 4 + 3 + 2 + 1 = 15, ou seja, n(n − 1)/2. Com vetor já ordenado, a bolha com flag faz só n − 1 comparações: melhor caso O(n).</p>
+
+<h4>Seleção (selection sort)</h4>
+<ul>
+<li>Na passada i, acha o <strong>menor</strong> do trecho que falta e troca com a posição i.</li>
+<li>Faz sempre n(n − 1)/2 comparações, mesmo com o vetor já ordenado: n = 10 deu 45 nos dois casos.</li>
+<li>Faz no máximo n − 1 trocas. É útil quando trocar custa caro.</li>
+<li>Não é estável: a troca longa pode passar um elemento por cima de outro igual.</li>
+</ul>
+
+<h4>Inserção (insertion sort)</h4>
+<ul>
+<li>Pega o próximo elemento e o <strong>insere</strong> na parte já ordenada à esquerda, deslocando os maiores uma casa para a direita.</li>
+<li>Vetor já ordenado: n − 1 comparações, O(n). Vetor em ordem decrescente: n(n − 1)/2. Para n = 10, rodando: 9 e 45.</li>
+<li>Ótima para vetor pequeno ou quase ordenado. É estável e in-place.</li>
+</ul>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Primeira passada de cada algoritmo sobre o vetor 5, 2, 9, 1, 6. Bolha, passada 1: 2, 5, 1, 6, 9; o maior, 9, borbulha até a última posição. Seleção, passada 1: 1, 2, 9, 5, 6; acha o menor, 1, e troca com v de 0, o 5. Inserção, passo 1: 2, 5, 9, 1, 6; insere o 2 antes do 5 e a parte ordenada fica 2, 5. Quicksort, partição com pivô 6, o último: 5, 2, 1, 6, 9; o pivô vai para o lugar final, com menores antes e maiores depois. Heapsort, heap de máximo montado: 9, 6, 5, 1, 2; o maior fica na raiz v de 0 e os filhos do índice i ficam em 2i mais 1 e 2i mais 2.</title>
+<text x="12" y="40" font-size="13" font-weight="bold" fill="#17202a" text-anchor="start">Original</text>
+<rect x="160" y="18" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="180" y="40" font-size="14" fill="#17202a" text-anchor="middle">5</text>
+<rect x="204" y="18" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="224" y="40" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<rect x="248" y="18" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="268" y="40" font-size="14" fill="#17202a" text-anchor="middle">9</text>
+<rect x="292" y="18" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="312" y="40" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<rect x="336" y="18" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="356" y="40" font-size="14" fill="#17202a" text-anchor="middle">6</text>
+<text x="392" y="40" font-size="12" fill="#17202a" text-anchor="start">vetor de entrada</text>
+<text x="12" y="86" font-size="13" font-weight="bold" fill="#17202a" text-anchor="start">Bolha: passada 1</text>
+<rect x="160" y="64" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="180" y="86" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<rect x="204" y="64" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="224" y="86" font-size="14" fill="#17202a" text-anchor="middle">5</text>
+<rect x="248" y="64" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="268" y="86" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<rect x="292" y="64" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="312" y="86" font-size="14" fill="#17202a" text-anchor="middle">6</text>
+<rect x="336" y="64" width="40" height="34" rx="4" fill="#2e7d32" stroke="#0b4f8f"/>
+<text x="356" y="86" font-size="14" fill="#ffffff" text-anchor="middle">9</text>
+<text x="392" y="78" font-size="12" fill="#17202a" text-anchor="start">o maior (9) borbulha</text>
+<text x="392" y="94" font-size="12" fill="#17202a" text-anchor="start">até a última posição</text>
+<text x="12" y="132" font-size="13" font-weight="bold" fill="#17202a" text-anchor="start">Seleção: passada 1</text>
+<rect x="160" y="110" width="40" height="34" rx="4" fill="#2e7d32" stroke="#0b4f8f"/>
+<text x="180" y="132" font-size="14" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="204" y="110" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="224" y="132" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<rect x="248" y="110" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="268" y="132" font-size="14" fill="#17202a" text-anchor="middle">9</text>
+<rect x="292" y="110" width="40" height="34" rx="4" fill="#fdecd9" stroke="#b5562b"/>
+<text x="312" y="132" font-size="14" fill="#17202a" text-anchor="middle">5</text>
+<rect x="336" y="110" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="356" y="132" font-size="14" fill="#17202a" text-anchor="middle">6</text>
+<text x="392" y="124" font-size="12" fill="#17202a" text-anchor="start">acha o menor (1) e</text>
+<text x="392" y="140" font-size="12" fill="#17202a" text-anchor="start">troca com v[0] (o 5)</text>
+<text x="12" y="178" font-size="13" font-weight="bold" fill="#17202a" text-anchor="start">Inserção: passo 1</text>
+<rect x="160" y="156" width="40" height="34" rx="4" fill="#2e7d32" stroke="#0b4f8f"/>
+<text x="180" y="178" font-size="14" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="204" y="156" width="40" height="34" rx="4" fill="#2e7d32" stroke="#0b4f8f"/>
+<text x="224" y="178" font-size="14" fill="#ffffff" text-anchor="middle">5</text>
+<rect x="248" y="156" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="268" y="178" font-size="14" fill="#17202a" text-anchor="middle">9</text>
+<rect x="292" y="156" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="312" y="178" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<rect x="336" y="156" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="356" y="178" font-size="14" fill="#17202a" text-anchor="middle">6</text>
+<text x="392" y="170" font-size="12" fill="#17202a" text-anchor="start">insere o 2 antes do 5;</text>
+<text x="392" y="186" font-size="12" fill="#17202a" text-anchor="start">parte ordenada: 2 5</text>
+<text x="12" y="224" font-size="13" font-weight="bold" fill="#17202a" text-anchor="start">Quick: partição</text>
+<rect x="160" y="202" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="180" y="224" font-size="14" fill="#17202a" text-anchor="middle">5</text>
+<rect x="204" y="202" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="224" y="224" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<rect x="248" y="202" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="268" y="224" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<rect x="292" y="202" width="40" height="34" rx="4" fill="#6a3d9a" stroke="#0b4f8f"/>
+<text x="312" y="224" font-size="14" fill="#ffffff" text-anchor="middle">6</text>
+<rect x="336" y="202" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="356" y="224" font-size="14" fill="#17202a" text-anchor="middle">9</text>
+<text x="392" y="216" font-size="12" fill="#17202a" text-anchor="start">pivô 6 no lugar final:</text>
+<text x="392" y="232" font-size="12" fill="#17202a" text-anchor="start">menores antes, maiores depois</text>
+<text x="12" y="270" font-size="13" font-weight="bold" fill="#17202a" text-anchor="start">Heap: montado</text>
+<rect x="160" y="248" width="40" height="34" rx="4" fill="#6a3d9a" stroke="#0b4f8f"/>
+<text x="180" y="270" font-size="14" fill="#ffffff" text-anchor="middle">9</text>
+<rect x="204" y="248" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="224" y="270" font-size="14" fill="#17202a" text-anchor="middle">6</text>
+<rect x="248" y="248" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="268" y="270" font-size="14" fill="#17202a" text-anchor="middle">5</text>
+<rect x="292" y="248" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="312" y="270" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<rect x="336" y="248" width="40" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="356" y="270" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<text x="392" y="262" font-size="12" fill="#17202a" text-anchor="start">maior na raiz v[0];</text>
+<text x="392" y="278" font-size="12" fill="#17202a" text-anchor="start">filhos de i: 2i+1 e 2i+2</text>
+</svg>
+
+<h4>Shell sort</h4>
+<p>É uma inserção com saltos. Primeiro ordena elementos a distância h; depois diminui h até 1. Com os saltos n/2, n/4, ..., 1, no vetor 9 7 5 3 1 8 6 2 (rodando):</p>
+<table>
+<thead><tr><th>Salto h</th><th>Vetor depois da passada</th><th>O que mudou</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>1 7 5 2 9 8 6 3</td><td>pares a distância 4 ordenados</td></tr>
+<tr><td>2</td><td>1 2 5 3 6 7 9 8</td><td>quase ordenado</td></tr>
+<tr><td>1</td><td>1 2 3 5 6 7 8 9</td><td>inserção comum, já barata</td></tr>
+</tbody>
+</table>
+<p>O desempenho depende da sequência de saltos. Com a sequência original (n/2, n/4, ...), o pior caso é O(n²). Não é estável.</p>
+
+<h3>Dividir e conquistar: O(n log n)</h3>
+<h4>Mergesort (intercalação)</h4>
+<ul>
+<li>Divide o vetor ao meio, ordena cada metade recursivamente e <strong>intercala</strong> as duas metades ordenadas.</li>
+<li>Θ(n log n) em todos os casos: recorrência T(n) = 2T(n/2) + n.</li>
+<li>Usa vetor auxiliar: espaço O(n), não é in-place na versão usual.</li>
+<li>É estável se, no empate, pegar primeiro o elemento da metade esquerda.</li>
+</ul>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mergesort do vetor 5, 2, 9, 1, 6, 3. Fase de dividir, em azul: 5 2 9 1 6 3; depois 5 2 9 e 1 6 3; depois 5, 2 9, 1, 6 3; depois seis elementos sozinhos: 5, 2, 9, 1, 6, 3. Fase de intercalar, em verde: 5, 2 9, 1, 3 6; depois 2 5 9 e 1 3 6; por fim 1 2 3 5 6 9.</title>
+<text x="12" y="34" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="start">dividir</text>
+<rect x="277" y="14" width="176" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="295" y="34" font-size="14" fill="#17202a" text-anchor="middle">5</text>
+<text x="323" y="34" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<text x="351" y="34" font-size="14" fill="#17202a" text-anchor="middle">9</text>
+<text x="379" y="34" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<text x="407" y="34" font-size="14" fill="#17202a" text-anchor="middle">6</text>
+<text x="435" y="34" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<text x="12" y="74" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="start">dividir</text>
+<rect x="262" y="54" width="92" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="280" y="74" font-size="14" fill="#17202a" text-anchor="middle">5</text>
+<text x="308" y="74" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<text x="336" y="74" font-size="14" fill="#17202a" text-anchor="middle">9</text>
+<rect x="376" y="54" width="92" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="394" y="74" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<text x="422" y="74" font-size="14" fill="#17202a" text-anchor="middle">6</text>
+<text x="450" y="74" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<text x="12" y="114" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="start">dividir</text>
+<rect x="232" y="94" width="36" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="250" y="114" font-size="14" fill="#17202a" text-anchor="middle">5</text>
+<rect x="290" y="94" width="64" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="308" y="114" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<text x="336" y="114" font-size="14" fill="#17202a" text-anchor="middle">9</text>
+<rect x="376" y="94" width="36" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="394" y="114" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<rect x="434" y="94" width="64" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="452" y="114" font-size="14" fill="#17202a" text-anchor="middle">6</text>
+<text x="480" y="114" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<text x="12" y="154" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="start">dividir</text>
+<rect x="202" y="134" width="36" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="220" y="154" font-size="14" fill="#17202a" text-anchor="middle">5</text>
+<rect x="260" y="134" width="36" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="278" y="154" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<rect x="318" y="134" width="36" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="336" y="154" font-size="14" fill="#17202a" text-anchor="middle">9</text>
+<rect x="376" y="134" width="36" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="394" y="154" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<rect x="434" y="134" width="36" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="452" y="154" font-size="14" fill="#17202a" text-anchor="middle">6</text>
+<rect x="492" y="134" width="36" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="510" y="154" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<text x="12" y="194" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="start">intercalar</text>
+<rect x="232" y="174" width="36" height="30" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="250" y="194" font-size="14" fill="#17202a" text-anchor="middle">5</text>
+<rect x="290" y="174" width="64" height="30" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="308" y="194" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<text x="336" y="194" font-size="14" fill="#17202a" text-anchor="middle">9</text>
+<rect x="376" y="174" width="36" height="30" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="394" y="194" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<rect x="434" y="174" width="64" height="30" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="452" y="194" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<text x="480" y="194" font-size="14" fill="#17202a" text-anchor="middle">6</text>
+<text x="12" y="234" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="start">intercalar</text>
+<rect x="262" y="214" width="92" height="30" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="280" y="234" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<text x="308" y="234" font-size="14" fill="#17202a" text-anchor="middle">5</text>
+<text x="336" y="234" font-size="14" fill="#17202a" text-anchor="middle">9</text>
+<rect x="376" y="214" width="92" height="30" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="394" y="234" font-size="14" fill="#17202a" text-anchor="middle">1</text>
+<text x="422" y="234" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<text x="450" y="234" font-size="14" fill="#17202a" text-anchor="middle">6</text>
+<text x="12" y="274" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="start">intercalar</text>
+<rect x="277" y="254" width="176" height="30" rx="4" fill="#2e7d32" stroke="#2e7d32"/>
+<text x="295" y="274" font-size="14" fill="#ffffff" text-anchor="middle">1</text>
+<text x="323" y="274" font-size="14" fill="#ffffff" text-anchor="middle">2</text>
+<text x="351" y="274" font-size="14" fill="#ffffff" text-anchor="middle">3</text>
+<text x="379" y="274" font-size="14" fill="#ffffff" text-anchor="middle">5</text>
+<text x="407" y="274" font-size="14" fill="#ffffff" text-anchor="middle">6</text>
+<text x="435" y="274" font-size="14" fill="#ffffff" text-anchor="middle">9</text>
+</svg>
+
+<h4>Quicksort</h4>
+<ul>
+<li>Escolhe um <strong>pivô</strong> e <strong>particiona</strong>: menores antes, maiores depois. O pivô fica no lugar definitivo. Depois ordena cada lado recursivamente.</li>
+<li>Na partição de Lomuto (pivô = último), o vetor 5 2 9 1 6 vira 5 2 1 6 9: o 6 já está no lugar.</li>
+<li>Médio e melhor caso: O(n log n). Pior caso: <strong>O(n²)</strong>, quando o pivô é sempre o menor ou o maior. Com pivô no último e vetor já ordenado, n = 1000 fez 499.500 comparações = n(n − 1)/2. O mesmo n embaralhado fez 11.874.</li>
+<li>É in-place (só a pilha da recursão) e não é estável.</li>
+</ul>
+
+<h4>Heapsort</h4>
+<ul>
+<li>Monta um <strong>heap de máximo</strong> no próprio vetor: todo pai ≥ seus filhos. Com índice base 0, os filhos de i são 2i + 1 e 2i + 2.</li>
+<li>Repete: troca a raiz (o maior) com o último do heap, diminui o heap e reorganiza descendo a nova raiz.</li>
+<li>O(n log n) mesmo no pior caso, in-place, mas não é estável.</li>
+</ul>
+
+<h3>Sem comparar: contagem e radix</h3>
+<p>Ordenação por comparação nunca passa de Ω(n log n) no pior caso. Contagem e radix fogem dessa barreira porque usam o valor da chave como índice.</p>
+<ul>
+<li><strong>Contagem</strong> (counting sort): chaves inteiras de 0 a k. Conta quantas vezes aparece cada valor e reescreve em ordem. Para 3 1 4 1 0 3 com k = 4, o vetor de contagem fica c = [1, 2, 0, 2, 1] e a saída é 0 1 1 3 3 4. Custo O(n + k). Vale quando k é pequeno perto de n. A versão com soma acumulada é estável.</li>
+<li><strong>Radix</strong> (LSD): ordena dígito por dígito, do menos significativo ao mais, com uma ordenação estável em cada dígito (em geral a contagem). Custo O(d(n + k)), d = nº de dígitos.</li>
+</ul>
+<div class="exemplo">
+<p>Radix em 318, 52, 207, 41, 9, 125 (rodando). Pela unidade: 41 52 125 207 318 9. Pela dezena: 207 9 318 125 41 52. Pela centena: 9 41 52 125 207 318. Repare que, na dezena, 207 vem antes de 9 (os dois têm dezena 0) porque a ordem anterior foi mantida: por isso cada passada precisa ser estável.</p>
+</div>
+
+<h3>Estabilidade e in-place</h3>
+<ul>
+<li><strong>Estável</strong>: elementos com chaves iguais saem na mesma ordem em que entraram. Importa ao ordenar por um campo depois de já ter ordenado por outro.</li>
+<li><strong>In-place</strong>: ordena no próprio vetor, com memória extra constante (ou só a pilha da recursão).</li>
+<li>Teste feito com os pares (2,a) (1,b) (2,c) (1,d) (0,e): bolha, inserção e merge mantiveram 2a antes de 2c; seleção, quick (Lomuto, com <code>v[j] &lt;= pivô</code>) e heap inverteram para 2c antes de 2a.</li>
+</ul>
+
+<svg viewBox="0 0 620 340" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tabela comparativa: algoritmo, melhor caso, caso médio, pior caso, se é estável e se é in-place. Bolha com flag: O de n, O de n ao quadrado, O de n ao quadrado, estável, in-place. Seleção: n ao quadrado nos três casos, não estável, in-place. Inserção: O de n, n ao quadrado, n ao quadrado, estável, in-place. Shell: O de n log n, depende da sequência, O de n ao quadrado com os saltos n sobre 2, não estável, in-place. Mergesort: n log n nos três casos, estável, não in-place, espaço O de n. Quicksort: n log n, n log n, pior n ao quadrado, não estável, in-place. Heapsort: n log n nos três casos, não estável, in-place. Contagem: O de n mais k nos três casos, estável, não in-place. Radix: O de d vezes n mais k nos três casos, estável, não in-place. k é a maior chave e d o número de dígitos. Ordenação por comparação tem pior caso de pelo menos n log n.</title>
+<rect x="10" y="10" width="600" height="30" rx="0" fill="#17202a"/>
+<text x="70" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Algoritmo</text>
+<text x="177" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Melhor</text>
+<text x="272" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Médio</text>
+<text x="367" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Pior</text>
+<text x="462" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Estável</text>
+<text x="560" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">In-place</text>
+<rect x="10" y="40" width="600" height="28" rx="0" fill="#ffffff"/>
+<text x="70" y="59" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Bolha (flag)</text>
+<text x="177" y="59" font-size="13" fill="#17202a" text-anchor="middle">O(n)</text>
+<text x="272" y="59" font-size="13" fill="#b3261e" text-anchor="middle">O(n²)</text>
+<text x="367" y="59" font-size="13" fill="#b3261e" text-anchor="middle">O(n²)</text>
+<text x="462" y="59" font-size="13" fill="#2e7d32" text-anchor="middle">sim</text>
+<text x="560" y="59" font-size="13" fill="#17202a" text-anchor="middle">sim</text>
+<rect x="10" y="68" width="600" height="28" rx="0" fill="#eef1f4"/>
+<text x="70" y="87" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Seleção</text>
+<text x="177" y="87" font-size="13" fill="#b3261e" text-anchor="middle">O(n²)</text>
+<text x="272" y="87" font-size="13" fill="#b3261e" text-anchor="middle">O(n²)</text>
+<text x="367" y="87" font-size="13" fill="#b3261e" text-anchor="middle">O(n²)</text>
+<text x="462" y="87" font-size="13" fill="#b3261e" text-anchor="middle">não</text>
+<text x="560" y="87" font-size="13" fill="#17202a" text-anchor="middle">sim</text>
+<rect x="10" y="96" width="600" height="28" rx="0" fill="#ffffff"/>
+<text x="70" y="115" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Inserção</text>
+<text x="177" y="115" font-size="13" fill="#17202a" text-anchor="middle">O(n)</text>
+<text x="272" y="115" font-size="13" fill="#b3261e" text-anchor="middle">O(n²)</text>
+<text x="367" y="115" font-size="13" fill="#b3261e" text-anchor="middle">O(n²)</text>
+<text x="462" y="115" font-size="13" fill="#2e7d32" text-anchor="middle">sim</text>
+<text x="560" y="115" font-size="13" fill="#17202a" text-anchor="middle">sim</text>
+<rect x="10" y="124" width="600" height="28" rx="0" fill="#eef1f4"/>
+<text x="70" y="143" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Shell</text>
+<text x="177" y="143" font-size="13" fill="#17202a" text-anchor="middle">O(n log n)</text>
+<text x="272" y="143" font-size="13" fill="#17202a" text-anchor="middle">depende</text>
+<text x="367" y="143" font-size="13" fill="#b3261e" text-anchor="middle">O(n²)</text>
+<text x="462" y="143" font-size="13" fill="#b3261e" text-anchor="middle">não</text>
+<text x="560" y="143" font-size="13" fill="#17202a" text-anchor="middle">sim</text>
+<rect x="10" y="152" width="600" height="28" rx="0" fill="#ffffff"/>
+<text x="70" y="171" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Mergesort</text>
+<text x="177" y="171" font-size="13" fill="#17202a" text-anchor="middle">O(n log n)</text>
+<text x="272" y="171" font-size="13" fill="#17202a" text-anchor="middle">O(n log n)</text>
+<text x="367" y="171" font-size="13" fill="#17202a" text-anchor="middle">O(n log n)</text>
+<text x="462" y="171" font-size="13" fill="#2e7d32" text-anchor="middle">sim</text>
+<text x="560" y="171" font-size="13" fill="#17202a" text-anchor="middle">não: O(n)</text>
+<rect x="10" y="180" width="600" height="28" rx="0" fill="#eef1f4"/>
+<text x="70" y="199" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Quicksort</text>
+<text x="177" y="199" font-size="13" fill="#17202a" text-anchor="middle">O(n log n)</text>
+<text x="272" y="199" font-size="13" fill="#17202a" text-anchor="middle">O(n log n)</text>
+<text x="367" y="199" font-size="13" fill="#b3261e" text-anchor="middle">O(n²)</text>
+<text x="462" y="199" font-size="13" fill="#b3261e" text-anchor="middle">não</text>
+<text x="560" y="199" font-size="13" fill="#17202a" text-anchor="middle">sim</text>
+<rect x="10" y="208" width="600" height="28" rx="0" fill="#ffffff"/>
+<text x="70" y="227" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Heapsort</text>
+<text x="177" y="227" font-size="13" fill="#17202a" text-anchor="middle">O(n log n)</text>
+<text x="272" y="227" font-size="13" fill="#17202a" text-anchor="middle">O(n log n)</text>
+<text x="367" y="227" font-size="13" fill="#17202a" text-anchor="middle">O(n log n)</text>
+<text x="462" y="227" font-size="13" fill="#b3261e" text-anchor="middle">não</text>
+<text x="560" y="227" font-size="13" fill="#17202a" text-anchor="middle">sim</text>
+<rect x="10" y="236" width="600" height="28" rx="0" fill="#eef1f4"/>
+<text x="70" y="255" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Contagem</text>
+<text x="177" y="255" font-size="13" fill="#17202a" text-anchor="middle">O(n + k)</text>
+<text x="272" y="255" font-size="13" fill="#17202a" text-anchor="middle">O(n + k)</text>
+<text x="367" y="255" font-size="13" fill="#17202a" text-anchor="middle">O(n + k)</text>
+<text x="462" y="255" font-size="13" fill="#2e7d32" text-anchor="middle">sim</text>
+<text x="560" y="255" font-size="13" fill="#17202a" text-anchor="middle">não</text>
+<rect x="10" y="264" width="600" height="28" rx="0" fill="#ffffff"/>
+<text x="70" y="283" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Radix</text>
+<text x="177" y="283" font-size="13" fill="#17202a" text-anchor="middle">O(d(n + k))</text>
+<text x="272" y="283" font-size="13" fill="#17202a" text-anchor="middle">O(d(n + k))</text>
+<text x="367" y="283" font-size="13" fill="#17202a" text-anchor="middle">O(d(n + k))</text>
+<text x="462" y="283" font-size="13" fill="#2e7d32" text-anchor="middle">sim</text>
+<text x="560" y="283" font-size="13" fill="#17202a" text-anchor="middle">não</text>
+<line x1="130" y1="10" x2="130" y2="292" stroke="#4a5868" stroke-width="1"/>
+<line x1="225" y1="10" x2="225" y2="292" stroke="#4a5868" stroke-width="1"/>
+<line x1="320" y1="10" x2="320" y2="292" stroke="#4a5868" stroke-width="1"/>
+<line x1="415" y1="10" x2="415" y2="292" stroke="#4a5868" stroke-width="1"/>
+<line x1="510" y1="10" x2="510" y2="292" stroke="#4a5868" stroke-width="1"/>
+<rect x="10" y="10" width="600" height="282" fill="none" stroke="#4a5868"/>
+<text x="310" y="314" font-size="13" fill="#17202a" text-anchor="middle">k = maior chave; d = nº de dígitos; Shell com saltos n/2, n/4, ..., 1.</text>
+<text x="310" y="334" font-size="13" fill="#b3261e" text-anchor="middle">Por comparação, o pior caso nunca fica abaixo de Ω(n log n).</text>
+</svg>
+
+<h3>Nas linguagens</h3>
+<ul>
+<li><strong>Python</strong>: <code>sorted()</code> e <code>list.sort()</code> usam o Timsort e são garantidamente estáveis.</li>
+<li><strong>Java</strong>: <code>Arrays.sort</code> de <code>int[]</code> usa Dual-Pivot Quicksort; a documentação do Java 17 promete O(n log n) em todos os conjuntos de dados. Para vetor de objetos, é um mergesort adaptativo (derivado do Timsort) e estável.</li>
+<li><strong>C</strong>: <code>qsort</code>, apesar do nome, não é obrigado a ser quicksort e não garante estabilidade nem complexidade.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Busca binária exige vetor ordenado; sem isso, a resposta não vale.</li>
+<li>Pior caso da busca binária: ⌊log₂ n⌋ + 1 comparações (1.000 elementos → 10).</li>
+<li>Seleção faz n(n − 1)/2 comparações até com o vetor ordenado; inserção e bolha com flag fazem n − 1.</li>
+<li>Quicksort é O(n²) no pior caso; mergesort e heapsort são O(n log n) sempre.</li>
+<li>Mergesort é estável mas não in-place; heapsort é in-place mas não estável.</li>
+<li>Contagem e radix não comparam elementos, por isso podem ser lineares.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Busca sequencial: O(n), funciona sem ordenar; médio (n + 1)/2.</li>
+<li>Busca binária: exige ordem; O(log n); pior caso ⌊log₂ n⌋ + 1 passos.</li>
+<li>Bolha leva o maior ao fim; com flag, melhor caso O(n).</li>
+<li>Seleção põe o menor no início; sempre n(n − 1)/2 comparações; não estável.</li>
+<li>Inserção encaixa na parte ordenada; ótima em vetor quase ordenado; estável.</li>
+<li>Shell: inserção com saltos; depende da sequência; não estável.</li>
+<li>Merge: Θ(n log n), estável, O(n) extra. Heap: O(n log n), in-place, não estável.</li>
+<li>Quick: O(n log n) em média, O(n²) no pior caso (pivô ruim), in-place, não estável.</li>
+<li>Contagem O(n + k) e radix O(d(n + k)) não comparam e são estáveis.</li>
+</ul>
+</div>
