@@ -1,0 +1,216 @@
+<h2>Transporte: TCP e UDP</h2>
+
+<p>O IP liga máquinas. A camada de transporte liga <strong>processos</strong>, com o <strong>UDP</strong> (sem conexão) ou o <strong>TCP</strong> (com conexão, confiável).</p>
+
+<h3>Portas, multiplexação e socket</h3>
+<ul>
+<li>A <strong>porta</strong> (16 bits, 0 a 65535) identifica o processo. Várias aplicações dividem o mesmo IP: <strong>multiplexação</strong>.</li>
+<li><strong>Socket</strong> = endereço IP + porta. Exemplo: <code>200.18.10.5:443</code>.</li>
+<li>Uma conexão TCP é um <strong>par de sockets</strong> (origem e destino).</li>
+</ul>
+<table>
+<thead><tr><th>Faixa (RFC 6335)</th><th>Nome</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td>0 a 1023</td><td>bem conhecidas (sistema)</td><td>serviços padrão: 22, 53, 80, 443</td></tr>
+<tr><td>1024 a 49151</td><td>registradas (de usuário)</td><td>serviços registrados na IANA a pedido</td></tr>
+<tr><td>49152 a 65535</td><td>dinâmicas (privadas, efêmeras)</td><td>nunca atribuídas; o cliente sorteia a sua porta de origem</td></tr>
+</tbody>
+</table>
+
+<h3>UDP (RFC 768)</h3>
+<ul>
+<li>Protocolo IP número <strong>17</strong>. Sem conexão: não há handshake.</li>
+<li>Não garante entrega, ordem nem ausência de duplicatas. Sem controle de fluxo ou de congestionamento.</li>
+<li>Cabeçalho de <strong>8 bytes</strong>: porta de origem, porta de destino, comprimento e checksum (16 bits cada).</li>
+<li>Comprimento = cabeçalho + dados: 100 bytes de dados dão 108. Porta de origem opcional (zero).</li>
+<li>Bom para consulta curta (DNS) e tráfego em que atraso pesa mais que perda (voz em tempo real).</li>
+</ul>
+
+<h3>TCP (RFC 9293)</h3>
+<p>A RFC 9293 (2022) substituiu a antiga RFC 793. O TCP (protocolo IP número <strong>6</strong>) entrega um <strong>fluxo de bytes confiável e em ordem</strong>, nos dois sentidos ao mesmo tempo (full-duplex).</p>
+
+<h4>Cabeçalho</h4>
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cabeçalho TCP em linhas de 32 bits. Linha 1: portas de origem e de destino, 16 bits cada. Linha 2: número de sequência, 32 bits. Linha 3: número de reconhecimento, 32 bits. Linha 4: deslocamento 4 bits, reservado 4, flags 8 (CWR, ECE, URG, ACK, PSH, RST, SYN, FIN) e janela 16. Linha 5: checksum e ponteiro de urgência, 16 bits cada. Depois, opções. Sem opções, 20 bytes; no máximo, 60.</title>
+<text x="10" y="16" font-size="12" fill="#4a5868">bit 0</text>
+<text x="430" y="16" font-size="12" fill="#4a5868" text-anchor="end">bit 31</text>
+<rect x="10" y="22" width="210" height="32" fill="#0b4f8f"/>
+<text x="115" y="43" font-size="13" fill="#ffffff" text-anchor="middle">Porta de origem (16)</text>
+<rect x="220" y="22" width="210" height="32" fill="#0b4f8f" stroke="#ffffff"/>
+<text x="325" y="43" font-size="13" fill="#ffffff" text-anchor="middle">Porta de destino (16)</text>
+<rect x="10" y="54" width="420" height="32" fill="#2e7d32"/>
+<text x="220" y="75" font-size="13" fill="#ffffff" text-anchor="middle">Número de sequência (32)</text>
+<rect x="10" y="86" width="420" height="32" fill="#6a3d9a"/>
+<text x="220" y="107" font-size="13" fill="#ffffff" text-anchor="middle">Número de reconhecimento, ACK (32)</text>
+<rect x="10" y="118" width="60" height="32" fill="#4a5868"/>
+<text x="40" y="139" font-size="12" fill="#ffffff" text-anchor="middle">Desl.</text>
+<rect x="70" y="118" width="50" height="32" fill="#4a5868" stroke="#ffffff"/>
+<text x="95" y="139" font-size="12" fill="#ffffff" text-anchor="middle">Res.</text>
+<rect x="120" y="118" width="100" height="32" fill="#b3261e"/>
+<text x="170" y="139" font-size="13" fill="#ffffff" text-anchor="middle">Flags (8)</text>
+<rect x="220" y="118" width="210" height="32" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="325" y="139" font-size="13" fill="#b5562b" text-anchor="middle">Janela (16)</text>
+<rect x="10" y="150" width="210" height="32" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="115" y="171" font-size="13" fill="#0b4f8f" text-anchor="middle">Checksum (16)</text>
+<rect x="220" y="150" width="210" height="32" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="325" y="171" font-size="13" fill="#0b4f8f" text-anchor="middle">Ponteiro urgência (16)</text>
+<rect x="10" y="182" width="420" height="30" fill="#fdecd9" stroke="#b5562b" stroke-dasharray="5,3"/>
+<text x="220" y="202" font-size="13" fill="#b5562b" text-anchor="middle">Opções (MSS, escala de janela...)</text>
+<text x="445" y="139" font-size="12" fill="#b3261e">CWR ECE URG ACK</text>
+<text x="445" y="157" font-size="12" fill="#b3261e">PSH RST SYN FIN</text>
+<text x="445" y="75" font-size="12" fill="#17202a">5 linhas fixas</text>
+<text x="445" y="91" font-size="12" fill="#17202a">= 20 bytes</text>
+<text x="10" y="238" font-size="13" fill="#17202a">Deslocamento: 4 bits contando palavras de 32 bits. 5 = 20 bytes; 15 = 60 bytes.</text>
+</svg>
+
+<ul>
+<li><strong>SYN</strong> abre; <strong>FIN</strong> fecha normalmente; <strong>RST</strong> derruba na hora; <strong>ACK</strong> valida o campo de reconhecimento; <strong>PSH</strong> pede entrega imediata; <strong>URG</strong> valida o ponteiro de urgência.</li>
+<li><strong>Sequência</strong>: posição do primeiro byte de dados do segmento.</li>
+<li><strong>ACK</strong>: o <strong>próximo byte esperado</strong>. ACK 1501 quer dizer "recebi até o 1500".</li>
+<li><strong>Janela</strong>: quantos bytes, a partir do ACK, o receptor aceita agora.</li>
+</ul>
+
+<h4>Handshake de 3 vias e encerramento</h4>
+<p>Cada lado sorteia um <strong>número de sequência inicial</strong> (ISN). <strong>SYN e FIN gastam um número de sequência</strong>, mesmo sem dados. Por isso o primeiro byte de dados é ISN + 1.</p>
+
+<svg viewBox="0 0 620 340" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Conexão TCP entre cliente e servidor. Abertura: SYN seq 1000; SYN+ACK seq 5000 ack 1001; ACK seq 1001 ack 5001. Dados: 500 bytes seq 1001, confirmados com ACK 1501. Encerramento: FIN seq 1501 do cliente (FIN-WAIT-1); ACK 1502 do servidor (CLOSE-WAIT; cliente em FIN-WAIT-2); FIN seq 5001 do servidor (LAST-ACK); ACK 5002 do cliente, que fica em TIME-WAIT.</title>
+<rect x="45" y="8" width="120" height="30" rx="6" fill="#0b4f8f"/>
+<text x="105" y="28" font-size="13" fill="#ffffff" text-anchor="middle">Cliente</text>
+<rect x="455" y="8" width="120" height="30" rx="6" fill="#2e7d32"/>
+<text x="515" y="28" font-size="13" fill="#ffffff" text-anchor="middle">Servidor</text>
+<line x1="105" y1="38" x2="105" y2="330" stroke="#4a5868" stroke-width="2"/>
+<line x1="515" y1="38" x2="515" y2="330" stroke="#4a5868" stroke-width="2"/>
+<line x1="105" y1="55" x2="505" y2="70" stroke="#0b4f8f" stroke-width="2"/>
+<polygon points="505,65 515,70 505,75" fill="#0b4f8f"/>
+<text x="310" y="56" font-size="13" fill="#0b4f8f" text-anchor="middle">SYN, seq=1000</text>
+<line x1="515" y1="85" x2="115" y2="100" stroke="#2e7d32" stroke-width="2"/>
+<polygon points="115,95 105,100 115,105" fill="#2e7d32"/>
+<text x="310" y="86" font-size="13" fill="#2e7d32" text-anchor="middle">SYN+ACK, seq=5000, ack=1001</text>
+<line x1="105" y1="115" x2="505" y2="130" stroke="#0b4f8f" stroke-width="2"/>
+<polygon points="505,125 515,130 505,135" fill="#0b4f8f"/>
+<text x="310" y="116" font-size="13" fill="#0b4f8f" text-anchor="middle">ACK, seq=1001, ack=5001</text>
+<line x1="105" y1="175" x2="505" y2="190" stroke="#6a3d9a" stroke-width="2"/>
+<polygon points="505,185 515,190 505,195" fill="#6a3d9a"/>
+<text x="310" y="176" font-size="13" fill="#6a3d9a" text-anchor="middle">500 bytes, seq=1001</text>
+<line x1="515" y1="200" x2="115" y2="215" stroke="#6a3d9a" stroke-width="2"/>
+<polygon points="115,210 105,215 115,220" fill="#6a3d9a"/>
+<text x="310" y="201" font-size="13" fill="#6a3d9a" text-anchor="middle">ACK=1501</text>
+<line x1="105" y1="235" x2="505" y2="250" stroke="#b3261e" stroke-width="2"/>
+<polygon points="505,245 515,250 505,255" fill="#b3261e"/>
+<text x="310" y="236" font-size="13" fill="#b3261e" text-anchor="middle">FIN, seq=1501</text>
+<line x1="515" y1="260" x2="115" y2="275" stroke="#b5562b" stroke-width="2"/>
+<polygon points="115,270 105,275 115,280" fill="#b5562b"/>
+<text x="310" y="261" font-size="13" fill="#b5562b" text-anchor="middle">ACK=1502</text>
+<line x1="515" y1="285" x2="115" y2="300" stroke="#b3261e" stroke-width="2"/>
+<polygon points="115,295 105,300 115,305" fill="#b3261e"/>
+<text x="310" y="286" font-size="13" fill="#b3261e" text-anchor="middle">FIN, seq=5001</text>
+<line x1="105" y1="310" x2="505" y2="325" stroke="#b5562b" stroke-width="2"/>
+<polygon points="505,320 515,325 505,330" fill="#b5562b"/>
+<text x="310" y="311" font-size="13" fill="#b5562b" text-anchor="middle">ACK=5002</text>
+<rect x="160" y="140" width="300" height="22" rx="4" fill="#e4f4ea"/>
+<text x="310" y="156" font-size="12" fill="#2e7d32" text-anchor="middle">ESTABLISHED nos dois lados</text>
+<text x="99" y="254" font-size="12" fill="#17202a" text-anchor="end">FIN-WAIT-1</text>
+<text x="99" y="290" font-size="12" fill="#17202a" text-anchor="end">FIN-WAIT-2</text>
+<text x="99" y="329" font-size="12" fill="#17202a" text-anchor="end">TIME-WAIT</text>
+<text x="521" y="279" font-size="12" fill="#17202a">CLOSE-WAIT</text>
+<text x="521" y="304" font-size="12" fill="#17202a">LAST-ACK</text>
+</svg>
+
+<ul>
+<li>Abertura: servidor em <strong>LISTEN</strong>; cliente em <strong>SYN-SENT</strong>; servidor em <strong>SYN-RECEIVED</strong>; depois, ESTABLISHED.</li>
+<li>Encerramento: em geral <strong>4 segmentos</strong>, porque cada sentido fecha separado.</li>
+<li>Quem fecha primeiro (fechamento ativo) passa por FIN-WAIT-1, FIN-WAIT-2 e <strong>TIME-WAIT</strong>, onde espera <strong>2 × MSL</strong> (MSL = 2 minutos na RFC 9293). O outro lado passa por CLOSE-WAIT e LAST-ACK.</li>
+</ul>
+
+<h3>Janela deslizante e controle de fluxo</h3>
+<p>O emissor pode ter "no ar" até uma <strong>janela</strong> de bytes sem confirmação. Cada ACK desliza a janela para a frente.</p>
+<ul>
+<li><strong>Controle de fluxo</strong> protege o <strong>receptor</strong>, que anuncia a janela (rwnd). Janela 0 = "pare, buffer cheio".</li>
+<li>O campo janela tem 16 bits: no máximo 65.535 bytes. A opção <strong>escala de janela</strong> (RFC 7323), combinada só no SYN, amplia até cerca de 1 GiB.</li>
+<li>Vazão máxima ≈ janela ÷ RTT. Janela de 65.535 bytes e RTT de 50 ms: 65.535 × 8 ÷ 0,05 ≈ <strong>10,5 Mbit/s</strong>, mesmo em enlace de 1 Gbit/s.</li>
+</ul>
+
+<h3>Controle de congestionamento (RFC 5681)</h3>
+<p>Protege a <strong>rede</strong>. O emissor mantém a <strong>cwnd</strong> e envia até o <strong>menor</strong> valor entre cwnd e rwnd.</p>
+<ul>
+<li><strong>Slow start</strong> (cwnd &lt; ssthresh): cada ACK soma até 1 MSS. Na prática, a cwnd <strong>dobra a cada RTT</strong> (crescimento exponencial).</li>
+<li><strong>Congestion avoidance</strong> (cwnd &gt; ssthresh): soma cerca de <strong>1 MSS por RTT</strong> (crescimento linear).</li>
+<li><strong>Timeout</strong>: ssthresh = máx(FlightSize ÷ 2, 2 MSS) e cwnd volta a <strong>1 MSS</strong>. Recomeça o slow start.</li>
+<li><strong>Fast retransmit</strong>: <strong>3 ACKs duplicados</strong> indicam perda. Reenvia o segmento sem esperar o timeout.</li>
+<li><strong>Fast recovery</strong>: ssthresh cai à metade; cwnd = ssthresh + 3 MSS e, ao fim, cwnd = ssthresh. Não volta a 1.</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Janela de congestionamento (em MSS) por RTT, com ssthresh 16. Slow start: 1, 2, 4, 8, 16 nos RTTs 1 a 5. Congestion avoidance: 17 a 20 nos RTTs 6 a 9. Timeout: ssthresh passa a 10 e cwnd volta a 1. Depois: 1, 2, 4, 8, 10 (limiar) e 11.</title>
+<line x1="50" y1="210" x2="610" y2="210" stroke="#4a5868" stroke-width="2"/>
+<line x1="50" y1="210" x2="50" y2="20" stroke="#4a5868" stroke-width="2"/>
+<text x="330" y="244" font-size="12" fill="#4a5868" text-anchor="middle">RTT (rodadas de transmissão)</text>
+<text x="12" y="30" font-size="12" fill="#4a5868">cwnd</text>
+<text x="44" y="214" font-size="12" fill="#4a5868" text-anchor="end">0</text>
+<text x="44" y="134" font-size="12" fill="#4a5868" text-anchor="end">10</text>
+<text x="44" y="54" font-size="12" fill="#4a5868" text-anchor="end">20</text>
+<line x1="50" y1="82" x2="610" y2="82" stroke="#b5562b" stroke-dasharray="6,4"/>
+<text x="606" y="76" font-size="12" fill="#b5562b" text-anchor="end">ssthresh 16</text>
+<line x1="390" y1="130" x2="610" y2="130" stroke="#6a3d9a" stroke-dasharray="6,4"/>
+<text x="606" y="146" font-size="12" fill="#6a3d9a" text-anchor="end">novo ssthresh 10</text>
+<path d="M75,202 L110,194 L145,178 L180,146 L215,82 L250,74 L285,66 L320,58 L355,50" fill="none" stroke="#0b4f8f" stroke-width="3"/>
+<path d="M390,202 L425,194 L460,178 L495,146 L530,130 L565,122" fill="none" stroke="#2e7d32" stroke-width="3"/>
+<line x1="355" y1="50" x2="390" y2="202" stroke="#b3261e" stroke-width="2" stroke-dasharray="3,3"/>
+<text x="300" y="38" font-size="13" fill="#b3261e">timeout</text>
+<text x="80" y="120" font-size="13" fill="#0b4f8f">slow start</text>
+<text x="80" y="136" font-size="13" fill="#0b4f8f">(dobra)</text>
+<text x="226" y="104" font-size="13" fill="#0b4f8f">+1 por RTT</text>
+<text x="470" y="200" font-size="13" fill="#2e7d32">recomeça em 1</text>
+<text x="75" y="226" font-size="12" fill="#17202a" text-anchor="middle">1</text>
+<text x="215" y="226" font-size="12" fill="#17202a" text-anchor="middle">5</text>
+<text x="355" y="226" font-size="12" fill="#17202a" text-anchor="middle">9</text>
+<text x="530" y="226" font-size="12" fill="#17202a" text-anchor="middle">14</text>
+</svg>
+
+<p>O gráfico usa o modelo de livro (cwnd inicial de 1 MSS). A RFC 5681 permite começar com 2 a 4 segmentos (3 com MSS de 1460); a RFC 6928, experimental, propõe até 10.</p>
+
+<h4>MSS</h4>
+<ul>
+<li>MSS: maior bloco de <strong>dados</strong> num segmento, sem cabeçalhos. Vai como opção no SYN.</li>
+<li>MSS = MTU − cabeçalho IP − cabeçalho TCP. Ethernet com IPv4: 1500 − 20 − 20 = <strong>1460</strong>. Com IPv6: 1500 − 40 − 20 = <strong>1440</strong>.</li>
+<li>Sem a opção, vale 536 bytes (IPv4) ou 1220 (IPv6).</li>
+</ul>
+
+<h3>Quando usar cada um</h3>
+<table>
+<thead><tr><th>Critério</th><th>TCP</th><th>UDP</th></tr></thead>
+<tbody>
+<tr><td>Conexão</td><td>sim (handshake)</td><td>não</td></tr>
+<tr><td>Entrega e ordem</td><td>garantidas (ACK, retransmissão)</td><td>não garantidas</td></tr>
+<tr><td>Controle de fluxo e congestionamento</td><td>sim</td><td>não</td></tr>
+<tr><td>Cabeçalho</td><td>20 a 60 bytes</td><td>8 bytes</td></tr>
+<tr><td>Exemplos</td><td>HTTP/1.1, SMTP, SSH (22), BGP (179)</td><td>DNS (53, consulta comum), DHCP (67/68), NTP (123)</td></tr>
+</tbody>
+</table>
+<p><strong>QUIC</strong> (RFC 9000) roda sobre <strong>UDP</strong>, já embute o TLS 1.3 e leva vários fluxos numa conexão. É a base do HTTP/3.</p>
+
+<div class="atencao">
+<ul>
+<li>ACK = número do próximo byte esperado, não o do último recebido.</li>
+<li>SYN e FIN consomem um número de sequência; ACK puro não.</li>
+<li>Controle de fluxo protege o receptor (rwnd); controle de congestionamento protege a rede (cwnd).</li>
+<li>3 ACKs duplicados: fast retransmit, cwnd não volta a 1. Timeout: cwnd volta a 1.</li>
+<li>TIME-WAIT fica com quem fecha primeiro, não com o servidor obrigatoriamente.</li>
+<li>QUIC e HTTP/3 usam UDP, mas são confiáveis: a confiabilidade está no QUIC.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Transporte liga processos; a porta identifica o processo; socket = IP + porta.</li>
+<li>Portas: 0-1023 bem conhecidas, 1024-49151 registradas, 49152-65535 dinâmicas.</li>
+<li>UDP: sem conexão, cabeçalho de 8 bytes, protocolo 17.</li>
+<li>TCP: confiável, em ordem, full-duplex, cabeçalho de 20 a 60 bytes, protocolo 6.</li>
+<li>Handshake: SYN, SYN+ACK, ACK. Encerramento: FIN e ACK em cada sentido.</li>
+<li>ACK = próximo byte esperado; SYN e FIN gastam 1 número de sequência.</li>
+<li>Janela deslizante; vazão máxima ≈ janela ÷ RTT.</li>
+<li>Slow start dobra por RTT; congestion avoidance soma 1 MSS por RTT; 3 ACKs duplicados disparam fast retransmit.</li>
+<li>MSS = MTU − cabeçalhos IP e TCP: 1460 em Ethernet com IPv4.</li>
+</ul>
+</div>

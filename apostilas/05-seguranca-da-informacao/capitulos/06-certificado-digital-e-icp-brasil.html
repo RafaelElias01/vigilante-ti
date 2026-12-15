@@ -1,0 +1,184 @@
+<h2>Certificado digital e ICP-Brasil</h2>
+
+<p>A assinatura digital do capítulo anterior tem um ponto fraco: como saber que a chave pública usada na verificação é mesmo de quem diz ser? O certificado digital resolve isso. Este capítulo trata do certificado X.509, das autoridades que o emitem, da ICP-Brasil, dos tipos de certificado, da revogação e dos três níveis de assinatura da Lei 14.063/2020.</p>
+
+<h3>O que é o certificado digital</h3>
+<p>É um registro eletrônico <strong>assinado por uma Autoridade Certificadora (AC)</strong> que liga uma chave pública a um titular: pessoa física, pessoa jurídica, servidor ou equipamento. Funciona como uma carteira de identidade digital. Quem confia na AC passa a confiar que aquela chave pública é do titular.</p>
+<p>O formato padrão é o <strong>X.509 versão 3</strong> (RFC 5280). Os campos que mais caem:</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cartão de um certificado X.509 versão 3 com seus campos. Versão. Número de série, único para cada certificado emitido pela mesma AC. Emissor: a AC que assinou. Validade: de notBefore até notAfter. Titular, o subject: a quem a chave pertence. Chave pública do titular. Extensões, como os usos permitidos da chave. Embaixo, em roxo, a assinatura digital da AC sobre todos os campos. Ao lado, em vermelho: a chave privada do titular NÃO está no certificado.</title>
+<rect x="10" y="10" width="400" height="280" rx="10" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="10" y="10" width="400" height="38" rx="10" fill="#0b4f8f"/>
+<text x="210" y="35" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Certificado X.509 v3</text>
+<text x="24" y="72" font-size="13" font-weight="bold" fill="#0b4f8f">Versão</text>
+<text x="170" y="72" font-size="13" fill="#17202a">v3</text>
+<text x="24" y="96" font-size="13" font-weight="bold" fill="#0b4f8f">Número de série</text>
+<text x="170" y="96" font-size="13" fill="#17202a">único dentro da mesma AC</text>
+<text x="24" y="120" font-size="13" font-weight="bold" fill="#0b4f8f">Emissor</text>
+<text x="170" y="120" font-size="13" fill="#17202a">a AC que assinou</text>
+<text x="24" y="144" font-size="13" font-weight="bold" fill="#0b4f8f">Validade</text>
+<text x="170" y="144" font-size="13" fill="#17202a">de notBefore a notAfter</text>
+<text x="24" y="168" font-size="13" font-weight="bold" fill="#0b4f8f">Titular (subject)</text>
+<text x="170" y="168" font-size="13" fill="#17202a">a quem a chave pertence</text>
+<text x="24" y="192" font-size="13" font-weight="bold" fill="#2e7d32">Chave pública</text>
+<text x="170" y="192" font-size="13" fill="#17202a">do titular</text>
+<text x="24" y="216" font-size="13" font-weight="bold" fill="#0b4f8f">Extensões</text>
+<text x="170" y="216" font-size="13" fill="#17202a">usos da chave etc.</text>
+<rect x="24" y="234" width="372" height="44" rx="6" fill="#6a3d9a"/>
+<text x="210" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Assinatura digital da AC</text>
+<text x="210" y="271" font-size="12" fill="#ffffff" text-anchor="middle">sobre todos os campos acima</text>
+<rect x="425" y="60" width="185" height="96" rx="8" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="517" y="86" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">NÃO está aqui:</text>
+<text x="517" y="108" font-size="13" fill="#17202a" text-anchor="middle">a chave privada</text>
+<text x="517" y="128" font-size="13" fill="#17202a" text-anchor="middle">do titular</text>
+<text x="517" y="146" font-size="12" fill="#17202a" text-anchor="middle">(fica só com o dono)</text>
+<rect x="425" y="180" width="185" height="98" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="517" y="208" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Certificado é público</text>
+<text x="517" y="234" font-size="13" fill="#17202a" text-anchor="middle">pode ser enviado</text>
+<text x="517" y="256" font-size="13" fill="#17202a" text-anchor="middle">a qualquer um</text>
+</svg>
+
+<div class="atencao">
+<ul>
+<li>O certificado traz a chave PÚBLICA do titular, nunca a privada.</li>
+<li>Quem assina o certificado é a AC emissora, com a chave privada DELA, não o titular.</li>
+<li>Número de série é único por AC; dois certificados da mesma AC nunca têm o mesmo número.</li>
+<li>Certificado vencido ou revogado não serve para criar assinatura nova.</li>
+</ul>
+</div>
+
+<h3>Quem é quem: AC, AR e AC Raiz</h3>
+<table>
+<thead><tr><th>Entidade</th><th>Papel</th></tr></thead>
+<tbody>
+<tr><td>AC Raiz</td><td>primeira autoridade da cadeia; credencia, audita e fiscaliza as demais. Na ICP-Brasil é <strong>vedado</strong> a ela emitir certificado para usuário final</td></tr>
+<tr><td>AC (Autoridade Certificadora)</td><td>emite, expede, distribui, revoga e gerencia certificados; publica a lista de certificados revogados</td></tr>
+<tr><td>AR (Autoridade de Registro)</td><td>interface com o usuário: identifica e cadastra o titular e encaminha o pedido à AC. A AR não emite certificado</td></tr>
+<tr><td>ACT (Autoridade de Carimbo do Tempo)</td><td>emite carimbos do tempo (capítulo 05)</td></tr>
+</tbody>
+</table>
+<p><strong>Cadeia de confiança</strong> (cadeia de certificação): série hierárquica de certificados, cada um assinado pela autoridade de cima. O certificado do usuário é assinado por uma AC; a AC tem certificado assinado pela AC Raiz; o certificado da raiz é <strong>autoassinado</strong> (emissor e titular são a mesma entidade). Para validar, o software sobe a cadeia até uma raiz em que já confia.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cadeia de confiança da ICP-Brasil, de cima para baixo. No topo, em roxo, a AC Raiz, que é o ITI, com certificado autoassinado; ela credencia e fiscaliza e não emite para usuário final. Ela assina o certificado das ACs de primeiro nível, em azul, que por sua vez assinam o das ACs subordinadas. A AC subordinada emite o certificado do usuário final, em verde: e-CPF, e-CNPJ ou servidor. Ao lado, em laranja, a AR identifica e cadastra o titular e encaminha o pedido à AC. A verificação sobe a cadeia, do usuário até a raiz confiável.</title>
+<defs><marker id="seta-06-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="130" y="10" width="260" height="56" rx="8" fill="#6a3d9a"/>
+<text x="260" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">AC Raiz (ITI)</text>
+<text x="260" y="54" font-size="12" fill="#ffffff" text-anchor="middle">autoassinada; não emite p/ usuário final</text>
+<line x1="260" y1="66" x2="260" y2="88" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-06-a)"/>
+<text x="272" y="82" font-size="12" fill="#4a5868">assina</text>
+<rect x="130" y="90" width="260" height="46" rx="8" fill="#0b4f8f"/>
+<text x="260" y="118" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">AC de 1º nível</text>
+<line x1="260" y1="136" x2="260" y2="158" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-06-a)"/>
+<text x="272" y="152" font-size="12" fill="#4a5868">assina</text>
+<rect x="130" y="160" width="260" height="46" rx="8" fill="#0b4f8f"/>
+<text x="260" y="188" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">AC subordinada</text>
+<line x1="260" y1="206" x2="260" y2="228" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-06-a)"/>
+<text x="272" y="222" font-size="12" fill="#4a5868">emite</text>
+<rect x="130" y="230" width="260" height="56" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="260" y="254" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Certificado do usuário</text>
+<text x="260" y="274" font-size="12" fill="#17202a" text-anchor="middle">e-CPF, e-CNPJ, servidor</text>
+<rect x="430" y="160" width="180" height="76" rx="8" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="520" y="184" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">AR</text>
+<text x="520" y="204" font-size="12" fill="#17202a" text-anchor="middle">identifica e cadastra;</text>
+<text x="520" y="222" font-size="12" fill="#17202a" text-anchor="middle">encaminha à AC</text>
+<line x1="430" y1="198" x2="392" y2="186" stroke="#b5562b" stroke-width="2" marker-end="url(#seta-06-a)"/>
+<line x1="70" y1="270" x2="70" y2="40" stroke="#2e7d32" stroke-width="2" marker-end="url(#seta-06-a)"/>
+<text x="58" y="150" font-size="12" fill="#2e7d32" text-anchor="middle" transform="rotate(-90 58 150)">verificação sobe a cadeia</text>
+</svg>
+
+<h3>ICP-Brasil</h3>
+<p>A <strong>Infraestrutura de Chaves Públicas Brasileira</strong> foi instituída pela <strong>Medida Provisória 2.200-2/2001</strong> para garantir autenticidade, integridade e validade jurídica de documentos em forma eletrônica.</p>
+<ul>
+<li><strong>Composição (art. 2º):</strong> uma autoridade gestora de políticas (Comitê Gestor) e a cadeia de autoridades certificadoras: AC Raiz, ACs e ARs.</li>
+<li><strong>AC Raiz (art. 13):</strong> o <strong>ITI</strong> (Instituto Nacional de Tecnologia da Informação), autarquia federal.</li>
+<li><strong>Validade jurídica (art. 10, § 1º):</strong> declarações em documentos eletrônicos assinados com certificado ICP-Brasil <strong>presumem-se verdadeiras</strong> em relação aos signatários: mesma validade do papel assinado à mão.</li>
+<li><strong>Outros meios (art. 10, § 2º):</strong> a MP não impede outros meios de comprovar autoria e integridade, inclusive certificados de fora da ICP-Brasil, desde que admitidos pelas partes ou aceitos por quem recebe o documento.</li>
+</ul>
+
+<h3>Tipos de certificado: A1 × A3</h3>
+<table>
+<thead><tr><th>Tipo</th><th>Onde fica a chave</th><th>Validade</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>arquivo no computador ou no celular (software); pode ser copiado para outra máquina</td><td>1 ano</td></tr>
+<tr><td>A3</td><td>cartão inteligente, token criptográfico ou nuvem (HSM remoto)</td><td>de 1 a 5 anos</td></tr>
+</tbody>
+</table>
+<p><strong>e-CPF</strong> e <strong>e-CNPJ</strong> são nomes comerciais de certificados de pessoa física e de pessoa jurídica, usados, por exemplo, com a Receita Federal.</p>
+
+<div class="atencao">
+<ul>
+<li>A3 é mais seguro que A1: a chave privada fica num hardware e não é copiada como arquivo.</li>
+<li>Mudança recente: a Resolução CG ICP-Brasil nº 211/2024 extinguiu os tipos A1 e A2 de assinatura e os de sigilo S1 a S4, com período de transição.</li>
+<li>A mesma resolução criou o selo eletrônico (SE-S e SE-H, só para pessoa jurídica) e o de aplicações específicas (AE-S e AE-H, para equipamentos, servidores, aplicações e dispositivos IoT); pela norma nova, A3 e A4 são de assinatura e só para pessoa física.</li>
+<li>Provas de editais antigos ainda cobram A1 × A3 e os de sigilo S1 a S4 (usados para cifrar documentos, não para assinar); confira a data da banca.</li>
+<li>T3 e T4 são certificados de equipamentos das Autoridades de Carimbo do Tempo.</li>
+</ul>
+</div>
+
+<h3>Revogação: LCR e OCSP</h3>
+<p>Um certificado pode ser <strong>revogado</strong> antes do vencimento, por exemplo quando a chave privada é comprometida (token perdido ou furtado) ou a pedido do responsável. Vencer é diferente de ser revogado: o vencido chegou ao fim da validade; o revogado foi cancelado antes. Há dois jeitos de consultar:</p>
+<table>
+<thead><tr><th>Mecanismo</th><th>Como funciona</th></tr></thead>
+<tbody>
+<tr><td>LCR (Lista de Certificados Revogados, em inglês CRL)</td><td>lista assinada digitalmente pela AC, com data, publicada periodicamente; traz os números de série revogados. O software baixa a lista e procura o certificado nela</td></tr>
+<tr><td>OCSP (Online Certificate Status Protocol)</td><td>consulta online, certificado por certificado, sem precisar baixar a LCR. Resposta: good (válido), revoked (revogado) ou unknown (desconhecido)</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p>Na Secretaria da Fazenda de um município, o token A3 de uma fiscal foi furtado em 10/03. Ela pede a revogação no mesmo dia. A partir daí, o número de série do certificado entra na LCR da AC e o OCSP responde revoked. Um documento "assinado" pelo ladrão em 12/03 falha na verificação. Contratos que ela assinou antes, com carimbo do tempo de antes da revogação, continuam provados.</p>
+</div>
+
+<h3>HTTPS e o cadeado</h3>
+<p>Ao abrir um site em HTTPS, o servidor apresenta seu certificado. O navegador confere a cadeia até uma raiz confiável, a validade, a revogação e se o nome do site bate com o do certificado. O cadeado indica que a conexão é <strong>cifrada</strong> e que o servidor foi autenticado pelo certificado.</p>
+<p>O cadeado <strong>não</strong> prova que o site é honesto. Golpistas também obtêm certificados, e muitos sites de phishing exibem cadeado. Ele garante só que você fala, em canal cifrado, com o dono daquele endereço.</p>
+
+<h3>Lei 14.063/2020: três níveis de assinatura eletrônica</h3>
+<p>A lei trata do uso de assinaturas eletrônicas em interações com entes públicos, em atos de pessoas jurídicas e em questões de saúde. Classifica as assinaturas em três níveis de confiança, do menor para o maior:</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Escada dos três níveis de assinatura eletrônica da Lei 14.063 de 2020. Degrau mais baixo, em cinza: assinatura simples, identifica o signatário ou associa dados; serve para interações de menor impacto, sem informação sigilosa. Degrau do meio, em azul: assinatura avançada, usa certificados não emitidos pela ICP-Brasil ou outro meio de comprovação, ligada de forma única ao signatário, com controle exclusivo e detecção de alterações; exemplo: a assinatura do gov.br com conta prata ou ouro. Degrau mais alto, em roxo: assinatura qualificada, usa certificado digital ICP-Brasil; maior confiança, aceita em qualquer interação com ente público e obrigatória, por exemplo, na transferência e no registro de imóveis.</title>
+<rect x="10" y="170" width="190" height="70" rx="6" fill="#4a5868"/>
+<text x="105" y="194" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SIMPLES</text>
+<text x="105" y="214" font-size="12" fill="#ffffff" text-anchor="middle">identifica o signatário</text>
+<text x="105" y="231" font-size="12" fill="#ffffff" text-anchor="middle">menor impacto</text>
+<rect x="215" y="100" width="190" height="140" rx="6" fill="#0b4f8f"/>
+<text x="310" y="124" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">AVANÇADA</text>
+<text x="310" y="150" font-size="12" fill="#ffffff" text-anchor="middle">certificado fora da</text>
+<text x="310" y="167" font-size="12" fill="#ffffff" text-anchor="middle">ICP-Brasil ou outro meio</text>
+<text x="310" y="194" font-size="12" fill="#ffffff" text-anchor="middle">ex.: gov.br</text>
+<text x="310" y="211" font-size="12" fill="#ffffff" text-anchor="middle">(conta prata ou ouro)</text>
+<rect x="420" y="30" width="190" height="210" rx="6" fill="#6a3d9a"/>
+<text x="515" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">QUALIFICADA</text>
+<text x="515" y="80" font-size="12" fill="#ffffff" text-anchor="middle">certificado digital</text>
+<text x="515" y="97" font-size="12" fill="#ffffff" text-anchor="middle">ICP-Brasil</text>
+<text x="515" y="124" font-size="12" fill="#ffffff" text-anchor="middle">maior confiança</text>
+<text x="515" y="151" font-size="12" fill="#ffffff" text-anchor="middle">obrigatória: imóveis,</text>
+<text x="515" y="168" font-size="12" fill="#ffffff" text-anchor="middle">atos de chefes de Poder,</text>
+<text x="515" y="185" font-size="12" fill="#ffffff" text-anchor="middle">notas fiscais eletrônicas</text>
+<text x="10" y="40" font-size="13" font-weight="bold" fill="#17202a">Quanto mais alto,</text>
+<text x="10" y="60" font-size="13" font-weight="bold" fill="#17202a">maior a confiança</text>
+</svg>
+
+<ul>
+<li><strong>Simples:</strong> identifica o signatário ou associa dados a outros dados eletrônicos. Pode ser admitida em interações com ente público de menor impacto, sem informação sigilosa.</li>
+<li><strong>Avançada:</strong> usa certificados não emitidos pela ICP-Brasil ou outro meio de comprovação; liga-se de forma única ao signatário, fica sob seu controle exclusivo e detecta alterações posteriores. A assinatura do <strong>gov.br</strong> é avançada e exige conta de nível <strong>prata ou ouro</strong>.</li>
+<li><strong>Qualificada:</strong> usa certificado digital ICP-Brasil (art. 10, § 1º, da MP 2.200-2). É o nível mais alto, aceito em qualquer interação eletrônica com ente público.</li>
+<li><strong>Qualificada obrigatória (art. 5º, § 2º):</strong> atos assinados por chefes de Poder, Ministros de Estado e titulares de órgãos autônomos; emissão de notas fiscais eletrônicas (facultativa a pessoa física e MEI); atos de transferência e de registro de imóveis.</li>
+</ul>
+
+<div class="resumo">
+<ul>
+<li>Certificado X.509 liga a chave pública ao titular e é assinado pela AC. Campos: série, emissor, validade, titular, chave pública, assinatura da AC.</li>
+<li>A chave privada nunca está no certificado.</li>
+<li>AC emite e revoga; AR identifica e cadastra; AC Raiz credencia e não emite para usuário final.</li>
+<li>Cadeia de confiança sobe até a raiz, cujo certificado é autoassinado.</li>
+<li>ICP-Brasil: MP 2.200-2/2001; ITI é a AC Raiz; documento assinado presume-se verdadeiro.</li>
+<li>A1: arquivo, 1 ano. A3: cartão, token ou nuvem, 1 a 5 anos. Res. 211/2024 extinguiu A1, A2 e S1 a S4.</li>
+<li>Revogação: LCR (lista periódica assinada) ou OCSP (consulta online: good, revoked, unknown).</li>
+<li>Cadeado = canal cifrado e servidor autenticado; não prova que o site é honesto.</li>
+<li>Lei 14.063: simples, avançada (gov.br) e qualificada (ICP-Brasil, obrigatória em imóveis).</li>
+</ul>
+</div>

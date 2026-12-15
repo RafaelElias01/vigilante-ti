@@ -1,0 +1,277 @@
+<h2>Camada de enlace e Ethernet</h2>
+
+<p>A camada de enlace leva um quadro de um nó ao nó vizinho, no mesmo meio. Ela não pensa na rota inteira: só no próximo salto. A apostila 04 apresentou switch e endereço MAC. Aqui você vê como o quadro é montado, como o switch decide, o que é VLAN e como o ARP liga o IP ao MAC.</p>
+
+<h3>O que a camada de enlace faz</h3>
+<table>
+<thead><tr><th>Função</th><th>O que significa</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Enquadramento</td><td>põe o pacote da camada de rede dentro de um quadro, com cabeçalho e trailer</td><td>quadro Ethernet com MACs e FCS</td></tr>
+<tr><td>Endereçamento físico</td><td>indica quem envia e quem recebe no enlace</td><td>MAC de origem e de destino</td></tr>
+<tr><td>Detecção de erros</td><td>descobre se algum bit mudou no caminho</td><td>paridade, CRC de 32 bits</td></tr>
+<tr><td>Controle de acesso ao meio</td><td>decide quem transmite quando o meio é compartilhado</td><td>CSMA/CD (cabo), CSMA/CA (Wi-Fi)</td></tr>
+</tbody>
+</table>
+
+<h4>Detecção de erros: paridade e CRC</h4>
+<ul>
+<li><strong>Paridade simples</strong>: um bit extra deixa a quantidade de bits 1 par (ou ímpar). Pega um bit trocado. Se <strong>dois</strong> bits trocam, a paridade não muda e o erro passa.</li>
+<li><strong>CRC</strong> (verificação cíclica de redundância): uma divisão de polinômios gera um resto. O receptor refaz a conta. Pega todas as rajadas de erro curtas e quase todas as longas.</li>
+<li>No Ethernet, o CRC de <strong>32 bits</strong> vai no campo <strong>FCS</strong>, no fim do quadro.</li>
+<li>Detectar não é corrigir. O Ethernet <strong>descarta</strong> o quadro com erro. Quem pede de novo, se for o caso, é uma camada de cima (por exemplo, o TCP).</li>
+</ul>
+
+<h4>Subcamadas LLC e MAC</h4>
+<p>O IEEE 802 divide o enlace em duas partes. A <strong>LLC</strong> (controle de enlace lógico, IEEE 802.2) fica em cima e conversa com a camada de rede. A <strong>MAC</strong> (controle de acesso ao meio) fica embaixo, junto da camada física. A MAC cuida do endereço físico, do quadro e de quem fala quando.</p>
+
+<h3>Endereço MAC</h3>
+<p>O MAC tem <strong>48 bits</strong> (6 bytes), escritos em hexadecimal: <code>00-1A-2B-3C-4D-5E</code> ou <code>00:1a:2b:3c:4d:5e</code>. Os primeiros 24 bits são o <strong>OUI</strong>, o código do fabricante dado pela autoridade de registro do IEEE. Os outros 24 bits o fabricante escolhe para cada placa.</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Estrutura do endereço MAC de 48 bits, exemplo 00-1A-2B-3C-4D-5E. Os três primeiros bytes, 00-1A-2B, formam o OUI de 24 bits, que identifica o fabricante. Os três últimos, 3C-4D-5E, são escolhidos pelo fabricante para a placa. No primeiro byte, o bit de valor 1 (o menos significativo) é o bit I/G: 0 quer dizer unicast e 1 quer dizer grupo, ou seja, multicast ou broadcast. O bit de valor 2 é o bit U/L: 0 quer dizer endereço global dado pelo fabricante e 1 quer dizer endereço administrado localmente. Exemplos: FF-FF-FF-FF-FF-FF é broadcast; 01-00-5E no início indica multicast IPv4; primeiro byte ímpar indica endereço de grupo.</title>
+<rect x="20" y="20" width="285" height="44" rx="4" fill="#0b4f8f"/>
+<text x="162" y="48" font-size="15" fill="#ffffff" text-anchor="middle">00-1A-2B</text>
+<rect x="315" y="20" width="285" height="44" rx="4" fill="#2e7d32"/>
+<text x="457" y="48" font-size="15" fill="#ffffff" text-anchor="middle">3C-4D-5E</text>
+<text x="162" y="84" font-size="13" fill="#0b4f8f" text-anchor="middle">OUI: 24 bits, fabricante</text>
+<text x="457" y="84" font-size="13" fill="#2e7d32" text-anchor="middle">24 bits: a placa</text>
+<text x="20" y="116" font-size="13" fill="#17202a">Zoom no 1º byte (8 bits). Os dois bits da direita têm nome:</text>
+<rect x="20" y="128" width="40" height="34" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="60" y="128" width="40" height="34" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="100" y="128" width="40" height="34" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="140" y="128" width="40" height="34" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="180" y="128" width="40" height="34" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="220" y="128" width="40" height="34" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="260" y="128" width="40" height="34" fill="#6a3d9a"/>
+<rect x="300" y="128" width="40" height="34" fill="#b3261e"/>
+<text x="280" y="150" font-size="13" fill="#ffffff" text-anchor="middle">U/L</text>
+<text x="320" y="150" font-size="13" fill="#ffffff" text-anchor="middle">I/G</text>
+<text x="360" y="142" font-size="13" fill="#b3261e">I/G: 0 = unicast</text>
+<text x="360" y="160" font-size="13" fill="#b3261e">1 = grupo (multicast/broadcast)</text>
+<text x="360" y="186" font-size="13" fill="#6a3d9a">U/L: 0 = global (fabricante)</text>
+<text x="360" y="204" font-size="13" fill="#6a3d9a">1 = administrado localmente</text>
+<text x="20" y="190" font-size="13" fill="#17202a">1º byte ímpar = endereço de grupo</text>
+<text x="20" y="214" font-size="13" fill="#17202a">FF-FF-FF-FF-FF-FF = broadcast</text>
+<text x="20" y="238" font-size="13" fill="#17202a">01-00-5E-... = multicast IPv4</text>
+</svg>
+
+<ul>
+<li><strong>Unicast</strong>: um destino só. Bit I/G = 0.</li>
+<li><strong>Multicast</strong>: um grupo. Bit I/G = 1. Exemplo: <code>01-00-5E-00-00-05</code>.</li>
+<li><strong>Broadcast</strong>: todos do segmento. Todos os 48 bits em 1: <code>FF-FF-FF-FF-FF-FF</code>.</li>
+</ul>
+
+<h3>O quadro Ethernet (IEEE 802.3)</h3>
+<p>Cada campo tem tamanho fixo, menos os dados. Grave a ordem: <strong>destino vem antes da origem</strong>. Assim o switch lê o destino primeiro.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quadro Ethernet em duas linhas. Linha de cima, quadro comum: preâmbulo de 7 bytes, SFD de 1 byte, MAC de destino de 6 bytes, MAC de origem de 6 bytes, tipo de 2 bytes, dados de 46 a 1500 bytes e FCS de 4 bytes com o CRC. Do MAC de destino até o FCS o quadro tem de 64 a 1518 bytes. Linha de baixo, quadro com tag 802.1Q: entre o MAC de origem e o tipo entra uma tag de 4 bytes, e o quadro máximo vai a 1522 bytes. A tag tem TPID de 16 bits com valor 0x8100, PCP de 3 bits para prioridade, DEI de 1 bit e VID de 12 bits com o número da VLAN.</title>
+<rect x="10" y="20" width="74" height="40" fill="#4a5868"/>
+<text x="47" y="45" font-size="12" fill="#ffffff" text-anchor="middle">Preâmbulo</text>
+<rect x="86" y="20" width="38" height="40" fill="#4a5868"/>
+<text x="105" y="45" font-size="12" fill="#ffffff" text-anchor="middle">SFD</text>
+<rect x="126" y="20" width="96" height="40" fill="#0b4f8f"/>
+<text x="174" y="45" font-size="12" fill="#ffffff" text-anchor="middle">MAC destino</text>
+<rect x="224" y="20" width="96" height="40" fill="#0b4f8f"/>
+<text x="272" y="45" font-size="12" fill="#ffffff" text-anchor="middle">MAC origem</text>
+<rect x="322" y="20" width="54" height="40" fill="#2e7d32"/>
+<text x="349" y="45" font-size="12" fill="#ffffff" text-anchor="middle">Tipo</text>
+<rect x="378" y="20" width="150" height="40" fill="#6a3d9a"/>
+<text x="453" y="45" font-size="12" fill="#ffffff" text-anchor="middle">Dados (pacote IP)</text>
+<rect x="530" y="20" width="80" height="40" fill="#b3261e"/>
+<text x="570" y="45" font-size="12" fill="#ffffff" text-anchor="middle">FCS (CRC)</text>
+<text x="47" y="76" font-size="12" fill="#4a5868" text-anchor="middle">7 B</text>
+<text x="105" y="76" font-size="12" fill="#4a5868" text-anchor="middle">1 B</text>
+<text x="174" y="76" font-size="12" fill="#0b4f8f" text-anchor="middle">6 B</text>
+<text x="272" y="76" font-size="12" fill="#0b4f8f" text-anchor="middle">6 B</text>
+<text x="349" y="76" font-size="12" fill="#2e7d32" text-anchor="middle">2 B</text>
+<text x="453" y="76" font-size="12" fill="#6a3d9a" text-anchor="middle">46 a 1500 B</text>
+<text x="570" y="76" font-size="12" fill="#b3261e" text-anchor="middle">4 B</text>
+<line x1="126" y1="88" x2="610" y2="88" stroke="#17202a" stroke-width="2"/>
+<line x1="126" y1="82" x2="126" y2="94" stroke="#17202a" stroke-width="2"/>
+<line x1="610" y1="82" x2="610" y2="94" stroke="#17202a" stroke-width="2"/>
+<text x="368" y="108" font-size="13" fill="#17202a" text-anchor="middle">quadro: 64 a 1518 bytes (sem preâmbulo e SFD)</text>
+<text x="10" y="140" font-size="13" fill="#b5562b">Com VLAN (802.1Q): tag de 4 bytes após o MAC de origem</text>
+<rect x="10" y="152" width="96" height="40" fill="#0b4f8f"/>
+<text x="58" y="177" font-size="12" fill="#ffffff" text-anchor="middle">MAC destino</text>
+<rect x="108" y="152" width="96" height="40" fill="#0b4f8f"/>
+<text x="156" y="177" font-size="12" fill="#ffffff" text-anchor="middle">MAC origem</text>
+<rect x="206" y="152" width="96" height="40" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="254" y="177" font-size="12" fill="#b5562b" text-anchor="middle">Tag 802.1Q</text>
+<rect x="304" y="152" width="54" height="40" fill="#2e7d32"/>
+<text x="331" y="177" font-size="12" fill="#ffffff" text-anchor="middle">Tipo</text>
+<rect x="360" y="152" width="168" height="40" fill="#6a3d9a"/>
+<text x="444" y="177" font-size="12" fill="#ffffff" text-anchor="middle">Dados</text>
+<rect x="530" y="152" width="80" height="40" fill="#b3261e"/>
+<text x="570" y="177" font-size="12" fill="#ffffff" text-anchor="middle">FCS</text>
+<text x="610" y="140" font-size="12" fill="#17202a" text-anchor="end">máx. com tag: 1522 B</text>
+<line x1="206" y1="192" x2="40" y2="232" stroke="#b5562b" stroke-width="1.5"/>
+<line x1="302" y1="192" x2="600" y2="232" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="40" y="232" width="220" height="36" fill="#fdecd9" stroke="#b5562b"/>
+<text x="150" y="255" font-size="12" fill="#17202a" text-anchor="middle">TPID = 0x8100 (16 bits)</text>
+<rect x="260" y="232" width="70" height="36" fill="#fdecd9" stroke="#b5562b"/>
+<text x="295" y="255" font-size="12" fill="#17202a" text-anchor="middle">PCP 3</text>
+<rect x="330" y="232" width="60" height="36" fill="#fdecd9" stroke="#b5562b"/>
+<text x="360" y="255" font-size="12" fill="#17202a" text-anchor="middle">DEI 1</text>
+<rect x="390" y="232" width="210" height="36" fill="#fdecd9" stroke="#b5562b"/>
+<text x="495" y="255" font-size="12" fill="#17202a" text-anchor="middle">VID = nº da VLAN (12 bits)</text>
+<text x="40" y="288" font-size="12" fill="#4a5868">PCP: prioridade (8 níveis). VID: 4096 valores, 0 e 4095 reservados.</text>
+</svg>
+
+<ul>
+<li><strong>Preâmbulo + SFD</strong> (8 bytes): sincronizam o relógio do receptor. Em geral não entram na conta do tamanho do quadro.</li>
+<li><strong>Tipo</strong> (EtherType): diz o que vai nos dados. <code>0x0800</code> = IPv4. <code>0x0806</code> = ARP. <code>0x86DD</code> = IPv6. Valor a partir de <code>0x0600</code> é tipo; valor até 1500 é comprimento (formato antigo 802.3).</li>
+<li><strong>Dados</strong>: de 46 a 1500 bytes. Se o pacote tiver menos de 46, o Ethernet completa com zeros (<em>padding</em>).</li>
+<li><strong>MTU</strong> = 1500 bytes: o maior pacote IP que cabe no quadro.</li>
+</ul>
+
+<div class="exemplo">
+<p>De onde vêm os 64 e os 1518 bytes?</p>
+<ol>
+<li>Cabeçalho + trailer: 6 + 6 + 2 + 4 = <strong>18 bytes</strong>.</li>
+<li>Mínimo: 18 + 46 de dados = <strong>64 bytes</strong>.</li>
+<li>Máximo: 18 + 1500 de dados = <strong>1518 bytes</strong>.</li>
+<li>Com tag 802.1Q: 1518 + 4 = <strong>1522 bytes</strong>.</li>
+</ol>
+</div>
+
+<h3>CSMA/CD e domínios</h3>
+<p>No Ethernet antigo, com cabo coaxial ou hub, todos dividiam o mesmo meio. O controle de acesso era o <strong>CSMA/CD</strong>:</p>
+<ol>
+<li><strong>Escuta</strong> o meio (detecção de portadora). Só transmite se estiver livre.</li>
+<li>Se duas estações transmitem juntas, há <strong>colisão</strong>. Quem percebe envia um sinal de reforço (<em>jam</em>).</li>
+<li>Cada uma espera um tempo <strong>aleatório</strong>. A faixa dobra a cada nova colisão (recuo exponencial binário).</li>
+</ol>
+<p>O quadro mínimo de 64 bytes (512 bits, o <em>slot time</em>) existe por causa disso: o emissor ainda está transmitindo quando a notícia da colisão volta. Em enlace <strong>full-duplex</strong> com switch não há colisão, e o CSMA/CD fica desligado.</p>
+
+<ul>
+<li><strong>Domínio de colisão</strong>: trecho em que dois quadros podem colidir. O hub é um só domínio. No switch, <strong>cada porta</strong> é um domínio.</li>
+<li><strong>Domínio de broadcast</strong>: até onde chega um broadcast de camada 2. O switch repassa broadcast para todas as portas da VLAN. Quem <strong>separa</strong> domínios de broadcast é o <strong>roteador</strong> (ou a VLAN).</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Contagem de domínios numa rede com um roteador no centro. À esquerda, um switch liga três computadores e liga-se ao roteador. À direita, um hub liga três computadores e liga-se ao roteador. Domínios de colisão, marcados com números laranja: um em cada um dos três enlaces do switch com os computadores, um no enlace do switch com o roteador e um único para todo o hub com seus computadores e a porta do roteador, total de cinco. Domínios de broadcast, em caixas azuis tracejadas: um do lado do switch e um do lado do hub, total de dois, porque o roteador não repassa broadcast.</title>
+<rect x="8" y="10" width="290" height="200" rx="10" fill="none" stroke="#0b4f8f" stroke-width="2" stroke-dasharray="6,4"/>
+<rect x="322" y="10" width="290" height="200" rx="10" fill="none" stroke="#0b4f8f" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="20" y="30" font-size="13" fill="#0b4f8f">broadcast 1</text>
+<text x="500" y="30" font-size="13" fill="#0b4f8f">broadcast 2</text>
+<rect x="20" y="50" width="60" height="28" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="50" y="69" font-size="12" fill="#0b4f8f" text-anchor="middle">PC</text>
+<rect x="20" y="100" width="60" height="28" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="50" y="119" font-size="12" fill="#0b4f8f" text-anchor="middle">PC</text>
+<rect x="20" y="150" width="60" height="28" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="50" y="169" font-size="12" fill="#0b4f8f" text-anchor="middle">PC</text>
+<rect x="140" y="95" width="80" height="38" rx="6" fill="#0b4f8f"/>
+<text x="180" y="119" font-size="13" fill="#ffffff" text-anchor="middle">Switch</text>
+<line x1="80" y1="64" x2="140" y2="104" stroke="#4a5868" stroke-width="2"/>
+<line x1="80" y1="114" x2="140" y2="114" stroke="#4a5868" stroke-width="2"/>
+<line x1="80" y1="164" x2="140" y2="124" stroke="#4a5868" stroke-width="2"/>
+<circle cx="110" cy="80" r="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="110" y="85" font-size="12" fill="#b5562b" text-anchor="middle">1</text>
+<circle cx="110" cy="114" r="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="110" y="119" font-size="12" fill="#b5562b" text-anchor="middle">2</text>
+<circle cx="110" cy="148" r="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="110" y="153" font-size="12" fill="#b5562b" text-anchor="middle">3</text>
+<rect x="270" y="95" width="80" height="38" rx="6" fill="#2e7d32"/>
+<text x="310" y="119" font-size="13" fill="#ffffff" text-anchor="middle">Roteador</text>
+<line x1="220" y1="114" x2="270" y2="114" stroke="#4a5868" stroke-width="2"/>
+<circle cx="245" cy="114" r="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="245" y="119" font-size="12" fill="#b5562b" text-anchor="middle">4</text>
+<rect x="400" y="95" width="70" height="38" rx="6" fill="#4a5868"/>
+<text x="435" y="119" font-size="13" fill="#ffffff" text-anchor="middle">Hub</text>
+<line x1="350" y1="114" x2="400" y2="114" stroke="#4a5868" stroke-width="2"/>
+<rect x="530" y="50" width="60" height="28" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="560" y="69" font-size="12" fill="#0b4f8f" text-anchor="middle">PC</text>
+<rect x="530" y="100" width="60" height="28" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="560" y="119" font-size="12" fill="#0b4f8f" text-anchor="middle">PC</text>
+<rect x="530" y="150" width="60" height="28" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="560" y="169" font-size="12" fill="#0b4f8f" text-anchor="middle">PC</text>
+<line x1="470" y1="104" x2="530" y2="64" stroke="#4a5868" stroke-width="2"/>
+<line x1="470" y1="114" x2="530" y2="114" stroke="#4a5868" stroke-width="2"/>
+<line x1="470" y1="124" x2="530" y2="164" stroke="#4a5868" stroke-width="2"/>
+<rect x="342" y="40" width="262" height="160" rx="14" fill="none" stroke="#b5562b" stroke-width="2"/>
+<circle cx="470" cy="180" r="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="470" y="185" font-size="12" fill="#b5562b" text-anchor="middle">5</text>
+<text x="310" y="234" font-size="13" fill="#17202a" text-anchor="middle">Total: 5 domínios de colisão (laranja) e 2 de broadcast (azul)</text>
+</svg>
+
+<h3>Bridge e switch</h3>
+<p>O switch é uma ponte (<em>bridge</em>) com muitas portas. Ele guarda uma <strong>tabela MAC</strong> (também chamada CAM): endereço MAC → porta. A tabela se monta sozinha:</p>
+<ol>
+<li><strong>Aprende</strong> pela origem: chegou quadro de AA na porta 1? Anota "AA está na porta 1".</li>
+<li><strong>Encaminha</strong> pelo destino: se o destino está na tabela, manda só para aquela porta.</li>
+<li><strong>Inunda</strong> (<em>flooding</em>): destino desconhecido, broadcast ou multicast sem controle vai para todas as portas da VLAN, menos a de entrada.</li>
+<li><strong>Filtra</strong>: se o destino está na mesma porta de onde veio o quadro, descarta.</li>
+<li>Entradas não usadas por um tempo <strong>expiram</strong>.</li>
+</ol>
+
+<div class="exemplo">
+<p>Switch recém-ligado, tabela vazia. O PC A (porta 1) manda um quadro para o PC C (porta 3).</p>
+<ol>
+<li>O switch anota: A → porta 1.</li>
+<li>C ainda não está na tabela: o quadro é inundado para as portas 2, 3 e 4.</li>
+<li>C responde para A. O switch anota: C → porta 3.</li>
+<li>A está na tabela: a resposta sai só pela porta 1. Daqui em diante, A e C conversam sem inundação.</li>
+</ol>
+</div>
+
+<h3>VLAN (IEEE 802.1Q)</h3>
+<p>VLAN divide um switch físico em várias redes lógicas. Cada VLAN é um <strong>domínio de broadcast</strong> separado. Para um PC da VLAN 10 falar com um da VLAN 20, é preciso um <strong>roteador</strong> ou switch de camada 3.</p>
+<ul>
+<li><strong>Porta de acesso</strong>: pertence a uma VLAN e liga um equipamento final. O quadro sai <strong>sem tag</strong>.</li>
+<li><strong>Porta tronco</strong> (<em>trunk</em>): leva <strong>várias VLANs</strong> num só enlace, entre switches ou até o roteador. Os quadros levam a <strong>tag</strong> de 4 bytes com o VID (menos os da VLAN nativa, que vão sem tag).</li>
+<li><strong>VLAN nativa</strong>: no tronco, o quadro que chega sem tag vai para ela. Nos switches Cisco, o padrão é a VLAN 1.</li>
+<li>O VID tem 12 bits: 4096 valores, com 0 e 4095 reservados. Sobram <strong>4094 VLANs</strong> usáveis.</li>
+</ul>
+
+<h3>STP e RSTP: sem laços na camada 2</h3>
+<p>Dois cabos entre switches dão redundância, mas criam um <strong>laço</strong>. O quadro Ethernet não tem TTL: um broadcast gira para sempre (<strong>tempestade de broadcast</strong>). O <strong>STP</strong> (IEEE 802.1D) bloqueia portas para formar uma árvore sem ciclos.</p>
+<ol>
+<li>Elege a <strong>ponte raiz</strong>: a de <strong>menor Bridge ID</strong> (prioridade + MAC). A prioridade padrão é 32768; empatou, vence o menor MAC.</li>
+<li>Cada switch escolhe sua <strong>porta raiz</strong>: o caminho de menor custo até a raiz.</li>
+<li>Cada segmento tem uma <strong>porta designada</strong>. As demais ficam <strong>bloqueadas</strong>.</li>
+</ol>
+<p>Os switches trocam BPDUs a cada 2 segundos (hello). Estados do 802.1D: bloqueio, escuta, aprendizado e encaminhamento. A convergência leva dezenas de segundos. O <strong>RSTP</strong> (802.1w) junta bloqueio e escuta em <strong>descarte</strong>, cria as portas <strong>alternativa</strong> e <strong>backup</strong> e converge em poucos segundos ou menos.</p>
+
+<h3>ARP: do IP ao MAC</h3>
+<p>O PC sabe o IP de destino, mas o quadro precisa de um MAC. O <strong>ARP</strong> (RFC 826) descobre esse MAC dentro da rede local.</p>
+<ol>
+<li>O PC 192.168.1.10 procura 192.168.1.20 no seu <strong>cache ARP</strong>. Não acha.</li>
+<li>Envia um <strong>pedido ARP</strong> (código 1) em <strong>broadcast</strong> (<code>FF-FF-FF-FF-FF-FF</code>): "quem tem 192.168.1.20?".</li>
+<li>Só o dono responde, com <strong>resposta ARP</strong> (código 2) em <strong>unicast</strong>: "sou eu, meu MAC é tal".</li>
+<li>O PC guarda o par no cache por um tempo e envia o quadro.</li>
+</ol>
+<p>Se o destino está <strong>em outra rede</strong>, o PC pede por ARP o MAC do <strong>gateway padrão</strong>, não o do destino final. O ARP fica no quadro com EtherType <code>0x0806</code>. No IPv6, quem faz esse papel é o NDP (capítulo 7).</p>
+
+<pre><code>C:\&gt; arp -a
+Interface: 192.168.1.10 --- 0x7
+  Endereço IP     Endereço físico     Tipo
+  192.168.1.1     00-1a-2b-3c-4d-5e   dinâmico
+  192.168.1.255   ff-ff-ff-ff-ff-ff   estático</code></pre>
+
+<div class="atencao">
+<ul>
+<li>No quadro Ethernet, o MAC de destino vem antes do MAC de origem.</li>
+<li>64 a 1518 bytes não contam preâmbulo e SFD; com tag 802.1Q o máximo vira 1522.</li>
+<li>MTU de 1500 é o tamanho dos dados (pacote IP), não do quadro inteiro.</li>
+<li>Switch separa domínios de colisão; só roteador (ou VLAN) separa domínios de broadcast.</li>
+<li>Pedido ARP vai em broadcast; resposta ARP vai em unicast.</li>
+<li>Para destino em outra rede, o ARP pergunta o MAC do gateway, não o do destino.</li>
+<li>Ponte raiz do STP é a de menor Bridge ID, não a de maior.</li>
+<li>CRC detecta erro; o Ethernet não corrige nem retransmite.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Enlace: enquadramento, endereço físico, detecção de erros e acesso ao meio.</li>
+<li>Subcamadas: LLC (802.2) em cima; MAC embaixo.</li>
+<li>MAC: 48 bits; OUI de 24 bits do fabricante; bit I/G = grupo; broadcast = FF-FF-FF-FF-FF-FF.</li>
+<li>Quadro: destino 6, origem 6, tipo 2, dados 46 a 1500, FCS 4 = 64 a 1518 bytes.</li>
+<li>CSMA/CD: escuta, detecta colisão, jam e recuo exponencial; desligado em full-duplex.</li>
+<li>Switch aprende pela origem, encaminha pelo destino e inunda o desconhecido.</li>
+<li>VLAN 802.1Q: tag de 4 bytes, TPID 0x8100, VID de 12 bits; acesso sem tag, tronco com tag.</li>
+<li>STP: raiz = menor Bridge ID; bloqueia portas para cortar laços; RSTP converge mais rápido.</li>
+<li>ARP: pedido em broadcast, resposta em unicast, resultado no cache ARP.</li>
+</ul>
+</div>

@@ -1,0 +1,193 @@
+<h2>Segurança de redes</h2>
+
+<p>A rede é por onde o ataque chega e por onde o dado vaza. Este capítulo mostra as defesas que mais caem em prova: tipos de firewall e a política padrão, DMZ, IDS e IPS, honeypot, VPN e IPsec, TLS e SSH, segurança do Wi-Fi, 802.1X, VLAN, confiança zero e as trocas de protocolo inseguro por seguro. As referências são as publicações do NIST, as RFCs e o registro de portas da IANA.</p>
+
+<h3>Firewall: do filtro de pacotes ao NGFW</h3>
+<p>Firewall é o ponto que aplica uma <strong>política</strong> ao tráfego entre redes: deixa passar o que a regra permite e bloqueia o resto. Os tipos diferem em <strong>quanto</strong> do tráfego eles enxergam.</p>
+
+<svg viewBox="0 0 620 236" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Escada de quatro tipos de firewall, do que enxerga menos ao que enxerga mais. Filtro de pacotes, cinza: olha cabeçalho, endereço IP, porta e protocolo, pacote a pacote, sem analisar o conteúdo. Stateful, azul: guarda o estado das conexões numa tabela e bloqueia pacotes fora do esperado. De aplicação ou proxy, verde: entende o protocolo da aplicação; no proxy não há conexão direta entre os hosts. NGFW, roxo: stateful mais controle de aplicações, IPS integrado e identidade do usuário. Ao lado, o WAF, laranja, fica na frente do servidor web e protege a aplicação web.</title>
+<rect x="10" y="176" width="430" height="50" rx="6" fill="#4a5868"/>
+<text x="22" y="197" font-size="14" font-weight="bold" fill="#ffffff">Filtro de pacotes (sem estado)</text>
+<text x="22" y="216" font-size="12" fill="#ffffff">cabeçalho: IP, porta, protocolo; não olha o conteúdo</text>
+<rect x="40" y="120" width="400" height="50" rx="6" fill="#0b4f8f"/>
+<text x="52" y="141" font-size="14" font-weight="bold" fill="#ffffff">Stateful (inspeção de estado)</text>
+<text x="52" y="160" font-size="12" fill="#ffffff">tabela de estado das conexões; barra o fora do esperado</text>
+<rect x="70" y="64" width="370" height="50" rx="6" fill="#2e7d32"/>
+<text x="82" y="85" font-size="14" font-weight="bold" fill="#ffffff">De aplicação / proxy</text>
+<text x="82" y="104" font-size="12" fill="#ffffff">entende o protocolo; proxy: sem conexão direta</text>
+<rect x="100" y="8" width="340" height="50" rx="6" fill="#6a3d9a"/>
+<text x="112" y="29" font-size="14" font-weight="bold" fill="#ffffff">NGFW (nova geração)</text>
+<text x="112" y="48" font-size="12" fill="#ffffff">stateful + aplicações + IPS + identidade</text>
+<text x="456" y="40" font-size="13" fill="#17202a">enxerga MAIS</text>
+<text x="456" y="208" font-size="13" fill="#17202a">enxerga MENOS</text>
+<line x1="500" y1="190" x2="500" y2="56" stroke="#4a5868" stroke-width="2"/>
+<path d="M492,62 L500,48 L508,62 z" fill="#4a5868"/>
+<rect x="520" y="84" width="90" height="70" rx="6" fill="#fdf0e6" stroke="#b5562b" stroke-width="2"/>
+<text x="565" y="106" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">WAF</text>
+<text x="565" y="126" font-size="12" fill="#17202a" text-anchor="middle">na frente do</text>
+<text x="565" y="142" font-size="12" fill="#17202a" text-anchor="middle">servidor web</text>
+</svg>
+
+<ul>
+<li><strong>Filtro de pacotes:</strong> atua na camada de rede e decide por campos do cabeçalho (endereços, portas, protocolo). Não analisa o conteúdo e, na forma simples, avalia cada pacote isoladamente.</li>
+<li><strong>Stateful:</strong> melhora o filtro de pacotes ao acompanhar o estado das conexões; uma resposta só entra se pertence a uma conexão aberta de dentro.</li>
+<li><strong>Firewall de aplicação / proxy:</strong> analisa como a aplicação usa a rede. O proxy recebe a conexão e abre outra até o destino: o agente proxy nunca permite conexão direta entre os hosts.</li>
+<li><strong>NGFW:</strong> junta o stateful com controle de aplicações (bloqueia o aplicativo, não só a porta), IPS integrado e reconhecimento do usuário.</li>
+<li><strong>WAF</strong> (firewall de aplicação web): instalado na frente do servidor web, filtra ataques ao HTTP, como injeção de SQL e XSS.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li><strong>Política padrão:</strong> todo tráfego, de entrada e de saída, que a política não permitir expressamente deve ser bloqueado ("negar por padrão"). A última regra da lista é "negar tudo".</li>
+<li>As regras são lidas de cima para baixo e vale a primeira que casar: uma regra "permitir tudo" no topo anula as de baixo.</li>
+<li>Firewall não substitui antivírus nem IDS: tráfego permitido (porta 443 aberta) também pode carregar ataque.</li>
+</ul>
+</div>
+
+<h3>DMZ, IDS, IPS e honeypot</h3>
+<p><strong>DMZ</strong> (zona desmilitarizada) é o segmento de perímetro, logicamente entre a rede interna e a externa, onde ficam os servidores que a internet precisa alcançar (site, e-mail, DNS público). Se um deles for invadido, o atacante ainda encontra outro firewall antes da rede interna.</p>
+
+<svg viewBox="0 0 620 220" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Topologia com DMZ. Da esquerda para a direita: Internet, em vermelho; firewall externo; a DMZ, em laranja, com servidor web e servidor de e-mail; firewall interno; e a rede interna, em verde, com estações e banco de dados. Um IPS, em roxo, fica em linha entre a Internet e o firewall externo e pode bloquear. Um IDS, em azul, recebe só uma cópia do tráfego da rede interna e apenas alerta.</title>
+<defs><marker id="seta-08-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="60" width="80" height="60" rx="8" fill="#fbe3e3" stroke="#b3261e" stroke-width="2"/>
+<text x="50" y="95" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">Internet</text>
+<rect x="104" y="66" width="56" height="48" rx="6" fill="#6a3d9a"/>
+<text x="132" y="95" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">IPS</text>
+<rect x="176" y="56" width="70" height="68" rx="6" fill="#4a5868"/>
+<text x="211" y="86" font-size="12" fill="#ffffff" text-anchor="middle">firewall</text>
+<text x="211" y="104" font-size="12" fill="#ffffff" text-anchor="middle">externo</text>
+<rect x="262" y="40" width="130" height="100" rx="8" fill="#fdf0e6" stroke="#b5562b" stroke-width="2"/>
+<text x="327" y="62" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">DMZ</text>
+<text x="327" y="88" font-size="12" fill="#17202a" text-anchor="middle">servidor web</text>
+<text x="327" y="108" font-size="12" fill="#17202a" text-anchor="middle">servidor de e-mail</text>
+<text x="327" y="128" font-size="12" fill="#17202a" text-anchor="middle">DNS público</text>
+<rect x="408" y="56" width="70" height="68" rx="6" fill="#4a5868"/>
+<text x="443" y="86" font-size="12" fill="#ffffff" text-anchor="middle">firewall</text>
+<text x="443" y="104" font-size="12" fill="#ffffff" text-anchor="middle">interno</text>
+<rect x="494" y="40" width="116" height="100" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="552" y="62" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Rede interna</text>
+<text x="552" y="88" font-size="12" fill="#17202a" text-anchor="middle">estações</text>
+<text x="552" y="108" font-size="12" fill="#17202a" text-anchor="middle">banco de dados</text>
+<line x1="90" y1="90" x2="102" y2="90" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-08-a)"/>
+<line x1="160" y1="90" x2="174" y2="90" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-08-a)"/>
+<line x1="246" y1="90" x2="260" y2="90" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-08-a)"/>
+<line x1="392" y1="90" x2="406" y2="90" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-08-a)"/>
+<line x1="478" y1="90" x2="492" y2="90" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-08-a)"/>
+<line x1="552" y1="140" x2="552" y2="166" stroke="#0b4f8f" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#seta-08-a)"/>
+<rect x="494" y="168" width="116" height="42" rx="6" fill="#0b4f8f"/>
+<text x="552" y="186" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">IDS</text>
+<text x="552" y="202" font-size="12" fill="#ffffff" text-anchor="middle">recebe cópia</text>
+<text x="10" y="166" font-size="12" fill="#6a3d9a">IPS: em linha, no caminho do tráfego; pode bloquear.</text>
+<text x="10" y="186" font-size="12" fill="#0b4f8f">IDS: fora do caminho (cópia do tráfego); só alerta.</text>
+</svg>
+
+<table>
+<thead><tr><th>Item</th><th>IDS (detecção)</th><th>IPS (prevenção)</th></tr></thead>
+<tbody>
+<tr><td>O que faz</td><td>monitora eventos e alerta sobre possíveis incidentes</td><td>também detecta e tenta impedir que o ataque tenha sucesso</td></tr>
+<tr><td>Posição típica</td><td>passivo, recebe cópia do tráfego</td><td>em linha, no caminho do tráfego</td></tr>
+<tr><td>De rede (NIDS/NIPS)</td><td colspan="2">monitora o tráfego de segmentos ou dispositivos da rede</td></tr>
+<tr><td>De host (HIDS/HIPS)</td><td colspan="2">monitora um único host e os eventos dentro dele (arquivos, logs, processos)</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead><tr><th>Método</th><th>Como funciona</th><th>Ponto forte e fraco</th></tr></thead>
+<tbody>
+<tr><td>Por <strong>assinatura</strong></td><td>compara os eventos com padrões de ataques conhecidos</td><td>preciso para o conhecido; quase inútil contra ameaça nova (zero-day)</td></tr>
+<tr><td>Por <strong>anomalia</strong></td><td>compara com um perfil do que é atividade normal</td><td>pode pegar ameaça desconhecida; gera mais falsos positivos</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li><strong>Falso positivo:</strong> o IDS acusa como maliciosa uma atividade benigna (alarme à toa).</li>
+<li><strong>Falso negativo:</strong> o IDS deixa passar uma atividade maliciosa sem alertar (o erro mais perigoso).</li>
+<li><strong>Honeypot:</strong> sistema ou recurso feito para ser atraente ao invasor, como o mel para o urso. Serve para desviar e estudar ataques; ninguém legítimo deveria acessá-lo.</li>
+</ul>
+</div>
+
+<h3>VPN e IPsec</h3>
+<p>VPN cria um canal protegido sobre uma rede não confiável. O NIST descreve três arquiteturas: <strong>gateway a gateway</strong> (site a site, liga duas redes), <strong>host a gateway</strong> (acesso remoto do servidor em teletrabalho) e <strong>host a host</strong>. O IPsec negocia as chaves com o protocolo <strong>IKE</strong>. VPN baseada em TLS é chamada comercialmente de <strong>VPN SSL</strong>.</p>
+
+<svg viewBox="0 0 620 196" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação dos modos do IPsec com ESP. Modo transporte: mantém o cabeçalho IP original, insere o cabeçalho ESP e protege os dados (camadas superiores); usado entre dois hosts. Modo túnel: cria um novo cabeçalho IP externo, e o pacote IP original inteiro, com cabeçalho e dados, fica protegido dentro do ESP; usado entre gateways, na VPN site a site. Legenda: AH dá integridade e autenticação de origem, sem sigilo; ESP dá o mesmo e também confidencialidade.</title>
+<text x="10" y="22" font-size="14" font-weight="bold" fill="#0b4f8f">Modo transporte (host a host)</text>
+<rect x="10" y="32" width="130" height="36" rx="4" fill="#eef1f4" stroke="#4a5868"/>
+<text x="75" y="55" font-size="12" fill="#17202a" text-anchor="middle">IP original</text>
+<rect x="140" y="32" width="90" height="36" rx="4" fill="#b5562b"/>
+<text x="185" y="55" font-size="12" fill="#ffffff" text-anchor="middle">ESP</text>
+<rect x="230" y="32" width="250" height="36" rx="4" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="355" y="55" font-size="12" fill="#17202a" text-anchor="middle">dados (TCP/UDP + conteúdo) protegidos</text>
+<text x="10" y="98" font-size="14" font-weight="bold" fill="#6a3d9a">Modo túnel (gateway a gateway)</text>
+<rect x="10" y="108" width="110" height="36" rx="4" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="65" y="131" font-size="12" fill="#17202a" text-anchor="middle">IP NOVO</text>
+<rect x="120" y="108" width="70" height="36" rx="4" fill="#b5562b"/>
+<text x="155" y="131" font-size="12" fill="#ffffff" text-anchor="middle">ESP</text>
+<rect x="190" y="108" width="120" height="36" rx="4" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="250" y="131" font-size="12" fill="#17202a" text-anchor="middle">IP original</text>
+<rect x="310" y="108" width="170" height="36" rx="4" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="395" y="131" font-size="12" fill="#17202a" text-anchor="middle">dados</text>
+<text x="490" y="122" font-size="12" fill="#2e7d32">pacote inteiro</text>
+<text x="490" y="138" font-size="12" fill="#2e7d32">protegido</text>
+<rect x="10" y="158" width="600" height="30" rx="6" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="20" y="178" font-size="12" fill="#17202a">AH: integridade + autenticação de origem, SEM sigilo.  ESP: o mesmo + confidencialidade.</text>
+</svg>
+
+<h3>TLS, SSH e protocolos seguros</h3>
+<ul>
+<li><strong>TLS</strong> protege a comunicação cliente-servidor contra escuta, adulteração e falsificação de mensagens. A versão atual é a <strong>1.3</strong> (RFC 8446); a 1.2 continua aceita, pois a descontinuação atingiu só a 1.0 e a 1.1.</li>
+<li>TLS 1.0 e 1.1 foram <strong>formalmente descontinuados</strong> em 2021 (RFC 8996). O SSL 3.0 "não é suficientemente seguro" e <strong>não deve ser usado</strong> (RFC 7568). O nome "SSL" sobrevive só no uso popular.</li>
+<li><strong>SSH</strong> faz login remoto seguro e outros serviços sobre rede insegura, com autenticação do servidor, troca de chaves, cifragem e integridade. Oferece segurança muito maior que Telnet e rlogin; o Telnet transmite login, senha e comandos em texto claro.</li>
+</ul>
+<table>
+<thead><tr><th>Inseguro (texto claro)</th><th>Seguro</th><th>Portas padrão (IANA)</th></tr></thead>
+<tbody>
+<tr><td>Telnet</td><td>SSH</td><td>Telnet 23 → SSH 22</td></tr>
+<tr><td>FTP</td><td>SFTP (sobre SSH) ou FTPS (FTP com TLS)</td><td>FTP 20/21 → SFTP 22; FTPS implícito 990 (controle) e 989 (dados)</td></tr>
+<tr><td>HTTP</td><td>HTTPS (HTTP sobre TLS)</td><td>80 → 443</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>SFTP e FTPS são coisas diferentes: SFTP é um protocolo próprio que roda dentro do SSH; FTPS é o FTP antigo protegido por TLS.</li>
+<li>No IPsec, o AH não cifra nada: quem dá sigilo é o ESP. O NIST não recomenda mais o AH.</li>
+<li>No modo túnel o cabeçalho IP original também vai protegido; no modo transporte ele fica visível.</li>
+</ul>
+</div>
+
+<h3>Wi-Fi, 802.1X e segmentação</h3>
+<table>
+<thead><tr><th>Padrão</th><th>Ano e cifra</th><th>Situação</th></tr></thead>
+<tbody>
+<tr><td>WEP</td><td>1999</td><td>falhas criptográficas graves, fácil de quebrar: não usar</td></tr>
+<tr><td>WPA</td><td>2003, TKIP</td><td>solução de transição; obsoleto</td></tr>
+<tr><td>WPA2</td><td>2004, AES com CCMP</td><td>ainda comum; senha fraca cai em ataque de dicionário</td></tr>
+<tr><td>WPA3</td><td>2018; Personal usa SAE no lugar da PSK</td><td>resiste a dicionário offline e tem sigilo futuro; Enterprise tem modo de 192 bits</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>WPS</strong> (conexão por PIN numérico): uma falha de projeto permite saber se a primeira metade do PIN está certa, e as tentativas caem de 10<sup>8</sup> para 10<sup>4</sup> + 10<sup>3</sup> = <strong>11.000</strong>. O CERT/CC recomenda desativar o registrador externo do WPS, o recurso que aceita o PIN.</li>
+<li><strong>NAC / IEEE 802.1X:</strong> controle de acesso à rede <strong>por porta</strong>. O dispositivo só usa a porta do switch ou o Wi-Fi corporativo depois de se autenticar, via EAP, normalmente num servidor RADIUS.</li>
+<li><strong>VLAN</strong> (IEEE 802.1Q): divide um switch físico em redes lógicas separadas (por exemplo, câmeras, visitantes e servidores). Segmentar limita até onde um invasor se espalha; a comunicação entre VLANs passa por roteador ou firewall.</li>
+</ul>
+
+<h3>Confiança zero (zero trust)</h3>
+<p>Segundo o NIST SP 800-207, na arquitetura de confiança zero <strong>não há confiança implícita</strong> concedida a ativos ou contas só por sua localização física ou de rede. Estar "dentro da rede" não dá acesso. A autenticação e a autorização do usuário e do dispositivo são feitas antes de cada sessão com um recurso, e a confiança é reavaliada continuamente. As peças centrais são o <strong>ponto de decisão de política (PDP)</strong> e o <strong>ponto de aplicação de política (PEP)</strong>.</p>
+
+<div class="resumo">
+<ul>
+<li>Filtro de pacotes olha cabeçalho; stateful guarda estado; proxy não deixa conexão direta; NGFW soma aplicações, IPS e identidade; WAF protege o servidor web.</li>
+<li>Política padrão: negar tudo o que não for expressamente permitido.</li>
+<li>DMZ: segmento entre a rede externa e a interna para servidores públicos.</li>
+<li>IDS detecta e alerta (cópia do tráfego); IPS fica em linha e bloqueia. Assinatura pega o conhecido; anomalia pode pegar o novo.</li>
+<li>Falso positivo: alarme em atividade benigna; falso negativo: ataque não detectado. Honeypot é isca.</li>
+<li>IPsec: AH dá integridade sem sigilo; ESP dá sigilo; túnel protege o pacote inteiro com IP novo; IKE negocia chaves.</li>
+<li>TLS 1.3 atual; TLS 1.0/1.1 e SSL 3.0 descontinuados. SSH 22 no lugar de Telnet 23; HTTPS 443; SFTP ≠ FTPS (990).</li>
+<li>WEP inseguro; WPA2 usa AES-CCMP; WPA3 usa SAE. Desative o PIN do WPS (11.000 tentativas).</li>
+<li>802.1X: acesso por porta com EAP/RADIUS; VLAN (802.1Q) segmenta; zero trust: nenhuma confiança implícita pela localização.</li>
+</ul>
+</div>

@@ -1,0 +1,255 @@
+<h2>NAT, firewall e VPN</h2>
+
+<p>A borda da rede: como IPs privados saem para a internet (NAT), como se controla o que passa (firewall) e como se cria um caminho protegido sobre uma rede alheia (VPN).</p>
+
+<h3>NAT: tradução de endereços</h3>
+<p>Os IPs privados da RFC 1918 (<code>10/8</code>, <code>172.16/12</code>, <code>192.168/16</code>) não são roteados na internet. O NAT (RFC 3022) troca o endereço na passagem pelo roteador de borda.</p>
+<table>
+<thead><tr><th>Tipo</th><th>Como traduz</th><th>Uso típico</th></tr></thead>
+<tbody>
+<tr><td>Estático (1:1)</td><td>um IP interno fixo ↔ um IP público fixo</td><td>servidor que precisa ser alcançado de fora</td></tr>
+<tr><td>Dinâmico</td><td>internos recebem IPs de um conjunto (pool) de públicos, enquanto houver</td><td>poucos públicos, poucos usuários ao mesmo tempo</td></tr>
+<tr><td>NAPT / PAT (sobrecarga)</td><td>traduz IP <strong>e porta</strong>; muitos internos usam <strong>um só</strong> IP público</td><td>a rede de quase toda casa e órgão</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 290" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>NAPT ou PAT: 192.168.10.11, .12 e .13 saem pelo roteador NAT com o mesmo IP público 203.0.113.5. Tabela: 192.168.10.11:51000 vira 203.0.113.5:40001; 192.168.10.12:51000 vira :40002; 192.168.10.13:49200 vira :40003. A resposta na porta 40002 volta para 192.168.10.12.</title>
+<defs><marker id="s12a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="15" width="150" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="85" y="35" font-size="13" fill="#0b4f8f" text-anchor="middle">192.168.10.11</text>
+<rect x="10" y="55" width="150" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="85" y="75" font-size="13" fill="#0b4f8f" text-anchor="middle">192.168.10.12</text>
+<rect x="10" y="95" width="150" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="85" y="115" font-size="13" fill="#0b4f8f" text-anchor="middle">192.168.10.13</text>
+<line x1="160" y1="30" x2="226" y2="62" stroke="#4a5868" stroke-width="2"/>
+<line x1="160" y1="70" x2="226" y2="70" stroke="#4a5868" stroke-width="2"/>
+<line x1="160" y1="110" x2="226" y2="78" stroke="#4a5868" stroke-width="2"/>
+<rect x="230" y="45" width="140" height="50" rx="6" fill="#b5562b"/>
+<text x="300" y="67" font-size="14" fill="#ffffff" text-anchor="middle">Roteador NAT</text>
+<text x="300" y="85" font-size="12" fill="#ffffff" text-anchor="middle">203.0.113.5</text>
+<line x1="370" y1="70" x2="446" y2="70" stroke="#4a5868" stroke-width="2" marker-end="url(#s12a)"/>
+<ellipse cx="530" cy="70" rx="80" ry="34" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="530" y="75" font-size="13" fill="#2e7d32" text-anchor="middle">Internet</text>
+<text x="85" y="160" font-size="13" fill="#0b4f8f" text-anchor="middle">Interno (IP:porta)</text>
+<text x="330" y="160" font-size="13" fill="#b5562b" text-anchor="middle">Externo (IP:porta)</text>
+<rect x="10" y="170" width="200" height="28" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="230" y="170" width="200" height="28" fill="#fdecd9" stroke="#b5562b"/>
+<text x="110" y="189" font-size="13" fill="#17202a" text-anchor="middle">192.168.10.11:51000</text>
+<text x="330" y="189" font-size="13" fill="#17202a" text-anchor="middle">203.0.113.5:40001</text>
+<rect x="10" y="200" width="200" height="28" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="230" y="200" width="200" height="28" fill="#fdecd9" stroke="#b5562b"/>
+<text x="110" y="219" font-size="13" fill="#17202a" text-anchor="middle">192.168.10.12:51000</text>
+<text x="330" y="219" font-size="13" fill="#17202a" text-anchor="middle">203.0.113.5:40002</text>
+<rect x="10" y="230" width="200" height="28" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="230" y="230" width="200" height="28" fill="#fdecd9" stroke="#b5562b"/>
+<text x="110" y="249" font-size="13" fill="#17202a" text-anchor="middle">192.168.10.13:49200</text>
+<text x="330" y="249" font-size="13" fill="#17202a" text-anchor="middle">203.0.113.5:40003</text>
+<text x="450" y="185" font-size="12" fill="#4a5868">Mesma porta 51000</text>
+<text x="450" y="203" font-size="12" fill="#4a5868">em dois PCs? Sem</text>
+<text x="450" y="221" font-size="12" fill="#4a5868">problema: a porta</text>
+<text x="450" y="239" font-size="12" fill="#4a5868">externa é diferente.</text>
+<text x="10" y="282" font-size="13" fill="#2e7d32">A resposta que chega na porta 40002 volta para 192.168.10.12:51000.</text>
+</svg>
+
+<ul>
+<li><strong>Port forwarding</strong> (redirecionamento de porta): um mapeamento fixo de <strong>entrada</strong>. Ex.: o que chega em 203.0.113.5:8443 vai para o servidor interno 172.16.50.10:443. No Linux, é o alvo <code>DNAT</code>.</li>
+<li>Sem um mapeamento desses, o NAT tradicional só deixa passar sessões <strong>iniciadas de dentro</strong>.</li>
+<li><strong>CGNAT</strong> (NAT de operadora): o provedor também faz NAT. Entre o equipamento do cliente (CPE) e o CGN usa-se o espaço compartilhado <code>100.64.0.0/10</code> (RFC 6598), que não é faixa da RFC 1918. O cliente fica atrás de NAT duplo.</li>
+</ul>
+<div class="exemplo">
+<p>Quantos endereços tem 100.64.0.0/10, e 100.128.0.1 está nele?</p>
+<ol>
+<li>Bits de host: 32 − 10 = 22. Total: 2<sup>22</sup> = <strong>4.194.304</strong> endereços.</li>
+<li>Máscara /10 = 255.192.0.0. No 2º octeto, blocos de 64: 64 a 127. A faixa vai de 100.64.0.0 a <strong>100.127.255.255</strong>.</li>
+<li>100.128.0.1 tem 128 no 2º octeto: está <strong>fora</strong>.</li>
+</ol>
+</div>
+
+<h3>Firewall: o que pode passar</h3>
+<table>
+<thead><tr><th>Tipo</th><th>O que olha</th><th>Limite</th></tr></thead>
+<tbody>
+<tr><td>Filtro de pacotes (sem estado)</td><td>IPs, protocolo, portas de cada pacote isolado (camadas 3 e 4)</td><td>não sabe se o pacote é resposta de algo pedido</td></tr>
+<tr><td>Stateful (com estado)</td><td>o mesmo, mais uma <strong>tabela de estados</strong> das conexões</td><td>não entende o conteúdo da aplicação</td></tr>
+<tr><td>De aplicação / proxy</td><td>o protocolo da aplicação (camada 7); o proxy fala no lugar dos hosts</td><td>precisa entender cada protocolo que trata</td></tr>
+<tr><td>NGFW (nova geração)</td><td>stateful + identifica aplicação e usuário + IPS integrado</td><td>junta muitas funções num só equipamento, que precisa dar conta de todas</td></tr>
+</tbody>
+</table>
+<ul>
+<li>No <strong>stateful</strong>, a conexão aberta de dentro entra na tabela. A resposta volta sem precisar de regra própria.</li>
+<li>No <strong>proxy</strong>, o lado de fora só conversa com o proxy: os IPs internos ficam escondidos.</li>
+<li><strong>WAF</strong> (firewall de aplicação web) fica na frente do servidor web. <strong>UTM</strong> junta firewall, antimalware e outros num só equipamento.</li>
+</ul>
+
+<h4>Regras e política padrão</h4>
+<ul>
+<li>As regras são lidas <strong>em ordem</strong>. A primeira que casa decide. Por isso a regra mais específica vem antes da mais geral.</li>
+<li><strong>Política padrão negar</strong>: tudo o que não foi expressamente permitido é bloqueado. É a recomendação do NIST (SP 800-41).</li>
+<li><strong>DROP</strong> descarta em silêncio. <strong>REJECT</strong> descarta e devolve uma mensagem de erro (ex.: ICMP inalcançável).</li>
+</ul>
+<pre><code># política padrão: negar o que entra e o que atravessa
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+# deixa voltar as respostas de conexões já abertas
+iptables -A FORWARD -m conntrack \
+  --ctstate ESTABLISHED,RELATED -j ACCEPT
+# libera HTTPS para o servidor web da DMZ
+iptables -A FORWARD -d 172.16.50.10 -p tcp \
+  --dport 443 -j ACCEPT
+# PAT: a LAN sai com o IP (dinâmico) da interface eth1
+iptables -t nat -A POSTROUTING -s 192.168.10.0/24 \
+  -o eth1 -j MASQUERADE</code></pre>
+<ul>
+<li><code>INPUT</code>: pacotes para o próprio firewall. <code>FORWARD</code>: pacotes que atravessam. <code>OUTPUT</code>: gerados nele.</li>
+<li><code>MASQUERADE</code> serve para IP de saída dinâmico; com IP fixo usa-se <code>SNAT</code>.</li>
+</ul>
+
+<h3>DMZ: a zona dos servidores públicos</h3>
+<p>A DMZ é um segmento separado para servidores que o público acessa (web, e-mail). Se um deles for invadido, o atacante ainda tem um firewall entre ele e a rede interna.</p>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>DMZ entre dois firewalls: internet, firewall externo, DMZ com servidor web e de e-mail, firewall interno, rede interna. Internet para DMZ: só as portas dos serviços (443, 25). Internet para rede interna: nada. DMZ para rede interna: só o necessário. Rede interna para fora: conforme a política.</title>
+<ellipse cx="60" cy="70" rx="52" ry="30" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="60" y="75" font-size="13" fill="#2e7d32" text-anchor="middle">Internet</text>
+<rect x="135" y="40" width="90" height="60" rx="6" fill="#b3261e"/>
+<text x="180" y="66" font-size="13" fill="#ffffff" text-anchor="middle">Firewall</text>
+<text x="180" y="84" font-size="13" fill="#ffffff" text-anchor="middle">externo</text>
+<rect x="250" y="20" width="160" height="100" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-dasharray="6,4"/>
+<text x="330" y="40" font-size="14" fill="#b5562b" text-anchor="middle">DMZ</text>
+<rect x="265" y="50" width="130" height="26" rx="4" fill="#b5562b"/>
+<text x="330" y="68" font-size="12" fill="#ffffff" text-anchor="middle">servidor web</text>
+<rect x="265" y="84" width="130" height="26" rx="4" fill="#b5562b"/>
+<text x="330" y="102" font-size="12" fill="#ffffff" text-anchor="middle">servidor de e-mail</text>
+<rect x="435" y="40" width="90" height="60" rx="6" fill="#b3261e"/>
+<text x="480" y="66" font-size="13" fill="#ffffff" text-anchor="middle">Firewall</text>
+<text x="480" y="84" font-size="13" fill="#ffffff" text-anchor="middle">interno</text>
+<rect x="545" y="35" width="70" height="70" rx="6" fill="#0b4f8f"/>
+<text x="580" y="66" font-size="13" fill="#ffffff" text-anchor="middle">Rede</text>
+<text x="580" y="84" font-size="13" fill="#ffffff" text-anchor="middle">interna</text>
+<line x1="112" y1="70" x2="135" y2="70" stroke="#4a5868" stroke-width="3"/>
+<line x1="225" y1="70" x2="250" y2="70" stroke="#4a5868" stroke-width="3"/>
+<line x1="410" y1="70" x2="435" y2="70" stroke="#4a5868" stroke-width="3"/>
+<line x1="525" y1="70" x2="545" y2="70" stroke="#4a5868" stroke-width="3"/>
+<text x="10" y="152" font-size="13" fill="#2e7d32">Internet → DMZ: só as portas dos serviços (ex.: 443, 25).</text>
+<text x="10" y="174" font-size="13" fill="#b3261e">Internet → rede interna: nada.</text>
+<text x="10" y="196" font-size="13" fill="#b5562b">DMZ → rede interna: só o estritamente necessário.</text>
+<text x="10" y="218" font-size="13" fill="#0b4f8f">Rede interna → fora: conforme a política do órgão.</text>
+</svg>
+
+<p>Com <strong>um só firewall</strong>, a DMZ vira uma terceira interface, com regras próprias.</p>
+
+<h4>Proxy direto × proxy reverso</h4>
+<ul>
+<li><strong>Proxy (direto)</strong>: escolhido pelo <strong>cliente</strong>, em geral por configuração local. Os usuários do órgão saem para a web através dele.</li>
+<li><strong>Proxy reverso</strong>: fica na frente dos <strong>servidores</strong>. Para quem chega, ele age como o próprio servidor e repassa o pedido para dentro.</li>
+</ul>
+
+<h4>IDS × IPS (de passagem)</h4>
+<ul>
+<li><strong>IDS</strong> monitora e <strong>alerta</strong>. <strong>IPS</strong> detecta e <strong>tenta impedir</strong>; para bloquear, precisa estar no caminho do tráfego.</li>
+<li>Detecção por <strong>assinatura</strong> compara com padrões de ataques conhecidos. Por <strong>anomalia</strong> compara com o comportamento normal. A apostila 05 aprofunda.</li>
+</ul>
+
+<h3>VPN: rede privada sobre rede pública</h3>
+<ul>
+<li><strong>Site a site</strong> (gateway a gateway): liga duas redes inteiras. Ex.: a sede da Procergs e uma unidade no interior.</li>
+<li><strong>Acesso remoto</strong> (host a gateway): um servidor em teletrabalho entra na rede do órgão.</li>
+</ul>
+
+<h4>IPsec (RFC 4301)</h4>
+<table>
+<thead><tr><th>Protocolo</th><th>O que garante</th><th>Detalhe de prova</th></tr></thead>
+<tbody>
+<tr><td>AH (protocolo IP 51)</td><td>integridade e autenticação da origem; <strong>sem</strong> confidencialidade</td><td>protege também campos do cabeçalho IP; por isso não convive com NAT</td></tr>
+<tr><td>ESP (protocolo IP 50)</td><td>confidencialidade (cifra), integridade, autenticação da origem, anti-replay</td><td>é o obrigatório e o mais usado</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 215" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>ESP em transporte e túnel. Original: IP, TCP, dados. Transporte: IP original, ESP, e cifrados TCP, dados e trailer; no fim o ICV. Túnel: IP novo, ESP, e cifrados IP original, TCP, dados e trailer; no fim o ICV. No túnel o IP original fica escondido.</title>
+<text x="10" y="30" font-size="13" fill="#17202a">Original</text>
+<rect x="120" y="14" width="80" height="26" fill="#0b4f8f"/>
+<text x="160" y="32" font-size="12" fill="#ffffff" text-anchor="middle">IP</text>
+<rect x="200" y="14" width="70" height="26" fill="#4a5868"/>
+<text x="235" y="32" font-size="12" fill="#ffffff" text-anchor="middle">TCP</text>
+<rect x="270" y="14" width="110" height="26" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="325" y="32" font-size="12" fill="#0b4f8f" text-anchor="middle">dados</text>
+<text x="10" y="88" font-size="13" fill="#17202a">Transporte</text>
+<rect x="120" y="72" width="80" height="26" fill="#0b4f8f"/>
+<text x="160" y="90" font-size="12" fill="#ffffff" text-anchor="middle">IP original</text>
+<rect x="200" y="72" width="50" height="26" fill="#6a3d9a"/>
+<text x="225" y="90" font-size="12" fill="#ffffff" text-anchor="middle">ESP</text>
+<rect x="250" y="72" width="70" height="26" fill="#4a5868"/>
+<text x="285" y="90" font-size="12" fill="#ffffff" text-anchor="middle">TCP</text>
+<rect x="320" y="72" width="110" height="26" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="375" y="90" font-size="12" fill="#0b4f8f" text-anchor="middle">dados</text>
+<rect x="430" y="72" width="70" height="26" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="465" y="90" font-size="12" fill="#6a3d9a" text-anchor="middle">trailer</text>
+<rect x="500" y="72" width="50" height="26" fill="#6a3d9a"/>
+<text x="525" y="90" font-size="12" fill="#ffffff" text-anchor="middle">ICV</text>
+<line x1="250" y1="106" x2="500" y2="106" stroke="#b3261e" stroke-width="3"/>
+<text x="375" y="122" font-size="12" fill="#b3261e" text-anchor="middle">cifrado</text>
+<text x="10" y="164" font-size="13" fill="#17202a">Túnel</text>
+<rect x="60" y="148" width="70" height="26" fill="#2e7d32"/>
+<text x="95" y="166" font-size="12" fill="#ffffff" text-anchor="middle">IP novo</text>
+<rect x="130" y="148" width="50" height="26" fill="#6a3d9a"/>
+<text x="155" y="166" font-size="12" fill="#ffffff" text-anchor="middle">ESP</text>
+<rect x="180" y="148" width="80" height="26" fill="#0b4f8f"/>
+<text x="220" y="166" font-size="12" fill="#ffffff" text-anchor="middle">IP original</text>
+<rect x="260" y="148" width="60" height="26" fill="#4a5868"/>
+<text x="290" y="166" font-size="12" fill="#ffffff" text-anchor="middle">TCP</text>
+<rect x="320" y="148" width="110" height="26" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="375" y="166" font-size="12" fill="#0b4f8f" text-anchor="middle">dados</text>
+<rect x="430" y="148" width="70" height="26" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="465" y="166" font-size="12" fill="#6a3d9a" text-anchor="middle">trailer</text>
+<rect x="500" y="148" width="50" height="26" fill="#6a3d9a"/>
+<text x="525" y="166" font-size="12" fill="#ffffff" text-anchor="middle">ICV</text>
+<line x1="180" y1="182" x2="500" y2="182" stroke="#b3261e" stroke-width="3"/>
+<text x="340" y="198" font-size="12" fill="#b3261e" text-anchor="middle">cifrado (o IP original some de vista)</text>
+</svg>
+
+<ul>
+<li><strong>Modo transporte</strong>: protege só o que vem acima do IP. O cabeçalho IP original continua visível. Típico entre dois hosts.</li>
+<li><strong>Modo túnel</strong>: o pacote original inteiro vira carga de um pacote novo. Típico na VPN site a site, entre gateways.</li>
+<li><strong>SA</strong> (associação de segurança) é <strong>unidirecional</strong>: uma conversa precisa de duas, uma por sentido.</li>
+<li><strong>IKEv2</strong> (RFC 7296) negocia as SAs e autentica as duas pontas (trocas IKE_SA_INIT e IKE_AUTH). Usa <strong>UDP 500</strong>; com NAT no caminho, passa para <strong>UDP 4500</strong> e o ESP vai encapsulado em UDP (NAT-T).</li>
+</ul>
+
+<h4>VPN TLS/SSL</h4>
+<ul>
+<li>O usuário se conecta a um equipamento VPN usando TLS, muitas vezes pelo próprio navegador.</li>
+<li><strong>VPN de portal</strong>: uma conexão a um site (o portal) dá acesso a vários serviços pelo navegador. <strong>VPN de túnel</strong>: leva muitos protocolos e aplicações, em geral com um cliente ou plug-in.</li>
+</ul>
+
+<h3>SDN e MPLS (de passagem)</h3>
+<ul>
+<li><strong>SDN</strong>: separa o <strong>plano de controle</strong> (quem decide) do <strong>plano de encaminhamento</strong> (quem repassa). Um controlador programa os switches por uma interface padrão; o OpenFlow é o exemplo clássico.</li>
+<li><strong>MPLS</strong>: na entrada da rede, o pacote ganha um <strong>rótulo</strong> curto e de tamanho fixo. Os roteadores seguintes (LSR) encaminham só pelo rótulo, sem reler o cabeçalho IP.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>PAT/NAPT traduz IP e porta; NAT estático e dinâmico traduzem só o IP.</li>
+<li>100.64.0.0/10 é do CGNAT (RFC 6598), não é privado da RFC 1918.</li>
+<li>Stateful libera a resposta sozinho; filtro de pacotes simples precisa de regra para a volta.</li>
+<li>Regras são lidas em ordem: a primeira que casa vence.</li>
+<li>DROP descarta calado; REJECT avisa o remetente.</li>
+<li>AH não cifra e quebra com NAT; ESP cifra.</li>
+<li>Transporte mantém o IP original visível; túnel cria um IP novo e esconde o original.</li>
+<li>Proxy direto serve os clientes; proxy reverso protege os servidores.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>NAT estático (1:1), dinâmico (pool) e NAPT/PAT (muitos para um, por porta).</li>
+<li>Port forwarding = mapeamento fixo de entrada (DNAT). CGNAT usa 100.64.0.0/10.</li>
+<li>Firewall: filtro de pacotes, stateful, aplicação/proxy, NGFW (aplicação, usuário, IPS).</li>
+<li>Política padrão negar; regras em ordem; a primeira que casa decide.</li>
+<li>DMZ isola os servidores públicos da rede interna.</li>
+<li>VPN site a site liga redes; VPN de acesso remoto liga um usuário.</li>
+<li>IPsec: AH (51) integridade sem cifra; ESP (50) com cifra; modos transporte e túnel; IKE em UDP 500/4500.</li>
+<li>VPN TLS: portal ou túnel. SDN separa controle de encaminhamento; MPLS encaminha por rótulo.</li>
+</ul>
+</div>

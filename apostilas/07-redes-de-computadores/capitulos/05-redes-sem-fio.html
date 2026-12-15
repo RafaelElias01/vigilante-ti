@@ -1,0 +1,204 @@
+<h2>Redes sem fio</h2>
+
+<p>A rede sem fio local segue a família <strong>IEEE 802.11</strong>. "Wi-Fi" é marca registrada da Wi-Fi Alliance, que certifica esses equipamentos. O 802.11 troca o cabo pelo rádio, mas continua sendo camada de enlace e física: o quadro leva endereços MAC, como no Ethernet. O que muda é o meio, que é compartilhado e sujeito a interferência.</p>
+
+<h3>Padrões e gerações</h3>
+<p>Em outubro de 2018 a Wi-Fi Alliance passou a dar números às gerações, para o usuário diferenciar as tecnologias. Os padrões antigos (a, b, g) não ganharam nome oficial nessa tabela.</p>
+<table>
+<thead><tr><th>Padrão IEEE</th><th>Nome comercial</th><th>Faixas de frequência</th></tr></thead>
+<tbody>
+<tr><td>802.11b</td><td>(sem nome)</td><td>2,4 GHz; até 11 Mbps</td></tr>
+<tr><td>802.11a</td><td>(sem nome)</td><td>5 GHz; até 54 Mbps</td></tr>
+<tr><td>802.11g</td><td>(sem nome)</td><td>2,4 GHz; até 54 Mbps</td></tr>
+<tr><td>802.11n</td><td>Wi-Fi 4</td><td>2,4 e 5 GHz</td></tr>
+<tr><td>802.11ac</td><td>Wi-Fi 5</td><td>só 5 GHz</td></tr>
+<tr><td>802.11ax</td><td>Wi-Fi 6</td><td>2,4 e 5 GHz</td></tr>
+<tr><td>802.11ax</td><td>Wi-Fi 6E</td><td>6 GHz (a extensão do Wi-Fi 6)</td></tr>
+<tr><td>802.11be</td><td>Wi-Fi 7</td><td>2,4 e 5 GHz; 6 GHz opcional</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p>Truque para decorar a ordem das letras: <strong>b → a/g → n → ac → ax → be</strong>.</p>
+<ol>
+<li>"n" = Wi-Fi <strong>4</strong> (o primeiro com nome).</li>
+<li>"ac" = Wi-Fi <strong>5</strong>, e só funciona em <strong>5</strong> GHz.</li>
+<li>"ax" = Wi-Fi <strong>6</strong>; com a faixa de <strong>6</strong> GHz vira 6E.</li>
+<li>"be" = Wi-Fi <strong>7</strong>.</li>
+</ol>
+</div>
+
+<h4>Canais em 2,4 GHz</h4>
+<p>A faixa de 2,4 GHz é estreita. Cada canal ocupa cerca de 20 MHz, mas os números dos canais ficam colados uns nos outros. Canais vizinhos se sobrepõem e se atrapalham. Só <strong>três</strong> canais não se sobrepõem: <strong>1, 6 e 11</strong>. Em 5 GHz há muito mais canais livres de sobreposição, por isso é a faixa preferida em ambientes cheios.</p>
+
+<svg viewBox="0 0 620 220" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Canais de 2,4 GHz desenhados como arcos sobre um eixo com os números de 1 a 11. Os canais 1, 6 e 11, em verde, não se tocam. Os canais 3 e 9, em laranja, servem de exemplo de canal que se sobrepõe: o canal 3 invade o 1 e o 6. Conclusão escrita: três pontos de acesso vizinhos devem usar 1, 6 e 11.</title>
+<line x1="30" y1="160" x2="600" y2="160" stroke="#17202a" stroke-width="2"/>
+<path d="M 40 160 Q 115 20 190 160" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<path d="M 240 160 Q 315 20 390 160" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<path d="M 440 160 Q 515 20 590 160" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<path d="M 120 160 Q 195 40 270 160" fill="none" stroke="#b5562b" stroke-width="2" stroke-dasharray="6,4"/>
+<path d="M 360 160 Q 435 40 510 160" fill="none" stroke="#b5562b" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="115" y="110" font-size="15" fill="#2e7d32" text-anchor="middle">1</text>
+<text x="315" y="110" font-size="15" fill="#2e7d32" text-anchor="middle">6</text>
+<text x="515" y="110" font-size="15" fill="#2e7d32" text-anchor="middle">11</text>
+<text x="195" y="94" font-size="13" fill="#b5562b" text-anchor="middle">3</text>
+<text x="435" y="94" font-size="13" fill="#b5562b" text-anchor="middle">9</text>
+<text x="310" y="30" font-size="13" fill="#17202a" text-anchor="middle">Faixa de 2,4 GHz: cada canal ocupa cerca de 20 MHz</text>
+<text x="115" y="180" font-size="12" fill="#17202a" text-anchor="middle">1</text>
+<text x="155" y="180" font-size="12" fill="#4a5868" text-anchor="middle">2</text>
+<text x="195" y="180" font-size="12" fill="#4a5868" text-anchor="middle">3</text>
+<text x="235" y="180" font-size="12" fill="#4a5868" text-anchor="middle">4</text>
+<text x="275" y="180" font-size="12" fill="#4a5868" text-anchor="middle">5</text>
+<text x="315" y="180" font-size="12" fill="#17202a" text-anchor="middle">6</text>
+<text x="355" y="180" font-size="12" fill="#4a5868" text-anchor="middle">7</text>
+<text x="395" y="180" font-size="12" fill="#4a5868" text-anchor="middle">8</text>
+<text x="435" y="180" font-size="12" fill="#4a5868" text-anchor="middle">9</text>
+<text x="475" y="180" font-size="12" fill="#4a5868" text-anchor="middle">10</text>
+<text x="515" y="180" font-size="12" fill="#17202a" text-anchor="middle">11</text>
+<text x="310" y="208" font-size="13" fill="#17202a" text-anchor="middle">Verde: 1, 6 e 11 não se tocam. Laranja tracejado: invade os vizinhos.</text>
+</svg>
+
+<h3>Arquitetura: quem é quem</h3>
+<table>
+<thead><tr><th>Termo</th><th>O que é</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>AP (ponto de acesso)</td><td>estação que liga os clientes sem fio à rede com fio</td><td>AP no teto da secretaria</td></tr>
+<tr><td>BSS</td><td>conjunto básico de serviço: um AP e seus clientes (uma "célula")</td><td>o AP do 2º andar e os notebooks ligados nele</td></tr>
+<tr><td>ESS</td><td>conjunto estendido: vários BSS ligados por um sistema de distribuição (em geral, a rede cabeada), vistos como uma só rede</td><td>todos os APs do prédio com a mesma rede</td></tr>
+<tr><td>SSID</td><td>o nome da rede, anunciado nos quadros <em>beacon</em></td><td><code>Prefeitura-Servidores</code></td></tr>
+<tr><td>BSSID</td><td>o endereço MAC que identifica um BSS (cada SSID em cada AP tem o seu)</td><td><code>00:1a:2b:3c:4d:5e</code></td></tr>
+<tr><td>IBSS (ad hoc)</td><td>estações falando direto, sem AP</td><td>dois notebooks trocando arquivo</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Modo infraestrutura</strong>: tudo passa pelo AP. É o modo das empresas e das casas.</li>
+<li><strong>Modo ad hoc</strong>: não há AP; as estações se comunicam diretamente, a curta distância.</li>
+<li>No ESS, o usuário anda pelo prédio e troca de AP (<em>roaming</em>) sem trocar de SSID.</li>
+</ul>
+
+<h3>Acesso ao meio: CSMA/CA</h3>
+<p>No cabo, o Ethernet antigo <strong>detectava</strong> colisões (CSMA/CD). No rádio isso não funciona, por dois motivos:</p>
+<ul>
+<li>O sinal que a placa transmite é muito mais forte que o que ela recebe. Transmitindo, ela "não ouve" a colisão.</li>
+<li>Pode haver estações que não se escutam (terminal oculto, a seguir).</li>
+</ul>
+<p>Por isso o 802.11 tenta <strong>evitar</strong> colisões: <strong>CSMA/CA</strong> (<em>collision avoidance</em>).</p>
+<ol>
+<li>A estação escuta o canal. Se estiver livre por um intervalo (<strong>DIFS</strong>), segue.</li>
+<li>Se estava ocupado, sorteia um tempo de espera (<em>backoff</em>) e conta só enquanto o canal está livre.</li>
+<li>Transmite o quadro inteiro.</li>
+<li>O receptor espera um intervalo curto (<strong>SIFS</strong>) e manda um <strong>ACK</strong>.</li>
+<li>Sem ACK, o emissor supõe que houve colisão, aumenta a espera e tenta de novo.</li>
+</ol>
+
+<h4>Terminal oculto e RTS/CTS</h4>
+<p>A e C estão longe um do outro, mas os dois alcançam o AP B. A escuta o canal, acha livre e transmite. C faz o mesmo. Os quadros colidem no AP, e nenhum dos dois percebe. Esse é o <strong>problema do terminal oculto</strong>.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Problema do terminal oculto e a solução RTS/CTS. Em cima: o alcance da estação A, em azul, e o da estação C, em roxo, cobrem o ponto de acesso B no meio, mas A e C não se alcançam. Embaixo, linha do tempo: A envia RTS ao AP; o AP responde CTS, que A e C ouvem; C liga o NAV e fica em silêncio pelo tempo anunciado; A envia os dados; o AP responde ACK.</title>
+<ellipse cx="170" cy="86" rx="140" ry="56" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2" fill-opacity="0.6"/>
+<ellipse cx="450" cy="86" rx="140" ry="56" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2" fill-opacity="0.6"/>
+<circle cx="90" cy="86" r="20" fill="#0b4f8f"/>
+<text x="90" y="91" font-size="14" fill="#ffffff" text-anchor="middle">A</text>
+<rect x="284" y="68" width="52" height="36" rx="6" fill="#2e7d32"/>
+<text x="310" y="91" font-size="14" fill="#ffffff" text-anchor="middle">AP B</text>
+<circle cx="530" cy="86" r="20" fill="#6a3d9a"/>
+<text x="530" y="91" font-size="14" fill="#ffffff" text-anchor="middle">C</text>
+<text x="310" y="20" font-size="12" fill="#17202a" text-anchor="middle">A e C não se ouvem; os dois alcançam o AP</text>
+<text x="20" y="172" font-size="13" fill="#0b4f8f">A</text>
+<text x="20" y="212" font-size="13" fill="#2e7d32">AP</text>
+<text x="20" y="252" font-size="13" fill="#6a3d9a">C</text>
+<line x1="50" y1="168" x2="600" y2="168" stroke="#4a5868" stroke-width="0.5"/>
+<line x1="50" y1="208" x2="600" y2="208" stroke="#4a5868" stroke-width="0.5"/>
+<line x1="50" y1="248" x2="600" y2="248" stroke="#4a5868" stroke-width="0.5"/>
+<rect x="60" y="154" width="60" height="26" fill="#0b4f8f"/>
+<text x="90" y="172" font-size="12" fill="#ffffff" text-anchor="middle">RTS</text>
+<rect x="140" y="194" width="60" height="26" fill="#2e7d32"/>
+<text x="170" y="212" font-size="12" fill="#ffffff" text-anchor="middle">CTS</text>
+<rect x="220" y="154" width="250" height="26" fill="#0b4f8f"/>
+<text x="345" y="172" font-size="12" fill="#ffffff" text-anchor="middle">DADOS</text>
+<rect x="490" y="194" width="60" height="26" fill="#2e7d32"/>
+<text x="520" y="212" font-size="12" fill="#ffffff" text-anchor="middle">ACK</text>
+<rect x="210" y="236" width="350" height="24" fill="#fdecd9" stroke="#b5562b"/>
+<text x="385" y="253" font-size="12" fill="#b5562b" text-anchor="middle">C ouviu o CTS: NAV ligado, fica quieto</text>
+<text x="310" y="288" font-size="13" fill="#17202a" text-anchor="middle">O CTS do AP chega a todos, inclusive a quem não ouve A</text>
+</svg>
+
+<ul>
+<li><strong>RTS</strong> (<em>request to send</em>): A pede para transmitir e informa quanto tempo vai ocupar.</li>
+<li><strong>CTS</strong> (<em>clear to send</em>): o AP libera. Todos que ouvem o AP, inclusive C, ficam sabendo.</li>
+<li><strong>NAV</strong>: contador que cada estação liga com a duração anunciada. Enquanto ele não zera, a estação não transmite. É a "detecção virtual de portadora".</li>
+<li>RTS/CTS custa tempo. Por isso o AP tem um limite (<em>RTS threshold</em>): o tamanho de quadro a partir do qual se faz o RTS/CTS antes de enviar.</li>
+</ul>
+
+<h3>Segurança do Wi-Fi</h3>
+<table>
+<thead><tr><th>Protocolo</th><th>Proteção</th><th>Situação</th></tr></thead>
+<tbody>
+<tr><td>WEP</td><td>RC4 com vetor de inicialização de 24 bits</td><td>quebrado; a chave sai da análise do tráfego</td></tr>
+<tr><td>WPA</td><td>TKIP (ainda RC4)</td><td>solução provisória para o hardware antigo; obsoleto</td></tr>
+<tr><td>WPA2</td><td>CCMP, baseado em AES (IEEE 802.11i)</td><td>ainda comum; mínimo aceitável</td></tr>
+<tr><td>WPA3</td><td>SAE no modo Personal; modo opcional de 192 bits no Enterprise</td><td>o atual e recomendado</td></tr>
+</tbody>
+</table>
+
+<h4>Personal × Enterprise</h4>
+<ul>
+<li><strong>Personal</strong>: todos usam a mesma senha (chave pré-compartilhada, <strong>PSK</strong>). Não há servidor de autenticação. Serve para casa e escritório pequeno.</li>
+<li><strong>Enterprise</strong>: cada usuário tem a sua credencial. Usa <strong>IEEE 802.1X</strong> com EAP e um servidor <strong>RADIUS</strong>. Sai alguém do órgão? Basta bloquear a conta dele.</li>
+<li>No WPA3-Personal, o <strong>SAE</strong> (autenticação simultânea de iguais) substitui o PSK do WPA2. Ele resiste a ataque de dicionário offline e protege o tráfego antigo mesmo se a senha vazar depois (sigilo futuro).</li>
+<li><strong>Wi-Fi Enhanced Open</strong> (OWE): cifra a rede aberta, sem senha, como a de uma praça.</li>
+</ul>
+
+<svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os três papéis do IEEE 802.1X no Wi-Fi Enterprise. O notebook do servidor público é o suplicante, que pede acesso. O ponto de acesso é o autenticador, que bloqueia o tráfego até a autenticação terminar. O servidor RADIUS é o servidor de autenticação, que confere a credencial. As mensagens EAP vão do suplicante ao AP pelo ar e do AP ao RADIUS pela rede cabeada. Se o RADIUS aceitar, o AP libera o acesso.</title>
+<rect x="20" y="40" width="160" height="56" rx="8" fill="#0b4f8f"/>
+<text x="100" y="64" font-size="14" fill="#ffffff" text-anchor="middle">Notebook</text>
+<text x="100" y="84" font-size="12" fill="#ffffff" text-anchor="middle">suplicante</text>
+<rect x="230" y="40" width="160" height="56" rx="8" fill="#2e7d32"/>
+<text x="310" y="64" font-size="14" fill="#ffffff" text-anchor="middle">Ponto de acesso</text>
+<text x="310" y="84" font-size="12" fill="#ffffff" text-anchor="middle">autenticador</text>
+<rect x="440" y="40" width="160" height="56" rx="8" fill="#6a3d9a"/>
+<text x="520" y="64" font-size="14" fill="#ffffff" text-anchor="middle">Servidor RADIUS</text>
+<text x="520" y="84" font-size="12" fill="#ffffff" text-anchor="middle">serv. de autenticação</text>
+<line x1="180" y1="68" x2="230" y2="68" stroke="#4a5868" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="390" y1="68" x2="440" y2="68" stroke="#4a5868" stroke-width="2"/>
+<text x="205" y="30" font-size="12" fill="#4a5868" text-anchor="middle">EAP (ar)</text>
+<text x="415" y="30" font-size="12" fill="#4a5868" text-anchor="middle">RADIUS</text>
+<text x="20" y="128" font-size="13" fill="#17202a">1. Suplicante se identifica. 2. AP repassa e bloqueia o resto.</text>
+<text x="20" y="152" font-size="13" fill="#17202a">3. RADIUS confere a credencial. 4. Aceitou: AP libera o acesso.</text>
+</svg>
+
+<h3>Outras redes sem fio (de passagem)</h3>
+<ul>
+<li><strong>Bluetooth</strong>: rede pessoal (<strong>WPAN</strong>), de curto alcance. O IEEE padronizou uma versão como <strong>802.15.1</strong>.</li>
+<li><strong>Redes celulares</strong>: definidas pelo <strong>3GPP</strong>, não pelo IEEE. O 4G é o <strong>LTE</strong>. O rádio do 5G se chama <strong>NR</strong> (<em>New Radio</em>). O 5G NSA ainda usa o núcleo do 4G; o 5G SA usa o núcleo 5G.</li>
+<li>Não confunda: 802.11 = WLAN (Wi-Fi); 802.15 = WPAN; 802.3 = Ethernet com fio.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Wi-Fi 5 (802.11ac) opera só em 5 GHz; não confunda o "5" do nome com a faixa de todos.</li>
+<li>Wi-Fi 6E é o 802.11ax estendido para 6 GHz; não é um padrão IEEE novo.</li>
+<li>Canais sem sobreposição em 2,4 GHz: 1, 6 e 11 (não 1, 5 e 10).</li>
+<li>Wi-Fi usa CSMA/CA (evita colisão); Ethernet antigo usa CSMA/CD (detecta colisão).</li>
+<li>SSID é o nome da rede; BSSID é um endereço MAC.</li>
+<li>WPA2 usa AES-CCMP; TKIP é do WPA; WEP usa RC4.</li>
+<li>Enterprise usa 802.1X e RADIUS; Personal usa senha compartilhada (PSK) ou SAE.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>IEEE 802.11 = WLAN; Wi-Fi é marca da Wi-Fi Alliance, que certifica os equipamentos.</li>
+<li>Wi-Fi 4 = n; Wi-Fi 5 = ac (só 5 GHz); Wi-Fi 6 = ax; 6E = ax em 6 GHz; Wi-Fi 7 = be.</li>
+<li>Em 2,4 GHz só 1, 6 e 11 não se sobrepõem; 5 GHz tem muito mais canais.</li>
+<li>BSS = um AP e clientes; ESS = vários BSS como uma rede; IBSS = ad hoc, sem AP.</li>
+<li>SSID é o nome; BSSID é o MAC que identifica o BSS.</li>
+<li>CSMA/CA: escuta, espera aleatória, transmite e aguarda ACK.</li>
+<li>Terminal oculto: RTS/CTS e NAV fazem os outros esperarem.</li>
+<li>Segurança: WEP (RC4) e WPA (TKIP) obsoletos; WPA2 (AES-CCMP); WPA3 (SAE).</li>
+<li>Enterprise: 802.1X com suplicante, autenticador (AP) e servidor RADIUS.</li>
+</ul>
+</div>
