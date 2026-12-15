@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kB3gLeq86Rim7hCHQMMMfcEgmYQAlYXYtF1YRDD/e1o='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apostilas: entrar e baixar</title>
+<style>
+:root{color-scheme:light dark;--fundo:#f4f6f8;--cartao:#fff;--texto:#17202a;--borda:#c5ced8;--acento:#0b5cad;--sobre:#fff;--erro:#8f1d1d}
+@media (prefers-color-scheme:dark){:root{--fundo:#0f141a;--cartao:#18202a;--texto:#e8edf3;--borda:#3a4857;--acento:#7db8f5;--sobre:#08121c;--erro:#ffb4b4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:1rem/1.55 system-ui,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:36rem;margin:0 auto;padding:1rem}
+h1{font-size:1.6rem}
+a{color:var(--acento)}
+.volta{margin:0}
+.volta a{display:inline-flex;align-items:center;min-height:44px}
+form{padding:1rem;border:1px solid var(--borda);border-radius:.75rem;background:var(--cartao)}
+label{display:block;font-weight:600}
+input,select{display:block;width:100%;min-height:44px;margin:.4rem 0 .9rem;padding:0 .75rem;font:inherit;border:1px solid var(--borda);border-radius:.5rem;background:var(--fundo);color:var(--texto)}
+button{font:inherit;min-height:44px;padding:0 1.2rem;border-radius:.5rem;border:1px solid var(--acento);background:var(--acento);color:var(--sobre);font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+#aviso{margin:.75rem 0 0}
+#aviso.erro{color:var(--erro)}
+</style>
+</head>
+<body>
+<main>
+<p class="volta"><a href="../">Voltar aos concursos</a></p>
+<h1>Apostilas: entrar e baixar</h1>
+<p>As apostilas são protegidas por senha. Digite a senha para baixar o PDF.</p>
+<form id="entrar">
+<label for="apostila">Apostila</label>
+<select id="apostila"></select>
+<label for="senha">Senha</label>
+<input id="senha" type="password" autocomplete="current-password" required>
+<button type="submit">Entrar e baixar</button>
+<p id="aviso" role="status"></p>
+</form>
+</main>
+<script>
+// Cofre das apostilas: o GitHub cifra com a chave pública (sem precisar da senha) e o navegador
+// abre com a senha. Sem acesso a disco nem rede: o gerador embute este arquivo nas páginas publicadas.
+// Formato do arquivo cifrado: "VTI1" + tamanho do embrulho (2 bytes) + embrulho RSA da chave AES
+// + iv (12 bytes) + conteúdo em AES-256-GCM.
+
+const MAGICA = 'VTI1';
+const RSA = { name: 'RSA-OAEP', hash: 'SHA-256' };
+const sutil = () => globalThis.crypto.subtle;
+const aleatorio = (n) => globalThis.crypto.getRandomValues(new Uint8Array(n));
+
+const paraB64 = (bytes) => {
+  let texto = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) texto += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(texto);
+};
+const deB64 = (texto) => Uint8Array.from(atob(texto), (c) => c.charCodeAt(0));
+
+async function chaveDaSenha(senha, sal, iteracoes) {
+  const base = await sutil().importKey('raw', new TextEncoder().encode(senha.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+  return sutil().deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: sal, iterations: iteracoes }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+
+// Guarda a chave privada cifrada com a senha. Trocar a senha não muda os arquivos já cifrados.
+async function guardarPrivada(pkcs8, senha, iteracoes = 600000) {
+  const sal = aleatorio(16);
+  const iv = aleatorio(12);
+  const cifra = new Uint8Array(await sutil().encrypt({ name: 'AES-GCM', iv }, await chaveDaSenha(senha, sal, iteracoes), pkcs8));
+  return { cifra: paraB64(cifra), iv: paraB64(iv), sal: paraB64(sal), iteracoes };
+}
+
+async function criarChave(senha, iteracoes = 600000) {
+  const par = await sutil().generateKey({ ...RSA, modulusLength: 3072, publicExponent: new Uint8Array([1, 0, 1]) }, true, ['encrypt', 'decrypt']);
+  const publica = new Uint8Array(await sutil().exportKey('spki', par.publicKey));
+  const privada = new Uint8Array(await sutil().exportKey('pkcs8', par.privateKey));
+  return { versao: 1, publica: paraB64(publica), privada: await guardarPrivada(privada, senha, iteracoes) };
+}
+
+// Senha errada dá erro com a mensagem 'senha'.
+async function abrirPrivada(chave, senha, extraivel = false) {
+  const { cifra, iv, sal, iteracoes } = chave.privada;
+  let pkcs8;
+  try {
+    pkcs8 = await sutil().decrypt({ name: 'AES-GCM', iv: deB64(iv) }, await chaveDaSenha(senha, deB64(sal), iteracoes), deB64(cifra));
+  } catch {
+    throw new Error('senha');
+  }
+  return extraivel ? new Uint8Array(pkcs8) : sutil().importKey('pkcs8', pkcs8, RSA, false, ['decrypt']);
+}
+
+async function cifrar(bytes, chave) {
+  const publica = await sutil().importKey('spki', deB64(chave.publica), RSA, false, ['encrypt']);
+  const segredo = aleatorio(32);
+  const iv = aleatorio(12);
+  const embrulho = new Uint8Array(await sutil().encrypt(RSA, publica, segredo));
+  const aes = await sutil().importKey('raw', segredo, 'AES-GCM', false, ['encrypt']);
+  const dados = new Uint8Array(await sutil().encrypt({ name: 'AES-GCM', iv }, aes, bytes));
+  const saida = new Uint8Array(6 + embrulho.length + 12 + dados.length);
+  saida.set(new TextEncoder().encode(MAGICA), 0);
+  saida.set([embrulho.length >> 8, embrulho.length & 255], 4);
+  saida.set(embrulho, 6);
+  saida.set(iv, 6 + embrulho.length);
+  saida.set(dados, 18 + embrulho.length);
+  return saida;
+}
+
+async function abrir(bytes, privada) {
+  if (new TextDecoder().decode(bytes.subarray(0, 4)) !== MAGICA) throw new Error('arquivo não é do cofre');
+  const tamanho = (bytes[4] << 8) | bytes[5];
+  const segredo = await sutil().decrypt(RSA, privada, bytes.subarray(6, 6 + tamanho));
+  const aes = await sutil().importKey('raw', segredo, 'AES-GCM', false, ['decrypt']);
+  const iv = bytes.subarray(6 + tamanho, 18 + tamanho);
+  return new Uint8Array(await sutil().decrypt({ name: 'AES-GCM', iv }, aes, bytes.subarray(18 + tamanho)));
+}
+
+const COFRE = {"versao":1,"publica":"MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAn4+LbyYFSsY1QBAgwIdR3659p8tK9kjfOAingoEex1khE/ZzGw45vcmjLZ7lMnjBz6y6W99HzWtE5DTerqshUMrWZmHMWDK0+xMealOSq+slb32vTd2miv2KK5hKzCQM25zpsg477xIEneSmyN4m2iQm6SdllqHh8tIgCxL6ttBePQ9wXwUCA8nyOoZJU9CFqcJOCWW0sYiVCi/8mZPWcnvDHVVfviDKOTE1YCSu9xQ/BmB53rW682RJID0q56WDL8Y9fkXn04P1nsqHCJlHRck63O0PszT8Lq8BKq4AZhvKRSBIhdrq1+F9ejvwErsLveY6+8OmJ6wLNDKmxhE4gwlWzreyTjNd+D3b9FukDNLF1Gx5yWTuaZp37S//fj5AaYP5HI/ywj8uh0nvwZsZ6eCqkB//Al0JJmL7tj8Dw5FPc+umCjcXIg3PRXvVzcGwg3Slt1bPFLNpYBe3izN4GScJ11n9Ri0N5KYCWTrJi+xNBsGv5d5Bfkuf5vjPH4H9AgMBAAE=","privada":{"cifra":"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","iv":"VX+YhGLEhCs1qfd+","sal":"B4qB/EzhOObCa+/TcIgT3w==","iteracoes":600000}};
+const LISTA = [{"numero":1,"titulo":"Língua Portuguesa","nome":"Apostila-01-portugues.pdf","cifrado":"Apostila-01-portugues.pdf.cifrado"},{"numero":2,"titulo":"Raciocínio Lógico","nome":"Apostila-02-raciocinio-logico.pdf","cifrado":"Apostila-02-raciocinio-logico.pdf.cifrado"},{"numero":3,"titulo":"Direito Administrativo","nome":"Apostila-03-direito-administrativo.pdf","cifrado":"Apostila-03-direito-administrativo.pdf.cifrado"}];
+const escolha = document.getElementById('apostila');
+const campo = document.getElementById('senha');
+const aviso = document.getElementById('aviso');
+for (const a of LISTA) {
+  const opcao = document.createElement('option');
+  opcao.value = String(a.numero);
+  opcao.textContent = `Apostila ${String(a.numero).padStart(2, '0')}: ${a.titulo}`;
+  escolha.append(opcao);
+}
+const pedida = location.hash.slice(1);
+if (LISTA.some((a) => String(a.numero) === pedida)) escolha.value = pedida;
+campo.value = sessionStorage.getItem('vigilante-senha') || '';
+function avisar(texto, erro = false) {
+  aviso.textContent = texto;
+  aviso.className = erro ? 'erro' : '';
+}
+async function baixar() {
+  const a = LISTA.find((x) => String(x.numero) === escolha.value);
+  avisar('Conferindo a senha...');
+  let privada;
+  try {
+    privada = await abrirPrivada(COFRE, campo.value);
+  } catch {
+    sessionStorage.removeItem('vigilante-senha');
+    return avisar('Senha errada. Confira e tente de novo.', true);
+  }
+  sessionStorage.setItem('vigilante-senha', campo.value);
+  avisar('Baixando...');
+  const resposta = await fetch(a.cifrado);
+  if (!resposta.ok) return avisar('Não deu para baixar agora. Tente de novo em alguns minutos.', true);
+  const pdf = await abrir(new Uint8Array(await resposta.arrayBuffer()), privada);
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+  link.download = a.nome;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  avisar(`Pronto: ${a.nome}`);
+}
+document.getElementById('entrar').addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  baixar().catch(() => avisar('Algo deu errado ao abrir o arquivo. Tente de novo.', true));
+});
+</script>
+</body>
+</html>

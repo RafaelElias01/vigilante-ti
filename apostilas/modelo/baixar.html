@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apostilas: entrar e baixar</title>
+<style>
+:root{color-scheme:light dark;--fundo:#f4f6f8;--cartao:#fff;--texto:#17202a;--borda:#c5ced8;--acento:#0b5cad;--sobre:#fff;--erro:#8f1d1d}
+@media (prefers-color-scheme:dark){:root{--fundo:#0f141a;--cartao:#18202a;--texto:#e8edf3;--borda:#3a4857;--acento:#7db8f5;--sobre:#08121c;--erro:#ffb4b4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:1rem/1.55 system-ui,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:36rem;margin:0 auto;padding:1rem}
+h1{font-size:1.6rem}
+a{color:var(--acento)}
+.volta{margin:0}
+.volta a{display:inline-flex;align-items:center;min-height:44px}
+form{padding:1rem;border:1px solid var(--borda);border-radius:.75rem;background:var(--cartao)}
+label{display:block;font-weight:600}
+input,select{display:block;width:100%;min-height:44px;margin:.4rem 0 .9rem;padding:0 .75rem;font:inherit;border:1px solid var(--borda);border-radius:.5rem;background:var(--fundo);color:var(--texto)}
+button{font:inherit;min-height:44px;padding:0 1.2rem;border-radius:.5rem;border:1px solid var(--acento);background:var(--acento);color:var(--sobre);font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+#aviso{margin:.75rem 0 0}
+#aviso.erro{color:var(--erro)}
+</style>
+</head>
+<body>
+<main>
+<h1>Apostilas: entrar e baixar</h1>
+<p>As apostilas são protegidas por senha. Digite a senha para baixar o PDF.</p>
+<form id="entrar">
+<label for="apostila">Apostila</label>
+<select id="apostila"></select>
+<label for="senha">Senha</label>
+<input id="senha" type="password" autocomplete="current-password" required>
+<button type="submit">Entrar e baixar</button>
+<p id="aviso" role="status"></p>
+</form>
+</main>
+<script>
+__COFRE__
+const COFRE = __CHAVE__;
+const LISTA = __LISTA__;
+const escolha = document.getElementById('apostila');
+const campo = document.getElementById('senha');
+const aviso = document.getElementById('aviso');
+for (const a of LISTA) {
+  const opcao = document.createElement('option');
+  opcao.value = String(a.numero);
+  opcao.textContent = `Apostila ${String(a.numero).padStart(2, '0')}: ${a.titulo}`;
+  escolha.append(opcao);
+}
+const pedida = location.hash.slice(1);
+if (LISTA.some((a) => String(a.numero) === pedida)) escolha.value = pedida;
+campo.value = sessionStorage.getItem('vigilante-senha') || '';
+function avisar(texto, erro = false) {
+  aviso.textContent = texto;
+  aviso.className = erro ? 'erro' : '';
+}
+async function baixar() {
+  const a = LISTA.find((x) => String(x.numero) === escolha.value);
+  avisar('Conferindo a senha...');
+  let privada;
+  try {
+    privada = await abrirPrivada(COFRE, campo.value);
+  } catch {
+    sessionStorage.removeItem('vigilante-senha');
+    return avisar('Senha errada. Confira e tente de novo.', true);
+  }
+  sessionStorage.setItem('vigilante-senha', campo.value);
+  avisar('Baixando...');
+  const resposta = await fetch(a.cifrado);
+  if (!resposta.ok) return avisar('Não deu para baixar agora. Tente de novo em alguns minutos.', true);
+  const pdf = await abrir(new Uint8Array(await resposta.arrayBuffer()), privada);
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+  link.download = a.nome;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  avisar(`Pronto: ${a.nome}`);
+}
+document.getElementById('entrar').addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  baixar().catch(() => avisar('Algo deu errado ao abrir o arquivo. Tente de novo.', true));
+});
+</script>
+</body>
+</html>

@@ -32,13 +32,12 @@ jobs:
       - run: node apostilas/gerar.mjs --publicar
       - run: npm test
       - run: node --test apostilas/test/*.test.mjs
+      # Só as fotos do simulado: o PDF em claro não sai daqui (o repositório é público).
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: apostilas
-          path: |
-            apostilas/saida/*.pdf
-            apostilas/saida/*.png
+          path: apostilas/saida/*.png
       # O commit feito com o token do Actions não dispara outro workflow (não entra em laço).
       - name: grava apostilas/publicado na branch
         run: |
