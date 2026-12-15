@@ -1,0 +1,192 @@
+<h2>Ataques e golpes</h2>
+
+<p>Este capítulo organiza os ataques mais cobrados em provas de TI pelo que eles exploram: a pessoa (engenharia social e phishing), a confiança nos endereços (spoofing), o tráfego (interceptação), a disponibilidade (negação de serviço), as senhas e as aplicações web. As definições seguem a Cartilha do CERT.br, o glossário do GSI, o NIST e a OWASP.</p>
+
+<h3>Engenharia social</h3>
+<p>Pelo glossário do GSI, engenharia social é a técnica pela qual uma pessoa procura <strong>persuadir</strong> outra a executar determinadas ações, explorando a confiança e a ingenuidade. Não depende de falha de software: o alvo é o ser humano.</p>
+<table>
+<thead><tr><th>Técnica</th><th>Como funciona</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Pretexting</td><td>cria uma situação fictícia (um pretexto) para parecer legítimo</td><td>"sou da auditoria do TCE, preciso da senha do sistema hoje"</td></tr>
+<tr><td>Baiting (isca)</td><td>atrai a vítima com uma oferta ou recompensa</td><td>pendrive "Salários 2026" largado no estacionamento</td></tr>
+<tr><td>Quid pro quo</td><td>oferece um "favor" em troca de algo</td><td>falso suporte que "resolve" o problema e pede acesso remoto</td></tr>
+<tr><td>Tailgating (carona)</td><td>entra em área restrita seguindo uma pessoa autorizada</td><td>passa pela catraca colado em um servidor</td></tr>
+<tr><td>Shoulder surfing</td><td>observa, fisicamente presente, o teclado ou a tela da vítima</td><td>olha a senha digitada no caixa ou no balcão</td></tr>
+<tr><td>Dumpster diving</td><td>vasculha o lixo da organização atrás de informação</td><td>organogramas, senhas anotadas, relatórios impressos</td></tr>
+</tbody>
+</table>
+
+<h3>Phishing e variações</h3>
+<p><strong>Phishing</strong> é a fraude em que o golpista tenta obter dados pessoais e financeiros com mensagens que se passam por uma instituição conhecida. As variações mudam o <strong>alvo</strong> ou o <strong>canal (meio)</strong> usado para enganar:</p>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Variações de phishing. Pelo alvo: phishing comum, em massa, para muitas pessoas; spear phishing, direcionado a uma pessoa ou setor específico, com dados reais do alvo; whaling, direcionado a membros do alto escalão, como prefeito ou diretor. Pelo canal ou meio: smishing, por SMS; vishing, por ligação de voz; e pharming, que não usa mensagem, que redireciona a navegação por alteração no DNS, de modo que a vítima digita o endereço certo e cai no site falso.</title>
+<text x="10" y="20" font-size="14" font-weight="bold" fill="#0b4f8f">Pelo alvo</text>
+<rect x="10" y="30" width="190" height="78" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="105" y="54" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Phishing</text>
+<text x="105" y="76" font-size="12" fill="#17202a" text-anchor="middle">em massa, mensagem</text>
+<text x="105" y="94" font-size="12" fill="#17202a" text-anchor="middle">genérica a muitos</text>
+<rect x="215" y="30" width="190" height="78" rx="8" fill="#0b4f8f"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Spear phishing</text>
+<text x="310" y="76" font-size="12" fill="#ffffff" text-anchor="middle">pessoa ou setor certo,</text>
+<text x="310" y="94" font-size="12" fill="#ffffff" text-anchor="middle">com dados reais do alvo</text>
+<rect x="420" y="30" width="190" height="78" rx="8" fill="#6a3d9a"/>
+<text x="515" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Whaling</text>
+<text x="515" y="76" font-size="12" fill="#ffffff" text-anchor="middle">alto escalão ("baleia"):</text>
+<text x="515" y="94" font-size="12" fill="#ffffff" text-anchor="middle">prefeito, diretor</text>
+<text x="10" y="138" font-size="14" font-weight="bold" fill="#b5562b">Pelo canal ou meio</text>
+<rect x="10" y="148" width="190" height="74" rx="8" fill="#fdf0e6" stroke="#b5562b" stroke-width="2"/>
+<text x="105" y="172" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">Smishing</text>
+<text x="105" y="196" font-size="12" fill="#17202a" text-anchor="middle">por SMS (mensagem</text>
+<text x="105" y="212" font-size="12" fill="#17202a" text-anchor="middle">de texto)</text>
+<rect x="215" y="148" width="190" height="74" rx="8" fill="#fdf0e6" stroke="#b5562b" stroke-width="2"/>
+<text x="310" y="172" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">Vishing</text>
+<text x="310" y="196" font-size="12" fill="#17202a" text-anchor="middle">por voz (ligação),</text>
+<text x="310" y="212" font-size="12" fill="#17202a" text-anchor="middle">"voice phishing"</text>
+<rect x="420" y="148" width="190" height="74" rx="8" fill="#b3261e"/>
+<text x="515" y="172" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Pharming</text>
+<text x="515" y="196" font-size="12" fill="#ffffff" text-anchor="middle">altera o DNS: digita o</text>
+<text x="515" y="212" font-size="12" fill="#ffffff" text-anchor="middle">endereço certo, cai no falso</text>
+</svg>
+
+<div class="atencao">
+<ul>
+<li>No phishing a vítima <strong>clica</strong> num link falso; no pharming ela digita o endereço <strong>correto</strong> e mesmo assim é desviada, porque o DNS foi alterado.</li>
+<li>Spear phishing = alvo específico; whaling = spear phishing contra o <strong>alto escalão</strong>.</li>
+<li>Engenharia social não é malware: ela pode ser só uma ligação ou uma conversa na portaria.</li>
+</ul>
+</div>
+
+<h3>Spoofing (falsificação de origem)</h3>
+<p>Spoofing é disfarçar uma comunicação de fonte desconhecida como se viesse de uma fonte conhecida e confiável. Os tipos mais cobrados:</p>
+<table>
+<thead><tr><th>Tipo</th><th>O que é falsificado</th><th>Uso típico e defesa</th></tr></thead>
+<tbody>
+<tr><td>IP spoofing</td><td>o endereço IP de origem do pacote</td><td>esconder o atacante em DoS; defesa: filtragem de entrada (BCP 38)</td></tr>
+<tr><td>E-mail spoofing</td><td>campos do cabeçalho do e-mail (remetente)</td><td>phishing com "de: presidente@..."</td></tr>
+<tr><td>ARP spoofing</td><td>a resposta ARP: o atacante associa o próprio MAC ao IP de outro</td><td>homem no meio na rede local; o ARP não tem autenticação</td></tr>
+<tr><td>DNS spoofing</td><td>dados inseridos no cache do resolvedor DNS (envenenamento de cache)</td><td>levar a vítima a site de phishing ou malware (pharming)</td></tr>
+</tbody>
+</table>
+
+<h3>Interceptação: sniffing, homem no meio e sequestro de sessão</h3>
+<ul>
+<li><strong>Sniffing:</strong> inspecionar os dados que trafegam na rede com programas chamados sniffers. Pode ser <strong>legítimo</strong> (o administrador analisa problemas e desempenho) ou malicioso (capturar senhas enviadas sem criptografia).</li>
+<li><strong>Homem no meio (man-in-the-middle, MITM):</strong> o atacante se coloca entre os dois lados e intercepta a comunicação, podendo ler e alterar. ARP spoofing é um jeito clássico de fazer isso. Defesa: HTTPS, HSTS e validação correta do certificado.</li>
+<li><strong>Sequestro de sessão (session hijacking):</strong> explora o controle de sessão web, roubando ou adivinhando o token (cookie) de sessão. Formas: token previsível, sniffing da sessão, XSS e outros ataques no cliente, homem no meio.</li>
+</ul>
+
+<h3>Negação de serviço (DoS e DDoS)</h3>
+<p>DoS tira um serviço de operação, esgotando seus recursos; quando vem de <strong>muitos</strong> computadores ao mesmo tempo (em geral uma botnet), é <strong>DDoS</strong>. O objetivo <strong>não é invadir nem coletar informações</strong>: o princípio atingido é a <strong>disponibilidade</strong>.</p>
+<p><strong>SYN flood</strong> abusa do aperto de mão em três etapas do TCP:</p>
+
+<svg viewBox="0 0 620 190" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>SYN flood. À esquerda, conexão TCP normal: o cliente envia SYN, o servidor responde SYN-ACK e o cliente confirma com ACK, fechando o aperto de mão em três etapas. À direita, o ataque: o atacante envia muitos SYN, em geral com IP de origem falsificado; o servidor responde SYN-ACK e fica esperando um ACK que nunca chega. A fila de conexões semiabertas enche e clientes legítimos são recusados. Mitigação: SYN cookies.</title>
+<defs><marker id="seta-03-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="150" y="18" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Normal</text>
+<rect x="10" y="28" width="80" height="34" rx="6" fill="#2e7d32"/>
+<text x="50" y="50" font-size="13" fill="#ffffff" text-anchor="middle">Cliente</text>
+<rect x="210" y="28" width="80" height="34" rx="6" fill="#0b4f8f"/>
+<text x="250" y="50" font-size="13" fill="#ffffff" text-anchor="middle">Servidor</text>
+<line x1="90" y1="84" x2="208" y2="84" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-03-a)"/>
+<text x="150" y="78" font-size="12" fill="#17202a" text-anchor="middle">1. SYN</text>
+<line x1="210" y1="114" x2="92" y2="114" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-03-a)"/>
+<text x="150" y="108" font-size="12" fill="#17202a" text-anchor="middle">2. SYN-ACK</text>
+<line x1="90" y1="144" x2="208" y2="144" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-03-a)"/>
+<text x="150" y="138" font-size="12" fill="#17202a" text-anchor="middle">3. ACK</text>
+<text x="150" y="176" font-size="12" fill="#2e7d32" text-anchor="middle">conexão aberta</text>
+<text x="470" y="18" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">Ataque</text>
+<rect x="320" y="24" width="90" height="32" rx="6" fill="#b3261e"/>
+<text x="365" y="45" font-size="13" fill="#ffffff" text-anchor="middle">Atacante</text>
+<rect x="530" y="24" width="80" height="32" rx="6" fill="#0b4f8f"/>
+<text x="570" y="45" font-size="13" fill="#ffffff" text-anchor="middle">Servidor</text>
+<line x1="410" y1="84" x2="528" y2="84" stroke="#b3261e" stroke-width="2" marker-end="url(#seta-03-a)"/>
+<line x1="410" y1="96" x2="528" y2="96" stroke="#b3261e" stroke-width="2" marker-end="url(#seta-03-a)"/>
+<line x1="410" y1="108" x2="528" y2="108" stroke="#b3261e" stroke-width="2" marker-end="url(#seta-03-a)"/>
+<text x="470" y="72" font-size="12" fill="#b3261e" text-anchor="middle">SYN, SYN, SYN... (IP falso)</text>
+<text x="470" y="130" font-size="12" fill="#17202a" text-anchor="middle">SYN-ACK sem resposta: o ACK não vem</text>
+<rect x="320" y="142" width="290" height="40" rx="6" fill="#fbe3e3" stroke="#b3261e" stroke-width="2"/>
+<text x="465" y="159" font-size="12" fill="#17202a" text-anchor="middle">fila de conexões semiabertas cheia:</text>
+<text x="465" y="175" font-size="12" fill="#17202a" text-anchor="middle">cliente legítimo é recusado</text>
+</svg>
+
+<p>A mitigação clássica são os <strong>SYN cookies</strong>: o servidor não guarda estado para a conexão semiaberta e só aloca recursos quando chega o ACK final.</p>
+<p>No ataque de <strong>amplificação (reflexão)</strong>, o atacante envia consultas pequenas, por UDP, a servidores abertos (DNS, NTP, SSDP, SNMP, Chargen, LDAP), <strong>forjando o IP da vítima</strong> como origem. As respostas, muito maiores, vão todas para a vítima.</p>
+
+<svg viewBox="0 0 620 130" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Amplificação por reflexão. O atacante envia consultas pequenas, com o IP de origem forjado como o da vítima, a servidores abertos de DNS ou NTP. Os servidores respondem com pacotes muito maiores para a vítima, que recebe o tráfego multiplicado. Fatores citados pelo CERT.br: DNS de 28 a 54 vezes, NTP 556,9 vezes.</title>
+<defs><marker id="seta-03-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker><marker id="seta-03-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<rect x="10" y="30" width="130" height="56" rx="8" fill="#b3261e"/>
+<text x="75" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Atacante</text>
+<text x="75" y="74" font-size="12" fill="#ffffff" text-anchor="middle">"origem = vítima"</text>
+<line x1="140" y1="58" x2="233" y2="58" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-03-b)"/>
+<text x="187" y="50" font-size="12" fill="#17202a" text-anchor="middle">consulta</text>
+<text x="187" y="76" font-size="12" fill="#17202a" text-anchor="middle">pequena</text>
+<rect x="235" y="30" width="150" height="56" rx="8" fill="#b5562b"/>
+<text x="310" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Servidores abertos</text>
+<text x="310" y="74" font-size="12" fill="#ffffff" text-anchor="middle">DNS, NTP, SSDP...</text>
+<line x1="385" y1="58" x2="478" y2="58" stroke="#b3261e" stroke-width="5" marker-end="url(#seta-03-c)"/>
+<text x="432" y="48" font-size="12" fill="#17202a" text-anchor="middle">resposta</text>
+<text x="432" y="78" font-size="12" fill="#17202a" text-anchor="middle">grande</text>
+<rect x="480" y="30" width="130" height="56" rx="8" fill="#0b4f8f"/>
+<text x="545" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Vítima</text>
+<text x="545" y="74" font-size="12" fill="#ffffff" text-anchor="middle">tráfego multiplicado</text>
+<text x="310" y="116" font-size="12" fill="#4a5868" text-anchor="middle">Fatores (CERT.br): DNS 28 a 54 vezes · NTP 556,9 · SSDP 30,8 · SNMPv2 6,3</text>
+</svg>
+
+<div class="exemplo">
+<p>Um atacante gera 1 Mbit/s de consultas NTP forjadas. Com fator de amplificação de 556,9, a vítima recebe cerca de 1 × 556,9 = <strong>556,9 Mbit/s</strong>. Com DNS no fator 50, seriam 50 Mbit/s. Por isso a defesa passa por fechar servidores abertos e filtrar IP de origem forjado.</p>
+</div>
+
+<h3>Ataques a senhas</h3>
+<table>
+<thead><tr><th>Ataque</th><th>Como funciona</th><th>Defesa principal</th></tr></thead>
+<tbody>
+<tr><td>Força bruta</td><td>adivinha usuário e senha por tentativa e erro</td><td>senha longa, bloqueio após falhas, MFA</td></tr>
+<tr><td>Dicionário</td><td>força bruta que testa só palavras de uma lista (com ou sem variações)</td><td>não usar palavras comuns</td></tr>
+<tr><td>Credential stuffing</td><td>usa pares usuário/senha <strong>vazados</strong> de outro site, de forma automatizada</td><td>não reutilizar senha; MFA</td></tr>
+<tr><td>Password spraying</td><td>uma senha comum (ou poucas) contra <strong>muitas contas</strong>, para não disparar o bloqueio</td><td>proibir senhas comuns; MFA; monitorar logins</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>Quantas combinações tem uma senha? PIN de 4 dígitos: 10<sup>4</sup> = 10.000. Senha de 8 caracteres com letras maiúsculas, minúsculas e dígitos (62 símbolos): 62<sup>8</sup> ≈ 2,18 × 10<sup>14</sup>. A 1 bilhão de tentativas por segundo, esgotar tudo leva cerca de 60,7 horas. Cada caractere a mais multiplica o trabalho por 62.</p>
+</div>
+
+<h3>Ataques a aplicações web</h3>
+<p>A referência é o <strong>OWASP Top 10</strong>, cuja edição atual é a <strong>2025</strong>. Ela abre com A01 Quebra de Controle de Acesso (que inclui CSRF) e traz A05 Injeção, que caiu da 3ª posição (2021) para a 5ª e engloba SQL injection e XSS.</p>
+<table>
+<thead><tr><th>Ataque</th><th>Como funciona</th><th>Defesa</th></tr></thead>
+<tbody>
+<tr><td>SQL injection</td><td>entrada não confiável vai ao interpretador SQL: <kbd>' OR '1'='1</kbd> no login vira condição sempre verdadeira</td><td>consulta parametrizada (dados separados do comando SQL)</td></tr>
+<tr><td>XSS (cross-site scripting)</td><td>script malicioso injetado num site confiável roda no <strong>navegador da vítima</strong>; tipos armazenado, refletido e baseado em DOM</td><td>codificar a saída e sanitizar o HTML; validar a entrada só complementa</td></tr>
+<tr><td>CSRF (cross-site request forgery)</td><td>força o usuário <strong>já autenticado</strong> a executar ação indesejada, por um link enviado com engenharia social</td><td>token aleatório por requisição</td></tr>
+</tbody>
+</table>
+<div class="atencao">
+<ul>
+<li>XSS armazenado fica gravado no servidor (comentário, banco); o refletido volta na resposta de uma requisição, em geral por um link.</li>
+<li>No XSS a vítima confia no <strong>site</strong>; no CSRF o site confia no <strong>navegador</strong> do usuário logado.</li>
+<li>Na OWASP 2025, XSS faz parte da categoria Injeção, e CSRF da Quebra de Controle de Acesso.</li>
+</ul>
+</div>
+
+<h3>Outros termos de prova</h3>
+<ul>
+<li><strong>Dia zero (zero-day):</strong> ataque que explora vulnerabilidade ainda desconhecida, sem correção nem assinatura.</li>
+<li><strong>APT (ameaça persistente avançada):</strong> adversário com alta capacidade e muitos recursos, que persegue o objetivo repetidamente por longo período (espionagem, sabotagem).</li>
+<li><strong>Defacement (desfiguração):</strong> alterar o conteúdo da página web de um site.</li>
+<li><strong>Varredura (scan):</strong> busca minuciosa na rede para identificar computadores ativos e coletar dados sobre eles, como serviços disponibilizados (portas abertas) e programas instalados. É legítima quando feita por pessoa autorizada para testar a segurança; maliciosa quando prepara um ataque.</li>
+</ul>
+
+<div class="resumo">
+<ul>
+<li>Engenharia social persuade a pessoa: pretexting, baiting, quid pro quo, tailgating, shoulder surfing, dumpster diving.</li>
+<li>Spear phishing tem alvo específico; whaling mira o alto escalão; smishing é SMS; vishing é voz; pharming altera o DNS.</li>
+<li>Spoofing falsifica a origem: IP, e-mail (cabeçalho), ARP (MAC na rede local) e DNS (cache envenenado).</li>
+<li>Sniffing captura tráfego; MITM se põe no meio; session hijacking rouba o token de sessão.</li>
+<li>DoS/DDoS atinge a disponibilidade, sem invadir; SYN flood enche a fila de semiabertas; amplificação forja o IP da vítima.</li>
+<li>Credential stuffing reusa senha vazada; password spraying testa poucas senhas em muitas contas.</li>
+<li>OWASP Top 10:2025: injeção (SQL, XSS) em A05; CSRF dentro de A01; consulta parametrizada contra SQL injection.</li>
+<li>Zero-day: falha desconhecida; APT: ataque longo e persistente; defacement: altera a página; scan: varredura de rede.</li>
+</ul>
+</div>

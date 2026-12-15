@@ -1,0 +1,180 @@
+<h2>Criptografia</h2>
+
+<p>Criptografia é a técnica de transformar uma informação legível em algo ilegível para quem não tem a chave. A apostila 04 apresentou a ideia de chave simétrica e de par de chaves. Aqui vamos aos nomes que as bancas cobram: algoritmos, tamanhos de chave, bloco × fluxo, troca de chaves, criptografia híbrida e força bruta.</p>
+
+<h3>Vocabulário básico</h3>
+<ul>
+<li><strong>Texto claro</strong> (plaintext): a mensagem original, legível.</li>
+<li><strong>Texto cifrado</strong> (ciphertext): o resultado ilegível.</li>
+<li><strong>Algoritmo</strong> (cifra): a receita matemática que cifra e decifra.</li>
+<li><strong>Chave</strong>: o valor secreto que muda o resultado do algoritmo. Mesma mensagem, chaves diferentes, cifrados diferentes.</li>
+<li><strong>Cifrar</strong> (encriptar) e <strong>decifrar</strong> (decriptar): ida e volta, ambas com chave.</li>
+<li><strong>Criptoanálise</strong>: estudo de técnicas para quebrar a proteção sem conhecer a chave, procurando falhas no algoritmo ou na implementação.</li>
+</ul>
+<p><strong>Princípio de Kerckhoffs:</strong> um sistema criptográfico deve continuar seguro mesmo que tudo sobre ele seja público, menos a chave. Por isso AES e RSA são algoritmos abertos: o segredo está só na chave.</p>
+
+<svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo da criptografia: o texto claro passa pelo algoritmo com a chave e vira texto cifrado; o caminho de volta, com a chave, devolve o texto claro. Embaixo, dois exemplos de cifras clássicas. Substituição, cifra de César com deslocamento 3: CASA vira FDVD, as letras são trocadas por outras. Transposição: SEGREDO vira SGEOERD, as mesmas letras mudam de lugar.</title>
+<defs><marker id="seta-04-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="30" width="130" height="50" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="75" y="60" font-size="14" fill="#17202a" text-anchor="middle">Texto claro</text>
+<line x1="140" y1="55" x2="238" y2="55" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-04-a)"/>
+<text x="189" y="45" font-size="12" fill="#b5562b" text-anchor="middle">cifrar</text>
+<rect x="240" y="20" width="140" height="70" rx="6" fill="#4a5868"/>
+<text x="310" y="48" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Algoritmo</text>
+<text x="310" y="68" font-size="13" fill="#ffffff" text-anchor="middle">+ chave</text>
+<line x1="380" y1="55" x2="478" y2="55" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-04-a)"/>
+<rect x="480" y="30" width="130" height="50" rx="6" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="545" y="60" font-size="14" fill="#17202a" text-anchor="middle">Texto cifrado</text>
+<text x="310" y="112" font-size="13" fill="#17202a" text-anchor="middle">decifrar = caminho de volta, também com chave</text>
+<text x="310" y="132" font-size="12" fill="#4a5868" text-anchor="middle">Kerckhoffs: o algoritmo pode ser público; só a chave é segredo</text>
+<rect x="10" y="150" width="295" height="110" rx="8" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="157" y="174" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">Substituição (César, desloca 3)</text>
+<text x="157" y="204" font-size="14" fill="#17202a" text-anchor="middle">C A S A  →  F D V D</text>
+<text x="157" y="228" font-size="12" fill="#17202a" text-anchor="middle">cada letra é TROCADA por outra</text>
+<text x="157" y="248" font-size="12" fill="#17202a" text-anchor="middle">a posição não muda</text>
+<rect x="315" y="150" width="295" height="110" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="462" y="174" font-size="14" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Transposição</text>
+<text x="462" y="204" font-size="14" fill="#17202a" text-anchor="middle">SEGREDO  →  SGEOERD</text>
+<text x="462" y="228" font-size="12" fill="#17202a" text-anchor="middle">as MESMAS letras mudam de lugar</text>
+<text x="462" y="248" font-size="12" fill="#17202a" text-anchor="middle">nenhuma letra é trocada</text>
+</svg>
+
+<div class="exemplo">
+<p>Como saiu o SGEOERD? Escreva SEGREDO e separe as letras de posição ímpar (S, G, E, O) das de posição par (E, R, D). Junte os dois grupos: SGEOERD. As letras são as mesmas; só a ordem mudou. Isso é transposição.</p>
+</div>
+
+<h3>Criptografia simétrica</h3>
+<p>Uma única chave secreta cifra e decifra. É rápida e serve para grandes volumes de dados. Há dois jeitos de processar a mensagem:</p>
+<ul>
+<li><strong>Cifra de bloco:</strong> divide a mensagem em blocos de tamanho fixo e cifra bloco a bloco. Exemplos: DES, 3DES, AES.</li>
+<li><strong>Cifra de fluxo</strong> (stream): gera uma sequência de chave que se combina com o texto, símbolo a símbolo. Exemplos: RC4, ChaCha20.</li>
+</ul>
+<table>
+<thead><tr><th>Algoritmo</th><th>Números que caem em prova</th><th>Situação</th></tr></thead>
+<tbody>
+<tr><td>DES</td><td>chave efetiva de 56 bits (64 com 8 de paridade); bloco de 64 bits</td><td>quebrado por força bruta já em 1998; norma retirada pelo NIST em 2005</td></tr>
+<tr><td>3DES (TDEA)</td><td>aplica o DES três vezes em cada bloco; com 3 chaves soma 168 bits, mas a segurança efetiva é de 112; bloco de 64 bits</td><td>o NIST proíbe usá-lo para cifrar depois de 31/12/2023 (a partir de 2024); só decifrar dado antigo</td></tr>
+<tr><td>AES</td><td>bloco de 128 bits; chaves de 128, 192 ou 256 bits (AES-128, AES-192, AES-256)</td><td>padrão atual (FIPS 197)</td></tr>
+<tr><td>RC4</td><td>cifra de fluxo</td><td>proibido no TLS (RFC 7465)</td></tr>
+<tr><td>ChaCha20</td><td>cifra de fluxo; chave de 256 bits; nonce de 96 bits</td><td>usada no TLS 1.3 junto com o autenticador Poly1305</td></tr>
+</tbody>
+</table>
+<p><strong>Problema da distribuição de chaves:</strong> na simétrica, as duas pontas precisam ter a mesma chave antes de conversar. Como entregar essa chave por um canal inseguro? Se ela vazar no caminho, todo o sigilo acaba. Além disso, cada par de pessoas precisa de uma chave própria.</p>
+
+<div class="atencao">
+<ul>
+<li>AES tem bloco SEMPRE de 128 bits; o que varia (128, 192, 256) é o tamanho da chave.</li>
+<li>DES: chave de 56 bits efetivos e bloco de 64. Não confunda os dois números.</li>
+<li>RC4 e ChaCha20 são de fluxo; DES, 3DES e AES são de bloco. Todos são simétricos.</li>
+<li>3DES não é "três vezes mais seguro": com três chaves, a segurança efetiva fica em 112 bits.</li>
+</ul>
+</div>
+
+<h3>Criptografia assimétrica (de chave pública)</h3>
+<p>Cada pessoa tem um par: a <strong>chave pública</strong>, divulgada a todos, e a <strong>chave privada</strong>, que só o dono guarda. O que uma cifra, só a outra decifra. Isso resolve a distribuição de chaves: ninguém precisa mandar segredo pelo caminho.</p>
+<ul>
+<li><strong>RSA:</strong> baseia-se na dificuldade de fatorar números muito grandes. Serve para cifrar e para assinar.</li>
+<li><strong>ECC</strong> (criptografia de curvas elípticas): mesma segurança com chaves bem menores e menos processamento. Pela tabela do NIST, ECC de 256 bits equivale a RSA de 3072 bits e a AES-128.</li>
+<li><strong>Diffie-Hellman (DH):</strong> método para duas partes <strong>combinarem uma chave secreta</strong> por uma rede insegura. Não serve para cifrar a mensagem nem para assinar. Na versão efêmera (DHE/ECDHE) gera chaves temporárias, de uso único.</li>
+</ul>
+<p><strong>Velocidade:</strong> a assimétrica exige muito mais processamento que a simétrica. Por isso ninguém cifra um arquivo grande inteiro com RSA.</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quadro comparativo. Simétrica, em azul: uma chave só, rápida, problema de distribuir a chave. De bloco: DES, quebrado; 3DES, aposentado; AES, padrão atual. De fluxo: RC4, proibido no TLS; ChaCha20, em uso. Assimétrica, em verde: par de chaves pública e privada, lenta, resolve a distribuição. RSA, baseado em fatoração; ECC, curvas elípticas com chaves menores; Diffie-Hellman, só combina uma chave secreta.</title>
+<rect x="10" y="10" width="295" height="40" rx="6" fill="#0b4f8f"/>
+<text x="157" y="36" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SIMÉTRICA: 1 chave secreta</text>
+<rect x="10" y="50" width="295" height="190" rx="0" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="22" y="74" font-size="13" fill="#17202a">rápida; grandes volumes de dados</text>
+<text x="22" y="94" font-size="13" fill="#17202a">problema: distribuir a chave</text>
+<text x="22" y="122" font-size="13" font-weight="bold" fill="#0b4f8f">Bloco</text>
+<text x="80" y="122" font-size="13" fill="#b3261e">DES (quebrado)</text>
+<text x="80" y="142" font-size="13" fill="#b3261e">3DES (aposentado)</text>
+<text x="80" y="162" font-size="13" fill="#2e7d32">AES (padrão atual)</text>
+<text x="22" y="194" font-size="13" font-weight="bold" fill="#0b4f8f">Fluxo</text>
+<text x="80" y="194" font-size="13" fill="#b3261e">RC4 (proibido no TLS)</text>
+<text x="80" y="214" font-size="13" fill="#2e7d32">ChaCha20 (em uso)</text>
+<rect x="315" y="10" width="295" height="40" rx="6" fill="#2e7d32"/>
+<text x="462" y="36" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ASSIMÉTRICA: par de chaves</text>
+<rect x="315" y="50" width="295" height="190" rx="0" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="327" y="74" font-size="13" fill="#17202a">pública (todos) + privada (só o dono)</text>
+<text x="327" y="94" font-size="13" fill="#17202a">lenta; resolve a distribuição</text>
+<text x="327" y="122" font-size="13" font-weight="bold" fill="#2e7d32">RSA</text>
+<text x="380" y="122" font-size="13" fill="#17202a">fatoração; cifra e assina</text>
+<text x="327" y="152" font-size="13" font-weight="bold" fill="#2e7d32">ECC</text>
+<text x="380" y="152" font-size="13" fill="#17202a">curvas elípticas;</text>
+<text x="380" y="170" font-size="13" fill="#17202a">chaves menores</text>
+<text x="327" y="200" font-size="13" font-weight="bold" fill="#2e7d32">DH</text>
+<text x="380" y="200" font-size="13" fill="#17202a">só COMBINA a chave;</text>
+<text x="380" y="218" font-size="13" fill="#17202a">não cifra nem assina</text>
+</svg>
+
+<h3>O que cada uso garante</h3>
+<table>
+<thead><tr><th>Operação</th><th>Chave usada</th><th>Garante</th></tr></thead>
+<tbody>
+<tr><td>Cifrar com a simétrica</td><td>a chave secreta compartilhada</td><td>sigilo (confidencialidade)</td></tr>
+<tr><td>Cifrar para o destinatário</td><td>pública do destinatário; ele decifra com a privada dele</td><td>sigilo: só o destinatário lê</td></tr>
+<tr><td>Assinar</td><td>privada do remetente; qualquer um confere com a pública dele</td><td>autenticidade, integridade e não repúdio, mas não sigilo (capítulo 05)</td></tr>
+</tbody>
+</table>
+
+<h3>Criptografia híbrida: como o HTTPS (TLS) faz</h3>
+<p>Na prática, junta-se o melhor dos dois mundos: a assimétrica resolve a troca da chave, e a simétrica, rápida, cifra os dados. No TLS 1.3:</p>
+<ol>
+<li>Navegador e servidor combinam uma <strong>chave de sessão</strong> com Diffie-Hellman efêmero ((EC)DHE), nova a cada conexão. O TLS 1.3 removeu a troca de chaves por RSA estático.</li>
+<li>O servidor prova quem é com o certificado e uma assinatura (assimétrica: RSA, ECDSA ou EdDSA). O lado do servidor é sempre autenticado; o do cliente, só se for exigido.</li>
+<li>Todo o tráfego é cifrado com algoritmo simétrico autenticado (AEAD), como AES-GCM ou ChaCha20-Poly1305.</li>
+</ol>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Criptografia híbrida no TLS 1.3 em três passos. Passo 1, em laranja: navegador e servidor combinam uma chave de sessão com Diffie-Hellman efêmero, nova a cada conexão. Passo 2, em verde: o servidor prova quem é com o certificado e uma assinatura, usando criptografia assimétrica. Passo 3, em azul: os dados viajam cifrados com algoritmo simétrico, como AES-GCM ou ChaCha20-Poly1305, usando a chave de sessão.</title>
+<defs><marker id="seta-04-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="20" width="180" height="120" rx="8" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="100" y="46" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">1. Combinar chave</text>
+<text x="100" y="72" font-size="13" fill="#17202a" text-anchor="middle">chave de sessão</text>
+<text x="100" y="92" font-size="13" fill="#17202a" text-anchor="middle">nova a cada conexão</text>
+<text x="100" y="120" font-size="12" fill="#b5562b" text-anchor="middle">(EC)DHE efêmero</text>
+<line x1="190" y1="80" x2="218" y2="80" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-04-b)"/>
+<rect x="220" y="20" width="180" height="120" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="310" y="46" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">2. Autenticar</text>
+<text x="310" y="72" font-size="13" fill="#17202a" text-anchor="middle">servidor mostra o</text>
+<text x="310" y="92" font-size="13" fill="#17202a" text-anchor="middle">certificado e assina</text>
+<text x="310" y="120" font-size="12" fill="#2e7d32" text-anchor="middle">assimétrica</text>
+<line x1="400" y1="80" x2="428" y2="80" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-04-b)"/>
+<rect x="430" y="20" width="180" height="120" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="520" y="46" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">3. Cifrar dados</text>
+<text x="520" y="72" font-size="13" fill="#17202a" text-anchor="middle">AES-GCM ou</text>
+<text x="520" y="92" font-size="13" fill="#17202a" text-anchor="middle">ChaCha20-Poly1305</text>
+<text x="520" y="120" font-size="12" fill="#0b4f8f" text-anchor="middle">simétrica (rápida)</text>
+<rect x="10" y="155" width="600" height="36" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="310" y="178" font-size="13" fill="#17202a" text-anchor="middle">Assimétrica resolve a troca de chave; simétrica cifra o volume de dados.</text>
+</svg>
+
+<h3>Esteganografia não é criptografia</h3>
+<p><strong>Esteganografia</strong> é esconder a <strong>existência</strong> da mensagem, embutindo dados dentro de outros dados (um texto escondido nos pixels de uma foto, por exemplo). A criptografia não esconde que a mensagem existe: ela fica visível, mas ilegível. As duas podem ser combinadas.</p>
+
+<h3>Força bruta: a conta de 2<sup>n</sup></h3>
+<p>Força bruta é tentar todas as chaves possíveis até acertar. Uma chave de n bits tem 2<sup>n</sup> valores. Cada bit a mais <strong>dobra</strong> o trabalho. Em média, o atacante acha a chave depois de testar metade delas.</p>
+<div class="exemplo">
+<p>Um atacante testa 10<sup>12</sup> (um trilhão) de chaves por segundo.</p>
+<ul>
+<li>DES, 2<sup>56</sup> ≈ 7,2 × 10<sup>16</sup> chaves: cerca de 20 horas para testar todas, 10 horas em média.</li>
+<li>AES-128, 2<sup>128</sup> ≈ 3,4 × 10<sup>38</sup> chaves: cerca de 1,1 × 10<sup>19</sup> anos.</li>
+<li>Passar de 40 para 41 bits: 2<sup>41</sup> ÷ 2<sup>40</sup> = 2. O tempo dobra.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Texto claro + algoritmo + chave = texto cifrado. Kerckhoffs: só a chave é segredo, o algoritmo pode ser público.</li>
+<li>Substituição troca as letras; transposição muda a ordem das mesmas letras.</li>
+<li>Simétrica: uma chave, rápida, problema de distribuir a chave. Bloco: DES, 3DES, AES. Fluxo: RC4, ChaCha20.</li>
+<li>DES: chave de 56 bits, bloco de 64, quebrado. AES: bloco de 128, chaves de 128, 192 ou 256.</li>
+<li>Assimétrica: par pública/privada, lenta. RSA (fatoração), ECC (chaves menores), Diffie-Hellman (só combina chave).</li>
+<li>Sigilo: cifra com a pública do destinatário. Assinatura: privada do remetente.</li>
+<li>Híbrida (TLS 1.3): (EC)DHE combina a chave de sessão, o certificado autentica o servidor e a simétrica cifra os dados.</li>
+<li>Esteganografia esconde a existência da mensagem; criptografia a torna ilegível.</li>
+<li>Força bruta: 2<sup>n</sup> chaves; cada bit a mais dobra o trabalho.</li>
+</ul>
+</div>

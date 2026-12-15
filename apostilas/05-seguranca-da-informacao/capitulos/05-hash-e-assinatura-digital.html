@@ -1,0 +1,185 @@
+<h2>Hash e assinatura digital</h2>
+
+<p>A criptografia do capítulo anterior cuida do sigilo. Este capítulo trata da integridade e da autoria: a função hash, que detecta qualquer alteração; o MAC, que junta hash e chave secreta; e a assinatura digital, que prova quem assinou. Fecha com o carimbo do tempo.</p>
+
+<h3>Função hash (resumo criptográfico)</h3>
+<p>Uma função hash recebe uma entrada de qualquer tamanho e devolve uma saída de <strong>tamanho fixo</strong>, chamada resumo, digest ou hash. Um arquivo de 1 KB ou de 4 GB gera um SHA-256 do mesmo tamanho: 256 bits (64 dígitos hexadecimais).</p>
+<table>
+<thead><tr><th>Propriedade</th><th>O que significa</th></tr></thead>
+<tbody>
+<tr><td>Tamanho fixo</td><td>a saída tem sempre o mesmo número de bits, qualquer que seja a entrada</td></tr>
+<tr><td>Mão única (one-way)</td><td>é inviável, na prática, voltar do resumo para a entrada; hash não se "decifra"</td></tr>
+<tr><td>Resistência a colisão</td><td>é inviável achar duas entradas diferentes com o mesmo resumo</td></tr>
+<tr><td>Efeito avalanche</td><td>uma mudança mínima na entrada muda muito a saída</td></tr>
+<tr><td>Determinística</td><td>a mesma entrada gera sempre o mesmo resumo</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 260" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Função hash. Entradas de tamanhos diferentes, um texto curto e um arquivo de 4 GB, passam pela função SHA-256 e saem com o mesmo tamanho, 256 bits. Embaixo, o efeito avalanche: a palavra Prefeitura gera um resumo que começa com 4634e3d9; a palavra prefeitura, só com a primeira letra minúscula, gera um resumo totalmente diferente, que começa com c542ab3e. Dos 256 bits, 145 mudaram. A seta de volta, do resumo para a entrada, é impossível: a função é de mão única.</title>
+<defs><marker id="seta-05-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="20" width="150" height="40" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="85" y="45" font-size="13" fill="#17202a" text-anchor="middle">texto de 10 letras</text>
+<rect x="10" y="74" width="150" height="40" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="85" y="99" font-size="13" fill="#17202a" text-anchor="middle">arquivo de 4 GB</text>
+<line x1="160" y1="40" x2="228" y2="62" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-05-a)"/>
+<line x1="160" y1="94" x2="228" y2="74" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-05-a)"/>
+<rect x="230" y="40" width="140" height="56" rx="8" fill="#2e7d32"/>
+<text x="300" y="66" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SHA-256</text>
+<text x="300" y="84" font-size="12" fill="#ffffff" text-anchor="middle">função hash</text>
+<line x1="370" y1="68" x2="438" y2="68" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-05-a)"/>
+<rect x="440" y="40" width="170" height="56" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="525" y="64" font-size="13" fill="#17202a" text-anchor="middle">resumo de tamanho</text>
+<text x="525" y="83" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">fixo: 256 bits</text>
+<text x="405" y="126" font-size="12" fill="#b3261e" text-anchor="middle">volta impossível: mão única</text>
+<rect x="10" y="145" width="600" height="104" rx="8" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="310" y="168" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">Efeito avalanche (SHA-256)</text>
+<text x="24" y="196" font-size="13" fill="#17202a">Prefeitura</text>
+<text x="130" y="196" font-size="13" fill="#17202a">→  4634e3d90f237b43 ... 6f3db9e8</text>
+<text x="24" y="220" font-size="13" fill="#17202a">prefeitura</text>
+<text x="130" y="220" font-size="13" fill="#17202a">→  c542ab3ea02705f3 ... de60a695</text>
+<text x="310" y="242" font-size="12" fill="#b5562b" text-anchor="middle">uma letra trocada: 145 dos 256 bits mudaram</text>
+</svg>
+
+<h3>Algoritmos: o que está quebrado e o que vale</h3>
+<table>
+<thead><tr><th>Algoritmo</th><th>Tamanho do resumo</th><th>Situação</th></tr></thead>
+<tbody>
+<tr><td>MD5</td><td>128 bits</td><td>colisão quebrada; não serve onde se exige resistência a colisão, como assinatura digital (RFC 6151)</td></tr>
+<tr><td>SHA-1</td><td>160 bits</td><td>colisões já usadas em ataques; o NIST manda abandoná-lo até 31/12/2030</td></tr>
+<tr><td>SHA-2</td><td>SHA-224, SHA-256, SHA-384, SHA-512 (o número é o tamanho em bits)</td><td>em uso; norma FIPS 180-4</td></tr>
+<tr><td>SHA-3</td><td>SHA3-224, SHA3-256, SHA3-384, SHA3-512</td><td>em uso; baseado no Keccak, outra construção (FIPS 202)</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>Hash NÃO é criptografia reversível: não existe chave nem "decifrar hash".</li>
+<li>Hash sozinho não dá sigilo: o arquivo continua legível. Ele só mostra se houve alteração.</li>
+<li>"Quebrado" no MD5 e no SHA-1 quer dizer: dá para fabricar colisões. Por isso não servem para assinatura digital.</li>
+<li>SHA-3 não é uma "versão nova" do SHA-2: usa outro algoritmo (Keccak). SHA-2 continua aprovado.</li>
+<li>Colisões sempre existem (infinitas entradas, saída fixa); resistência a colisão é ser inviável ACHÁ-las.</li>
+</ul>
+</div>
+
+<h3>Usos do hash</h3>
+<ul>
+<li><strong>Integridade de download:</strong> o site publica o SHA-256 do instalador; você calcula o hash do arquivo baixado e compara. Diferente = arquivo alterado ou corrompido.</li>
+<li><strong>Guardar senhas:</strong> o sistema guarda o hash da senha, não a senha. No login, calcula o hash do que foi digitado e compara.</li>
+<li><strong>Base da assinatura digital:</strong> assina-se o resumo, não o documento inteiro.</li>
+</ul>
+<p><strong>Sal (salt):</strong> valor aleatório, único para cada senha, somado a ela antes do hash. O sal não é segredo; fica guardado ao lado do hash. Ele faz duas senhas iguais terem hashes diferentes e inutiliza tabelas pré-calculadas (rainbow tables). Para senha, usam-se funções <strong>lentas de propósito</strong>: Argon2id (memory-hard, RFC 9106), scrypt, bcrypt (entrada máxima de 72 bytes) e PBKDF2. Um SHA-256 puro é rápido demais para isso.</p>
+
+<div class="exemplo">
+<p>Na Prefeitura de Canoas, dois servidores usam a senha "Verao2026". Sem sal, os dois hashes ficam iguais e, ao quebrar um, o atacante quebra o outro. Com sal, o sistema guarda, por exemplo, sal 7f3a + hash(7f3a + Verao2026) para um e sal c91e + hash(c91e + Verao2026) para o outro: hashes diferentes, e cada um precisa ser atacado separadamente.</p>
+</div>
+
+<h3>MAC e HMAC: hash com chave secreta</h3>
+<p>O hash puro não prova a origem: um atacante altera o arquivo e publica um novo hash. O <strong>MAC</strong> (código de autenticação de mensagem) resolve isso com uma <strong>chave simétrica</strong> compartilhada. O <strong>HMAC</strong> é o MAC construído com uma função hash (HMAC-SHA256, por exemplo; RFC 2104).</p>
+<ul>
+<li>Remetente calcula MAC = f(chave, mensagem) e envia junto.</li>
+<li>Destinatário, que tem a mesma chave, recalcula e compara.</li>
+<li>Garante <strong>integridade</strong> e <strong>autenticidade</strong> (veio de quem tem a chave).</li>
+<li><strong>Não</strong> garante não repúdio: as duas pontas têm a mesma chave, então qualquer uma poderia ter gerado o MAC.</li>
+</ul>
+
+<h3>Assinatura digital passo a passo</h3>
+<p>A explicação clássica (válida para o RSA) tem duas fases:</p>
+<ol>
+<li><strong>Assinar (remetente):</strong> calcula o hash do documento e cifra esse hash com a sua <strong>chave privada</strong>. O resultado é a assinatura, anexada ao documento, que não sofre alteração.</li>
+<li><strong>Verificar (destinatário):</strong> calcula de novo o hash do documento recebido e decifra a assinatura com a <strong>chave pública</strong> do remetente. Se os dois resumos forem iguais, a assinatura é válida.</li>
+</ol>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Assinatura digital passo a passo. Lado de quem assina, em roxo: o documento passa pela função hash e gera o resumo; o resumo é cifrado com a chave privada do autor e vira a assinatura, que segue junto com o documento. Lado de quem verifica, em verde: calcula o hash do documento recebido, resumo A; decifra a assinatura com a chave pública do autor, resumo B; compara A com B. Iguais: assinatura válida, documento íntegro e autoria confirmada. Diferentes: documento alterado ou assinatura falsa.</title>
+<defs><marker id="seta-05-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="10" y="20" font-size="14" font-weight="bold" fill="#6a3d9a">ASSINAR (autor)</text>
+<rect x="10" y="32" width="120" height="42" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="70" y="58" font-size="13" fill="#17202a" text-anchor="middle">Documento</text>
+<line x1="130" y1="53" x2="208" y2="53" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-05-b)"/>
+<text x="169" y="45" font-size="12" fill="#4a5868" text-anchor="middle">hash</text>
+<rect x="210" y="32" width="110" height="42" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="265" y="58" font-size="13" fill="#17202a" text-anchor="middle">Resumo</text>
+<line x1="320" y1="53" x2="448" y2="53" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-05-b)"/>
+<text x="384" y="45" font-size="12" fill="#6a3d9a" text-anchor="middle">cifra com PRIVADA</text>
+<rect x="450" y="32" width="160" height="42" rx="6" fill="#6a3d9a"/>
+<text x="530" y="58" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Assinatura</text>
+<text x="310" y="100" font-size="12" fill="#4a5868" text-anchor="middle">documento + assinatura seguem juntos (o documento continua legível)</text>
+<text x="10" y="132" font-size="14" font-weight="bold" fill="#2e7d32">VERIFICAR (destinatário)</text>
+<rect x="10" y="144" width="120" height="42" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="70" y="170" font-size="13" fill="#17202a" text-anchor="middle">Documento</text>
+<line x1="130" y1="165" x2="208" y2="165" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-05-b)"/>
+<text x="169" y="157" font-size="12" fill="#4a5868" text-anchor="middle">hash</text>
+<rect x="210" y="144" width="110" height="42" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="265" y="170" font-size="13" fill="#17202a" text-anchor="middle">Resumo A</text>
+<rect x="10" y="200" width="120" height="42" rx="6" fill="#6a3d9a"/>
+<text x="70" y="226" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Assinatura</text>
+<line x1="130" y1="221" x2="208" y2="221" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-05-b)"/>
+<text x="169" y="257" font-size="12" fill="#2e7d32" text-anchor="middle">decifra com PÚBLICA</text>
+<rect x="210" y="200" width="110" height="42" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="265" y="226" font-size="13" fill="#17202a" text-anchor="middle">Resumo B</text>
+<line x1="320" y1="165" x2="378" y2="190" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-05-b)"/>
+<line x1="320" y1="221" x2="378" y2="200" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-05-b)"/>
+<rect x="380" y="172" width="70" height="42" rx="6" fill="#4a5868"/>
+<text x="415" y="198" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">A = B?</text>
+<rect x="465" y="140" width="145" height="58" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="537" y="164" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Iguais: válida</text>
+<text x="537" y="184" font-size="12" fill="#17202a" text-anchor="middle">íntegro e autêntico</text>
+<rect x="465" y="206" width="145" height="58" rx="6" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="537" y="230" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">Diferentes</text>
+<text x="537" y="250" font-size="12" fill="#17202a" text-anchor="middle">alterado ou falso</text>
+<text x="310" y="290" font-size="12" fill="#4a5868" text-anchor="middle">Assina-se o RESUMO, não o documento inteiro: é menor e mais rápido.</text>
+</svg>
+
+<h3>Hash × MAC × assinatura: o que cada um dá</h3>
+<table>
+<thead><tr><th>Mecanismo</th><th>Chave</th><th>Garante</th></tr></thead>
+<tbody>
+<tr><td>Hash puro</td><td>nenhuma</td><td>integridade (detecta alteração), se o resumo vier por canal confiável</td></tr>
+<tr><td>MAC / HMAC</td><td>simétrica, compartilhada</td><td>integridade + autenticidade; sem não repúdio</td></tr>
+<tr><td>Assinatura digital</td><td>privada assina, pública verifica</td><td>integridade + autenticidade + não repúdio (irretratabilidade)</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Escada de garantias. Hash puro, em cinza: integridade. MAC ou HMAC, em azul: integridade e autenticidade. Assinatura digital, em roxo: integridade, autenticidade e não repúdio. Nenhum dos três dá sigilo; sigilo exige cifrar, assunto do capítulo 4.</title>
+<rect x="10" y="130" width="190" height="56" rx="6" fill="#4a5868"/>
+<text x="105" y="154" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Hash puro</text>
+<text x="105" y="174" font-size="12" fill="#ffffff" text-anchor="middle">integridade</text>
+<rect x="215" y="80" width="190" height="106" rx="6" fill="#0b4f8f"/>
+<text x="310" y="104" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">MAC / HMAC</text>
+<text x="310" y="150" font-size="12" fill="#ffffff" text-anchor="middle">integridade</text>
+<text x="310" y="170" font-size="12" fill="#ffffff" text-anchor="middle">+ autenticidade</text>
+<rect x="420" y="30" width="190" height="156" rx="6" fill="#6a3d9a"/>
+<text x="515" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Assinatura digital</text>
+<text x="515" y="130" font-size="12" fill="#ffffff" text-anchor="middle">integridade</text>
+<text x="515" y="150" font-size="12" fill="#ffffff" text-anchor="middle">+ autenticidade</text>
+<text x="515" y="170" font-size="12" fill="#ffffff" text-anchor="middle">+ NÃO REPÚDIO</text>
+<text x="10" y="24" font-size="13" font-weight="bold" fill="#b3261e">Nenhum dos três dá SIGILO</text>
+<text x="10" y="44" font-size="12" fill="#17202a">sigilo exige cifrar (capítulo 4)</text>
+</svg>
+
+<div class="atencao">
+<ul>
+<li>Assinar usa a chave PRIVADA do autor; verificar usa a PÚBLICA do autor.</li>
+<li>Assinatura digital não dá confidencialidade: quem tiver o documento lê o conteúdo.</li>
+<li>Documento assinado e cifrado ao mesmo tempo: assina com a privada do remetente e cifra com a pública do destinatário.</li>
+<li>MAC usa chave simétrica: autentica, mas não dá não repúdio. Só a assinatura dá não repúdio.</li>
+<li>Assinatura digital (criptográfica, com par de chaves) não é o mesmo que "assinatura digitalizada" (imagem escaneada da assinatura).</li>
+</ul>
+</div>
+
+<h3>Carimbo do tempo</h3>
+<p>A assinatura prova quem assinou, mas não quando. O <strong>carimbo do tempo</strong> é emitido por uma <strong>Autoridade de Carimbo do Tempo (ACT)</strong>, terceira parte confiável, e serve de evidência de que a informação digital existia em determinada data e hora. A ACT recebe só o <strong>hash</strong> do documento, nunca o conteúdo, e não examina esse resumo (RFC 3161). Uso típico: provar que o contrato foi assinado antes de o certificado do signatário vencer ou ser revogado.</p>
+
+<div class="resumo">
+<ul>
+<li>Hash: entrada de qualquer tamanho, saída de tamanho fixo; mão única, resistente a colisão, efeito avalanche.</li>
+<li>MD5 (128 bits) e SHA-1 (160 bits) estão quebrados para colisão. SHA-2 (SHA-256, SHA-512) e SHA-3 (Keccak) estão em uso.</li>
+<li>Senha se guarda com hash lento e sal único: Argon2id, scrypt, bcrypt, PBKDF2.</li>
+<li>HMAC = hash + chave simétrica: integridade e autenticidade, sem não repúdio.</li>
+<li>Assinatura: hash do documento cifrado com a privada do autor; verifica com a pública e compara os resumos.</li>
+<li>Assinatura dá integridade, autenticidade e não repúdio; não dá sigilo.</li>
+<li>Carimbo do tempo (ACT) prova que o documento existia em certa data e hora; a ACT recebe só o hash.</li>
+</ul>
+</div>

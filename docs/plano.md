@@ -17,6 +17,7 @@ Atualizado em 2026-12-15.
 - Dados do cargo conferidos no edital oficial (7 concursos, 2026-12-12): `config/editais.json`, trechos em `docs/conferencia-editais.md`.
 - Apostila 01 (Português) e simulado na página pública (2026-12-12).
 - Apostila 02 (Raciocínio Lógico, 11 capítulos, 110 questões) e geração das apostilas pelo GitHub Actions (2026-12-15).
+- Apostila 05 (Segurança da Informação, 12 capítulos, 120 questões), em revisão do dono antes de publicar (2026-12-15).
 - Apostila 07 (Redes de Computadores, 12 capítulos, 120 questões), em PR (2026-12-15).
 
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)
