@@ -1,0 +1,246 @@
+<h2>Sincronização e deadlock</h2>
+
+<p>No capítulo 02 vimos que as threads de um processo compartilham a mesma memória. Isso é rápido, mas cria um risco: duas tarefas mexendo no mesmo dado ao mesmo tempo. Este capítulo mostra o problema (condição de corrida), as ferramentas para evitá-lo (trava, semáforo, monitor) e o efeito colateral mais cobrado em prova: o impasse, ou <strong>deadlock</strong>.</p>
+
+<h3>Condição de corrida</h3>
+<p>Há <strong>condição de corrida</strong> (ou condição de disputa, <em>race condition</em>) quando o resultado depende da ordem em que as tarefas executam. A mesma entrada pode dar resultados diferentes a cada execução.</p>
+<p>O exemplo clássico é um contador. A linha <code>contador = contador + 1</code> parece uma só operação, mas vira três instruções de máquina:</p>
+<pre><code>ler    contador -&gt; registrador   (load)
+somar  1 ao registrador          (add)
+gravar registrador -&gt; contador   (store)</code></pre>
+<p>Se a troca de contexto cair no meio dessas três instruções, uma atualização se perde. Veja com o contador valendo 50 e duas threads somando 1:</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Intercalação que perde uma atualização. O contador começa em 50. Instante 1: T1 lê 50 para seu registrador. Instante 2: T1 soma 1, registrador de T1 vale 51, memória ainda 50. Ocorre troca de contexto. Instante 3: T2 lê 50. Instante 4: T2 soma 1, registrador de T2 vale 51. Instante 5: T2 grava 51 na memória. Instante 6: T1 volta e grava 51 na memória. Resultado final 51, quando o certo seria 52: o incremento de T2 foi perdido.</title>
+<rect x="10" y="10" width="60" height="30" rx="4" fill="#4a5868"/>
+<text x="40" y="30" font-size="13" fill="#ffffff" text-anchor="middle">tempo</text>
+<rect x="80" y="10" width="210" height="30" rx="4" fill="#0b4f8f"/>
+<text x="185" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Thread T1</text>
+<rect x="300" y="10" width="210" height="30" rx="4" fill="#6a3d9a"/>
+<text x="405" y="30" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Thread T2</text>
+<rect x="520" y="10" width="90" height="30" rx="4" fill="#4a5868"/>
+<text x="565" y="30" font-size="13" fill="#ffffff" text-anchor="middle">memória</text>
+<g font-size="13" fill="#17202a">
+<text x="40" y="68" text-anchor="middle">1</text>
+<rect x="80" y="48" width="210" height="28" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="185" y="67" text-anchor="middle">lê contador: reg = 50</text>
+<text x="565" y="68" text-anchor="middle">50</text>
+<text x="40" y="102" text-anchor="middle">2</text>
+<rect x="80" y="82" width="210" height="28" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="185" y="101" text-anchor="middle">soma 1: reg = 51</text>
+<text x="565" y="102" text-anchor="middle">50</text>
+</g>
+<line x1="80" y1="116" x2="510" y2="116" stroke="#b5562b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="405" y="112" font-size="12" fill="#b5562b" text-anchor="middle">troca de contexto</text>
+<g font-size="13" fill="#17202a">
+<text x="40" y="142" text-anchor="middle">3</text>
+<rect x="300" y="122" width="210" height="28" rx="4" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="405" y="141" text-anchor="middle">lê contador: reg = 50</text>
+<text x="565" y="142" text-anchor="middle">50</text>
+<text x="40" y="176" text-anchor="middle">4</text>
+<rect x="300" y="156" width="210" height="28" rx="4" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="405" y="175" text-anchor="middle">soma 1: reg = 51</text>
+<text x="565" y="176" text-anchor="middle">50</text>
+<text x="40" y="210" text-anchor="middle">5</text>
+<rect x="300" y="190" width="210" height="28" rx="4" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="405" y="209" text-anchor="middle">grava: contador = 51</text>
+<text x="565" y="210" text-anchor="middle">51</text>
+<text x="40" y="244" text-anchor="middle">6</text>
+<rect x="80" y="224" width="210" height="28" rx="4" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="185" y="243" text-anchor="middle">grava: contador = 51</text>
+<text x="565" y="244" text-anchor="middle">51</text>
+</g>
+<rect x="80" y="262" width="530" height="30" rx="4" fill="#b3261e"/>
+<text x="345" y="282" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Final: 51. O certo era 52. O +1 de T2 foi perdido.</text>
+</svg>
+
+<p>Testando todas as ordens possíveis dessas seis instruções, o resultado final só pode ser 51 ou 52. O erro aparece de vez em quando, o que torna esse tipo de defeito difícil de achar.</p>
+
+<h3>Seção crítica e seus requisitos</h3>
+<p><strong>Seção crítica</strong> é o trecho de código que acessa um dado compartilhado. A solução é garantir <strong>exclusão mútua</strong>: só uma tarefa dentro da seção crítica de cada vez. Uma boa solução precisa de:</p>
+<ul>
+<li><strong>Exclusão mútua:</strong> no máximo uma tarefa na seção crítica em cada instante.</li>
+<li><strong>Progresso</strong> (ou independência): quem está fora da seção crítica não pode impedir a entrada de outra tarefa quando ela está livre.</li>
+<li><strong>Espera limitada:</strong> quem pede para entrar consegue em tempo finito; não pode haver inanição.</li>
+</ul>
+<p>Os nomes variam por autor. Maziero fala em "independência de outras tarefas" e acrescenta "independência de fatores físicos" (não depender da velocidade dos processadores). Muitos livros dizem "progresso". O sentido é o mesmo.</p>
+
+<h3>Como garantir a exclusão mútua</h3>
+<h4>Desabilitar interrupções</h4>
+<p>Sem interrupções, não há troca de contexto, então ninguém entra no meio. Problemas: é uma operação privilegiada (só o núcleo pode usar), trava a preempção do sistema todo e <strong>não funciona com vários processadores</strong>, porque o outro núcleo continua rodando.</p>
+<h4>Variável de trava ingênua</h4>
+<pre><code>enquanto (ocupado == 1) { }   // espera
+ocupado = 1                   // entra
+... seção crítica ...
+ocupado = 0                   // sai</code></pre>
+<p>Parece certo, mas falha. O teste e a atribuição são feitos em momentos separados. Se a troca de contexto ocorre entre os dois, as duas tarefas veem <code>ocupado == 0</code> e entram juntas. É a mesma condição de corrida, agora na própria trava.</p>
+<h4>Peterson (só a ideia)</h4>
+<p>O algoritmo de Peterson (1981) resolve o problema para <strong>duas</strong> tarefas, só com software. Cada tarefa marca que quer entrar e "cede a vez" à outra. Entra quem tem a vez ou quem está sozinho. Em processadores modernos, que reordenam acessos à memória, ele precisa de cuidados extras.</p>
+<h4>Instruções atômicas: test-and-set</h4>
+<p>O hardware oferece uma instrução <strong>atômica</strong> (indivisível): <strong>TSL</strong> (<em>test-and-set lock</em>). Ela lê o valor antigo da trava e grava 1, tudo de uma vez, sem troca de contexto no meio.</p>
+<pre><code>enquanto (TSL(&amp;ocupado) == 1) { }  // gira até achar 0
+... seção crítica ...
+ocupado = 0</code></pre>
+<p>Funciona, mas a tarefa fica girando no laço. Isso é <strong>espera ocupada</strong> (<em>busy waiting</em>, <em>spin</em>): gasta CPU testando sem parar. Uma trava assim chama-se <em>spinlock</em>. Ela também não é justa: uma tarefa azarada pode nunca conseguir (inanição).</p>
+
+<h3>Mutex, semáforo e monitor</h3>
+<p>Para não gastar CPU à toa, o sistema operacional oferece mecanismos que <strong>suspendem</strong> a tarefa que precisa esperar e a acordam depois.</p>
+<ul>
+<li><strong>Mutex:</strong> trava com dois estados, livre ou ocupado. Operações <code>lock</code> e <code>unlock</code>.</li>
+<li><strong>Semáforo</strong> (Dijkstra, 1965): um contador inteiro com uma fila de tarefas.
+<ul>
+<li><strong>down</strong> (também P, <code>wait</code>, <code>sem_wait</code>): decrementa; se não há vaga, a tarefa é suspensa na fila.</li>
+<li><strong>up</strong> (também V, <code>signal</code>, <code>sem_post</code>): incrementa; se há alguém na fila, acorda uma tarefa. Nunca bloqueia quem chama.</li>
+</ul></li>
+<li><strong>Semáforo contador:</strong> começa com N e controla N unidades de um recurso (por exemplo, 3 impressoras).</li>
+<li><strong>Semáforo binário:</strong> só vale 0 ou 1; usado como trava, equivale a um mutex.</li>
+<li><strong>Monitor</strong> (Brinch Hansen e Hoare, 1972): estrutura da linguagem que agrupa dados e procedimentos. O próprio monitor garante que só uma tarefa execute dentro dele por vez.</li>
+<li><strong>Variável de condição:</strong> usada dentro do monitor. <code>wait(c)</code> suspende a tarefa e libera o monitor; <code>signal(c)</code> (ou <code>notify</code>) acorda uma tarefa que espera por <code>c</code>.</li>
+</ul>
+<div class="exemplo">
+<p>Semáforo iniciado em 3. As tarefas A, B, C, D e E fazem <code>down</code>, nessa ordem. A, B e C passam (contador 2, 1, 0). D e E ficam suspensas. Depois A faz <code>up</code>: D é acordada e entra. Continua bloqueada só a E.</p>
+<p>No livro de Maziero o contador fica negativo (−2 com D e E na fila) e o valor negativo indica quantas esperam. No POSIX o contador para em 0. O número de tarefas bloqueadas é o mesmo nas duas versões.</p>
+</div>
+
+<h3>Problemas clássicos</h3>
+<ul>
+<li><strong>Produtor-consumidor (buffer limitado):</strong> o produtor espera se o buffer está cheio; o consumidor espera se está vazio. Usa três semáforos: <code>vazio</code> = N, <code>cheio</code> = 0 e <code>mutex</code> = 1. Armadilha: pegar o <code>mutex</code> <strong>antes</strong> de esperar em <code>vazio</code> ou <code>cheio</code> causa deadlock (quem dorme segura a trava que o outro precisa).</li>
+<li><strong>Leitores-escritores:</strong> vários leitores podem ler juntos; o escritor precisa de acesso exclusivo. Armadilha: se sempre chegam leitores, o escritor espera para sempre (inanição).</li>
+<li><strong>Jantar dos filósofos:</strong> cinco filósofos, cinco garfos (ou hashis), cada um precisa dos dois vizinhos. Se todos pegam primeiro o garfo da esquerda, todos esperam o da direita: deadlock. Uma solução é um deles pegar na ordem inversa, o que quebra a espera circular.</li>
+</ul>
+
+<h3>Impasse (deadlock)</h3>
+<p>Um conjunto de tarefas está em <strong>impasse</strong> quando cada uma espera um evento que só outra do mesmo conjunto pode produzir. Ninguém avança. Segundo Coffman, há quatro condições <strong>necessárias</strong>, e todas precisam estar presentes:</p>
+<table>
+<thead><tr><th>Condição</th><th>O que significa</th><th>Como negar (prevenção)</th></tr></thead>
+<tbody>
+<tr><td>Exclusão mútua</td><td>o recurso só pode ser usado por uma tarefa de cada vez</td><td>tornar o recurso compartilhável (ex.: spool de impressão)</td></tr>
+<tr><td>Posse e espera</td><td>a tarefa segura um recurso enquanto espera outro</td><td>pedir todos os recursos de uma vez, no início</td></tr>
+<tr><td>Não preempção</td><td>o recurso não pode ser tomado à força</td><td>permitir retirar o recurso de quem espera</td></tr>
+<tr><td>Espera circular</td><td>há um ciclo: T1 espera T2, que espera T1</td><td>numerar os recursos e pedir sempre em ordem crescente</td></tr>
+</tbody>
+</table>
+
+<h4>Grafo de alocação de recursos</h4>
+<p>Tarefas são círculos; recursos são retângulos. Seta da tarefa para o recurso = <strong>pedido</strong>. Seta do recurso para a tarefa = <strong>alocação</strong>.</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Grafo de alocação de recursos com ciclo. O recurso R1 está alocado à tarefa P1. P1 pede o recurso R2. R2 está alocado à tarefa P2. P2 pede R1. As quatro setas formam o ciclo P1, R2, P2, R1, P1, destacado em vermelho: com uma instância de cada recurso, é deadlock. À direita, a legenda: seta da tarefa para o recurso é pedido; seta do recurso para a tarefa é alocação; com uma instância por recurso, ciclo é deadlock; com várias instâncias, ciclo só indica possibilidade.</title>
+<defs><marker id="seta-09-04-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<rect x="30" y="20" width="80" height="44" rx="4" fill="#fdf0e6" stroke="#b5562b" stroke-width="2"/>
+<text x="70" y="47" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">R1</text>
+<rect x="250" y="186" width="80" height="44" rx="4" fill="#fdf0e6" stroke="#b5562b" stroke-width="2"/>
+<text x="290" y="213" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">R2</text>
+<circle cx="290" cy="42" r="28" fill="#0b4f8f"/>
+<text x="290" y="47" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">P1</text>
+<circle cx="70" cy="208" r="28" fill="#6a3d9a"/>
+<text x="70" y="213" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">P2</text>
+<line x1="110" y1="42" x2="258" y2="42" stroke="#b3261e" stroke-width="2.5" marker-end="url(#seta-09-04-a)"/>
+<text x="185" y="34" font-size="12" fill="#17202a" text-anchor="middle">alocado a P1</text>
+<line x1="290" y1="70" x2="290" y2="182" stroke="#b3261e" stroke-width="2.5" marker-end="url(#seta-09-04-a)"/>
+<text x="298" y="130" font-size="12" fill="#17202a">P1 pede R2</text>
+<line x1="250" y1="208" x2="102" y2="208" stroke="#b3261e" stroke-width="2.5" marker-end="url(#seta-09-04-a)"/>
+<text x="176" y="200" font-size="12" fill="#17202a" text-anchor="middle">alocado a P2</text>
+<line x1="70" y1="180" x2="70" y2="68" stroke="#b3261e" stroke-width="2.5" marker-end="url(#seta-09-04-a)"/>
+<text x="78" y="130" font-size="12" fill="#17202a">P2 pede R1</text>
+<rect x="390" y="20" width="220" height="210" rx="8" fill="#eef1f4" stroke="#4a5868"/>
+<text x="500" y="44" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Como ler</text>
+<text x="402" y="72" font-size="13" fill="#17202a">tarefa → recurso: pedido</text>
+<text x="402" y="96" font-size="13" fill="#17202a">recurso → tarefa: alocação</text>
+<text x="402" y="130" font-size="13" font-weight="bold" fill="#b3261e">1 instância por recurso:</text>
+<text x="402" y="150" font-size="13" fill="#17202a">ciclo = deadlock</text>
+<text x="402" y="184" font-size="13" font-weight="bold" fill="#b5562b">várias instâncias:</text>
+<text x="402" y="204" font-size="13" fill="#17202a">ciclo = só possibilidade</text>
+</svg>
+
+<h4>Estratégias de tratamento</h4>
+<ul>
+<li><strong>Ignorar</strong> ("algoritmo do avestruz"): fingir que o problema não existe, porque é raro e caro de tratar. É a abordagem dos sistemas de uso geral, como UNIX e Windows, na maioria das situações.</li>
+<li><strong>Prevenir:</strong> negar uma das quatro condições, já na estrutura do sistema (tabela acima).</li>
+<li><strong>Evitar</strong> (impedir): a cada pedido, o sistema analisa se ele leva a um estado inseguro e, se levar, faz a tarefa esperar. O método famoso é o <strong>algoritmo do banqueiro</strong> (Dijkstra). Exige saber de antemão o máximo que cada tarefa vai pedir.</li>
+<li><strong>Detectar e recuperar:</strong> deixar acontecer, procurar ciclos de tempos em tempos e resolver: eliminar tarefas, desfazer parte da execução (<em>rollback</em> a um ponto salvo) ou, quando der, retomar recursos à força (preempção).</li>
+</ul>
+
+<h4>Algoritmo do banqueiro: exemplo resolvido</h4>
+<p>Estado <strong>seguro</strong> é aquele em que existe uma ordem que permite terminar todas as tarefas. Estado <strong>inseguro</strong> não é deadlock ainda: é só a possibilidade dele. Conta-chave: <strong>Necessidade = Máximo − Alocação</strong>.</p>
+<p>Recursos A e B, com 6 e 5 unidades no total. Três tarefas:</p>
+<table>
+<thead><tr><th>Tarefa</th><th>Alocação (A, B)</th><th>Máximo (A, B)</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>(1, 1)</td><td>(3, 3)</td></tr>
+<tr><td>P2</td><td>(2, 1)</td><td>(3, 2)</td></tr>
+<tr><td>P3</td><td>(1, 2)</td><td>(4, 4)</td></tr>
+</tbody>
+</table>
+<p>Alocado ao todo: (4, 4). Disponível = (6, 5) − (4, 4) = <strong>(2, 1)</strong>.</p>
+<table>
+<thead><tr><th>Tarefa</th><th>Necessidade (Máx − Aloc)</th><th>Cabe em (2, 1)?</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>(2, 2)</td><td>não (falta 1 de B)</td></tr>
+<tr><td>P2</td><td>(1, 1)</td><td>sim</td></tr>
+<tr><td>P3</td><td>(3, 2)</td><td>não</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 280" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Algoritmo do banqueiro passo a passo. Disponível começa em 2,1. P2 precisa de 1,1, cabe, termina e devolve o que tinha: disponível vira 4,2. P3 precisa de 3,2, cabe, termina: disponível 5,4. P1 precisa de 2,2, cabe, termina: disponível 6,5. Sequência segura P2, P3, P1; o estado é seguro. Embaixo, em vermelho: se P1 pedir agora 1,1 e o pedido fosse atendido, o disponível cairia para 1,0; nenhuma necessidade caberia; o estado seria inseguro, então o banqueiro faz P1 esperar.</title>
+<defs><marker id="seta-09-04-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="20" width="110" height="60" rx="6" fill="#4a5868"/>
+<text x="65" y="44" font-size="13" fill="#ffffff" text-anchor="middle">disponível</text>
+<text x="65" y="66" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">(2, 1)</text>
+<line x1="120" y1="50" x2="163" y2="50" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-04-b)"/>
+<rect x="165" y="20" width="135" height="60" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="232" y="42" font-size="13" fill="#17202a" text-anchor="middle">P2 (1,1) cabe</text>
+<text x="232" y="66" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">→ (4, 2)</text>
+<line x1="300" y1="50" x2="318" y2="50" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-04-b)"/>
+<rect x="320" y="20" width="135" height="60" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="387" y="42" font-size="13" fill="#17202a" text-anchor="middle">P3 (3,2) cabe</text>
+<text x="387" y="66" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">→ (5, 4)</text>
+<line x1="455" y1="50" x2="473" y2="50" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-04-b)"/>
+<rect x="475" y="20" width="135" height="60" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="542" y="42" font-size="13" fill="#17202a" text-anchor="middle">P1 (2,2) cabe</text>
+<text x="542" y="66" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">→ (6, 5)</text>
+<rect x="10" y="94" width="600" height="34" rx="6" fill="#2e7d32"/>
+<text x="310" y="116" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Sequência segura: P2, P3, P1 → estado SEGURO</text>
+<text x="310" y="150" font-size="12" fill="#4a5868" text-anchor="middle">Quem termina devolve tudo o que tinha alocado (P2 devolve 2,1).</text>
+<rect x="10" y="164" width="600" height="106" rx="8" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="310" y="188" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">E se P1 pedir agora (1, 1)?</text>
+<text x="310" y="212" font-size="13" fill="#17202a" text-anchor="middle">Simulando o atendimento: disponível (1, 0); necessidades (1,1), (1,1), (3,2)</text>
+<text x="310" y="234" font-size="13" fill="#17202a" text-anchor="middle">Nenhuma cabe em (1, 0) → estado INSEGURO</text>
+<text x="310" y="258" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">O banqueiro não atende: P1 espera.</text>
+</svg>
+
+<p>A ordem P2, P1, P3 também serve. Basta existir uma sequência para o estado ser seguro.</p>
+
+<h3>Inanição × deadlock × livelock</h3>
+<ul>
+<li><strong>Deadlock:</strong> todas as tarefas do grupo estão <strong>bloqueadas</strong>, esperando umas às outras. Ninguém usa CPU.</li>
+<li><strong>Livelock:</strong> as tarefas estão <strong>rodando</strong>, mudando de estado o tempo todo (por exemplo, cada uma solta a trava e tenta de novo, sempre ao mesmo tempo), mas nenhuma progride.</li>
+<li><strong>Inanição</strong> (<em>starvation</em>): o sistema anda, as outras tarefas progridem, mas uma delas é sempre preterida e espera indefinidamente.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>As quatro condições de Coffman são necessárias: basta negar uma para prevenir o deadlock.</li>
+<li>O nome é "não preempção". Uma alternativa que diz "preempção" como condição está errada.</li>
+<li>Estado inseguro não é deadlock; é só a possibilidade de chegar a um.</li>
+<li>Ciclo no grafo é deadlock certo só quando cada recurso tem uma instância.</li>
+<li>Desabilitar interrupções não garante exclusão mútua com vários processadores.</li>
+<li>Semáforo: down = P = wait; up = V = signal. O up nunca bloqueia.</li>
+<li>No produtor-consumidor, pegar o mutex antes de esperar em vazio ou cheio leva a deadlock.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Condição de corrida: o resultado depende da ordem de execução; contador + 1 vira ler, somar, gravar.</li>
+<li>Seção crítica pede exclusão mútua, progresso e espera limitada.</li>
+<li>Trava ingênua falha porque testa e atribui em momentos separados; TSL faz os dois de forma atômica.</li>
+<li>Espera ocupada gasta CPU; semáforo e mutex suspendem a tarefa que espera.</li>
+<li>Semáforo: contador com fila; down (P) decrementa e pode bloquear; up (V) incrementa e acorda.</li>
+<li>Monitor garante exclusão mútua sozinho; variáveis de condição usam wait e signal.</li>
+<li>Deadlock exige exclusão mútua, posse e espera, não preempção e espera circular.</li>
+<li>Tratamentos: ignorar, prevenir, evitar (banqueiro, estado seguro) e detectar e recuperar.</li>
+<li>Deadlock: todos bloqueados; livelock: todos rodando sem progredir; inanição: um sempre preterido.</li>
+</ul>
+</div>

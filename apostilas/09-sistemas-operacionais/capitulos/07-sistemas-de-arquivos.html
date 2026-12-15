@@ -1,0 +1,279 @@
+<h2>Sistemas de arquivos</h2>
+
+<p>O sistema de arquivos organiza os dados do disco em arquivos e pastas. A apostila 04 mostrou a árvore do Linux e os caminhos absolutos e relativos. Aqui vamos por dentro dele.</p>
+
+<h3>Arquivo: atributos, tipos e acesso</h3>
+<p>Arquivo é um conjunto de dados com nome, guardado em memória não volátil. Além do conteúdo, o SO guarda <strong>atributos</strong> (metadados): nome, tamanho, dono e grupo, permissões, datas (criação, modificação, acesso) e a localização dos blocos no disco.</p>
+<p><strong>Tipo de arquivo.</strong> No Windows, o tipo é indicado pela <strong>extensão</strong> (<code>.docx</code>, <code>.exe</code>). No Linux, a extensão é só parte do nome; o tipo real fica no i-node e aparece na primeira letra do <code>ls -l</code>: <code>-</code> comum, <code>d</code> diretório, <code>l</code> link simbólico, <code>b</code> dispositivo de bloco (disco), <code>c</code> dispositivo de caractere (terminal, <code>/dev/null</code>), <code>p</code> pipe nomeado e <code>s</code> socket.</p>
+<p><strong>Formas de acesso</strong>:</p>
+<ul>
+<li><strong>Sequencial</strong>: lê ou grava em ordem, do início ao fim. O ponteiro avança a cada operação. Ex.: tocar uma música.</li>
+<li><strong>Direto</strong> (aleatório): o programa indica a posição exata da leitura ou gravação, sem percorrer o começo. Ex.: banco de dados pulando para o registro 5.000.</li>
+<li>Há ainda o <strong>indexado</strong> (por chave) e o <strong>mapeado em memória</strong>.</li>
+</ul>
+
+<h3>Estruturas de diretório</h3>
+<p>Diretório é um arquivo especial com a lista de nomes. As bancas cobram a evolução das estruturas:</p>
+<table>
+<thead><tr><th>Estrutura</th><th>Como é</th><th>Limitação</th></tr></thead>
+<tbody>
+<tr><td>Nível único</td><td>Um só diretório com todos os arquivos de todos os usuários.</td><td>Dois usuários não podem ter arquivos com o mesmo nome.</td></tr>
+<tr><td>Dois níveis</td><td>Um diretório-mestre e, abaixo, um diretório por usuário.</td><td>Isola demais: dificulta a cooperação entre usuários.</td></tr>
+<tr><td>Árvore</td><td>Cada usuário cria subdiretórios em quantos níveis quiser.</td><td>Um arquivo pertence a um só lugar da árvore.</td></tr>
+<tr><td>Grafo acíclico</td><td>Árvore com compartilhamento: o mesmo arquivo aparece em duas pastas, por meio de links.</td><td>Ciclos são proibidos; apagar exige contar referências.</td></tr>
+</tbody>
+</table>
+<p>É por evitar ciclos que o Linux não deixa criar link físico para diretório.</p>
+
+<h3>Links físicos e simbólicos</h3>
+<p>No Linux, o nome do arquivo fica na pasta; os atributos e a lista de blocos ficam no <strong>i-node</strong>, identificado por um número. Um link é mais um nome para algo que já existe.</p>
+<ul>
+<li><strong>Link físico</strong> (hard link, <code>ln</code>): uma nova entrada de diretório que aponta para o <strong>mesmo i-node</strong>. Não há cópia. O i-node guarda um <strong>contador de links</strong>; os dados só são liberados quando ele chega a zero.</li>
+<li><strong>Link simbólico</strong> (soft link, <code>ln -s</code>): um arquivo pequeno, de tipo próprio, cujo conteúdo é o <strong>caminho</strong> do original. Tem i-node próprio.</li>
+</ul>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Link físico e simbólico. original.txt e fisico.txt apontam para o mesmo i-node 712747, com contador de links 2, que aponta para os dados ola. simbolico.txt aponta para outro i-node, o 712748, de tipo link, cujo conteúdo é o caminho original.txt. Ao apagar original.txt, o contador cai para 1 e fisico.txt ainda abre os dados; simbolico.txt fica quebrado.</title>
+<defs><marker id="seta-09-07-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<g font-size="12" fill="#17202a">
+<text x="15" y="22" font-size="14" font-weight="bold">Pasta (nomes)</text>
+<rect x="15" y="35" width="130" height="36" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="80" y="58" font-size="13" text-anchor="middle">original.txt</text>
+<rect x="15" y="85" width="130" height="36" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="80" y="108" font-size="13" text-anchor="middle">fisico.txt</text>
+<rect x="15" y="175" width="130" height="36" rx="6" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="80" y="198" font-size="13" text-anchor="middle">simbolico.txt</text>
+<rect x="230" y="50" width="170" height="70" rx="6" fill="#0b4f8f"/>
+<text x="315" y="75" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">i-node 712747</text>
+<text x="315" y="96" font-size="13" fill="#ffffff" text-anchor="middle">arquivo comum</text>
+<text x="315" y="113" fill="#ffffff" text-anchor="middle">links = 2</text>
+<rect x="230" y="160" width="170" height="66" rx="6" fill="#b5562b"/>
+<text x="315" y="185" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">i-node 712748</text>
+<text x="315" y="205" fill="#ffffff" text-anchor="middle">tipo link; conteúdo:</text>
+<text x="315" y="220" fill="#ffffff" text-anchor="middle">"original.txt"</text>
+<rect x="480" y="60" width="125" height="50" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="542" y="82" font-size="13" text-anchor="middle">blocos de</text>
+<text x="542" y="100" font-size="13" text-anchor="middle">dados: "ola"</text>
+<line x1="145" y1="53" x2="228" y2="72" stroke="#0b4f8f" stroke-width="2" marker-end="url(#seta-09-07-a)"/>
+<line x1="145" y1="103" x2="228" y2="95" stroke="#2e7d32" stroke-width="2" marker-end="url(#seta-09-07-a)"/>
+<line x1="145" y1="193" x2="228" y2="193" stroke="#b5562b" stroke-width="2" marker-end="url(#seta-09-07-a)"/>
+<line x1="400" y1="85" x2="478" y2="85" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-07-a)"/>
+<path d="M400,185 C462,185 462,30 400,30 L140,30 L131,34" fill="none" stroke="#b5562b" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#seta-09-07-a)"/>
+<text x="462" y="145" fill="#b5562b">segue pelo nome</text>
+<rect x="15" y="242" width="590" height="50" rx="6" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="310" y="263" font-size="13" text-anchor="middle">rm original.txt: links cai para 1 e fisico.txt ainda abre "ola"</text>
+<text x="310" y="282" font-size="13" fill="#b3261e" text-anchor="middle">simbolico.txt fica quebrado: aponta para um nome que não existe</text>
+</g>
+</svg>
+
+<div class="exemplo">
+<p>Teste em <code>/tmp</code>. No <code>ls -lio</code>, a 1ª coluna é o i-node; a 3ª, o contador de links (<code>-o</code> esconde o grupo).</p>
+<pre><code>$ echo "ola" &gt; original.txt
+$ ln original.txt fisico.txt
+$ ln -s original.txt simbolico.txt
+$ ls -lio --time-style=+
+total 8
+712747 -rw-r--r-- 2 root  4  fisico.txt
+712747 -rw-r--r-- 2 root  4  original.txt
+712748 lrwxrwxrwx 1 root 12  simbolico.txt -&gt; original.txt
+$ rm original.txt
+$ cat fisico.txt
+ola
+$ cat simbolico.txt
+cat: simbolico.txt: No such file or directory
+$ mkdir d; ln d dlink
+ln: d: hard link not allowed for directory</code></pre>
+</div>
+
+<table>
+<thead><tr><th>Característica</th><th>Link físico (ln)</th><th>Link simbólico (ln -s)</th></tr></thead>
+<tbody>
+<tr><td>i-node</td><td>o mesmo do original</td><td>um i-node próprio</td></tr>
+<tr><td>Apagar o original</td><td>os dados continuam acessíveis</td><td>o link fica quebrado (pendente)</td></tr>
+<tr><td>Outro sistema de arquivos</td><td>não pode (o número do i-node só vale dentro do seu sistema de arquivos)</td><td>pode</td></tr>
+<tr><td>Diretório</td><td>não pode (criaria ciclos)</td><td>pode</td></tr>
+</tbody>
+</table>
+
+<h3>Métodos de alocação</h3>
+<p>O disco é dividido em <strong>blocos</strong> de tamanho fixo (ex.: 4 KiB). O método de alocação decide quais blocos cada arquivo usa e como achá-los.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Alocação de um arquivo de 4 blocos. Contígua: blocos vizinhos 3 a 6, o diretório guarda início 3 e tamanho 4; acesso rápido, mas fragmentação externa e difícil crescer. Encadeada: blocos 2, 9, 5 e 12, cada um aponta para o próximo; acesso direto lento; a FAT põe esses ponteiros numa tabela. Indexada: um bloco de índice (i-node) lista os blocos 7, 1, 10 e 14; acesso direto rápido, com um bloco extra de índice.</title>
+<defs><marker id="seta-09-07-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<g font-size="12" fill="#17202a">
+<rect x="10" y="10" width="600" height="95" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="20" y="32" font-size="14" font-weight="bold" fill="#2e7d32">Contígua</text>
+<text x="20" y="52">diretório: início 3,</text>
+<text x="20" y="68">tamanho 4</text>
+<g text-anchor="middle">
+<rect x="170" y="25" width="36" height="32" fill="#ffffff" stroke="#4a5868"/><text x="188" y="46">2</text>
+<rect x="206" y="25" width="36" height="32" fill="#2e7d32"/><text x="224" y="46" fill="#ffffff">3</text>
+<rect x="242" y="25" width="36" height="32" fill="#2e7d32"/><text x="260" y="46" fill="#ffffff">4</text>
+<rect x="278" y="25" width="36" height="32" fill="#2e7d32"/><text x="296" y="46" fill="#ffffff">5</text>
+<rect x="314" y="25" width="36" height="32" fill="#2e7d32"/><text x="332" y="46" fill="#ffffff">6</text>
+<rect x="350" y="25" width="36" height="32" fill="#ffffff" stroke="#4a5868"/><text x="368" y="46">7</text>
+</g>
+<text x="400" y="38" fill="#2e7d32">+ acesso rápido</text>
+<text x="400" y="56" fill="#b3261e">- fragmentação externa</text>
+<text x="170" y="90" fill="#b3261e">- precisa saber o tamanho na criação; difícil crescer</text>
+<rect x="10" y="115" width="600" height="100" rx="8" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="20" y="137" font-size="14" font-weight="bold" fill="#b5562b">Encadeada</text>
+<text x="20" y="157">cada bloco aponta</text>
+<text x="20" y="173">para o próximo</text>
+<g text-anchor="middle">
+<rect x="170" y="132" width="50" height="32" fill="#b5562b"/><text x="195" y="153" fill="#ffffff">2</text>
+<rect x="260" y="132" width="50" height="32" fill="#b5562b"/><text x="285" y="153" fill="#ffffff">9</text>
+<rect x="350" y="132" width="50" height="32" fill="#b5562b"/><text x="375" y="153" fill="#ffffff">5</text>
+<rect x="440" y="132" width="50" height="32" fill="#b5562b"/><text x="465" y="153" fill="#ffffff">12</text>
+</g>
+<line x1="220" y1="148" x2="258" y2="148" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-07-b)"/>
+<line x1="310" y1="148" x2="348" y2="148" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-07-b)"/>
+<line x1="400" y1="148" x2="438" y2="148" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-07-b)"/>
+<text x="500" y="153">fim</text>
+<text x="170" y="186" fill="#2e7d32">+ sem fragmentação externa</text>
+<text x="380" y="186" fill="#b3261e">- acesso direto lento</text>
+<text x="170" y="205">FAT: os ponteiros saem dos blocos e vão para uma tabela</text>
+<rect x="10" y="225" width="600" height="98" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="20" y="247" font-size="14" font-weight="bold" fill="#0b4f8f">Indexada</text>
+<text x="20" y="267">um bloco de índice</text>
+<text x="20" y="283">(i-node) lista tudo</text>
+<rect x="170" y="240" width="90" height="70" rx="4" fill="#0b4f8f"/>
+<text x="215" y="258" fill="#ffffff" text-anchor="middle">índice</text>
+<text x="215" y="276" fill="#ffffff" text-anchor="middle">7, 1,</text>
+<text x="215" y="294" fill="#ffffff" text-anchor="middle">10, 14</text>
+<g text-anchor="middle">
+<rect x="320" y="240" width="40" height="28" fill="#e3eef9" stroke="#0b4f8f"/><text x="340" y="259">7</text>
+<rect x="370" y="240" width="40" height="28" fill="#e3eef9" stroke="#0b4f8f"/><text x="390" y="259">1</text>
+<rect x="420" y="240" width="40" height="28" fill="#e3eef9" stroke="#0b4f8f"/><text x="440" y="259">10</text>
+<rect x="470" y="240" width="40" height="28" fill="#e3eef9" stroke="#0b4f8f"/><text x="490" y="259">14</text>
+</g>
+<line x1="260" y1="262" x2="318" y2="256" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-07-b)"/>
+<text x="320" y="290" fill="#2e7d32">+ acesso direto rápido</text>
+<text x="320" y="308" fill="#b3261e">- gasta um bloco extra de índice</text>
+</g>
+</svg>
+
+<ul>
+<li><strong>FAT</strong> (File Allocation Table): é a encadeada com os ponteiros tirados dos blocos e postos numa <strong>tabela</strong>, com uma entrada por bloco. Para achar o bloco N, basta seguir a corrente na tabela, sem ler os blocos de dados.</li>
+<li><strong>Indexada</strong>: um vetor de índices diz onde está cada bloco. É o modelo do i-node no Unix e no Linux.</li>
+<li><strong>Extensões</strong> (extents): o arquivo vira grupos de blocos contíguos ("começa no 800, 50 blocos"). Usadas por ext4 e XFS.</li>
+</ul>
+
+<h4>i-node com ponteiros diretos e indiretos</h4>
+<p>O i-node clássico tem alguns <strong>ponteiros diretos</strong> (apontam direto para blocos de dados) e, depois, ponteiros <strong>indiretos</strong>: o simples aponta para um bloco cheio de ponteiros; o duplo, para um bloco de ponteiros para blocos de ponteiros; o triplo, mais um nível. Arquivos pequenos usam só os diretos.</p>
+
+<svg viewBox="0 0 620 290" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>i-node com 12 ponteiros diretos, cada um para um bloco de dados; indireto simples, que aponta para um bloco de 1024 ponteiros; indireto duplo, com dois níveis de blocos de ponteiros (1024 ao quadrado blocos); indireto triplo, com três níveis (1024 ao cubo). Com blocos de 4 KiB e ponteiros de 4 bytes, cada bloco guarda 1024 ponteiros.</title>
+<defs><marker id="seta-09-07-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<g font-size="12" fill="#17202a">
+<rect x="10" y="10" width="160" height="270" rx="8" fill="#6a3d9a"/>
+<text x="90" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">i-node</text>
+<text x="90" y="54" fill="#ffffff" text-anchor="middle">dono, permissões,</text>
+<text x="90" y="70" fill="#ffffff" text-anchor="middle">tamanho, datas</text>
+<rect x="22" y="84" width="136" height="60" rx="4" fill="#efe6f6"/>
+<text x="90" y="108" font-size="13" text-anchor="middle">12 diretos</text>
+<text x="90" y="128" text-anchor="middle">D0 ... D11</text>
+<rect x="22" y="152" width="136" height="34" rx="4" fill="#efe6f6"/>
+<text x="90" y="174" font-size="13" text-anchor="middle">indireto simples</text>
+<rect x="22" y="194" width="136" height="34" rx="4" fill="#efe6f6"/>
+<text x="90" y="216" font-size="13" text-anchor="middle">indireto duplo</text>
+<rect x="22" y="236" width="136" height="34" rx="4" fill="#efe6f6"/>
+<text x="90" y="258" font-size="13" text-anchor="middle">indireto triplo</text>
+<rect x="230" y="96" width="70" height="36" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="265" y="119" text-anchor="middle">dados</text>
+<line x1="158" y1="114" x2="228" y2="114" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-07-c)"/>
+<rect x="230" y="152" width="90" height="34" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="275" y="174" text-anchor="middle">1024 ptrs</text>
+<line x1="158" y1="169" x2="228" y2="169" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-07-c)"/>
+<rect x="350" y="152" width="70" height="34" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="385" y="174" text-anchor="middle">dados</text>
+<line x1="320" y1="169" x2="348" y2="169" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-07-c)"/>
+<rect x="230" y="194" width="90" height="34" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="275" y="216" text-anchor="middle">1024 ptrs</text>
+<rect x="350" y="194" width="90" height="34" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="395" y="216" text-anchor="middle">1024 ptrs</text>
+<line x1="158" y1="211" x2="228" y2="211" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-07-c)"/>
+<line x1="320" y1="211" x2="348" y2="211" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-07-c)"/>
+<text x="455" y="216">→ dados</text>
+<text x="240" y="258">3 níveis de blocos de ponteiros → dados</text>
+<line x1="158" y1="253" x2="234" y2="253" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-07-c)"/>
+<text x="330" y="30" font-size="13" font-weight="bold">Blocos alcançados</text>
+<text x="330" y="52">bloco 4 KiB ÷ ponteiro 4 B = 1024</text>
+<text x="330" y="72" fill="#2e7d32">diretos: 12</text>
+<text x="440" y="72" fill="#b5562b">simples: 1024</text>
+<text x="330" y="90" fill="#6a3d9a">duplo: 1024²</text>
+<text x="440" y="90" fill="#6a3d9a">triplo: 1024³</text>
+</g>
+</svg>
+
+<div class="exemplo">
+<p><strong>Conta do tamanho máximo.</strong> Blocos de 4 KiB, ponteiros de 4 bytes, 12 diretos e 1 indireto simples.</p>
+<ol>
+<li>Ponteiros por bloco: 4.096 ÷ 4 = <strong>1.024</strong>.</li>
+<li>Blocos alcançados: 12 + 1.024 = <strong>1.036</strong>.</li>
+<li>Tamanho máximo: 1.036 × 4 KiB = <strong>4.144 KiB</strong> (pouco mais de 4 MiB).</li>
+<li>Somando o duplo (1.024²), chega a cerca de 4 GiB; com o triplo (1.024³), perto de 4 TiB.</li>
+</ol>
+<p>Regra de bolso: blocos = diretos + P + P² + P³, onde P = tamanho do bloco ÷ tamanho do ponteiro. Depois multiplique pelo tamanho do bloco.</p>
+</div>
+
+<h3>Gerência de espaço livre</h3>
+<ul>
+<li><strong>Mapa de bits</strong> (bitmap): um bit por bloco; 0 = livre, 1 = ocupado (a convenção pode ser a inversa). É compacto e permite achar blocos vizinhos livres. Ex.: disco de 1 TiB com blocos de 4 KiB tem 2²⁸ blocos; o mapa ocupa 2²⁸ bits = 32 MiB.</li>
+<li><strong>Lista de blocos livres</strong>: cada bloco livre aponta para o próximo; pedir muitos blocos exige vários acessos ao disco.</li>
+</ul>
+
+<h3>Journaling</h3>
+<p>Se a energia cai no meio de uma gravação, o sistema de arquivos pode ficar <strong>inconsistente</strong>. Sem journal, o SO varre o disco inteiro no boot (<code>fsck</code> no Linux, <code>chkdsk</code> no Windows).</p>
+<p>O <strong>journaling</strong> grava antes, num registro (o journal), o que vai mudar. Depois de uma falha, o SO relê só o journal e refaz ou descarta as operações pendentes. O ganho é <strong>consistência e recuperação rápida</strong>. Em geral, o journal protege os <strong>metadados</strong>; não é cópia de segurança dos seus dados. O ext4 tem três modos de montagem:</p>
+<table>
+<thead><tr><th>Modo ext4</th><th>O que vai para o journal</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>data=journal</code></td><td>dados e metadados</td><td>mais seguro, grava tudo duas vezes</td></tr>
+<tr><td><code>data=ordered</code></td><td>só metadados; os dados vão ao disco antes</td><td>modo padrão</td></tr>
+<tr><td><code>data=writeback</code></td><td>só metadados, sem ordem com os dados</td><td>mais rápido, menos garantias</td></tr>
+</tbody>
+</table>
+
+<h3>Sistemas de arquivos que caem em prova</h3>
+<table>
+<thead><tr><th>Sistema</th><th>Onde aparece</th><th>O que lembrar</th></tr></thead>
+<tbody>
+<tr><td>FAT32</td><td>pen drives e Windows antigos</td><td>arquivo de no máximo <strong>4 GiB</strong>; sem permissões (ACL) e sem journaling</td></tr>
+<tr><td>exFAT</td><td>sucessor do FAT32 na família FAT</td><td>tamanho de arquivo em 64 bits (arquivos muito maiores que 4 GiB); continua sem ACL e sem journaling</td></tr>
+<tr><td>NTFS</td><td>Windows</td><td><strong>MFT</strong> (Master File Table), com ao menos uma entrada por arquivo; permissões por ACL; log de transações (journaling de metadados); links físicos e simbólicos</td></tr>
+<tr><td>ext4</td><td>Linux</td><td>i-nodes, extensões, journaling (modos acima)</td></tr>
+<tr><td>XFS</td><td>Linux (nasceu no IRIX da SGI)</td><td>journaling, alto desempenho, arquivos grandes, extensões</td></tr>
+<tr><td>Btrfs</td><td>Linux</td><td>cópia na gravação (copy on write), snapshots, checksum de dados e metadados, RAID integrado, compressão</td></tr>
+</tbody>
+</table>
+
+<h3>Montagem</h3>
+<p>No Linux, um disco ou partição só fica acessível depois de <strong>montado</strong>: o SO "cola" o sistema de arquivos dele numa pasta já existente, o <strong>ponto de montagem</strong>. Ex.: <code>mount /dev/sdb1 /mnt/backup</code> faz <code>/mnt/backup</code> mostrar a raiz do pen drive. Assim tudo fica numa árvore única, a partir de <code>/</code>. A montagem automática no boot, pelo <code>/etc/fstab</code>, fica para o capítulo 10.</p>
+
+<div class="atencao">
+<ul>
+<li>Apagar o original quebra o link simbólico, mas não o físico.</li>
+<li>Link físico não atravessa sistemas de arquivos e não pode apontar para diretório.</li>
+<li>O link simbólico tem i-node próprio; o físico divide o mesmo i-node.</li>
+<li>FAT é alocação encadeada com tabela, não indexada.</li>
+<li>Alocação contígua causa fragmentação externa; a encadeada prejudica o acesso direto.</li>
+<li>Journaling dá consistência após falha; não é backup.</li>
+<li>FAT32 limita cada arquivo a 4 GiB; exFAT e NTFS não têm esse limite.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Atributos: nome, tamanho, dono, permissões, datas e localização dos blocos.</li>
+<li>Acesso sequencial lê em ordem; acesso direto pula para qualquer posição.</li>
+<li>Diretórios: nível único, dois níveis, árvore e grafo acíclico (com compartilhamento por links).</li>
+<li>Link físico = mesmo i-node e contador de links; simbólico = arquivo com o caminho do original.</li>
+<li>Alocação contígua (rápida, fragmenta), encadeada (FAT usa tabela) e indexada (i-node).</li>
+<li>i-node: diretos + indireto simples, duplo e triplo; blocos = diretos + P + P² + P³.</li>
+<li>Espaço livre: mapa de bits (1 bit por bloco) ou lista encadeada de blocos livres.</li>
+<li>Journaling registra a mudança antes de fazê-la; ext4 usa data=ordered por padrão.</li>
+<li>FAT32 limita o arquivo a 4 GiB; NTFS tem MFT e ACL; Btrfs tem snapshots.</li>
+</ul>
+</div>

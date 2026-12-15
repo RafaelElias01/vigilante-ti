@@ -1,0 +1,226 @@
+<h2>Processos e threads</h2>
+
+<p>O capítulo 01 mostrou que o SO reparte a CPU entre os programas. A unidade que ele reparte é o <strong>processo</strong>. Aqui você vai ver o que há dentro de um processo, os estados por onde ele passa, como nasce e morre, e o que muda quando ele tem várias <strong>threads</strong>.</p>
+
+<h3>Programa × processo</h3>
+<ul>
+<li><strong>Programa</strong>: conceito estático. É o arquivo executável parado no disco, só instruções.</li>
+<li><strong>Processo</strong>: conceito dinâmico. É um programa <strong>em execução</strong>, com memória, registradores, arquivos abertos e um estado que muda o tempo todo.</li>
+<li>Um mesmo programa pode virar vários processos ao mesmo tempo. Abrir o editor de texto três vezes cria três processos do mesmo programa.</li>
+</ul>
+
+<h4>Espaço de endereçamento</h4>
+<p>Cada processo enxerga a sua própria memória, o <strong>espaço de endereçamento</strong>. Ele tem quatro regiões:</p>
+<table>
+<thead><tr><th>Região</th><th>O que guarda</th></tr></thead>
+<tbody>
+<tr><td>Código (texto)</td><td>as instruções do programa</td></tr>
+<tr><td>Dados</td><td>variáveis globais e estáticas</td></tr>
+<tr><td>Heap</td><td>memória pedida durante a execução (<code>malloc()</code> em C), liberada com <code>free()</code></td></tr>
+<tr><td>Pilha (stack)</td><td>variáveis locais, parâmetros e endereços de retorno das funções</td></tr>
+</tbody>
+</table>
+<p>Os SOs modernos carregam código e dados aos poucos, só quando o programa precisa deles (carga "preguiçosa"). Os detalhes de memória ficam nos capítulos 05 e 06.</p>
+
+<h3>Estados do processo</h3>
+<p>Um processo não fica o tempo todo usando a CPU. Ele alterna entre estados:</p>
+<ul>
+<li><strong>Novo</strong>: está sendo criado.</li>
+<li><strong>Pronto</strong>: poderia rodar, mas espera a vez na CPU.</li>
+<li><strong>Executando</strong>: está na CPU agora. Com um núcleo de CPU, só um processo por vez fica neste estado.</li>
+<li><strong>Bloqueado</strong>: espera um evento, como o fim de uma leitura de disco. Mesmo com a CPU livre, não pode rodar.</li>
+<li><strong>Terminado</strong>: acabou, mas o SO ainda não limpou tudo.</li>
+</ul>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Diagrama de cinco estados do processo. Novo, em cinza, vai para Pronto, em azul, quando é admitido. Pronto vai para Executando, em verde, quando o escalonador o escolhe. Executando volta para Pronto quando acaba o quantum ou há preempção. Executando vai para Bloqueado, em laranja, quando pede E/S ou espera um evento. Bloqueado vai para Pronto quando o evento acontece; nunca vai direto para Executando. Executando vai para Terminado, em vermelho, quando o processo encerra.</title>
+<defs><marker id="seta-09-02-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="40" width="110" height="50" rx="25" fill="#4a5868"/>
+<text x="65" y="70" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Novo</text>
+<rect x="190" y="40" width="120" height="50" rx="25" fill="#0b4f8f"/>
+<text x="250" y="70" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Pronto</text>
+<rect x="400" y="40" width="130" height="50" rx="25" fill="#2e7d32"/>
+<text x="465" y="70" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Executando</text>
+<rect x="290" y="225" width="130" height="50" rx="25" fill="#b5562b"/>
+<text x="355" y="255" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Bloqueado</text>
+<rect x="490" y="225" width="120" height="50" rx="25" fill="#b3261e"/>
+<text x="550" y="255" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Terminado</text>
+<line x1="120" y1="65" x2="188" y2="65" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-02-a)"/>
+<text x="154" y="56" font-size="12" fill="#17202a" text-anchor="middle">admitido</text>
+<path d="M300,48 Q355,8 410,48" fill="none" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-02-a)"/>
+<text x="355" y="20" font-size="12" fill="#2e7d32" text-anchor="middle">escalonador escolhe</text>
+<path d="M410,84 Q355,124 300,84" fill="none" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-02-a)"/>
+<text x="355" y="126" font-size="12" fill="#0b4f8f" text-anchor="middle">fim do quantum</text>
+<text x="355" y="142" font-size="12" fill="#0b4f8f" text-anchor="middle">ou preempção</text>
+<line x1="450" y1="90" x2="395" y2="223" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-02-a)"/>
+<text x="440" y="170" font-size="12" fill="#b5562b">pede E/S ou</text>
+<text x="440" y="186" font-size="12" fill="#b5562b">espera evento</text>
+<line x1="300" y1="228" x2="240" y2="92" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-02-a)"/>
+<text x="150" y="170" font-size="12" fill="#17202a">evento aconteceu</text>
+<text x="150" y="186" font-size="12" fill="#17202a">(E/S terminou)</text>
+<line x1="500" y1="90" x2="545" y2="223" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-02-a)"/>
+<text x="540" y="140" font-size="12" fill="#b3261e">encerra</text>
+<text x="30" y="290" font-size="12" fill="#b3261e">Bloqueado → Executando direto NÃO existe</text>
+</svg>
+
+<p>Os nomes mudam de autor para autor. Leia a ideia, não a palavra:</p>
+<table>
+<thead><tr><th>Ideia</th><th>Nomes usados</th></tr></thead>
+<tbody>
+<tr><td>esperando a CPU</td><td>pronto, apto (ready)</td></tr>
+<tr><td>na CPU</td><td>executando, em execução (running)</td></tr>
+<tr><td>esperando evento</td><td>bloqueado, em espera, suspenso (blocked, waiting)</td></tr>
+<tr><td>criação e fim</td><td>novo / terminado; o OSTEP chama de inicial / final (zumbi)</td></tr>
+</tbody>
+</table>
+<p>Há modelos com 3 estados (só pronto, executando e bloqueado), com 5 (o desenho acima) e com mais, quando o autor separa os processos levados para o disco. Cuidado: no livro de Maziero, "suspensa" é o nosso bloqueado; em outros autores, "suspenso" é o processo tirado da memória.</p>
+<p>No Linux, o comando <code>ps</code> mostra o estado na coluna <code>STAT</code>: <code>R</code> (rodando ou na fila de prontos), <code>S</code> (dormindo, interrompível), <code>D</code> (dormindo sem interrupção, quase sempre E/S), <code>T</code> (parado por sinal de controle de tarefa) e <code>Z</code> (zumbi).</p>
+
+<h3>PCB e troca de contexto</h3>
+<p>Para cada processo, o núcleo guarda um registro chamado <strong>PCB</strong> (Process Control Block, bloco de controle do processo; Maziero usa também TCB, de tarefa). Ele contém:</p>
+<ul>
+<li>identificador (PID) e estado;</li>
+<li>contexto do processador: contador de programa e demais registradores;</li>
+<li>informações de memória (onde estão as regiões do processo);</li>
+<li>recursos em uso, como arquivos abertos;</li>
+<li>dados de gerência, como prioridade e tempo de CPU usado.</li>
+</ul>
+<p><strong>Troca de contexto</strong> é suspender um processo e reativar outro: o núcleo salva os registradores do que sai no PCB dele e carrega os do que entra. Leva alguns microssegundos, e nesse tempo nenhum trabalho útil é feito. É custo puro. Por isso trocar de contexto demais (quantum muito pequeno, capítulo 03) diminui a eficiência.</p>
+
+<h3>Criação e fim de processos</h3>
+<p>Nos sistemas tipo UNIX, um processo nasce de outro, o <strong>pai</strong>. As chamadas principais:</p>
+<ul>
+<li><code>fork()</code>: cria um filho <strong>duplicando</strong> o pai. Os dois seguem do mesmo ponto, em memórias separadas. O <code>fork</code> devolve o PID do filho para o pai e <strong>0</strong> para o filho. No Linux a cópia é feita sob demanda (copy-on-write).</li>
+<li><code>exec()</code> (família; a chamada é <code>execve</code>): <strong>troca</strong> o programa do processo por outro, com nova pilha, heap e dados. Se der certo, não retorna.</li>
+<li><code>wait()</code>: o pai espera um filho mudar de estado (normalmente, terminar) e recolhe o resultado.</li>
+<li><code>exit()</code>: o processo avisa que terminou.</li>
+</ul>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main(void) {
+    pid_t pid = fork();         /* duplica o processo */
+    if (pid == 0) {             /* filho: fork deu 0 */
+        execlp("echo", "echo", "sou o filho", NULL);
+        return 1;               /* so se o exec falhar */
+    }
+    wait(NULL);                 /* pai espera o filho */
+    printf("pai: o filho terminou\n");
+    return 0;
+}</code></pre>
+<pre><code>$ ./fork_exec
+sou o filho
+pai: o filho terminou</code></pre>
+<p>Como todo processo tem um pai, forma-se uma <strong>árvore de processos</strong>. Dois casos caem muito:</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Linha do tempo de fork, exec e wait, e os casos de zumbi e órfão. O pai, em azul, chama fork; nasce o filho, em verde, que chama exec e passa a rodar outro programa. O filho termina com exit. Se o pai ainda não chamou wait, o filho fica zumbi, em vermelho, aparecendo com estado Z e a marca defunct no ps; quando o pai chama wait, o zumbi é recolhido e some. Embaixo, o órfão, em roxo: o pai termina antes do filho; o filho continua vivo e é adotado pelo init, PID 1, ou pelo subreaper mais próximo, que fará o wait por ele.</title>
+<defs><marker id="seta-09-02-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="10" y="34" font-size="13" font-weight="bold" fill="#0b4f8f">pai</text>
+<line x1="50" y1="30" x2="600" y2="30" stroke="#0b4f8f" stroke-width="4"/>
+<circle cx="90" cy="30" r="6" fill="#0b4f8f"/>
+<text x="90" y="18" font-size="12" fill="#17202a" text-anchor="middle">fork()</text>
+<circle cx="500" cy="30" r="6" fill="#0b4f8f"/>
+<text x="500" y="18" font-size="12" fill="#17202a" text-anchor="middle">wait()</text>
+<line x1="90" y1="36" x2="90" y2="84" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-02-b)"/>
+<text x="10" y="94" font-size="13" font-weight="bold" fill="#2e7d32">filho</text>
+<line x1="90" y1="90" x2="300" y2="90" stroke="#2e7d32" stroke-width="4"/>
+<circle cx="150" cy="90" r="6" fill="#2e7d32"/>
+<text x="150" y="112" font-size="12" fill="#17202a" text-anchor="middle">exec()</text>
+<text x="225" y="112" font-size="12" fill="#17202a" text-anchor="middle">outro programa</text>
+<circle cx="300" cy="90" r="6" fill="#2e7d32"/>
+<text x="300" y="112" font-size="12" fill="#17202a" text-anchor="middle">exit()</text>
+<rect x="306" y="78" width="194" height="24" rx="4" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="403" y="95" font-size="12" fill="#b3261e" text-anchor="middle">ZUMBI: Z &lt;defunct&gt;</text>
+<line x1="500" y1="36" x2="500" y2="76" stroke="#4a5868" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="510" y="95" font-size="12" fill="#17202a">recolhido</text>
+<rect x="10" y="140" width="600" height="100" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="24" y="162" font-size="14" font-weight="bold" fill="#6a3d9a">ÓRFÃO: o pai morre primeiro</text>
+<line x1="40" y1="190" x2="200" y2="190" stroke="#0b4f8f" stroke-width="4"/>
+<text x="210" y="194" font-size="12" fill="#0b4f8f">pai termina</text>
+<line x1="40" y1="220" x2="590" y2="220" stroke="#2e7d32" stroke-width="4"/>
+<text x="300" y="210" font-size="12" fill="#17202a">filho segue vivo e é adotado pelo init (PID 1)</text>
+<text x="300" y="236" font-size="12" fill="#6a3d9a">ou pelo subreaper mais próximo</text>
+</svg>
+
+<ul>
+<li><strong>Zumbi</strong>: o filho já terminou, mas o pai ainda não fez <code>wait()</code>. Ele quase não ocupa recursos, mas ocupa uma entrada na tabela de processos. Some quando o pai recolhe.</li>
+<li><strong>Órfão</strong>: o pai terminou antes do filho. O filho é <strong>adotado</strong> pelo <code>init</code> (PID 1) ou pelo processo "subreaper" mais próximo, que fará o <code>wait</code>. Se o pai morre deixando zumbis, o <code>init</code> os adota e os recolhe.</li>
+</ul>
+<div class="exemplo">
+<p>Rodamos um programa cujo filho termina na hora e o pai demora a chamar <code>wait</code>. O <code>ps</code> mostrou:</p>
+<pre><code>  PID  PPID STAT COMMAND
+ 1208  1206 S    python3 -I zumbi_demo.py
+ 1210  1208 Z    [python3] &lt;defunct&gt;</code></pre>
+<p>O filho (PID 1210) tem como pai (PPID) o 1208 e está no estado Z. Depois do <code>wait</code>, a linha dele sumiu.</p>
+</div>
+<p>No Windows não existe <code>fork</code>: <code>CreateProcess</code> cria o processo já com o novo programa e a sua thread principal.</p>
+
+<h3>Threads</h3>
+<p>Uma <strong>thread</strong> é um fluxo de execução independente dentro de um processo. Um processo pode ter várias. Todas enxergam a mesma memória do processo, o que facilita dividir o trabalho. Exemplo: um servidor web com uma thread por pedido.</p>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Um processo com duas threads. Em azul, o que é do processo e todas as threads compartilham: código, dados globais, heap, arquivos abertos, PID e tratamento de sinais. Em verde, o que cada thread tem de seu: contador de programa, registradores, pilha própria, identificador da thread e máscara de sinais. A troca entre threads do mesmo processo não troca o espaço de endereçamento, por isso é mais barata que a troca entre processos.</title>
+<rect x="10" y="10" width="600" height="210" rx="10" fill="#eef1f4" stroke="#4a5868"/>
+<text x="24" y="32" font-size="14" font-weight="bold" fill="#17202a">PROCESSO</text>
+<rect x="24" y="44" width="572" height="70" rx="6" fill="#0b4f8f"/>
+<text x="310" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">COMPARTILHADO por todas as threads</text>
+<text x="310" y="92" font-size="13" fill="#ffffff" text-anchor="middle">código · dados globais · heap · arquivos abertos</text>
+<text x="310" y="108" font-size="12" fill="#ffffff" text-anchor="middle">PID · tratamento de sinais</text>
+<rect x="24" y="126" width="276" height="84" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="162" y="148" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Thread 1 (própria)</text>
+<text x="162" y="170" font-size="12" fill="#17202a" text-anchor="middle">contador de programa · registradores</text>
+<text x="162" y="190" font-size="12" fill="#17202a" text-anchor="middle">pilha · ID da thread · máscara de sinais</text>
+<rect x="320" y="126" width="276" height="84" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="458" y="148" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Thread 2 (própria)</text>
+<text x="458" y="170" font-size="12" fill="#17202a" text-anchor="middle">contador de programa · registradores</text>
+<text x="458" y="190" font-size="12" fill="#17202a" text-anchor="middle">pilha · ID da thread · máscara de sinais</text>
+</svg>
+
+<p>A troca entre threads do mesmo processo é mais leve: não precisa trocar o espaço de endereçamento. O preço: como a memória é comum, uma thread pode estragar o dado da outra. Por isso existe a sincronização (capítulo 04).</p>
+
+<h4>Threads de usuário × de núcleo</h4>
+<table>
+<thead><tr><th>Modelo</th><th>Como funciona</th><th>Consequência</th></tr></thead>
+<tbody>
+<tr><td>N:1 (threads de usuário)</td><td>uma biblioteca gerencia N threads; o núcleo vê uma só</td><td>troca rápida, mas uma chamada bloqueante para todas e não usa vários núcleos de CPU</td></tr>
+<tr><td>1:1 (threads de núcleo)</td><td>cada thread do usuário tem uma thread no núcleo</td><td>usa vários núcleos de CPU; é o modelo do Windows e do Linux (NPTL)</td></tr>
+<tr><td>M:N (híbrido)</td><td>M threads de usuário sobre N threads de núcleo</td><td>flexível e complexo; Solaris e o projeto KSE do FreeBSD</td></tr>
+</tbody>
+</table>
+
+<h3>Comunicação entre processos (IPC)</h3>
+<p>Processos não enxergam a memória um do outro. Para conversar, usam mecanismos do SO:</p>
+<ul>
+<li><strong>Memória compartilhada</strong>: uma região de memória é mapeada em dois processos. Depois de criada, a troca de dados não passa pelo núcleo, por isso é rápida; mas exige sincronização.</li>
+<li><strong>Troca de mensagens</strong>: o núcleo leva os dados de um processo ao outro (enviar/receber). Pode ser síncrona (bloqueante) ou assíncrona.</li>
+<li><strong>Pipe</strong>: canal de mão única, com uma ponta de leitura e outra de escrita. É o <code>|</code> do shell. O <strong>FIFO</strong> (pipe nomeado) tem nome no sistema de arquivos.</li>
+<li><strong>Sinais</strong>: avisos curtos enviados a um processo. <code>SIGINT</code> é a interrupção vinda do teclado, <code>SIGTERM</code> pede o término, <code>SIGCHLD</code> avisa o pai que o filho parou ou terminou. <code>SIGKILL</code> e <code>SIGSTOP</code> não podem ser capturados, bloqueados nem ignorados.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Bloqueado nunca vai direto para executando: passa antes por pronto.</li>
+<li>O fork devolve 0 ao filho e o PID do filho ao pai.</li>
+<li>Fork duplica o processo; exec troca o programa sem criar processo novo.</li>
+<li>Zumbi já terminou e espera o wait do pai; órfão está vivo e perdeu o pai.</li>
+<li>Threads do mesmo processo compartilham heap e dados globais, mas cada uma tem sua pilha e seus registradores.</li>
+<li>No modelo N:1, uma chamada bloqueante de uma thread bloqueia o processo inteiro.</li>
+<li>Pipe comum é unidirecional; SIGKILL não pode ser capturado.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Programa é estático (arquivo); processo é dinâmico (programa em execução).</li>
+<li>Espaço de endereçamento: código, dados, heap e pilha.</li>
+<li>Estados: novo, pronto, executando, bloqueado, terminado; os nomes variam entre autores.</li>
+<li>O PCB guarda PID, estado, registradores, memória, arquivos abertos e prioridade.</li>
+<li>Troca de contexto salva e restaura registradores; é custo sem trabalho útil.</li>
+<li>Fork cria cópia, exec troca o programa, wait recolhe o filho, exit encerra.</li>
+<li>Zumbi: terminou sem wait do pai. Órfão: adotado pelo init (PID 1).</li>
+<li>Modelos de threads: N:1, 1:1 (Linux e Windows) e M:N.</li>
+<li>IPC: memória compartilhada, mensagens, pipes e sinais.</li>
+</ul>
+</div>

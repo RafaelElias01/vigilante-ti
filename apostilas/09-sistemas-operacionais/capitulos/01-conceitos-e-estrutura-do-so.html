@@ -1,0 +1,201 @@
+<h2>Conceitos e estrutura do sistema operacional</h2>
+
+<p>O sistema operacional (SO) é o software que fica entre os programas e o hardware. A apostila 04 mostrou o SO pelo lado do usuário (Windows, Linux, BIOS/UEFI). Aqui olhamos por dentro: o que o SO faz, como ele se protege dos programas e como o seu código é organizado. Esses nomes caem em quase toda prova de analista.</p>
+
+<h3>As duas visões do SO</h3>
+<ul>
+<li><strong>Máquina estendida</strong> (visão de cima para baixo): o SO esconde a complexidade do hardware e oferece abstrações mais simples, como "arquivo" no lugar de "setor do disco". O livro OSTEP chama isso de virtualização e diz que, por isso, o SO às vezes é chamado de <em>máquina virtual</em>.</li>
+<li><strong>Gerenciador de recursos</strong> (visão de baixo para cima): o SO reparte CPU, memória, discos e dispositivos entre os programas, de forma eficiente e justa. Exemplo clássico: a impressora. Dois programas não podem imprimir ao mesmo tempo, então o SO cria uma fila de impressão.</li>
+</ul>
+<p>As duas visões são verdadeiras ao mesmo tempo. A prova costuma descrever uma e pedir o nome.</p>
+
+<h3>Tipos de sistema operacional</h3>
+<table>
+<thead><tr><th>Tipo</th><th>Ideia central</th><th>Exemplo de uso</th></tr></thead>
+<tbody>
+<tr><td>Em lote (batch)</td><td>os trabalhos entram numa fila e rodam um após o outro, sem interação</td><td>folha de pagamento processada à noite</td></tr>
+<tr><td>Multiprogramado</td><td>vários programas na memória; quando um espera E/S, outro usa a CPU</td><td>aproveitar a CPU parada</td></tr>
+<tr><td>Tempo compartilhado (time-sharing)</td><td>cada tarefa recebe uma fatia de tempo (quantum); a troca rápida dá a sensação de simultaneidade</td><td>vários usuários em terminais</td></tr>
+<tr><td>Tempo real crítico (hard)</td><td>perder um prazo pode causar dano grave</td><td>freio ABS, turbina de avião</td></tr>
+<tr><td>Tempo real não crítico (soft)</td><td>perder um prazo degrada o serviço, sem consequência grave</td><td>reprodução de mídia (vídeo, música)</td></tr>
+<tr><td>Distribuído</td><td>recursos de vários computadores aparecem ao usuário de forma transparente, como se fossem um só</td><td>Amoeba; hoje, ambientes de nuvem</td></tr>
+<tr><td>Embarcado</td><td>roda em hardware com poucos recursos, dentro de um equipamento</td><td>automação, controladores de carro (VxWorks)</td></tr>
+<tr><td>Móvel</td><td>feito para aparelhos pessoais compactos</td><td>Android e iOS em celulares e tablets</td></tr>
+</tbody>
+</table>
+<p>O que define o tempo real não é ser rápido. É ter <strong>comportamento previsível no tempo</strong>: a resposta precisa sair dentro do prazo.</p>
+
+<h3>Modo usuário × modo núcleo</h3>
+<p>O processador tem pelo menos dois modos de operação. O <strong>núcleo</strong> (kernel) é a parte do SO que gerencia os recursos e roda no modo privilegiado.</p>
+<ul>
+<li><strong>Modo núcleo</strong> (também chamado modo supervisor, sistema ou privilegiado; o espaço de memória é o <em>kernel space</em>): pode executar qualquer instrução e acessar qualquer endereço.</li>
+<li><strong>Modo usuário</strong> (<em>userspace</em>): os aplicativos rodam aqui, com acesso só a um subconjunto das instruções.</li>
+<li><strong>Instruções privilegiadas</strong>: as "perigosas", como reiniciar o processador (RESET) ou acessar portas de E/S (IN/OUT). Só rodam em modo núcleo.</li>
+<li>Se um programa em modo usuário tenta uma instrução privilegiada, o hardware gera uma <strong>exceção</strong> e desvia para o núcleo, que normalmente encerra o processo.</li>
+<li>No x86 há 4 níveis de privilégio, os <strong>anéis de proteção</strong> (0 a 3). O núcleo usa o anel 0 e as aplicações, o anel 3.</li>
+</ul>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Camadas do sistema. No alto, em verde, o modo usuário: aplicações, como navegador, editor e servidor web, e bibliotecas, como a glibc, que chamam open, read e write. Uma linha tracejada vermelha, a fronteira de proteção, separa os modos. A seta da chamada de sistema desce do modo usuário para o núcleo por meio de uma instrução de trap, que eleva o privilégio; a seta de retorno sobe com return-from-trap, que volta ao modo usuário. No meio, em azul, o modo núcleo: o kernel com gerência de processos, memória, arquivos e dispositivos (drivers), no anel 0 do x86, que executa instruções privilegiadas. Embaixo, em cinza, o hardware: CPU, memória, disco, teclado e placa de rede. Do hardware sobe uma seta laranja: a interrupção (IRQ), avisando o núcleo de um evento.</title>
+<defs><marker id="seta-09-01-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker><marker id="seta-09-01-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b5562b"/></marker></defs>
+<rect x="10" y="10" width="600" height="100" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="24" y="32" font-size="14" font-weight="bold" fill="#2e7d32">MODO USUÁRIO (anel 3)</text>
+<rect x="30" y="44" width="250" height="52" rx="6" fill="#ffffff" stroke="#2e7d32"/>
+<text x="155" y="66" font-size="13" fill="#17202a" text-anchor="middle">Aplicações</text>
+<text x="155" y="85" font-size="12" fill="#4a5868" text-anchor="middle">navegador, editor, servidor web</text>
+<rect x="340" y="44" width="250" height="52" rx="6" fill="#ffffff" stroke="#2e7d32"/>
+<text x="465" y="66" font-size="13" fill="#17202a" text-anchor="middle">Bibliotecas (glibc)</text>
+<text x="465" y="85" font-size="12" fill="#4a5868" text-anchor="middle">open(), read(), write()</text>
+<line x1="10" y1="140" x2="610" y2="140" stroke="#b3261e" stroke-width="2" stroke-dasharray="8,5"/>
+<text x="600" y="133" font-size="12" fill="#b3261e" text-anchor="end">fronteira de proteção</text>
+<line x1="200" y1="112" x2="200" y2="166" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-01-a)"/>
+<text x="186" y="128" font-size="12" fill="#17202a" text-anchor="end">chamada de sistema</text>
+<text x="186" y="160" font-size="12" fill="#17202a" text-anchor="end">trap: sobe o privilégio</text>
+<line x1="420" y1="166" x2="420" y2="112" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-01-a)"/>
+<text x="430" y="128" font-size="12" fill="#17202a">retorno</text>
+<text x="430" y="160" font-size="12" fill="#17202a">return-from-trap</text>
+<rect x="10" y="170" width="600" height="80" rx="8" fill="#0b4f8f"/>
+<text x="24" y="192" font-size="14" font-weight="bold" fill="#ffffff">MODO NÚCLEO (anel 0): o kernel</text>
+<text x="310" y="222" font-size="13" fill="#ffffff" text-anchor="middle">processos · memória · arquivos · dispositivos (drivers)</text>
+<text x="310" y="240" font-size="12" fill="#ffffff" text-anchor="middle">executa instruções privilegiadas</text>
+<rect x="10" y="275" width="600" height="45" rx="8" fill="#eef1f4" stroke="#4a5868"/>
+<text x="310" y="303" font-size="13" fill="#17202a" text-anchor="middle">HARDWARE: CPU · memória · disco · teclado · placa de rede</text>
+<line x1="560" y1="275" x2="560" y2="254" stroke="#b5562b" stroke-width="2" marker-end="url(#seta-09-01-b)"/>
+<text x="548" y="268" font-size="12" fill="#b5562b" text-anchor="end">interrupção (IRQ)</text>
+</svg>
+
+<h3>Chamadas de sistema</h3>
+<p>Uma <strong>chamada de sistema</strong> (system call, syscall) é o pedido que um programa faz ao núcleo. Ela é a interface fundamental entre a aplicação e o kernel. Funciona assim:</p>
+<ol>
+<li>O programa chama uma função da biblioteca (no Linux, a glibc). Quase nunca se chama o núcleo direto.</li>
+<li>A biblioteca põe o número da chamada e os parâmetros em registradores e executa uma instrução especial de <strong>trap</strong> (no x86-64, <code>syscall</code>).</li>
+<li>O processador passa para o modo núcleo e salta para um endereço fixo, definido na <strong>tabela de traps</strong>, que o núcleo monta no boot.</li>
+<li>O núcleo confere o pedido, executa e volta com a instrução de retorno de trap, que devolve o modo usuário.</li>
+</ol>
+<p>A diferença para uma chamada de função comum: a syscall <strong>troca o nível de privilégio</strong>. O programa não escolhe para onde pular; só o núcleo decide.</p>
+<table>
+<thead><tr><th>Chamada POSIX</th><th>O que faz</th><th>Equivalente Win32</th></tr></thead>
+<tbody>
+<tr><td><code>fork()</code></td><td>cria um processo duplicando o que chamou</td><td rowspan="2"><code>CreateProcess</code> cria um processo e sua thread principal</td></tr>
+<tr><td><code>exec()</code> (família; <code>execve</code>)</td><td>troca o programa do processo por outro</td></tr>
+<tr><td><code>open()</code></td><td>abre um arquivo e devolve um descritor</td><td><code>CreateFile</code></td></tr>
+<tr><td><code>read()</code> / <code>write()</code></td><td>lê / grava bytes num descritor</td><td><code>ReadFile</code> / <code>WriteFile</code></td></tr>
+<tr><td><code>wait()</code> / <code>exit()</code></td><td>espera um filho / encerra o processo</td><td>(não cobrado)</td></tr>
+</tbody>
+</table>
+<p>POSIX é o padrão de interface para sistemas do tipo UNIX. Win32 é a API dos Windows derivados do NT. Note que o Windows não tem <code>fork</code>: o <code>CreateProcess</code> já cria o processo com o novo programa.</p>
+
+<h3>Interrupções, exceções e traps</h3>
+<p>Três jeitos de o processador parar o que faz e desviar para o núcleo. Os nomes variam entre autores: alguns chamam tudo de "exceção" e dividem em interrupção, trap, falta (fault, como a divisão por zero) e aborto. A ideia é esta:</p>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três eventos que desviam a CPU para o núcleo. Laranja, interrupção de hardware: vem de fora da CPU, de um dispositivo, é assíncrona, chega a qualquer momento; exemplos: tecla pressionada, disco terminou a leitura, temporizador. Vermelho, exceção: gerada pela própria CPU por um erro da instrução em execução, é síncrona; exemplos: divisão por zero, acesso a endereço inválido, instrução privilegiada em modo usuário. Roxo, trap ou interrupção de software: pedida de propósito pelo programa, é síncrona; exemplo: instrução syscall para fazer uma chamada de sistema.</title>
+<rect x="10" y="10" width="190" height="210" rx="8" fill="#fdf0e6" stroke="#b5562b"/>
+<rect x="10" y="10" width="190" height="40" rx="8" fill="#b5562b"/>
+<text x="105" y="36" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Interrupção</text>
+<text x="105" y="74" font-size="13" fill="#17202a" text-anchor="middle">vem de um dispositivo</text>
+<text x="105" y="94" font-size="13" fill="#17202a" text-anchor="middle">(fora da CPU)</text>
+<text x="105" y="120" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">assíncrona</text>
+<text x="105" y="150" font-size="12" fill="#17202a" text-anchor="middle">tecla pressionada</text>
+<text x="105" y="170" font-size="12" fill="#17202a" text-anchor="middle">disco terminou a leitura</text>
+<text x="105" y="190" font-size="12" fill="#17202a" text-anchor="middle">temporizador (relógio)</text>
+<rect x="215" y="10" width="190" height="210" rx="8" fill="#fbe3e3" stroke="#b3261e"/>
+<rect x="215" y="10" width="190" height="40" rx="8" fill="#b3261e"/>
+<text x="310" y="36" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Exceção</text>
+<text x="310" y="74" font-size="13" fill="#17202a" text-anchor="middle">gerada pela própria CPU</text>
+<text x="310" y="94" font-size="13" fill="#17202a" text-anchor="middle">por erro da instrução</text>
+<text x="310" y="120" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">síncrona</text>
+<text x="310" y="150" font-size="12" fill="#17202a" text-anchor="middle">divisão por zero</text>
+<text x="310" y="170" font-size="12" fill="#17202a" text-anchor="middle">endereço inválido</text>
+<text x="310" y="190" font-size="12" fill="#17202a" text-anchor="middle">instrução privilegiada</text>
+<rect x="420" y="10" width="190" height="210" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<rect x="420" y="10" width="190" height="40" rx="8" fill="#6a3d9a"/>
+<text x="515" y="36" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Trap</text>
+<text x="515" y="74" font-size="13" fill="#17202a" text-anchor="middle">pedida de propósito</text>
+<text x="515" y="94" font-size="13" fill="#17202a" text-anchor="middle">pelo programa</text>
+<text x="515" y="120" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">síncrona</text>
+<text x="515" y="150" font-size="12" fill="#17202a" text-anchor="middle">"interrupção de software"</text>
+<text x="515" y="170" font-size="12" fill="#17202a" text-anchor="middle">instrução syscall</text>
+<text x="515" y="190" font-size="12" fill="#17202a" text-anchor="middle">= chamada de sistema</text>
+</svg>
+
+<p>A interrupção do <strong>temporizador</strong> é o que permite ao SO retomar a CPU de um programa que não a devolve sozinho. Sem ela, o SO dependeria da boa vontade dos programas (multitarefa cooperativa).</p>
+
+<h3>Estruturas (arquiteturas) do núcleo</h3>
+<ul>
+<li><strong>Monolítico:</strong> um "bloco maciço" de código. Todos os serviços (arquivos, rede, drivers) rodam juntos em modo núcleo. Vantagem: desempenho, pois um serviço chama o outro direto. Desvantagem: um erro num driver pode derrubar o sistema todo. Exemplos: UNIX antigos, MS-DOS, FreeBSD e o <strong>Linux</strong>, que é monolítico mas <strong>modular</strong> (carrega módulos, como drivers, com o sistema rodando).</li>
+<li><strong>Em camadas:</strong> o sistema é dividido em níveis; cada camada usa só os serviços da camada de baixo. Fica organizado, mas cada pedido atravessa várias camadas e perde desempenho. Hoje é adotado só em parte. Exemplo clássico: MULTICS.</li>
+<li><strong>Micronúcleo</strong> (microkernel): o núcleo fica mínimo (processos, memória básica, comunicação). Arquivos, drivers e rede viram processos em modo usuário que conversam por <strong>troca de mensagens</strong>. Ganha robustez (um driver que falha não derruba o núcleo); perde desempenho com tantas mensagens e trocas de modo. Exemplos: Mach, <strong>Minix 3</strong>, <strong>QNX</strong>.</li>
+<li><strong>Híbrido:</strong> meio-termo. Base de micronúcleo, mas com vários serviços de volta ao modo núcleo por desempenho. Exemplos: <strong>Windows</strong> a partir do NT e o <strong>XNU</strong> do macOS e do iOS.</li>
+<li><strong>Exonúcleo:</strong> o núcleo só dá acesso controlado ao hardware; as abstrações ficam em bibliotecas da própria aplicação. Existe em projetos de pesquisa, não em produto comercial.</li>
+<li><strong>Máquina virtual:</strong> uma camada de software (hipervisor) cria hardware virtual onde rodam outros SOs completos. Assunto do capítulo 12.</li>
+</ul>
+
+<svg viewBox="0 0 620 320" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação de três estruturas de núcleo. A faixa de cima de cada coluna é o modo usuário, em verde; a de baixo é o modo núcleo, em azul. Monolítico: no modo usuário só as aplicações; no núcleo ficam juntos arquivos, rede, drivers, memória e processos; exemplos Linux, que é modular, e MS-DOS. Micronúcleo: no modo usuário ficam as aplicações e também os servidores de arquivos, drivers e rede, que trocam mensagens; no núcleo fica só o mínimo: processos, memória básica e mensagens; exemplos Minix 3, QNX e Mach. Híbrido: no modo usuário as aplicações e alguns serviços; no núcleo, uma base de micronúcleo com vários serviços trazidos de volta por desempenho; exemplos Windows NT e XNU do macOS. Legenda: faixa verde é modo usuário, faixa azul é modo núcleo.</title>
+<text x="105" y="24" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Monolítico</text>
+<text x="310" y="24" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Micronúcleo</text>
+<text x="515" y="24" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Híbrido</text>
+<rect x="10" y="36" width="190" height="96" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="105" y="90" font-size="13" fill="#17202a" text-anchor="middle">aplicações</text>
+<rect x="10" y="140" width="190" height="120" rx="6" fill="#0b4f8f"/>
+<text x="105" y="166" font-size="13" fill="#ffffff" text-anchor="middle">arquivos · rede</text>
+<text x="105" y="188" font-size="13" fill="#ffffff" text-anchor="middle">drivers · memória</text>
+<text x="105" y="210" font-size="13" fill="#ffffff" text-anchor="middle">processos</text>
+<text x="105" y="240" font-size="12" fill="#ffffff" text-anchor="middle">tudo num só bloco</text>
+<rect x="215" y="36" width="190" height="96" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="310" y="58" font-size="13" fill="#17202a" text-anchor="middle">aplicações</text>
+<rect x="228" y="68" width="76" height="26" rx="4" fill="#ffffff" stroke="#2e7d32"/>
+<text x="266" y="86" font-size="12" fill="#17202a" text-anchor="middle">arquivos</text>
+<rect x="316" y="68" width="76" height="26" rx="4" fill="#ffffff" stroke="#2e7d32"/>
+<text x="354" y="86" font-size="12" fill="#17202a" text-anchor="middle">drivers</text>
+<rect x="272" y="100" width="76" height="26" rx="4" fill="#ffffff" stroke="#2e7d32"/>
+<text x="310" y="118" font-size="12" fill="#17202a" text-anchor="middle">rede</text>
+<rect x="215" y="140" width="190" height="120" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="245" y="170" width="130" height="60" rx="6" fill="#0b4f8f"/>
+<text x="310" y="194" font-size="13" fill="#ffffff" text-anchor="middle">só o mínimo</text>
+<text x="310" y="214" font-size="12" fill="#ffffff" text-anchor="middle">processos · msgs</text>
+<rect x="420" y="36" width="190" height="96" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="515" y="78" font-size="13" fill="#17202a" text-anchor="middle">aplicações</text>
+<text x="515" y="98" font-size="12" fill="#4a5868" text-anchor="middle">+ alguns serviços</text>
+<rect x="420" y="140" width="190" height="120" rx="6" fill="#0b4f8f"/>
+<text x="515" y="170" font-size="13" fill="#ffffff" text-anchor="middle">base de micronúcleo</text>
+<text x="515" y="192" font-size="13" fill="#ffffff" text-anchor="middle">+ serviços trazidos</text>
+<text x="515" y="214" font-size="13" fill="#ffffff" text-anchor="middle">de volta ao núcleo</text>
+<text x="515" y="240" font-size="12" fill="#ffffff" text-anchor="middle">por desempenho</text>
+<text x="105" y="284" font-size="13" fill="#0b4f8f" text-anchor="middle">Linux (modular), MS-DOS</text>
+<text x="310" y="284" font-size="13" fill="#0b4f8f" text-anchor="middle">Minix 3, QNX, Mach</text>
+<text x="515" y="284" font-size="13" fill="#0b4f8f" text-anchor="middle">Windows NT, XNU (macOS)</text>
+<text x="310" y="310" font-size="12" fill="#4a5868" text-anchor="middle">faixa verde = modo usuário · faixa azul = modo núcleo</text>
+</svg>
+
+<div class="exemplo">
+<p>Na Procergs, um driver de placa de rede com defeito trava o servidor inteiro, e o técnico precisa reiniciar a máquina. Isso combina com núcleo monolítico: o driver roda em modo núcleo, junto com tudo. Num micronúcleo como o QNX, o mesmo driver seria um processo em modo usuário; ele cairia sozinho e poderia ser reiniciado sem derrubar o núcleo.</p>
+</div>
+
+<p>Ligação: ao ligar o computador, o firmware (BIOS ou UEFI, visto na apostila 04) carrega o carregador de boot, que carrega o núcleo na memória; o capítulo 10 detalha o boot do Linux.</p>
+
+<div class="atencao">
+<ul>
+<li>Linux é monolítico, mesmo sendo modular. Módulo carregável não transforma o núcleo em micronúcleo.</li>
+<li>Windows NT e macOS (XNU) são híbridos. Minix 3 e QNX são micronúcleo.</li>
+<li>Tempo real é previsibilidade de prazo, não velocidade máxima.</li>
+<li>Divisão por zero é exceção (vem da CPU); tecla pressionada é interrupção (vem do dispositivo).</li>
+<li>Chamada de sistema troca o modo usuário pelo modo núcleo; chamada de função comum não troca.</li>
+<li>Instrução privilegiada em modo usuário não "roda devagar": gera exceção e o núcleo assume.</li>
+<li>Micronúcleo ganha robustez e perde desempenho; monolítico é o contrário.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>O SO é máquina estendida (abstrai o hardware) e gerenciador de recursos (reparte o hardware).</li>
+<li>Lote: fila sem interação. Multiprogramação: usa a CPU enquanto outro espera E/S. Tempo compartilhado: fatias de tempo.</li>
+<li>Tempo real crítico: perder prazo causa dano grave. Não crítico: só degrada o serviço.</li>
+<li>Modo núcleo executa tudo; modo usuário só um subconjunto de instruções.</li>
+<li>Chamada de sistema: biblioteca, instrução de trap, núcleo executa, retorno ao modo usuário.</li>
+<li>POSIX: fork, exec, open, read, write, wait, exit. Win32: CreateProcess, CreateFile, ReadFile, WriteFile.</li>
+<li>Interrupção vem do dispositivo; exceção vem de erro da instrução; trap é pedido proposital.</li>
+<li>Monolítico (Linux), camadas (MULTICS), micronúcleo (Minix 3, QNX), híbrido (Windows NT, XNU).</li>
+</ul>
+</div>
