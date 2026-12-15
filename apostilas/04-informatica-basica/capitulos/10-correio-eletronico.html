@@ -1,0 +1,178 @@
+<h2>Correio eletrônico</h2>
+
+<p>O correio eletrônico (e-mail) é o meio oficial de comunicação de muitos órgãos públicos. Este capítulo mostra o formato do endereço, os campos de uma mensagem, o que acontece com os anexos em cada tipo de resposta, as pastas, os protocolos de envio e leitura e golpes que chegam pela caixa de entrada.</p>
+
+<h3>O endereço de e-mail</h3>
+<p>Todo endereço segue o formato <strong>usuário@domínio</strong> (na norma RFC 5322: parte local, arroba e domínio).</p>
+<table>
+<thead><tr><th>Parte</th><th>Exemplo</th><th>O que indica</th></tr></thead>
+<tbody>
+<tr><td>Usuário (parte local)</td><td>maria.souza</td><td>a caixa postal da pessoa ou do setor</td></tr>
+<tr><td>Arroba</td><td>@</td><td>separa usuário e domínio; aparece uma única vez</td></tr>
+<tr><td>Domínio</td><td>exemplo.rs.gov.br</td><td>a organização ou o provedor que recebe a mensagem</td></tr>
+</tbody>
+</table>
+
+<h3>Webmail × programa cliente</h3>
+<table>
+<thead><tr><th>Item</th><th>Webmail</th><th>Programa cliente</th></tr></thead>
+<tbody>
+<tr><td>Onde roda</td><td>no navegador</td><td>instalado no computador ou celular</td></tr>
+<tr><td>Exemplos</td><td>Gmail, Outlook na Web</td><td>Outlook (Microsoft), Thunderbird (Mozilla)</td></tr>
+<tr><td>Protocolos usados pelo usuário</td><td>HTTPS, para abrir o site</td><td>SMTP para enviar; POP3 ou IMAP para ler</td></tr>
+</tbody>
+</table>
+<p>O mesmo nome pode aparecer nos dois lados: o Outlook existe como programa instalado e como webmail.</p>
+
+<h3>Os campos da mensagem</h3>
+<ul>
+<li><strong>Para:</strong> destinatários principais.</li>
+<li><strong>Cc</strong> (com cópia): outras pessoas que devem receber, mesmo que a mensagem não seja dirigida a elas. Todos veem quem está em Cc.</li>
+<li><strong>Cco</strong> (com cópia oculta; em inglês, Bcc): recebem a mensagem, mas o endereço delas <strong>não é revelado</strong> aos outros destinatários.</li>
+<li><strong>Assunto:</strong> resumo de uma linha; ajuda a buscar e a filtrar depois.</li>
+<li><strong>Corpo</strong> e <strong>anexos</strong> (arquivos enviados junto).</li>
+</ul>
+
+<svg viewBox="0 0 620 320" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ana envia uma mensagem com Bruno em Para, Carla em Cc e Diego em Cco. Bruno, Carla e Diego veem no cabeçalho Ana, Bruno e Carla. Bruno e Carla não veem o endereço de Diego; só Ana, que enviou, sabe que ele recebeu.</title>
+<defs><marker id="seta10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="295" y="24" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Campo</text>
+<text x="505" y="24" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">O que a pessoa vê</text>
+<rect x="15" y="135" width="130" height="60" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="80" y="160" font-size="14" fill="#0b4f8f" text-anchor="middle" font-weight="bold">Ana</text>
+<text x="80" y="180" font-size="12" fill="#17202a" text-anchor="middle">remetente</text>
+<line x1="145" y1="165" x2="218" y2="70" stroke="#4a5868" stroke-width="2" marker-end="url(#seta10a)"/>
+<line x1="145" y1="165" x2="218" y2="165" stroke="#4a5868" stroke-width="2" marker-end="url(#seta10a)"/>
+<line x1="145" y1="165" x2="218" y2="260" stroke="#4a5868" stroke-width="2" marker-end="url(#seta10a)"/>
+<rect x="220" y="45" width="150" height="50" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="295" y="75" font-size="14" fill="#2e7d32" text-anchor="middle">Para: Bruno</text>
+<rect x="220" y="140" width="150" height="50" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="295" y="170" font-size="14" fill="#b5562b" text-anchor="middle">Cc: Carla</text>
+<rect x="220" y="235" width="150" height="50" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="295" y="265" font-size="14" fill="#6a3d9a" text-anchor="middle">Cco: Diego</text>
+<text x="410" y="75" font-size="13" fill="#17202a">Ana, Bruno, Carla</text>
+<text x="410" y="170" font-size="13" fill="#17202a">Ana, Bruno, Carla</text>
+<text x="410" y="258" font-size="13" fill="#17202a">Ana, Bruno, Carla</text>
+<text x="410" y="278" font-size="13" fill="#b3261e" font-weight="bold">Bruno e Carla</text>
+<text x="410" y="296" font-size="13" fill="#b3261e" font-weight="bold">não veem Diego</text>
+</svg>
+
+<div class="atencao">
+<ul>
+<li>Cco serve para mandar a muitas pessoas sem expor a lista de endereços (por exemplo, um aviso a todos os fornecedores).</li>
+<li>Se Diego, que estava em Cco, clicar em <strong>Responder a todos</strong>, a resposta vai para Ana, Bruno e Carla, e todos descobrem que ele recebeu.</li>
+<li>Cc não é "cópia secreta": todo mundo vê quem está em Cc.</li>
+</ul>
+</div>
+
+<h3>Anexos e limites de tamanho</h3>
+<ul>
+<li>Cada provedor define um limite. No Gmail (conta pessoal), o limite para envio é de <strong>25 MB</strong> em anexos; acima disso, o Gmail coloca um <strong>link do Google Drive</strong> no lugar do arquivo.</li>
+<li>No Outlook, um arquivo grande demais pode ser enviado como link do OneDrive, o que mantém a mensagem pequena.</li>
+<li>Em contas de trabalho, o limite é definido pelo administrador do órgão.</li>
+</ul>
+
+<h3>Responder, Responder a todos e Encaminhar</h3>
+<table>
+<thead><tr><th>Ação</th><th>Para quem vai</th><th>Anexos da mensagem original</th></tr></thead>
+<tbody>
+<tr><td>Responder</td><td>só o remetente</td><td>não vão junto</td></tr>
+<tr><td>Responder a todos</td><td>remetente + todos de Para e Cc</td><td>não vão junto</td></tr>
+<tr><td>Encaminhar</td><td>novos destinatários, escolhidos por você</td><td>vão junto, automaticamente</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p>Carla recebeu de Ana uma planilha anexada, com Bruno em Cc. Ela precisa mandar a planilha para Edu, que não estava na conversa.</p>
+<ol>
+<li>Responder: iria só para Ana, sem a planilha.</li>
+<li>Responder a todos: iria para Ana e Bruno, também sem a planilha.</li>
+<li>Encaminhar: Carla digita o endereço de Edu e a planilha segue junto. Esta é a ação certa.</li>
+</ol>
+</div>
+
+<h3>Pastas</h3>
+<table>
+<thead><tr><th>Pasta</th><th>Para que serve</th></tr></thead>
+<tbody>
+<tr><td>Caixa de Entrada</td><td>onde chegam as mensagens novas (salvo regra que as mova)</td></tr>
+<tr><td>Enviados (Itens Enviados no Outlook)</td><td>cópia de cada mensagem enviada</td></tr>
+<tr><td>Rascunhos</td><td>mensagens começadas e ainda não enviadas</td></tr>
+<tr><td>Spam (Lixo Eletrônico no Outlook)</td><td>mensagens que o filtro considerou suspeitas</td></tr>
+<tr><td>Lixeira (Itens Excluídos no Outlook)</td><td>mensagens apagadas; no Gmail, ficam até 30 dias antes da exclusão definitiva</td></tr>
+</tbody>
+</table>
+
+<h3>Regras, filtros e assinatura</h3>
+<ul>
+<li><strong>Regras</strong> (Outlook) ou <strong>filtros</strong> (Gmail) agem sozinhos quando chega uma mensagem: por exemplo, mover tudo o que vem do setor de compras para a pasta "Compras".</li>
+<li><strong>Assinatura de e-mail</strong> é o texto colocado automaticamente no fim de cada mensagem: nome, cargo, setor, telefone. Não confunda com a <strong>assinatura digital</strong>, que usa criptografia e é tema do capítulo de segurança.</li>
+</ul>
+
+<h3>Protocolos: SMTP, POP3 e IMAP</h3>
+<table>
+<thead><tr><th>Protocolo</th><th>Função</th><th>Portas padrão</th></tr></thead>
+<tbody>
+<tr><td>SMTP</td><td><strong>envia</strong>: do programa ao servidor e de servidor a servidor</td><td>587 (envio pelo usuário), 465 (envio com TLS), 25 (entre servidores)</td></tr>
+<tr><td>POP3</td><td><strong>recebe</strong>: baixa as mensagens; normalmente elas são apagadas do servidor</td><td>110; 995 com TLS</td></tr>
+<tr><td>IMAP</td><td><strong>recebe</strong>: trabalha com as mensagens e pastas no próprio servidor</td><td>143; 993 com TLS</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 260" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Caminho de uma mensagem: o programa do remetente envia por SMTP, porta 587, ao servidor do remetente; este repassa por SMTP, porta 25, ao servidor do destinatário; o leitor do destinatário busca a mensagem por POP3, que baixa, ou por IMAP, que mantém no servidor.</title>
+<defs><marker id="seta10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="40" width="150" height="70" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="85" y="70" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Remetente</text>
+<text x="85" y="92" font-size="12" fill="#17202a" text-anchor="middle">programa de e-mail</text>
+<rect x="235" y="40" width="150" height="70" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="310" y="70" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Servidor SMTP</text>
+<text x="310" y="92" font-size="12" fill="#17202a" text-anchor="middle">do remetente</text>
+<rect x="460" y="40" width="150" height="70" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="535" y="70" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Servidor do</text>
+<text x="535" y="92" font-size="12" fill="#17202a" text-anchor="middle">destinatário</text>
+<line x1="160" y1="75" x2="233" y2="75" stroke="#4a5868" stroke-width="2" marker-end="url(#seta10b)"/>
+<text x="197" y="66" font-size="12" fill="#2e7d32" text-anchor="middle">SMTP 587</text>
+<line x1="385" y1="75" x2="458" y2="75" stroke="#4a5868" stroke-width="2" marker-end="url(#seta10b)"/>
+<text x="422" y="66" font-size="12" fill="#2e7d32" text-anchor="middle">SMTP 25</text>
+<line x1="535" y1="110" x2="535" y2="173" stroke="#4a5868" stroke-width="2" marker-end="url(#seta10b)"/>
+<text x="525" y="135" font-size="12" fill="#b5562b" text-anchor="end">POP3: baixa (110/995)</text>
+<text x="525" y="155" font-size="12" fill="#0b4f8f" text-anchor="end">IMAP: mantém no servidor (143/993)</text>
+<rect x="460" y="175" width="150" height="70" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="535" y="205" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Leitor</text>
+<text x="535" y="227" font-size="12" fill="#17202a" text-anchor="middle">do destinatário</text>
+<rect x="10" y="185" width="16" height="16" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="34" y="198" font-size="13" fill="#17202a">Envio: SMTP</text>
+<rect x="10" y="215" width="16" height="16" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="34" y="228" font-size="13" fill="#17202a">Leitura: POP3 ou IMAP</text>
+</svg>
+
+<div class="exemplo">
+<p>Um servidor lê o e-mail do trabalho no computador e no celular. Qual protocolo de recebimento usar?</p>
+<ol>
+<li>Com POP3, as mensagens costumam ser baixadas para um aparelho e apagadas do servidor; o outro aparelho não as encontra.</li>
+<li>Com IMAP, mensagens e pastas ficam no servidor; o que é lido, movido ou apagado num aparelho aparece igual no outro.</li>
+<li>Resposta: <strong>IMAP</strong>.</li>
+</ol>
+</div>
+
+<h3>Spam e phishing por e-mail</h3>
+<ul>
+<li><strong>Spam:</strong> e-mails não solicitados, em geral enviados para muitas pessoas ao mesmo tempo.</li>
+<li><strong>Phishing:</strong> fraude em que o golpista tenta obter dados pessoais e financeiros. A mensagem tenta se passar por comunicação oficial de um banco, empresa ou órgão conhecido.</li>
+<li>Sinais de alerta: senso de urgência ("sua conta será bloqueada hoje"), link para página falsa, anexo inesperado, erros de escrita, remetente estranho ou até de um "conhecido".</li>
+<li>Como agir: na dúvida, não clique; digite o endereço do site no navegador; confirme com a instituição por um canal oficial.</li>
+</ul>
+
+<div class="resumo">
+<ul>
+<li>Endereço: usuário@domínio, com uma única arroba.</li>
+<li>Webmail roda no navegador; o programa cliente (Outlook, Thunderbird) é instalado.</li>
+<li>Para e Cc são visíveis a todos; quem está em Cco não aparece para os outros destinatários (só o remetente sabe).</li>
+<li>Responder e Responder a todos não levam os anexos; Encaminhar leva.</li>
+<li>Responder a todos alcança remetente, Para e Cc.</li>
+<li>SMTP envia (587, 465, 25); POP3 baixa (110/995); IMAP mantém no servidor (143/993).</li>
+<li>Gmail: até 25 MB de anexos no envio; acima disso, vira link do Drive.</li>
+<li>Phishing imita comunicação oficial: não clique, digite o endereço, confirme por canal oficial.</li>
+</ul>
+</div>

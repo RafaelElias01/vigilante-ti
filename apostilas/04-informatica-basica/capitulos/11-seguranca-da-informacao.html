@@ -1,0 +1,168 @@
+<h2>Segurança da informação</h2>
+
+<p>Segurança da informação é o conjunto de cuidados que protege dados contra acesso indevido, alteração e perda. Este capítulo segue as definições da Cartilha de Segurança para Internet do CERT.br e do Glossário de Segurança da Informação do Gabinete de Segurança Institucional (GSI): pilares, códigos maliciosos, golpes, senhas, ferramentas de proteção, criptografia e backup.</p>
+
+<h3>Os pilares</h3>
+<p>Os três primeiros formam a <strong>tríade CID</strong>. Autenticidade e não repúdio completam os cinco pilares deste capítulo.</p>
+
+<svg viewBox="0 0 620 220" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cinco pilares da segurança: confidencialidade, só quem tem autorização acessa; integridade, a informação não é alterada sem autorização; disponibilidade, está acessível quando é preciso; autenticidade, a origem e a autoria são as declaradas; não repúdio, o autor não consegue negar que enviou</title>
+<rect x="10" y="10" width="170" height="34" rx="6" fill="#0b4f8f"/>
+<text x="95" y="32" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Confidencialidade</text>
+<text x="195" y="32" font-size="13" fill="#17202a">só quem tem autorização acessa a informação</text>
+<rect x="10" y="52" width="170" height="34" rx="6" fill="#2e7d32"/>
+<text x="95" y="74" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Integridade</text>
+<text x="195" y="74" font-size="13" fill="#17202a">a informação não é alterada sem autorização</text>
+<rect x="10" y="94" width="170" height="34" rx="6" fill="#b5562b"/>
+<text x="95" y="116" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Disponibilidade</text>
+<text x="195" y="116" font-size="13" fill="#17202a">a informação está acessível quando é preciso</text>
+<rect x="10" y="136" width="170" height="34" rx="6" fill="#6a3d9a"/>
+<text x="95" y="158" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Autenticidade</text>
+<text x="195" y="158" font-size="13" fill="#17202a">a origem e a autoria são as declaradas</text>
+<rect x="10" y="178" width="170" height="34" rx="6" fill="#4a5868"/>
+<text x="95" y="200" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Não repúdio</text>
+<text x="195" y="200" font-size="13" fill="#17202a">o autor não consegue negar que enviou</text>
+</svg>
+
+<div class="exemplo">
+<p>Qual pilar foi atingido?</p>
+<ol>
+<li>Alguém leu a folha de pagamento sem permissão: <strong>confidencialidade</strong>.</li>
+<li>Um valor de um empenho foi trocado no sistema: <strong>integridade</strong>.</li>
+<li>O portal da prefeitura saiu do ar por excesso de acessos: <strong>disponibilidade</strong>.</li>
+<li>Um e-mail diz vir do secretário, mas foi forjado: <strong>autenticidade</strong>.</li>
+</ol>
+</div>
+
+<h3>Códigos maliciosos (malware)</h3>
+<table>
+<thead><tr><th>Nome</th><th>O que faz</th><th>Como se espalha ou chega</th></tr></thead>
+<tbody>
+<tr><td>Vírus</td><td>torna-se parte de programas e arquivos; só age quando o hospedeiro é executado</td><td>insere cópias de si em outros arquivos, que viajam por e-mail, pendrive etc.</td></tr>
+<tr><td>Worm</td><td>propaga-se sozinho pela rede, explorando vulnerabilidades; consome muitos recursos</td><td>envia cópias de si mesmo de computador para computador, sem hospedeiro</td></tr>
+<tr><td>Bot</td><td>infecta como o worm e ainda permite que o invasor o controle a distância</td><td>como o worm; vários bots formam uma <strong>botnet</strong> (rede de zumbis)</td></tr>
+<tr><td>Cavalo de troia</td><td>parece útil (jogo, cartão virtual), mas executa funções maliciosas escondidas</td><td>não se copia sozinho: a vítima baixa e executa</td></tr>
+<tr><td>Ransomware</td><td>torna os dados inacessíveis, em geral com criptografia, e cobra resgate</td><td>anexo ou link em e-mail; falhas de sistemas sem atualização</td></tr>
+<tr><td>Spyware</td><td>monitora as atividades e envia os dados a terceiros</td><td>não se espalha sozinho; pode ser legítimo ou malicioso, conforme quem instala e para quê</td></tr>
+<tr><td>Keylogger</td><td>tipo de spyware que grava as teclas digitadas</td><td>idem spyware</td></tr>
+<tr><td>Adware</td><td>tipo de spyware feito para apresentar propagandas</td><td>idem spyware</td></tr>
+<tr><td>Backdoor</td><td>garante o retorno do invasor a um equipamento já comprometido</td><td>incluído por invasor ou por outro malware</td></tr>
+<tr><td>Rootkit</td><td>conjunto de técnicas para esconder e manter a presença do invasor</td><td>usado por invasores e incorporado por outros malwares</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li><strong>Vírus × worm:</strong> o vírus precisa de um arquivo hospedeiro; o worm se propaga sozinho, enviando cópias de si pela rede.</li>
+<li>Cavalo de troia não se replica: depende de a vítima executá-lo.</li>
+<li>Keylogger, screenlogger (grava a tela nos cliques do mouse) e adware são tipos de spyware.</li>
+<li>Ransomware também procura outros dispositivos ligados ao equipamento ou à rede para cifrá-los. Pagar o resgate não garante a volta dos dados.</li>
+</ul>
+</div>
+
+<h3>Golpes</h3>
+<ul>
+<li><strong>Phishing:</strong> o golpista tenta obter dados pessoais e financeiros com mensagens ou páginas que imitam uma instituição conhecida.</li>
+<li><strong>Pharming:</strong> tipo de phishing que redireciona a navegação para sites falsos, por meio de alterações no serviço de DNS. A pessoa tenta abrir o site legítimo e cai, sem perceber, na página falsa.</li>
+<li><strong>Engenharia social:</strong> convencer alguém a executar ações, como passar uma senha ao "técnico" que liga se dizendo do suporte.</li>
+<li><strong>Boato (hoax):</strong> mensagem de conteúdo alarmante ou falso, como a corrente que pede para repassar a todos.</li>
+</ul>
+
+<h3>Senhas e autenticação</h3>
+<ul>
+<li><strong>Senha forte:</strong> longa; pode ser uma frase de três palavras aleatórias; misture números, caracteres especiais, maiúsculas e minúsculas.</li>
+<li><strong>Não reutilize</strong> a mesma senha em vários serviços: um vazamento abre todas as contas.</li>
+<li><strong>Gerenciador de senhas:</strong> aplicativo que guarda as senhas de forma segura; você memoriza só a senha principal.</li>
+<li><strong>Verificação em duas etapas</strong> (autenticação de dois fatores): exige um segundo fator além da senha. Os fatores são <strong>o que você sabe</strong> (senha), <strong>o que você tem</strong> (celular, token) e <strong>o que você é</strong> (digital, rosto).</li>
+</ul>
+
+<h3>Ferramentas de proteção</h3>
+<table>
+<thead><tr><th>Ferramenta</th><th>Para que serve</th></tr></thead>
+<tbody>
+<tr><td>Antivírus (antimalware)</td><td>detecta e remove códigos maliciosos; deve ficar atualizado</td></tr>
+<tr><td>Firewall pessoal</td><td>examina o tráfego que entra e sai e bloqueia acessos não autorizados ao computador</td></tr>
+<tr><td>Atualizações</td><td>corrigem vulnerabilidades, a porta de entrada de worms e ransomware</td></tr>
+</tbody>
+</table>
+
+<h3>Criptografia, certificado e assinatura digital</h3>
+<ul>
+<li><strong>Simétrica:</strong> uma única chave, a mesma, cifra e decifra. Quem envia e quem recebe precisam ter essa chave.</li>
+<li><strong>Assimétrica (de chave pública):</strong> par de chaves. A <strong>pública</strong> é divulgada; a <strong>privada</strong> fica só com o dono.</li>
+<li><strong>Certificado digital:</strong> registro eletrônico emitido por uma <strong>Autoridade Certificadora (AC)</strong> que liga uma chave pública a uma pessoa, empresa ou equipamento. No Brasil, a cadeia oficial é a ICP-Brasil.</li>
+<li><strong>Assinatura digital:</strong> comprova a autoria de um arquivo, e-mail ou transação. É criada com a chave privada do autor e verificada com a chave pública dele. Dá autenticidade e não repúdio, e qualquer alteração posterior no documento fica detectável (integridade). Não dá sigilo: o conteúdo continua legível.</li>
+</ul>
+
+<svg viewBox="0 0 620 310" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três fluxos. Simétrica: a mensagem é cifrada com a chave K e decifrada com a mesma chave K. Assimétrica para sigilo: Ana cifra com a chave pública de Bruno e só a chave privada de Bruno decifra. Assinatura digital: Ana assina com a própria chave privada e qualquer um verifica com a chave pública de Ana.</title>
+<defs><marker id="seta11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="10" y="22" font-size="14" font-weight="bold" fill="#0b4f8f">1. Simétrica: uma chave só</text>
+<rect x="10" y="35" width="110" height="46" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="65" y="63" font-size="13" fill="#17202a" text-anchor="middle">Mensagem</text>
+<line x1="120" y1="58" x2="248" y2="58" stroke="#4a5868" stroke-width="2" marker-end="url(#seta11)"/>
+<text x="184" y="50" font-size="12" fill="#0b4f8f" text-anchor="middle">cifra com K</text>
+<rect x="250" y="35" width="120" height="46" rx="6" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="310" y="63" font-size="13" fill="#17202a" text-anchor="middle">Texto cifrado</text>
+<line x1="370" y1="58" x2="498" y2="58" stroke="#4a5868" stroke-width="2" marker-end="url(#seta11)"/>
+<text x="434" y="50" font-size="12" fill="#0b4f8f" text-anchor="middle">decifra com K</text>
+<rect x="500" y="35" width="110" height="46" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="555" y="63" font-size="13" fill="#17202a" text-anchor="middle">Mensagem</text>
+<text x="10" y="114" font-size="14" font-weight="bold" fill="#2e7d32">2. Assimétrica: Ana manda algo sigiloso a Bruno</text>
+<rect x="10" y="135" width="110" height="46" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="65" y="163" font-size="13" fill="#17202a" text-anchor="middle">Mensagem</text>
+<line x1="120" y1="158" x2="248" y2="158" stroke="#4a5868" stroke-width="2" marker-end="url(#seta11)"/>
+<text x="184" y="136" font-size="12" fill="#2e7d32" text-anchor="middle">cifra com a</text>
+<text x="184" y="150" font-size="12" fill="#2e7d32" text-anchor="middle">pública de Bruno</text>
+<rect x="250" y="135" width="120" height="46" rx="6" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="310" y="163" font-size="13" fill="#17202a" text-anchor="middle">Texto cifrado</text>
+<line x1="370" y1="158" x2="498" y2="158" stroke="#4a5868" stroke-width="2" marker-end="url(#seta11)"/>
+<text x="434" y="136" font-size="12" fill="#2e7d32" text-anchor="middle">decifra com a</text>
+<text x="434" y="150" font-size="12" fill="#2e7d32" text-anchor="middle">privada de Bruno</text>
+<rect x="500" y="135" width="110" height="46" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="555" y="163" font-size="13" fill="#17202a" text-anchor="middle">Mensagem</text>
+<text x="10" y="214" font-size="14" font-weight="bold" fill="#6a3d9a">3. Assinatura digital: Ana prova que é a autora</text>
+<rect x="10" y="235" width="110" height="46" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="65" y="263" font-size="13" fill="#17202a" text-anchor="middle">Documento</text>
+<line x1="120" y1="258" x2="248" y2="258" stroke="#4a5868" stroke-width="2" marker-end="url(#seta11)"/>
+<text x="184" y="236" font-size="12" fill="#6a3d9a" text-anchor="middle">assina com a</text>
+<text x="184" y="250" font-size="12" fill="#6a3d9a" text-anchor="middle">privada de Ana</text>
+<rect x="250" y="235" width="120" height="46" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="310" y="263" font-size="13" fill="#17202a" text-anchor="middle">Doc. assinado</text>
+<line x1="370" y1="258" x2="498" y2="258" stroke="#4a5868" stroke-width="2" marker-end="url(#seta11)"/>
+<text x="434" y="236" font-size="12" fill="#6a3d9a" text-anchor="middle">verifica com a</text>
+<text x="434" y="250" font-size="12" fill="#6a3d9a" text-anchor="middle">pública de Ana</text>
+<rect x="500" y="235" width="110" height="46" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="555" y="255" font-size="12" fill="#17202a" text-anchor="middle">Autoria</text>
+<text x="555" y="271" font-size="12" fill="#17202a" text-anchor="middle">confirmada</text>
+</svg>
+
+<div class="atencao">
+<ul>
+<li>Para <strong>sigilo</strong>, cifra-se com a chave pública do <strong>destinatário</strong>.</li>
+<li>Para <strong>assinar</strong>, usa-se a chave privada do <strong>remetente</strong>; a verificação é feita com a chave pública dele.</li>
+<li>A chave privada nunca é enviada a ninguém.</li>
+</ul>
+</div>
+
+<h3>Backup contra ransomware</h3>
+<ol>
+<li>Faça cópias periódicas, de preferência automáticas.</li>
+<li>Tenha pelo menos duas cópias, guardadas em locais diferentes.</li>
+<li>Não deixe o disco de backup conectado o tempo todo: o ransomware procura dispositivos ligados para cifrá-los também.</li>
+<li>Teste as cópias de tempos em tempos: um backup que não restaura não serve.</li>
+<li>Na nuvem, escolha serviço com conexão segura (https) e verificação em duas etapas.</li>
+</ol>
+
+<div class="resumo">
+<ul>
+<li>CID: confidencialidade (sigilo), integridade (sem alteração), disponibilidade (acesso quando preciso); mais autenticidade e não repúdio.</li>
+<li>Vírus precisa de hospedeiro; worm se propaga sozinho pela rede; bot é controlado a distância e forma botnet.</li>
+<li>Cavalo de troia parece útil e não se replica; ransomware cifra e cobra resgate.</li>
+<li>Keylogger, screenlogger e adware são tipos de spyware; backdoor e rootkit mantêm o invasor no equipamento.</li>
+<li>Phishing imita instituições; pharming redireciona por DNS; engenharia social explora a confiança.</li>
+<li>Senha longa, única por serviço, gerenciador de senhas e verificação em duas etapas.</li>
+<li>Simétrica: uma chave. Assimétrica: par pública/privada. Assinatura: privada do autor assina, pública verifica.</li>
+<li>Backup periódico, desconectado e testado é a defesa contra ransomware.</li>
+</ul>
+</div>

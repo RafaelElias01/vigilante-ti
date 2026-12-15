@@ -1,0 +1,213 @@
+<h2>Linux</h2>
+
+<p>Linux é um sistema operacional livre, de código aberto, muito usado em servidores. O kernel Linux é distribuído sob a licença GNU GPL versão 2. Este capítulo mostra como as pastas são organizadas, os comandos básicos do terminal e as permissões de arquivos.</p>
+
+<h3>Kernel e distribuição</h3>
+<ul>
+<li><strong>Kernel (núcleo):</strong> a parte central do sistema, que controla CPU, memória e dispositivos. O kernel Linux foi criado por Linus Torvalds, inspirado no Unix.</li>
+<li><strong>Distribuição:</strong> pacote completo pronto para instalar: kernel + programas + gerenciador de pacotes + interface. Exemplos: Debian, Ubuntu, Fedora, Linux Mint.</li>
+<li>O mesmo kernel aparece em muitas distribuições; o que muda são os programas escolhidos e a forma de instalá-los.</li>
+</ul>
+
+<h3>Árvore de diretórios</h3>
+<p>No Linux não existe "C:" nem "D:". Tudo começa na <strong>raiz</strong>, escrita <strong>/</strong>, e os outros discos aparecem como pastas dentro dela. O separador de pastas é a barra normal (/).</p>
+
+<svg viewBox="0 0 600 285" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Árvore de diretórios do Linux a partir da raiz /: /bin com comandos essenciais; /dev com arquivos de dispositivos; /etc com arquivos de configuração; /home com as pastas pessoais, por exemplo /home/ana; /root, pasta pessoal do administrador; /tmp com arquivos temporários; /usr com programas e bibliotecas; /var com dados que mudam, como logs</title>
+<rect x="14" y="10" width="32" height="22" rx="4" fill="#b3261e"/>
+<text x="30" y="26" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">/</text>
+<line x1="30" y1="32" x2="30" y2="263" stroke="#4a5868" stroke-width="2"/>
+<line x1="30" y1="49" x2="50" y2="49" stroke="#4a5868" stroke-width="2"/>
+<rect x="50" y="39" width="60" height="20" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="58" y="54" font-size="13" fill="#0b4f8f">/bin</text>
+<text x="180" y="54" font-size="12" fill="#17202a">comandos essenciais (ls, cp, mv)</text>
+<line x1="30" y1="75" x2="50" y2="75" stroke="#4a5868" stroke-width="2"/>
+<rect x="50" y="65" width="60" height="20" rx="4" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="58" y="80" font-size="13" fill="#6a3d9a">/dev</text>
+<text x="180" y="80" font-size="12" fill="#17202a">arquivos que representam dispositivos (discos, USB)</text>
+<line x1="30" y1="101" x2="50" y2="101" stroke="#4a5868" stroke-width="2"/>
+<rect x="50" y="91" width="60" height="20" rx="4" fill="#fdecd9" stroke="#b5562b"/>
+<text x="58" y="106" font-size="13" fill="#b5562b">/etc</text>
+<text x="180" y="106" font-size="12" fill="#17202a">arquivos de configuração do sistema</text>
+<line x1="30" y1="127" x2="50" y2="127" stroke="#4a5868" stroke-width="2"/>
+<rect x="50" y="117" width="60" height="20" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="58" y="132" font-size="13" fill="#2e7d32">/home</text>
+<text x="180" y="132" font-size="12" fill="#17202a">pastas pessoais dos usuários</text>
+<line x1="80" y1="137" x2="80" y2="153" stroke="#4a5868" stroke-width="2"/>
+<line x1="80" y1="153" x2="110" y2="153" stroke="#4a5868" stroke-width="2"/>
+<rect x="110" y="143" width="50" height="20" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="120" y="158" font-size="13" fill="#2e7d32">ana</text>
+<text x="180" y="158" font-size="12" fill="#17202a">/home/ana: pasta pessoal da ana (atalho ~)</text>
+<line x1="30" y1="185" x2="50" y2="185" stroke="#4a5868" stroke-width="2"/>
+<rect x="50" y="175" width="60" height="20" rx="4" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="58" y="190" font-size="13" fill="#b3261e">/root</text>
+<text x="180" y="190" font-size="12" fill="#17202a">pasta pessoal do administrador (root)</text>
+<line x1="30" y1="211" x2="50" y2="211" stroke="#4a5868" stroke-width="2"/>
+<rect x="50" y="201" width="60" height="20" rx="4" fill="#ffffff" stroke="#4a5868"/>
+<text x="58" y="216" font-size="13" fill="#4a5868">/tmp</text>
+<text x="180" y="216" font-size="12" fill="#17202a">arquivos temporários (podem ser apagados sem aviso)</text>
+<line x1="30" y1="237" x2="50" y2="237" stroke="#4a5868" stroke-width="2"/>
+<rect x="50" y="227" width="60" height="20" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="58" y="242" font-size="13" fill="#0b4f8f">/usr</text>
+<text x="180" y="242" font-size="12" fill="#17202a">programas e bibliotecas instalados</text>
+<line x1="30" y1="263" x2="50" y2="263" stroke="#4a5868" stroke-width="2"/>
+<rect x="50" y="253" width="60" height="20" rx="4" fill="#fdecd9" stroke="#b5562b"/>
+<text x="58" y="268" font-size="13" fill="#b5562b">/var</text>
+<text x="180" y="268" font-size="12" fill="#17202a">dados que mudam de tamanho: logs, filas</text>
+</svg>
+
+<h3>Caminhos absolutos e relativos</h3>
+<ul>
+<li><strong>Absoluto:</strong> começa com / e vale de qualquer lugar. Ex.: /home/ana/Documentos.</li>
+<li><strong>Relativo:</strong> não começa com / e parte da pasta atual. Ex.: Documentos/relatorio.txt.</li>
+<li><strong>.</strong> (ponto) é a pasta atual; <strong>..</strong> (dois pontos) é a pasta de cima (pai); <strong>~</strong> é a pasta pessoal do usuário.</li>
+<li>O Linux diferencia maiúsculas de minúsculas: Relatorio.txt e relatorio.txt são arquivos diferentes.</li>
+</ul>
+<div class="exemplo">
+<p>Ana está em /home/ana. Acompanhe a pasta atual (pwd) a cada comando:</p>
+<ol>
+<li><code>cd Documentos</code> (relativo): passa para /home/ana/Documentos.</li>
+<li><code>cd ..</code>: sobe para /home/ana.</li>
+<li><code>cd /etc</code> (absoluto): vai para /etc.</li>
+<li><code>cd -</code>: volta para a pasta anterior, /home/ana.</li>
+<li><code>cd</code> sozinho (ou <code>cd ~</code>): vai para a pasta pessoal, /home/ana.</li>
+</ol>
+</div>
+
+<h3>Terminal e comandos básicos</h3>
+<p>No terminal, o prompt costuma terminar em <strong>$</strong> para usuário comum e em <strong>#</strong> para o root. Forma geral: <code>comando -opções argumentos</code>.</p>
+<table>
+<thead><tr><th>Comando</th><th>O que faz</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>pwd</td><td>Mostra a pasta atual</td><td><code>pwd</code></td></tr>
+<tr><td>ls</td><td>Lista o conteúdo da pasta</td><td><code>ls -la</code></td></tr>
+<tr><td>cd</td><td>Muda de pasta</td><td><code>cd /var/log</code></td></tr>
+<tr><td>mkdir</td><td>Cria pasta</td><td><code>mkdir -p a/b/c</code></td></tr>
+<tr><td>rmdir</td><td>Remove pasta <strong>vazia</strong></td><td><code>rmdir antiga</code></td></tr>
+<tr><td>rm</td><td>Remove arquivos (pastas só com -r)</td><td><code>rm -r backup</code></td></tr>
+<tr><td>cp</td><td>Copia (pastas só com -r)</td><td><code>cp -r fotos copia</code></td></tr>
+<tr><td>mv</td><td>Move ou renomeia</td><td><code>mv a.txt b.txt</code></td></tr>
+<tr><td>touch</td><td>Cria arquivo vazio ou atualiza a data</td><td><code>touch nota.txt</code></td></tr>
+<tr><td>cat</td><td>Mostra o conteúdo todo de uma vez</td><td><code>cat nota.txt</code></td></tr>
+<tr><td>less</td><td>Mostra o conteúdo página a página (sai com q)</td><td><code>less /var/log/syslog</code></td></tr>
+<tr><td>grep</td><td>Procura texto dentro de arquivos</td><td><code>grep -i erro log.txt</code></td></tr>
+<tr><td>find</td><td>Procura arquivos pelo nome, tipo etc.</td><td><code>find /home -name "*.pdf"</code></td></tr>
+<tr><td>man</td><td>Abre o manual de um comando</td><td><code>man ls</code></td></tr>
+<tr><td>ps</td><td>Lista processos</td><td><code>ps aux</code></td></tr>
+<tr><td>kill</td><td>Envia sinal a um processo (padrão: TERM)</td><td><code>kill -9 1234</code></td></tr>
+<tr><td>df</td><td>Espaço livre e usado de cada sistema de arquivos</td><td><code>df -h</code></td></tr>
+<tr><td>du</td><td>Espaço ocupado por arquivos e pastas</td><td><code>du -sh fotos</code></td></tr>
+<tr><td>tar</td><td>Junta arquivos num pacote (com -z, compacta com gzip)</td><td><code>tar -czvf bkp.tar.gz docs</code></td></tr>
+</tbody>
+</table>
+<h4>Opções que valem decorar</h4>
+<ul>
+<li><strong>ls -a</strong> mostra ocultos (nomes que começam com ponto); <strong>ls -l</strong> lista longa, com permissões; <strong>-h</strong> tamanhos legíveis (1K, 234M, 2G).</li>
+<li><strong>rm -r</strong> apaga pasta e conteúdo; <strong>-f</strong> não pergunta; <strong>-i</strong> pergunta antes de cada remoção. No terminal não há Lixeira.</li>
+<li><strong>mkdir -p</strong> cria as pastas intermediárias que faltarem.</li>
+<li><strong>grep -i</strong> ignora maiúsculas; <strong>-r</strong> busca em subpastas; <strong>-v</strong> mostra as linhas que não casam; <strong>-n</strong> numera; <strong>-c</strong> conta.</li>
+<li><strong>find -name</strong> busca pelo nome; <strong>-iname</strong> ignora maiúsculas; <strong>-type d</strong> só pastas, <strong>-type f</strong> só arquivos comuns.</li>
+<li><strong>tar:</strong> <strong>-c</strong> cria, <strong>-x</strong> extrai, <strong>-t</strong> lista, <strong>-v</strong> mostra o andamento, <strong>-f</strong> indica o arquivo, <strong>-z</strong> usa gzip.</li>
+<li><strong>kill</strong> sem número envia TERM (pede para encerrar); <strong>kill -9</strong> envia KILL, que o processo não pode ignorar.</li>
+</ul>
+
+<h3>Permissões rwx</h3>
+<p>Cada arquivo tem um <strong>dono</strong> (u), um <strong>grupo</strong> (g) e os <strong>outros</strong> (o). Para cada um, há três permissões: <strong>r</strong> (ler), <strong>w</strong> (gravar) e <strong>x</strong> (executar; numa pasta, entrar nela). O comando <code>ls -l</code> mostra assim:</p>
+
+<svg viewBox="0 0 600 235" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quadro de permissões: a sequência -rwxr-x--- dividida em tipo (traço, arquivo comum), dono com rwx igual a 4 mais 2 mais 1, que dá 7, grupo com r-x igual a 4 mais 0 mais 1, que dá 5, e outros sem permissão, que dá 0; resultado chmod 750; legenda r vale 4, w vale 2, x vale 1 e traço vale 0</title>
+<text x="10" y="46" font-size="12" fill="#4a5868">ls -l mostra:</text>
+<rect x="100" y="20" width="40" height="40" fill="#ffffff" stroke="#4a5868"/>
+<text x="120" y="48" font-size="20" font-weight="bold" text-anchor="middle" fill="#4a5868">-</text>
+<rect x="140" y="20" width="120" height="40" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="160" y="48" font-size="20" font-weight="bold" text-anchor="middle" fill="#0b4f8f">r</text>
+<text x="200" y="48" font-size="20" font-weight="bold" text-anchor="middle" fill="#0b4f8f">w</text>
+<text x="240" y="48" font-size="20" font-weight="bold" text-anchor="middle" fill="#0b4f8f">x</text>
+<rect x="260" y="20" width="120" height="40" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="280" y="48" font-size="20" font-weight="bold" text-anchor="middle" fill="#2e7d32">r</text>
+<text x="320" y="48" font-size="20" font-weight="bold" text-anchor="middle" fill="#2e7d32">-</text>
+<text x="360" y="48" font-size="20" font-weight="bold" text-anchor="middle" fill="#2e7d32">x</text>
+<rect x="380" y="20" width="120" height="40" fill="#fdecd9" stroke="#b5562b"/>
+<text x="400" y="48" font-size="20" font-weight="bold" text-anchor="middle" fill="#b5562b">-</text>
+<text x="440" y="48" font-size="20" font-weight="bold" text-anchor="middle" fill="#b5562b">-</text>
+<text x="480" y="48" font-size="20" font-weight="bold" text-anchor="middle" fill="#b5562b">-</text>
+<text x="120" y="82" font-size="12" text-anchor="middle" fill="#4a5868">tipo</text>
+<text x="200" y="82" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b4f8f">dono (u)</text>
+<text x="320" y="82" font-size="13" font-weight="bold" text-anchor="middle" fill="#2e7d32">grupo (g)</text>
+<text x="440" y="82" font-size="13" font-weight="bold" text-anchor="middle" fill="#b5562b">outros (o)</text>
+<text x="200" y="110" font-size="13" text-anchor="middle" fill="#17202a">4 + 2 + 1</text>
+<text x="320" y="110" font-size="13" text-anchor="middle" fill="#17202a">4 + 0 + 1</text>
+<text x="440" y="110" font-size="13" text-anchor="middle" fill="#17202a">0 + 0 + 0</text>
+<text x="200" y="148" font-size="24" font-weight="bold" text-anchor="middle" fill="#0b4f8f">7</text>
+<text x="320" y="148" font-size="24" font-weight="bold" text-anchor="middle" fill="#2e7d32">5</text>
+<text x="440" y="148" font-size="24" font-weight="bold" text-anchor="middle" fill="#b5562b">0</text>
+<text x="100" y="185" font-size="13" text-anchor="middle" fill="#0b4f8f">r = 4 (ler)</text>
+<text x="220" y="185" font-size="13" text-anchor="middle" fill="#2e7d32">w = 2 (gravar)</text>
+<text x="360" y="185" font-size="13" text-anchor="middle" fill="#b5562b">x = 1 (executar)</text>
+<text x="510" y="185" font-size="13" text-anchor="middle" fill="#4a5868">- = 0 (sem permissão)</text>
+<text x="300" y="218" font-size="15" font-weight="bold" text-anchor="middle" fill="#6a3d9a">chmod 750 arquivo</text>
+</svg>
+
+<p>O primeiro caractere é o tipo: <strong>-</strong> arquivo comum, <strong>d</strong> diretório. Para achar o número, some os valores de cada trio.</p>
+<table>
+<thead><tr><th>Octal</th><th>Permissão</th><th>Uso comum</th></tr></thead>
+<tbody>
+<tr><td>755</td><td>rwxr-xr-x</td><td>Programas e pastas que todos podem abrir</td></tr>
+<tr><td>644</td><td>rw-r--r--</td><td>Arquivo que todos leem e só o dono altera</td></tr>
+<tr><td>700</td><td>rwx------</td><td>Só o dono faz tudo</td></tr>
+<tr><td>600</td><td>rw-------</td><td>Arquivo privado do dono</td></tr>
+<tr><td>777</td><td>rwxrwxrwx</td><td>Todos fazem tudo (inseguro)</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>Dois jeitos de dar permissões com chmod:</p>
+<ol>
+<li>Numérico: <code>chmod 754 script.sh</code> deixa rwxr-xr-- (7 = rwx, 5 = r-x, 4 = r--).</li>
+<li>Simbólico: letras u, g, o, a (todos) com + (dá), - (tira) ou = (define). Ex.: <code>chmod g+w nota.txt</code> dá gravação ao grupo; <code>chmod o-r nota.txt</code> tira a leitura dos outros.</li>
+<li><code>chmod -R</code> aplica em uma pasta e em tudo o que há dentro dela.</li>
+<li>Para trocar o dono e o grupo: <code>chown ana:ti relatorio.txt</code>.</li>
+</ol>
+</div>
+
+<h3>Usuário root e sudo</h3>
+<ul>
+<li><strong>root</strong> é o superusuário (administrador), de número de usuário 0. Sua pasta pessoal é /root, e não /home/root.</li>
+<li><strong>sudo</strong> permite que um usuário autorizado rode um comando como root (ou como outro usuário), conforme a política de segurança configurada.</li>
+<li>Ex.: <code>sudo apt update</code>. A política de segurança pode exigir que o usuário se autentique com senha antes.</li>
+</ul>
+
+<h3>Gerenciador de pacotes apt</h3>
+<p>Em Debian e Ubuntu, programas são instalados como <strong>pacotes</strong>, baixados dos repositórios da distribuição.</p>
+<table>
+<thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td><code>sudo apt update</code></td><td>Baixa a lista atualizada de pacotes (não instala nada)</td></tr>
+<tr><td><code>sudo apt upgrade</code></td><td>Instala as atualizações dos pacotes já instalados</td></tr>
+<tr><td><code>sudo apt install gimp</code></td><td>Instala um pacote</td></tr>
+<tr><td><code>sudo apt remove gimp</code></td><td>Remove o pacote</td></tr>
+<tr><td><code>sudo apt purge gimp</code></td><td>Remove o pacote e também os arquivos de configuração</td></tr>
+<tr><td><code>sudo apt autoremove</code></td><td>Remove dependências que não são mais necessárias</td></tr>
+<tr><td><code>apt search editor</code></td><td>Procura pacotes pelo termo</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li><strong>rmdir</strong> só apaga pasta vazia; para pasta com conteúdo, <strong>rm -r</strong>.</li>
+<li><strong>apt update</strong> só atualiza a lista; quem instala as novas versões é <strong>apt upgrade</strong>.</li>
+<li>/root é a pasta do root; / é a raiz do sistema. Não confunda.</li>
+<li>No modo numérico, cada dígito é um trio: dono, grupo, outros, nessa ordem.</li>
+<li><strong>df</strong> fala do sistema de arquivos inteiro (a partição); <strong>du</strong> fala de arquivos e pastas.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Kernel é o núcleo; distribuição é kernel + programas + gerenciador de pacotes.</li>
+<li>Tudo começa em /; /etc configuração, /home usuários, /var logs, /tmp temporários, /dev dispositivos.</li>
+<li>Caminho absoluto começa com /; relativo parte da pasta atual; .. sobe um nível.</li>
+<li>pwd, ls, cd, mkdir, rmdir, rm, cp, mv, cat, less, touch, grep, find, man, ps, kill, df, du, tar.</li>
+<li>r = 4, w = 2, x = 1; 755 = rwxr-xr-x; chmod muda permissões, chown muda o dono.</li>
+<li>root tem UID 0; sudo executa como root; apt update, upgrade, install, remove, purge.</li>
+</ul>
+</div>
