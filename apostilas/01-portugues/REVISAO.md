@@ -121,3 +121,14 @@ atribuições, não regras invertidas). Os itens 16 e 17 abaixo são atualizaç�
   só as 11 com diferença grande. As restantes ficam de 1,2 a 1,4 vezes maiores.
 - Redundância (não é erro): P004, P071 e P078 testam a mesma oposição restritiva × explicativa; P025 e
   P076 testam a mesma elipse; podem sair juntas no simulado.
+
+## Acréscimos de 15/12/2026 (edital PGE-RS 2021), sem revisão independente ainda
+
+- Capítulos novos 05 (fonologia e divisão silábica) e 06 (estrutura e formação de palavras); os antigos
+  05–15 viraram 07–17 (arquivos renomeados e `capitulo` das questões remapeado).
+- Seções novas: pressupostos e subentendidos, expressões quantificadas e estrutura do texto (01),
+  hiponímia (04), flexão nominal, locuções e interjeições (09), aspecto e valores dos tempos (10),
+  ordem e transformações de frases (11). Fontes em `FONTES.md`, marcadas "acréscimo de 15/12/2026".
+- Todo capítulo tem ao menos um esquema colorido (regra do dono: apostilas visuais).
+- 33 questões novas (P124–P156). Ainda falta uma revisão independente desses acréscimos, como a de
+  antes; o gerador passou (capítulos, banco e mínimo de 8 por capítulo).

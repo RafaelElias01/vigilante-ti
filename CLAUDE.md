@@ -17,10 +17,12 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
 - `npm run visual`: portão visual (obrigatório ao mexer em `src/pagina.mjs`; olhar os prints em `saida/prints/`).
 
 ## Apostilas (`apostilas/`, na página pública)
+- Regra do dono (2026-12-15), não afrouxar: "Todas as apostilas têm que ser visuais para mim". Todo capítulo tem ao menos um esquema colorido (SVG em linha, com `<title>`, cores fortes com texto branco ou fundo claro com borda), e todo conteúdo novo vem com esquema. Também: apostila não pode ficar incompleta frente ao edital (enquanto o novo não sai, vale o PGE-RS 2021, Fundatec). Estilo didático de cursinho, sem copiar texto, questão ou imagem de cursinho.
 - Conteúdo em `apostilas/NN-materia/` (capítulos HTML, `questoes.json`, `FONTES.md`, `REVISAO.md`); genérico, escrito e revisado por Opus; toda apostila numerada.
 - `node apostilas/gerar.mjs --publicar` atualiza `apostilas/publicado/` (o que vai ao ar); sem isso `npm test` falha.
 - `node --test apostilas/test/*.test.mjs`: numeração, sumário, banco e simulado no celular (precisa de `pdftotext`).
 - Sem Chromium na máquina: numa branch `apostila/...`, o workflow `apostilas.yml` gera, testa e grava `apostilas/publicado/` na própria branch.
+- Apostila 01 (Português): 17 capítulos desde 15/12/2026 (05 fonologia e 06 formação de palavras entraram; os antigos 05–15 viraram 07–17).
 - Apostila 02 (Raciocínio Lógico): sem fonte externa; contas conferidas em Python (ver `02-raciocinio-logico/FONTES.md`).
 - Apostila 04 (Informática Básica): atalhos do Word são os da versão em português (Ctrl + N negrito, Ctrl + G à direita); a página de atalhos da Microsoft em pt-BR mistura teclas do inglês. Fórmulas conferidas no LibreOffice Calc headless (ver `04-informatica-basica/FONTES.md`).
 - Senha única: PDFs e simulados vão ao ar cifrados (`modelo/cofre.mjs`: AES-256-GCM por arquivo, chave embrulhada em RSA-OAEP; a privada em `chave.json` fica protegida pela senha com PBKDF2 de 600 mil voltas). O Actions cifra só com a chave pública, sem secret. A senha não fica no repositório; trocar com `apostilas/senha.mjs`. Apostila nova: só entrar em `APOSTILAS` no `gerar.mjs` (e no laço do teste de equilíbrio).
