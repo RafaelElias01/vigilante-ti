@@ -258,3 +258,8 @@ controles com palavras próprias. Nada a retirar.
 - Os demais itens de "Não confirmado" dos escritores (fatores "onde está/como se comporta", TOTP sem internet,
   VLAN e roteamento, ordem de custo dos sites, PDCA × cláusulas, nome "Apoio (suporte)" da ABNT) já estão no
   texto como raciocínio, prática ou leitura didática, sem virar regra; mantidos.
+
+## Capítulos 13 a 15 (edital PGE-RS 2021, itens 4.1 e 4.3) — 15/12/2026
+
+- Escritos para cobrir ISO/IEC 27011, fatores críticos de sucesso, seleção de controles e plano de contingência (4.1), e furto de identidade, antecipação de recursos, golpes de comércio eletrônico, boato, exploração de vulnerabilidades, códigos móveis, plug-ins, links patrocinados, P2P, compartilhamento de recursos e quadro de mecanismos de segurança (4.3). 27 questões novas (S121 a S147).
+- PENDENTE: ainda sem revisão cega independente. Atenção aos itens marcados como Doutrina no FONTES.md (lista de fatores críticos tirada de fonte secundária, sete etapas do NIST SP 800-34, P2P).
