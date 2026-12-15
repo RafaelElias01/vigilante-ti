@@ -252,3 +252,13 @@ Gabarito trocado: **0**. Nenhuma alternativa foi reembaralhada; ids e número de
   diz só que "o município aplica", sem dizer qual autoridade.
 - Dificuldade (fácil/médio/difícil): o banco não tem campo de dificuldade, então não há como conferir a
   distribuição.
+
+---
+
+## Capítulos 13 a 22 (edital PGE-RS 2021), 15/12/2026
+
+Escritos para cobrir o edital anterior da PGE-RS (Fundatec, 2021): Direito Constitucional (13 a 16),
+Constituição do RS (17), legislação da PGE (18), LC 10.098 (19), Lei 8.987 (20), Lei RS 15.612 (21) e
+equidade de gênero e igualdade racial (22). Questões D121 a D208, com a posição da certa sorteada.
+Cada regra aponta para trecho em FONTES.md. **Ainda sem revisão independente às cegas**: fazer antes
+de publicar, como nos capítulos 01 a 12.

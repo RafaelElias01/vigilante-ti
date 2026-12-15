@@ -16,7 +16,7 @@ const RAIZ = path.dirname(fileURLToPath(import.meta.url));
 export const APOSTILAS = [
   { numero: 1, pasta: '01-portugues', titulo: 'Língua Portuguesa' },
   { numero: 2, pasta: '02-raciocinio-logico', titulo: 'Raciocínio Lógico' },
-  { numero: 3, pasta: '03-direito-administrativo', titulo: 'Direito Administrativo' },
+  { numero: 3, pasta: '03-direito-administrativo', titulo: 'Direito Constitucional, Administrativo e Legislação do RS' },
   { numero: 4, pasta: '04-informatica-basica', titulo: 'Informática Básica' },
   { numero: 5, pasta: '05-seguranca-da-informacao', titulo: 'Segurança da Informação' },
   { numero: 6, pasta: '06-banco-de-dados', titulo: 'Banco de Dados' },
