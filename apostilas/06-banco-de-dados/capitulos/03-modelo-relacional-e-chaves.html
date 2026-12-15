@@ -1,0 +1,188 @@
+<h2>Modelo relacional e chaves</h2>
+
+<p>O modelo relacional foi proposto por <strong>Edgar F. Codd</strong>, da IBM, em <strong>1970</strong> ("A Relational Model of Data for Large Shared Data Banks"). Tudo vira <strong>relação</strong> (tabela). É o modelo do <strong>projeto lógico</strong>.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 3, modelo relacional e chaves. No centro: Modelo relacional Codd, 1970. Seis ramos coloridos saem do centro. Vocabulário: relação, tupla, atributo, domínio, grau e cardinalidade. Propriedades: valores atômicos, sem tuplas repetidas, ordem não importa. Chaves: superchave, candidata, primária, alternativa, estrangeira, substituta. Integridade: de domínio, de entidade (PK), referencial (FK). Do MER às tabelas: entidade vira tabela, 1:N: FK no lado N, N:M: tabela associativa. NULL e Codd: NULL: valor ausente, 12 regras de Codd.</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="161" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Modelo relacional</text><text x="310" y="180" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Codd, 1970</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Vocabulário</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">relação, tupla, atributo</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">domínio</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">grau e cardinalidade</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Propriedades</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">valores atômicos</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">sem tuplas repetidas</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">ordem não importa</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Chaves</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">superchave, candidata</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">primária, alternativa</text><text x="105" y="201" font-size="12" fill="#17202a" text-anchor="middle">estrangeira, substituta</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Integridade</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">de domínio</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">de entidade (PK)</text><text x="515" y="201" font-size="12" fill="#17202a" text-anchor="middle">referencial (FK)</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Do MER às tabelas</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">entidade vira tabela</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">1:N: FK no lado N</text><text x="105" y="314" font-size="12" fill="#17202a" text-anchor="middle">N:M: tabela associativa</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">NULL e Codd</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">NULL: valor ausente</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">12 regras de Codd</text>
+</svg>
+
+
+<h3>Vocabulário: relação, tupla, atributo e domínio</h3>
+<table>
+<thead><tr><th>Termo formal</th><th>Nome na prática</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Relação</td><td>tabela</td><td>SERVIDOR</td></tr>
+<tr><td>Tupla</td><td>linha (registro)</td><td>(101, 'Ana Souza', ...)</td></tr>
+<tr><td>Atributo</td><td>coluna (campo)</td><td>nome</td></tr>
+<tr><td>Domínio</td><td>conjunto de valores permitidos</td><td>cod_sec: inteiros de 1 a 3</td></tr>
+<tr><td>Grau</td><td>número de atributos</td><td>SERVIDOR tem grau 4</td></tr>
+<tr><td>Cardinalidade</td><td>número de tuplas</td><td>SERVIDOR tem cardinalidade 3</td></tr>
+<tr><td>Esquema da relação</td><td>nome + atributos</td><td>SERVIDOR(matricula, nome, cpf, cod_sec)</td></tr>
+<tr><td>Instância da relação</td><td>conteúdo atual</td><td>as 3 linhas de hoje</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Duas relações. SERVIDOR tem as colunas matricula (chave primária, azul), nome, cpf e cod_sec (chave estrangeira, laranja), com as linhas 101 Ana Souza 111.222.333-44 2; 102 Bruno Lima 222.333.444-55 2; 103 Carla Dias 333.444.555-66 NULL. SECRETARIA tem cod_sec (chave primária) e sigla: 1 SMED, 2 SMS, 3 SMF. Uma seta vai de cod_sec de SERVIDOR para cod_sec de SECRETARIA. Grau de SERVIDOR 4, cardinalidade 3. NULL na FK é aceito; o valor 9 seria recusado.</title>
+<defs><marker id="s3a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b5562b"/></marker></defs>
+<rect x="20" y="50" width="95" height="30" fill="#0b4f8f"/><rect x="115" y="50" width="110" height="30" fill="#4a5868"/>
+<rect x="225" y="50" width="120" height="30" fill="#4a5868"/><rect x="345" y="50" width="80" height="30" fill="#b5562b"/>
+<g font-size="13" fill="#ffffff" text-anchor="middle"><text x="67" y="70">matricula</text><text x="170" y="70">nome</text><text x="285" y="70">cpf</text><text x="385" y="70">cod_sec</text></g>
+<rect x="20" y="80" width="405" height="90" fill="#ffffff" stroke="#4a5868"/>
+<rect x="20" y="80" width="95" height="90" fill="#e3eef9" stroke="#4a5868"/><rect x="345" y="80" width="80" height="90" fill="#fdecd9" stroke="#4a5868"/>
+<g stroke="#4a5868"><line x1="20" y1="110" x2="425" y2="110"/><line x1="20" y1="140" x2="425" y2="140"/><line x1="115" y1="80" x2="115" y2="170"/><line x1="225" y1="80" x2="225" y2="170"/></g>
+<g font-size="12" fill="#17202a" text-anchor="middle">
+<text x="67" y="100">101</text><text x="170" y="100">Ana Souza</text><text x="285" y="100">111.222.333-44</text><text x="385" y="100">2</text>
+<text x="67" y="130">102</text><text x="170" y="130">Bruno Lima</text><text x="285" y="130">222.333.444-55</text><text x="385" y="130">2</text>
+<text x="67" y="160">103</text><text x="170" y="160">Carla Dias</text><text x="285" y="160">333.444.555-66</text></g>
+<text x="385" y="160" font-size="12" fill="#b3261e" text-anchor="middle">NULL</text>
+<rect x="455" y="50" width="70" height="30" fill="#0b4f8f"/><rect x="525" y="50" width="90" height="30" fill="#4a5868"/>
+<text x="490" y="70" font-size="13" fill="#ffffff" text-anchor="middle">cod_sec</text><text x="570" y="70" font-size="13" fill="#ffffff" text-anchor="middle">sigla</text>
+<rect x="455" y="80" width="160" height="90" fill="#ffffff" stroke="#4a5868"/><rect x="455" y="80" width="70" height="90" fill="#e3eef9" stroke="#4a5868"/>
+<g stroke="#4a5868"><line x1="455" y1="110" x2="615" y2="110"/><line x1="455" y1="140" x2="615" y2="140"/></g>
+<g font-size="12" fill="#17202a" text-anchor="middle"><text x="490" y="100">1</text><text x="570" y="100">SMED</text>
+<text x="490" y="130">2</text><text x="570" y="130">SMS</text><text x="490" y="160">3</text><text x="570" y="160">SMF</text></g>
+<path d="M385,48 C385,14 490,14 490,44" fill="none" stroke="#b5562b" stroke-width="2" marker-end="url(#s3a)"/>
+<text x="437" y="14" font-size="12" fill="#b5562b" text-anchor="middle">FK aponta para a PK</text>
+<text x="222" y="192" font-size="14" fill="#17202a" text-anchor="middle" font-weight="bold">SERVIDOR</text>
+<text x="535" y="192" font-size="14" fill="#17202a" text-anchor="middle" font-weight="bold">SECRETARIA</text>
+<rect x="20" y="210" width="14" height="14" fill="#0b4f8f"/><text x="42" y="222" font-size="12" fill="#17202a">chave primária (PK)</text>
+<rect x="200" y="210" width="14" height="14" fill="#b5562b"/><text x="222" y="222" font-size="12" fill="#17202a">chave estrangeira (FK)</text>
+<text x="20" y="250" font-size="13" fill="#17202a">Grau de SERVIDOR = 4 (colunas). Cardinalidade = 3 (linhas).</text>
+<text x="20" y="274" font-size="13" fill="#b3261e">NULL na FK é aceito: Carla ainda não tem lotação.</text>
+<text x="20" y="294" font-size="13" fill="#17202a">Valor 9 em cod_sec seria recusado: não existe em SECRETARIA.</text>
+</svg>
+
+<h3>Propriedades de uma relação</h3>
+<ul>
+<li><strong>Não há tuplas repetidas</strong>: relação é um conjunto.</li>
+<li><strong>A ordem das tuplas não importa</strong>.</li>
+<li><strong>A ordem dos atributos não importa</strong> quando cada coluna é chamada pelo nome. No artigo de 1970, Codd dizia que, na representação em tabela, a ordem das colunas era significativa; o material de prova segue a visão com nomes.</li>
+<li><strong>Valores atômicos</strong>: cada célula guarda um valor só, indivisível. Nada de "telefones: 3222-1111, 9999-0000" na mesma célula (isso será a 1FN no capítulo 5).</li>
+</ul>
+
+<h4>O valor NULL</h4>
+<ul>
+<li><strong>NULL</strong> é ausência de valor: o dado é desconhecido ou não se aplica. Não é zero nem texto vazio.</li>
+<li>Dois NULL não são considerados iguais. Por isso, uma coluna <code>UNIQUE</code> aceita várias linhas com NULL (no PostgreSQL, isso muda com <code>NULLS NOT DISTINCT</code>).</li>
+</ul>
+
+<h3>Chaves</h3>
+<ul>
+<li><strong>Superchave</strong>: conjunto de atributos que nunca se repete entre duas tuplas. Pode ter atributos "a mais". {matricula, nome} é superchave.</li>
+<li><strong>Chave candidata</strong>: superchave <strong>mínima</strong>. Se tirar qualquer atributo, deixa de identificar. {matricula} e {cpf} são candidatas.</li>
+<li><strong>Chave primária (PK)</strong>: a candidata escolhida para identificar a tupla. Uma só por tabela. Não aceita repetição nem NULL.</li>
+<li><strong>Chave alternativa</strong>: candidata que não foi escolhida. Costuma virar <code>UNIQUE</code>. Atenção: há autores que chamam só estas de "candidatas".</li>
+<li><strong>Chave estrangeira (FK)</strong>: atributo que aponta para a chave primária (ou única) de outra tabela, ou da mesma. Pode repetir e pode ser NULL, a não ser que haja <code>NOT NULL</code>.</li>
+<li><strong>Chave composta</strong>: formada por mais de um atributo, como (matricula, cod_curso).</li>
+<li><strong>Chave substituta</strong> (<em>surrogate</em>): número criado só para identificar, sem significado no negócio (um <code>id</code> sequencial). Contrário da <strong>chave natural</strong>, que vem dos dados (como o cpf).</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Conjuntos aninhados de chaves da relação SERVIDOR. O conjunto maior, em verde, são as superchaves: inclui {matricula, nome} e {cpf, cod_sec}, que não são mínimas. Dentro dele, em azul claro, as chaves candidatas, que são as superchaves mínimas: {matricula} e {cpf}. Dentro das candidatas, a chave primária escolhida, {matricula}, em azul escuro, e a chave alternativa, {cpf}, em laranja.</title>
+<rect x="10" y="10" width="600" height="230" rx="14" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="25" y="34" font-size="14" fill="#2e7d32" font-weight="bold">SUPERCHAVES (não se repetem)</text>
+<rect x="25" y="50" width="380" height="175" rx="12" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="40" y="74" font-size="14" fill="#0b4f8f" font-weight="bold">CANDIDATAS (superchaves mínimas)</text>
+<rect x="40" y="95" width="165" height="110" rx="8" fill="#0b4f8f"/>
+<text x="122" y="128" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">PRIMÁRIA</text>
+<text x="122" y="152" font-size="13" fill="#ffffff" text-anchor="middle">{matricula}</text>
+<text x="122" y="176" font-size="12" fill="#ffffff" text-anchor="middle">a escolhida</text>
+<rect x="222" y="95" width="165" height="110" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="304" y="128" font-size="14" fill="#b5562b" text-anchor="middle" font-weight="bold">ALTERNATIVA</text>
+<text x="304" y="152" font-size="13" fill="#17202a" text-anchor="middle">{cpf}</text>
+<text x="304" y="176" font-size="12" fill="#17202a" text-anchor="middle">vira UNIQUE</text>
+<text x="420" y="100" font-size="13" fill="#17202a">não mínimas:</text>
+<text x="420" y="126" font-size="13" fill="#17202a">{matricula, nome}</text>
+<text x="420" y="150" font-size="13" fill="#17202a">{cpf, cod_sec}</text>
+<text x="420" y="186" font-size="12" fill="#4a5868">tirando um atributo,</text>
+<text x="420" y="204" font-size="12" fill="#4a5868">ainda identificam</text>
+</svg>
+
+<h3>Restrições de integridade</h3>
+<ul>
+<li><strong>Integridade de domínio</strong>: o valor precisa estar no domínio do atributo (tipo, faixa, lista). No SQL: tipo da coluna, <code>CHECK</code>, <code>NOT NULL</code>.</li>
+<li><strong>Integridade de entidade</strong> (o edital da PGE-RS chama de <strong>integridade de identidade</strong>): a chave primária não pode ser NULL (e não se repete).</li>
+<li><strong>Integridade referencial</strong>: o valor da FK precisa existir como chave na tabela referenciada, ou ser NULL.</li>
+</ul>
+<pre><code>CREATE TABLE secretaria (
+  cod_sec INTEGER PRIMARY KEY,
+  sigla   VARCHAR(10) NOT NULL UNIQUE
+);
+CREATE TABLE servidor (
+  matricula INTEGER PRIMARY KEY,
+  nome      VARCHAR(60) NOT NULL,
+  cpf       CHAR(14) NOT NULL UNIQUE,
+  salario   NUMERIC(10,2) CHECK (salario &gt; 0),
+  cod_sec   INTEGER REFERENCES secretaria (cod_sec)
+);
+-- recusado: a secretaria 9 não existe
+INSERT INTO servidor
+  VALUES (104, 'Davi', '444.555.666-77', 3000, 9);
+-- aceito: FK nula
+INSERT INTO servidor
+  VALUES (105, 'Eva', '555.666.777-88', 3000, NULL);</code></pre>
+<p>Ao apagar uma secretaria que tem servidores, a FK decide: <code>RESTRICT</code> (ou <code>NO ACTION</code>, o padrão) recusa; <code>CASCADE</code> apaga os servidores junto; <code>SET NULL</code> deixa a FK nula.</p>
+
+<h3>Do MER para o relacional (mapeamento)</h3>
+<svg viewBox="0 0 620 290" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Regras de mapeamento do modelo ER para tabelas, uma por linha. Entidade forte vira tabela, e o atributo-chave vira chave primária. Relacionamento 1:N: a chave do lado 1 vai como chave estrangeira para a tabela do lado N (SERVIDOR recebe cod_sec). Relacionamento N:M: cria-se uma tabela associativa com as duas chaves estrangeiras, formando a chave primária composta (INSCRICAO com matricula e cod_curso). Atributo multivalorado: nova tabela com a chave da entidade mais o valor (TELEFONE com matricula e numero). Entidade fraca: tabela cuja chave primária é a chave da dona mais a chave parcial (DEPENDENTE com matricula e nome_dep).</title>
+<defs><marker id="s3b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<g fill="#2e7d32"><rect x="10" y="10" width="200" height="44" rx="6"/><rect x="10" y="66" width="200" height="44" rx="6"/><rect x="10" y="122" width="200" height="44" rx="6"/><rect x="10" y="178" width="200" height="44" rx="6"/><rect x="10" y="234" width="200" height="44" rx="6"/></g>
+<g font-size="13" fill="#ffffff" text-anchor="middle"><text x="110" y="37">entidade forte</text><text x="110" y="93">relacionamento 1:N</text><text x="110" y="149">relacionamento N:M</text><text x="110" y="205">atributo multivalorado</text><text x="110" y="261">entidade fraca</text></g>
+<g stroke="#4a5868" stroke-width="2"><line x1="212" y1="32" x2="236" y2="32" marker-end="url(#s3b)"/><line x1="212" y1="88" x2="236" y2="88" marker-end="url(#s3b)"/><line x1="212" y1="144" x2="236" y2="144" marker-end="url(#s3b)"/><line x1="212" y1="200" x2="236" y2="200" marker-end="url(#s3b)"/><line x1="212" y1="256" x2="236" y2="256" marker-end="url(#s3b)"/></g>
+<g fill="#e3eef9" stroke="#0b4f8f"><rect x="240" y="10" width="370" height="44" rx="6"/><rect x="240" y="66" width="370" height="44" rx="6"/><rect x="240" y="122" width="370" height="44" rx="6"/><rect x="240" y="178" width="370" height="44" rx="6"/><rect x="240" y="234" width="370" height="44" rx="6"/></g>
+<g font-size="12" fill="#17202a">
+<text x="252" y="28">tabela própria; atributo-chave vira PK</text><text x="252" y="45">SECRETARIA(cod_sec, sigla)</text>
+<text x="252" y="84">PK do lado 1 vira FK no lado N</text><text x="252" y="101">SERVIDOR(matricula, ..., cod_sec FK)</text>
+<text x="252" y="140">tabela associativa; PK composta pelas 2 FKs</text><text x="252" y="157">INSCRICAO(matricula FK, cod_curso FK)</text>
+<text x="252" y="196">nova tabela: PK da entidade + o valor</text><text x="252" y="213">TELEFONE(matricula FK, numero)</text>
+<text x="252" y="252">PK = PK da dona + chave parcial</text><text x="252" y="269">DEPENDENTE(matricula FK, nome_dep, ...)</text></g>
+</svg>
+<ul>
+<li><strong>1:1</strong>: FK com <code>UNIQUE</code> em um dos lados, de preferência no lado de participação total (assim a FK não fica NULL). Quando os dois lados são obrigatórios, também se aceita fundir as duas em uma tabela só.</li>
+<li><strong>Atributo de relacionamento</strong> vai junto com a FK (no 1:N) ou para a tabela associativa (no N:M). As <code>horas</code> de SERVIDOR <em>participa</em> PROJETO ficam na associativa.</li>
+<li><strong>Ternário</strong>: não há regra única; em geral vira tabela própria com as três FKs.</li>
+</ul>
+<pre><code>CREATE TABLE inscricao (
+  matricula INTEGER REFERENCES servidor (matricula),
+  cod_curso INTEGER REFERENCES curso (cod_curso),
+  PRIMARY KEY (matricula, cod_curso)
+);</code></pre>
+
+<h3>As 12 regras de Codd (só de passagem)</h3>
+<p>Em 1985, Codd publicou na revista Computerworld uma lista de regras para dizer se um SGBD é de fato relacional. Algumas fontes contam 13 (de 0 a 12). As que mais caem: regra 1, <strong>da informação</strong> (tudo é guardado como valor em tabela); regra 2, <strong>acesso garantido</strong> (tabela + chave primária + coluna chegam a qualquer valor); regra 3, <strong>tratamento sistemático de nulos</strong>; regra 4, <strong>catálogo on-line</strong> relacional; regras 8 e 9, <strong>independência física e lógica</strong>.</p>
+
+<div class="atencao">
+<ul>
+<li>Grau = número de colunas; cardinalidade = número de linhas.</li>
+<li>Toda chave candidata é superchave; nem toda superchave é candidata.</li>
+<li>PK não aceita NULL; FK aceita NULL, a não ser que tenha NOT NULL.</li>
+<li>FK pode se repetir: vários servidores com cod_sec 2.</li>
+<li>No 1:N, a FK vai para o lado N, nunca para o lado 1.</li>
+<li>N:M gera tabela nova; multivalorado também.</li>
+<li>FK pode apontar para a própria tabela (autorrelacionamento: chefe de um servidor).</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Codd, 1970: relação = tabela, tupla = linha, atributo = coluna, domínio = valores permitidos.</li>
+<li>Relação não tem tuplas repetidas, a ordem não importa e os valores são atômicos.</li>
+<li>NULL é ausência de valor, não zero.</li>
+<li>Superchave identifica; candidata é a superchave mínima; primária é a candidata escolhida.</li>
+<li>Alternativa é a candidata não escolhida; substituta é um id sem significado.</li>
+<li>Integridade de domínio, de entidade (PK não nula) e referencial (FK existe ou é NULL).</li>
+<li>1:N: FK no lado N. N:M: tabela associativa com PK composta.</li>
+<li>Multivalorado: tabela nova. Entidade fraca: PK da dona + chave parcial.</li>
+</ul>
+</div>

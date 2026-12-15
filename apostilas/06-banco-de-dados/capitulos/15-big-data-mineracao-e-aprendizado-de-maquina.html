@@ -1,0 +1,312 @@
+<h2>Big data, mineração de dados e aprendizado de máquina</h2>
+
+<p>Este capítulo fecha o item de análise de dados: como guardar e processar dados enormes (<strong>Big Data</strong>), como achar padrões neles (<strong>mineração de dados</strong>) e como o computador aprende com exemplos (<strong>aprendizado de máquina</strong>).</p>
+
+<svg viewBox="0 0 620 340" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo. No centro: dados viram conhecimento. Seis ramos. Big Data: 5 Vs, estruturado e não estruturado, Hadoop. KDD: 5 etapas, a mineração é só uma delas, CRISP-DM. Tarefas: classificação, regressão, agrupamento, associação, anomalias. Tipos de aprendizado: supervisionado, não supervisionado, semissupervisionado, por reforço. Algoritmos: árvore, k-NN, SVM, Naive Bayes; k-means agrupa sem rótulo. Variáveis e avaliação: nominal e ordinal, discreta e contínua, treino e teste, matriz de confusão.</title>
+<line x1="310" y1="170" x2="215" y2="57" stroke="#4a5868" stroke-width="2"/>
+<line x1="310" y1="170" x2="215" y2="167" stroke="#4a5868" stroke-width="2"/>
+<line x1="310" y1="170" x2="215" y2="277" stroke="#4a5868" stroke-width="2"/>
+<line x1="310" y1="170" x2="405" y2="57" stroke="#4a5868" stroke-width="2"/>
+<line x1="310" y1="170" x2="405" y2="167" stroke="#4a5868" stroke-width="2"/>
+<line x1="310" y1="170" x2="405" y2="277" stroke="#4a5868" stroke-width="2"/>
+<ellipse cx="310" cy="170" rx="85" ry="45" fill="#17202a"/>
+<text x="310" y="166" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">Dados viram</text>
+<text x="310" y="184" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">conhecimento</text>
+<rect x="10" y="10" width="205" height="95" rx="10" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="22" y="35" font-size="14" fill="#0b4f8f" font-weight="bold">Big Data</text>
+<text x="22" y="57" font-size="12" fill="#17202a">5 Vs: volume, velocidade,</text>
+<text x="22" y="75" font-size="12" fill="#17202a">variedade, veracidade, valor</text>
+<text x="22" y="93" font-size="12" fill="#17202a">Hadoop: HDFS + MapReduce</text>
+<rect x="10" y="120" width="205" height="95" rx="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="22" y="145" font-size="14" fill="#b5562b" font-weight="bold">Tarefas de mineração</text>
+<text x="22" y="167" font-size="12" fill="#17202a">classificação, regressão,</text>
+<text x="22" y="185" font-size="12" fill="#17202a">agrupamento, associação,</text>
+<text x="22" y="203" font-size="12" fill="#17202a">detecção de anomalias</text>
+<rect x="10" y="230" width="205" height="95" rx="10" fill="#ffffff" stroke="#4a5868" stroke-width="2"/>
+<text x="22" y="255" font-size="14" fill="#4a5868" font-weight="bold">Algoritmos</text>
+<text x="22" y="277" font-size="12" fill="#17202a">árvore, k-NN, SVM, Bayes,</text>
+<text x="22" y="295" font-size="12" fill="#17202a">regressões, redes neurais</text>
+<text x="22" y="313" font-size="12" fill="#17202a">k-means agrupa sem rótulo</text>
+<rect x="405" y="10" width="205" height="95" rx="10" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="417" y="35" font-size="14" fill="#2e7d32" font-weight="bold">Processo KDD</text>
+<text x="417" y="57" font-size="12" fill="#17202a">5 etapas; a mineração</text>
+<text x="417" y="75" font-size="12" fill="#17202a">é só uma delas</text>
+<text x="417" y="93" font-size="12" fill="#17202a">CRISP-DM: 6 fases</text>
+<rect x="405" y="120" width="205" height="95" rx="10" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/>
+<text x="417" y="145" font-size="14" fill="#6a3d9a" font-weight="bold">Tipos de aprendizado</text>
+<text x="417" y="167" font-size="12" fill="#17202a">supervisionado,</text>
+<text x="417" y="185" font-size="12" fill="#17202a">não supervisionado,</text>
+<text x="417" y="203" font-size="12" fill="#17202a">semissupervisionado, reforço</text>
+<rect x="405" y="230" width="205" height="95" rx="10" fill="#ffffff" stroke="#b3261e" stroke-width="2"/>
+<text x="417" y="255" font-size="14" fill="#b3261e" font-weight="bold">Variáveis e avaliação</text>
+<text x="417" y="277" font-size="12" fill="#17202a">nominal × ordinal,</text>
+<text x="417" y="295" font-size="12" fill="#17202a">discreta × contínua,</text>
+<text x="417" y="313" font-size="12" fill="#17202a">treino × teste, matriz</text>
+</svg>
+
+<p>Ligação: OLTP, OLAP e data warehouse estão no capítulo de NoSQL e data warehouse. Aqui o foco é o que vem depois de guardar: analisar e aprender.</p>
+
+<h3>Big Data</h3>
+<p>O NIST define Big Data como conjuntos de dados extensos que exigem uma <strong>arquitetura escalável</strong> para guardar, manipular e analisar. Um servidor só não dá conta.</p>
+<table>
+<thead><tr><th>V</th><th>Pergunta</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>Volume</strong></td><td>quanto dado?</td><td>bilhões de notas fiscais eletrônicas</td></tr>
+<tr><td><strong>Velocidade</strong></td><td>com que rapidez chega?</td><td>sensores de trânsito a cada segundo</td></tr>
+<tr><td><strong>Variedade</strong></td><td>quantos tipos e fontes?</td><td>tabelas, JSON, fotos, áudio</td></tr>
+<tr><td><strong>Veracidade</strong></td><td>dá para confiar?</td><td>registros duplicados ou errados</td></tr>
+<tr><td><strong>Valor</strong></td><td>serve para quê?</td><td>decisão melhor, economia</td></tr>
+</tbody>
+</table>
+<p>Veracidade e valor completam os "5 Vs" mais cobrados em prova.</p>
+
+<h4>Estruturado × semiestruturado × não estruturado</h4>
+<table>
+<thead><tr><th>Tipo</th><th>Como é</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Estruturado</td><td>modelo definido antes, colunas fixas</td><td>tabela de empenhos no SGBD</td></tr>
+<tr><td>Semiestruturado</td><td>tem marcações de campo, mas sem esquema rígido</td><td>JSON, XML</td></tr>
+<tr><td>Não estruturado</td><td>sem modelo de dados predefinido</td><td>texto livre, imagem, áudio, vídeo</td></tr>
+</tbody>
+</table>
+
+<h4>Hadoop em linhas gerais</h4>
+<ul>
+<li><strong>HDFS</strong> (sistema de arquivos distribuído): arquitetura mestre/escravo. O <strong>NameNode</strong> guarda os metadados; os <strong>DataNodes</strong> guardam os blocos.</li>
+<li>Cada arquivo vira <strong>blocos</strong> (128 MB é o tamanho típico na documentação atual; era 64 MB nas versões 1.x), com <strong>réplicas</strong> em máquinas diferentes, em geral 3.</li>
+<li>O HDFS é feito para processamento em lote (gravar uma vez, ler muitas), não para uso interativo.</li>
+<li><strong>MapReduce</strong>: divide a entrada em pedaços; a fase <strong>map</strong> gera pares chave-valor; o framework ordena e agrupa por chave; a fase <strong>reduce</strong> junta os valores de cada chave.</li>
+<li>Ideia central: levar o processamento até o dado sai mais barato que levar o dado até o processamento.</li>
+<li><strong>Spark</strong>: motor unificado de análise em grande escala, para lote e fluxo (streaming), em Python, SQL, Scala, Java ou R.</li>
+<li><strong>Data lake</strong> (só ligação): guarda o dado bruto, em qualquer formato, como chegou.</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>MapReduce contando tipos de chamado. Entrada em dois blocos do HDFS: bloco 1 com rede, senha, rede; bloco 2 com senha, toner, rede. Fase map: o bloco 1 gera os pares (rede,1), (senha,1), (rede,1); o bloco 2 gera (senha,1), (toner,1), (rede,1). Agrupar e ordenar por chave: rede [1,1,1], senha [1,1], toner [1]. Fase reduce soma: rede 3, senha 2, toner 1. Os blocos ficam em DataNodes, com réplicas, e o NameNode guarda os metadados.</title>
+<defs><marker id="sF2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="70" y="25" font-size="13" fill="#0b4f8f" text-anchor="middle" font-weight="bold">Entrada (HDFS)</text>
+<text x="230" y="25" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">Map</text>
+<text x="395" y="25" font-size="13" fill="#4a5868" text-anchor="middle" font-weight="bold">Agrupa por chave</text>
+<text x="552" y="25" font-size="13" fill="#b5562b" text-anchor="middle" font-weight="bold">Reduce</text>
+<rect x="10" y="45" width="120" height="70" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="70" y="70" font-size="12" fill="#0b4f8f" text-anchor="middle">bloco 1</text>
+<text x="70" y="92" font-size="12" fill="#17202a" text-anchor="middle">rede senha rede</text>
+<rect x="10" y="135" width="120" height="70" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="70" y="160" font-size="12" fill="#0b4f8f" text-anchor="middle">bloco 2</text>
+<text x="70" y="182" font-size="12" fill="#17202a" text-anchor="middle">senha toner rede</text>
+<rect x="165" y="45" width="130" height="70" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="230" y="65" font-size="12" fill="#17202a" text-anchor="middle">(rede, 1)</text>
+<text x="230" y="83" font-size="12" fill="#17202a" text-anchor="middle">(senha, 1)</text>
+<text x="230" y="101" font-size="12" fill="#17202a" text-anchor="middle">(rede, 1)</text>
+<rect x="165" y="135" width="130" height="70" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="230" y="155" font-size="12" fill="#17202a" text-anchor="middle">(senha, 1)</text>
+<text x="230" y="173" font-size="12" fill="#17202a" text-anchor="middle">(toner, 1)</text>
+<text x="230" y="191" font-size="12" fill="#17202a" text-anchor="middle">(rede, 1)</text>
+<rect x="330" y="45" width="130" height="160" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/>
+<text x="395" y="95" font-size="12" fill="#17202a" text-anchor="middle">rede: [1, 1, 1]</text>
+<text x="395" y="128" font-size="12" fill="#17202a" text-anchor="middle">senha: [1, 1]</text>
+<text x="395" y="161" font-size="12" fill="#17202a" text-anchor="middle">toner: [1]</text>
+<rect x="495" y="45" width="115" height="160" rx="8" fill="#b5562b"/>
+<text x="552" y="95" font-size="13" fill="#ffffff" text-anchor="middle">rede = 3</text>
+<text x="552" y="128" font-size="13" fill="#ffffff" text-anchor="middle">senha = 2</text>
+<text x="552" y="161" font-size="13" fill="#ffffff" text-anchor="middle">toner = 1</text>
+<line x1="130" y1="80" x2="162" y2="80" stroke="#4a5868" stroke-width="2" marker-end="url(#sF2)"/>
+<line x1="130" y1="170" x2="162" y2="170" stroke="#4a5868" stroke-width="2" marker-end="url(#sF2)"/>
+<line x1="295" y1="80" x2="327" y2="100" stroke="#4a5868" stroke-width="2" marker-end="url(#sF2)"/>
+<line x1="295" y1="170" x2="327" y2="150" stroke="#4a5868" stroke-width="2" marker-end="url(#sF2)"/>
+<line x1="460" y1="125" x2="492" y2="125" stroke="#4a5868" stroke-width="2" marker-end="url(#sF2)"/>
+<text x="310" y="238" font-size="12" fill="#4a5868" text-anchor="middle">Blocos ficam em DataNodes (com réplicas); o NameNode guarda os metadados.</text>
+</svg>
+
+<h3>Mineração de dados e o processo KDD</h3>
+<p><strong>KDD</strong> (descoberta de conhecimento em bancos de dados), segundo Fayyad, Piatetsky-Shapiro e Smyth (1996), é o processo não trivial de identificar padrões válidos, novos, potencialmente úteis e compreensíveis nos dados. A <strong>mineração de dados</strong> é <strong>uma etapa</strong> desse processo: a aplicação dos algoritmos que extraem os padrões.</p>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>As cinco etapas do KDD, da esquerda para a direita: seleção, que gera os dados-alvo; pré-processamento, que gera dados limpos; transformação, que gera dados prontos; mineração de dados, em destaque, que gera padrões; interpretação e avaliação, que gera conhecimento. Uma seta de volta mostra que o processo é interativo e iterativo: pode-se voltar a qualquer etapa.</title>
+<defs><marker id="sF3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="30" width="108" height="60" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="64" y="65" font-size="13" fill="#0b4f8f" text-anchor="middle">Seleção</text>
+<rect x="132" y="30" width="108" height="60" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="186" y="56" font-size="13" fill="#0b4f8f" text-anchor="middle">Pré-</text>
+<text x="186" y="74" font-size="13" fill="#0b4f8f" text-anchor="middle">processamento</text>
+<rect x="254" y="30" width="108" height="60" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="308" y="65" font-size="13" fill="#0b4f8f" text-anchor="middle">Transformação</text>
+<rect x="376" y="30" width="108" height="60" rx="8" fill="#b5562b"/>
+<text x="430" y="56" font-size="13" fill="#ffffff" text-anchor="middle">Mineração</text>
+<text x="430" y="74" font-size="13" fill="#ffffff" text-anchor="middle">de dados</text>
+<rect x="498" y="30" width="112" height="60" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="554" y="56" font-size="13" fill="#2e7d32" text-anchor="middle">Interpretação</text>
+<text x="554" y="74" font-size="13" fill="#2e7d32" text-anchor="middle">e avaliação</text>
+<line x1="118" y1="60" x2="130" y2="60" stroke="#4a5868" stroke-width="2" marker-end="url(#sF3)"/>
+<line x1="240" y1="60" x2="252" y2="60" stroke="#4a5868" stroke-width="2" marker-end="url(#sF3)"/>
+<line x1="362" y1="60" x2="374" y2="60" stroke="#4a5868" stroke-width="2" marker-end="url(#sF3)"/>
+<line x1="484" y1="60" x2="496" y2="60" stroke="#4a5868" stroke-width="2" marker-end="url(#sF3)"/>
+<text x="64" y="112" font-size="12" fill="#4a5868" text-anchor="middle">dados-alvo</text>
+<text x="186" y="112" font-size="12" fill="#4a5868" text-anchor="middle">dados limpos</text>
+<text x="308" y="112" font-size="12" fill="#4a5868" text-anchor="middle">dados prontos</text>
+<text x="430" y="112" font-size="12" fill="#4a5868" text-anchor="middle">padrões</text>
+<text x="554" y="112" font-size="12" fill="#4a5868" text-anchor="middle">conhecimento</text>
+<path d="M554,122 L554,150 L22,150 L22,94" fill="none" stroke="#6a3d9a" stroke-width="2" marker-end="url(#sF3)"/>
+<text x="310" y="175" font-size="13" fill="#6a3d9a" text-anchor="middle">interativo e iterativo: dá para voltar a qualquer etapa</text>
+</svg>
+<p><strong>CRISP-DM</strong>, outro roteiro muito citado, tem 6 fases: entendimento do negócio, entendimento dos dados, preparação dos dados, modelagem, avaliação e implantação. A ordem não é rígida: é um ciclo.</p>
+
+<h4>Tarefas de mineração</h4>
+<table>
+<thead><tr><th>Tarefa</th><th>Pergunta</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Classificação</td><td>em qual classe pronta o item cai?</td><td>nota fiscal: suspeita ou normal</td></tr>
+<tr><td>Regressão</td><td>qual valor numérico?</td><td>arrecadação de ICMS do mês que vem</td></tr>
+<tr><td>Agrupamento (clustering)</td><td>quais grupos existem, sem rótulo?</td><td>perfis de contribuintes</td></tr>
+<tr><td>Regras de associação</td><td>o que aparece junto?</td><td>quem pede papel pede toner</td></tr>
+<tr><td>Detecção de anomalias</td><td>o que foge do padrão?</td><td>gasto atípico no cartão corporativo</td></tr>
+</tbody>
+</table>
+<p>Classificação e regressão <strong>predizem</strong> um valor. O agrupamento <strong>descreve</strong> o que há nos dados.</p>
+
+<h4>Regras de associação: suporte e confiança</h4>
+<ul>
+<li>Regra X → Y: "quem leva X também leva Y".</li>
+<li><strong>Suporte</strong> = transações com X e Y ÷ total de transações.</li>
+<li><strong>Confiança</strong> = transações com X e Y ÷ transações com X.</li>
+</ul>
+<div class="exemplo">
+<p>Cantina do Centro Administrativo, 10 cupons: {pão, leite}, {pão, café}, {pão, leite, manteiga}, {leite, café}, {pão, leite, café}, {pão, manteiga}, {café}, {pão, leite}, {pão, leite, café}, {café, manteiga}. Regra {pão} → {leite} (conferido em Python):</p>
+<ol>
+<li>Cupons com pão: <strong>7</strong>. Com leite: 6.</li>
+<li>Cupons com pão <strong>e</strong> leite: <strong>5</strong>.</li>
+<li>Suporte = 5 ÷ 10 = <strong>50%</strong>.</li>
+<li>Confiança = 5 ÷ 7 ≈ <strong>71,4%</strong>.</li>
+<li>Regra inversa {leite} → {pão}: mesmo suporte (50%), mas confiança 5 ÷ 6 ≈ 83,3%.</li>
+</ol>
+</div>
+
+<h3>Aprendizado de máquina</h3>
+<p>O modelo aprende propriedades de um conjunto de dados para aplicar em dados novos.</p>
+
+<h4>Tipos de aprendizado</h4>
+<table>
+<thead><tr><th>Tipo</th><th>Dado de treino</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>Supervisionado</strong></td><td>todo exemplo vem com a resposta (rótulo)</td><td>processos antigos já marcados como deferido ou indeferido</td></tr>
+<tr><td><strong>Não supervisionado</strong></td><td>sem rótulo</td><td>agrupar cidadãos por perfil de uso do portal</td></tr>
+<tr><td><strong>Semissupervisionado</strong></td><td>só parte dos exemplos tem rótulo</td><td>100 documentos classificados e 10 mil sem classe</td></tr>
+<tr><td><strong>Por reforço</strong></td><td>um agente age no ambiente e recebe recompensa ou punição</td><td>programa de semáforo premiado quando a fila diminui</td></tr>
+</tbody>
+</table>
+
+<h4>Tipos de algoritmos</h4>
+<table>
+<thead><tr><th>Algoritmo</th><th>Aprendizado</th><th>Tarefa</th></tr></thead>
+<tbody>
+<tr><td>Regressão linear</td><td>supervisionado</td><td>regressão (valor numérico)</td></tr>
+<tr><td>Regressão logística</td><td>supervisionado</td><td><strong>classificação</strong>, apesar do nome</td></tr>
+<tr><td>Árvore de decisão</td><td>supervisionado</td><td>classificação e regressão</td></tr>
+<tr><td>k-NN (k vizinhos mais próximos)</td><td>supervisionado</td><td>classificação (voto dos vizinhos) e regressão</td></tr>
+<tr><td>Naive Bayes</td><td>supervisionado</td><td>classificação (Bayes + atributos independentes)</td></tr>
+<tr><td>SVM (máquina de vetores de suporte)</td><td>supervisionado</td><td>classificação, regressão e outliers</td></tr>
+<tr><td>Rede neural (MLP)</td><td>supervisionado</td><td>classificação e regressão</td></tr>
+<tr><td><strong>k-means</strong></td><td><strong>não supervisionado</strong></td><td>agrupamento em k grupos (k dado antes)</td></tr>
+</tbody>
+</table>
+<p>O k-means escolhe k centroides, põe cada ponto no centroide mais perto e recalcula cada centroide pela média. Repete até estabilizar.</p>
+
+<h4>Tipos de variáveis</h4>
+<table>
+<thead><tr><th>Tipo</th><th>O que é</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Qualitativa <strong>nominal</strong></td><td>categorias sem ordem</td><td>estado civil, município</td></tr>
+<tr><td>Qualitativa <strong>ordinal</strong></td><td>categorias com ordem</td><td>escolaridade, classe social</td></tr>
+<tr><td>Quantitativa <strong>discreta</strong></td><td>contagem (0, 1, 2...)</td><td>número de filhos</td></tr>
+<tr><td>Quantitativa <strong>contínua</strong></td><td>medida num intervalo real</td><td>peso, altura, salário</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>Papel</th><th>Outros nomes</th><th>No modelo</th></tr></thead>
+<tbody>
+<tr><td>Variável independente</td><td>atributo, feature, preditor</td><td>entrada (X)</td></tr>
+<tr><td>Variável dependente</td><td>alvo, rótulo, resposta</td><td>o que se quer prever (y)</td></tr>
+</tbody>
+</table>
+
+<h4>Treino, teste, overfitting e underfitting</h4>
+<p>Divide-se o conjunto em <strong>treino</strong> (onde o modelo aprende) e <strong>teste</strong> (onde se mede o que ele aprendeu, com casos que ele nunca viu).</p>
+<table>
+<thead><tr><th>Ponto</th><th>Underfitting (subajuste)</th><th>Overfitting (sobreajuste)</th></tr></thead>
+<tbody>
+<tr><td>O que é</td><td>modelo simples demais; não aprende nem o treino</td><td>decora o treino, até o ruído</td></tr>
+<tr><td>Acerto no treino</td><td>baixo</td><td>altíssimo</td></tr>
+<tr><td>Acerto no teste</td><td>baixo</td><td>baixo: não generaliza</td></tr>
+<tr><td>Na árvore de decisão</td><td>árvore rasa demais</td><td>árvore profunda demais; podar ou limitar a profundidade</td></tr>
+</tbody>
+</table>
+
+<h4>Matriz de confusão e métricas</h4>
+<svg viewBox="0 0 620 260" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Matriz de confusão de um modelo da Sefaz que aponta notas suspeitas, com 200 notas. Linha real suspeita: verdadeiro positivo 30, falso negativo 10. Linha real normal: falso positivo 20, verdadeiro negativo 140. Ao lado: acurácia igual a 30 mais 140 sobre 200, 85 por cento; precisão igual a 30 sobre 30 mais 20, 60 por cento; revocação igual a 30 sobre 30 mais 10, 75 por cento. Precisão olha a coluna previsto suspeita; revocação olha a linha real suspeita.</title>
+<text x="192" y="42" font-size="12" fill="#17202a" text-anchor="middle" font-weight="bold">Previsto: suspeita</text>
+<text x="322" y="42" font-size="12" fill="#17202a" text-anchor="middle" font-weight="bold">Previsto: normal</text>
+<text x="10" y="105" font-size="12" fill="#17202a" font-weight="bold">Real: suspeita</text>
+<text x="10" y="190" font-size="12" fill="#17202a" font-weight="bold">Real: normal</text>
+<rect x="130" y="60" width="125" height="80" fill="#2e7d32"/>
+<text x="192" y="96" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">VP = 30</text>
+<text x="192" y="118" font-size="12" fill="#ffffff" text-anchor="middle">pegou a suspeita</text>
+<rect x="260" y="60" width="125" height="80" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="322" y="96" font-size="15" fill="#b5562b" text-anchor="middle" font-weight="bold">FN = 10</text>
+<text x="322" y="118" font-size="12" fill="#17202a" text-anchor="middle">suspeita escapou</text>
+<rect x="130" y="145" width="125" height="80" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="192" y="181" font-size="15" fill="#b5562b" text-anchor="middle" font-weight="bold">FP = 20</text>
+<text x="192" y="203" font-size="12" fill="#17202a" text-anchor="middle">alarme falso</text>
+<rect x="260" y="145" width="125" height="80" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="322" y="181" font-size="15" fill="#2e7d32" text-anchor="middle" font-weight="bold">VN = 140</text>
+<text x="322" y="203" font-size="12" fill="#17202a" text-anchor="middle">acertou a normal</text>
+<rect x="405" y="30" width="205" height="195" rx="10" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="420" y="58" font-size="13" fill="#0b4f8f" font-weight="bold">Acurácia</text>
+<text x="420" y="78" font-size="13" fill="#17202a">(30+140)/200 = 85%</text>
+<text x="420" y="118" font-size="13" fill="#0b4f8f" font-weight="bold">Precisão</text>
+<text x="420" y="138" font-size="13" fill="#17202a">30/(30+20) = 60%</text>
+<text x="420" y="178" font-size="13" fill="#0b4f8f" font-weight="bold">Revocação (recall)</text>
+<text x="420" y="198" font-size="13" fill="#17202a">30/(30+10) = 75%</text>
+<text x="310" y="250" font-size="12" fill="#4a5868" text-anchor="middle">Precisão olha a coluna "previsto suspeita"; revocação olha a linha "real suspeita".</text>
+</svg>
+<ul>
+<li><strong>Acurácia</strong> = acertos ÷ total.</li>
+<li><strong>Precisão</strong> = VP ÷ (VP + FP): dos que o modelo apontou, quantos eram mesmo.</li>
+<li><strong>Revocação</strong> (sensibilidade, recall) = VP ÷ (VP + FN): dos que existiam, quantos o modelo achou.</li>
+</ul>
+<div class="exemplo">
+<p>Modelo da Sefaz com 200 notas (contas conferidas em Python):</p>
+<ol>
+<li>Acertos = VP + VN = 30 + 140 = 170. Acurácia = 170 ÷ 200 = <strong>85%</strong>.</li>
+<li>Apontou 30 + 20 = 50 como suspeitas; 30 eram. Precisão = <strong>60%</strong>.</li>
+<li>Havia 30 + 10 = 40 suspeitas; achou 30. Revocação = <strong>75%</strong>.</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>O que mais cai: tipo de aprendizado pela situação, algoritmo × tarefa e conta de matriz de confusão.</li>
+<li>Mineração de dados é uma etapa do KDD, não o processo inteiro.</li>
+<li>Regressão logística classifica; regressão linear prevê número.</li>
+<li>k-NN é supervisionado (k vizinhos); k-means é não supervisionado (k grupos).</li>
+<li>Escolaridade é qualitativa ordinal; número de filhos é discreta; salário é contínua.</li>
+<li>Confiança de X → Y divide pelas transações com X; trocar o lado da regra muda a confiança, não o suporte.</li>
+<li>Acurácia alta engana com classes raras: 10 fraudes em 1.000 casos e o modelo diz sempre "não fraude" dá 99% de acurácia e 0% de revocação.</li>
+<li>O NIST cita 4 Vs principais (volume, velocidade, variedade e variabilidade); bancas costumam usar volume, velocidade, variedade, veracidade e valor.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Big Data: dados que pedem arquitetura escalável; volume, velocidade, variedade, veracidade, valor.</li>
+<li>Estruturado (tabela), semiestruturado (JSON, XML), não estruturado (texto, imagem, áudio).</li>
+<li>Hadoop: HDFS (NameNode + DataNodes, blocos replicados) e MapReduce (map, agrupa, reduce).</li>
+<li>KDD: seleção, pré-processamento, transformação, mineração, interpretação/avaliação.</li>
+<li>Tarefas: classificação, regressão, agrupamento, associação, anomalias.</li>
+<li>Aprendizado: supervisionado (com rótulo), não supervisionado (sem), semissupervisionado (parte), reforço (recompensa).</li>
+<li>Na tabela de algoritmos, só o k-means é não supervisionado.</li>
+<li>Variáveis: nominal, ordinal, discreta, contínua; feature entra, alvo sai.</li>
+<li>Overfitting decora o treino; precisão = VP/(VP+FP); revocação = VP/(VP+FN).</li>
+</ul>
+</div>

@@ -1,0 +1,205 @@
+<h2>Álgebra relacional</h2>
+
+<p>A álgebra relacional é o conjunto de operações que recebem tabelas (relações) e devolvem outra tabela. Ela foi a base que Codd usou em 1970 para o modelo relacional. Em prova, caem três coisas: o símbolo de cada operação, o resultado calculado em tabelas pequenas e o comando SQL equivalente.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 4, álgebra relacional. No centro: Álgebra relacional. Seis ramos coloridos saem do centro. Unárias: seleção σ: linhas, projeção π: colunas, renomeação ρ. Conjuntos: união ∪, interseção ∩, diferença −, compatíveis para união. Produto cartesiano: R × S, linhas multiplicam, colunas somam. Junções: theta e equijunção, natural ⋈, externas. Divisão ÷: responde "para todos", quem fez todos os cursos. Ligação com SQL: σ vira WHERE, π vira SELECT, operações primitivas.</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="161" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Álgebra</text><text x="310" y="180" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">relacional</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Unárias</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">seleção σ: linhas</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">projeção π: colunas</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">renomeação ρ</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Conjuntos</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">união ∪, interseção ∩</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">diferença −</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">compatíveis para união</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Produto cartesiano</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">R × S</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">linhas multiplicam</text><text x="105" y="201" font-size="12" fill="#17202a" text-anchor="middle">colunas somam</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Junções</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">theta e equijunção</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">natural ⋈</text><text x="515" y="201" font-size="12" fill="#17202a" text-anchor="middle">externas</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Divisão ÷</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">responde "para todos"</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">quem fez todos os cursos</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Ligação com SQL</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">σ vira WHERE</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">π vira SELECT</text><text x="515" y="314" font-size="12" fill="#17202a" text-anchor="middle">operações primitivas</text>
+</svg>
+
+
+<p>Os exemplos usam duas tabelas de uma prefeitura:</p>
+<ul>
+<li><strong>Servidor</strong>(mat, nome, cod_setor): (1, Ana, TI), (2, Bruno, RH), (3, Carla, TI), (4, Davi, JUR).</li>
+<li><strong>Setor</strong>(cod_setor, nome_setor): (TI, Tecnologia), (RH, Recursos Humanos), (FIN, Finanças).</li>
+<li>Davi está no setor JUR, que não existe em Setor. O setor FIN não tem ninguém. Isso importa nas junções externas.</li>
+</ul>
+
+<h3>Operações unárias: seleção, projeção e renomeação</h3>
+<ul>
+<li><strong>Seleção (σ, sigma)</strong>: escolhe <strong>linhas</strong> que atendem a uma condição. Corte horizontal. As colunas ficam todas.</li>
+<li><strong>Projeção (π, pi)</strong>: escolhe <strong>colunas</strong>. Corte vertical. Como o resultado é um conjunto, linhas repetidas viram uma só.</li>
+<li><strong>Renomeação (ρ, rô)</strong>: muda o nome da relação ou dos atributos. Serve para juntar uma tabela com ela mesma ou evitar nomes repetidos.</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação entre seleção e projeção na tabela Servidor. À esquerda, sigma cod_setor igual a TI de Servidor: as linhas de Ana e Carla ficam destacadas em verde; o resultado tem 2 linhas e 3 colunas; em SQL é WHERE cod_setor igual a TI. À direita, pi cod_setor de Servidor: a coluna cod_setor fica destacada em azul; o resultado é TI, RH e JUR, 3 linhas, porque o TI repetido aparece uma vez só; em SQL é SELECT DISTINCT cod_setor.</title>
+<g fill="#4a5868"><rect x="10" y="40" width="220" height="26"/><rect x="320" y="40" width="130" height="26"/></g>
+<rect x="450" y="40" width="90" height="26" fill="#0b4f8f"/>
+<g fill="#ffffff" stroke="#4a5868"><rect x="10" y="92" width="220" height="26"/><rect x="10" y="144" width="220" height="26"/><rect x="320" y="66" width="130" height="104"/></g>
+<g fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"><rect x="10" y="66" width="220" height="26"/><rect x="10" y="118" width="220" height="26"/></g>
+<rect x="450" y="66" width="90" height="104" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<g stroke="#4a5868"><path d="M320 92H450M320 118H450M320 144H450M370 66V170"/><path d="M280 20V240" stroke-dasharray="4 4"/></g>
+<path d="M450 92H540M450 118H540M450 144H540" stroke="#0b4f8f"/>
+<g font-size="13" text-anchor="middle" fill="#ffffff"><text x="35" y="58">mat</text><text x="100" y="58">nome</text><text x="185" y="58">cod_setor</text><text x="345" y="58">mat</text><text x="410" y="58">nome</text><text x="495" y="58">cod_setor</text></g>
+<g font-size="13" text-anchor="middle" fill="#17202a"><text x="35" y="84">1</text><text x="100" y="84">Ana</text><text x="185" y="84">TI</text><text x="35" y="136">3</text><text x="100" y="136">Carla</text><text x="185" y="136">TI</text><text x="495" y="84">TI</text><text x="495" y="110">RH</text><text x="495" y="162">JUR</text></g>
+<g font-size="13" text-anchor="middle" fill="#4a5868"><text x="35" y="110">2</text><text x="100" y="110">Bruno</text><text x="185" y="110">RH</text><text x="35" y="162">4</text><text x="100" y="162">Davi</text><text x="185" y="162">JUR</text><text x="345" y="84">1</text><text x="410" y="84">Ana</text><text x="345" y="110">2</text><text x="410" y="110">Bruno</text><text x="345" y="136">3</text><text x="410" y="136">Carla</text><text x="345" y="162">4</text><text x="410" y="162">Davi</text></g>
+<text x="495" y="136" font-size="13" fill="#b3261e" text-anchor="middle">TI (repetido)</text>
+<g font-size="13"><text x="10" y="26" font-size="14" fill="#2e7d32">σ cod_setor='TI' (Servidor)</text><text x="10" y="195" fill="#2e7d32">Seleção: fica a linha inteira.</text><text x="10" y="215" fill="#17202a">Resultado: 2 linhas, 3 colunas.</text><text x="10" y="235" fill="#2e7d32">SQL: WHERE cod_setor = 'TI'</text>
+<text x="320" y="26" font-size="14" fill="#0b4f8f">π cod_setor (Servidor)</text><text x="320" y="195" fill="#0b4f8f">Projeção: fica só a coluna.</text><text x="320" y="215" fill="#17202a">Resultado: TI, RH, JUR (3 linhas).</text><text x="320" y="235" fill="#0b4f8f">SQL: SELECT DISTINCT cod_setor</text></g>
+</svg>
+
+<div class="exemplo">
+<p>Combinando as duas: <code>π nome (σ cod_setor='TI' (Servidor))</code>. Lê-se de dentro para fora.</p>
+<ol>
+<li>A seleção deixa as linhas de Ana e Carla.</li>
+<li>A projeção pega só a coluna nome.</li>
+<li>Resultado: <strong>Ana, Carla</strong>.</li>
+</ol>
+<pre><code>SELECT DISTINCT nome
+FROM servidor
+WHERE cod_setor = 'TI';</code></pre>
+</div>
+
+<h3>Operações de conjunto: união, interseção e diferença</h3>
+<p>Só funcionam entre relações <strong>compatíveis para união</strong>:</p>
+<ul>
+<li>mesmo número de atributos (mesmo grau);</li>
+<li>atributos correspondentes, na mesma ordem, com o mesmo domínio (tipo compatível);</li>
+<li>os nomes dos atributos podem ser diferentes. O número de linhas também pode.</li>
+</ul>
+<p>Exemplo: A = inscritos no curso de Excel {Ana, Bruno, Carla}. B = inscritos no curso de SQL {Carla, Davi}.</p>
+
+<svg viewBox="0 0 620 235" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três diagramas de Venn com A igual a inscritos no curso de Excel (Ana, Bruno, Carla) e B igual a inscritos no curso de SQL (Carla, Davi). Na união, os dois círculos ficam pintados: A união B tem 4 nomes, comando UNION. Na interseção, só a parte comum fica pintada: A interseção B é Carla, comando INTERSECT. Na diferença, só a parte de A fora de B fica pintada: A menos B é Ana e Bruno, comando EXCEPT, que no Oracle também se chama MINUS.</title>
+<g stroke-width="2"><g fill="#e3eef9"><circle cx="80" cy="100" r="50" stroke="#0b4f8f"/><circle cx="140" cy="100" r="50" stroke="#b5562b"/></g>
+<circle cx="80" cy="100" r="50" fill="none" stroke="#0b4f8f"/>
+<g fill="#ffffff"><circle cx="285" cy="100" r="50" stroke="#0b4f8f"/><circle cx="345" cy="100" r="50" stroke="#b5562b"/><circle cx="490" cy="100" r="50" stroke="#0b4f8f"/><circle cx="550" cy="100" r="50" stroke="#b5562b"/></g>
+<path d="M315 60A50 50 0 0 1 315 140A50 50 0 0 1 315 60Z" fill="#e4f4ea" stroke="#2e7d32"/>
+<path d="M520 60A50 50 0 1 0 520 140A50 50 0 0 1 520 60Z" fill="#fdecd9" stroke="#b5562b"/></g>
+<g font-size="12" text-anchor="middle" fill="#17202a"><text x="56" y="96">Ana</text><text x="56" y="112">Bruno</text><text x="110" y="104">Carla</text><text x="164" y="104">Davi</text><text x="315" y="104">Carla</text><text x="466" y="96">Ana</text><text x="466" y="112">Bruno</text></g>
+<g font-size="12" text-anchor="middle" fill="#4a5868"><text x="261" y="96">Ana</text><text x="261" y="112">Bruno</text><text x="369" y="104">Davi</text><text x="520" y="104">Carla</text><text x="574" y="104">Davi</text></g>
+<g font-size="14" text-anchor="middle"><text x="110" y="175" fill="#0b4f8f">A ∪ B = 4 nomes</text><text x="315" y="175" fill="#2e7d32">A ∩ B = Carla</text><text x="520" y="175" fill="#b5562b">A − B = Ana, Bruno</text></g>
+<g font-size="13" text-anchor="middle" fill="#17202a"><text x="110" y="195">UNION</text><text x="315" y="195">INTERSECT</text><text x="520" y="195">EXCEPT (Oracle: MINUS)</text></g>
+<g font-size="13"><text x="10" y="20" fill="#0b4f8f">A = curso de Excel: Ana, Bruno, Carla</text><text x="10" y="38" fill="#b5562b">B = curso de SQL: Carla, Davi</text><text x="10" y="225" fill="#b3261e">Atenção: A − B ≠ B − A. Aqui, B − A = Davi.</text></g>
+</svg>
+
+<ul>
+<li><strong>União (∪)</strong>: tudo o que está em A ou em B, sem repetir. Carla aparece uma vez: 4 nomes.</li>
+<li><strong>Interseção (∩)</strong>: só o que está nos dois. Pode ser escrita com diferenças: A ∩ B = A − (A − B).</li>
+<li><strong>Diferença (−)</strong>: está em A e não está em B. Não é comutativa.</li>
+<li>No SQL, <code>UNION</code>, <code>INTERSECT</code> e <code>EXCEPT</code> eliminam linhas repetidas. Com <code>ALL</code> (ex.: <code>UNION ALL</code>), as repetidas ficam: aqui daria 5 linhas.</li>
+<li>O MySQL só aceita <code>INTERSECT</code> e <code>EXCEPT</code> a partir da versão 8.0.31. O Oracle chama a diferença de <code>MINUS</code>.</li>
+</ul>
+
+<h3>Produto cartesiano</h3>
+<p>O produto <strong>R × S</strong> combina cada linha de R com cada linha de S. Não pede compatibilidade.</p>
+<ul>
+<li><strong>Grau</strong> (número de colunas) do resultado = grau de R + grau de S.</li>
+<li><strong>Cardinalidade</strong> (número de linhas) do resultado = linhas de R × linhas de S.</li>
+<li>Servidor × Setor: 3 + 2 = <strong>5 colunas</strong> e 4 × 3 = <strong>12 linhas</strong>.</li>
+<li>Em SQL: <code>FROM servidor CROSS JOIN setor</code> ou <code>FROM servidor, setor</code> sem WHERE.</li>
+</ul>
+
+<h3>Junções</h3>
+<p>Junção é um produto cartesiano seguido de uma seleção. Só ficam os pares que "combinam". Na junção natural vem ainda uma projeção, que tira a coluna repetida.</p>
+<ul>
+<li><strong>Junção theta (θ)</strong>: R ⋈<sub>θ</sub> S = σ<sub>θ</sub>(R × S). A condição θ pode usar =, &lt;, &gt;, ≤, ≥ ou ≠.</li>
+<li><strong>Equijunção</strong>: junção theta que só usa igualdade. A coluna comum aparece <strong>duas vezes</strong> no resultado.</li>
+<li><strong>Junção natural (⋈ ou *)</strong>: equijunção em <strong>todos</strong> os atributos de mesmo nome, mostrando cada um <strong>uma vez só</strong>. Sem atributo comum, vira produto cartesiano.</li>
+<li><strong>Junções externas</strong>: guardam também as linhas sem par, completando com nulo. À esquerda guarda as de R; à direita guarda as de S; completa guarda as dos dois lados.</li>
+</ul>
+
+<svg viewBox="0 0 620 255" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Junções entre Servidor e Setor. À esquerda, os servidores Ana (TI), Bruno (RH), Carla (TI) e Davi (JUR); à direita, os setores TI Tecnologia, RH Recursos Humanos e FIN Finanças. Linhas verdes ligam Ana e Carla a TI e Bruno a RH. Davi, em laranja, não tem par e só entra na junção à esquerda e na completa. FIN, em roxo, não tem par e só entra na junção à direita e na completa. Na parte de baixo, a contagem de linhas: junção interna ou natural 3, LEFT 4, RIGHT 4, FULL 5 e produto cartesiano 12.</title>
+<g fill="#e4f4ea" stroke="#2e7d32"><rect x="20" y="36" width="170" height="28"/><rect x="20" y="72" width="170" height="28"/><rect x="20" y="108" width="170" height="28"/><rect x="430" y="36" width="170" height="28"/><rect x="430" y="72" width="170" height="28"/></g>
+<rect x="20" y="144" width="170" height="28" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<rect x="430" y="108" width="170" height="28" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/>
+<path d="M190 50H430M190 86H430M190 122L430 50" stroke="#2e7d32" stroke-width="2"/>
+<g font-size="13" text-anchor="middle" fill="#17202a"><text x="105" y="55">Ana (TI)</text><text x="105" y="91">Bruno (RH)</text><text x="105" y="127">Carla (TI)</text><text x="515" y="55">TI Tecnologia</text><text x="515" y="91">RH Recursos Humanos</text></g>
+<g font-size="13"><text x="105" y="163" fill="#b5562b" text-anchor="middle">Davi (JUR)</text><text x="515" y="127" fill="#6a3d9a" text-anchor="middle">FIN Finanças</text><text x="200" y="163" fill="#b5562b">sem par: só LEFT e FULL</text><text x="600" y="160" fill="#6a3d9a" text-anchor="end">sem par: só RIGHT e FULL</text>
+<text x="20" y="24" font-size="14" fill="#17202a">Servidor</text><text x="430" y="24" font-size="14" fill="#17202a">Setor</text></g>
+<rect x="10" y="190" width="112" height="52" fill="#2e7d32"/><rect x="130" y="190" width="112" height="52" fill="#b5562b"/><rect x="250" y="190" width="112" height="52" fill="#6a3d9a"/><rect x="370" y="190" width="112" height="52" fill="#0b4f8f"/><rect x="490" y="190" width="112" height="52" fill="#4a5868"/>
+<g text-anchor="middle" fill="#ffffff"><g font-size="13"><text x="66" y="211">Interna</text><text x="186" y="211">LEFT</text><text x="306" y="211">RIGHT</text><text x="426" y="211">FULL</text><text x="546" y="211">Produto ×</text></g>
+<g font-size="14"><text x="66" y="231">3 linhas</text><text x="186" y="231">4 linhas</text><text x="306" y="231">4 linhas</text><text x="426" y="231">5 linhas</text><text x="546" y="231">12 linhas</text></g></g>
+</svg>
+
+<div class="exemplo">
+<p>Junção natural Servidor ⋈ Setor. O atributo comum é cod_setor.</p>
+<ol>
+<li>Pares que combinam: Ana-TI, Bruno-RH, Carla-TI. Davi (JUR) e FIN ficam de fora.</li>
+<li>Resultado: <strong>3 linhas</strong>.</li>
+<li>Colunas: mat, nome, cod_setor, nome_setor. São <strong>4</strong> (3 + 2 − 1, pois cod_setor não se repete).</li>
+<li>Na equijunção com <code>ON</code>, seriam 5 colunas: cod_setor apareceria duas vezes.</li>
+</ol>
+<pre><code>SELECT * FROM servidor NATURAL JOIN setor;
+-- equijuncao: cod_setor aparece duas vezes
+SELECT * FROM servidor s
+JOIN setor t ON s.cod_setor = t.cod_setor;
+-- externa a esquerda: Davi entra com nulo
+SELECT s.nome, t.nome_setor
+FROM servidor s
+LEFT JOIN setor t ON s.cod_setor = t.cod_setor;</code></pre>
+</div>
+<p><code>LEFT JOIN</code> e <code>LEFT OUTER JOIN</code> são a mesma coisa. Junções em SQL: capítulo 8.</p>
+
+<h3>Divisão</h3>
+<p>A <strong>divisão (÷)</strong> responde perguntas com "<strong>todos</strong>": quem fez <em>todos</em> os cursos? Quem atendeu <em>todos</em> os tipos?</p>
+<div class="exemplo">
+<p>Fez(nome, curso) tem: Ana-Excel, Ana-SQL, Bruno-Excel, Carla-SQL, Carla-Excel, Davi-SQL. Curso(curso) tem: Excel, SQL.</p>
+<ol>
+<li>Para cada nome, veja a lista de cursos feitos.</li>
+<li>Ana: Excel e SQL. Tem os dois. Entra.</li>
+<li>Bruno: só Excel. Davi: só SQL. Ficam de fora.</li>
+<li>Carla: SQL e Excel. Entra.</li>
+<li>Fez ÷ Curso = <strong>Ana, Carla</strong>.</li>
+</ol>
+<pre><code>SELECT nome FROM fez
+GROUP BY nome
+HAVING COUNT(DISTINCT curso) =
+       (SELECT COUNT(*) FROM curso);</code></pre>
+</div>
+<p>O SQL não tem comando de divisão. Usa-se <code>NOT EXISTS</code> duplo ("não existe curso que ele não fez") ou <code>HAVING COUNT</code>, como acima. Quem fez um curso a mais também entra.</p>
+
+<h3>Primitivas e correspondência com SQL</h3>
+<p>As operações fundamentais são σ, π, ∪, − e ×. Muitos autores (como Silberschatz) contam também a renomeação ρ, somando seis. Interseção, junções e divisão podem ser escritas com as fundamentais.</p>
+<table>
+<thead><tr><th>Operação</th><th>Álgebra</th><th>SQL</th></tr></thead>
+<tbody>
+<tr><td>Seleção</td><td>σ condição (R)</td><td>WHERE condição</td></tr>
+<tr><td>Projeção</td><td>π a, b (R)</td><td>SELECT DISTINCT a, b</td></tr>
+<tr><td>Renomeação</td><td>ρ S (R)</td><td>AS (apelido)</td></tr>
+<tr><td>União</td><td>R ∪ S</td><td>UNION</td></tr>
+<tr><td>Interseção</td><td>R ∩ S</td><td>INTERSECT</td></tr>
+<tr><td>Diferença</td><td>R − S</td><td>EXCEPT (Oracle: MINUS)</td></tr>
+<tr><td>Produto cartesiano</td><td>R × S</td><td>CROSS JOIN ou FROM R, S</td></tr>
+<tr><td>Junção theta</td><td>R ⋈θ S</td><td>JOIN ... ON condição</td></tr>
+<tr><td>Junção natural</td><td>R ⋈ S</td><td>NATURAL JOIN</td></tr>
+<tr><td>Junções externas</td><td>esquerda, direita, completa</td><td>LEFT, RIGHT, FULL JOIN</td></tr>
+<tr><td>Divisão</td><td>R ÷ S</td><td>não existe; NOT EXISTS duplo</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>σ escolhe linhas (WHERE); π escolhe colunas (lista do SELECT). O SELECT do SQL é a projeção, não a seleção.</li>
+<li>π elimina repetidas; o SELECT só elimina com DISTINCT.</li>
+<li>Produto: colunas se somam, linhas se multiplicam.</li>
+<li>Junção natural sem atributo comum vira produto cartesiano, não tabela vazia.</li>
+<li>Compatibilidade de união exige mesmo grau e domínios; não exige mesmo número de linhas nem mesmos nomes.</li>
+<li>A − B é diferente de B − A.</li>
+<li>Divisão = "para todos"; o SQL não tem operador próprio para ela.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Seleção σ: linhas, corresponde ao WHERE.</li>
+<li>Projeção π: colunas sem repetição, corresponde ao SELECT DISTINCT.</li>
+<li>Renomeação ρ: muda nome de relação ou atributo (AS).</li>
+<li>∪, ∩ e − exigem compatibilidade de união: mesmo grau e domínios na mesma ordem.</li>
+<li>R × S: grau = soma dos graus; linhas = produto das cardinalidades.</li>
+<li>Junção theta = seleção sobre o produto; equijunção só usa =.</li>
+<li>Junção natural: igualdade em todos os atributos de mesmo nome, mostrados uma vez.</li>
+<li>Externas guardam linhas sem par com nulos: LEFT, RIGHT e FULL.</li>
+<li>Divisão responde "todos"; em SQL usa NOT EXISTS duplo ou HAVING COUNT.</li>
+</ul>
+</div>

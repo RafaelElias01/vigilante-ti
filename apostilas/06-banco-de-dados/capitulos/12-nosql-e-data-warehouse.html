@@ -1,0 +1,302 @@
+<h2>NoSQL e data warehouse</h2>
+
+<p>Dois caminhos além do banco relacional do dia a dia: o <strong>NoSQL</strong>, para escalar e aceitar dados variados, e o <strong>data warehouse</strong>, para análise.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 12, NoSQL e data warehouse. No centro: NoSQL e data warehouse. Seis ramos coloridos saem do centro. Tipos de NoSQL: chave-valor, documento, família de colunas, grafo. Os 4 do edital: Cassandra, MongoDB, Redis, Elasticsearch. CAP e BASE: na partição: C ou A, BASE: consistência, eventual. Escala: sharding divide, replicação copia. OLTP × OLAP: DW de Inmon, data mart, ETL × ELT. Kimball: fato e dimensões, estrela, floco de neve, roll-up, slice, dice.</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="161" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">NoSQL e</text><text x="310" y="180" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">data warehouse</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Tipos de NoSQL</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">chave-valor, documento</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">família de colunas</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">grafo</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Os 4 do edital</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">Cassandra, MongoDB</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">Redis</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">Elasticsearch</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">CAP e BASE</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">na partição: C ou A</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">BASE: consistência</text><text x="105" y="201" font-size="12" fill="#17202a" text-anchor="middle">eventual</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Escala</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">sharding divide</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">replicação copia</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">OLTP × OLAP</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">DW de Inmon</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">data mart</text><text x="105" y="314" font-size="12" fill="#17202a" text-anchor="middle">ETL × ELT</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Kimball</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">fato e dimensões</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">estrela, floco de neve</text><text x="515" y="314" font-size="12" fill="#17202a" text-anchor="middle">roll-up, slice, dice</text>
+</svg>
+
+
+<h3>Por que NoSQL</h3>
+<ul>
+<li><strong>Escala horizontal:</strong> em vez de um servidor maior (escala vertical), mais máquinas, cada uma com parte dos dados.</li>
+<li><strong>Esquema flexível:</strong> registros da mesma coleção não precisam ter os mesmos campos nem os mesmos tipos.</li>
+<li>Em troca, muitos aceitam consistência eventual (ver BASE, adiante).</li>
+</ul>
+
+<h3>Os quatro tipos de NoSQL</h3>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro tipos de NoSQL com exemplo. Chave-valor (Redis, DynamoDB): chave protocolo:2025-881, valor em análise. Documento (MongoDB): nome Ana, cargo analista, lista de lotações. Família de colunas (Cassandra, HBase): linhas da partição Pelotas com data e chamados. Grafo (Neo4j): nó Ana ligado por TRABALHA_EM ao nó Procergs.</title>
+<rect x="15" y="15" width="290" height="130" rx="10" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="30" y="40" font-size="14" fill="#0b4f8f" font-weight="bold">Chave-valor</text>
+<text x="30" y="60" font-size="12" fill="#4a5868">Redis, DynamoDB</text>
+<rect x="30" y="75" width="140" height="34" fill="#0b4f8f"/>
+<text x="100" y="97" font-size="12" fill="#ffffff" text-anchor="middle">protocolo:2025-881</text>
+<rect x="170" y="75" width="120" height="34" fill="#ffffff" stroke="#0b4f8f"/>
+<text x="230" y="97" font-size="12" fill="#17202a" text-anchor="middle">"em análise"</text>
+<text x="30" y="132" font-size="12" fill="#17202a">busca só pela chave</text>
+<rect x="315" y="15" width="290" height="130" rx="10" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="330" y="40" font-size="14" fill="#2e7d32" font-weight="bold">Documento</text>
+<text x="330" y="60" font-size="12" fill="#4a5868">MongoDB</text>
+<text x="330" y="82" font-size="12" fill="#17202a">{ nome: "Ana", cargo: "analista",</text>
+<text x="330" y="100" font-size="12" fill="#17202a">  lotacoes: ["SMF", "SMS"] }</text>
+<text x="330" y="132" font-size="12" fill="#17202a">JSON/BSON aninhado, esquema livre</text>
+<rect x="15" y="155" width="290" height="135" rx="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="30" y="180" font-size="14" fill="#b5562b" font-weight="bold">Família de colunas</text>
+<text x="30" y="200" font-size="12" fill="#4a5868">Cassandra, HBase</text>
+<rect x="30" y="210" width="90" height="28" fill="#b5562b"/>
+<text x="75" y="229" font-size="12" fill="#ffffff" text-anchor="middle">Pelotas</text>
+<text x="128" y="229" font-size="12" fill="#17202a">data=01/12 chamados=14</text>
+<rect x="30" y="242" width="90" height="28" fill="#b5562b"/>
+<text x="75" y="261" font-size="12" fill="#ffffff" text-anchor="middle">Pelotas</text>
+<text x="128" y="261" font-size="12" fill="#17202a">data=02/12 chamados=9</text>
+<text x="30" y="284" font-size="12" fill="#17202a">partição pela chave; muitas colunas</text>
+<rect x="315" y="155" width="290" height="135" rx="10" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/>
+<text x="330" y="180" font-size="14" fill="#6a3d9a" font-weight="bold">Grafo</text>
+<text x="330" y="200" font-size="12" fill="#4a5868">Neo4j</text>
+<ellipse cx="370" cy="245" rx="38" ry="20" fill="#6a3d9a"/>
+<text x="370" y="250" font-size="12" fill="#ffffff" text-anchor="middle">Ana</text>
+<ellipse cx="545" cy="245" rx="50" ry="20" fill="#6a3d9a"/>
+<text x="545" y="250" font-size="12" fill="#ffffff" text-anchor="middle">Procergs</text>
+<line x1="408" y1="245" x2="487" y2="245" stroke="#6a3d9a" stroke-width="2"/>
+<polygon points="487,240 487,250 495,245" fill="#6a3d9a"/>
+<text x="452" y="233" font-size="12" fill="#6a3d9a" text-anchor="middle">TRABALHA_EM</text>
+<text x="330" y="284" font-size="12" fill="#17202a">nós e relações; caminhos rápidos</text>
+</svg>
+
+<table>
+<thead><tr><th>Tipo</th><th>Exemplos</th><th>Como guarda</th></tr></thead>
+<tbody>
+<tr><td>Chave-valor</td><td>Redis, DynamoDB</td><td>um valor achado pela chave</td></tr>
+<tr><td>Documento</td><td>MongoDB</td><td>documentos BSON (JSON binário) com pares campo-valor</td></tr>
+<tr><td>Família de colunas (colunar largo)</td><td>Cassandra, HBase</td><td>linhas e colunas divididas pela chave de partição</td></tr>
+<tr><td>Grafo</td><td>Neo4j</td><td>nós, relações e propriedades</td></tr>
+</tbody>
+</table>
+<p>No Redis: <code>SET bike:1 Deimos</code> e <code>GET bike:1</code>. No Cassandra, <code>PRIMARY KEY ((cidade), data)</code>: <code>cidade</code> é a chave de partição (mesma cidade, mesmas réplicas) e <code>data</code> ordena dentro dela. O DynamoDB aceita chave-valor e documento.</p>
+
+<h3>Os quatro do edital: Cassandra, MongoDB, Redis e Elasticsearch</h3>
+<p>O edital cobra quatro produtos. Cada um pertence a uma família. Grave a cor de cada um.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Família de cada um dos quatro NoSQL do edital. Cassandra, em laranja: família de colunas; linhas e colunas divididas entre os nós pela chave de partição. MongoDB, em verde: documento; documentos BSON, que é JSON binário, em coleções com esquema flexível. Redis, em azul: chave-valor em memória; o valor é achado pela chave; uso típico: cache. Elasticsearch, em roxo: motor de busca e análise que guarda documentos JSON em índices; usa índice invertido e devolve resultados com nota de relevância; uso típico: logs, na pilha ELK.</title>
+<rect x="10" y="10" width="295" height="135" rx="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<rect x="10" y="10" width="295" height="34" rx="10" fill="#b5562b"/>
+<text x="157" y="33" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">Cassandra</text>
+<text x="25" y="68" font-size="13" fill="#b5562b" font-weight="bold">família de colunas</text>
+<text x="25" y="92" font-size="13" fill="#17202a">linhas e colunas divididas</text>
+<text x="25" y="112" font-size="13" fill="#17202a">entre os nós pela</text>
+<text x="25" y="132" font-size="13" fill="#17202a">chave de partição</text>
+<rect x="315" y="10" width="295" height="135" rx="10" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<rect x="315" y="10" width="295" height="34" rx="10" fill="#2e7d32"/>
+<text x="462" y="33" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">MongoDB</text>
+<text x="330" y="68" font-size="13" fill="#2e7d32" font-weight="bold">documento</text>
+<text x="330" y="92" font-size="13" fill="#17202a">documentos BSON (JSON binário)</text>
+<text x="330" y="112" font-size="13" fill="#17202a">em coleções</text>
+<text x="330" y="132" font-size="13" fill="#17202a">esquema flexível</text>
+<rect x="10" y="155" width="295" height="135" rx="10" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="10" y="155" width="295" height="34" rx="10" fill="#0b4f8f"/>
+<text x="157" y="178" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">Redis</text>
+<text x="25" y="213" font-size="13" fill="#0b4f8f" font-weight="bold">chave-valor em memória</text>
+<text x="25" y="237" font-size="13" fill="#17202a">o valor é achado pela chave</text>
+<text x="25" y="257" font-size="13" fill="#17202a">muito rápido</text>
+<text x="25" y="277" font-size="13" fill="#17202a">uso típico: cache</text>
+<rect x="315" y="155" width="295" height="135" rx="10" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="315" y="155" width="295" height="34" rx="10" fill="#6a3d9a"/>
+<text x="462" y="178" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">Elasticsearch</text>
+<text x="330" y="213" font-size="13" fill="#6a3d9a" font-weight="bold">busca (documentos JSON)</text>
+<text x="330" y="237" font-size="13" fill="#17202a">índice invertido</text>
+<text x="330" y="257" font-size="13" fill="#17202a">resultado com nota de relevância</text>
+<text x="330" y="277" font-size="13" fill="#17202a">uso típico: logs (pilha ELK)</text>
+</svg>
+
+<h4>Elasticsearch: o motor de busca</h4>
+<ul>
+<li>É um motor de <strong>busca e análise distribuído</strong>, construído sobre a biblioteca <strong>Apache Lucene</strong>.</li>
+<li>Guarda os dados como <strong>documentos JSON</strong>. Os documentos ficam em <strong>índices</strong>: o índice é a unidade básica de armazenamento, onde se grava e se consulta.</li>
+<li>Para achar palavras rápido, usa o <strong>índice invertido</strong>: cada termo aponta para os documentos que o contêm.</li>
+<li>A busca textual vem ordenada por <strong>relevância</strong>. Cada documento ganha uma nota (<code>_score</code>), calculada pelo BM25 com a frequência do termo, a raridade do termo e o tamanho do documento. Nota maior, documento mais relevante.</li>
+<li>Escala dividindo cada índice em <strong>shards</strong> espalhados pelos nós do cluster. Cada documento fica em um só shard primário. As <strong>réplicas</strong> são cópias dos shards primários: dão redundância e atendem leituras.</li>
+<li>Uso típico: logs e métricas. É o "E" da pilha <strong>ELK</strong>: <strong>E</strong>lasticsearch (guarda e busca), <strong>L</strong>ogstash (coleta e trata os dados) e <strong>K</strong>ibana (interface e painéis).</li>
+</ul>
+
+<div class="exemplo">
+<p>A Procergs guarda três mensagens de log no Elasticsearch: doc 1 "login falhou", doc 2 "login lento", doc 3 "backup falhou". O índice invertido fica assim:</p>
+<table>
+<thead><tr><th>Termo</th><th>Documentos</th></tr></thead>
+<tbody>
+<tr><td>backup</td><td>3</td></tr>
+<tr><td>falhou</td><td>1, 3</td></tr>
+<tr><td>lento</td><td>2</td></tr>
+<tr><td>login</td><td>1, 2</td></tr>
+</tbody>
+</table>
+<ol>
+<li>A busca "login falhou" olha só as linhas <code>login</code> e <code>falhou</code>, sem ler os três documentos.</li>
+<li>Os docs 1, 2 e 3 têm pelo menos um termo e voltam no resultado.</li>
+<li>O doc 1 tem os dois termos: ganha a maior nota e aparece primeiro.</li>
+</ol>
+</div>
+
+<h3>Teorema CAP</h3>
+<p>Formulado por <strong>Eric Brewer</strong> (a ideia surgiu em 1998 e ficou famosa na palestra dele no simpósio PODC de 2000): um sistema distribuído que compartilha dados pode ter no máximo duas de três propriedades.</p>
+<ul>
+<li><strong>C, consistência:</strong> todos enxergam a mesma cópia atualizada do dado.</li>
+<li><strong>A, disponibilidade:</strong> todo pedido recebe resposta.</li>
+<li><strong>P, tolerância a partição:</strong> o sistema continua mesmo com a rede dividida em pedaços que não se falam.</li>
+</ul>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Leitura correta do CAP. Sem partição de rede, dá para ter consistência e disponibilidade. Quando a partição acontece, é preciso escolher: priorizar C, recusando ou esperando para não mostrar dado velho, ou priorizar A, respondendo sempre, talvez com dado desatualizado, e acertando depois.</title>
+<defs><marker id="sD6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="20" y="20" width="250" height="60" rx="10" fill="#2e7d32"/>
+<text x="145" y="46" font-size="14" fill="#ffffff" text-anchor="middle">Rede normal</text>
+<text x="145" y="66" font-size="13" fill="#ffffff" text-anchor="middle">dá para ter C e A</text>
+<rect x="350" y="20" width="250" height="60" rx="10" fill="#b3261e"/>
+<text x="475" y="46" font-size="14" fill="#ffffff" text-anchor="middle">Partição (P) aconteceu</text>
+<text x="475" y="66" font-size="13" fill="#ffffff" text-anchor="middle">escolha obrigatória</text>
+<line x1="270" y1="50" x2="348" y2="50" stroke="#4a5868" stroke-width="2" marker-end="url(#sD6)"/>
+<line x1="430" y1="80" x2="350" y2="118" stroke="#4a5868" stroke-width="2" marker-end="url(#sD6)"/>
+<line x1="520" y1="80" x2="520" y2="118" stroke="#4a5868" stroke-width="2" marker-end="url(#sD6)"/>
+<rect x="120" y="120" width="235" height="95" rx="10" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="237" y="145" font-size="14" fill="#0b4f8f" text-anchor="middle" font-weight="bold">Prioriza C (CP)</text>
+<text x="237" y="168" font-size="13" fill="#17202a" text-anchor="middle">recusa ou espera</text>
+<text x="237" y="188" font-size="13" fill="#17202a" text-anchor="middle">para não mostrar</text>
+<text x="237" y="206" font-size="13" fill="#17202a" text-anchor="middle">dado velho</text>
+<rect x="385" y="120" width="215" height="95" rx="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="492" y="145" font-size="14" fill="#b5562b" text-anchor="middle" font-weight="bold">Prioriza A (AP)</text>
+<text x="492" y="168" font-size="13" fill="#17202a" text-anchor="middle">responde sempre,</text>
+<text x="492" y="188" font-size="13" fill="#17202a" text-anchor="middle">talvez desatualizado;</text>
+<text x="492" y="206" font-size="13" fill="#17202a" text-anchor="middle">acerta depois</text>
+</svg>
+<p>O próprio Brewer escreveu, em 2012, que a fórmula "2 de 3" engana. Partições são raras. Enquanto não há partição, dá para ter C e A. <strong>Na partição</strong>, o projetista escolhe entre C e A.</p>
+
+<h4>BASE × ACID</h4>
+<ul>
+<li><strong>BASE:</strong> <em>Basically Available, Soft state, Eventually consistent</em>, ou seja, basicamente disponível, estado flexível e <strong>consistência eventual</strong> (as réplicas ficam iguais com o tempo).</li>
+<li>ACID e BASE são dois extremos: ACID prioriza consistência; BASE prioriza disponibilidade.</li>
+</ul>
+
+<h4>Sharding e replicação</h4>
+<ul>
+<li><strong>Sharding (fragmentação):</strong> divide os dados entre máquinas. No MongoDB, a <strong>chave de shard</strong> decide em qual shard cada documento fica. Aumenta capacidade.</li>
+<li><strong>Replicação:</strong> várias máquinas guardam <strong>cópias</strong> dos mesmos dados. No MongoDB, o <em>replica set</em> tem um primário que recebe as escritas. Dá redundância e alta disponibilidade.</li>
+</ul>
+
+<h3>OLTP × OLAP</h3>
+<table>
+<thead><tr><th>Ponto</th><th>OLTP (transacional)</th><th>OLAP (analítico)</th></tr></thead>
+<tbody>
+<tr><td>Uso</td><td>operar o negócio: emitir guia, matricular aluno</td><td>analisar: tendências, painéis, decisão</td></tr>
+<tr><td>Consultas</td><td>curtas, poucas linhas, muita escrita</td><td>grandes, muitas linhas, quase só leitura</td></tr>
+<tr><td>Dados</td><td>atuais</td><td>atuais e históricos</td></tr>
+</tbody>
+</table>
+
+<h3>Data warehouse</h3>
+<p>Definição de <strong>Bill Inmon</strong>: data warehouse é uma coleção de dados</p>
+<ul>
+<li><strong>orientada a assunto</strong> (vendas, arrecadação, saúde), não a sistemas;</li>
+<li><strong>integrada</strong>: junta várias fontes com nomes, unidades e códigos padronizados;</li>
+<li><strong>não volátil</strong>: depois de carregado, o dado não é alterado nem apagado no dia a dia, só consultado;</li>
+<li><strong>variante no tempo</strong>: guarda histórico, e cada dado tem referência de tempo.</li>
+</ul>
+<p><strong>Data mart</strong> tem escopo menor, voltado a uma área (ex.: só a Secretaria da Fazenda).</p>
+<h4>ETL × ELT</h4>
+<ul>
+<li><strong>ETL</strong> (extrair, transformar, carregar): limpa e transforma <strong>antes</strong>, fora do destino, e carrega pronto.</li>
+<li><strong>ELT</strong> (extrair, carregar, transformar): carrega o dado bruto e transforma <strong>dentro</strong> do destino.</li>
+<li><strong>Data lake</strong>, só de passagem: repositório que guarda dados estruturados e não estruturados do jeito que chegam, sem definir o esquema antes.</li>
+</ul>
+
+<h3>Modelagem dimensional (Kimball)</h3>
+<ul>
+<li><strong>Fato:</strong> tabela das medidas numéricas de um evento (quantidade, valor). Tem chaves estrangeiras para as dimensões.</li>
+<li><strong>Dimensão:</strong> tabela do contexto, quase toda textual: quando, onde, quem, o quê.</li>
+<li><strong>Granularidade (grão):</strong> o que uma linha do fato representa (ex.: um atendimento por unidade por mês). Todas as linhas do fato têm o mesmo grão.</li>
+<li><strong>Esquema estrela:</strong> fato no centro, dimensões em volta, dimensões <strong>desnormalizadas</strong>.</li>
+<li><strong>Floco de neve (snowflake):</strong> as dimensões são <strong>normalizadas</strong> em várias tabelas (ex.: cidade → estado).</li>
+</ul>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Esquema estrela do exemplo. No centro, fato_atendimento com id_tempo e id_unid (chaves estrangeiras) e a medida qtd. Em volta, dim_tempo (id_tempo, ano, mes) e dim_unidade (id_unid, cidade). No floco de neve, cidade iria para outra tabela.</title>
+<rect x="215" y="40" width="190" height="130" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<rect x="215" y="40" width="190" height="32" rx="8" fill="#b5562b"/>
+<text x="310" y="61" font-size="14" fill="#ffffff" text-anchor="middle">fato_atendimento</text>
+<text x="230" y="96" font-size="13" fill="#6a3d9a">id_tempo (FK)</text>
+<text x="230" y="120" font-size="13" fill="#6a3d9a">id_unid (FK)</text>
+<text x="230" y="144" font-size="13" fill="#17202a">qtd (medida)</text>
+<rect x="15" y="55" width="150" height="100" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="15" y="55" width="150" height="32" rx="8" fill="#0b4f8f"/>
+<text x="90" y="76" font-size="14" fill="#ffffff" text-anchor="middle">dim_tempo</text>
+<text x="28" y="108" font-size="13" fill="#2e7d32">id_tempo (PK)</text>
+<text x="28" y="128" font-size="13" fill="#17202a">ano</text>
+<text x="28" y="146" font-size="13" fill="#17202a">mes</text>
+<rect x="455" y="55" width="150" height="100" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="455" y="55" width="150" height="32" rx="8" fill="#0b4f8f"/>
+<text x="530" y="76" font-size="14" fill="#ffffff" text-anchor="middle">dim_unidade</text>
+<text x="468" y="108" font-size="13" fill="#2e7d32">id_unid (PK)</text>
+<text x="468" y="128" font-size="13" fill="#17202a">cidade</text>
+<line x1="215" y1="92" x2="165" y2="104" stroke="#6a3d9a" stroke-width="2"/>
+<line x1="405" y1="116" x2="455" y2="104" stroke="#6a3d9a" stroke-width="2"/>
+<text x="15" y="195" font-size="13" fill="#2e7d32">Verde: chave primária da dimensão.</text>
+<text x="15" y="215" font-size="13" fill="#6a3d9a">Roxo: chave estrangeira no fato.</text>
+<text x="330" y="195" font-size="13" fill="#4a5868">Floco de neve: cidade iria</text>
+<text x="330" y="215" font-size="13" fill="#4a5868">para uma tabela à parte.</text>
+</svg>
+
+<h3>Operações OLAP</h3>
+<table>
+<thead><tr><th>Operação</th><th>O que faz</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Roll-up</td><td>sobe na hierarquia, resume</td><td>de mês para ano</td></tr>
+<tr><td>Drill-down</td><td>desce na hierarquia, detalha</td><td>de ano para mês</td></tr>
+<tr><td>Slice (fatia)</td><td>fixa um valor de uma dimensão</td><td>só o ano de 2025</td></tr>
+<tr><td>Dice (cubo menor)</td><td>seleciona em várias dimensões ao mesmo tempo</td><td>2025, só Pelotas e Rio Grande</td></tr>
+<tr><td>Pivot</td><td>gira os eixos da visão</td><td>cidades nas colunas, anos nas linhas</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p>Rodado no PostgreSQL 16. Grão mensal: Pelotas teve 120 e 80 (nov. e dez./2024), 150 e 90 (jan. e fev./2025). Roll-up de mês para ano:</p>
+<pre><code>SELECT u.cidade, t.ano, SUM(f.qtd) AS total
+FROM fato_atendimento f
+JOIN dim_tempo t   ON t.id_tempo = f.id_tempo
+JOIN dim_unidade u ON u.id_unid  = f.id_unid
+GROUP BY u.cidade, t.ano
+ORDER BY u.cidade, t.ano;</code></pre>
+<ol>
+<li>Pelotas 2024: 120 + 80 = <strong>200</strong>.</li>
+<li>Pelotas 2025: 150 + 90 = <strong>240</strong>.</li>
+<li>Rio Grande (60, 70, 40, 110): 2024 = <strong>130</strong>; 2025 = <strong>150</strong>.</li>
+<li>Acrescentar <code>WHERE t.ano = 2025</code> é um slice.</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>CAP não manda "escolher 2 de 3" sempre: na partição de rede, escolhe-se entre C e A.</li>
+<li>BASE troca consistência imediata por consistência eventual.</li>
+<li>Sharding divide os dados; replicação copia os mesmos dados.</li>
+<li>Não volátil quer dizer que o dado do DW não é alterado no dia a dia, não que fica em memória.</li>
+<li>Estrela tem dimensões desnormalizadas; floco de neve, normalizadas.</li>
+<li>Roll-up resume (mês para ano); drill-down detalha (ano para mês).</li>
+<li>Redis é chave-valor (em memória); MongoDB, documento; Cassandra, família de colunas; Neo4j, grafo.</li>
+<li>Elasticsearch é motor de busca: documentos JSON em índices, índice invertido e nota de relevância; não é chave-valor.</li>
+<li>No Elasticsearch, shards dividem o índice e réplicas copiam os shards.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>NoSQL: escala horizontal e esquema flexível.</li>
+<li>Tipos: chave-valor (Redis), documento (MongoDB), família de colunas (Cassandra) e grafo; Elasticsearch é busca sobre documentos JSON.</li>
+<li>CAP (Brewer): consistência, disponibilidade, tolerância a partição; na partição, C ou A.</li>
+<li>BASE: basicamente disponível, estado flexível, consistência eventual.</li>
+<li>OLTP opera o negócio; OLAP analisa o histórico.</li>
+<li>DW (Inmon): orientado a assunto, integrado, não volátil, variante no tempo.</li>
+<li>ETL transforma antes de carregar; ELT carrega e transforma no destino.</li>
+<li>Kimball: fato com medidas, dimensões com contexto, grão uniforme; estrela × floco de neve.</li>
+<li>OLAP: roll-up, drill-down, slice, dice, pivot.</li>
+</ul>
+</div>

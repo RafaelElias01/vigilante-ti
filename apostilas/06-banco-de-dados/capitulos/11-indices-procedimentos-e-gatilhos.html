@@ -1,0 +1,233 @@
+<h2>Índices, procedimentos e gatilhos</h2>
+
+<p>Três recursos do SGBD: o <strong>índice</strong> acelera buscas; o <strong>procedimento armazenado</strong> guarda lógica no banco; o <strong>gatilho</strong> roda sozinho quando a tabela muda.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 11, índices, procedimentos e gatilhos. No centro: Índices, rotinas e gatilhos. Seis ramos coloridos saem do centro. Índice: acelera a busca, custa na escrita, ocupa espaço. Estruturas: árvore B+: faixas, e ordem, hash: só igualdade. Tipos de índice: agrupado ou não agrupado, único, composto, prefixo à esquerda. Quando não ajuda: função na coluna, LIKE '%x', baixa seletividade. Procedimento: CALL, sem retorno, função: SELECT f(), devolve valor. Gatilho: BEFORE ou AFTER, por linha ou comando, OLD e NEW.</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="161" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Índices, rotinas</text><text x="310" y="180" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">e gatilhos</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Índice</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">acelera a busca</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">custa na escrita</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">ocupa espaço</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Estruturas</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">árvore B+: faixas</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">e ordem</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">hash: só igualdade</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Tipos de índice</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">agrupado ou não agrupado</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">único, composto</text><text x="105" y="201" font-size="12" fill="#17202a" text-anchor="middle">prefixo à esquerda</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Quando não ajuda</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">função na coluna</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">LIKE '%x'</text><text x="515" y="201" font-size="12" fill="#17202a" text-anchor="middle">baixa seletividade</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Procedimento</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">CALL, sem retorno</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">função: SELECT f()</text><text x="105" y="314" font-size="12" fill="#17202a" text-anchor="middle">devolve valor</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Gatilho</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">BEFORE ou AFTER</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">por linha ou comando</text><text x="515" y="314" font-size="12" fill="#17202a" text-anchor="middle">OLD e NEW</text>
+</svg>
+
+
+<h3>Índice: para que serve e quanto custa</h3>
+<ul>
+<li>É uma estrutura à parte, como o índice remissivo de um livro.</li>
+<li>Sem índice, o SGBD lê a tabela <strong>linha por linha</strong> (varredura sequencial, <em>Seq Scan</em> no PostgreSQL).</li>
+<li>Com índice, vai direto às linhas que interessam.</li>
+<li><strong>Custo:</strong> todo INSERT, UPDATE e DELETE também precisa atualizar cada índice da tabela. Índice demais deixa a escrita lenta e ocupa espaço.</li>
+</ul>
+<pre><code>CREATE INDEX ix_cpf ON contribuinte (cpf);
+CREATE UNIQUE INDEX ux_email ON servidor (email);
+DROP INDEX ix_cpf;  -- PostgreSQL</code></pre>
+
+<h3>Árvore B/B+ × hash</h3>
+<p>A <strong>árvore B+</strong> é o índice padrão da maioria dos SGBDs (no PostgreSQL, <code>CREATE INDEX</code> sem <code>USING</code> cria B-tree).</p>
+<ul>
+<li>Fica sempre <strong>balanceada</strong>: todas as folhas na mesma altura.</li>
+<li>Guarda as chaves <strong>em ordem</strong>. Por isso serve para <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>, <code>ORDER BY</code> e <code>LIKE 'abc%'</code>.</li>
+<li>Na B+, os dados (ou ponteiros para as linhas) ficam <strong>só nas folhas</strong>, e cada folha aponta para a próxima. Na árvore B original, valores aparecem também nos nós internos.</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Árvore B+ de matrículas. Raiz com 30 e 60, apontando para três folhas: 10, 20, 25; 30, 40, 50; 60, 70, 85. As folhas são ligadas em ordem. Para buscar de 25 a 45, o SGBD desce até a folha do 25 e anda pelas folhas ligadas, lendo 25, 30 e 40. Hash só serve para igualdade, não para faixa nem ORDER BY.</title>
+<defs><marker id="sD4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker>
+<marker id="sD5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker></defs>
+<rect x="240" y="15" width="140" height="40" rx="6" fill="#0b4f8f"/>
+<text x="310" y="41" font-size="14" fill="#ffffff" text-anchor="middle">30 | 60</text>
+<text x="400" y="40" font-size="12" fill="#4a5868">raiz</text>
+<line x1="260" y1="55" x2="110" y2="108" stroke="#4a5868" stroke-width="2" marker-end="url(#sD4)"/>
+<line x1="310" y1="55" x2="310" y2="108" stroke="#4a5868" stroke-width="2" marker-end="url(#sD4)"/>
+<line x1="360" y1="55" x2="510" y2="108" stroke="#4a5868" stroke-width="2" marker-end="url(#sD4)"/>
+<rect x="30" y="110" width="160" height="40" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="110" y="136" font-size="14" fill="#0b4f8f" text-anchor="middle">10 | 20 | <tspan fill="#2e7d32" font-weight="bold">25</tspan></text>
+<rect x="230" y="110" width="160" height="40" rx="6" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="310" y="136" font-size="14" fill="#2e7d32" text-anchor="middle" font-weight="bold">30 | 40 | <tspan fill="#0b4f8f" font-weight="normal">50</tspan></text>
+<rect x="430" y="110" width="160" height="40" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="510" y="136" font-size="14" fill="#0b4f8f" text-anchor="middle">60 | 70 | 85</text>
+<line x1="190" y1="130" x2="228" y2="130" stroke="#2e7d32" stroke-width="2" marker-end="url(#sD5)"/>
+<line x1="390" y1="130" x2="428" y2="130" stroke="#4a5868" stroke-width="2" marker-end="url(#sD4)"/>
+<text x="310" y="172" font-size="12" fill="#4a5868" text-anchor="middle">folhas ligadas em ordem</text>
+<rect x="30" y="185" width="560" height="55" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="45" y="207" font-size="13" fill="#17202a">Busca de 25 a 45: desce até o 25 e anda pelas folhas (verde).</text>
+<text x="45" y="228" font-size="13" fill="#b3261e">Hash: só igualdade (=); não serve para faixa nem ORDER BY.</text>
+</svg>
+
+<p>O <strong>índice hash</strong> guarda um código calculado da chave; a ordem se perde, então <strong>só serve para igualdade</strong>. No PostgreSQL: <code>CREATE INDEX ix ON t USING HASH (col);</code>.</p>
+
+<h3>Agrupado × não agrupado, único e composto</h3>
+<table>
+<thead><tr><th>Tipo</th><th>Como funciona</th><th>Quantos por tabela</th></tr></thead>
+<tbody>
+<tr><td>Agrupado (clustered)</td><td>as próprias linhas ficam gravadas na ordem da chave</td><td>um só</td></tr>
+<tr><td>Não agrupado (secundário)</td><td>estrutura separada com ponteiro para a linha</td><td>vários</td></tr>
+<tr><td>Único (UNIQUE)</td><td>não deixa repetir o valor indexado</td><td>vários</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Só pode haver <strong>um</strong> índice agrupado, porque as linhas só podem estar em uma ordem física.</li>
+<li><strong>SQL Server:</strong> a PRIMARY KEY cria índice agrupado se ainda não existir um.</li>
+<li><strong>MySQL/InnoDB:</strong> o índice agrupado é, em geral, a chave primária; o secundário guarda a chave primária para achar a linha.</li>
+<li><strong>PostgreSQL:</strong> PRIMARY KEY e UNIQUE criam índice único automaticamente. O comando <code>CLUSTER</code> reordena a tabela uma vez só; novas alterações não seguem a ordem.</li>
+<li>Nos livros, <strong>índice primário</strong> é o feito sobre o campo que ordena o arquivo (por isso é agrupado); <strong>secundário</strong> segue outra ordem.</li>
+</ul>
+
+<h4>Índice composto e o prefixo mais à esquerda</h4>
+<p>O índice <code>(ano, mes, uf)</code> é ordenado primeiro por ano, depois por mês, depois por UF, como uma lista telefônica por sobrenome e nome. Ele é eficiente quando a consulta filtra as colunas <strong>a partir da esquerda</strong>.</p>
+
+<svg viewBox="0 0 620 235" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Índice composto nas colunas ano, mes e uf. Consultas que filtram ano; ano e mes; ou ano, mes e uf usam o prefixo mais à esquerda e aproveitam bem o índice, em verde. Consultas que filtram só mes, só uf, ou mes e uf não começam pela coluna da esquerda, em vermelho: o MySQL diz que não usa o índice para essa busca, e o PostgreSQL pode até usar, mas com eficiência bem menor.</title>
+<rect x="20" y="15" width="180" height="40" fill="#0b4f8f"/>
+<text x="110" y="41" font-size="14" fill="#ffffff" text-anchor="middle">ano</text>
+<rect x="200" y="15" width="180" height="40" fill="#6a3d9a"/>
+<text x="290" y="41" font-size="14" fill="#ffffff" text-anchor="middle">mes</text>
+<rect x="380" y="15" width="180" height="40" fill="#4a5868"/>
+<text x="470" y="41" font-size="14" fill="#ffffff" text-anchor="middle">uf</text>
+<text x="570" y="41" font-size="12" fill="#4a5868">ordem</text>
+<rect x="20" y="70" width="280" height="105" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="35" y="93" font-size="13" fill="#2e7d32" font-weight="bold">Aproveita (prefixo)</text>
+<text x="35" y="116" font-size="13" fill="#17202a">WHERE ano = 2025</text>
+<text x="35" y="138" font-size="13" fill="#17202a">WHERE ano = 2025 AND mes = 5</text>
+<text x="35" y="160" font-size="13" fill="#17202a">WHERE ano, mes e uf</text>
+<rect x="320" y="70" width="280" height="105" rx="8" fill="#fdecd9" stroke="#b3261e" stroke-width="2"/>
+<text x="335" y="93" font-size="13" fill="#b3261e" font-weight="bold">Não começa pela esquerda</text>
+<text x="335" y="116" font-size="13" fill="#17202a">WHERE mes = 5</text>
+<text x="335" y="138" font-size="13" fill="#17202a">WHERE uf = 'RS'</text>
+<text x="335" y="160" font-size="13" fill="#17202a">WHERE mes = 5 AND uf = 'RS'</text>
+<text x="20" y="200" font-size="13" fill="#17202a">MySQL: sem prefixo à esquerda, não usa o índice na busca.</text>
+<text x="20" y="222" font-size="13" fill="#17202a">PostgreSQL: pode usar, mas é bem menos eficiente.</text>
+</svg>
+
+<h3>Quando o índice não ajuda</h3>
+<ul>
+<li><strong>Baixa seletividade:</strong> coluna com poucos valores distintos (sexo, UF numa base de dois estados). O filtro traz boa parte da tabela e o índice ajuda pouco.</li>
+<li><strong>Função sobre a coluna:</strong> <code>WHERE UPPER(nome) = 'ANA'</code> não usa o índice comum de <code>nome</code>. Solução no PostgreSQL: índice de expressão, <code>CREATE INDEX ON t (UPPER(nome))</code>.</li>
+<li><strong>LIKE com % no início:</strong> <code>LIKE '%silva'</code> não usa B-tree; <code>LIKE 'silva%'</code> pode usar (no PostgreSQL, fora da localidade C, o índice precisa da classe <code>text_pattern_ops</code>).</li>
+</ul>
+
+<h4>EXPLAIN: ver o plano</h4>
+<p><code>EXPLAIN</code> mostra o plano que o otimizador escolheu, sem executar. <code>EXPLAIN ANALYZE</code> <strong>executa de verdade</strong> e mostra tempos reais; num DELETE, apaga mesmo. Saídas reais (PostgreSQL 16, 200 mil linhas):</p>
+<pre><code>EXPLAIN SELECT * FROM contribuinte
+ WHERE cpf = '00000012345';
+-- Index Scan using ix_cpf on contribuinte
+
+EXPLAIN SELECT * FROM contribuinte
+ WHERE nome LIKE '%1234';
+-- Seq Scan on contribuinte
+
+EXPLAIN SELECT * FROM contribuinte
+ WHERE UPPER(cpf) = '00000012345';
+-- Parallel Seq Scan (sem índice de expressão)
+-- Index Scan using ix_upper (depois de criá-lo)</code></pre>
+
+<h3>Procedimentos armazenados × funções</h3>
+<p>Os dois são blocos de código guardados no banco (no PostgreSQL, em PL/pgSQL). Juntos, são chamados de rotinas.</p>
+<table>
+<thead><tr><th>Ponto</th><th>Procedimento</th><th>Função</th></tr></thead>
+<tbody>
+<tr><td>Como chama</td><td><code>CALL nome(...)</code>, sozinho</td><td>dentro de um comando: <code>SELECT nome(...)</code></td></tr>
+<tr><td>Retorno</td><td>não tem valor de retorno (pode ter parâmetros OUT)</td><td>devolve um valor (ou tabela)</td></tr>
+<tr><td>COMMIT dentro</td><td>pode, no PostgreSQL, se o CALL não estiver num bloco BEGIN</td><td>não pode</td></tr>
+</tbody>
+</table>
+
+<h3>Gatilhos (triggers)</h3>
+<p>Gatilho é uma rotina que o SGBD dispara <strong>sozinho</strong> quando acontece um evento na tabela: <code>INSERT</code>, <code>UPDATE</code> ou <code>DELETE</code> (no PostgreSQL, também <code>TRUNCATE</code>).</p>
+<ul>
+<li><strong>BEFORE:</strong> roda antes da operação. Serve para validar ou ajustar o dado. No PostgreSQL, um gatilho BEFORE por linha que devolve NULL <strong>cancela</strong> a operação naquela linha.</li>
+<li><strong>AFTER:</strong> roda depois. Bom para auditoria e para atualizar outras tabelas.</li>
+<li><strong>FOR EACH ROW:</strong> dispara uma vez <strong>por linha</strong> afetada. Um UPDATE em 10 linhas = 10 disparos.</li>
+<li><strong>FOR EACH STATEMENT:</strong> dispara uma vez <strong>por comando</strong>, mesmo que afete zero linhas. É o padrão no PostgreSQL se nada for dito.</li>
+<li><strong>NEW</strong> é a linha nova (INSERT e UPDATE). <strong>OLD</strong> é a linha antiga (UPDATE e DELETE).</li>
+</ul>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quais registros cada evento de gatilho por linha enxerga. INSERT: só NEW, com a linha que entra; OLD é nulo. UPDATE: OLD com a linha antes da mudança e NEW com a linha depois. DELETE: só OLD, com a linha que sai; NEW é nulo.</title>
+<rect x="20" y="15" width="180" height="40" rx="6" fill="#2e7d32"/>
+<text x="110" y="41" font-size="14" fill="#ffffff" text-anchor="middle">INSERT</text>
+<rect x="220" y="15" width="180" height="40" rx="6" fill="#0b4f8f"/>
+<text x="310" y="41" font-size="14" fill="#ffffff" text-anchor="middle">UPDATE</text>
+<rect x="420" y="15" width="180" height="40" rx="6" fill="#b3261e"/>
+<text x="510" y="41" font-size="14" fill="#ffffff" text-anchor="middle">DELETE</text>
+<rect x="20" y="70" width="180" height="50" rx="6" fill="#ffffff" stroke="#4a5868" stroke-dasharray="5,4"/>
+<text x="110" y="100" font-size="13" fill="#4a5868" text-anchor="middle">OLD = nulo</text>
+<rect x="220" y="70" width="180" height="50" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="310" y="92" font-size="13" fill="#b5562b" text-anchor="middle">OLD = linha antes</text>
+<text x="310" y="111" font-size="12" fill="#17202a" text-anchor="middle">salário 4000</text>
+<rect x="420" y="70" width="180" height="50" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="510" y="92" font-size="13" fill="#b5562b" text-anchor="middle">OLD = linha que sai</text>
+<text x="510" y="111" font-size="12" fill="#17202a" text-anchor="middle">salário 5000</text>
+<rect x="20" y="135" width="180" height="50" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="110" y="157" font-size="13" fill="#2e7d32" text-anchor="middle">NEW = linha que entra</text>
+<text x="110" y="176" font-size="12" fill="#17202a" text-anchor="middle">salário 4000</text>
+<rect x="220" y="135" width="180" height="50" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="310" y="157" font-size="13" fill="#2e7d32" text-anchor="middle">NEW = linha depois</text>
+<text x="310" y="176" font-size="12" fill="#17202a" text-anchor="middle">salário 4400</text>
+<rect x="420" y="135" width="180" height="50" rx="6" fill="#ffffff" stroke="#4a5868" stroke-dasharray="5,4"/>
+<text x="510" y="165" font-size="13" fill="#4a5868" text-anchor="middle">NEW = nulo</text>
+</svg>
+
+<div class="exemplo">
+<p>Auditoria de salários na Prefeitura de Pelotas, rodada no PostgreSQL 16. A função do gatilho grava em <code>auditoria</code> cada mudança em <code>servidor</code>.</p>
+<pre><code>CREATE FUNCTION fn_audita() RETURNS trigger AS $$
+BEGIN
+  IF TG_OP = 'DELETE' THEN
+    INSERT INTO auditoria
+      VALUES ('D', OLD.matricula, OLD.salario, NULL);
+    RETURN OLD;
+  ELSIF TG_OP = 'UPDATE' THEN
+    INSERT INTO auditoria
+      VALUES ('U', NEW.matricula, OLD.salario, NEW.salario);
+  ELSE
+    INSERT INTO auditoria
+      VALUES ('I', NEW.matricula, NULL, NEW.salario);
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER tg_audita
+  AFTER INSERT OR UPDATE OR DELETE ON servidor
+  FOR EACH ROW EXECUTE FUNCTION fn_audita();</code></pre>
+<p>Após inserir Ana (10, 4000) e Bruno (20, 5000), dar 10% a Ana e excluir Bruno, a <code>auditoria</code> ficou:</p>
+<pre><code> operacao | matricula | sal_antes | sal_depois
+----------+-----------+-----------+-----------
+ I        |        10 |           |    4000.00
+ I        |        20 |           |    5000.00
+ U        |        10 |   4000.00 |    4400.00
+ D        |        20 |   5000.00 |</code></pre>
+</div>
+
+<p><strong>Cursor</strong>, só de passagem: é um recurso para ler o resultado de uma consulta <strong>aos poucos</strong>, algumas linhas por vez (DECLARE, OPEN, FETCH, CLOSE), em vez de trazer tudo de uma vez.</p>
+
+<div class="atencao">
+<ul>
+<li>Índice acelera a leitura, mas encarece INSERT, UPDATE e DELETE.</li>
+<li>Hash só serve para igualdade; faixa, ORDER BY e LIKE 'abc%' pedem árvore B+.</li>
+<li>Só existe um índice agrupado por tabela.</li>
+<li>Índice composto (a, b, c) é eficiente com filtro em a, em a e b, ou em a, b e c.</li>
+<li>LIKE '%x' e função sobre a coluna impedem o uso do índice comum.</li>
+<li>EXPLAIN ANALYZE executa o comando de verdade.</li>
+<li>FOR EACH STATEMENT dispara uma vez por comando, mesmo com zero linhas afetadas.</li>
+<li>Em DELETE só existe OLD; em INSERT só existe NEW.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Índice evita a leitura linha por linha, ao custo de espaço e de escrita mais lenta.</li>
+<li>Árvore B+ é balanceada, ordenada, com folhas ligadas: igualdade e faixa.</li>
+<li>Hash: só igualdade.</li>
+<li>Agrupado guarda as linhas na ordem da chave (um por tabela); não agrupado aponta para a linha.</li>
+<li>Composto segue a regra do prefixo mais à esquerda.</li>
+<li>EXPLAIN mostra o plano; EXPLAIN ANALYZE executa e mede.</li>
+<li>Procedimento: CALL, sem valor de retorno; função: usada dentro do SELECT e devolve valor.</li>
+<li>Gatilho: BEFORE ou AFTER; por linha ou por comando; usa OLD e NEW.</li>
+</ul>
+</div>

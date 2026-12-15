@@ -1,0 +1,220 @@
+<h2>SQL: junções e subconsultas</h2>
+
+<p>Junção (JOIN) monta linhas com colunas de duas tabelas. Subconsulta é um SELECT dentro de outro. Seguimos com SERVIDOR (6 linhas) e SETOR (4 linhas) do capítulo anterior. Lembre: Elisa não tem setor e o setor Turismo não tem servidor.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 8, SQL: junções e subconsultas. No centro: Junções e subconsultas. Seis ramos coloridos saem do centro. INNER e OUTER: INNER: só quem casa, LEFT, RIGHT, FULL, sem par vira NULL. CROSS e autojunção: CROSS: produto, self join: a tabela com ela mesma. Sintaxe da junção: ON, USING, NATURAL, junção antiga, no WHERE. Subconsultas: escalar: um valor, IN e NOT IN, cuidado com NULL. EXISTS, ANY, ALL: correlacionada, tabela derivada, no FROM. Conjuntos: UNION, UNION ALL, INTERSECT, EXCEPT (MINUS).</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="161" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Junções e</text><text x="310" y="180" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">subconsultas</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">INNER e OUTER</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">INNER: só quem casa</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">LEFT, RIGHT, FULL</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">sem par vira NULL</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">CROSS e autojunção</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">CROSS: produto</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">self join: a tabela</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">com ela mesma</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Sintaxe da junção</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">ON, USING, NATURAL</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">junção antiga</text><text x="105" y="201" font-size="12" fill="#17202a" text-anchor="middle">no WHERE</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Subconsultas</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">escalar: um valor</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">IN e NOT IN</text><text x="515" y="201" font-size="12" fill="#17202a" text-anchor="middle">cuidado com NULL</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">EXISTS, ANY, ALL</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">correlacionada</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">tabela derivada</text><text x="105" y="314" font-size="12" fill="#17202a" text-anchor="middle">no FROM</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Conjuntos</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">UNION, UNION ALL</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">INTERSECT</text><text x="515" y="314" font-size="12" fill="#17202a" text-anchor="middle">EXCEPT (MINUS)</text>
+</svg>
+
+
+<h3>INNER JOIN e as junções externas</h3>
+<pre><code>SELECT s.nome, t.nome AS setor
+FROM servidor s
+     LEFT JOIN setor t ON s.id_setor = t.id_setor;</code></pre>
+<ul>
+<li><strong>INNER JOIN</strong> (ou só JOIN): só as linhas que casam pela condição do ON. Aqui, 5 linhas. Elisa e Turismo somem.</li>
+<li><strong>LEFT [OUTER] JOIN</strong>: todas as linhas da tabela da esquerda, pelo menos uma vez. Sem par, as colunas da direita vêm NULL. Aqui, 6 linhas (entra Elisa).</li>
+<li><strong>RIGHT [OUTER] JOIN</strong>: o espelho. Todas as da direita. Aqui, 6 linhas (entra Turismo).</li>
+<li><strong>FULL OUTER JOIN</strong>: as duas sobras juntas. Aqui, 7 linhas. MySQL não tem FULL OUTER JOIN.</li>
+</ul>
+
+<svg viewBox="0 0 620 268" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro diagramas de Venn com o círculo A, SERVIDOR com 6 linhas, e o círculo B, SETOR com 4 linhas, ligados por id_setor. A parte verde é o que entra no resultado. INNER JOIN: só a interseção, 5 linhas, os pares que casam. LEFT JOIN: todo o círculo A, 6 linhas, os pares mais Elisa, que não tem setor. RIGHT JOIN: todo o círculo B, 6 linhas, os pares mais Turismo, que não tem servidor. FULL OUTER JOIN: os dois círculos inteiros, 7 linhas, os pares mais Elisa mais Turismo.</title>
+<rect x="8" y="8" width="148" height="222" fill="#ffffff" stroke="#4a5868"/>
+<circle cx="58" cy="95" r="38" fill="#ffffff" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="108" cy="95" r="38" fill="#ffffff" stroke="#b5562b" stroke-width="2"/>
+<path d="M83,66.4 A38,38 0 0,1 83,123.6 A38,38 0 0,1 83,66.4 z" fill="#e4f4ea" stroke="none"/>
+<circle cx="58" cy="95" r="38" fill="none" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="108" cy="95" r="38" fill="none" stroke="#b5562b" stroke-width="2"/>
+<rect x="160" y="8" width="148" height="222" fill="#ffffff" stroke="#4a5868"/>
+<circle cx="210" cy="95" r="38" fill="#e4f4ea" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="260" cy="95" r="38" fill="#ffffff" stroke="#b5562b" stroke-width="2"/>
+<path d="M235,66.4 A38,38 0 0,1 235,123.6 A38,38 0 0,1 235,66.4 z" fill="#e4f4ea" stroke="none"/>
+<circle cx="210" cy="95" r="38" fill="none" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="260" cy="95" r="38" fill="none" stroke="#b5562b" stroke-width="2"/>
+<rect x="312" y="8" width="148" height="222" fill="#ffffff" stroke="#4a5868"/>
+<circle cx="362" cy="95" r="38" fill="#ffffff" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="412" cy="95" r="38" fill="#e4f4ea" stroke="#b5562b" stroke-width="2"/>
+<circle cx="362" cy="95" r="38" fill="none" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="412" cy="95" r="38" fill="none" stroke="#b5562b" stroke-width="2"/>
+<rect x="464" y="8" width="148" height="222" fill="#ffffff" stroke="#4a5868"/>
+<circle cx="514" cy="95" r="38" fill="#e4f4ea" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="564" cy="95" r="38" fill="#e4f4ea" stroke="#b5562b" stroke-width="2"/>
+<circle cx="514" cy="95" r="38" fill="none" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="564" cy="95" r="38" fill="none" stroke="#b5562b" stroke-width="2"/>
+<g font-size="13" fill="#0b4f8f" text-anchor="middle" font-weight="bold"><text x="83" y="32">INNER JOIN</text><text x="235" y="32">LEFT JOIN</text><text x="387" y="32">RIGHT JOIN</text><text x="539" y="32">FULL OUTER JOIN</text></g>
+<text x="10" y="256" font-size="13" fill="#0b4f8f" text-anchor="start">A = SERVIDOR (6 linhas)</text>
+<g font-size="13" fill="#17202a" text-anchor="middle"><text x="83" y="186">só os pares</text><text x="83" y="204">que casam</text><text x="235" y="186">+ Elisa</text><text x="235" y="204">(sem setor)</text><text x="387" y="186">+ Turismo</text><text x="387" y="204">(sem servidor)</text><text x="539" y="186">+ Elisa</text><text x="539" y="204">+ Turismo</text></g>
+<text x="350" y="256" font-size="13" fill="#2e7d32" text-anchor="start">verde = o que entra no resultado</text>
+<text x="190" y="256" font-size="13" fill="#b5562b" text-anchor="start">B = SETOR (4 linhas)</text>
+<g font-size="14" fill="#0b4f8f" text-anchor="middle" font-weight="bold"><text x="44" y="100">A</text><text x="196" y="100">A</text><text x="348" y="100">A</text><text x="500" y="100">A</text></g>
+<g font-size="14" fill="#b5562b" text-anchor="middle" font-weight="bold"><text x="122" y="100">B</text><text x="274" y="100">B</text><text x="426" y="100">B</text><text x="578" y="100">B</text></g>
+<g font-size="15" fill="#17202a" text-anchor="middle" font-weight="bold"><text x="83" y="162">5 linhas</text><text x="235" y="162">6 linhas</text><text x="387" y="162">6 linhas</text><text x="539" y="162">7 linhas</text></g>
+</svg>
+
+<p>Resultado real do FULL OUTER JOIN:</p>
+
+<svg viewBox="0 0 620 276" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Resultado real, no PostgreSQL 16, de SERVIDOR FULL OUTER JOIN SETOR pelo id_setor, com as colunas nome do servidor, setor e de onde veio a linha. Ana e Saúde, Bruno e Saúde, Carla e Educação, Diego e Educação, Fábio e Obras são pares, em verde, que também saem no INNER JOIN. Elisa com setor NULL, em laranja, existe só em SERVIDOR e é a linha que o LEFT JOIN acrescenta. Servidor NULL com Turismo, em azul, existe só em SETOR e é a linha que o RIGHT JOIN acrescenta. Total de 7 linhas: 5 pares, 1 só da esquerda e 1 só da direita; NULL preenche o lado que falta.</title>
+<g fill="#4a5868" stroke="#4a5868"><rect x="10" y="10" width="130" height="26"/><rect x="140" y="10" width="130" height="26"/><rect x="270" y="10" width="340" height="26"/></g>
+<g fill="#e4f4ea" stroke="#4a5868"><rect x="10" y="36" width="600" height="26"/><rect x="10" y="62" width="600" height="26"/><rect x="10" y="88" width="600" height="26"/><rect x="10" y="114" width="600" height="26"/></g>
+<rect x="10" y="140" width="600" height="26" fill="#fdecd9" stroke="#4a5868"/>
+<rect x="10" y="166" width="600" height="26" fill="#e4f4ea" stroke="#4a5868"/>
+<rect x="10" y="192" width="600" height="26" fill="#e3eef9" stroke="#4a5868"/>
+<g stroke="#4a5868"><line x1="140" y1="36" x2="140" y2="218"/><line x1="270" y1="36" x2="270" y2="218"/></g>
+<text x="280" y="210" font-size="13" fill="#0b4f8f" text-anchor="start">só em SETOR (o RIGHT acrescenta)</text>
+<g font-size="13" fill="#17202a" text-anchor="middle"><text x="75" y="54">Ana</text><text x="205" y="54">Saúde</text><text x="75" y="80">Bruno</text><text x="205" y="80">Saúde</text><text x="75" y="106">Carla</text><text x="205" y="106">Educação</text><text x="75" y="132">Diego</text><text x="205" y="132">Educação</text><text x="75" y="158">Elisa</text><text x="75" y="184">Fábio</text><text x="205" y="184">Obras</text><text x="205" y="210">Turismo</text></g>
+<g font-size="13" fill="#17202a" text-anchor="start"><text x="10" y="242">Resultado real no PostgreSQL 16: 7 linhas = 5 pares + 1 linha</text><text x="10" y="262">só da esquerda + 1 linha só da direita. NULL preenche o lado que falta.</text></g>
+<g font-size="13" fill="#2e7d32" text-anchor="start"><text x="280" y="54">par (também sai no INNER)</text><text x="280" y="80">par (também sai no INNER)</text><text x="280" y="106">par (também sai no INNER)</text><text x="280" y="132">par (também sai no INNER)</text><text x="280" y="184">par (também sai no INNER)</text></g>
+<g font-size="13" fill="#b3261e" text-anchor="middle" font-style="italic"><text x="205" y="158">NULL</text><text x="75" y="210">NULL</text></g>
+<text x="280" y="158" font-size="13" fill="#b5562b" text-anchor="start">só em SERVIDOR (o LEFT acrescenta)</text>
+<g font-size="13" fill="#ffffff" text-anchor="middle"><text x="75" y="28">s.nome</text><text x="205" y="28">setor</text><text x="440" y="28">de onde veio a linha</text></g>
+</svg>
+
+<div class="exemplo">
+<p><strong>Achar quem não tem par.</strong> LEFT JOIN + <code>IS NULL</code> no lado direito:</p>
+<pre><code>SELECT t.nome FROM setor t
+LEFT JOIN servidor s ON s.id_setor = t.id_setor
+WHERE s.matricula IS NULL;      -- Turismo</code></pre>
+</div>
+
+<h3>CROSS JOIN e autojunção</h3>
+<ul>
+<li><strong>CROSS JOIN</strong> é o produto cartesiano: cada linha de uma com cada linha da outra. N × M linhas: 6 × 4 = 24.</li>
+<li><code>FROM servidor, setor</code> (vírgula, sem condição) também é produto cartesiano.</li>
+<li><strong>Autojunção (self join)</strong>: a tabela com ela mesma, com dois apelidos.</li>
+</ul>
+<pre><code>SELECT f.nome AS servidor, c.nome AS chefe
+FROM servidor f
+     JOIN servidor c ON f.id_chefe = c.matricula;
+-- Bruno-Ana, Diego-Carla, Elisa-Ana (3 linhas)</code></pre>
+<p>Com LEFT JOIN, saem as 6 pessoas, e quem não tem chefe (Ana, Carla, Fábio) vem com chefe NULL.</p>
+
+<h3>ON, USING, NATURAL e a junção antiga</h3>
+<table>
+<thead><tr><th>Forma</th><th>Como casa</th><th>Cuidado</th></tr></thead>
+<tbody>
+<tr><td>ON s.id_setor = t.id_setor</td><td>condição que você escreve</td><td>a mais explícita</td></tr>
+<tr><td>USING (id_setor)</td><td>igualdade nas colunas de mesmo nome listadas</td><td>a coluna sai uma vez só</td></tr>
+<tr><td>NATURAL JOIN</td><td>igualdade em TODAS as colunas de mesmo nome</td><td>arriscado</td></tr>
+<tr><td>FROM a, b WHERE a.x = b.x</td><td>junção antiga (anterior ao SQL-92)</td><td>mesmo resultado do INNER</td></tr>
+</tbody>
+</table>
+<p>A armadilha do NATURAL: SERVIDOR e SETOR têm <strong>duas</strong> colunas com o mesmo nome, <code>id_setor</code> e <code>nome</code>. O NATURAL JOIN exige as duas iguais. Teste no PostgreSQL: <strong>0 linhas</strong> (nenhum servidor se chama "Saúde"). Com <code>USING (id_setor)</code>: 5 linhas.</p>
+
+<h3>Subconsultas</h3>
+<h4>Escalar: devolve um valor só</h4>
+<pre><code>SELECT nome, salario FROM servidor
+WHERE salario &gt; (SELECT AVG(salario) FROM servidor);
+-- média 4116,67: saem Ana e Carla</code></pre>
+<p>Se a subconsulta escalar devolver mais de uma linha, dá erro. Se devolver nenhuma, vale NULL.</p>
+
+<h4>IN, NOT IN e o perigo do NULL</h4>
+<pre><code>SELECT nome FROM setor
+WHERE id_setor NOT IN (SELECT id_setor FROM servidor);
+-- 0 linhas! (a lista tem o NULL da Elisa)</code></pre>
+
+<svg viewBox="0 0 620 308" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Por que NOT IN com NULL devolve zero linhas. Pergunta: 40, o setor Turismo, NOT IN a lista 10, 10, 20, 20, NULL, 30 vinda de SERVIDOR.id_setor? As comparações 40 diferente de 10, de 20 e de 30 dão TRUE, mas 40 diferente de NULL dá NULL. TRUE AND TRUE AND TRUE AND NULL resulta NULL. Como o WHERE só aceita TRUE, Turismo some e o resultado tem 0 linhas. Saída: usar NOT EXISTS, que devolve Turismo, ou filtrar a subconsulta com WHERE id_setor IS NOT NULL antes do NOT IN.</title>
+<defs><marker id="SETC" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="10" width="600" height="34" fill="#e3eef9" stroke="#0b4f8f"/>
+<line x1="84" y1="44" x2="84" y2="62" stroke="#4a5868" stroke-width="2" marker-end="url(#SETC)"/>
+<rect x="10" y="64" width="148" height="56" fill="#ffffff" stroke="#2e7d32"/>
+<line x1="236" y1="44" x2="236" y2="62" stroke="#4a5868" stroke-width="2" marker-end="url(#SETC)"/>
+<rect x="162" y="64" width="148" height="56" fill="#ffffff" stroke="#2e7d32"/>
+<line x1="388" y1="44" x2="388" y2="62" stroke="#4a5868" stroke-width="2" marker-end="url(#SETC)"/>
+<rect x="314" y="64" width="148" height="56" fill="#ffffff" stroke="#2e7d32"/>
+<line x1="540" y1="44" x2="540" y2="62" stroke="#4a5868" stroke-width="2" marker-end="url(#SETC)"/>
+<rect x="466" y="64" width="148" height="56" fill="#ffffff" stroke="#b3261e"/>
+<line x1="310" y1="120" x2="310" y2="140" stroke="#4a5868" stroke-width="2" marker-end="url(#SETC)"/>
+<rect x="10" y="142" width="600" height="34" fill="#ffffff" stroke="#b3261e"/>
+<line x1="310" y1="176" x2="310" y2="196" stroke="#4a5868" stroke-width="2" marker-end="url(#SETC)"/>
+<rect x="10" y="198" width="600" height="34" fill="#b3261e" stroke="#b3261e"/>
+<rect x="10" y="246" width="600" height="52" fill="#e4f4ea" stroke="#2e7d32"/>
+<g font-size="13" fill="#17202a" text-anchor="middle" font-family="monospace"><text x="84" y="86">40 &lt;&gt; 10</text><text x="236" y="86">40 &lt;&gt; 20</text><text x="388" y="86">40 &lt;&gt; 30</text><text x="540" y="86">40 &lt;&gt; NULL</text></g>
+<g font-size="13" fill="#2e7d32" text-anchor="start"><text x="20" y="266">Saída: use NOT EXISTS (devolve Turismo) ou filtre a subconsulta</text><text x="20" y="286">com WHERE id_setor IS NOT NULL antes do NOT IN.</text></g>
+<text x="310" y="220" font-size="13" fill="#ffffff" text-anchor="middle">WHERE só aceita TRUE: Turismo some e o resultado tem 0 linhas</text>
+<text x="310" y="32" font-size="14" fill="#0b4f8f" text-anchor="middle" font-family="monospace" font-weight="bold">Turismo: 40 NOT IN (10, 10, 20, 20, NULL, 30) ?</text>
+<g font-size="14" fill="#2e7d32" text-anchor="middle" font-weight="bold"><text x="84" y="108">TRUE</text><text x="236" y="108">TRUE</text><text x="388" y="108">TRUE</text></g>
+<text x="310" y="164" font-size="14" fill="#b3261e" text-anchor="middle" font-family="monospace" font-weight="bold">TRUE AND TRUE AND TRUE AND NULL = NULL</text>
+<text x="540" y="108" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="bold">NULL</text>
+</svg>
+
+<h4>EXISTS e subconsulta correlacionada</h4>
+<pre><code>SELECT t.nome FROM setor t
+WHERE NOT EXISTS (SELECT 1 FROM servidor s
+                  WHERE s.id_setor = t.id_setor);
+-- Turismo</code></pre>
+<ul>
+<li><strong>EXISTS</strong> é TRUE se a subconsulta devolve pelo menos uma linha. As colunas do SELECT interno não importam.</li>
+<li>O SGBD pode parar a subconsulta assim que acha a primeira linha.</li>
+<li><strong>Correlacionada</strong>: a subconsulta usa uma coluna da consulta de fora (<code>t.id_setor</code>). Ela é avaliada de novo para cada linha de fora.</li>
+</ul>
+<pre><code>-- quem ganha acima da média do próprio setor
+SELECT s.nome FROM servidor s
+WHERE s.salario &gt; (SELECT AVG(x.salario)
+                   FROM servidor x
+                   WHERE x.id_setor = s.id_setor);
+-- Ana e Carla</code></pre>
+
+<h4>ANY e ALL</h4>
+<ul>
+<li><code>&gt; ALL (subconsulta)</code>: maior que todos. <code>salario &gt; ALL</code> (salários de Técnico: 3500, 3500, 4000) dá Ana e Carla.</li>
+<li><code>&gt; ANY</code> (ou SOME): maior que pelo menos um. O mesmo teste dá Ana, Carla e Fábio.</li>
+<li><code>IN</code> equivale a <code>= ANY</code>; <code>NOT IN</code> equivale a <code>&lt;&gt; ALL</code>.</li>
+</ul>
+
+<h4>Subconsulta no FROM (tabela derivada)</h4>
+<pre><code>SELECT d.id_setor, d.folha
+FROM (SELECT id_setor, SUM(salario) AS folha
+      FROM servidor GROUP BY id_setor) AS d
+WHERE d.folha &gt; 5000;      -- setores 10 e 20</code></pre>
+<p>Vai entre parênteses. O padrão SQL exige o apelido (<code>AS d</code>).</p>
+
+<h3>Operadores de conjunto</h3>
+<p>Juntam o resultado de dois SELECT com o mesmo número de colunas e tipos compatíveis. Teste com <code>id_setor</code> de SETOR (10, 20, 30, 40) e de SERVIDOR (10, 10, 20, 20, NULL, 30):</p>
+<table>
+<thead><tr><th>Operador</th><th>Devolve</th><th>Teste</th></tr></thead>
+<tbody>
+<tr><td>UNION</td><td>tudo, sem repetidas</td><td>10, 20, 30, 40, NULL (5 linhas)</td></tr>
+<tr><td>UNION ALL</td><td>tudo, com repetidas</td><td>4 + 6 = 10 linhas</td></tr>
+<tr><td>INTERSECT</td><td>o que está nos dois</td><td>10, 20, 30</td></tr>
+<tr><td>EXCEPT (MINUS no Oracle)</td><td>o que está no primeiro e não no segundo</td><td>40</td></tr>
+</tbody>
+</table>
+<p>A ordem importa no EXCEPT: <code>servidor EXCEPT setor</code> devolve só o NULL. Nos conjuntos, dois NULL contam como iguais (o UNION mostrou um NULL só).</p>
+
+<div class="atencao">
+<ul>
+<li>LEFT JOIN preserva a tabela escrita à esquerda do JOIN.</li>
+<li>Filtro com IS NULL no lado de fora de um LEFT JOIN acha quem não tem par.</li>
+<li>CROSS JOIN gera N × M linhas, sem condição.</li>
+<li>NATURAL JOIN casa por todas as colunas de mesmo nome, não só pela chave.</li>
+<li>NOT IN com um NULL na subconsulta devolve 0 linhas; NOT EXISTS não tem esse problema.</li>
+<li>UNION tira repetidas; UNION ALL mantém todas.</li>
+<li>EXCEPT do padrão SQL se chama MINUS no Oracle.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>INNER JOIN traz só os pares que casam.</li>
+<li>LEFT, RIGHT e FULL OUTER JOIN completam o lado sem par com NULL.</li>
+<li>Autojunção usa a mesma tabela com dois apelidos.</li>
+<li>USING lista as colunas de junção; NATURAL usa todas as de mesmo nome.</li>
+<li>Subconsulta escalar devolve um valor; mais de uma linha é erro.</li>
+<li>Correlacionada usa coluna da consulta de fora e roda por linha.</li>
+<li>EXISTS testa se há pelo menos uma linha.</li>
+<li>&gt; ALL é maior que todos; &gt; ANY é maior que algum.</li>
+<li>UNION, INTERSECT e EXCEPT tiram repetidas, a menos que se use ALL.</li>
+</ul>
+</div>

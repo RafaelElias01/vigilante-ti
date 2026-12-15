@@ -18,6 +18,7 @@ Atualizado em 2026-12-15.
 - Apostila 01 (Português) e simulado na página pública (2026-12-12).
 - Apostila 02 (Raciocínio Lógico, 11 capítulos, 110 questões) e geração das apostilas pelo GitHub Actions (2026-12-15).
 - Apostila 05 (Segurança da Informação, 12 capítulos, 120 questões), em revisão do dono antes de publicar (2026-12-15).
+- Apostila 06 (Banco de Dados, 15 capítulos, 150 questões, cobre o item 7 do edital PGE-RS 2021), em PR, publicar só com o sim do dono (2026-12-15).
 - Apostila 07 (Redes de Computadores, 12 capítulos, 120 questões), em PR (2026-12-15).
 - Apostila 09 (Sistemas Operacionais, 12 capítulos, 120 questões), em PR, publicar só com o sim do dono (2026-12-15).
 - Apostila 10 (Algoritmos e Programação, 12 capítulos, 120 questões), publicação aprovada pelo dono (2026-12-15).

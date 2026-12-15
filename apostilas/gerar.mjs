@@ -19,6 +19,7 @@ export const APOSTILAS = [
   { numero: 3, pasta: '03-direito-administrativo', titulo: 'Direito Administrativo' },
   { numero: 4, pasta: '04-informatica-basica', titulo: 'Informática Básica' },
   { numero: 5, pasta: '05-seguranca-da-informacao', titulo: 'Segurança da Informação' },
+  { numero: 6, pasta: '06-banco-de-dados', titulo: 'Banco de Dados' },
   { numero: 7, pasta: '07-redes-de-computadores', titulo: 'Redes de Computadores' },
   { numero: 8, pasta: '08-engenharia-software', titulo: 'Engenharia de Software' },
   { numero: 9, pasta: '09-sistemas-operacionais', titulo: 'Sistemas Operacionais' },

@@ -1,0 +1,240 @@
+<h2>SQL: consultas e agregação</h2>
+
+<p>O <code>SELECT</code> é o comando que <strong>lê</strong> dados. Ele não altera nada no banco. Neste capítulo e nos dois seguintes usamos o mesmo banco pequeno de uma prefeitura. Repare nos <strong>NULL</strong>: eles são a fonte das pegadinhas.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 7, SQL: consultas e agregação. No centro: SELECT consultas. Seis ramos coloridos saem do centro. Estrutura: SELECT, FROM, WHERE, apelido com AS, DISTINCT. Filtros: BETWEEN, IN, LIKE, NOT, depois AND, depois OR. NULL: use IS NULL, lógica de 3 valores, = NULL não acha nada. Agregação: COUNT, SUM, AVG, MIN, MAX, ignoram NULL. GROUP BY e HAVING: WHERE filtra linhas, HAVING filtra grupos. Ordem e limite: ORDER BY, ordem lógica de execução, LIMIT, TOP, FETCH.</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="161" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SELECT</text><text x="310" y="180" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">consultas</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Estrutura</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">SELECT, FROM, WHERE</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">apelido com AS</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">DISTINCT</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Filtros</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">BETWEEN, IN, LIKE</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">NOT, depois AND,</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">depois OR</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">NULL</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">use IS NULL</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">lógica de 3 valores</text><text x="105" y="201" font-size="12" fill="#17202a" text-anchor="middle">= NULL não acha nada</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Agregação</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">COUNT, SUM, AVG</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">MIN, MAX</text><text x="515" y="201" font-size="12" fill="#17202a" text-anchor="middle">ignoram NULL</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">GROUP BY e HAVING</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">WHERE filtra linhas</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">HAVING filtra grupos</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Ordem e limite</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">ORDER BY</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">ordem lógica de execução</text><text x="515" y="314" font-size="12" fill="#17202a" text-anchor="middle">LIMIT, TOP, FETCH</text>
+</svg>
+
+
+<svg viewBox="0 0 620 392" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Banco de exemplo usado nos capítulos 7 a 9. Tabela SERVIDOR com as colunas matricula (chave primária), nome, cargo, salario, gratificacao, id_setor e id_chefe (chaves estrangeiras). Linhas: 1 Ana, Analista, 6000, gratificação 800, setor 10, chefe NULL; 2 Bruno, Técnico, 3500, gratificação NULL, setor 10, chefe 1; 3 Carla, Analista, 6500, 800, setor 20, chefe NULL; 4 Diego, Técnico, 3500, 300, setor 20, chefe 3; 5 Elisa, Estagiária, 1200, gratificação NULL, setor NULL, chefe 1; 6 Fábio, Técnico, 4000, gratificação NULL, setor 30, chefe NULL. A coluna id_chefe aponta para matricula da própria tabela. A coluna id_setor aponta para a tabela SETOR, que tem id_setor e nome: 10 Saúde, 20 Educação, 30 Obras e 40 Turismo, este sem nenhum servidor. NULL em vermelho significa valor ausente.</title>
+<defs><marker id="SETA" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#b5562b"/></marker></defs>
+<rect x="10" y="50" width="72" height="22" fill="#0b4f8f" stroke="#4a5868"/>
+<g fill="#4a5868" stroke="#4a5868"><rect x="82" y="50" width="58" height="22"/><rect x="140" y="50" width="82" height="22"/><rect x="222" y="50" width="64" height="22"/><rect x="286" y="50" width="92" height="22"/></g>
+<g fill="#fdecd9" stroke="#b5562b"><rect x="378" y="50" width="66" height="22"/><rect x="444" y="50" width="66" height="22"/></g>
+<rect x="10" y="72" width="72" height="132" fill="#e3eef9" stroke="#4a5868"/>
+<g fill="#ffffff" stroke="#4a5868"><rect x="82" y="72" width="58" height="132"/><rect x="140" y="72" width="82" height="132"/><rect x="222" y="72" width="64" height="132"/><rect x="286" y="72" width="92" height="132"/><rect x="378" y="72" width="66" height="132"/><rect x="444" y="72" width="66" height="132"/></g>
+<g stroke="#4a5868"><line x1="10" y1="94" x2="510" y2="94"/><line x1="10" y1="116" x2="510" y2="116"/><line x1="10" y1="138" x2="510" y2="138"/><line x1="10" y1="160" x2="510" y2="160"/><line x1="10" y1="182" x2="510" y2="182"/></g>
+<path d="M477,50 C477,14 46,14 46,48" fill="none" stroke="#b5562b" stroke-width="2" marker-end="url(#SETA)"/>
+<line x1="411" y1="204" x2="411" y2="246" stroke="#b5562b" stroke-width="2" marker-end="url(#SETA)"/>
+<rect x="376" y="248" width="70" height="22" fill="#0b4f8f" stroke="#4a5868"/>
+<rect x="446" y="248" width="90" height="22" fill="#4a5868" stroke="#4a5868"/>
+<rect x="376" y="270" width="70" height="22" fill="#e3eef9" stroke="#4a5868"/>
+<rect x="446" y="270" width="90" height="22" fill="#ffffff" stroke="#4a5868"/>
+<rect x="376" y="292" width="70" height="22" fill="#e3eef9" stroke="#4a5868"/>
+<rect x="446" y="292" width="90" height="22" fill="#ffffff" stroke="#4a5868"/>
+<rect x="376" y="314" width="70" height="22" fill="#e3eef9" stroke="#4a5868"/>
+<rect x="446" y="314" width="90" height="22" fill="#ffffff" stroke="#4a5868"/>
+<rect x="376" y="336" width="70" height="22" fill="#e3eef9" stroke="#4a5868"/>
+<rect x="446" y="336" width="90" height="22" fill="#ffffff" stroke="#4a5868"/>
+<rect x="10" y="264" width="16" height="14" fill="#0b4f8f" stroke="#4a5868"/>
+<rect x="10" y="290" width="16" height="14" fill="#fdecd9" stroke="#b5562b"/>
+<g font-size="12" fill="#17202a" text-anchor="middle"><text x="46" y="87">1</text><text x="111" y="87">Ana</text><text x="181" y="87">Analista</text><text x="254" y="87">6000</text><text x="332" y="87">800</text><text x="411" y="87">10</text><text x="46" y="109">2</text><text x="111" y="109">Bruno</text><text x="181" y="109">Técnico</text><text x="254" y="109">3500</text><text x="411" y="109">10</text><text x="477" y="109">1</text><text x="46" y="131">3</text><text x="111" y="131">Carla</text><text x="181" y="131">Analista</text><text x="254" y="131">6500</text><text x="332" y="131">800</text><text x="411" y="131">20</text><text x="46" y="153">4</text><text x="111" y="153">Diego</text><text x="181" y="153">Técnico</text><text x="254" y="153">3500</text><text x="332" y="153">300</text><text x="411" y="153">20</text><text x="477" y="153">3</text><text x="46" y="175">5</text><text x="111" y="175">Elisa</text><text x="181" y="175">Estagiária</text><text x="254" y="175">1200</text><text x="477" y="175">1</text><text x="46" y="197">6</text><text x="111" y="197">Fábio</text><text x="181" y="197">Técnico</text><text x="254" y="197">4000</text><text x="411" y="197">30</text><text x="411" y="285">10</text><text x="491" y="285">Saúde</text><text x="411" y="307">20</text><text x="491" y="307">Educação</text><text x="411" y="329">30</text><text x="491" y="329">Obras</text><text x="411" y="351">40</text><text x="491" y="351">Turismo</text></g>
+<text x="542" y="351" font-size="12" fill="#4a5868" text-anchor="start">sem servidor</text>
+<g font-size="12" fill="#b3261e" text-anchor="middle" font-style="italic"><text x="477" y="87">NULL</text><text x="332" y="109">NULL</text><text x="477" y="131">NULL</text><text x="332" y="175">NULL</text><text x="411" y="175">NULL</text><text x="332" y="197">NULL</text><text x="477" y="197">NULL</text></g>
+<g font-size="12" fill="#b5562b" text-anchor="middle"><text x="411" y="65">id_setor</text><text x="477" y="65">id_chefe</text><text x="262" y="18">FK id_chefe aponta para matricula (mesma tabela)</text></g>
+<g font-size="12" fill="#ffffff" text-anchor="middle"><text x="46" y="65">matricula</text><text x="111" y="65">nome</text><text x="181" y="65">cargo</text><text x="254" y="65">salario</text><text x="332" y="65">gratificacao</text><text x="411" y="263">id_setor</text><text x="491" y="263">nome</text></g>
+<g font-size="13" fill="#17202a" text-anchor="start"><text x="34" y="276">PK: chave primária</text><text x="34" y="302">FK: chave estrangeira</text><text x="50" y="328">= valor ausente (desconhecido)</text></g>
+<text x="10" y="328" font-size="13" fill="#b3261e" text-anchor="start" font-style="italic">NULL</text>
+<text x="10" y="354" font-size="13" fill="#b5562b" text-anchor="start">id_setor de SERVIDOR aponta para SETOR</text>
+<g font-size="14" fill="#0b4f8f" text-anchor="start" font-weight="bold"><text x="10" y="224">Tabela SERVIDOR</text><text x="376" y="378">Tabela SETOR</text></g>
+</svg>
+
+<h3>A estrutura do SELECT</h3>
+<pre><code>SELECT DISTINCT cargo AS funcao   -- colunas da saída
+FROM servidor                     -- de onde vêm
+WHERE salario &gt; 3000              -- filtro de linhas
+ORDER BY funcao;                  -- ordem da saída</code></pre>
+<ul>
+<li><strong>SELECT</strong> diz quais colunas sair. <code>SELECT *</code> traz todas.</li>
+<li><strong>AS</strong> dá um apelido (alias) à coluna ou à tabela: <code>servidor AS s</code>.</li>
+<li><strong>DISTINCT</strong> apaga linhas repetidas da saída. Sem ele, valem todas as linhas (ALL é o padrão).</li>
+<li>No exemplo, <code>SELECT DISTINCT cargo</code> devolve 3 linhas (Analista, Estagiária, Técnico), e não 6.</li>
+</ul>
+
+<h3>Filtrando linhas com WHERE</h3>
+<table>
+<thead><tr><th>Operador</th><th>Significa</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>= &lt;&gt; &lt; &gt; &lt;= &gt;=</td><td>comparação</td><td>salario &lt;&gt; 3500</td></tr>
+<tr><td>BETWEEN a AND b</td><td>faixa, com as pontas</td><td>salario BETWEEN 3500 AND 6000</td></tr>
+<tr><td>IN (lista)</td><td>igual a algum da lista</td><td>id_setor IN (10, 30)</td></tr>
+<tr><td>LIKE</td><td>padrão de texto</td><td>nome LIKE '_a%'</td></tr>
+<tr><td>IS NULL</td><td>valor ausente</td><td>gratificacao IS NULL</td></tr>
+<tr><td>NOT, AND, OR</td><td>lógica</td><td>NOT (cargo = 'Técnico')</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>BETWEEN é inclusivo</strong>: <code>BETWEEN 3500 AND 6000</code> é o mesmo que <code>&gt;= 3500 AND &lt;= 6000</code>. No exemplo, entram Ana (6000), Fábio (4000), Bruno e Diego (3500).</li>
+<li><strong>LIKE</strong>: <code>%</code> vale zero ou mais caracteres; <code>_</code> vale exatamente um. <code>'_a%'</code> = segunda letra "a" (só Carla). <code>'%a'</code> = termina em "a" (Ana, Carla, Elisa).</li>
+<li>O padrão do LIKE cobre o texto inteiro. Para achar "a" em qualquer ponto, use <code>'%a%'</code>.</li>
+</ul>
+
+<h4>Precedência: NOT, depois AND, depois OR</h4>
+<pre><code>SELECT nome FROM servidor
+WHERE cargo = 'Técnico' OR cargo = 'Analista'
+      AND salario &gt; 6000;</code></pre>
+<p>O AND é feito primeiro: <code>Técnico OR (Analista AND salario &gt; 6000)</code>. Saída: Bruno, Carla, Diego, Fábio (4 linhas). Com parênteses em <code>(Técnico OR Analista) AND salario &gt; 6000</code>, sai só Carla.</p>
+
+<h3>NULL e a lógica de três valores</h3>
+<p>NULL quer dizer "valor desconhecido". Comparar algo com NULL não dá TRUE nem FALSE: dá <strong>NULL</strong> (desconhecido). O WHERE só deixa passar linhas em que a condição é TRUE.</p>
+<pre><code>WHERE gratificacao = NULL   -- 0 linhas (sempre!)
+WHERE gratificacao IS NULL  -- Bruno, Elisa, Fábio</code></pre>
+<table>
+<thead><tr><th>Expressão</th><th>Resultado</th><th>Por quê</th></tr></thead>
+<tbody>
+<tr><td>7 = NULL</td><td>NULL</td><td>não se sabe se são iguais</td></tr>
+<tr><td>TRUE AND NULL</td><td>NULL</td><td>depende do desconhecido</td></tr>
+<tr><td>FALSE AND NULL</td><td>FALSE</td><td>um FALSE já decide o AND</td></tr>
+<tr><td>TRUE OR NULL</td><td>TRUE</td><td>um TRUE já decide o OR</td></tr>
+<tr><td>NOT NULL</td><td>NULL</td><td>negar o desconhecido segue desconhecido</td></tr>
+</tbody>
+</table>
+
+<h3>ORDER BY</h3>
+<ul>
+<li><code>ASC</code> (crescente) é o padrão; <code>DESC</code> é decrescente.</li>
+<li>Várias colunas: <code>ORDER BY cargo, salario DESC</code> ordena por cargo e, no empate, por salário decrescente.</li>
+<li>Sem ORDER BY, a ordem das linhas não é garantida.</li>
+</ul>
+<table>
+<thead><tr><th>SGBD</th><th>NULL com ASC</th><th>NULL com DESC</th></tr></thead>
+<tbody>
+<tr><td>PostgreSQL</td><td>no fim</td><td>no início</td></tr>
+<tr><td>MySQL</td><td>no início</td><td>no fim</td></tr>
+<tr><td>SQL Server</td><td>no início (NULL é o menor)</td><td>no fim</td></tr>
+</tbody>
+</table>
+<p>No PostgreSQL dá para escolher com <code>NULLS FIRST</code> ou <code>NULLS LAST</code>.</p>
+
+<h3>Funções de agregação</h3>
+<p>Agregação resume várias linhas em um valor: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>. Todas, menos <code>COUNT(*)</code>, <strong>ignoram NULL</strong>. Resultado real no PostgreSQL 16:</p>
+
+<svg viewBox="0 0 620 252" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Coluna gratificacao com os valores 800, NULL, 800, 300, NULL e NULL, e o resultado de cada agregação no PostgreSQL: COUNT(*) dá 6 porque conta todas as linhas; COUNT(gratificacao) dá 3 porque pula os 3 NULL; COUNT(DISTINCT gratificacao) dá 2, só 800 e 300; SUM(gratificacao) dá 1900, que é 800 mais 800 mais 300; AVG(gratificacao) dá 633,33, que é 1900 dividido por 3, com os NULL fora; AVG(COALESCE(gratificacao,0)) dá 316,67, que é 1900 dividido por 6. Mesma coluna, seis respostas: só COUNT(*) enxerga as linhas com NULL.</title>
+<rect x="10" y="10" width="140" height="28" fill="#4a5868" stroke="#4a5868"/>
+<g fill="#ffffff" stroke="#4a5868"><rect x="10" y="38" width="140" height="28"/><rect x="10" y="66" width="140" height="28"/><rect x="10" y="94" width="140" height="28"/><rect x="10" y="122" width="140" height="28"/><rect x="10" y="150" width="140" height="28"/><rect x="10" y="178" width="140" height="28"/></g>
+<g fill="#e3eef9" stroke="#0b4f8f"><rect x="175" y="10" width="435" height="30"/><rect x="175" y="46" width="435" height="30"/><rect x="175" y="82" width="435" height="30"/></g>
+<g fill="#e4f4ea" stroke="#2e7d32"><rect x="175" y="118" width="435" height="30"/><rect x="175" y="154" width="435" height="30"/></g>
+<rect x="175" y="190" width="435" height="30" fill="#fdecd9" stroke="#b5562b"/>
+<g font-size="12" fill="#17202a" text-anchor="end"><text x="600" y="30">conta todas as linhas</text><text x="600" y="66">pula os 3 NULL</text><text x="600" y="102">só 800 e 300</text><text x="600" y="138">800 + 800 + 300</text><text x="600" y="174">1900 ÷ 3 (NULL fora)</text><text x="600" y="210">1900 ÷ 6</text></g>
+<g font-size="13" fill="#0b4f8f" text-anchor="start" font-family="monospace" font-weight="bold"><text x="185" y="30">COUNT(*) = 6</text><text x="185" y="66">COUNT(gratificacao) = 3</text><text x="185" y="102">COUNT(DISTINCT gratificacao) = 2</text></g>
+<g font-size="13" fill="#17202a" text-anchor="middle"><text x="80" y="57">800</text><text x="80" y="113">800</text><text x="80" y="141">300</text></g>
+<g font-size="13" fill="#2e7d32" text-anchor="start" font-family="monospace" font-weight="bold"><text x="185" y="138">SUM(gratificacao) = 1900</text><text x="185" y="174">AVG(gratificacao) = 633,33</text></g>
+<g font-size="13" fill="#b3261e" text-anchor="middle" font-style="italic"><text x="80" y="85">NULL</text><text x="80" y="169">NULL</text><text x="80" y="197">NULL</text></g>
+<text x="10" y="240" font-size="13" fill="#b3261e" text-anchor="start">Mesma coluna, seis respostas: só COUNT(*) enxerga as linhas com NULL.</text>
+<text x="185" y="210" font-size="13" fill="#b5562b" text-anchor="start" font-family="monospace" font-weight="bold">AVG(COALESCE(gratificacao,0)) = 316,67</text>
+<text x="80" y="29" font-size="13" fill="#ffffff" text-anchor="middle">gratificacao</text>
+</svg>
+
+<ul>
+<li><code>COUNT(*)</code> conta linhas. <code>COUNT(coluna)</code> conta valores não nulos. <code>COUNT(DISTINCT coluna)</code> conta valores diferentes não nulos.</li>
+<li>Sem nenhuma linha, <code>SUM</code>, <code>AVG</code>, <code>MIN</code> e <code>MAX</code> devolvem NULL (não zero). <code>COUNT</code> devolve 0. Teste: setor 40 tem soma NULL e contagem 0.</li>
+<li><code>COALESCE(x, 0)</code> troca NULL por zero quando a regra de negócio pede isso.</li>
+</ul>
+
+<h3>GROUP BY e HAVING</h3>
+<pre><code>SELECT id_setor, COUNT(*) AS qtd,
+       SUM(salario) AS folha
+FROM servidor
+WHERE salario &gt; 2000        -- tira Elisa (1200)
+GROUP BY id_setor
+HAVING COUNT(*) &gt;= 2        -- tira o setor 30
+ORDER BY folha DESC;</code></pre>
+<table>
+<thead><tr><th>id_setor</th><th>qtd</th><th>folha</th></tr></thead>
+<tbody>
+<tr><td>20</td><td>2</td><td>10000.00</td></tr>
+<tr><td>10</td><td>2</td><td>9500.00</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>GROUP BY</strong> junta as linhas com o mesmo valor em um grupo. Cada grupo vira uma linha.</li>
+<li>Coluna do SELECT que não está numa agregação <strong>precisa</strong> estar no GROUP BY. Exceção no PostgreSQL: se o GROUP BY tem a chave primária, as outras colunas da tabela podem aparecer.</li>
+<li><strong>WHERE</strong> filtra linhas <strong>antes</strong> de agrupar. Não aceita agregação.</li>
+<li><strong>HAVING</strong> filtra <strong>grupos</strong> depois de agrupar. Usa agregação.</li>
+<li>Sem o WHERE, os NULL de <code>id_setor</code> formam um grupo próprio (só Elisa), como mostrou o teste.</li>
+</ul>
+
+<h3>Ordem lógica de execução</h3>
+<svg viewBox="0 0 620 272" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação entre a ordem em que o SELECT é escrito (SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT) e a ordem lógica em que o SGBD o processa: 1 FROM, 2 WHERE, 3 GROUP BY, 4 HAVING, 5 SELECT, 6 ORDER BY, 7 LIMIT. FROM e WHERE em azul escolhem e filtram linhas; GROUP BY e HAVING em verde formam e filtram grupos; SELECT em laranja monta as colunas; ORDER BY e LIMIT em roxo ordenam e cortam a saída. Como o apelido criado com AS nasce no passo 5, ele não pode ser usado no WHERE, passo 2, mas pode ser usado no ORDER BY, passo 6.</title>
+<defs><marker id="SETB" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<g fill="#ffffff" stroke="#4a5868"><rect x="9" y="32" width="74" height="34"/><rect x="97" y="32" width="74" height="34"/><rect x="185" y="32" width="74" height="34"/><rect x="273" y="32" width="74" height="34"/><rect x="361" y="32" width="74" height="34"/><rect x="449" y="32" width="74" height="34"/><rect x="537" y="32" width="74" height="34"/></g>
+<rect x="9" y="110" width="74" height="46" fill="#0b4f8f" stroke="#0b4f8f"/>
+<line x1="83" y1="133" x2="97" y2="133" stroke="#4a5868" stroke-width="2" marker-end="url(#SETB)"/>
+<rect x="97" y="110" width="74" height="46" fill="#0b4f8f" stroke="#0b4f8f"/>
+<line x1="171" y1="133" x2="185" y2="133" stroke="#4a5868" stroke-width="2" marker-end="url(#SETB)"/>
+<rect x="185" y="110" width="74" height="46" fill="#2e7d32" stroke="#2e7d32"/>
+<line x1="259" y1="133" x2="273" y2="133" stroke="#4a5868" stroke-width="2" marker-end="url(#SETB)"/>
+<rect x="273" y="110" width="74" height="46" fill="#2e7d32" stroke="#2e7d32"/>
+<line x1="347" y1="133" x2="361" y2="133" stroke="#4a5868" stroke-width="2" marker-end="url(#SETB)"/>
+<rect x="361" y="110" width="74" height="46" fill="#fdecd9" stroke="#b5562b"/>
+<line x1="435" y1="133" x2="449" y2="133" stroke="#4a5868" stroke-width="2" marker-end="url(#SETB)"/>
+<rect x="449" y="110" width="74" height="46" fill="#6a3d9a" stroke="#6a3d9a"/>
+<line x1="523" y1="133" x2="537" y2="133" stroke="#4a5868" stroke-width="2" marker-end="url(#SETB)"/>
+<rect x="537" y="110" width="74" height="46" fill="#6a3d9a" stroke="#6a3d9a"/>
+<text x="398" y="128" font-size="12" fill="#b5562b" text-anchor="middle">5</text>
+<g font-size="12" fill="#ffffff" text-anchor="middle"><text x="46" y="128">1</text><text x="134" y="128">2</text><text x="222" y="128">3</text><text x="310" y="128">4</text><text x="486" y="128">6</text><text x="574" y="128">7</text></g>
+<text x="10" y="186" font-size="13" fill="#0b4f8f" text-anchor="start">Azul: escolhe e filtra linhas. Verde: forma e filtra grupos.</text>
+<g font-size="13" fill="#17202a" text-anchor="middle"><text x="46" y="54">SELECT</text><text x="134" y="54">FROM</text><text x="222" y="54">WHERE</text><text x="310" y="54">GROUP BY</text><text x="398" y="54">HAVING</text><text x="486" y="54">ORDER BY</text><text x="574" y="54">LIMIT</text></g>
+<text x="10" y="208" font-size="13" fill="#6a3d9a" text-anchor="start">Laranja: monta as colunas. Roxo: ordena e corta a saída.</text>
+<g font-size="13" fill="#b3261e" text-anchor="start"><text x="10" y="236">O apelido (AS) nasce no passo 5: não vale no WHERE (passo 2),</text><text x="10" y="256">mas vale no ORDER BY (passo 6).</text></g>
+<text x="398" y="146" font-size="13" fill="#b5562b" text-anchor="middle">SELECT</text>
+<g font-size="13" fill="#ffffff" text-anchor="middle"><text x="46" y="146">FROM</text><text x="134" y="146">WHERE</text><text x="222" y="146">GROUP BY</text><text x="310" y="146">HAVING</text><text x="486" y="146">ORDER BY</text><text x="574" y="146">LIMIT</text></g>
+<text x="10" y="100" font-size="14" fill="#0b4f8f" text-anchor="start" font-weight="bold">Ordem lógica em que o SGBD processa</text>
+<text x="10" y="22" font-size="14" fill="#4a5868" text-anchor="start" font-weight="bold">Ordem em que você escreve</text>
+</svg>
+<pre><code>SELECT nome, salario * 12 AS anual
+FROM servidor WHERE anual &gt; 50000;
+-- ERRO: column "anual" does not exist
+SELECT nome, salario * 12 AS anual
+FROM servidor ORDER BY anual DESC;  -- funciona</code></pre>
+
+<h3>Limitando linhas</h3>
+<table>
+<thead><tr><th>SGBD</th><th>Sintaxe</th><th>Exemplo (2 maiores salários)</th></tr></thead>
+<tbody>
+<tr><td>PostgreSQL e MySQL</td><td>LIMIT n</td><td>ORDER BY salario DESC LIMIT 2</td></tr>
+<tr><td>SQL Server</td><td>TOP n</td><td>SELECT TOP 2 nome ... ORDER BY salario DESC</td></tr>
+<tr><td>Padrão SQL:2008</td><td>FETCH FIRST n ROWS ONLY</td><td>ORDER BY salario DESC FETCH FIRST 2 ROWS ONLY</td></tr>
+</tbody>
+</table>
+<p>No PostgreSQL, LIMIT e FETCH FIRST deram o mesmo resultado: Carla (6500) e Ana (6000). No SQL Server, o FETCH vem depois de <code>OFFSET</code> dentro do ORDER BY. Sempre use ORDER BY junto, senão as "primeiras" linhas são imprevisíveis.</p>
+
+<div class="atencao">
+<ul>
+<li><code>= NULL</code> nunca acha nada: o certo é <code>IS NULL</code>.</li>
+<li>BETWEEN inclui as duas pontas.</li>
+<li>AND é avaliado antes de OR: na dúvida, conte os parênteses.</li>
+<li><code>COUNT(*)</code> conta linhas com NULL; <code>COUNT(coluna)</code> não.</li>
+<li>AVG ignora NULL: a média não divide pelo total de linhas.</li>
+<li>SUM de zero linhas é NULL, não 0.</li>
+<li>Agregação no WHERE dá erro: filtro de grupo vai no HAVING.</li>
+<li>Apelido do SELECT não vale no WHERE, mas vale no ORDER BY.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>SELECT lê dados; DISTINCT tira repetidas; AS cria apelido.</li>
+<li>Precedência: NOT, depois AND, depois OR.</li>
+<li>LIKE: % é qualquer sequência, _ é um caractere.</li>
+<li>NULL comparado com qualquer coisa dá desconhecido; use IS NULL.</li>
+<li>A posição dos NULL no ORDER BY muda de um SGBD para outro.</li>
+<li>Agregações ignoram NULL, menos COUNT(*).</li>
+<li>WHERE filtra linhas antes do GROUP BY; HAVING filtra grupos depois.</li>
+<li>Ordem lógica: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.</li>
+<li>LIMIT (PostgreSQL, MySQL), TOP (SQL Server), FETCH FIRST (padrão).</li>
+</ul>
+</div>

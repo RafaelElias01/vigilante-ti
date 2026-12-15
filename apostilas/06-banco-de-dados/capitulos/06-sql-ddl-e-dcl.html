@@ -1,0 +1,198 @@
+<h2>SQL: DDL e DCL</h2>
+
+<p>A SQL é a linguagem padrão dos bancos relacionais. Os comandos costumam ser divididos em grupos. Este capítulo trata de dois deles: a <strong>DDL</strong>, que cria e altera a estrutura (tabelas, restrições), e a <strong>DCL</strong>, que dá e tira permissões.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 6, SQL: DDL e DCL. No centro: SQL DDL e DCL. Seis ramos coloridos saem do centro. Grupos da SQL: DDL, DML, DQL, DCL, DTL (= TCL), varia entre autores. CREATE TABLE: CHAR, VARCHAR, INTEGER, NUMERIC(p,s), DATE, TIMESTAMP. Restrições: PRIMARY e FOREIGN KEY, UNIQUE, NOT NULL, CHECK, DEFAULT. ALTER TABLE: ADD e DROP COLUMN, ADD CONSTRAINT, confere linhas antigas. DROP × TRUNCATE: DROP some com a tabela, TRUNCATE e DELETE: só as linhas. DCL: GRANT e REVOKE, WITH GRANT OPTION, PUBLIC = todos.</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="161" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SQL</text><text x="310" y="180" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">DDL e DCL</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Grupos da SQL</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">DDL, DML, DQL</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">DCL, DTL (= TCL)</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">varia entre autores</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">CREATE TABLE</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">CHAR, VARCHAR</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">INTEGER, NUMERIC(p,s)</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">DATE, TIMESTAMP</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Restrições</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">PRIMARY e FOREIGN KEY</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">UNIQUE, NOT NULL</text><text x="105" y="201" font-size="12" fill="#17202a" text-anchor="middle">CHECK, DEFAULT</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">ALTER TABLE</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">ADD e DROP COLUMN</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">ADD CONSTRAINT</text><text x="515" y="201" font-size="12" fill="#17202a" text-anchor="middle">confere linhas antigas</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DROP × TRUNCATE</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">DROP some com a tabela</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">TRUNCATE e DELETE:</text><text x="105" y="314" font-size="12" fill="#17202a" text-anchor="middle">só as linhas</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DCL</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">GRANT e REVOKE</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">WITH GRANT OPTION</text><text x="515" y="314" font-size="12" fill="#17202a" text-anchor="middle">PUBLIC = todos</text>
+</svg>
+
+
+<h3>Os subconjuntos da SQL</h3>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa dos subconjuntos da SQL em cinco colunas. DDL, definição de dados: CREATE, ALTER, DROP e TRUNCATE com asterisco. DML, manipulação de dados: INSERT, UPDATE e DELETE. DQL, consulta: SELECT. DCL, controle de acesso: GRANT e REVOKE. DTL, também chamada TCL, controle de transação: COMMIT, ROLLBACK e SAVEPOINT. Nota: a classificação varia entre autores e bancas; o Oracle põe GRANT, REVOKE e TRUNCATE na DDL e SELECT na DML; há quem chame a TCL de DTL; o asterisco indica que TRUNCATE é DDL no MySQL e no Oracle.</title>
+<rect x="10" y="10" width="116" height="46" fill="#0b4f8f"/><rect x="130" y="10" width="116" height="46" fill="#2e7d32"/><rect x="250" y="10" width="116" height="46" fill="#6a3d9a"/><rect x="370" y="10" width="116" height="46" fill="#b3261e"/><rect x="490" y="10" width="116" height="46" fill="#b5562b"/>
+<rect x="10" y="56" width="116" height="110" fill="#e3eef9" stroke="#0b4f8f"/><rect x="130" y="56" width="116" height="110" fill="#e4f4ea" stroke="#2e7d32"/><rect x="250" y="56" width="116" height="110" fill="#ffffff" stroke="#6a3d9a"/><rect x="370" y="56" width="116" height="110" fill="#ffffff" stroke="#b3261e"/><rect x="490" y="56" width="116" height="110" fill="#fdecd9" stroke="#b5562b"/>
+<g fill="#ffffff" text-anchor="middle"><g font-size="15"><text x="68" y="30">DDL</text><text x="188" y="30">DML</text><text x="308" y="30">DQL</text><text x="428" y="30">DCL</text><text x="548" y="30">DTL = TCL</text></g>
+<g font-size="12"><text x="68" y="48">definição</text><text x="188" y="48">manipulação</text><text x="308" y="48">consulta</text><text x="428" y="48">controle</text><text x="548" y="48">transação</text></g></g>
+<g font-size="13" text-anchor="middle" fill="#17202a"><text x="68" y="80">CREATE</text><text x="68" y="102">ALTER</text><text x="68" y="124">DROP</text><text x="68" y="146">TRUNCATE*</text>
+<text x="188" y="80">INSERT</text><text x="188" y="102">UPDATE</text><text x="188" y="124">DELETE</text><text x="308" y="80">SELECT</text>
+<text x="428" y="80">GRANT</text><text x="428" y="102">REVOKE</text><text x="548" y="80">COMMIT</text><text x="548" y="102">ROLLBACK</text><text x="548" y="124">SAVEPOINT</text></g>
+<g font-size="13"><text x="10" y="192" fill="#b3261e">A classificação varia entre autores e bancas:</text>
+<text x="10" y="212" fill="#17202a">Oracle: GRANT, REVOKE e TRUNCATE na DDL; SELECT na DML.</text>
+<text x="10" y="232" fill="#17202a">Há quem chame a TCL de DTL. *TRUNCATE é DDL no MySQL e no Oracle.</text></g>
+</svg>
+
+<ul>
+<li>A divisão em cinco grupos é didática. Cada autor e cada SGBD agrupa de um jeito.</li>
+<li>Editais como o da PGE-RS usam as siglas DML, DDL, DCL, <strong>DTL</strong> e <strong>DQL</strong>. A DTL (transação de dados) é o mesmo grupo chamado de <strong>TCL</strong>: COMMIT, ROLLBACK e SAVEPOINT. A DQL (consulta de dados) é o SELECT.</li>
+<li>Se a questão disser "segundo a classificação usual", use o mapa acima.</li>
+<li>Se citar um SGBD, vale a regra dele. No Oracle, todo comando DDL faz <strong>COMMIT implícito</strong> antes e depois.</li>
+</ul>
+
+<h3>CREATE TABLE e tipos de dados</h3>
+<table>
+<thead><tr><th>Tipo</th><th>Guarda</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>CHAR(n)</td><td>texto de tamanho fixo; completa com espaços</td><td>UF CHAR(2), CPF CHAR(11)</td></tr>
+<tr><td>VARCHAR(n)</td><td>texto de tamanho variável, até n</td><td>nome VARCHAR(80)</td></tr>
+<tr><td>INTEGER</td><td>inteiro (4 bytes no PostgreSQL)</td><td>matricula INTEGER</td></tr>
+<tr><td>NUMERIC(p,s) ou DECIMAL(p,s)</td><td>número exato: p dígitos no total, s depois da vírgula</td><td>salario NUMERIC(9,2)</td></tr>
+<tr><td>DATE</td><td>só a data</td><td>admissao DATE</td></tr>
+<tr><td>TIMESTAMP</td><td>data e hora</td><td>registrado_em TIMESTAMP</td></tr>
+<tr><td>BOOLEAN</td><td>verdadeiro, falso ou nulo</td><td>ativo BOOLEAN</td></tr>
+</tbody>
+</table>
+<ul>
+<li>CHAR(10) com "RS" ocupa 10 posições (RS + 8 espaços). VARCHAR(10) com "RS" guarda só 2. Texto maior que n dá erro.</li>
+<li>NUMERIC(6,2): 6 dígitos ao todo, 2 decimais. Maior valor: <strong>9999,99</strong>. Use NUMERIC para dinheiro, pois é exato.</li>
+<li>O SQL Server não tem BOOLEAN: para verdadeiro/falso usa BIT (1, 0 ou NULL).</li>
+</ul>
+
+<h3>Restrições (constraints)</h3>
+<ul>
+<li><strong>PRIMARY KEY</strong>: valor único e não nulo. No máximo uma por tabela (pode ter várias colunas).</li>
+<li><strong>FOREIGN KEY ... REFERENCES</strong>: o valor tem de existir na tabela referenciada. Garante a integridade referencial.</li>
+<li><strong>UNIQUE</strong>: não repete. Pode haver várias por tabela.</li>
+<li><strong>NOT NULL</strong>: a coluna não aceita nulo.</li>
+<li><strong>CHECK</strong>: o valor precisa passar num teste. Se o teste der nulo, passa.</li>
+<li><strong>DEFAULT</strong>: valor usado quando o INSERT não informa a coluna. Sem DEFAULT, entra nulo.</li>
+</ul>
+<pre><code>CREATE TABLE secretaria (
+  sigla CHAR(4)     PRIMARY KEY,
+  nome  VARCHAR(60) NOT NULL UNIQUE
+);
+CREATE TABLE servidor (
+  matricula INTEGER PRIMARY KEY,
+  nome      VARCHAR(80) NOT NULL,
+  cpf       CHAR(11) UNIQUE,
+  salario   NUMERIC(9,2) CHECK (salario &gt; 0),
+  admissao  DATE DEFAULT CURRENT_DATE,
+  ativo     BOOLEAN DEFAULT TRUE,
+  sigla_sec CHAR(4) REFERENCES secretaria (sigla)
+);</code></pre>
+<p>A restrição pode vir na coluna (como acima) ou no fim, como restrição de tabela. Chave composta só cabe no fim: <code>PRIMARY KEY (num_pedido, cod_produto)</code>.</p>
+
+<div class="exemplo">
+<p>O que o PostgreSQL 16 fez com esta tabela, comando a comando:</p>
+<ol>
+<li>INSERT de servidor com sigla_sec = 'XXXX': <strong>erro</strong>, a secretaria não existe (FK).</li>
+<li>INSERT com salario = 0: <strong>erro</strong> no CHECK. Com salario NULL: <strong>aceito</strong>, pois o teste deu nulo.</li>
+<li>INSERT sem informar admissao e ativo: entram a data de hoje e TRUE (DEFAULT).</li>
+<li>DELETE da secretaria SMED, que tem servidor: <strong>erro</strong>. Sem ON DELETE, a ação padrão é NO ACTION.</li>
+</ol>
+</div>
+<p>Para mudar esse comportamento, declara-se na FK: <code>ON DELETE CASCADE</code> (apaga os filhos), <code>ON DELETE SET NULL</code> (põe NULL na FK do filho) ou <code>ON DELETE RESTRICT</code> (impede). O MySQL só passou a respeitar CHECK na versão 8.0.16; antes, aceitava e ignorava.</p>
+
+<h3>ALTER TABLE</h3>
+<pre><code>ALTER TABLE servidor ADD COLUMN email VARCHAR(100);
+ALTER TABLE servidor DROP COLUMN ativo;
+ALTER TABLE servidor
+  ADD CONSTRAINT ck_nome CHECK (char_length(nome) &gt;= 3);
+ALTER TABLE servidor
+  ALTER COLUMN cpf SET NOT NULL;</code></pre>
+<ul>
+<li>ADD CONSTRAINT confere as linhas que já existem. Se alguma violar a regra, o comando falha.</li>
+<li>No PostgreSQL a palavra COLUMN é opcional: <code>ADD [COLUMN]</code>. A sintaxe exata muda um pouco entre SGBDs.</li>
+</ul>
+
+<h3>DROP, TRUNCATE e DELETE</h3>
+
+<svg viewBox="0 0 620 242" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação de três comandos sobre uma tabela. DELETE com WHERE: algumas linhas são riscadas e as outras ficam; é DML, aceita WHERE, apaga linha a linha, dispara gatilho de DELETE e pode ser desfeito com ROLLBACK. TRUNCATE: a estrutura da tabela continua, mas sem nenhuma linha; não aceita WHERE, não dispara ON DELETE e o ROLLBACK depende do SGBD. DROP TABLE: a tabela inteira some, marcada com um X vermelho; é DDL e leva junto dados, índices, restrições e a definição.</title>
+<g font-size="14" text-anchor="middle"><text x="108" y="22" fill="#2e7d32">DELETE ... WHERE</text><text x="313" y="22" fill="#b5562b">TRUNCATE TABLE</text><text x="518" y="22" fill="#b3261e">DROP TABLE</text></g>
+<rect x="38" y="34" width="140" height="22" fill="#2e7d32"/><rect x="243" y="34" width="140" height="22" fill="#b5562b"/>
+<g fill="#ffffff" stroke="#4a5868"><rect x="38" y="56" width="140" height="22"/><rect x="38" y="78" width="140" height="22"/><rect x="38" y="100" width="140" height="22"/></g>
+<path d="M48 89H168" stroke="#b3261e" stroke-width="2"/>
+<g fill="#ffffff" stroke="#b5562b" stroke-dasharray="4 3"><rect x="243" y="56" width="140" height="22"/><rect x="243" y="78" width="140" height="22"/><rect x="243" y="100" width="140" height="22"/></g>
+<rect x="448" y="34" width="140" height="88" fill="#ffffff" stroke="#4a5868" stroke-dasharray="4 3"/>
+<path d="M468 44L568 112M568 44L468 112" stroke="#b3261e" stroke-width="3"/>
+<g font-size="12" text-anchor="middle" fill="#17202a"><text x="108" y="72">linha fica</text><text x="108" y="94">linha apagada</text><text x="108" y="116">linha fica</text><text x="313" y="94">0 linhas</text></g>
+<g font-size="12" text-anchor="middle" fill="#ffffff"><text x="108" y="50">estrutura</text><text x="313" y="50">estrutura fica</text></g>
+<g font-size="12" text-anchor="middle"><g fill="#2e7d32"><text x="108" y="150">DML; aceita WHERE</text><text x="108" y="168">apaga linha a linha</text><text x="108" y="186">dispara gatilho DELETE</text><text x="108" y="204">desfaz com ROLLBACK</text></g>
+<g fill="#b5562b"><text x="313" y="150">sem WHERE: tira tudo</text><text x="313" y="168">estrutura continua</text><text x="313" y="186">não dispara ON DELETE</text><text x="313" y="204">ROLLBACK depende do SGBD</text></g>
+<g fill="#b3261e"><text x="518" y="150">DDL: apaga a tabela</text><text x="518" y="168">somem dados, índices,</text><text x="518" y="186">restrições e definição</text><text x="518" y="204">nada para consultar</text></g></g>
+<text x="10" y="234" font-size="13" fill="#17202a">DELETE sem WHERE também tira todas as linhas, mas mantém a tabela.</text>
+</svg>
+
+<p>O TRUNCATE é o ponto que mais muda entre SGBDs:</p>
+<table>
+<thead><tr><th>SGBD</th><th>Volta com ROLLBACK?</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>PostgreSQL</td><td>Sim, dentro da transação</td><td>falha se outra tabela tem FK para ela (ou use CASCADE)</td></tr>
+<tr><td>SQL Server</td><td>Sim, dentro da transação</td><td>não pode em tabela referenciada por FK</td></tr>
+<tr><td>MySQL</td><td>Não: faz COMMIT implícito</td><td>a documentação o classifica como DDL</td></tr>
+<tr><td>Oracle</td><td>Não: é DDL, com COMMIT implícito</td><td>a documentação o lista na DDL</td></tr>
+</tbody>
+</table>
+<p>No MySQL e no SQL Server, TRUNCATE zera o contador automático (AUTO_INCREMENT ou IDENTITY). No PostgreSQL, só com <code>RESTART IDENTITY</code>.</p>
+
+<h3>CREATE SCHEMA, CREATE DATABASE e CREATE INDEX</h3>
+<ul>
+<li><strong>CREATE SCHEMA</strong>: cria um "espaço de nomes" dentro do banco. Duas tabelas com o mesmo nome podem existir em schemas diferentes (rh.servidor e saude.servidor).</li>
+<li><strong>CREATE DATABASE</strong>: cria um banco inteiro. Não existe no padrão SQL; cada SGBD tem o seu.</li>
+<li><strong>CREATE INDEX</strong>: cria índice para acelerar buscas. PRIMARY KEY e UNIQUE já criam índice sozinhos. Detalhes no capítulo 11.</li>
+</ul>
+
+<h3>DCL: GRANT e REVOKE</h3>
+<pre><code>GRANT SELECT, INSERT ON servidor TO ana;
+GRANT SELECT ON contrato TO ana WITH GRANT OPTION;
+GRANT SELECT ON contrato TO PUBLIC;
+REVOKE INSERT ON servidor FROM ana;
+REVOKE SELECT ON contrato FROM ana CASCADE;</code></pre>
+<ul>
+<li>Privilégios de tabela: SELECT, INSERT, UPDATE, DELETE, REFERENCES (e outros, conforme o SGBD).</li>
+<li><strong>WITH GRANT OPTION</strong>: quem recebe pode repassar o privilégio.</li>
+<li><strong>PUBLIC</strong>: todos os usuários, inclusive os criados depois. Não se dá GRANT OPTION a PUBLIC.</li>
+<li><strong>Role</strong> (papel): grupo de privilégios. Dá-se o privilégio ao papel e o papel às pessoas: <code>GRANT leitura TO bia;</code></li>
+<li><code>REVOKE GRANT OPTION FOR</code> tira só o direito de repassar; o privilégio fica.</li>
+</ul>
+
+<svg viewBox="0 0 620 192" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cadeia de privilégios. O DBA dá SELECT a Ana com WITH GRANT OPTION. Ana repassa SELECT a Bia, sem a opção de repassar. Depois, REVOKE SELECT ON contrato FROM ana CASCADE: Ana e Bia perdem o SELECT. Sem CASCADE, o PostgreSQL recusa o REVOKE, porque o padrão dele é RESTRICT. Bia, sem GRANT OPTION, não consegue repassar o privilégio.</title>
+<defs><marker id="b6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0b4f8f"/></marker></defs>
+<rect x="10" y="44" width="120" height="40" fill="#4a5868"/><rect x="250" y="44" width="120" height="40" fill="#0b4f8f"/><rect x="490" y="44" width="120" height="40" fill="#2e7d32"/>
+<g font-size="14" fill="#ffffff" text-anchor="middle"><text x="70" y="69">DBA (dono)</text><text x="310" y="69">Ana</text><text x="550" y="69">Bia</text></g>
+<path d="M130 64H248" stroke="#0b4f8f" stroke-width="2" marker-end="url(#b6a)"/><path d="M370 64H488" stroke="#0b4f8f" stroke-width="2" marker-end="url(#b6a)"/>
+<g font-size="12" text-anchor="middle" fill="#0b4f8f"><text x="190" y="18">SELECT WITH</text><text x="190" y="34">GRANT OPTION</text><text x="430" y="18">SELECT</text><text x="430" y="34">(sem opção)</text></g>
+<g font-size="13"><text x="10" y="118" fill="#b3261e">REVOKE SELECT ON contrato FROM ana CASCADE;</text>
+<text x="10" y="138" fill="#17202a">Resultado: Ana e Bia perdem o SELECT.</text>
+<text x="10" y="158" fill="#4a5868">Sem CASCADE, o PostgreSQL recusa: o padrão dele é RESTRICT.</text>
+<text x="10" y="178" fill="#2e7d32">Bia, sem GRANT OPTION, não consegue repassar o SELECT.</text></g>
+</svg>
+
+<div class="atencao">
+<ul>
+<li>DROP apaga a tabela; TRUNCATE e DELETE apagam linhas e mantêm a tabela.</li>
+<li>Só DELETE aceita WHERE.</li>
+<li>TRUNCATE volta com ROLLBACK no PostgreSQL e no SQL Server; no MySQL e no Oracle, não.</li>
+<li>CHECK aceita NULL: para barrar nulo, some NOT NULL.</li>
+<li>PRIMARY KEY: uma por tabela; UNIQUE: várias.</li>
+<li>NUMERIC(p,s): p é o total de dígitos, não só a parte inteira.</li>
+<li>WITH GRANT OPTION deixa repassar; PUBLIC significa todos.</li>
+<li>DTL e TCL são o mesmo grupo: COMMIT, ROLLBACK e SAVEPOINT.</li>
+<li>DQL é o SELECT; quem não separa a DQL põe o SELECT na DML.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>DDL: CREATE, ALTER, DROP. DCL: GRANT, REVOKE. DTL (= TCL): COMMIT, ROLLBACK, SAVEPOINT. DQL: SELECT.</li>
+<li>A classificação dos subconjuntos varia entre autores e SGBDs.</li>
+<li>CHAR é fixo e completa com espaços; VARCHAR guarda só o necessário.</li>
+<li>NUMERIC(6,2) vai até 9999,99.</li>
+<li>Restrições: PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK e DEFAULT.</li>
+<li>ALTER TABLE: ADD COLUMN, DROP COLUMN, ADD CONSTRAINT.</li>
+<li>DROP some com a tabela; TRUNCATE esvazia; DELETE apaga com ou sem WHERE.</li>
+<li>WITH GRANT OPTION repassa; REVOKE ... CASCADE tira em cadeia.</li>
+</ul>
+</div>
