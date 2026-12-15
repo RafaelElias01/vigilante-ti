@@ -1,12 +1,15 @@
 // Portão das apostilas: gera de verdade e confere numeração, sumário e simulado no celular.
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import http from 'node:http';
+import os from 'node:os';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
-import { conferirCapitulo, gerar, paginasDoPdf } from '../gerar.mjs';
+import { conferirCapitulo, gerar, paginasDoPdf, publicar } from '../gerar.mjs';
+import { abrir, abrirPrivada, criarChave } from '../modelo/cofre.mjs';
 import { citaPosicao, sortear, validarBanco } from '../modelo/sorteio.mjs';
 
 const banco = Array.from({ length: 24 }, (_, i) => ({
@@ -49,8 +52,11 @@ test('capítulo com tabela larga ou dica em texto corrido é recusado', () => {
   }
 });
 
+let feitos;
+
 test('PDF numerado em todas as páginas e simulado que funciona no celular', { timeout: 180000 }, async () => {
-  const [feito] = await gerar();
+  feitos = await gerar();
+  const [feito] = feitos;
   const paginas = paginasDoPdf(feito.arqPdf);
   paginas.forEach((texto, i) => assert.match(texto, new RegExp(`pág\\. ${i + 1} de ${paginas.length}`), `página ${i + 1} sem número`));
   feito.paginas.forEach((pagina, i) => {
@@ -79,7 +85,7 @@ test('PDF numerado em todas as páginas e simulado que funciona no celular', { t
             if (temTexto && parseFloat(getComputedStyle(e).fontSize) < 16) achados.push(`texto pequeno ${e.tagName}`);
           }
           for (const e of document.querySelectorAll('button, select, #prova label')) {
-            if (e.getBoundingClientRect().height < 44) achados.push(`toque pequeno ${e.tagName}`);
+            if (e.getClientRects().length && e.getBoundingClientRect().height < 44) achados.push(`toque pequeno ${e.tagName}`);
           }
           return [...new Set(achados)];
         });
@@ -102,7 +108,7 @@ test('PDF numerado em todas as páginas e simulado que funciona no celular', { t
 });
 
 // Já aconteceu: a certa em sequência fixa (A, C, E, B, D) e quase sempre a mais longa.
-for (const pasta of ['01-portugues', '02-raciocinio-logico']) test(`o banco real não entrega a resposta pela posição nem pelo tamanho (${pasta})`, async () => {
+for (const pasta of ['01-portugues', '02-raciocinio-logico', '03-direito-administrativo']) test(`o banco real não entrega a resposta pela posição nem pelo tamanho (${pasta})`, async () => {
   const q = JSON.parse(await readFile(new URL(`../${pasta}/questoes.json`, import.meta.url), 'utf8'));
   for (let passo = 1; passo <= 10; passo++) {
     const iguais = q.slice(passo).filter((x, i) => x.correta === q[i].correta).length;
@@ -115,12 +121,49 @@ for (const pasta of ['01-portugues', '02-raciocinio-logico']) test(`o banco real
 });
 
 // A versão da página tem trava de script (CSP): se o hash errar, o botão não faz nada.
-test('simulado publicado funciona com a trava ligada', { timeout: 60000 }, async () => {
-  const [a] = JSON.parse(await readFile(new URL('../publicado/lista.json', import.meta.url), 'utf8'));
+test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, async () => {
+  const senha = 'teste-de-cofre';
+  const chave = await criarChave(senha, 1000);
+  feitos ??= await gerar();
+  const pasta = await mkdtemp(path.join(os.tmpdir(), 'publicado-'));
+  await publicar(feitos.slice(0, 1), { destino: pasta, chave });
+  const [a] = JSON.parse(await readFile(path.join(pasta, 'lista.json'), 'utf8'));
+  const original = await readFile(feitos[0].arqPdf);
+  const cifrado = await readFile(path.join(pasta, a.cifrado));
+  assert.equal(cifrado.subarray(0, 4).toString(), 'VTI1');
+  assert.ok(!cifrado.includes('%PDF'));
+  assert.deepEqual(Buffer.from(await abrir(cifrado, await abrirPrivada(chave, senha))), original);
+  await assert.rejects(abrirPrivada(chave, 'outra-senha'), /senha/);
+  const htmlSimulado = await readFile(path.join(pasta, a.simulado), 'utf8');
+  assert.ok(!htmlSimulado.includes(feitos[0].banco[0].enunciado.slice(0, 40)), 'questão em claro no simulado publicado');
+
+  const servidor = http.createServer(async (pedido, resposta) => {
+    try {
+      const corpo = await readFile(path.join(pasta, path.basename(decodeURIComponent(new URL(pedido.url, 'http://x').pathname))));
+      resposta.writeHead(200, { 'content-type': pedido.url.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/octet-stream' });
+      resposta.end(corpo);
+    } catch {
+      resposta.writeHead(404).end();
+    }
+  });
+  await new Promise((pronto) => servidor.listen(0, '127.0.0.1', pronto));
+  const base = `http://127.0.0.1:${servidor.address().port}/`;
   const navegador = await chromium.launch();
   try {
-    const pagina = await navegador.newPage({ viewport: { width: 360, height: 800 } });
-    await pagina.goto(new URL(`../publicado/${a.simulado}`, import.meta.url).href);
+    const contexto = await navegador.newContext({ viewport: { width: 360, height: 800 }, acceptDownloads: true });
+    const pagina = await contexto.newPage();
+    const erros = [];
+    pagina.on('pageerror', (e) => erros.push(e.message));
+    pagina.on('console', (m) => m.type() === 'error' && erros.push(m.text()));
+    await pagina.goto(`${base}${a.simulado}`);
+    assert.ok(await pagina.locator('#entrar').isVisible());
+    assert.ok(!(await pagina.locator('#conteudo').isVisible()));
+    await pagina.fill('#senha', 'outra-senha');
+    await pagina.click('#entrar button');
+    await pagina.waitForFunction(() => /errada/.test(document.getElementById('aviso').textContent));
+    await pagina.fill('#senha', senha);
+    await pagina.click('#entrar button');
+    await pagina.locator('#conteudo').waitFor();
     await pagina.click('#corrigir');
     assert.match(await pagina.textContent('#placar'), /Você acertou 0 de 30/);
     await pagina.locator('#prova input').first().check();
@@ -132,7 +175,26 @@ test('simulado publicado funciona com a trava ligada', { timeout: 60000 }, async
     assert.equal(await pagina.locator('#prova fieldset').count(), 10, 'mudar a quantidade não refez a prova');
     assert.ok(await pagina.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     assert.ok((await pagina.locator('.volta a').boundingBox()).height >= 44);
+    assert.deepEqual((await new AxeBuilder({ page: pagina }).analyze()).violations.map((v) => v.id), []);
+
+    // Mesma aba: a senha já digitada vale para baixar o PDF.
+    await pagina.goto(`${base}baixar.html#${a.numero}`);
+    assert.equal(await pagina.inputValue('#senha'), senha);
+    const [baixado] = await Promise.all([pagina.waitForEvent('download'), pagina.click('#entrar button')]);
+    assert.equal(baixado.suggestedFilename(), a.nome);
+    assert.deepEqual(await readFile(await baixado.path()), original);
+    assert.deepEqual((await new AxeBuilder({ page: pagina }).analyze()).violations.map((v) => v.id), []);
+
+    // Aba nova, sem senha: não abre nada.
+    const outra = await (await navegador.newContext()).newPage();
+    await outra.goto(`${base}baixar.html`);
+    await outra.fill('#senha', 'chute');
+    await outra.click('#entrar button');
+    await outra.waitForFunction(() => /errada/.test(document.getElementById('aviso').textContent));
+    assert.deepEqual(erros, []);
   } finally {
     await navegador.close();
+    servidor.close();
+    await rm(pasta, { recursive: true, force: true });
   }
 });

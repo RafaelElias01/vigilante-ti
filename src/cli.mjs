@@ -116,7 +116,7 @@ export async function principal(args = process.argv.slice(2)) {
   const apostilas = JSON.parse(await readFile(path.join(publicado, 'lista.json'), 'utf8'));
   await mkdir(path.join(pastaSite, 'apostilas'), { recursive: true });
   for (const a of apostilas) {
-    for (const nome of [a.pdf, a.simulado]) await copyFile(path.join(publicado, nome), path.join(pastaSite, 'apostilas', nome));
+    for (const nome of [a.cifrado, a.simulado]) await copyFile(path.join(publicado, nome), path.join(pastaSite, 'apostilas', nome));
   }
   await gravarSeguro(path.join(pastaSite, 'index.html'), gerarPagina(resultado, hoje, apostilas));
   await gravarSeguro(path.join(pastaSite, 'estilo.css'), ESTILO);

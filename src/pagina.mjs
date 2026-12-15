@@ -67,8 +67,8 @@ function secaoApostilas(apostilas) {
       return `<article class="cartao">
 <p class="topo">Apostila ${numero}</p>
 <h3>${escapar(a.titulo)}</h3>
-<p>${a.paginas} páginas e simulado com ${a.questoes} questões comentadas. Conteúdo geral, para qualquer concurso.</p>
-<div class="acoes"><a class="botao" href="apostilas/${escapar(a.pdf)}">Baixar PDF${de}</a>
+<p>${a.paginas} páginas e simulado com ${a.questoes} questões comentadas. Conteúdo geral, para qualquer concurso. Pede a senha das apostilas.</p>
+<div class="acoes"><a class="botao" href="apostilas/baixar.html#${a.numero}">Baixar PDF${de}</a>
 <a class="secundario" href="apostilas/${escapar(a.simulado)}">Fazer o simulado${de}</a></div>
 </article>`;
     })

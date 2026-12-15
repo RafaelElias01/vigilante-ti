@@ -1,12 +1,14 @@
 // Gera a apostila numerada em PDF e o simulado de clicar. Uso: node apostilas/gerar.mjs
 // Saída em apostilas/saida/. Precisa do Chromium do Playwright e do pdftotext.
-// Com --publicar copia o resultado para apostilas/publicado/, que vai para a página.
+// Com --publicar grava em apostilas/publicado/ (o que vai para a página) só a versão cifrada:
+// PDF e simulado abrem no navegador com a senha (ver modelo/cofre.mjs e chave.json).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { cifrar, paraB64 } from './modelo/cofre.mjs';
 import { origem } from './modelo/origem.mjs';
 import { validarBanco } from './modelo/sorteio.mjs';
 
@@ -14,6 +16,7 @@ const RAIZ = path.dirname(fileURLToPath(import.meta.url));
 export const APOSTILAS = [
   { numero: 1, pasta: '01-portugues', titulo: 'Língua Portuguesa' },
   { numero: 2, pasta: '02-raciocinio-logico', titulo: 'Raciocínio Lógico' },
+  { numero: 3, pasta: '03-direito-administrativo', titulo: 'Direito Administrativo' },
 ];
 const doisDigitos = (n) => String(n).padStart(2, '0');
 
@@ -94,29 +97,52 @@ export function inicioDosCapitulos(paginas, quantos) {
 }
 
 // Página pública: só roda o script que foi gerado aqui, e tem caminho de volta.
-export function paraPublicar(html) {
+// connect-src 'self' só na página de baixar, que busca o PDF cifrado no próprio site.
+export function paraPublicar(html, { busca = false } = {}) {
   const script = /<script>([\s\S]*?)<\/script>/.exec(html)[1];
   const hash = createHash('sha256').update(script).digest('base64');
-  const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">\n<meta name="robots" content="noindex">`;
+  const conexao = busca ? " connect-src 'self';" : '';
+  const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src data:;${conexao} base-uri 'none'; form-action 'none'">\n<meta name="robots" content="noindex">`;
   return html
     .replace('<meta charset="utf-8">', () => `<meta charset="utf-8">\n${csp}`)
     .replace('<main>', '<main>\n<p class="volta"><a href="../">Voltar aos concursos</a></p>');
 }
 
-export async function publicar(feitos) {
-  const destino = path.join(RAIZ, 'publicado');
+const modelo = async (nome) => (await readFile(path.join(RAIZ, 'modelo', nome), 'utf8')).replace(/\r\n/g, '\n');
+const semExport = (codigo) => codigo.replace(/^export /gm, '');
+const emScript = (valor) => JSON.stringify(valor).replace(/</g, '\\u003c');
+
+// Simulado: com banco em claro (para conferir) ou cifrado (o que vai para a página).
+export async function montarSimulado(titulo, { banco = null, cifrado = null }) {
+  return (await modelo('simulado.html'))
+    .replaceAll('__TITULO__', titulo)
+    .replace('__SORTEIO__', semExport(await modelo('sorteio.mjs')))
+    .replace('__COFRE__', semExport(await modelo('cofre.mjs')))
+    .replace('__BANCO__', () => emScript(banco))
+    .replace('__CIFRADO__', () => emScript(cifrado));
+}
+
+export const lerChave = async () => JSON.parse(await readFile(path.join(RAIZ, 'chave.json'), 'utf8'));
+
+// Vai para a página só o que está cifrado: PDF, banco do simulado e a chave privada (protegida pela senha).
+export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'), chave } = {}) {
+  chave ??= await lerChave();
   await mkdir(destino, { recursive: true });
   const lista = [];
+  const escritos = new Set(['lista.json', 'baixar.html']);
   for (const f of feitos) {
-    const pdf = path.basename(f.arqPdf);
+    const nome = path.basename(f.arqPdf);
+    const cifrado = `${nome}.cifrado`;
     const simulado = path.basename(f.arqSimulado);
-    await copyFile(f.arqPdf, path.join(destino, pdf));
-    const html = (await readFile(f.arqSimulado, 'utf8')).replace(/\r\n/g, '\n');
-    await writeFile(path.join(destino, simulado), paraPublicar(html), 'utf8');
+    await writeFile(path.join(destino, cifrado), await cifrar(await readFile(f.arqPdf), chave));
+    const dados = paraB64(await cifrar(new TextEncoder().encode(JSON.stringify(f.banco)), chave));
+    await writeFile(path.join(destino, simulado), paraPublicar(await montarSimulado(f.apostila.titulo, { cifrado: { chave, dados } })), 'utf8');
+    escritos.add(cifrado).add(simulado);
     lista.push({
       numero: f.apostila.numero,
       titulo: f.apostila.titulo,
-      pdf,
+      nome,
+      cifrado,
       simulado,
       paginas: paginasDoPdf(f.arqPdf).length,
       questoes: f.questoes,
@@ -124,16 +150,21 @@ export async function publicar(feitos) {
       origem: await origem(f.apostila.pasta),
     });
   }
+  const paraBaixar = lista.map(({ numero, titulo, nome, cifrado }) => ({ numero, titulo, nome, cifrado }));
+  const baixar = (await modelo('baixar.html'))
+    .replace('__COFRE__', semExport(await modelo('cofre.mjs')))
+    .replace('__CHAVE__', () => emScript(chave))
+    .replace('__LISTA__', () => emScript(paraBaixar));
+  await writeFile(path.join(destino, 'baixar.html'), paraPublicar(baixar, { busca: true }), 'utf8');
   await writeFile(path.join(destino, 'lista.json'), `${JSON.stringify(lista, null, 2)}\n`, 'utf8');
+  // Some o que não é mais publicado (ex.: PDF em claro de antes do cofre).
+  for (const nome of await readdir(destino)) if (!escritos.has(nome)) await rm(path.join(destino, nome));
 }
 
 export async function gerar() {
   const css = await readFile(path.join(RAIZ, 'modelo', 'estilo.css'), 'utf8');
   const saida = path.join(RAIZ, 'saida');
   await mkdir(saida, { recursive: true });
-  const lf = async (nome) => (await readFile(path.join(RAIZ, 'modelo', nome), 'utf8')).replace(/\r\n/g, '\n');
-  const sorteio = (await lf('sorteio.mjs')).replace(/^export /gm, '');
-  const simulado = await lf('simulado.html');
   const navegador = await chromium.launch();
   const feitos = [];
   try {
@@ -167,14 +198,9 @@ export async function gerar() {
       await rename(tmp, arqPdf);
       await pagina.close();
 
-      const banco = JSON.stringify(questoes).replace(/</g, '\\u003c');
       const arqSimulado = path.join(saida, `Simulado-${doisDigitos(apostila.numero)}-${apostila.pasta.slice(3)}.html`);
-      await writeFile(
-        arqSimulado,
-        simulado.replaceAll('__TITULO__', apostila.titulo).replace('__SORTEIO__', () => sorteio).replace('__BANCO__', () => banco),
-        'utf8',
-      );
-      feitos.push({ apostila, arqPdf, arqSimulado, paginas, capitulos: capitulos.length, questoes: questoes.length });
+      await writeFile(arqSimulado, await montarSimulado(apostila.titulo, { banco: questoes }), 'utf8');
+      feitos.push({ apostila, arqPdf, arqSimulado, paginas, capitulos: capitulos.length, questoes: questoes.length, banco: questoes });
     }
   } finally {
     await navegador.close();
