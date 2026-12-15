@@ -1,0 +1,182 @@
+<h2>LGPD e legislação de segurança</h2>
+
+<p>Este capítulo cobre a parte de segurança da <strong>Lei Geral de Proteção de Dados</strong> (LGPD, Lei 13.709/2018) e as outras leis que mais aparecem em provas de TI: Marco Civil da Internet, crime de invasão de dispositivo e a Política Nacional de Segurança da Informação. Os artigos foram conferidos no site do Planalto (texto em vigor em dezembro de 2026).</p>
+
+<h3>Tipos de dado (art. 5º e art. 12)</h3>
+<table>
+<thead><tr><th>Termo</th><th>Definição da lei (resumo)</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Dado pessoal</td><td>informação relacionada a pessoa natural identificada ou identificável</td><td>nome, CPF, e-mail, placa do carro de alguém</td></tr>
+<tr><td>Dado pessoal sensível</td><td>origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, saúde, vida sexual, dado genético ou biométrico, quando ligado a uma pessoa natural</td><td>laudo médico, impressão digital, filiação sindical</td></tr>
+<tr><td>Dado anonimizado</td><td>dado de titular que não possa ser identificado, considerando os meios técnicos razoáveis e disponíveis na ocasião do tratamento</td><td>estatística de atendimentos por bairro, sem nomes</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Onde a LGPD se aplica. Uma caixa grande azul, dado pessoal, que identifica ou pode identificar uma pessoa natural, contém dentro uma caixa vermelha, dado pessoal sensível, com proteção reforçada. Fora delas, uma caixa cinza, dado anonimizado, que não é dado pessoal para a LGPD, salvo se a anonimização for revertida; uma seta tracejada vermelha indica que, revertida a anonimização, o dado volta a ser pessoal.</title>
+<defs><marker id="seta-12-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<rect x="10" y="10" width="360" height="210" rx="10" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="190" y="36" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Dado pessoal (LGPD se aplica)</text>
+<text x="190" y="56" font-size="12" fill="#17202a" text-anchor="middle">identifica ou pode identificar a pessoa</text>
+<rect x="40" y="76" width="300" height="126" rx="8" fill="#b3261e"/>
+<text x="190" y="102" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Dado pessoal sensível</text>
+<text x="190" y="126" font-size="12" fill="#ffffff" text-anchor="middle">raça/etnia, religião, opinião política,</text>
+<text x="190" y="144" font-size="12" fill="#ffffff" text-anchor="middle">sindicato, saúde, vida sexual,</text>
+<text x="190" y="162" font-size="12" fill="#ffffff" text-anchor="middle">genético, biométrico</text>
+<text x="190" y="186" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">proteção reforçada</text>
+<rect x="420" y="40" width="190" height="110" rx="10" fill="#eef1f4" stroke="#4a5868" stroke-width="2"/>
+<text x="515" y="66" font-size="14" font-weight="bold" fill="#4a5868" text-anchor="middle">Dado anonimizado</text>
+<text x="515" y="90" font-size="12" fill="#17202a" text-anchor="middle">não é dado pessoal</text>
+<text x="515" y="108" font-size="12" fill="#17202a" text-anchor="middle">para a LGPD...</text>
+<text x="515" y="132" font-size="12" font-weight="bold" fill="#b3261e" text-anchor="middle">salvo se revertido</text>
+<path d="M515,152 L515,190 L378,190" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#seta-12-a)"/>
+<text x="500" y="208" font-size="12" fill="#b3261e" text-anchor="middle">reversão: volta a ser pessoal</text>
+</svg>
+
+<h3>Agentes de tratamento e encarregado</h3>
+<ul>
+<li><strong>Controlador:</strong> pessoa natural ou jurídica, de direito público ou privado, a quem competem as <strong>decisões</strong> sobre o tratamento. Ex.: a prefeitura que mantém o cadastro dos alunos.</li>
+<li><strong>Operador:</strong> realiza o tratamento <strong>em nome do controlador</strong>. Ex.: a empresa contratada que hospeda o sistema.</li>
+<li>Controlador e operador são os <strong>agentes de tratamento</strong>.</li>
+<li><strong>Encarregado</strong> (o DPO): pessoa indicada pelo controlador e pelo operador para ser o <strong>canal de comunicação</strong> entre o controlador, os titulares e a ANPD. Entre suas atividades: aceitar reclamações e comunicações dos titulares, prestar esclarecimentos e adotar providências.</li>
+</ul>
+
+<svg viewBox="0 0 620 210" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Papéis na LGPD. O controlador decide sobre o tratamento e contrata o operador, que trata os dados em nome dele. O encarregado fica no meio, como canal de comunicação: de um lado o titular dos dados, do outro a ANPD. Controlador e operador são os agentes de tratamento; o encarregado não é agente de tratamento.</title>
+<defs><marker id="seta-12-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="110" y="10" width="400" height="74" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="310" y="28" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Agentes de tratamento</text>
+<rect x="125" y="36" width="160" height="40" rx="6" fill="#2e7d32"/>
+<text x="205" y="61" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Controlador: decide</text>
+<rect x="335" y="36" width="160" height="40" rx="6" fill="#2e7d32"/>
+<text x="415" y="61" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Operador: executa</text>
+<line x1="287" y1="56" x2="331" y2="56" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-12-b)"/>
+<rect x="10" y="130" width="160" height="56" rx="6" fill="#0b4f8f"/>
+<text x="90" y="154" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Titular</text>
+<text x="90" y="172" font-size="12" fill="#ffffff" text-anchor="middle">dono dos dados</text>
+<rect x="230" y="130" width="160" height="56" rx="6" fill="#6a3d9a"/>
+<text x="310" y="154" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Encarregado</text>
+<text x="310" y="172" font-size="12" fill="#ffffff" text-anchor="middle">canal de comunicação</text>
+<rect x="450" y="130" width="160" height="56" rx="6" fill="#b5562b"/>
+<text x="530" y="154" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">ANPD</text>
+<text x="530" y="172" font-size="12" fill="#ffffff" text-anchor="middle">fiscaliza e regula</text>
+<line x1="228" y1="158" x2="174" y2="158" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-12-b)"/>
+<line x1="392" y1="158" x2="446" y2="158" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-12-b)"/>
+<line x1="310" y1="86" x2="310" y2="126" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-12-b)"/>
+<text x="318" y="110" font-size="12" fill="#17202a">indicado por eles</text>
+</svg>
+
+<h3>Princípios ligados à segurança (art. 6º)</h3>
+<table>
+<thead><tr><th>Inciso</th><th>Princípio</th><th>Ideia</th></tr></thead>
+<tbody>
+<tr><td>VII</td><td>Segurança</td><td>medidas técnicas e administrativas contra acessos não autorizados e situações acidentais ou ilícitas de destruição, perda, alteração, comunicação ou difusão</td></tr>
+<tr><td>VIII</td><td>Prevenção</td><td>medidas para <strong>prevenir</strong> danos causados pelo tratamento</td></tr>
+<tr><td>X</td><td>Responsabilização e prestação de contas</td><td>o agente <strong>demonstra</strong> que adotou medidas eficazes e que elas funcionam</td></tr>
+</tbody>
+</table>
+
+<h3>Segurança e boas práticas (arts. 46 a 50)</h3>
+<ul>
+<li><strong>Art. 46:</strong> os agentes de tratamento devem adotar medidas de segurança, técnicas e administrativas. A ANPD pode dispor sobre padrões técnicos mínimos (§ 1º). As medidas valem <strong>desde a concepção</strong> do produto ou serviço até a sua execução (§ 2º): é a ideia de <strong>privacy by design</strong>.</li>
+<li><strong>Art. 47:</strong> qualquer pessoa que intervenha em uma fase do tratamento deve garantir a segurança, <strong>mesmo após o término</strong> do tratamento.</li>
+<li><strong>Art. 48:</strong> o <strong>controlador</strong> comunica à ANPD e ao titular o incidente de segurança que possa causar risco ou dano relevante.</li>
+<li><strong>Art. 49:</strong> os sistemas de tratamento devem ser estruturados para atender aos requisitos de segurança, às boas práticas e aos princípios da lei.</li>
+<li><strong>Art. 50:</strong> controladores e operadores <strong>poderão</strong> formular regras de boas práticas e de governança (é faculdade, não obrigação).</li>
+</ul>
+
+<h3>Comunicação de incidente (art. 48 e Resolução CD/ANPD nº 15/2024)</h3>
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo da comunicação de incidente com dados pessoais. Primeiro, o incidente acontece. Segundo, o controlador toma conhecimento de que ele afetou dados pessoais: começa a contar o prazo. Terceiro, o controlador avalia se pode causar risco ou dano relevante aos titulares. Se sim, comunica à ANPD e aos titulares em até 3 dias úteis, prazo em dobro para agente de pequeno porte. Em qualquer caso, comunicado ou não, registra o incidente e guarda o registro por no mínimo 5 anos.</title>
+<defs><marker id="seta-12-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="10" width="180" height="56" rx="6" fill="#4a5868"/>
+<text x="100" y="34" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1 Incidente</text>
+<text x="100" y="54" font-size="12" fill="#ffffff" text-anchor="middle">vazamento, sequestro...</text>
+<rect x="220" y="10" width="180" height="56" rx="6" fill="#0b4f8f"/>
+<text x="310" y="34" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2 Conhecimento</text>
+<text x="310" y="54" font-size="12" fill="#ffffff" text-anchor="middle">afetou dados pessoais</text>
+<rect x="430" y="10" width="180" height="56" rx="6" fill="#b5562b"/>
+<text x="520" y="34" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3 Avaliar</text>
+<text x="520" y="54" font-size="12" fill="#ffffff" text-anchor="middle">risco ou dano relevante?</text>
+<line x1="192" y1="38" x2="216" y2="38" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-12-c)"/>
+<line x1="402" y1="38" x2="426" y2="38" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-12-c)"/>
+<text x="310" y="84" font-size="12" fill="#0b4f8f" text-anchor="middle">o prazo começa a contar aqui</text>
+<line x1="520" y1="68" x2="520" y2="106" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-12-c)"/>
+<text x="528" y="92" font-size="12" font-weight="bold" fill="#b3261e">sim</text>
+<rect x="250" y="108" width="360" height="66" rx="6" fill="#b3261e"/>
+<text x="430" y="132" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Comunicar à ANPD e aos titulares</text>
+<text x="430" y="152" font-size="13" fill="#ffffff" text-anchor="middle">em 3 dias úteis</text>
+<text x="430" y="168" font-size="12" fill="#ffffff" text-anchor="middle">(em dobro para agente de pequeno porte)</text>
+<rect x="10" y="190" width="600" height="50" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="310" y="211" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Sempre: registrar o incidente, mesmo o não comunicado</text>
+<text x="310" y="230" font-size="12" fill="#17202a" text-anchor="middle">guardar o registro por no mínimo 5 anos</text>
+</svg>
+
+<p>A comunicação deve mencionar, no mínimo (art. 48, § 1º): a natureza dos dados afetados; os titulares envolvidos; as medidas técnicas e de segurança usadas; os riscos do incidente; os motivos da demora, se não foi imediata; e as medidas para reverter ou mitigar os efeitos. A ANPD avalia a gravidade e pode determinar, por exemplo, ampla divulgação do fato.</p>
+
+<div class="atencao">
+<ul>
+<li>Quem comunica é o <strong>controlador</strong>, não o operador nem o encarregado.</li>
+<li>Não é todo incidente: só o que possa causar <strong>risco ou dano relevante</strong> aos titulares (pesam dados sensíveis, larga escala, crianças e idosos).</li>
+<li>O prazo de 3 dias úteis vem da Resolução CD/ANPD nº 15/2024, não do texto da LGPD.</li>
+<li>O prazo conta do conhecimento, pelo controlador, de que o incidente afetou dados pessoais; agente de pequeno porte tem prazo em dobro.</li>
+</ul>
+</div>
+
+<h3>Sanções (art. 52)</h3>
+<table>
+<thead><tr><th>Sanção</th><th>Detalhe</th><th>Órgão público?</th></tr></thead>
+<tbody>
+<tr><td>Advertência</td><td>com prazo para medidas corretivas</td><td>sim</td></tr>
+<tr><td>Multa simples</td><td>até <strong>2% do faturamento</strong> no Brasil no último exercício, excluídos os tributos, limitada a <strong>R$ 50 milhões por infração</strong></td><td>não</td></tr>
+<tr><td>Multa diária</td><td>respeita o mesmo limite total da multa simples</td><td>não</td></tr>
+<tr><td>Publicização da infração</td><td>depois de apurada e confirmada</td><td>sim</td></tr>
+<tr><td>Bloqueio ou eliminação dos dados</td><td>dos dados ligados à infração</td><td>sim</td></tr>
+<tr><td>Suspensão e proibição</td><td>suspensão parcial do banco de dados, suspensão da atividade de tratamento, proibição parcial ou total</td><td>sim</td></tr>
+</tbody>
+</table>
+
+<h3>A ANPD virou agência</h3>
+<p>A <strong>Lei 15.352, de 25/02/2026</strong>, deu nova redação ao art. 55-A da LGPD: fica criada a <strong>Agência Nacional de Proteção de Dados (ANPD)</strong>, autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública. A sigla continua a mesma.</p>
+
+<h3>Marco Civil da Internet (Lei 12.965/2014)</h3>
+<table>
+<thead><tr><th>Registro</th><th>Quem guarda</th><th>Prazo</th></tr></thead>
+<tbody>
+<tr><td>De <strong>conexão</strong> (data e hora de início e fim da conexão, IP...)</td><td>administrador do sistema autônomo que provê a conexão (art. 13)</td><td><strong>1 ano</strong>, sob sigilo</td></tr>
+<tr><td>De <strong>acesso a aplicações</strong> (data e hora de uso de uma aplicação, a partir de um IP)</td><td>provedor de aplicações constituído como pessoa jurídica, com fins econômicos (art. 15)</td><td><strong>6 meses</strong>, sob sigilo</td></tr>
+</tbody>
+</table>
+<p>O provedor de <strong>conexão</strong> é proibido de guardar os registros de acesso a <strong>aplicações</strong> (art. 14).</p>
+
+<h3>Invasão de dispositivo informático (art. 154-A do Código Penal)</h3>
+<ul>
+<li>Crime criado pela <strong>Lei 12.737/2012</strong>: invadir dispositivo informático de uso alheio, conectado ou não à rede, para obter, adulterar ou destruir dados sem autorização do usuário, ou para instalar vulnerabilidades e obter vantagem ilícita.</li>
+<li>Pena original: detenção de 3 meses a 1 ano e multa. A <strong>Lei 14.155/2021</strong> aumentou para <strong>reclusão de 1 a 4 anos e multa</strong>.</li>
+<li>Quem produz, oferece, distribui, vende ou difunde programa para permitir a invasão responde pela mesma pena (§ 1º). A pena aumenta de 1/3 a 2/3 se houver prejuízo econômico (§ 2º).</li>
+<li>Se a invasão obtém comunicações eletrônicas privadas, segredos comerciais ou industriais ou informações sigilosas: <strong>reclusão de 2 a 5 anos</strong> e multa (§ 3º).</li>
+<li>Ação penal (art. 154-B): depende de <strong>representação</strong> da vítima, salvo se o crime for contra a administração pública direta ou indireta (entre outros casos).</li>
+</ul>
+
+<h3>Política Nacional de Segurança da Informação</h3>
+<ul>
+<li>O <strong>Decreto 9.637/2018</strong> criou a PNSI e foi <strong>revogado</strong> pelo <strong>Decreto 12.572/2025</strong> (4/8/2025), que instituiu a nova PNSI no âmbito da administração pública federal.</li>
+<li>Finalidade: assegurar a disponibilidade, a integridade, a confidencialidade e a autenticidade da informação.</li>
+<li>Abrange a segurança dos dados, ativos e processos; do ambiente físico e eletrônico; e do pessoal envolvido no ciclo de vida da informação. O GSI/PR institui o Comitê Gestor da Segurança da Informação.</li>
+<li>No mesmo dia, o <strong>Decreto 12.573/2025</strong> instituiu a Estratégia Nacional de Cibersegurança (E-Ciber).</li>
+</ul>
+
+<div class="resumo">
+<ul>
+<li>Dado pessoal identifica ou pode identificar; sensível tem proteção reforçada; anonimizado não é pessoal, salvo se revertido.</li>
+<li>Controlador decide; operador trata em nome dele; encarregado é o canal com titulares e ANPD.</li>
+<li>Princípios de segurança (VII), prevenção (VIII) e responsabilização e prestação de contas (X).</li>
+<li>Art. 46 § 2º: segurança desde a concepção (privacy by design); art. 50: boas práticas facultativas.</li>
+<li>Incidente com risco ou dano relevante: controlador comunica ANPD e titulares em 3 dias úteis (Res. CD/ANPD 15/2024); registro guardado por 5 anos.</li>
+<li>Multa simples: até 2% do faturamento, limitada a R$ 50 milhões por infração; não se aplica multa a órgão público.</li>
+<li>Lei 15.352/2026: ANPD é a Agência Nacional de Proteção de Dados, autarquia de natureza especial.</li>
+<li>Marco Civil: conexão 1 ano; aplicações 6 meses.</li>
+<li>Art. 154-A: reclusão de 1 a 4 anos (Lei 14.155/2021); 2 a 5 anos se obtém conteúdo sigiloso.</li>
+<li>PNSI: Decreto 12.572/2025 revogou o Decreto 9.637/2018.</li>
+</ul>
+</div>

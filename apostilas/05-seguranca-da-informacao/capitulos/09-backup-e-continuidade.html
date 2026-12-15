@@ -1,0 +1,175 @@
+<h2>Backup e continuidade de negócios</h2>
+
+<p>Backup é a última linha de defesa: quando o disco quebra, alguém apaga por engano ou um ransomware cifra tudo, é a cópia que salva o serviço. A apostila 04 apresentou os três tipos de backup. Aqui o assunto vai além: atributo de arquivamento, cópias que não são backup, RAID, regra 3-2-1, RPO e RTO, plano de continuidade, plano de recuperação de desastres e sites alternativos. As referências são a Microsoft, o dicionário da SNIA, a CISA (agência de cibersegurança dos EUA) e o NIST SP 800-34.</p>
+
+<h3>Tipos de backup e o atributo de arquivamento</h3>
+<p>No Windows, cada arquivo tem um <strong>atributo de arquivamento</strong> (bit de arquivo): ele fica marcado quando o arquivo é criado ou alterado. O programa de backup usa essa marca para saber o que mudou, e alguns tipos a <strong>limpam</strong> depois de copiar.</p>
+<table>
+<thead><tr><th>Tipo</th><th>O que copia</th><th>Atributo de arquivamento</th></tr></thead>
+<tbody>
+<tr><td>Completo (normal)</td><td>tudo o que foi selecionado</td><td><strong>limpa</strong> (marca como copiado)</td></tr>
+<tr><td>Incremental</td><td>só o que mudou desde o último completo <strong>ou incremental</strong></td><td><strong>limpa</strong></td></tr>
+<tr><td>Diferencial</td><td>tudo o que mudou desde o último <strong>completo</strong></td><td><strong>não limpa</strong></td></tr>
+<tr><td>Cópia</td><td>tudo o que foi selecionado</td><td><strong>não limpa</strong>: não atrapalha a rotina</td></tr>
+<tr><td>Diário</td><td>o que foi alterado naquele dia</td><td><strong>não limpa</strong></td></tr>
+</tbody>
+</table>
+<p>O diferencial também é chamado de <strong>incremental cumulativo</strong> (SNIA): ele acumula tudo desde o último completo.</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Gráfico de barras do volume copiado por noite. Domingo: completo de 100 GB nas duas rotinas. De segunda a quinta, a rotina incremental copia 5 GB por noite (barras laranja iguais), total da semana 20 GB. A rotina diferencial copia 5, 10, 15 e 20 GB (barras roxas crescentes), total 50 GB. Na sexta, para restaurar, o incremental precisa do completo mais 4 incrementais, 5 conjuntos; o diferencial precisa do completo mais o diferencial de quinta, 2 conjuntos.</title>
+<line x1="60" y1="190" x2="610" y2="190" stroke="#4a5868" stroke-width="2"/>
+<text x="20" y="20" font-size="13" font-weight="bold" fill="#17202a">GB copiados em cada noite (alterações de 5 GB por dia)</text>
+<rect x="70" y="40" width="70" height="150" fill="#0b4f8f"/>
+<text x="105" y="120" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">100</text>
+<text x="105" y="208" font-size="12" fill="#17202a" text-anchor="middle">dom</text>
+<text x="105" y="224" font-size="12" fill="#0b4f8f" text-anchor="middle">completo</text>
+<rect x="170" y="182" width="30" height="8" fill="#b5562b"/>
+<rect x="202" y="182" width="30" height="8" fill="#6a3d9a"/>
+<text x="201" y="208" font-size="12" fill="#17202a" text-anchor="middle">seg</text>
+<text x="185" y="176" font-size="12" fill="#b5562b" text-anchor="middle">5</text>
+<text x="217" y="176" font-size="12" fill="#6a3d9a" text-anchor="middle">5</text>
+<rect x="270" y="182" width="30" height="8" fill="#b5562b"/>
+<rect x="302" y="175" width="30" height="15" fill="#6a3d9a"/>
+<text x="301" y="208" font-size="12" fill="#17202a" text-anchor="middle">ter</text>
+<text x="285" y="176" font-size="12" fill="#b5562b" text-anchor="middle">5</text>
+<text x="317" y="169" font-size="12" fill="#6a3d9a" text-anchor="middle">10</text>
+<rect x="370" y="182" width="30" height="8" fill="#b5562b"/>
+<rect x="402" y="168" width="30" height="22" fill="#6a3d9a"/>
+<text x="401" y="208" font-size="12" fill="#17202a" text-anchor="middle">qua</text>
+<text x="385" y="176" font-size="12" fill="#b5562b" text-anchor="middle">5</text>
+<text x="417" y="162" font-size="12" fill="#6a3d9a" text-anchor="middle">15</text>
+<rect x="470" y="182" width="30" height="8" fill="#b5562b"/>
+<rect x="502" y="160" width="30" height="30" fill="#6a3d9a"/>
+<text x="501" y="208" font-size="12" fill="#17202a" text-anchor="middle">qui</text>
+<text x="485" y="176" font-size="12" fill="#b5562b" text-anchor="middle">5</text>
+<text x="517" y="154" font-size="12" fill="#6a3d9a" text-anchor="middle">20</text>
+<rect x="170" y="44" width="16" height="14" fill="#b5562b"/>
+<text x="192" y="56" font-size="12" fill="#17202a">incremental: 20 GB na semana; restaurar = 5 conjuntos</text>
+<rect x="170" y="72" width="16" height="14" fill="#6a3d9a"/>
+<text x="192" y="84" font-size="12" fill="#17202a">diferencial: 50 GB na semana; restaurar = 2 conjuntos</text>
+<text x="170" y="114" font-size="12" fill="#4a5868">(completo + seg + ter + qua + qui, contra completo + qui)</text>
+<text x="60" y="244" font-size="12" fill="#4a5868">Incremental: cópia rápida, restauração longa. Diferencial: cópia cresce, restauração curta.</text>
+</svg>
+
+<div class="exemplo">
+<p>Um órgão faz backup completo no domingo (100 GB) e, de segunda a quinta, 5 GB de arquivos diferentes mudam por dia. O servidor queima na sexta de manhã.</p>
+<ol>
+<li><strong>Rotina incremental:</strong> as cópias da semana somam 4 × 5 = 20 GB. Para restaurar: completo de domingo + incrementais de segunda, terça, quarta e quinta, <strong>nessa ordem</strong> (5 conjuntos). Se o de terça estiver corrompido, os dados de terça se perdem.</li>
+<li><strong>Rotina diferencial:</strong> as cópias somam 5 + 10 + 15 + 20 = 50 GB. Para restaurar: completo de domingo + diferencial de quinta (2 conjuntos).</li>
+<li>Em ambas, o volume restaurado é 100 + 20 = 120 GB; o que muda é <strong>quantos</strong> conjuntos é preciso ler e o risco de faltar um.</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>Incremental: "desde o último backup" (completo ou incremental). Diferencial: "desde o último <strong>completo</strong>". A banca troca essas duas frases.</li>
+<li>O diferencial <strong>não limpa</strong> o atributo; por isso cada diferencial volta a copiar tudo desde o completo.</li>
+<li>O backup de cópia não limpa o atributo: serve para tirar uma cópia extra sem bagunçar a rotina de incrementais.</li>
+</ul>
+</div>
+
+<h3>O que não é backup: espelho, sincronização e RAID</h3>
+<p>Backup é uma cópia <strong>separada e de um momento anterior</strong>, que pode ser restaurada. Espelhamento e sincronização reproduzem na outra ponta as mudanças da origem: um arquivo apagado ou cifrado por ransomware também muda na cópia. O mesmo vale para o RAID, que protege contra a falha de disco, mas não contra exclusão acidental, sobrescrita ou falha de vários discos.</p>
+<table>
+<thead><tr><th>Nível</th><th>Como funciona</th><th>O que aguenta</th></tr></thead>
+<tbody>
+<tr><td>RAID 0</td><td>distribuição (striping) em 2 ou mais discos</td><td>nada: sem redundância; um disco perdido derruba tudo</td></tr>
+<tr><td>RAID 1</td><td>espelhamento: o que é gravado num disco vai ao mesmo tempo para o par</td><td>a perda de um disco do par</td></tr>
+<tr><td>RAID 5</td><td>distribuição com paridade espalhada por todos os discos; mínimo de 3</td><td>a perda de um disco (reconstruído pela paridade)</td></tr>
+<tr><td>RAID 6</td><td>proteção por paridade, como o RAID 5, com redundância extra</td><td>a perda de quaisquer dois discos</td></tr>
+<tr><td>RAID 10 (1+0)</td><td>distribuição sobre pares espelhados; mínimo de 4</td><td>em certos casos, várias falhas ao mesmo tempo</td></tr>
+</tbody>
+</table>
+
+<h3>Regra 3-2-1, cópia offline e teste de restauração</h3>
+<ul>
+<li><strong>3-2-1</strong> (CISA): <strong>3</strong> cópias dos arquivos importantes, em <strong>2</strong> tipos diferentes de mídia (como disco e nuvem), com <strong>1</strong> cópia fora do local de trabalho.</li>
+<li><strong>3-2-1-1-0</strong> (prática de mercado criada por profissionais de backup, não é norma nem regra da CISA): o segundo <strong>1</strong> é uma cópia <strong>offline</strong> (isolada, air-gapped), e o <strong>0</strong> é verificar que o backup tem zero erros.</li>
+<li>Contra ransomware, a CISA recomenda manter backups <strong>offline e cifrados</strong> dos dados críticos e cita o armazenamento <strong>imutável</strong> (que não aceita alteração) como proteção. Backup sempre conectado pode ser cifrado junto.</li>
+<li>A CISA também manda <strong>testar</strong> regularmente a disponibilidade e a integridade dos backups e o procedimento de restauração, total e parcial. Backup que nunca foi restaurado é só uma esperança.</li>
+</ul>
+
+<h3>RPO, RTO e MTD</h3>
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Linha do tempo de um incidente. À esquerda, o último backup bom; no centro, o desastre, em vermelho; à direita, o serviço restabelecido. O intervalo entre o último backup e o desastre é o RPO, em laranja: quanto dado se aceita perder, medido para trás. O intervalo entre o desastre e a volta do sistema é o RTO, em azul: quanto tempo o sistema pode ficar parado, medido para frente. O MTD, em roxo, é o tempo máximo total que o negócio tolera; o RTO precisa ser menor que o MTD.</title>
+<defs><marker id="seta-09-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<line x1="20" y1="90" x2="600" y2="90" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-a)"/>
+<text x="600" y="112" font-size="12" fill="#4a5868" text-anchor="end">tempo</text>
+<circle cx="110" cy="90" r="9" fill="#2e7d32"/>
+<text x="110" y="70" font-size="12" fill="#2e7d32" text-anchor="middle">último backup</text>
+<circle cx="290" cy="90" r="11" fill="#b3261e"/>
+<text x="290" y="68" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">desastre</text>
+<circle cx="470" cy="90" r="9" fill="#0b4f8f"/>
+<text x="470" y="70" font-size="12" fill="#0b4f8f" text-anchor="middle">sistema de volta</text>
+<rect x="110" y="118" width="180" height="30" rx="4" fill="#fdf0e6" stroke="#b5562b" stroke-width="2"/>
+<text x="200" y="138" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">RPO: dados perdidos</text>
+<rect x="290" y="118" width="180" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="380" y="138" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">RTO: tempo parado</text>
+<rect x="290" y="158" width="250" height="30" rx="4" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<text x="415" y="178" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">MTD: limite total tolerável</text>
+<text x="20" y="24" font-size="13" fill="#b5562b">RPO olha para TRÁS (até onde os dados voltam).</text>
+<text x="20" y="44" font-size="13" fill="#0b4f8f">RTO olha para FRENTE (quando o sistema volta).</text>
+</svg>
+
+<ul>
+<li><strong>RPO</strong> (objetivo de ponto de recuperação): o ponto no tempo até o qual os dados precisam ser recuperados depois de uma parada. Na prática, a <strong>perda máxima de dados</strong> aceitável. Define a <strong>frequência</strong> do backup.</li>
+<li><strong>RTO</strong> (objetivo de tempo de recuperação): o tempo máximo que um recurso pode ficar indisponível. Define a <strong>velocidade</strong> da recuperação.</li>
+<li><strong>MTD</strong> (tempo máximo tolerável de parada): o tempo total que o dono do sistema aceita. Como o RTO não pode estourar o MTD, o RTO deve ser menor que o MTD.</li>
+</ul>
+
+<div class="exemplo">
+<p>O sistema de protocolo da prefeitura faz backup às 0h, 6h, 12h e 18h. O disco falha às 17h50 e o sistema volta às 23h50.</p>
+<ol>
+<li>Último backup bom: 12h. Perda de dados: 17h50 − 12h00 = <strong>5h50</strong>. Com essa rotina, a perda máxima possível é de 6 h.</li>
+<li>Se o RPO for de 6 h, a rotina atende. Se o RPO for de 4 h, não atende: é preciso copiar com mais frequência.</li>
+<li>Tempo parado: 23h50 − 17h50 = <strong>6 h</strong>. Se o RTO for de 8 h, foi cumprido.</li>
+</ol>
+</div>
+
+<h3>Continuidade: BIA, PCN e PRD</h3>
+<ul>
+<li><strong>BIA</strong> (análise de impacto nos negócios): liga cada sistema aos processos e serviços críticos e mede o impacto da parada. É dela que saem o MTD, o RTO e o RPO.</li>
+<li><strong>PCN</strong> (plano de continuidade de negócios, BCP): foca em <strong>manter os processos de negócio</strong> funcionando durante e depois de uma interrupção.</li>
+<li><strong>PRD</strong> (plano de recuperação de desastres, DRP): plano focado no <strong>sistema de informação</strong>, para restabelecer sua operação, em geral em local alternativo.</li>
+<li><strong>ISO 22301</strong> (edição de 2019): norma internacional de requisitos para o sistema de gestão de continuidade de negócios (SGCN, em inglês BCMS).</li>
+</ul>
+
+<svg viewBox="0 0 620 214" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro sites alternativos em escada, do mais barato e lento ao mais caro e rápido. Site frio, azul: espaço e infraestrutura (energia, refrigeração), sem equipamentos de TI; recuperação mais lenta. Site morno, laranja: parcialmente equipado, com parte ou todo o hardware do sistema. Site quente, vermelho: dimensionado para o sistema e configurado com hardware, infraestrutura e pessoal de apoio. Site espelhado, roxo: totalmente redundante, com espelhamento automático em tempo real. A seta indica custo maior e recuperação mais rápida.</title>
+<rect x="10" y="160" width="140" height="44" rx="6" fill="#0b4f8f"/>
+<text x="80" y="180" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">FRIO</text>
+<text x="80" y="196" font-size="12" fill="#ffffff" text-anchor="middle">só espaço e energia</text>
+<rect x="160" y="112" width="140" height="92" rx="6" fill="#b5562b"/>
+<text x="230" y="132" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">MORNO</text>
+<text x="230" y="150" font-size="12" fill="#ffffff" text-anchor="middle">parcialmente</text>
+<text x="230" y="166" font-size="12" fill="#ffffff" text-anchor="middle">equipado</text>
+<rect x="310" y="64" width="140" height="140" rx="6" fill="#b3261e"/>
+<text x="380" y="84" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">QUENTE</text>
+<text x="380" y="102" font-size="12" fill="#ffffff" text-anchor="middle">equipado para</text>
+<text x="380" y="118" font-size="12" fill="#ffffff" text-anchor="middle">o sistema, com</text>
+<text x="380" y="134" font-size="12" fill="#ffffff" text-anchor="middle">pessoal de apoio</text>
+<rect x="460" y="16" width="150" height="188" rx="6" fill="#6a3d9a"/>
+<text x="535" y="36" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">ESPELHADO</text>
+<text x="535" y="54" font-size="12" fill="#ffffff" text-anchor="middle">redundância total,</text>
+<text x="535" y="70" font-size="12" fill="#ffffff" text-anchor="middle">espelhamento</text>
+<text x="535" y="86" font-size="12" fill="#ffffff" text-anchor="middle">em tempo real</text>
+<line x1="20" y1="120" x2="270" y2="28" stroke="#4a5868" stroke-width="2"/>
+<path d="M262,22 L280,24 L268,36 z" fill="#4a5868"/>
+<text x="20" y="40" font-size="12" fill="#17202a">mais caro</text>
+<text x="20" y="58" font-size="12" fill="#17202a">e mais rápido</text>
+</svg>
+
+<div class="resumo">
+<ul>
+<li>Completo e incremental limpam o atributo de arquivamento; diferencial, cópia e diário não limpam.</li>
+<li>Incremental: desde o último backup; restaura com completo + todos os incrementais. Diferencial: desde o último completo; restaura com completo + o último diferencial.</li>
+<li>Espelho, sincronização e RAID não são backup: replicam exclusões e não guardam um momento anterior.</li>
+<li>RAID 0 sem redundância; RAID 1 espelha; RAID 5 aguenta 1 disco (mínimo 3); RAID 6 aguenta 2; RAID 10 espelha e distribui (mínimo 4).</li>
+<li>3-2-1: 3 cópias, 2 mídias, 1 fora do local; 3-2-1-1-0 soma 1 offline e 0 erros.</li>
+<li>Contra ransomware: backup offline, cifrado ou imutável, e testes regulares de restauração.</li>
+<li>RPO = perda máxima de dados (frequência do backup); RTO = tempo máximo parado; RTO menor que o MTD.</li>
+<li>BIA mede impactos; PCN mantém o negócio; PRD recupera o sistema; ISO 22301 é a norma de gestão de continuidade.</li>
+<li>Sites: frio (só espaço), morno (parcial), quente (pronto), espelhado (tempo real).</li>
+</ul>
+</div>

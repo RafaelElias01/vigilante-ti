@@ -1,0 +1,219 @@
+<h2>Conceitos e princípios de segurança da informação</h2>
+
+<p>Este capítulo dá a base de toda a apostila: o que se protege (a informação e os ativos), contra o quê (ameaças que exploram vulnerabilidades), com que objetivo (os princípios) e com que instrumentos (controles, política e classificação). As definições seguem o Glossário de Segurança da Informação do GSI/PR (Portaria nº 93/2021), a Lei de Acesso à Informação (Lei 12.527/2011) e a ISO/IEC 27002:2022.</p>
+
+<h3>Informação e ciclo de vida</h3>
+<p>Pela LAI (art. 4º, I), <strong>informação</strong> são "dados, processados ou não, que podem ser utilizados para produção e transmissão de conhecimento", em qualquer meio, suporte ou formato. Papel, conversa telefônica e arquivo digital são todos informação.</p>
+<p>A informação precisa de proteção em <strong>todo o ciclo de vida</strong>, não só quando está guardada. A divisão mais cobrada em prova tem quatro momentos:</p>
+<table>
+<thead><tr><th>Momento</th><th>O que acontece</th><th>Exemplo de risco</th></tr></thead>
+<tbody>
+<tr><td>Manuseio</td><td>a informação é criada e manipulada</td><td>digitar a senha com alguém olhando</td></tr>
+<tr><td>Armazenamento</td><td>a informação é guardada (banco de dados, arquivo de papel, pendrive)</td><td>pendrive sem criptografia esquecido na mesa</td></tr>
+<tr><td>Transporte</td><td>a informação trafega (e-mail, rede, malote, telefone)</td><td>e-mail com dados de pacientes enviado ao destinatário errado</td></tr>
+<tr><td>Descarte</td><td>a informação é jogada fora ou apagada</td><td>processo impresso jogado inteiro no lixo comum</td></tr>
+</tbody>
+</table>
+<p>A LAI usa um termo mais amplo, <strong>tratamento da informação</strong>: o conjunto de ações de produção, recepção, classificação, utilização, acesso, reprodução, transporte, transmissão, distribuição, arquivamento, armazenamento, eliminação, avaliação, destinação ou controle.</p>
+
+<h3>Os princípios da segurança</h3>
+
+<svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Princípios da segurança da informação. No centro, a tríade CID em três caixas: confidencialidade (não revelar a quem não tem autorização), integridade (não alterar ou destruir sem autorização) e disponibilidade (acessível e utilizável sob demanda por quem é autorizado). Abaixo, três princípios que completam a lista: autenticidade (a origem e a autoria são as declaradas), não repúdio ou irretratabilidade (o autor não consegue negar a autoria) e legalidade ou conformidade (cumprir leis, normas e contratos).</title>
+<text x="310" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Tríade CID</text>
+<rect x="10" y="34" width="190" height="96" rx="8" fill="#0b4f8f"/>
+<text x="105" y="60" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Confidencialidade</text>
+<text x="105" y="84" font-size="12" fill="#ffffff" text-anchor="middle">não revelar a quem</text>
+<text x="105" y="100" font-size="12" fill="#ffffff" text-anchor="middle">não tem autorização</text>
+<rect x="215" y="34" width="190" height="96" rx="8" fill="#2e7d32"/>
+<text x="310" y="60" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Integridade</text>
+<text x="310" y="84" font-size="12" fill="#ffffff" text-anchor="middle">não alterar nem destruir</text>
+<text x="310" y="100" font-size="12" fill="#ffffff" text-anchor="middle">sem autorização,</text>
+<text x="310" y="116" font-size="12" fill="#ffffff" text-anchor="middle">nem por acidente</text>
+<rect x="420" y="34" width="190" height="96" rx="8" fill="#b5562b"/>
+<text x="515" y="60" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Disponibilidade</text>
+<text x="515" y="84" font-size="12" fill="#ffffff" text-anchor="middle">acessível e utilizável,</text>
+<text x="515" y="100" font-size="12" fill="#ffffff" text-anchor="middle">sob demanda, por</text>
+<text x="515" y="116" font-size="12" fill="#ffffff" text-anchor="middle">quem é autorizado</text>
+<text x="310" y="160" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Completam a lista</text>
+<rect x="10" y="172" width="190" height="88" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<text x="105" y="196" font-size="14" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Autenticidade</text>
+<text x="105" y="220" font-size="12" fill="#17202a" text-anchor="middle">origem e autoria</text>
+<text x="105" y="236" font-size="12" fill="#17202a" text-anchor="middle">são as declaradas</text>
+<rect x="215" y="172" width="190" height="88" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<text x="310" y="196" font-size="14" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Não repúdio</text>
+<text x="310" y="216" font-size="12" fill="#17202a" text-anchor="middle">(irretratabilidade)</text>
+<text x="310" y="236" font-size="12" fill="#17202a" text-anchor="middle">o autor não consegue</text>
+<text x="310" y="252" font-size="12" fill="#17202a" text-anchor="middle">negar que fez</text>
+<rect x="420" y="172" width="190" height="88" rx="8" fill="#eef1f4" stroke="#4a5868" stroke-width="2"/>
+<text x="515" y="196" font-size="14" font-weight="bold" fill="#4a5868" text-anchor="middle">Legalidade</text>
+<text x="515" y="216" font-size="12" fill="#17202a" text-anchor="middle">(conformidade)</text>
+<text x="515" y="236" font-size="12" fill="#17202a" text-anchor="middle">cumprir leis, normas</text>
+<text x="515" y="252" font-size="12" fill="#17202a" text-anchor="middle">e contratos</text>
+</svg>
+
+<table>
+<thead><tr><th>Princípio</th><th>Pergunta para identificar</th><th>Fato que o atinge</th></tr></thead>
+<tbody>
+<tr><td>Confidencialidade</td><td>alguém <strong>viu</strong> o que não podia?</td><td>vazamento da folha de pagamento</td></tr>
+<tr><td>Integridade</td><td>algo foi <strong>alterado ou destruído</strong>?</td><td>valor de um empenho trocado no sistema</td></tr>
+<tr><td>Disponibilidade</td><td>o serviço <strong>ficou fora do ar</strong>?</td><td>portal derrubado por excesso de acessos</td></tr>
+<tr><td>Autenticidade</td><td>a <strong>origem</strong> é falsa?</td><td>e-mail forjado em nome do secretário</td></tr>
+<tr><td>Não repúdio</td><td>o autor pode <strong>negar</strong> o ato?</td><td>servidor nega ter enviado um despacho sem assinatura</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>Irretratabilidade é sinônimo de não repúdio. A assinatura digital garante autenticidade, integridade e não repúdio, mas <strong>não</strong> garante confidencialidade.</li>
+<li>O GSI define integridade também contra alteração <strong>acidental</strong>: um disco que corrompe um arquivo fere a integridade, mesmo sem ataque.</li>
+<li>A LAI (art. 4º) define disponibilidade, autenticidade, integridade e ainda <strong>primariedade</strong>: informação coletada na fonte, com o máximo de detalhamento, sem modificações.</li>
+<li>Legalidade (conformidade) é o cumprimento das leis, normas e procedimentos relacionados à segurança da informação.</li>
+</ul>
+</div>
+
+<h3>Ativo, ameaça, vulnerabilidade, risco e incidente</h3>
+<p>São os termos mais cobrados do glossário do GSI. Decore a relação entre eles:</p>
+<ul>
+<li><strong>Ativo:</strong> tudo que tem valor para a organização, material ou não (servidor, sistema, dado, pessoa, imagem da instituição).</li>
+<li><strong>Ameaça:</strong> conjunto de fatores <strong>externos</strong> com potencial de causar dano (hacker, incêndio, enchente, funcionário mal-intencionado).</li>
+<li><strong>Vulnerabilidade:</strong> conjunto de fatores <strong>internos</strong>, a fraqueza do ativo (sistema sem atualização, senha fraca, sala sem tranca).</li>
+<li><strong>Risco:</strong> potencial de uma ameaça explorar a vulnerabilidade de um ativo, com impacto negativo. É medido em termos de <strong>probabilidade e impacto</strong>.</li>
+<li><strong>Impacto:</strong> o tamanho do prejuízo se o risco se concretizar (financeiro, legal, de imagem, de serviço parado).</li>
+<li><strong>Evento de segurança:</strong> qualquer ocorrência identificada que <strong>indique uma possível</strong> falha da política ou das salvaguardas.</li>
+<li><strong>Incidente de segurança:</strong> evento adverso, <strong>confirmado ou sob suspeita</strong>, relacionado à segurança dos sistemas ou redes.</li>
+</ul>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cadeia do risco. Uma ameaça, fator externo, explora uma vulnerabilidade, fator interno, de um ativo. Dessa combinação nasce o risco, medido por probabilidade vezes impacto. Se o risco se concretiza, surge um evento de segurança e, se confirmado ou suspeito como adverso, um incidente. Controles atuam reduzindo a vulnerabilidade, a probabilidade ou o impacto.</title>
+<defs><marker id="seta-01-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="20" width="120" height="60" rx="8" fill="#b3261e"/>
+<text x="70" y="45" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Ameaça</text>
+<text x="70" y="66" font-size="12" fill="#ffffff" text-anchor="middle">fator externo</text>
+<line x1="130" y1="58" x2="183" y2="58" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-01-a)"/>
+<text x="157" y="46" font-size="12" fill="#4a5868" text-anchor="middle">explora</text>
+<rect x="185" y="20" width="135" height="60" rx="8" fill="#b5562b"/>
+<text x="252" y="45" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Vulnerabilidade</text>
+<text x="252" y="66" font-size="12" fill="#ffffff" text-anchor="middle">fator interno</text>
+<line x1="320" y1="58" x2="368" y2="58" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-01-a)"/>
+<text x="344" y="46" font-size="12" fill="#4a5868" text-anchor="middle">de um</text>
+<rect x="370" y="20" width="100" height="60" rx="8" fill="#0b4f8f"/>
+<text x="420" y="45" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Ativo</text>
+<text x="420" y="66" font-size="12" fill="#ffffff" text-anchor="middle">tem valor</text>
+<line x1="470" y1="58" x2="493" y2="58" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-01-a)"/>
+<rect x="495" y="20" width="115" height="60" rx="8" fill="#6a3d9a"/>
+<text x="552" y="45" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Risco</text>
+<text x="552" y="66" font-size="12" fill="#ffffff" text-anchor="middle">prob. × impacto</text>
+<line x1="552" y1="80" x2="552" y2="113" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-01-a)"/>
+<rect x="430" y="115" width="180" height="70" rx="8" fill="#fbe3e3" stroke="#b3261e" stroke-width="2"/>
+<text x="520" y="140" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">Evento → Incidente</text>
+<text x="520" y="160" font-size="12" fill="#17202a" text-anchor="middle">indício de falha → evento</text>
+<text x="520" y="176" font-size="12" fill="#17202a" text-anchor="middle">adverso confirmado/suspeito</text>
+<rect x="10" y="115" width="400" height="70" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="210" y="140" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Controles reduzem o risco</text>
+<text x="210" y="160" font-size="12" fill="#17202a" text-anchor="middle">corrigem a vulnerabilidade, baixam a probabilidade</text>
+<text x="210" y="176" font-size="12" fill="#17202a" text-anchor="middle">ou diminuem o impacto (a ameaça em si não se controla)</text>
+</svg>
+
+<div class="exemplo">
+<p>Na Prefeitura de Canoinhas, o servidor de arquivos roda um sistema sem atualização há dois anos, e há notícias de um ransomware que explora essa falha.</p>
+<ol>
+<li>Ativo: o servidor de arquivos e os dados nele.</li>
+<li>Vulnerabilidade: o sistema sem atualização (fator interno).</li>
+<li>Ameaça: o grupo criminoso que espalha o ransomware (fator externo).</li>
+<li>Risco: a chance de o ransomware cifrar os arquivos, com o impacto de parar os serviços.</li>
+<li>Controle: aplicar a atualização elimina a vulnerabilidade e reduz o risco.</li>
+</ol>
+</div>
+
+<h3>Tipos de controle</h3>
+<p>Controle é a medida que reduz o risco. Quanto à natureza:</p>
+<table>
+<thead><tr><th>Natureza</th><th>O que é</th><th>Exemplos</th></tr></thead>
+<tbody>
+<tr><td>Físico</td><td>protege o ambiente e o equipamento</td><td>catraca, tranca, CFTV, sala-cofre, extintor, nobreak</td></tr>
+<tr><td>Lógico (técnico)</td><td>implementado em software ou configuração</td><td>senha, criptografia, firewall, antivírus, permissões de pasta</td></tr>
+<tr><td>Administrativo</td><td>regra, processo ou pessoa</td><td>política, treinamento, termo de responsabilidade</td></tr>
+</tbody>
+</table>
+<p>A ISO/IEC 27002:2022 também classifica os controles pelo <strong>momento</strong> em que agem em relação ao incidente:</p>
+
+<svg viewBox="0 0 620 150" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Linha do tempo de um incidente com os três tipos de controle. Antes do incidente atua o controle preventivo, que tenta impedir que ele ocorra, como firewall e atualização. Durante, o detectivo, que age quando o incidente ocorre, como alarme, antivírus que alerta e análise de logs. Depois, o corretivo, que age após o incidente, como restaurar o backup e remover o malware.</title>
+<defs><marker id="seta-01-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<line x1="10" y1="30" x2="605" y2="30" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-01-b)"/>
+<circle cx="310" cy="30" r="9" fill="#b3261e"/>
+<text x="310" y="16" font-size="12" font-weight="bold" fill="#b3261e" text-anchor="middle">incidente</text>
+<rect x="10" y="48" width="190" height="94" rx="8" fill="#2e7d32"/>
+<text x="105" y="72" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Preventivo (antes)</text>
+<text x="105" y="94" font-size="12" fill="#ffffff" text-anchor="middle">impede que ocorra</text>
+<text x="105" y="114" font-size="12" fill="#ffffff" text-anchor="middle">firewall, atualização,</text>
+<text x="105" y="130" font-size="12" fill="#ffffff" text-anchor="middle">treinamento</text>
+<rect x="215" y="48" width="190" height="94" rx="8" fill="#b5562b"/>
+<text x="310" y="72" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Detectivo (durante)</text>
+<text x="310" y="94" font-size="12" fill="#ffffff" text-anchor="middle">age quando ocorre</text>
+<text x="310" y="114" font-size="12" fill="#ffffff" text-anchor="middle">alarme, IDS, análise</text>
+<text x="310" y="130" font-size="12" fill="#ffffff" text-anchor="middle">de logs, CFTV gravando</text>
+<rect x="420" y="48" width="190" height="94" rx="8" fill="#0b4f8f"/>
+<text x="515" y="72" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Corretivo (depois)</text>
+<text x="515" y="94" font-size="12" fill="#ffffff" text-anchor="middle">age após o incidente</text>
+<text x="515" y="114" font-size="12" fill="#ffffff" text-anchor="middle">restaurar backup,</text>
+<text x="515" y="130" font-size="12" fill="#ffffff" text-anchor="middle">remover o malware</text>
+</svg>
+
+<h3>Defesa em profundidade e menor privilégio</h3>
+<p><strong>Defesa em profundidade</strong> é a estratégia de criar barreiras em <strong>várias camadas</strong>, juntando pessoas, tecnologia e operações. Se uma camada falha, a próxima ainda protege. Exemplo: crachá na portaria, firewall na rede, antivírus na máquina, senha no sistema e criptografia no dado.</p>
+<ul>
+<li><strong>Menor privilégio</strong> (detalhado no capítulo de controle de acesso): cada usuário ou processo recebe só os privilégios mínimos para a tarefa.</li>
+<li><strong>Necessidade de conhecer (need-to-know):</strong> só acessa a informação classificada quem precisa dela para a atividade oficial.</li>
+</ul>
+
+<h3>Política de segurança da informação</h3>
+<p>A <strong>política de segurança da informação</strong> (no governo federal, POSIN) é o documento de mais alto nível: traz diretrizes, responsabilidades e o apoio da direção. Pontos cobrados:</p>
+<ul>
+<li>Pelo GSI, é aprovada pela <strong>autoridade responsável pelo órgão ou entidade</strong>.</li>
+<li>Pela ISO/IEC 27002:2022 (controle 5.1), a política geral é aprovada pela <strong>alta direção</strong>; políticas por tema (senhas, backup, e-mail) pelo nível gerencial adequado. Normas e procedimentos detalham <strong>como</strong> cumprir.</li>
+<li>Deve ser divulgada a todos e revista periodicamente ou quando houver mudança relevante.</li>
+</ul>
+
+<h3>Classificação da informação</h3>
+<p>Pela ISO/IEC 27002:2022 (5.12), a informação é classificada conforme as necessidades de confidencialidade, integridade e disponibilidade, e o <strong>proprietário</strong> da informação responde pela classificação. Depois vem a <strong>rotulagem</strong> (5.13), que marca cada documento com o seu nível. A norma não impõe nomes; nas empresas é comum a escala <strong>pública, interna, restrita e confidencial</strong>, do menor para o maior dano em caso de vazamento.</p>
+<p>No setor público vale a <strong>LAI</strong>. A regra é a publicidade; o sigilo é exceção, temporário e só para informação imprescindível à segurança da sociedade ou do Estado (art. 24).</p>
+
+<svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Prazos máximos de sigilo da Lei de Acesso à Informação, artigo 24, contados da data de produção: reservada, 5 anos; secreta, 15 anos; ultrassecreta, 25 anos. As barras são proporcionais ao prazo. Ao fim do prazo, a informação se torna de acesso público automaticamente.</title>
+<text x="10" y="20" font-size="14" font-weight="bold" fill="#17202a">LAI, art. 24, §1º: prazo máximo de restrição</text>
+<text x="10" y="52" font-size="13" font-weight="bold" fill="#2e7d32">Reservada</text>
+<rect x="130" y="36" width="76" height="24" rx="4" fill="#2e7d32"/>
+<text x="216" y="53" font-size="13" fill="#17202a">5 anos</text>
+<text x="10" y="90" font-size="13" font-weight="bold" fill="#b5562b">Secreta</text>
+<rect x="130" y="74" width="228" height="24" rx="4" fill="#b5562b"/>
+<text x="368" y="91" font-size="13" fill="#17202a">15 anos</text>
+<text x="10" y="128" font-size="13" font-weight="bold" fill="#b3261e">Ultrassecreta</text>
+<rect x="130" y="112" width="380" height="24" rx="4" fill="#b3261e"/>
+<text x="520" y="129" font-size="13" fill="#17202a">25 anos</text>
+<text x="10" y="160" font-size="12" fill="#4a5868">Contagem a partir da produção; ao fim do prazo, acesso público automático (§4º).</text>
+</svg>
+
+<div class="atencao">
+<ul>
+<li>Ordem crescente: reservada (5) &lt; secreta (15) &lt; ultrassecreta (25). Não existe grau "confidencial" na LAI.</li>
+<li>Só a ultrassecreta pode ter o prazo renovado, e <strong>uma única vez</strong> (art. 35).</li>
+<li>Classificar como ultrassecreta é competência de autoridades como Presidente, Vice-Presidente, Ministros e comandantes das Forças (art. 27, I).</li>
+<li>Informação <strong>pessoal</strong> (intimidade, vida privada, honra e imagem) tem acesso restrito por até <strong>100 anos</strong> da produção, independentemente de classificação de sigilo, só a agentes públicos autorizados e à própria pessoa (art. 31).</li>
+<li>Informação que ponha em risco a segurança do Presidente e do Vice é reservada até o fim do mandato (ou do último, se houver reeleição).</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Ciclo de vida: manuseio, armazenamento, transporte e descarte; proteger em todos.</li>
+<li>CID: confidencialidade, integridade, disponibilidade; mais autenticidade, não repúdio (irretratabilidade) e legalidade.</li>
+<li>Ameaça é fator externo; vulnerabilidade é fator interno; risco combina probabilidade e impacto.</li>
+<li>Evento indica possível falha; incidente é evento adverso confirmado ou sob suspeita.</li>
+<li>Controles físicos, lógicos e administrativos; preventivo (antes), detectivo (durante), corretivo (depois).</li>
+<li>Defesa em profundidade: várias camadas; menor privilégio e need-to-know limitam o acesso.</li>
+<li>Política de segurança: aprovada pela alta direção (autoridade máxima do órgão), divulgada e revisada.</li>
+<li>LAI: reservada 5, secreta 15, ultrassecreta 25 anos; informação pessoal até 100 anos.</li>
+</ul>
+</div>
