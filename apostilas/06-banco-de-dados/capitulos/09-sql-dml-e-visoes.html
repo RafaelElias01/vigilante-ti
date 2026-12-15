@@ -1,0 +1,194 @@
+<h2>SQL: DML e visões</h2>
+
+<p>DML (linguagem de manipulação de dados) muda o conteúdo das tabelas: <code>INSERT</code> põe linhas, <code>UPDATE</code> altera, <code>DELETE</code> apaga. Depois vêm as visões, que são consultas guardadas com nome. Usamos SERVIDOR e SETOR do capítulo 7.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 9, SQL: DML e visões. No centro: DML e visões. Seis ramos coloridos saem do centro. INSERT: com lista de colunas, várias linhas, INSERT com SELECT. UPDATE e DELETE: WHERE é o freio, sem WHERE: todas as linhas. Violação: SGBD recusa o comando, PK, FK, NOT NULL, CHECK. Linha pai: ON DELETE CASCADE, SET NULL, SET DEFAULT, RESTRICT, NO ACTION. Visão (VIEW): tabela virtual, visão atualizável, WITH CHECK OPTION. Visão materializada: guarda o resultado, fica velha, REFRESH atualiza.</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="170" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">DML e visões</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">INSERT</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">com lista de colunas</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">várias linhas</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">INSERT com SELECT</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">UPDATE e DELETE</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">WHERE é o freio</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">sem WHERE: todas</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">as linhas</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Violação</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">SGBD recusa o comando</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">PK, FK, NOT NULL</text><text x="105" y="201" font-size="12" fill="#17202a" text-anchor="middle">CHECK</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Linha pai</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">ON DELETE CASCADE</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">SET NULL, SET DEFAULT</text><text x="515" y="201" font-size="12" fill="#17202a" text-anchor="middle">RESTRICT, NO ACTION</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Visão (VIEW)</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">tabela virtual</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">visão atualizável</text><text x="105" y="314" font-size="12" fill="#17202a" text-anchor="middle">WITH CHECK OPTION</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Visão materializada</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">guarda o resultado</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">fica velha</text><text x="515" y="314" font-size="12" fill="#17202a" text-anchor="middle">REFRESH atualiza</text>
+</svg>
+
+
+<h3>INSERT</h3>
+<pre><code>-- com lista de colunas: a ordem é a da lista
+INSERT INTO servidor (matricula, nome, cargo,
+                      salario, id_setor)
+VALUES (7, 'Gil', 'Técnico', 3800, 40);
+
+-- várias linhas de uma vez
+INSERT INTO setor (id_setor, nome)
+VALUES (50, 'Cultura'), (60, 'Esporte');
+
+-- linhas vindas de uma consulta
+INSERT INTO analista_hist (matricula, nome)
+SELECT matricula, nome FROM servidor
+WHERE cargo = 'Analista';     -- copia Ana e Carla</code></pre>
+<ul>
+<li>A lista de colunas pode vir em qualquer ordem. Sem lista, vale a ordem em que as colunas foram criadas.</li>
+<li>Coluna que ficou de fora recebe o seu DEFAULT ou, se não houver, NULL. Gil ficou com <code>gratificacao</code> NULL.</li>
+<li>No INSERT ... SELECT não se escreve VALUES.</li>
+</ul>
+
+<h3>UPDATE e DELETE: o WHERE é o freio</h3>
+<pre><code>UPDATE servidor
+SET salario = salario * 1.10
+WHERE cargo = 'Técnico';      -- 4 linhas mudam
+
+DELETE FROM servidor
+WHERE id_setor IS NULL;       -- só Elisa sai</code></pre>
+<ul>
+<li>No SET vão só as colunas que mudam. As outras ficam como estavam.</li>
+<li><strong>Sem WHERE, o UPDATE muda todas as linhas</strong>. Teste: <code>UPDATE servidor SET gratificacao = 0;</code> zerou as 7 linhas.</li>
+<li><strong>Sem WHERE, o DELETE apaga todas as linhas</strong>. A tabela continua existindo, vazia.</li>
+<li>Para esvaziar a tabela inteira, o <code>TRUNCATE</code> é mais rápido (assunto do capítulo 6).</li>
+</ul>
+
+<h3>Quando o SGBD recusa: violação de restrição</h3>
+<table>
+<thead><tr><th>Comando</th><th>Restrição</th><th>Mensagem do PostgreSQL</th></tr></thead>
+<tbody>
+<tr><td>INSERT com matrícula 1 de novo</td><td>PRIMARY KEY</td><td>duplicate key value violates unique constraint</td></tr>
+<tr><td>INSERT com id_setor 99</td><td>FOREIGN KEY</td><td>Key (id_setor)=(99) is not present in table "setor"</td></tr>
+<tr><td>INSERT com salário -1</td><td>CHECK (salario &gt; 0)</td><td>violates check constraint</td></tr>
+</tbody>
+</table>
+<ul>
+<li>O comando é rejeitado com erro e a linha não entra.</li>
+<li>CHECK aceita NULL: a condição dá "desconhecido", e só FALSE é recusado. Teste: <code>CHECK (gratificacao &gt;= 100)</code> aceitou gratificação NULL.</li>
+</ul>
+
+<h3>Apagar ou mudar a linha pai</h3>
+<p>Fábio está no setor 30. O que acontece se alguém apagar o setor 30? Quem decide é a ação referencial escrita na chave estrangeira do filho.</p>
+<pre><code>id_setor INT REFERENCES setor (id_setor)
+         ON DELETE SET NULL
+         ON UPDATE CASCADE</code></pre>
+
+<svg viewBox="0 0 620 278" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>O que acontece com o filho quando a linha pai é apagada. Pai: setor 30 Obras, apagado com DELETE FROM setor WHERE id_setor = 30. Filho: servidor Fábio, com id_setor 30. Com ON DELETE CASCADE, Fábio também é apagado. Com SET NULL, Fábio fica com id_setor NULL. Com SET DEFAULT, Fábio recebe o valor DEFAULT da coluna. Com RESTRICT, há erro imediato e nada é apagado. Com NO ACTION, que é o padrão, também há erro, mas no PostgreSQL a checagem pode ser adiada. Vale o mesmo para ON UPDATE: com CASCADE, a nova chave do pai é copiada para os filhos. Sem ON DELETE escrito, vale NO ACTION.</title>
+<defs><marker id="SETD" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="10" width="300" height="56" fill="#ffffff" stroke="#b3261e"/>
+<rect x="318" y="10" width="292" height="56" fill="#ffffff" stroke="#b5562b"/>
+<line x1="68" y1="70" x2="68" y2="96" stroke="#4a5868" stroke-width="2" marker-end="url(#SETD)"/>
+<rect x="10" y="98" width="116" height="30" fill="#b3261e" stroke="#b3261e"/>
+<rect x="10" y="128" width="116" height="92" fill="#ffffff" stroke="#b3261e"/>
+<line x1="189" y1="70" x2="189" y2="96" stroke="#4a5868" stroke-width="2" marker-end="url(#SETD)"/>
+<rect x="131" y="98" width="116" height="30" fill="#fdecd9" stroke="#b5562b"/>
+<rect x="131" y="128" width="116" height="92" fill="#ffffff" stroke="#b5562b"/>
+<line x1="310" y1="70" x2="310" y2="96" stroke="#4a5868" stroke-width="2" marker-end="url(#SETD)"/>
+<rect x="252" y="98" width="116" height="30" fill="#fdecd9" stroke="#b5562b"/>
+<rect x="252" y="128" width="116" height="92" fill="#ffffff" stroke="#b5562b"/>
+<line x1="431" y1="70" x2="431" y2="96" stroke="#4a5868" stroke-width="2" marker-end="url(#SETD)"/>
+<rect x="373" y="98" width="116" height="30" fill="#4a5868" stroke="#4a5868"/>
+<rect x="373" y="128" width="116" height="92" fill="#ffffff" stroke="#4a5868"/>
+<line x1="552" y1="70" x2="552" y2="96" stroke="#4a5868" stroke-width="2" marker-end="url(#SETD)"/>
+<rect x="494" y="98" width="116" height="30" fill="#4a5868" stroke="#4a5868"/>
+<rect x="494" y="128" width="116" height="92" fill="#ffffff" stroke="#4a5868"/>
+<g font-size="12" fill="#17202a" text-anchor="middle"><text x="68" y="150">Fábio também</text><text x="68" y="170">é apagado</text><text x="189" y="150">Fábio fica com</text><text x="189" y="170">id_setor NULL</text><text x="310" y="150">Fábio recebe o</text><text x="310" y="170">DEFAULT da</text><text x="310" y="190">coluna</text><text x="431" y="150">erro imediato;</text><text x="431" y="170">nada é apagado</text><text x="552" y="150">erro (é o padrão);</text><text x="552" y="170">no PostgreSQL a</text><text x="552" y="190">checagem pode</text><text x="552" y="210">ser adiada</text></g>
+<text x="16" y="54" font-size="12" fill="#17202a" text-anchor="start" font-family="monospace">DELETE FROM setor WHERE id_setor = 30;</text>
+<g font-size="12" fill="#4a5868" text-anchor="start"><text x="10" y="246">Vale o mesmo para ON UPDATE: com CASCADE, a nova chave do pai é copiada para os filhos.</text><text x="10" y="266">Sem ON DELETE escrito, vale NO ACTION.</text></g>
+<text x="328" y="54" font-size="13" fill="#17202a" text-anchor="start">id_setor = 30 aponta para Obras</text>
+<text x="20" y="32" font-size="13" fill="#b3261e" text-anchor="start" font-weight="bold">Pai (SETOR): 30 | Obras</text>
+<g font-size="13" fill="#b5562b" text-anchor="middle" font-weight="bold"><text x="189" y="118">SET NULL</text><text x="310" y="118">SET DEFAULT</text></g>
+<text x="328" y="32" font-size="13" fill="#b5562b" text-anchor="start" font-weight="bold">Filho (SERVIDOR): Fábio</text>
+<g font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold"><text x="68" y="118">CASCADE</text><text x="431" y="118">RESTRICT</text><text x="552" y="118">NO ACTION</text></g>
+</svg>
+
+<ul>
+<li>No teste, sem ação escrita, <code>DELETE FROM setor WHERE id_setor = 30</code> falhou: "is still referenced from table servidor".</li>
+<li><strong>RESTRICT × NO ACTION</strong>: os dois dão erro. No PostgreSQL, a diferença é que NO ACTION pode ter a checagem adiada para o fim da transação; RESTRICT não.</li>
+<li>No MySQL com InnoDB, NO ACTION é igual a RESTRICT (erro na hora), e tabelas com SET DEFAULT são recusadas.</li>
+<li>SET NULL exige que a coluna do filho aceite NULL.</li>
+<li><code>ON UPDATE CASCADE</code>: se a chave do pai muda de 5 para 9, o filho passa a ter 9 (testado).</li>
+</ul>
+
+<h3>Visões (VIEW)</h3>
+<pre><code>CREATE VIEW v_tecnico AS
+SELECT matricula, nome, cargo, id_setor
+FROM servidor
+WHERE cargo = 'Técnico';
+
+SELECT * FROM v_tecnico;      -- usa como tabela</code></pre>
+<ul>
+<li>A visão é uma <strong>tabela virtual</strong>: guarda a consulta, não os dados. A consulta roda toda vez que a visão é usada.</li>
+<li><strong>Segurança</strong>: o usuário recebe acesso à visão sem acesso à tabela base. Aqui, ele não vê salário nem gratificação.</li>
+<li><strong>Simplificar</strong>: uma junção longa vira um nome curto.</li>
+</ul>
+
+<h4>Visão atualizável e WITH CHECK OPTION</h4>
+<p>No PostgreSQL, uma visão simples aceita INSERT, UPDATE e DELETE direto. Para isso ela precisa:</p>
+<ul>
+<li>ter uma só tabela (ou visão atualizável) no FROM;</li>
+<li>não ter WITH, DISTINCT, GROUP BY, HAVING, LIMIT, OFFSET nem UNION, INTERSECT ou EXCEPT no nível de cima;</li>
+<li>não ter agregação (SUM, COUNT...) nem função de janela na lista do SELECT.</li>
+</ul>
+<p>Teste: <code>UPDATE</code> numa visão com GROUP BY deu erro "Views containing GROUP BY are not automatically updatable". E um INSERT pela visão só funcionou depois de dar um DEFAULT à coluna <code>salario</code>, que fica fora da visão e é NOT NULL.</p>
+<pre><code>INSERT INTO v_tecnico VALUES (9,'Iara','Analista',10);
+-- sem CHECK OPTION: entra na tabela,
+-- mas some da visão (não é Técnico)
+
+CREATE VIEW v_tec_ck AS
+SELECT matricula, nome, cargo, id_setor
+FROM servidor WHERE cargo = 'Técnico'
+WITH CHECK OPTION;
+-- o mesmo INSERT agora dá erro:
+-- new row violates check option</code></pre>
+<p><strong>WITH CHECK OPTION</strong> só deixa passar INSERT e UPDATE cuja linha nova continue visível pela visão. No PostgreSQL, se não disser LOCAL ou CASCADED, vale CASCADED: confere também as condições das visões de baixo.</p>
+
+<h3>Visão materializada</h3>
+<svg viewBox="0 0 620 304" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação entre visão comum e visão materializada, ambas derivadas da tabela base SERVIDOR. CREATE VIEW, visão comum: guarda só a consulta, não os dados; cada SELECT na visão roda a consulta de novo; mostra sempre os dados atuais. CREATE MATERIALIZED VIEW: guarda o resultado, uma cópia em disco; a leitura é rápida, mas a cópia fica velha; atualiza só com REFRESH MATERIALIZED VIEW. Teste no PostgreSQL: a visão materializada contou 10 servidores; após um INSERT, ainda mostrava 10; depois do REFRESH, passou a 11.</title>
+<defs><marker id="SETD" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="95" width="140" height="60" fill="#4a5868" stroke="#4a5868"/>
+<g fill="none" stroke="#4a5868" stroke-width="2" marker-end="url(#SETD)"><path d="M150,115 C170,115 170,55 188,55"/><path d="M150,135 C170,135 170,195 188,195"/></g>
+<rect x="190" y="10" width="420" height="100" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="190" y="145" width="420" height="100" fill="#ffffff" stroke="#6a3d9a"/>
+<g font-size="13" fill="#17202a" text-anchor="start"><text x="200" y="54">Guarda só a consulta, não os dados.</text><text x="200" y="74">Cada SELECT na visão roda a consulta de novo.</text><text x="200" y="189">Guarda o resultado (uma cópia em disco).</text><text x="200" y="209">Leitura rápida, mas a cópia fica velha.</text></g>
+<text x="200" y="94" font-size="13" fill="#2e7d32" text-anchor="start">Mostra sempre os dados atuais.</text>
+<g font-size="13" fill="#4a5868" text-anchor="start"><text x="10" y="272">Teste: a visão materializada contou 10 servidores; após um INSERT,</text><text x="10" y="292">ainda mostrava 10; depois do REFRESH, passou a 11.</text></g>
+<text x="200" y="229" font-size="13" fill="#b3261e" text-anchor="start">Atualiza só com REFRESH MATERIALIZED VIEW.</text>
+<text x="80" y="140" font-size="13" fill="#ffffff" text-anchor="middle">SERVIDOR</text>
+<text x="80" y="120" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">Tabela base</text>
+<text x="200" y="32" font-size="14" fill="#0b4f8f" text-anchor="start" font-weight="bold">CREATE VIEW (visão comum)</text>
+<text x="200" y="167" font-size="14" fill="#6a3d9a" text-anchor="start" font-weight="bold">CREATE MATERIALIZED VIEW</text>
+</svg>
+<pre><code>CREATE MATERIALIZED VIEW mv_qtd AS
+SELECT COUNT(*) AS qtd FROM servidor;
+REFRESH MATERIALIZED VIEW mv_qtd;  -- recalcula</code></pre>
+<ul>
+<li>Existe no PostgreSQL e no Oracle. É útil para relatórios pesados que podem estar um pouco atrasados.</li>
+<li>No Oracle, a atualização pode ser ON DEMAND (padrão) ou ON COMMIT, e COMPLETE (roda a consulta toda), FAST (só as mudanças) ou FORCE (faz FAST se puder e, senão, COMPLETE; é o padrão).</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>UPDATE ou DELETE sem WHERE atinge todas as linhas da tabela.</li>
+<li>DELETE sem WHERE esvazia a tabela, mas não a apaga (isso é DROP TABLE).</li>
+<li>Coluna fora da lista do INSERT recebe DEFAULT ou NULL.</li>
+<li>Sem ON DELETE escrito, vale NO ACTION: apagar pai com filho dá erro.</li>
+<li>CASCADE apaga os filhos junto; SET NULL só desliga o filho.</li>
+<li>CHECK deixa passar NULL.</li>
+<li>Visão comum não guarda dados; a materializada guarda e precisa de REFRESH.</li>
+<li>Visão com GROUP BY, DISTINCT ou agregação não é atualizável automaticamente.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>INSERT aceita lista de colunas, várias linhas e INSERT ... SELECT.</li>
+<li>UPDATE e DELETE agem em todas as linhas que passam no WHERE.</li>
+<li>PK repetida, FK sem pai e CHECK falso fazem o comando ser rejeitado.</li>
+<li>Ações referenciais: CASCADE, SET NULL, SET DEFAULT, RESTRICT e NO ACTION.</li>
+<li>NO ACTION é o padrão e, no PostgreSQL, pode ser adiada; RESTRICT não.</li>
+<li>Visão é uma consulta guardada com nome: serve para segurança e para simplificar.</li>
+<li>Visão simples de uma tabela é atualizável.</li>
+<li>WITH CHECK OPTION recusa linha que sairia da visão.</li>
+<li>Visão materializada guarda o resultado e se atualiza com REFRESH.</li>
+</ul>
+</div>

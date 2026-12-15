@@ -1,0 +1,219 @@
+<h2>Transações e concorrência</h2>
+
+<p>Uma <strong>transação</strong> é um grupo de operações tratado como unidade: ou tudo acontece, ou nada acontece. Exemplo: numa transferência, tirar R$ 100 de uma conta e pôr na outra são dois comandos, e não pode ficar só um feito.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 10, transações e concorrência. No centro: Transações. Seis ramos coloridos saem do centro. ACID: atomicidade, consistência, isolamento, durabilidade. Estados e comandos: ativa até confirmada, COMMIT, ROLLBACK, SAVEPOINT, autocommit. Anomalias: leitura suja, não repetível, fantasma, atualização perdida. Isolamento: 4 níveis do padrão, de READ UNCOMMITTED a SERIALIZABLE. Bloqueios: S e X, protocolo 2PL, deadlock e vítima, MVCC. Log e recuperação: UNDO e REDO, write-ahead log, checkpoint.</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="170" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">Transações</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">ACID</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">atomicidade</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">consistência, isolamento</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">durabilidade</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Estados e comandos</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">ativa até confirmada</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">COMMIT, ROLLBACK</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">SAVEPOINT, autocommit</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Anomalias</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">leitura suja</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">não repetível, fantasma</text><text x="105" y="201" font-size="12" fill="#17202a" text-anchor="middle">atualização perdida</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Isolamento</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">4 níveis do padrão</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">de READ UNCOMMITTED</text><text x="515" y="201" font-size="12" fill="#17202a" text-anchor="middle">a SERIALIZABLE</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Bloqueios</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">S e X, protocolo 2PL</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">deadlock e vítima</text><text x="105" y="314" font-size="12" fill="#17202a" text-anchor="middle">MVCC</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Log e recuperação</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">UNDO e REDO</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">write-ahead log</text><text x="515" y="314" font-size="12" fill="#17202a" text-anchor="middle">checkpoint</text>
+</svg>
+
+
+<h3>Propriedades ACID</h3>
+<p>Toda transação deve ter quatro propriedades. A banca gosta de perguntar <strong>quem garante cada uma</strong> dentro do SGBD.</p>
+<table>
+<thead><tr><th>Propriedade</th><th>O que quer dizer</th><th>Quem garante</th></tr></thead>
+<tbody>
+<tr><td><strong>A</strong>tomicidade</td><td>tudo ou nada</td><td>subsistema de recuperação (log)</td></tr>
+<tr><td><strong>C</strong>onsistência</td><td>sai de um estado válido e chega a outro estado válido</td><td>programador da transação e restrições de integridade</td></tr>
+<tr><td><strong>I</strong>solamento</td><td>uma transação não enxerga o trabalho pela metade da outra</td><td>controle de concorrência (bloqueios, MVCC)</td></tr>
+<tr><td><strong>D</strong>urabilidade</td><td>o confirmado não se perde, nem com queda de luz</td><td>subsistema de recuperação (log)</td></tr>
+</tbody>
+</table>
+<p>Há material que credita a consistência também ao controle de concorrência. A visão mais cobrada é a da tabela.</p>
+
+<h3>Estados de uma transação</h3>
+<p>Do começo ao fim, a transação passa por estes estados:</p>
+<ul>
+<li><strong>Ativa:</strong> está executando seus comandos.</li>
+<li><strong>Parcialmente confirmada:</strong> o último comando terminou, mas o COMMIT ainda não foi gravado.</li>
+<li><strong>Confirmada (efetivada):</strong> COMMIT gravado; os efeitos são permanentes.</li>
+<li><strong>Falha:</strong> descobriu-se que não dá para continuar (erro, violação de regra, queda).</li>
+<li><strong>Abortada:</strong> tudo foi desfeito (ROLLBACK); o banco volta ao estado de antes.</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Diagrama de estados de uma transação. Ativa vai para Parcialmente confirmada quando o último comando termina. Parcialmente confirmada vai para Confirmada quando o COMMIT é gravado. Ativa e Parcialmente confirmada podem ir para Falha. Falha vai para Abortada depois do ROLLBACK. Confirmada e Abortada são estados finais.</title>
+<defs><marker id="sD1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="20" y="40" width="130" height="50" rx="10" fill="#0b4f8f"/>
+<text x="85" y="70" font-size="14" fill="#ffffff" text-anchor="middle">Ativa</text>
+<rect x="215" y="40" width="190" height="50" rx="10" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="310" y="62" font-size="13" fill="#0b4f8f" text-anchor="middle">Parcialmente</text>
+<text x="310" y="79" font-size="13" fill="#0b4f8f" text-anchor="middle">confirmada</text>
+<rect x="470" y="40" width="130" height="50" rx="10" fill="#2e7d32"/>
+<text x="535" y="70" font-size="14" fill="#ffffff" text-anchor="middle">Confirmada</text>
+<rect x="215" y="160" width="190" height="50" rx="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="310" y="190" font-size="14" fill="#b5562b" text-anchor="middle">Falha</text>
+<rect x="470" y="160" width="130" height="50" rx="10" fill="#b3261e"/>
+<text x="535" y="190" font-size="14" fill="#ffffff" text-anchor="middle">Abortada</text>
+<line x1="150" y1="65" x2="213" y2="65" stroke="#4a5868" stroke-width="2" marker-end="url(#sD1)"/>
+<line x1="405" y1="65" x2="468" y2="65" stroke="#4a5868" stroke-width="2" marker-end="url(#sD1)"/>
+<text x="437" y="32" font-size="12" fill="#2e7d32" text-anchor="middle">COMMIT</text>
+<line x1="85" y1="90" x2="213" y2="175" stroke="#4a5868" stroke-width="2" marker-end="url(#sD1)"/>
+<line x1="310" y1="90" x2="310" y2="158" stroke="#4a5868" stroke-width="2" marker-end="url(#sD1)"/>
+<line x1="405" y1="185" x2="468" y2="185" stroke="#4a5868" stroke-width="2" marker-end="url(#sD1)"/>
+<text x="437" y="230" font-size="12" fill="#b3261e" text-anchor="middle">ROLLBACK</text>
+<text x="140" y="140" font-size="12" fill="#b5562b" text-anchor="end">erro</text>
+<text x="20" y="240" font-size="12" fill="#4a5868">Verde e vermelho são estados finais.</text>
+</svg>
+
+<h3>COMMIT, ROLLBACK, SAVEPOINT e autocommit</h3>
+<ul>
+<li><code>BEGIN</code> (ou <code>START TRANSACTION</code>) abre a transação.</li>
+<li><code>COMMIT</code> confirma tudo. <code>ROLLBACK</code> desfaz tudo.</li>
+<li><code>SAVEPOINT nome</code> marca um ponto dentro da transação. <code>ROLLBACK TO SAVEPOINT nome</code> desfaz só o que veio depois da marca. A transação continua aberta.</li>
+<li><strong>Autocommit:</strong> sem BEGIN, cada comando vira uma transação sozinho, com COMMIT automático. É o padrão no PostgreSQL e no MySQL.</li>
+</ul>
+
+<div class="exemplo">
+<p>Conta 1 da Procergs com saldo 1000. Rodado no PostgreSQL 16:</p>
+<pre><code>BEGIN;
+UPDATE conta SET saldo = saldo - 200 WHERE id = 1;
+SAVEPOINT s1;
+UPDATE conta SET saldo = saldo - 300 WHERE id = 1;
+ROLLBACK TO SAVEPOINT s1;
+UPDATE conta SET saldo = saldo + 50 WHERE id = 1;
+COMMIT;</code></pre>
+<ol>
+<li>1000 − 200 = 800. A marca s1 guarda esse ponto.</li>
+<li>800 − 300 = 500, mas o ROLLBACK TO s1 volta para 800.</li>
+<li>800 + 50 = 850. O COMMIT confirma: saldo final <strong>850</strong>.</li>
+</ol>
+<p>Se um comando falha no meio (ex.: viola um CHECK), o PostgreSQL aborta a transação: o COMMIT vira ROLLBACK.</p>
+</div>
+
+<h3>Anomalias de concorrência</h3>
+<p>Quando duas transações rodam ao mesmo tempo sem isolamento suficiente, aparecem quatro problemas clássicos:</p>
+<ul>
+<li><strong>Atualização perdida (lost update):</strong> T1 e T2 leem saldo 100. T1 grava 150, T2 grava 80. A gravação de T1 some.</li>
+<li><strong>Leitura suja (dirty read):</strong> T1 lê um valor que T2 alterou e <em>ainda não confirmou</em>. Se T2 desfizer, T1 usou um valor que nunca existiu.</li>
+<li><strong>Leitura não repetível:</strong> T1 lê uma linha, T2 altera e confirma, T1 lê de novo e o valor mudou.</li>
+<li><strong>Leitura fantasma (phantom):</strong> T1 repete uma consulta com WHERE e aparecem (ou somem) <em>linhas</em>, porque T2 inseriu ou apagou e confirmou.</li>
+</ul>
+
+<svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Linha do tempo real rodada no PostgreSQL 16. T1 lê o salário do servidor 1 e vê 5000. No meio, T2 faz UPDATE para 5500 e confirma. T1 lê de novo. Em READ COMMITTED, a segunda leitura de T1 mostra 5500: leitura não repetível. Em REPEATABLE READ, a segunda leitura mostra 5000, porque T1 continua vendo a foto tirada no início.</title>
+<defs><marker id="sD2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<line x1="90" y1="30" x2="600" y2="30" stroke="#4a5868" stroke-width="2" marker-end="url(#sD2)"/>
+<text x="590" y="20" font-size="12" fill="#4a5868" text-anchor="end">tempo</text>
+<text x="20" y="75" font-size="14" fill="#0b4f8f">T1</text>
+<text x="20" y="145" font-size="14" fill="#b5562b">T2</text>
+<rect x="90" y="50" width="150" height="40" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="165" y="75" font-size="13" fill="#0b4f8f" text-anchor="middle">lê: 5000</text>
+<rect x="250" y="120" width="190" height="40" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="345" y="145" font-size="13" fill="#b5562b" text-anchor="middle">UPDATE 5500; COMMIT</text>
+<rect x="450" y="50" width="150" height="40" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="525" y="75" font-size="13" fill="#0b4f8f" text-anchor="middle">lê de novo: ?</text>
+<rect x="20" y="185" width="285" height="70" rx="8" fill="#b3261e"/>
+<text x="162" y="210" font-size="13" fill="#ffffff" text-anchor="middle">READ COMMITTED</text>
+<text x="162" y="232" font-size="13" fill="#ffffff" text-anchor="middle">2ª leitura = 5500</text>
+<text x="162" y="249" font-size="12" fill="#ffffff" text-anchor="middle">leitura não repetível</text>
+<rect x="315" y="185" width="285" height="70" rx="8" fill="#2e7d32"/>
+<text x="457" y="210" font-size="13" fill="#ffffff" text-anchor="middle">REPEATABLE READ</text>
+<text x="457" y="232" font-size="13" fill="#ffffff" text-anchor="middle">2ª leitura = 5000</text>
+<text x="457" y="249" font-size="12" fill="#ffffff" text-anchor="middle">mesma foto do início</text>
+</svg>
+
+<h3>Níveis de isolamento do padrão SQL</h3>
+<p>Quanto mais alto o nível, menos anomalias e menos concorrência. Comando: <code>SET TRANSACTION ISOLATION LEVEL ...</code></p>
+<table>
+<thead><tr><th>Nível</th><th>Impede</th><th>Ainda pode ter</th></tr></thead>
+<tbody>
+<tr><td>READ UNCOMMITTED</td><td>nenhuma das três</td><td>suja, não repetível, fantasma</td></tr>
+<tr><td>READ COMMITTED</td><td>leitura suja</td><td>não repetível, fantasma</td></tr>
+<tr><td>REPEATABLE READ</td><td>suja e não repetível</td><td>fantasma</td></tr>
+<tr><td>SERIALIZABLE</td><td>as três</td><td>nada: resultado igual a rodar uma de cada vez</td></tr>
+</tbody>
+</table>
+<p>Nível padrão de cada SGBD, segundo a documentação oficial:</p>
+<ul>
+<li><strong>PostgreSQL:</strong> READ COMMITTED. Aceita pedir READ UNCOMMITTED, mas ele se comporta como READ COMMITTED (o PostgreSQL nunca faz leitura suja). O REPEATABLE READ dele também não deixa fantasma.</li>
+<li><strong>MySQL (InnoDB):</strong> REPEATABLE READ.</li>
+<li><strong>SQL Server:</strong> READ COMMITTED. Tem ainda o nível SNAPSHOT.</li>
+<li><strong>Oracle:</strong> read committed. Oferece também serializable e o modo read-only; nunca permite leitura suja.</li>
+</ul>
+
+<h3>Bloqueios e protocolo de duas fases (2PL)</h3>
+<ul>
+<li><strong>Bloqueio compartilhado (S, de leitura):</strong> várias transações podem ter ao mesmo tempo no mesmo item.</li>
+<li><strong>Bloqueio exclusivo (X, de escrita):</strong> só uma transação tem; ninguém mais lê com bloqueio nem escreve o item.</li>
+<li>S com S: compatível. S com X ou X com X: a segunda transação <strong>espera</strong>.</li>
+</ul>
+<p>No <strong>bloqueio em duas fases (2PL)</strong> a transação tem:</p>
+<ol>
+<li><strong>Fase de crescimento:</strong> só obtém bloqueios.</li>
+<li><strong>Fase de encolhimento:</strong> começa quando libera o primeiro bloqueio; daí em diante só libera, nunca obtém.</li>
+</ol>
+<p>O 2PL garante escalonamento <strong>serializável</strong> (por conflito). Mas <strong>não evita deadlock</strong> e o básico pode causar aborto em cascata. O <strong>2PL estrito</strong> segura os bloqueios exclusivos até o COMMIT ou ROLLBACK.</p>
+
+<h3>Deadlock</h3>
+<p><strong>Deadlock</strong> (impasse) é quando duas ou mais transações esperam umas pelas outras em ciclo. O SGBD monta um <strong>grafo de espera</strong>; se achar um ciclo, escolhe uma <strong>vítima</strong> e a desfaz para as outras seguirem.</p>
+
+<svg viewBox="0 0 620 210" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Deadlock real no PostgreSQL 16. T1 bloqueou a conta 1 e quer a conta 2. T2 bloqueou a conta 2 e quer a conta 1. As setas de espera formam um ciclo. O PostgreSQL detectou o deadlock, abortou T1 como vítima com a mensagem deadlock detected, e T2 terminou com COMMIT.</title>
+<defs><marker id="sD3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<rect x="30" y="20" width="160" height="56" rx="8" fill="#b3261e"/>
+<text x="110" y="44" font-size="14" fill="#ffffff" text-anchor="middle">T1 (vítima)</text>
+<text x="110" y="64" font-size="12" fill="#ffffff" text-anchor="middle">tem conta 1</text>
+<rect x="430" y="20" width="160" height="56" rx="8" fill="#2e7d32"/>
+<text x="510" y="44" font-size="14" fill="#ffffff" text-anchor="middle">T2</text>
+<text x="510" y="64" font-size="12" fill="#ffffff" text-anchor="middle">tem conta 2</text>
+<line x1="190" y1="38" x2="428" y2="38" stroke="#b3261e" stroke-width="2" marker-end="url(#sD3)"/>
+<text x="310" y="30" font-size="12" fill="#b3261e" text-anchor="middle">T1 espera a conta 2</text>
+<line x1="430" y1="62" x2="192" y2="62" stroke="#b3261e" stroke-width="2" marker-end="url(#sD3)"/>
+<text x="310" y="82" font-size="12" fill="#b3261e" text-anchor="middle">T2 espera a conta 1</text>
+<rect x="30" y="110" width="560" height="80" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="45" y="135" font-size="13" fill="#17202a">Ciclo no grafo de espera = deadlock.</text>
+<text x="45" y="157" font-size="13" fill="#17202a">PostgreSQL: ERROR deadlock detected; T1 desfeita.</text>
+<text x="45" y="179" font-size="13" fill="#17202a">T2 conseguiu a conta 1 e fez COMMIT.</text>
+</svg>
+<ul>
+<li>PostgreSQL: detecta sozinho e aborta uma das <strong>transações</strong>; a documentação diz que não dá para prever qual.</li>
+<li>Oracle: detecta e desfaz um <strong>comando</strong> (rollback de instrução) da transação envolvida; ela decide se repete ou desfaz o resto.</li>
+<li>Prevenir: pedir os recursos sempre na mesma ordem (ex.: sempre a conta de menor id primeiro).</li>
+</ul>
+
+<h3>MVCC</h3>
+<p>No <strong>controle de concorrência multiversão (MVCC)</strong>, cada comando enxerga uma <strong>foto</strong> (versão) dos dados. Quem escreve cria uma versão nova; quem lê continua na versão antiga. Resultado: <strong>leitura não bloqueia escrita e escrita não bloqueia leitura</strong>. PostgreSQL, Oracle e MySQL/InnoDB usam versões nas leituras.</p>
+
+<h3>Log de transações e recuperação</h3>
+<ul>
+<li><strong>Log</strong> (no PostgreSQL, WAL): arquivo onde o SGBD anota cada alteração antes de mexer nas páginas de dados.</li>
+<li><strong>Regra do write-ahead log:</strong> o registro do log vai para o disco <strong>antes</strong> da página de dados alterada.</li>
+<li><strong>Checkpoint:</strong> ponto em que todas as páginas alteradas até ali já foram gravadas nos arquivos. A recuperação começa do último checkpoint, sem ler o log inteiro.</li>
+<li><strong>REDO (refazer):</strong> transações que tinham COMMIT e cujas mudanças talvez não estivessem nos arquivos são refeitas a partir do log. Garante durabilidade.</li>
+<li><strong>UNDO (desfazer):</strong> transações sem COMMIT na hora da queda têm suas mudanças desfeitas. Garante atomicidade.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Isolamento é do controle de concorrência; atomicidade e durabilidade são do subsistema de recuperação.</li>
+<li>Leitura não repetível muda o valor de uma linha; leitura fantasma muda o conjunto de linhas.</li>
+<li>READ COMMITTED impede só a leitura suja; REPEATABLE READ ainda permite fantasma pelo padrão.</li>
+<li>Padrão do MySQL/InnoDB é REPEATABLE READ; PostgreSQL, SQL Server e Oracle usam READ COMMITTED.</li>
+<li>2PL garante serializabilidade, mas não impede deadlock.</li>
+<li>ROLLBACK TO SAVEPOINT desfaz só depois da marca e não encerra a transação.</li>
+<li>Em autocommit, um ROLLBACK depois do UPDATE não desfaz nada: o UPDATE já foi confirmado.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Transação é tudo ou nada: COMMIT confirma, ROLLBACK desfaz.</li>
+<li>ACID: atomicidade e durabilidade pelo log/recuperação; isolamento pelo controle de concorrência; consistência pelo programador e restrições.</li>
+<li>Estados: ativa, parcialmente confirmada, confirmada, falha, abortada.</li>
+<li>Anomalias: atualização perdida, leitura suja, não repetível e fantasma.</li>
+<li>Níveis: READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, SERIALIZABLE.</li>
+<li>Bloqueio S é compartilhado; X é exclusivo; 2PL tem crescimento e encolhimento.</li>
+<li>Deadlock é ciclo de espera; o SGBD escolhe uma vítima e a desfaz.</li>
+<li>MVCC: leitura não bloqueia escrita e escrita não bloqueia leitura.</li>
+<li>WAL grava o log antes dos dados; checkpoint encurta a recuperação; REDO refaz confirmadas, UNDO desfaz as não confirmadas.</li>
+</ul>
+</div>

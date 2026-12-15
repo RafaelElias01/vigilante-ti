@@ -1,0 +1,377 @@
+<h2>PL/SQL, cursores e tratamento de exceções</h2>
+
+<p>A SQL pura não tem variável, IF nem laço. O Oracle resolve isso com a <strong>PL/SQL</strong>: uma linguagem de programação que mistura comandos SQL com lógica (decisão, repetição, tratamento de erro). O PostgreSQL tem a parecida <strong>PL/pgSQL</strong>, e o MySQL tem programas armazenados. O edital da PGE-RS (item 7.4) cobra PL/SQL, cursores e tratamento de exceções.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo. No centro, PL/SQL do Oracle. Seis ramos. 1, Bloco: DECLARE, BEGIN, EXCEPTION e END. 2, Variáveis: %TYPE, %ROWTYPE, CONSTANT e SELECT INTO. 3, Controle: IF, CASE, LOOP, WHILE e FOR. 4, Subprogramas: procedure, function e package com especificação e corpo. 5, Cursores: implícito com SQL%ROWCOUNT e explícito com OPEN, FETCH e CLOSE. 6, Exceções: NO_DATA_FOUND, RAISE e RAISE_APPLICATION_ERROR.</title>
+<line x1="235" y1="135" x2="200" y2="50" stroke="#4a5868" stroke-width="2"/>
+<line x1="230" y1="150" x2="200" y2="150" stroke="#4a5868" stroke-width="2"/>
+<line x1="235" y1="165" x2="200" y2="250" stroke="#4a5868" stroke-width="2"/>
+<line x1="385" y1="135" x2="420" y2="50" stroke="#4a5868" stroke-width="2"/>
+<line x1="390" y1="150" x2="420" y2="150" stroke="#4a5868" stroke-width="2"/>
+<line x1="385" y1="165" x2="420" y2="250" stroke="#4a5868" stroke-width="2"/>
+<ellipse cx="310" cy="150" rx="82" ry="36" fill="#17202a"/>
+<text x="310" y="147" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">PL/SQL</text>
+<text x="310" y="166" font-size="12" fill="#ffffff" text-anchor="middle">Oracle</text>
+<rect x="10" y="12" width="190" height="26" fill="#0b4f8f"/>
+<rect x="10" y="38" width="190" height="50" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="105" y="30" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">1. Bloco</text>
+<text x="105" y="58" font-size="12" fill="#17202a" text-anchor="middle">DECLARE · BEGIN</text>
+<text x="105" y="77" font-size="12" fill="#17202a" text-anchor="middle">EXCEPTION · END</text>
+<rect x="10" y="112" width="190" height="26" fill="#2e7d32"/>
+<rect x="10" y="138" width="190" height="50" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="105" y="130" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">2. Variáveis</text>
+<text x="105" y="158" font-size="12" fill="#17202a" text-anchor="middle">%TYPE · %ROWTYPE</text>
+<text x="105" y="177" font-size="12" fill="#17202a" text-anchor="middle">CONSTANT · SELECT INTO</text>
+<rect x="10" y="212" width="190" height="26" fill="#b5562b"/>
+<rect x="10" y="238" width="190" height="50" fill="#fdecd9" stroke="#b5562b"/>
+<text x="105" y="230" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">3. Controle</text>
+<text x="105" y="258" font-size="12" fill="#17202a" text-anchor="middle">IF · CASE</text>
+<text x="105" y="277" font-size="12" fill="#17202a" text-anchor="middle">LOOP · WHILE · FOR</text>
+<rect x="420" y="12" width="190" height="26" fill="#6a3d9a"/>
+<rect x="420" y="38" width="190" height="50" fill="#ffffff" stroke="#6a3d9a"/>
+<text x="515" y="30" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">4. Subprogramas</text>
+<text x="515" y="58" font-size="12" fill="#17202a" text-anchor="middle">procedure · function</text>
+<text x="515" y="77" font-size="12" fill="#17202a" text-anchor="middle">package: spec + body</text>
+<rect x="420" y="112" width="190" height="26" fill="#4a5868"/>
+<rect x="420" y="138" width="190" height="50" fill="#ffffff" stroke="#4a5868"/>
+<text x="515" y="130" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">5. Cursores</text>
+<text x="515" y="158" font-size="12" fill="#17202a" text-anchor="middle">implícito: SQL%ROWCOUNT</text>
+<text x="515" y="177" font-size="12" fill="#17202a" text-anchor="middle">explícito: OPEN → CLOSE</text>
+<rect x="420" y="212" width="190" height="26" fill="#b3261e"/>
+<rect x="420" y="238" width="190" height="50" fill="#ffffff" stroke="#b3261e"/>
+<text x="515" y="230" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">6. Exceções</text>
+<text x="515" y="258" font-size="12" fill="#17202a" text-anchor="middle">NO_DATA_FOUND · RAISE</text>
+<text x="515" y="277" font-size="12" fill="#17202a" text-anchor="middle">RAISE_APPLICATION_ERROR</text>
+</svg>
+
+<p>Os exemplos de PL/SQL seguem a documentação oficial da Oracle (o Oracle não roda neste ambiente). Os exemplos de PL/pgSQL foram rodados no PostgreSQL 16. Procedimento × função e gatilhos em geral estão no capítulo 11.</p>
+
+<h3>1. O bloco PL/SQL</h3>
+<p>Todo programa PL/SQL é um <strong>bloco</strong> com até quatro palavras: <code>DECLARE</code>, <code>BEGIN</code>, <code>EXCEPTION</code> e <code>END</code>.</p>
+
+<svg viewBox="0 0 620 275" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>À esquerda, as partes do bloco PL/SQL: DECLARE, opcional, para variáveis, constantes e cursores; BEGIN, obrigatório, com os comandos; EXCEPTION, opcional, com os tratadores WHEN ... THEN; e END com ponto e vírgula. À direita, o caminho de um erro: ocorre um erro dentro do BEGIN; se há um WHEN para ele no bloco, o tratador roda e o bloco termina; se não há, o erro propaga para o bloco de fora; se nenhum bloco tratar, o erro volta ao chamador.</title>
+<defs><marker id="sE13a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="20" y="20" width="240" height="50" rx="6" fill="#ffffff" stroke="#4a5868" stroke-dasharray="5,4"/>
+<text x="35" y="41" font-size="13" fill="#4a5868" font-weight="bold">DECLARE (opcional)</text>
+<text x="35" y="60" font-size="12" fill="#17202a">variáveis, constantes, cursores</text>
+<rect x="20" y="78" width="240" height="60" rx="6" fill="#2e7d32"/>
+<text x="35" y="102" font-size="13" fill="#ffffff" font-weight="bold">BEGIN (obrigatório)</text>
+<text x="35" y="123" font-size="12" fill="#ffffff">comandos SQL e PL/SQL</text>
+<rect x="20" y="146" width="240" height="50" rx="6" fill="#fdecd9" stroke="#b5562b" stroke-dasharray="5,4"/>
+<text x="35" y="167" font-size="13" fill="#b5562b" font-weight="bold">EXCEPTION (opcional)</text>
+<text x="35" y="186" font-size="12" fill="#17202a">WHEN erro THEN tratamento</text>
+<rect x="20" y="204" width="240" height="34" rx="6" fill="#17202a"/>
+<text x="140" y="226" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">END;</text>
+<rect x="290" y="20" width="320" height="38" rx="6" fill="#b3261e"/>
+<text x="450" y="44" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">Erro dentro do BEGIN</text>
+<line x1="450" y1="58" x2="450" y2="76" stroke="#4a5868" stroke-width="2" marker-end="url(#sE13a)"/>
+<rect x="290" y="78" width="320" height="38" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="450" y="102" font-size="13" fill="#0b4f8f" text-anchor="middle">Há WHEN para ele neste bloco?</text>
+<line x1="370" y1="116" x2="370" y2="146" stroke="#4a5868" stroke-width="2" marker-end="url(#sE13a)"/>
+<line x1="530" y1="116" x2="530" y2="146" stroke="#4a5868" stroke-width="2" marker-end="url(#sE13a)"/>
+<text x="380" y="136" font-size="12" fill="#2e7d32" font-weight="bold">sim</text>
+<text x="540" y="136" font-size="12" fill="#b3261e" font-weight="bold">não</text>
+<rect x="290" y="148" width="150" height="52" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="365" y="170" font-size="12" fill="#17202a" text-anchor="middle">roda o WHEN e</text>
+<text x="365" y="189" font-size="12" fill="#17202a" text-anchor="middle">o bloco termina</text>
+<rect x="460" y="148" width="150" height="52" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="535" y="170" font-size="12" fill="#17202a" text-anchor="middle">propaga para</text>
+<text x="535" y="189" font-size="12" fill="#17202a" text-anchor="middle">o bloco de fora</text>
+<line x1="535" y1="200" x2="535" y2="220" stroke="#4a5868" stroke-width="2" marker-end="url(#sE13a)"/>
+<rect x="290" y="222" width="320" height="40" rx="6" fill="#4a5868"/>
+<text x="450" y="247" font-size="12" fill="#ffffff" text-anchor="middle">Nenhum bloco tratou: erro vai ao chamador</text>
+</svg>
+
+<ul>
+<li>Só a parte executável (<code>BEGIN ... END</code>) é obrigatória.</li>
+<li>Bloco <strong>anônimo</strong>: roda uma vez e não fica guardado no banco (mesmo que tenha rótulo).</li>
+<li>Bloco com nome guardado no banco é <strong>subprograma</strong> (procedimento ou função).</li>
+<li>Blocos podem ser <strong>aninhados</strong>: um bloco dentro do BEGIN de outro.</li>
+<li>Para ver mensagens de <code>DBMS_OUTPUT.PUT_LINE</code> no SQL*Plus, antes rode <code>SET SERVEROUTPUT ON</code>.</li>
+</ul>
+
+<h3>2. Variáveis, constantes, %TYPE e %ROWTYPE</h3>
+<pre><code>DECLARE
+  v_nome  servidor.nome%TYPE;   -- mesmo tipo da coluna
+  r_serv  servidor%ROWTYPE;     -- uma linha inteira
+  c_teto  CONSTANT NUMBER := 30000;
+  v_qtd   INTEGER;              -- começa NULL
+BEGIN
+  SELECT nome INTO v_nome
+    FROM servidor WHERE matricula = 10;
+  SELECT * INTO r_serv
+    FROM servidor WHERE matricula = 10;
+  DBMS_OUTPUT.PUT_LINE(r_serv.nome || ' ' || r_serv.uf);
+END;
+/</code></pre>
+<ul>
+<li><strong>%TYPE</strong>: copia o tipo de uma coluna ou variável. Se a coluna mudar de tipo, a variável acompanha.</li>
+<li><strong>%ROWTYPE</strong>: cria um registro com um campo para cada coluna da tabela (<code>r_serv.nome</code>, <code>r_serv.uf</code>).</li>
+<li><strong>CONSTANT</strong>: exige valor inicial, que não muda. Variável sem valor inicial começa <strong>NULL</strong>.</li>
+<li>Atribuição com <code>:=</code> (ou <code>DEFAULT</code> na declaração).</li>
+<li><strong>SELECT INTO</strong> no Oracle exige exatamente <strong>uma</strong> linha. Zero linhas: <code>NO_DATA_FOUND</code>. Mais de uma: <code>TOO_MANY_ROWS</code>.</li>
+<li>Exceção útil: <code>SELECT COUNT(*) INTO</code> nunca dá NO_DATA_FOUND, porque a função de agregação sempre devolve um valor (0, se nada casar).</li>
+</ul>
+
+<h3>3. Estruturas de controle</h3>
+<pre><code>IF v_sal &gt; c_teto THEN
+  v_sit := 'ACIMA';
+ELSIF v_sal = c_teto THEN      -- ELSIF, sem o E
+  v_sit := 'NO TETO';
+ELSE
+  v_sit := 'ABAIXO';
+END IF;
+
+CASE v_uf
+  WHEN 'RS' THEN v_reg := 'Sul';
+  WHEN 'SP' THEN v_reg := 'Sudeste';
+  ELSE v_reg := 'Outra';
+END CASE;
+
+LOOP                            -- laço básico
+  v_i := v_i + 1;
+  EXIT WHEN v_i = 5;
+END LOOP;
+
+WHILE v_i &lt; 10 LOOP             -- testa antes de cada volta
+  v_i := v_i + 1;
+END LOOP;
+
+FOR i IN 1..3 LOOP              -- i = 1, 2, 3
+  NULL;
+END LOOP;
+FOR i IN REVERSE 1..3 LOOP      -- Oracle: 3, 2, 1
+  NULL;
+END LOOP;</code></pre>
+<ul>
+<li>O <strong>CASE comando</strong> sem ELSE, quando nenhum WHEN casa, gera a exceção <code>CASE_NOT_FOUND</code>.</li>
+<li>No <strong>FOR</strong>, o índice é declarado sozinho, só existe dentro do laço e não pode receber valor.</li>
+<li>Com limite inferior maior que o superior (<code>FOR i IN 5..1</code>), o laço não roda nenhuma vez.</li>
+<li><code>EXIT</code> sai do laço; <code>CONTINUE</code> pula para a próxima volta.</li>
+</ul>
+
+<h3>4. Procedimentos, funções e pacotes</h3>
+<pre><code>CREATE OR REPLACE PACKAGE pkg_rh AS     -- especificação
+  FUNCTION fn_bonus (p_sal IN NUMBER) RETURN NUMBER;
+  PROCEDURE pr_reajuste (p_mat IN NUMBER);
+END pkg_rh;
+/
+CREATE OR REPLACE PACKAGE BODY pkg_rh AS  -- corpo
+  FUNCTION fn_bonus (p_sal IN NUMBER) RETURN NUMBER IS
+  BEGIN
+    RETURN p_sal * 0.10;
+  END;
+  PROCEDURE pr_reajuste (p_mat IN NUMBER) IS
+  BEGIN
+    UPDATE servidor SET salario = salario * 1.05
+     WHERE matricula = p_mat;
+    IF SQL%ROWCOUNT = 0 THEN
+      RAISE_APPLICATION_ERROR(-20001, 'Sem matrícula');
+    END IF;
+  END;
+END pkg_rh;
+/
+BEGIN
+  pkg_rh.pr_reajuste(10);
+END;
+/</code></pre>
+<ul>
+<li><strong>Função</strong>: o cabeçalho tem <code>RETURN tipo</code>, e todo caminho deve chegar a um <code>RETURN valor</code>. <strong>Procedimento</strong> não tem cláusula RETURN no cabeçalho.</li>
+<li>Modos de parâmetro: <strong>IN</strong> (padrão, só leitura), <strong>OUT</strong> (devolve valor) e <strong>IN OUT</strong> (entra e sai).</li>
+<li><strong>Pacote</strong> agrupa tipos, variáveis, constantes, cursores, exceções e subprogramas.</li>
+<li>A <strong>especificação</strong> (spec) é obrigatória e declara o que é <strong>público</strong>.</li>
+<li>O <strong>corpo</strong> (body) implementa os subprogramas e cursores da spec e pode ter itens <strong>privados</strong>. Se a spec só tem tipos, constantes e variáveis, o corpo é dispensável.</li>
+<li>Dá para alterar o corpo sem mexer na spec: quem usa o pacote só enxerga a spec ("caixa-preta").</li>
+<li>O PostgreSQL não tem pacotes: a própria documentação manda usar <strong>schemas</strong> para agrupar funções.</li>
+</ul>
+
+<h3>5. Cursores</h3>
+<p><strong>Cursor</strong> é um ponteiro para a área onde o SGBD guarda o resultado de um SELECT ou comando DML.</p>
+<table>
+<thead><tr><th>Ponto</th><th>Cursor implícito</th><th>Cursor explícito</th></tr></thead>
+<tbody>
+<tr><td>Quem cria</td><td>a PL/SQL, sozinha, para cada DML e SELECT INTO</td><td>o programador, com nome e consulta</td></tr>
+<tr><td>Atributos</td><td>SQL%FOUND, SQL%NOTFOUND, SQL%ROWCOUNT, SQL%ISOPEN</td><td>nome%FOUND, %NOTFOUND, %ROWCOUNT, %ISOPEN</td></tr>
+<tr><td>%ISOPEN</td><td>sempre FALSE (fecha sozinho após o comando)</td><td>TRUE entre OPEN e CLOSE</td></tr>
+</tbody>
+</table>
+<ul>
+<li><code>SQL%ROWCOUNT</code>: linhas afetadas pelo último INSERT, UPDATE ou DELETE (ou devolvidas pelo SELECT INTO).</li>
+<li><code>SQL%FOUND</code>: TRUE se o comando afetou ao menos uma linha. <code>SQL%NOTFOUND</code> é o oposto.</li>
+<li>Antes do primeiro comando SQL, <code>SQL%FOUND</code>, <code>SQL%NOTFOUND</code> e <code>SQL%ROWCOUNT</code> valem NULL. <code>SQL%ISOPEN</code> nunca é NULL: é sempre FALSE.</li>
+</ul>
+
+<svg viewBox="0 0 620 268" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ciclo de vida do cursor explícito em quatro passos. DECLARE dá nome ao cursor e o liga à consulta. OPEN: %ISOPEN vale TRUE, %ROWCOUNT vale 0 e %FOUND vale NULL. FETCH se repete: se achou linha, %FOUND é TRUE e a contagem sobe um; se não achou, %NOTFOUND é TRUE e o laço sai. CLOSE: %ISOPEN vale FALSE; consultar outro atributo depois gera INVALID_CURSOR. Embaixo: o cursor FOR loop faz OPEN, FETCH e CLOSE sozinho.</title>
+<defs><marker id="sE13b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<path d="M345,42 C345,10 425,10 425,40" fill="none" stroke="#6a3d9a" stroke-width="2" marker-end="url(#sE13b)"/>
+<text x="385" y="14" font-size="12" fill="#6a3d9a" text-anchor="middle">repete até %NOTFOUND</text>
+<rect x="20" y="42" width="130" height="40" rx="6" fill="#0b4f8f"/>
+<text x="85" y="67" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">1. DECLARE</text>
+<rect x="170" y="42" width="130" height="40" rx="6" fill="#2e7d32"/>
+<text x="235" y="67" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">2. OPEN</text>
+<rect x="320" y="42" width="130" height="40" rx="6" fill="#6a3d9a"/>
+<text x="385" y="67" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">3. FETCH</text>
+<rect x="470" y="42" width="130" height="40" rx="6" fill="#b3261e"/>
+<text x="535" y="67" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">4. CLOSE</text>
+<line x1="150" y1="62" x2="168" y2="62" stroke="#4a5868" stroke-width="2" marker-end="url(#sE13b)"/>
+<line x1="300" y1="62" x2="318" y2="62" stroke="#4a5868" stroke-width="2" marker-end="url(#sE13b)"/>
+<line x1="450" y1="62" x2="468" y2="62" stroke="#4a5868" stroke-width="2" marker-end="url(#sE13b)"/>
+<rect x="20" y="92" width="130" height="110" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="85" y="120" font-size="12" fill="#17202a" text-anchor="middle">dá nome ao</text>
+<text x="85" y="140" font-size="12" fill="#17202a" text-anchor="middle">cursor e liga</text>
+<text x="85" y="160" font-size="12" fill="#17202a" text-anchor="middle">à consulta</text>
+<rect x="170" y="92" width="130" height="110" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="235" y="120" font-size="12" fill="#17202a" text-anchor="middle">%ISOPEN = TRUE</text>
+<text x="235" y="140" font-size="12" fill="#17202a" text-anchor="middle">%ROWCOUNT = 0</text>
+<text x="235" y="160" font-size="12" fill="#17202a" text-anchor="middle">%FOUND = NULL</text>
+<rect x="320" y="92" width="130" height="110" rx="6" fill="#ffffff" stroke="#6a3d9a"/>
+<text x="385" y="116" font-size="12" fill="#2e7d32" text-anchor="middle">achou linha:</text>
+<text x="385" y="134" font-size="12" fill="#17202a" text-anchor="middle">%FOUND = TRUE</text>
+<text x="385" y="152" font-size="12" fill="#17202a" text-anchor="middle">%ROWCOUNT + 1</text>
+<text x="385" y="174" font-size="12" fill="#b3261e" text-anchor="middle">não achou:</text>
+<text x="385" y="192" font-size="12" fill="#17202a" text-anchor="middle">%NOTFOUND = TRUE</text>
+<rect x="470" y="92" width="130" height="110" rx="6" fill="#fdecd9" stroke="#b3261e"/>
+<text x="535" y="120" font-size="12" fill="#17202a" text-anchor="middle">%ISOPEN = FALSE</text>
+<text x="535" y="140" font-size="12" fill="#17202a" text-anchor="middle">outro atributo</text>
+<text x="535" y="160" font-size="12" fill="#17202a" text-anchor="middle">depois disso:</text>
+<text x="535" y="180" font-size="12" fill="#b3261e" text-anchor="middle">INVALID_CURSOR</text>
+<rect x="20" y="218" width="580" height="38" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="310" y="242" font-size="13" fill="#17202a" text-anchor="middle">Cursor FOR loop: faz OPEN, FETCH e CLOSE sozinho</text>
+</svg>
+
+<pre><code>DECLARE
+  CURSOR c_rs IS
+    SELECT nome, salario FROM servidor WHERE uf = 'RS';
+  v_nome  servidor.nome%TYPE;
+  v_sal   servidor.salario%TYPE;
+BEGIN
+  OPEN c_rs;
+  LOOP
+    FETCH c_rs INTO v_nome, v_sal;
+    EXIT WHEN c_rs%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE(v_nome || ': ' || v_sal);
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('Lidas: ' || c_rs%ROWCOUNT);
+  CLOSE c_rs;
+  FOR r IN c_rs LOOP         -- abre, lê e fecha sozinho
+    DBMS_OUTPUT.PUT_LINE(r.nome);
+  END LOOP;
+END;
+/</code></pre>
+<ul>
+<li>Abrir um cursor que já está aberto gera <code>CURSOR_ALREADY_OPEN</code>.</li>
+<li>No cursor FOR loop, o registro <code>r</code> é declarado sozinho (tipo %ROWTYPE do cursor) e só existe dentro do laço.</li>
+</ul>
+
+<h3>6. Tratamento de exceções</h3>
+<table>
+<thead><tr><th>Exceção predefinida</th><th>Quando ocorre</th><th>SQLCODE</th></tr></thead>
+<tbody>
+<tr><td>NO_DATA_FOUND</td><td>SELECT INTO não trouxe linha</td><td>+100 (ORA-01403)</td></tr>
+<tr><td>TOO_MANY_ROWS</td><td>SELECT INTO trouxe mais de uma linha</td><td>-1422</td></tr>
+<tr><td>ZERO_DIVIDE</td><td>divisão por zero</td><td>-1476</td></tr>
+<tr><td>DUP_VAL_ON_INDEX</td><td>valor repetido em coluna com índice único (PK, UNIQUE)</td><td>-1</td></tr>
+</tbody>
+</table>
+<pre><code>DECLARE
+  e_teto  EXCEPTION;                -- exceção do usuário
+  v_sal   NUMBER := 45000;
+BEGIN
+  IF v_sal &gt; 30000 THEN
+    RAISE e_teto;                   -- dispara na mão
+  END IF;
+EXCEPTION
+  WHEN e_teto THEN
+    RAISE_APPLICATION_ERROR(-20010, 'Acima do teto');
+  WHEN ZERO_DIVIDE OR VALUE_ERROR THEN
+    DBMS_OUTPUT.PUT_LINE('Erro de cálculo');
+  WHEN OTHERS THEN                  -- sempre o último
+    DBMS_OUTPUT.PUT_LINE(SQLCODE || ' ' || SQLERRM);
+    RAISE;                          -- relança o erro
+END;
+/</code></pre>
+<ul>
+<li>Erro no BEGIN: a execução para e pula para a parte EXCEPTION do mesmo bloco.</li>
+<li>Exceção <strong>do usuário</strong> é declarada no DECLARE e só ocorre com <code>RAISE</code>.</li>
+<li><code>RAISE_APPLICATION_ERROR(código, mensagem)</code>: código entre <strong>-20000 e -20999</strong>; mensagem de até 2048 bytes.</li>
+<li>Um mesmo tratador pode citar várias exceções com <code>OR</code>.</li>
+<li><code>WHEN OTHERS</code> pega tudo que não foi citado antes. Só pode aparecer uma vez, como <strong>último</strong> tratador.</li>
+<li><code>RAISE;</code> sem nome só vale dentro de um tratador: relança a exceção atual.</li>
+<li><strong>SQLCODE</strong>: número do erro tratado. Fora de tratador, 0. NO_DATA_FOUND, +100. Exceção do usuário, +1 (ou o número dado por <code>PRAGMA EXCEPTION_INIT</code>).</li>
+<li><strong>SQLERRM</strong>: a mensagem do erro. Nenhum dos dois pode ser usado dentro de um comando SQL.</li>
+<li><strong>Propagação:</strong> sem tratador no bloco, a exceção sobe para o bloco de fora; sem nenhum, volta ao chamador como erro não tratado.</li>
+</ul>
+
+<h3>7. O mesmo no PostgreSQL e no MySQL</h3>
+<table>
+<thead><tr><th>Oracle PL/SQL</th><th>PostgreSQL PL/pgSQL</th><th>MySQL</th></tr></thead>
+<tbody>
+<tr><td>bloco anônimo DECLARE ... END;</td><td>DO $$ ... $$;</td><td>BEGIN ... END só em procedure, função, gatilho ou evento</td></tr>
+<tr><td>RAISE_APPLICATION_ERROR</td><td>RAISE EXCEPTION 'msg' (SQLSTATE P0001)</td><td>SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'msg'</td></tr>
+<tr><td>EXCEPTION WHEN x THEN</td><td>EXCEPTION WHEN x THEN</td><td>DECLARE CONTINUE ou EXIT HANDLER FOR x</td></tr>
+<tr><td>WHEN OTHERS</td><td>WHEN OTHERS</td><td>HANDLER FOR SQLEXCEPTION</td></tr>
+<tr><td>SELECT INTO sem linha: NO_DATA_FOUND</td><td>sem STRICT: variável fica NULL; com INTO STRICT: erro</td><td>condição NOT FOUND (SQLSTATE 02000)</td></tr>
+<tr><td>c%NOTFOUND no fim do cursor</td><td>FOUND fica falso</td><td>HANDLER FOR NOT FOUND</td></tr>
+<tr><td>SQL%ROWCOUNT</td><td>GET DIAGNOSTICS n = ROW_COUNT</td><td>ROW_COUNT()</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>MySQL, CONTINUE × EXIT:</strong> com CONTINUE, o programa segue no comando seguinte; com EXIT, termina o bloco BEGIN ... END onde o handler foi declarado.</li>
+<li>No MySQL, a ordem das declarações é: variáveis e condições, depois cursores, depois handlers. O cursor do MySQL é só leitura e só anda para frente.</li>
+<li><strong>PL/pgSQL:</strong> <code>FOR i IN REVERSE 3..1</code> conta 3, 2, 1. Com <code>REVERSE 1..3</code>, não roda nenhuma vez (testado). No Oracle é o contrário: <code>REVERSE 1..3</code> dá 3, 2, 1.</li>
+<li><strong>PL/pgSQL:</strong> ao cair no EXCEPTION, tudo que o bloco gravou no banco é desfeito; as variáveis ficam como estavam.</li>
+</ul>
+
+<div class="exemplo">
+<p>Passo a passo no PostgreSQL 16 (saída real). Tabela <code>servidor</code>: Ana e Bruno no RS, Carla no PR; nenhum em SC.</p>
+<pre><code>DO $$
+DECLARE v_nome servidor.nome%TYPE;
+BEGIN
+  SELECT nome INTO v_nome FROM servidor WHERE uf = 'SC';
+  RAISE NOTICE 'sem STRICT: % / FOUND=%', v_nome, FOUND;
+  BEGIN
+    SELECT nome INTO STRICT v_nome
+      FROM servidor WHERE uf = 'RS';
+  EXCEPTION WHEN TOO_MANY_ROWS THEN
+    RAISE NOTICE 'STRICT: TOO_MANY_ROWS (%)', SQLSTATE;
+  END;
+END $$;
+-- NOTICE:  sem STRICT: &lt;NULL&gt; / FOUND=f
+-- NOTICE:  STRICT: TOO_MANY_ROWS (P0003)</code></pre>
+<ol>
+<li>Sem STRICT e sem linha: nada de erro; a variável vira NULL e <code>FOUND</code> fica falso.</li>
+<li>Com STRICT e duas linhas (Ana e Bruno): erro TOO_MANY_ROWS, pego pelo bloco interno.</li>
+<li>No Oracle, o primeiro SELECT já daria NO_DATA_FOUND, porque lá o SELECT INTO é sempre "estrito".</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>O que mais cai: partes do bloco, %TYPE × %ROWTYPE, atributos de cursor e faixa do RAISE_APPLICATION_ERROR.</li>
+<li>Só BEGIN ... END é obrigatório; DECLARE e EXCEPTION são opcionais.</li>
+<li>O bloco usa ELSIF, não ELSEIF nem ELSE IF.</li>
+<li>SQL%ISOPEN é sempre FALSE no cursor implícito.</li>
+<li>Logo após o OPEN, %ROWCOUNT é 0 e %FOUND é NULL.</li>
+<li>SELECT COUNT(*) INTO nunca gera NO_DATA_FOUND.</li>
+<li>RAISE_APPLICATION_ERROR aceita só de -20000 a -20999.</li>
+<li>SQLCODE de NO_DATA_FOUND é +100, de exceção do usuário é +1.</li>
+<li>WHEN OTHERS vem por último; pacote tem spec (pública) e body (implementação).</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Bloco: DECLARE (opcional), BEGIN (obrigatório), EXCEPTION (opcional), END.</li>
+<li>%TYPE copia o tipo de uma coluna; %ROWTYPE cria um registro com a linha toda.</li>
+<li>SELECT INTO exige uma linha: zero dá NO_DATA_FOUND, várias dá TOO_MANY_ROWS.</li>
+<li>Controle: IF/ELSIF, CASE, LOOP com EXIT WHEN, WHILE e FOR (REVERSE conta para trás).</li>
+<li>Pacote = especificação pública + corpo com a implementação e itens privados.</li>
+<li>Cursor implícito: SQL%ROWCOUNT, SQL%FOUND; explícito: DECLARE, OPEN, FETCH, CLOSE.</li>
+<li>Cursor FOR loop abre, lê e fecha sozinho.</li>
+<li>Exceção do usuário: RAISE; erro com número próprio: RAISE_APPLICATION_ERROR.</li>
+<li>PostgreSQL: RAISE EXCEPTION e INTO STRICT; MySQL: HANDLER (CONTINUE ou EXIT) e SIGNAL.</li>
+</ul>
+</div>

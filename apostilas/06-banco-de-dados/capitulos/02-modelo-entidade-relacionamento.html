@@ -1,0 +1,194 @@
+<h2>Modelo entidade-relacionamento</h2>
+
+<p>O modelo entidade-relacionamento (MER) foi proposto por <strong>Peter Chen em 1976</strong>. É usado no <strong>projeto conceitual</strong>: descreve o que guardar, sem pensar em tabelas. O desenho se chama <strong>DER</strong>.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 2, modelo entidade-relacionamento. No centro: Modelo E-R Chen, 1976. Seis ramos coloridos saem do centro. Entidades: forte: chave própria, fraca: retângulo duplo, depende da proprietária. Atributos: simples, composto, multivalorado, derivado, chave: sublinhado. Relacionamentos: losango, grau: unário, binário,, ternário. Cardinalidade: máximo: 1:1, 1:N, N:M, participação total, ou parcial (min,max). Especialização: generalização e herança, disjunta × sobreposta, agregação. Notações: DER é o desenho, Chen × pé de galinha, projeto conceitual.</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="161" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Modelo E-R</text><text x="310" y="180" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Chen, 1976</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Entidades</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">forte: chave própria</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">fraca: retângulo duplo</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">depende da proprietária</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Atributos</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">simples, composto</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">multivalorado, derivado</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">chave: sublinhado</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Relacionamentos</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">losango</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">grau: unário, binário,</text><text x="105" y="201" font-size="12" fill="#17202a" text-anchor="middle">ternário</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Cardinalidade</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">máximo: 1:1, 1:N, N:M</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">participação total</text><text x="515" y="201" font-size="12" fill="#17202a" text-anchor="middle">ou parcial (min,max)</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Especialização</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">generalização e herança</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">disjunta × sobreposta</text><text x="105" y="314" font-size="12" fill="#17202a" text-anchor="middle">agregação</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Notações</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">DER é o desenho</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">Chen × pé de galinha</text><text x="515" y="314" font-size="12" fill="#17202a" text-anchor="middle">projeto conceitual</text>
+</svg>
+
+
+<h3>Entidades</h3>
+<ul>
+<li><strong>Entidade</strong> é uma "coisa" do mundo real que pode ser identificada: um servidor, uma secretaria, um processo. No DER, é um <strong>retângulo</strong>.</li>
+<li><strong>Entidade forte</strong> tem chave própria.</li>
+<li><strong>Entidade fraca</strong> não tem atributo-chave próprio. Depende de outra entidade (a <strong>proprietária</strong>) para ser identificada. Desenho: <strong>retângulo duplo</strong>.</li>
+<li>A entidade fraca se liga à proprietária por um <strong>relacionamento identificador</strong> (<strong>losango duplo</strong>), e sua participação nele é sempre <strong>total</strong>.</li>
+<li>A fraca tem uma <strong>chave parcial</strong>: identifica a ocorrência só junto com a chave da proprietária. Ex.: o dependente "Pedro" só é único dentro da matrícula 101.</li>
+</ul>
+
+<h3>Atributos</h3>
+<table>
+<thead><tr><th>Tipo</th><th>O que é</th><th>Desenho e exemplo</th></tr></thead>
+<tbody>
+<tr><td>Simples (atômico)</td><td>não se divide</td><td>elipse: cpf</td></tr>
+<tr><td>Composto</td><td>divide-se em partes menores</td><td>endereço = rua + número</td></tr>
+<tr><td>Multivalorado</td><td>vários valores para a mesma entidade</td><td>elipse dupla: telefones</td></tr>
+<tr><td>Derivado</td><td>calculado a partir de outro</td><td>elipse tracejada: idade</td></tr>
+<tr><td>Chave</td><td>valor diferente para cada entidade</td><td>nome sublinhado: matrícula</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 360" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>DER na notação de Chen. Entidade forte SERVIDOR (retângulo) com atributos matrícula (sublinhado, chave), nome, idade (elipse tracejada, derivado), endereço (composto: rua e número) e telefone (elipse dupla, multivalorado). SERVIDOR, lado 1, liga-se ao losango duplo POSSUI (relacionamento identificador); do lado N, com linha dupla de participação total, a entidade fraca DEPENDENTE (retângulo duplo), com nome_dep (chave parcial, sublinhado tracejado) e parentesco. A legenda repete esses símbolos.</title>
+<g fill="#e3eef9" stroke="#0b4f8f">
+<ellipse cx="60" cy="50" rx="50" ry="18"/><ellipse cx="165" cy="40" rx="38" ry="18"/>
+<ellipse cx="80" cy="262" rx="52" ry="18"/><ellipse cx="40" cy="330" rx="32" ry="16"/><ellipse cx="135" cy="330" rx="42" ry="16"/>
+<ellipse cx="420" cy="62" rx="52" ry="18"/><ellipse cx="548" cy="62" rx="56" ry="18"/>
+</g>
+<ellipse cx="262" cy="62" rx="38" ry="18" fill="#e3eef9" stroke="#0b4f8f" stroke-dasharray="5,4"/>
+<ellipse cx="232" cy="262" rx="50" ry="20" fill="#e3eef9" stroke="#0b4f8f"/><ellipse cx="232" cy="262" rx="44" ry="15" fill="none" stroke="#0b4f8f"/>
+<g stroke="#4a5868"><line x1="65" y1="68" x2="85" y2="150"/><line x1="160" y1="58" x2="135" y2="150"/><line x1="240" y1="78" x2="165" y2="150"/>
+<line x1="90" y1="194" x2="82" y2="244"/><line x1="60" y1="278" x2="45" y2="314"/><line x1="100" y1="278" x2="125" y2="314"/><line x1="160" y1="194" x2="205" y2="245"/>
+<line x1="430" y1="80" x2="480" y2="150"/><line x1="540" y1="80" x2="560" y2="150"/></g>
+<text x="60" y="55" font-size="13" fill="#17202a" text-anchor="middle">matrícula</text>
+<line x1="30" y1="57" x2="90" y2="57" stroke="#17202a"/>
+<text x="165" y="45" font-size="13" fill="#17202a" text-anchor="middle">nome</text>
+<text x="262" y="67" font-size="13" fill="#17202a" text-anchor="middle">idade</text>
+<text x="80" y="267" font-size="13" fill="#17202a" text-anchor="middle">endereço</text>
+<text x="40" y="335" font-size="12" fill="#17202a" text-anchor="middle">rua</text>
+<text x="135" y="335" font-size="12" fill="#17202a" text-anchor="middle">número</text>
+<text x="232" y="267" font-size="13" fill="#17202a" text-anchor="middle">telefone</text>
+<text x="420" y="67" font-size="13" fill="#17202a" text-anchor="middle">nome_dep</text>
+<line x1="390" y1="70" x2="450" y2="70" stroke="#17202a" stroke-dasharray="4,3"/>
+<text x="548" y="67" font-size="13" fill="#17202a" text-anchor="middle">parentesco</text>
+<rect x="40" y="150" width="130" height="44" fill="#0b4f8f"/>
+<text x="105" y="177" font-size="14" fill="#ffffff" text-anchor="middle">SERVIDOR</text>
+<line x1="170" y1="172" x2="280" y2="172" stroke="#4a5868" stroke-width="2"/>
+<text x="192" y="164" font-size="14" fill="#b3261e">1</text>
+<polygon points="280,172 330,140 380,172 330,204" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<polygon points="290,172 330,147 370,172 330,197" fill="none" stroke="#b5562b" stroke-width="2"/>
+<text x="330" y="177" font-size="12" fill="#17202a" text-anchor="middle">POSSUI</text>
+<line x1="380" y1="168" x2="450" y2="168" stroke="#4a5868" stroke-width="2"/>
+<line x1="380" y1="176" x2="450" y2="176" stroke="#4a5868" stroke-width="2"/>
+<text x="428" y="160" font-size="14" fill="#b3261e">N</text>
+<rect x="450" y="150" width="140" height="44" fill="#6a3d9a"/>
+<rect x="455" y="155" width="130" height="34" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="520" y="177" font-size="14" fill="#ffffff" text-anchor="middle">DEPENDENTE</text>
+<text x="300" y="236" font-size="12" fill="#4a5868">Legenda</text>
+<text x="300" y="256" font-size="12" fill="#17202a">sublinhado: atributo-chave</text>
+<text x="300" y="274" font-size="12" fill="#17202a">elipse tracejada: derivado</text>
+<text x="300" y="292" font-size="12" fill="#17202a">elipse dupla: multivalorado</text>
+<text x="300" y="310" font-size="12" fill="#17202a">retângulo e losango duplos: entidade fraca</text>
+<text x="300" y="328" font-size="12" fill="#17202a">linha dupla: participação total</text>
+<text x="300" y="346" font-size="12" fill="#17202a">sublinhado tracejado: chave parcial</text>
+</svg>
+
+<h3>Relacionamentos e grau</h3>
+<ul>
+<li><strong>Relacionamento</strong> é uma associação entre entidades. No DER de Chen, é um <strong>losango</strong>.</li>
+<li><strong>Grau</strong> é o número de tipos de entidade que participam.</li>
+<li><strong>Binário</strong> (grau 2), o mais comum: SERVIDOR <em>lotado em</em> SECRETARIA.</li>
+<li><strong>Ternário</strong> (grau 3): três entidades ao mesmo tempo. FISCAL <em>vistoria</em> OBRA usando VEÍCULO.</li>
+<li><strong>Autorrelacionamento</strong> (recursivo): o mesmo tipo de entidade aparece duas vezes, com <strong>papéis</strong> diferentes. SERVIDOR (chefe) <em>chefia</em> SERVIDOR (subordinado). Os nomes dos papéis dão o sentido da ligação.</li>
+<li><strong>Atributo de relacionamento</strong>: dado que só existe por causa da ligação. Em SERVIDOR <em>participa</em> PROJETO, as <code>horas</code> semanais não são do servidor nem do projeto: são do par.</li>
+</ul>
+
+<h3>Cardinalidade e participação</h3>
+<ul>
+<li><strong>Cardinalidade (máximo)</strong>: com quantas ocorrências do outro lado, <em>no máximo</em>, uma ocorrência pode se ligar. Valores: 1 ou N.</li>
+<li><strong>Participação (mínimo)</strong>: se toda ocorrência <em>precisa</em> participar. Mínimo 1 = participação <strong>total</strong> (obrigatória, também chamada dependência de existência). Mínimo 0 = participação <strong>parcial</strong> (opcional).</li>
+<li><strong>(min,max)</strong> junta as duas: (0,1), (1,1), (0,N), (1,N).</li>
+</ul>
+<table>
+<thead><tr><th>Razão</th><th>Leitura</th><th>Exemplo no Badesul</th></tr></thead>
+<tbody>
+<tr><td>1:1</td><td>um para um</td><td>cada agência tem 1 gerente; cada gerente chefia 1 agência</td></tr>
+<tr><td>1:N</td><td>um para muitos</td><td>uma agência tem N contratos; cada contrato é de 1 agência</td></tr>
+<tr><td>N:M</td><td>muitos para muitos</td><td>um servidor faz N cursos; um curso tem M servidores</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Notação pé de galinha em três linhas. Perto da entidade fica o máximo (traço = 1, pé = muitos); mais longe, o mínimo (círculo = 0, traço = 1). 1:1: SERVIDOR com traço e traço (agência tem 1 e só 1 gerente) e AGÊNCIA com círculo e traço (servidor chefia 0 ou 1 agência). 1:N: AGÊNCIA com traço e traço e CONTRATO com círculo e pé (agência tem 0 ou N contratos). N:M: SERVIDOR e CURSO com círculo e pé nas duas pontas.</title>
+<g fill="#0b4f8f"><rect x="20" y="20" width="130" height="40"/><rect x="330" y="20" width="130" height="40"/>
+<rect x="20" y="110" width="130" height="40"/><rect x="330" y="110" width="130" height="40"/>
+<rect x="20" y="200" width="130" height="40"/><rect x="330" y="200" width="130" height="40"/></g>
+<g font-size="13" fill="#ffffff" text-anchor="middle"><text x="85" y="45">SERVIDOR</text><text x="395" y="45">AGÊNCIA</text>
+<text x="85" y="135">AGÊNCIA</text><text x="395" y="135">CONTRATO</text><text x="85" y="225">SERVIDOR</text><text x="395" y="225">CURSO</text></g>
+<g stroke="#17202a" stroke-width="2" fill="#ffffff">
+<line x1="150" y1="40" x2="330" y2="40"/><line x1="160" y1="30" x2="160" y2="50"/><line x1="170" y1="30" x2="170" y2="50"/>
+<circle cx="300" cy="40" r="6"/><line x1="318" y1="30" x2="318" y2="50"/>
+<line x1="150" y1="130" x2="330" y2="130"/><line x1="160" y1="120" x2="160" y2="140"/><line x1="170" y1="120" x2="170" y2="140"/>
+<circle cx="300" cy="130" r="6"/><line x1="314" y1="130" x2="330" y2="120"/><line x1="314" y1="130" x2="330" y2="140"/>
+<line x1="150" y1="220" x2="330" y2="220"/><line x1="166" y1="220" x2="150" y2="210"/><line x1="166" y1="220" x2="150" y2="230"/><circle cx="180" cy="220" r="6"/>
+<circle cx="300" cy="220" r="6"/><line x1="314" y1="220" x2="330" y2="210"/><line x1="314" y1="220" x2="330" y2="230"/>
+</g>
+<g font-size="14" fill="#b5562b" font-weight="bold"><text x="480" y="45">1:1</text><text x="480" y="135">1:N</text><text x="480" y="225">N:M</text></g>
+<g font-size="12" fill="#17202a"><text x="20" y="80">agência tem 1 e só 1 gerente; servidor chefia 0 ou 1 agência</text>
+<text x="20" y="170">contrato é de 1 e só 1 agência; agência tem 0 ou N contratos</text>
+<text x="20" y="260">servidor faz 0 ou N cursos; curso tem 0 ou N servidores</text></g>
+<text x="20" y="290" font-size="12" fill="#4a5868">perto da entidade: máximo (traço = 1, pé = N); longe: mínimo (círculo = 0)</text>
+</svg>
+
+<h3>Especialização, generalização e agregação</h3>
+<ul>
+<li><strong>Especialização</strong>: partir de uma entidade geral (superclasse) e criar subclasses com atributos próprios. SERVIDOR → EFETIVO (data de posse) e COMISSIONADO (cargo em comissão).</li>
+<li><strong>Generalização</strong>: o inverso; junta o que entidades parecidas têm em comum.</li>
+<li>A subclasse <strong>herda</strong> atributos e chave da superclasse (ligação "é um").</li>
+<li><strong>Total</strong>: toda ocorrência da superclasse está em pelo menos uma subclasse. <strong>Parcial</strong>: pode ficar só na superclasse.</li>
+<li><strong>Disjunta</strong> (letra d no círculo): no máximo uma subclasse. <strong>Sobreposta</strong> (letra o, de <em>overlap</em>): pode estar em mais de uma.</li>
+<li><strong>Agregação</strong>: tratar um relacionamento como se fosse uma entidade, para que ele participe de outro relacionamento. Exemplo: o par SERVIDOR <em>atua em</em> PROJETO é agregado e se liga a EQUIPAMENTO.</li>
+</ul>
+
+<svg viewBox="0 0 620 290" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Especialização. À esquerda, SERVIDOR liga-se por linha dupla a um círculo com d e às subclasses EFETIVO e COMISSIONADO: total e disjunta, sempre um dos dois e nunca os dois. À direita, PESSOA liga-se por linha simples a um círculo com o e às subclasses ALUNO e PROFESSOR: parcial e sobreposta, pode ser os dois ou nenhum.</title>
+<rect x="85" y="20" width="130" height="40" fill="#0b4f8f"/><text x="150" y="45" font-size="13" fill="#ffffff" text-anchor="middle">SERVIDOR</text>
+<line x1="146" y1="60" x2="146" y2="100" stroke="#4a5868" stroke-width="2"/><line x1="154" y1="60" x2="154" y2="100" stroke="#4a5868" stroke-width="2"/>
+<circle cx="150" cy="118" r="18" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><text x="150" y="123" font-size="15" fill="#0b4f8f" text-anchor="middle">d</text>
+<line x1="138" y1="132" x2="85" y2="180" stroke="#4a5868" stroke-width="2"/><line x1="162" y1="132" x2="220" y2="180" stroke="#4a5868" stroke-width="2"/>
+<rect x="20" y="180" width="120" height="40" fill="#e3eef9" stroke="#0b4f8f"/><text x="80" y="205" font-size="13" fill="#17202a" text-anchor="middle">EFETIVO</text>
+<rect x="155" y="180" width="135" height="40" fill="#e3eef9" stroke="#0b4f8f"/><text x="222" y="205" font-size="13" fill="#17202a" text-anchor="middle">COMISSIONADO</text>
+<text x="150" y="246" font-size="13" fill="#0b4f8f" text-anchor="middle" font-weight="bold">total + disjunta</text>
+<text x="150" y="266" font-size="12" fill="#17202a" text-anchor="middle">sempre um dos dois, nunca os dois</text>
+<line x1="310" y1="15" x2="310" y2="275" stroke="#4a5868" stroke-dasharray="5,4"/>
+<rect x="405" y="20" width="130" height="40" fill="#2e7d32"/><text x="470" y="45" font-size="13" fill="#ffffff" text-anchor="middle">PESSOA</text>
+<line x1="470" y1="60" x2="470" y2="100" stroke="#4a5868" stroke-width="2"/>
+<circle cx="470" cy="118" r="18" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><text x="470" y="123" font-size="15" fill="#2e7d32" text-anchor="middle">o</text>
+<line x1="458" y1="132" x2="395" y2="180" stroke="#4a5868" stroke-width="2"/><line x1="482" y1="132" x2="545" y2="180" stroke="#4a5868" stroke-width="2"/>
+<rect x="335" y="180" width="120" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="395" y="205" font-size="13" fill="#17202a" text-anchor="middle">ALUNO</text>
+<rect x="480" y="180" width="130" height="40" fill="#e4f4ea" stroke="#2e7d32"/><text x="545" y="205" font-size="13" fill="#17202a" text-anchor="middle">PROFESSOR</text>
+<text x="470" y="246" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">parcial + sobreposta</text>
+<text x="470" y="266" font-size="12" fill="#17202a" text-anchor="middle">pode ser os dois, ou nenhum</text>
+</svg>
+
+<h3>Chen × pé de galinha</h3>
+<ul>
+<li><strong>Chen</strong>: entidade em retângulo, relacionamento em losango, atributo em elipse. Cardinalidade escrita como 1, N ou (min,max).</li>
+<li><strong>Pé de galinha</strong> (<em>crow's foot</em>, atribuída a Gordon Everest, 1976): só retângulos e linhas. O relacionamento é a própria linha.</li>
+<li>No pé de galinha, cada ponta da linha tem dois símbolos. O mais perto da entidade é o <strong>máximo</strong> (traço = 1, pé = muitos). O mais longe é o <strong>mínimo</strong> (círculo = 0, traço = 1).</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Cardinalidade fala do máximo; participação fala do mínimo.</li>
+<li>Participação total = mínimo 1 = obrigatória = dependência de existência.</li>
+<li>Entidade fraca não tem chave própria e sempre tem participação total no relacionamento identificador.</li>
+<li>Autorrelacionamento: há autor que chama de unário (um só tipo de entidade) e autor que chama de binário (duas participações). Siga o enunciado.</li>
+<li>Disjunta/sobreposta e total/parcial são independentes: há quatro combinações.</li>
+<li>Idade é o derivado clássico (vem da data de nascimento).</li>
+<li>A posição do (min,max) no desenho muda de autor para autor; confira a legenda da questão.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>MER: Peter Chen, 1976, usado no projeto conceitual.</li>
+<li>Retângulo = entidade; losango = relacionamento; elipse = atributo.</li>
+<li>Entidade fraca: retângulo duplo, chave parcial, relacionamento identificador em losango duplo.</li>
+<li>Atributos: simples, composto, multivalorado (elipse dupla), derivado (tracejada), chave (sublinhado).</li>
+<li>Grau: binário (2), ternário (3); no autorrelacionamento, papéis dão o sentido.</li>
+<li>Cardinalidade máxima 1:1, 1:N, N:M; participação total ou parcial; (min,max) junta as duas.</li>
+<li>Especialização total/parcial e disjunta (d)/sobreposta (o).</li>
+<li>Agregação: relacionamento tratado como entidade.</li>
+<li>Pé de galinha: máximo perto da entidade, mínimo mais longe.</li>
+</ul>
+</div>

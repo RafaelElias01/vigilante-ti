@@ -1,0 +1,278 @@
+<h2>Conceitos de banco de dados e SGBD</h2>
+
+<p>Este capítulo é a base da apostila. Ele mostra o que é um banco de dados, o que o SGBD faz, como o sistema se organiza em níveis e em máquinas, e quem trabalha com ele.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 1, conceitos de banco de dados e SGBD. No centro: Banco de dados e SGBD. Seis ramos coloridos saem do centro. Fundamentos: dado × informação, arquivos soltos × SGBD, modelos e linguagens. Vantagens do SGBD: redundância controlada, integridade, segurança, concorrência, recuperação. ANSI/SPARC: níveis externo,, conceitual e interno, independência de dados. Esquema × estado: esquema muda pouco, estado: vazio, inicial,, válido; catálogo. Arquiteturas: centralizada, cliente/servidor, em 2 ou 3 camadas. Ambiente e papéis: utilitários: carga, backup, AD, DBA, programador, usuários finais.</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="161" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Banco de dados</text><text x="310" y="180" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">e SGBD</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Fundamentos</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">dado × informação</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">arquivos soltos × SGBD</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">modelos e linguagens</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Vantagens do SGBD</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">redundância controlada</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">integridade, segurança</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">concorrência, recuperação</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">ANSI/SPARC</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">níveis externo,</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">conceitual e interno</text><text x="105" y="201" font-size="12" fill="#17202a" text-anchor="middle">independência de dados</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Esquema × estado</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">esquema muda pouco</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">estado: vazio, inicial,</text><text x="515" y="201" font-size="12" fill="#17202a" text-anchor="middle">válido; catálogo</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Arquiteturas</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">centralizada</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">cliente/servidor</text><text x="105" y="314" font-size="12" fill="#17202a" text-anchor="middle">em 2 ou 3 camadas</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Ambiente e papéis</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">utilitários: carga, backup</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">AD, DBA, programador</text><text x="515" y="314" font-size="12" fill="#17202a" text-anchor="middle">usuários finais</text>
+</svg>
+
+
+<h3>Dado, informação e banco de dados</h3>
+<ul>
+<li><strong>Dado</strong> é o fato registrado, sem interpretação. Exemplo: <code>4,5</code>.</li>
+<li><strong>Informação</strong> é o significado que uma pessoa dá ao dado. Exemplo: "a nota do aluno 12 foi 4,5, abaixo da média".</li>
+<li><strong>Banco de dados (BD)</strong> é uma coleção de dados relacionados entre si, guardados de forma organizada para atender a várias aplicações.</li>
+<li><strong>SGBD</strong> (Sistema Gerenciador de Banco de Dados) é o software que define, constrói e manipula o banco. Exemplos: PostgreSQL, MySQL, Oracle, SQL Server.</li>
+<li><strong>Sistema de banco de dados</strong> é o conjunto: banco + SGBD + aplicações que o usam.</li>
+</ul>
+
+<div class="exemplo">
+<p>Na Prefeitura de Pelotas, a tabela de servidores é o <strong>banco</strong>. O PostgreSQL que guarda essa tabela é o <strong>SGBD</strong>. O sistema de folha de pagamento e o portal da transparência são <strong>aplicações</strong> que usam o mesmo banco.</p>
+</div>
+
+<h3>Por que usar um SGBD e não arquivos soltos</h3>
+<p>Antes do SGBD, cada sistema tinha os próprios arquivos. O setor de RH guardava o endereço do servidor; a folha guardava de novo. Isso gera problemas clássicos:</p>
+<ul>
+<li><strong>Redundância</strong>: o mesmo dado gravado em vários lugares.</li>
+<li><strong>Inconsistência</strong>: as cópias ficam diferentes. É consequência da redundância não controlada.</li>
+<li><strong>Isolamento</strong>: cada arquivo tem um formato; um programa não lê o arquivo do outro.</li>
+<li><strong>Dificuldade de acesso concorrente</strong>: dois usuários alterando o mesmo arquivo ao mesmo tempo podem perder dados.</li>
+</ul>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Arquivos isolados contra SGBD. À esquerda, em laranja, o programa RH lê o arquivo RH (Ana: Rua A, 10) e o programa Folha lê o arquivo Folha (Ana: Rua B, 99): dado repetido é redundância e cópias diferentes são inconsistência. À direita, em verde, os dois programas acessam pelo SGBD um único banco, com Ana: Rua A, 10 gravado uma só vez; o SGBD dá integridade, segurança, concorrência e recuperação após falhas.</title>
+<defs><marker id="s1a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<text x="150" y="24" font-size="15" fill="#b5562b" text-anchor="middle" font-weight="bold">Arquivos isolados</text>
+<rect x="20" y="40" width="120" height="36" rx="6" fill="#b5562b"/><text x="80" y="63" font-size="13" fill="#ffffff" text-anchor="middle">Programa RH</text>
+<rect x="160" y="40" width="120" height="36" rx="6" fill="#b5562b"/><text x="220" y="63" font-size="13" fill="#ffffff" text-anchor="middle">Programa Folha</text>
+<line x1="80" y1="76" x2="80" y2="104" stroke="#4a5868" stroke-width="2" marker-end="url(#s1a)"/>
+<line x1="220" y1="76" x2="220" y2="104" stroke="#4a5868" stroke-width="2" marker-end="url(#s1a)"/>
+<rect x="20" y="108" width="120" height="60" fill="#fdecd9" stroke="#b5562b"/><text x="80" y="128" font-size="13" fill="#17202a" text-anchor="middle">arquivo RH</text><text x="80" y="150" font-size="12" fill="#17202a" text-anchor="middle">Ana: Rua A, 10</text>
+<rect x="160" y="108" width="120" height="60" fill="#fdecd9" stroke="#b5562b"/><text x="220" y="128" font-size="13" fill="#17202a" text-anchor="middle">arquivo Folha</text><text x="220" y="150" font-size="12" fill="#b3261e" text-anchor="middle">Ana: Rua B, 99</text>
+<text x="150" y="194" font-size="13" fill="#b3261e" text-anchor="middle">mesmo dado 2 vezes = redundância</text>
+<text x="150" y="214" font-size="13" fill="#b3261e" text-anchor="middle">cópias diferentes = inconsistência</text>
+<line x1="310" y1="20" x2="310" y2="280" stroke="#4a5868" stroke-dasharray="5,4"/>
+<text x="465" y="24" font-size="15" fill="#2e7d32" text-anchor="middle" font-weight="bold">Com SGBD</text>
+<rect x="335" y="40" width="120" height="36" rx="6" fill="#2e7d32"/><text x="395" y="63" font-size="13" fill="#ffffff" text-anchor="middle">Programa RH</text>
+<rect x="475" y="40" width="120" height="36" rx="6" fill="#2e7d32"/><text x="535" y="63" font-size="13" fill="#ffffff" text-anchor="middle">Programa Folha</text>
+<line x1="395" y1="76" x2="445" y2="100" stroke="#4a5868" stroke-width="2" marker-end="url(#s1a)"/>
+<line x1="535" y1="76" x2="485" y2="100" stroke="#4a5868" stroke-width="2" marker-end="url(#s1a)"/>
+<rect x="385" y="104" width="160" height="34" rx="6" fill="#0b4f8f"/><text x="465" y="126" font-size="14" fill="#ffffff" text-anchor="middle">SGBD</text>
+<line x1="465" y1="138" x2="465" y2="152" stroke="#4a5868" stroke-width="2" marker-end="url(#s1a)"/>
+<ellipse cx="465" cy="176" rx="90" ry="22" fill="#e3eef9" stroke="#0b4f8f"/><text x="465" y="181" font-size="13" fill="#17202a" text-anchor="middle">BD: Ana: Rua A, 10</text>
+<text x="465" y="222" font-size="13" fill="#2e7d32" text-anchor="middle">dado guardado uma só vez</text>
+<text x="465" y="244" font-size="12" fill="#17202a" text-anchor="middle">integridade, segurança, concorrência</text>
+<text x="465" y="262" font-size="12" fill="#17202a" text-anchor="middle">e recuperação após falhas</text>
+</svg>
+
+<p>O SGBD resolve isso centralizando o controle. Suas <strong>funções e vantagens</strong> mais cobradas:</p>
+<ul>
+<li><strong>Controle de redundância</strong>: o dado fica num lugar só (ou as cópias são controladas pelo próprio SGBD).</li>
+<li><strong>Integridade</strong>: regras como "salário não pode ser negativo" são checadas pelo SGBD, não por cada programa.</li>
+<li><strong>Segurança</strong>: cada usuário só vê e altera o que tem permissão.</li>
+<li><strong>Compartilhamento e acesso concorrente</strong>: muitos usuários ao mesmo tempo, sem estragar os dados.</li>
+<li><strong>Recuperação após falhas</strong>: queda de energia não deixa o banco pela metade.</li>
+<li><strong>Independência de dados</strong>: dá para mudar a estrutura sem reescrever os programas (veja abaixo).</li>
+</ul>
+
+<h3>Arquitetura de três esquemas (ANSI/SPARC)</h3>
+<p>A arquitetura ANSI/SPARC separa o banco em três níveis. Cada nível tem seu <strong>esquema</strong> (descrição):</p>
+<ul>
+<li><strong>Nível externo</strong>: as <strong>visões</strong> de cada grupo de usuários. Pode haver vários esquemas externos.</li>
+<li><strong>Nível conceitual</strong> (ou lógico): o banco inteiro, para toda a organização: tabelas, colunas, relacionamentos e regras. Um só.</li>
+<li><strong>Nível interno</strong> (ou físico): como os dados ficam gravados no disco: arquivos, índices, blocos. Um só.</li>
+</ul>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Arquitetura de três esquemas ANSI/SPARC, de cima para baixo. No topo, em verde, o nível externo com três visões: visão do RH, visão da Folha e visão do portal da transparência, cada uma para um grupo de usuários. No meio, em azul, o nível conceitual, um único esquema que descreve todas as tabelas, colunas, relacionamentos e restrições. Embaixo, em laranja, o nível interno, um único esquema que descreve arquivos, índices e blocos no disco. Entre o externo e o conceitual está a independência lógica: mudar o esquema conceitual sem mexer nas visões. Entre o conceitual e o interno está a independência física: mudar o esquema interno sem mexer no conceitual.</title>
+<defs><marker id="s1b" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<text x="20" y="22" font-size="14" fill="#2e7d32" font-weight="bold">NÍVEL EXTERNO (várias visões)</text>
+<rect x="20" y="34" width="150" height="40" rx="6" fill="#2e7d32"/><text x="95" y="59" font-size="13" fill="#ffffff" text-anchor="middle">visão do RH</text>
+<rect x="190" y="34" width="150" height="40" rx="6" fill="#2e7d32"/><text x="265" y="59" font-size="13" fill="#ffffff" text-anchor="middle">visão da Folha</text>
+<rect x="360" y="34" width="150" height="40" rx="6" fill="#2e7d32"/><text x="435" y="59" font-size="13" fill="#ffffff" text-anchor="middle">visão do portal</text>
+<line x1="95" y1="74" x2="200" y2="124" stroke="#4a5868" stroke-width="2" marker-end="url(#s1b)"/>
+<line x1="265" y1="74" x2="265" y2="122" stroke="#4a5868" stroke-width="2" marker-end="url(#s1b)"/>
+<line x1="435" y1="74" x2="330" y2="124" stroke="#4a5868" stroke-width="2" marker-end="url(#s1b)"/>
+<rect x="525" y="80" width="90" height="56" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="570" y="100" font-size="12" fill="#2e7d32" text-anchor="middle">independência</text><text x="570" y="118" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">LÓGICA</text>
+<text x="20" y="118" font-size="14" fill="#0b4f8f" font-weight="bold">NÍVEL CONCEITUAL</text>
+<rect x="20" y="128" width="490" height="54" rx="6" fill="#0b4f8f"/>
+<text x="265" y="151" font-size="13" fill="#ffffff" text-anchor="middle">um só esquema: todas as tabelas, colunas,</text>
+<text x="265" y="170" font-size="13" fill="#ffffff" text-anchor="middle">relacionamentos e restrições da organização</text>
+<line x1="265" y1="182" x2="265" y2="226" stroke="#4a5868" stroke-width="2" marker-end="url(#s1b)"/>
+<rect x="525" y="180" width="90" height="56" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="570" y="200" font-size="12" fill="#b5562b" text-anchor="middle">independência</text><text x="570" y="218" font-size="13" fill="#b5562b" text-anchor="middle" font-weight="bold">FÍSICA</text>
+<text x="20" y="222" font-size="14" fill="#b5562b" font-weight="bold">NÍVEL INTERNO</text>
+<rect x="20" y="232" width="490" height="40" rx="6" fill="#b5562b"/>
+<text x="265" y="257" font-size="13" fill="#ffffff" text-anchor="middle">um só esquema: arquivos, índices e blocos no disco</text>
+<text x="20" y="300" font-size="13" fill="#17202a">Lógica: muda o conceitual, as visões ficam iguais.</text>
+<text x="20" y="320" font-size="13" fill="#17202a">Física: muda o interno, o conceitual fica igual.</text>
+</svg>
+
+<h4>Independência lógica e física</h4>
+<ul>
+<li><strong>Independência física</strong>: alterar o esquema <strong>interno</strong> sem mexer no <strong>conceitual</strong>. Exemplo: criar um índice ou mover os arquivos para outro disco; as tabelas continuam iguais.</li>
+<li><strong>Independência lógica</strong>: alterar o esquema <strong>conceitual</strong> sem mexer nos <strong>externos</strong> (visões e programas). Exemplo: acrescentar a coluna <code>email</code> na tabela de servidores; a visão do portal, que não usa essa coluna, continua igual.</li>
+<li>A <strong>lógica é mais difícil</strong> de conseguir, porque os programas dependem da estrutura das tabelas.</li>
+</ul>
+
+<h3>Arquiteturas centralizada e cliente/servidor</h3>
+<p>A ANSI/SPARC diz como o banco é <em>descrito</em>. Esta outra divisão diz <strong>em que máquina</strong> cada parte roda.</p>
+<ul>
+<li><strong>Centralizada</strong>: tudo num computador só: SGBD, dados, programas e interface. O usuário pode usar um terminal remoto, mas todo o processamento é feito no computador central.</li>
+<li><strong>Cliente/servidor em duas camadas</strong>: o <strong>cliente</strong> roda a interface e o programa; o <strong>servidor</strong> roda o SGBD e atende consultas e transações. O cliente chega ao banco por uma interface de programação (API), como ODBC ou JDBC.</li>
+<li><strong>Três camadas</strong>: entre os dois entra o <strong>servidor de aplicação</strong> (ou servidor web), que guarda as regras de negócio. O cliente não acessa o servidor de banco direto, o que melhora a segurança.</li>
+</ul>
+
+<svg viewBox="0 0 620 290" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três arquiteturas lado a lado. Centralizada, em cinza: um único computador central guarda SGBD, dados, programas e interface; o terminal só mostra a tela. Duas camadas, em azul: o cliente roda a interface e o programa e fala por API, como ODBC ou JDBC, com o servidor, que roda o SGBD e os dados. Três camadas, em verde: o cliente, com o navegador, fala com o servidor de aplicação, que guarda as regras de negócio, e só este fala com o servidor de banco; o cliente não acessa o banco direto.</title>
+<defs><marker id="s1c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<text x="105" y="22" font-size="14" fill="#4a5868" text-anchor="middle" font-weight="bold">Centralizada</text>
+<text x="310" y="22" font-size="14" fill="#0b4f8f" text-anchor="middle" font-weight="bold">Duas camadas</text>
+<text x="515" y="22" font-size="14" fill="#2e7d32" text-anchor="middle" font-weight="bold">Três camadas</text>
+<line x1="207" y1="10" x2="207" y2="280" stroke="#4a5868" stroke-dasharray="5,4"/>
+<line x1="413" y1="10" x2="413" y2="280" stroke="#4a5868" stroke-dasharray="5,4"/>
+<rect x="30" y="38" width="150" height="40" rx="6" fill="#ffffff" stroke="#4a5868"/>
+<text x="105" y="63" font-size="13" fill="#17202a" text-anchor="middle">terminal (só tela)</text>
+<line x1="105" y1="78" x2="105" y2="104" stroke="#4a5868" stroke-width="2" marker-end="url(#s1c)"/>
+<rect x="20" y="108" width="170" height="130" rx="8" fill="#4a5868"/>
+<text x="105" y="132" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">computador central</text>
+<text x="105" y="156" font-size="13" fill="#ffffff" text-anchor="middle">interface</text>
+<text x="105" y="176" font-size="13" fill="#ffffff" text-anchor="middle">programas</text>
+<text x="105" y="196" font-size="13" fill="#ffffff" text-anchor="middle">SGBD</text>
+<text x="105" y="216" font-size="13" fill="#ffffff" text-anchor="middle">dados</text>
+<text x="105" y="264" font-size="12" fill="#17202a" text-anchor="middle">tudo processado num lugar</text>
+<rect x="225" y="38" width="170" height="62" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="310" y="60" font-size="13" fill="#0b4f8f" text-anchor="middle" font-weight="bold">cliente</text>
+<text x="310" y="80" font-size="12" fill="#17202a" text-anchor="middle">interface e programa</text>
+<line x1="310" y1="100" x2="310" y2="150" stroke="#4a5868" stroke-width="2" marker-end="url(#s1c)"/>
+<text x="318" y="122" font-size="12" fill="#17202a">API:</text>
+<text x="318" y="139" font-size="12" fill="#17202a">ODBC, JDBC</text>
+<rect x="225" y="154" width="170" height="62" rx="8" fill="#0b4f8f"/>
+<text x="310" y="176" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">servidor</text>
+<text x="310" y="196" font-size="12" fill="#ffffff" text-anchor="middle">SGBD e dados</text>
+<text x="310" y="264" font-size="12" fill="#17202a" text-anchor="middle">cliente fala direto com o SGBD</text>
+<rect x="430" y="38" width="170" height="52" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="515" y="58" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">cliente</text>
+<text x="515" y="78" font-size="12" fill="#17202a" text-anchor="middle">navegador, interface</text>
+<line x1="515" y1="90" x2="515" y2="106" stroke="#4a5868" stroke-width="2" marker-end="url(#s1c)"/>
+<rect x="430" y="110" width="170" height="52" rx="8" fill="#2e7d32"/>
+<text x="515" y="130" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">servidor de aplicação</text>
+<text x="515" y="150" font-size="12" fill="#ffffff" text-anchor="middle">regras de negócio</text>
+<line x1="515" y1="162" x2="515" y2="178" stroke="#4a5868" stroke-width="2" marker-end="url(#s1c)"/>
+<rect x="430" y="182" width="170" height="52" rx="8" fill="#0b4f8f"/>
+<text x="515" y="202" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">servidor de banco</text>
+<text x="515" y="222" font-size="12" fill="#ffffff" text-anchor="middle">SGBD e dados</text>
+<text x="515" y="264" font-size="12" fill="#b3261e" text-anchor="middle">cliente não toca no banco</text>
+</svg>
+
+<div class="exemplo">
+<p>O PostgreSQL segue o modelo cliente/servidor. O processo servidor se chama <code>postgres</code>: ele cuida dos arquivos do banco e atende as conexões. O cliente pode ser o terminal <code>psql</code>, um programa gráfico ou um servidor web. Cliente e servidor podem estar em máquinas diferentes, ligados por TCP/IP. No portal da Procergs, o navegador é o cliente, o servidor web com as regras é a camada do meio e o PostgreSQL é a terceira camada.</p>
+</div>
+
+<h3>Esquema, instância (estado) e catálogo</h3>
+<ul>
+<li><strong>Esquema</strong>: a descrição do banco (nomes das tabelas, colunas, tipos, regras). Muda pouco. É a "planta da casa".</li>
+<li><strong>Instância</strong> (ou <strong>estado</strong>, ou "fotografia"): os dados gravados num momento. Muda a cada inserção, alteração ou exclusão. São os "móveis da casa hoje".</li>
+<li><strong>Catálogo</strong> (ou <strong>dicionário de dados</strong>): onde o SGBD guarda o esquema. São os <strong>metadados</strong>, "dados sobre dados". No PostgreSQL, o catálogo fica no schema <code>pg_catalog</code> e é formado por tabelas comuns.</li>
+</ul>
+
+<h4>Os estados do banco</h4>
+<table>
+<thead><tr><th>Estado</th><th>Quando</th><th>Exemplo na Celepar</th></tr></thead>
+<tbody>
+<tr><td>Vazio</td><td>esquema já definido, nenhum dado</td><td>CREATE TABLE contribuinte rodou: 0 linhas</td></tr>
+<tr><td>Inicial</td><td>primeira carga de dados</td><td>importação dos contribuintes da planilha antiga</td></tr>
+<tr><td>Atual</td><td>depois de cada atualização</td><td>novas linhas entram todo dia</td></tr>
+<tr><td>Válido</td><td>obedece à estrutura e a todas as restrições</td><td>nenhum CPF repetido, nenhum nome nulo</td></tr>
+</tbody>
+</table>
+<p>O SGBD ajuda a manter todo estado válido: ele recusa a operação que quebraria uma restrição. O esquema fica igual enquanto o estado troca a cada comando de DML.</p>
+
+<h3>Linguagens do SGBD</h3>
+<table>
+<thead><tr><th>Sigla</th><th>Função</th><th>Comandos SQL</th></tr></thead>
+<tbody>
+<tr><td>DDL (definição)</td><td>cria e altera a estrutura (o esquema)</td><td>CREATE, ALTER, DROP</td></tr>
+<tr><td>DML (manipulação)</td><td>lê e altera os dados (a instância)</td><td>SELECT, INSERT, UPDATE, DELETE</td></tr>
+<tr><td>DCL (controle)</td><td>dá e tira permissões</td><td>GRANT, REVOKE</td></tr>
+<tr><td>DTL ou TCL (transação)</td><td>confirma ou desfaz alterações</td><td>COMMIT, ROLLBACK, SAVEPOINT</td></tr>
+</tbody>
+</table>
+<p>A divisão muda de autor para autor. A documentação do Oracle coloca GRANT e REVOKE dentro da DDL. Algumas bancas chamam o SELECT de DQL (consulta). Leia o enunciado com calma.</p>
+
+<pre><code>-- DDL: cria a estrutura (muda o esquema)
+CREATE TABLE servidor (
+  matricula INTEGER PRIMARY KEY,
+  nome      VARCHAR(60) NOT NULL
+);
+-- DML: grava e lê dados (muda a instância)
+INSERT INTO servidor VALUES (101, 'Ana Souza');
+SELECT nome FROM servidor WHERE matricula = 101;</code></pre>
+
+<h3>Componentes e ambiente do SGBD</h3>
+<p>Por dentro, o SGBD tem módulos. Em volta dele vem um conjunto de programas de apoio. Esse conjunto é o <strong>ambiente</strong> do sistema de banco de dados.</p>
+<ul>
+<li><strong>Componentes internos</strong>: processador de consultas (entende e executa o SQL), gerenciador do banco de dados (transações e acesso) e gerenciador de arquivos (lê e grava no disco), além do catálogo.</li>
+<li><strong>Utilitários do DBA</strong>: <em>carga</em> (importa arquivos para o banco), <em>backup</em> (cópia de segurança), <em>reorganização</em> dos arquivos e <em>monitoração de desempenho</em> (estatísticas de uso).</li>
+<li><strong>Ferramentas</strong>: ferramentas CASE para o projeto, dicionário de dados mais amplo que o catálogo (guarda decisões de projeto e padrões) e ambientes de desenvolvimento de aplicações.</li>
+<li><strong>Software de comunicação</strong>: deixa usuários em outros locais acessarem o banco pela rede.</li>
+<li>No PostgreSQL: <code>pg_dump</code> é o utilitário de backup; o comando <code>COPY</code> carrega dados de um arquivo para a tabela.</li>
+</ul>
+
+<h3>Papéis no ambiente de banco de dados</h3>
+<ul>
+<li><strong>AD (administrador de dados)</strong>: cuida do dado como recurso da organização. Define padrões de nomes, conceitos e regras de negócio. Papel mais gerencial.</li>
+<li><strong>DBA (administrador do banco de dados)</strong>: cuida do SGBD funcionando. Instala, cria usuários, dá permissões, faz backup, ajusta desempenho e faz o projeto físico. Papel técnico.</li>
+<li><strong>Projetista de banco de dados</strong>: conversa com os usuários e monta os modelos conceitual e lógico.</li>
+<li><strong>Usuários finais</strong>: usam o banco. Podem ser ocasionais (consultas de vez em quando) ou sofisticados (escrevem as próprias consultas).</li>
+<li><strong>Analistas e programadores</strong>: escrevem os sistemas que acessam o banco.</li>
+</ul>
+
+<h3>Modelos de dados</h3>
+<table>
+<thead><tr><th>Modelo</th><th>Como organiza</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Hierárquico</td><td>árvore: cada filho tem um só pai</td><td>IBM IMS</td></tr>
+<tr><td>Rede</td><td>grafo: um registro pode ter vários "pais"</td><td>modelo anterior ao relacional</td></tr>
+<tr><td>Relacional</td><td>tabelas (relações) ligadas por chaves</td><td>PostgreSQL, Oracle, MySQL</td></tr>
+<tr><td>Orientado a objetos</td><td>objetos com atributos e métodos</td><td>objeto-relacional: PostgreSQL</td></tr>
+<tr><td>NoSQL</td><td>documento, chave-valor, colunas largas, grafo</td><td>MongoDB, Redis, Cassandra, Neo4j</td></tr>
+</tbody>
+</table>
+<p>No hierárquico, a ligação pai-filho vem pronta na estrutura. No relacional, a ligação é feita por valores (chave estrangeira). NoSQL: capítulo 12.</p>
+
+<h3>Etapas do projeto de banco de dados</h3>
+<ul>
+<li><strong>Requisitos</strong>: levantar o que o sistema precisa guardar.</li>
+<li><strong>Conceitual</strong>: descreve <em>o que</em> guardar, sem pensar em SGBD. Ferramenta típica: diagrama entidade-relacionamento (capítulo 2).</li>
+<li><strong>Lógico</strong>: traduz o conceitual para o modelo do SGBD escolhido (no relacional: tabelas e chaves, capítulo 3).</li>
+<li><strong>Físico</strong>: decide índices, tipos exatos, partições e arquivos para um SGBD específico.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Independência física: muda o interno, o conceitual fica igual. Independência lógica: muda o conceitual, as visões ficam iguais.</li>
+<li>Criar um índice é mudança física, não lógica.</li>
+<li>Esquema muda pouco; instância (estado) muda o tempo todo.</li>
+<li>Catálogo, dicionário de dados e metadados são, na prova, a mesma ideia.</li>
+<li>O nível externo tem várias visões; o conceitual e o interno são um só cada.</li>
+<li>Redundância não controlada gera inconsistência, e não o contrário.</li>
+<li>Projeto conceitual não depende de SGBD; projeto físico depende.</li>
+<li>Três camadas: as regras de negócio ficam no servidor de aplicação, e o cliente não acessa o banco direto.</li>
+<li>Estado vazio: esquema pronto e zero linhas. Estado inicial: a primeira carga.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Dado é o fato bruto; informação é o dado interpretado.</li>
+<li>SGBD define, constrói e manipula o banco e controla redundância, integridade, segurança e concorrência.</li>
+<li>ANSI/SPARC: nível externo (visões), conceitual (organização toda) e interno (disco).</li>
+<li>Independência física: interno muda sem afetar o conceitual. Lógica: conceitual muda sem afetar as visões.</li>
+<li>Esquema é a descrição (fica no catálogo); estado (instância) é o conteúdo num momento: vazio, inicial, válido.</li>
+<li>Centralizada: tudo num computador. Cliente/servidor: 2 camadas (cliente e SGBD) ou 3 (com servidor de aplicação).</li>
+<li>DDL cria estrutura; DML mexe nos dados; DCL cuida de permissões; DTL (TCL) cuida das transações.</li>
+<li>AD cuida do dado como recurso; DBA cuida do SGBD funcionando.</li>
+<li>Projeto: requisitos, conceitual (ER), lógico (tabelas) e físico (índices).</li>
+</ul>
+</div>

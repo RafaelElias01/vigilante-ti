@@ -1,0 +1,185 @@
+<h2>Normalização</h2>
+
+<p>Normalizar é dividir uma tabela "inchada" em tabelas menores, para que cada fato fique guardado <strong>uma vez só</strong>. O objetivo é acabar com a redundância e com as anomalias que ela causa. A ferramenta para isso é a <strong>dependência funcional</strong>.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo 5, normalização. No centro: Normalização. Seis ramos coloridos saem do centro. Anomalias: de inserção, de atualização, de exclusão. Dependência funcional: X → Y, parcial, total, transitiva. 1FN: valores atômicos, sem grupos repetidos. 2FN e 3FN: 2FN: sem DF parcial, 3FN: sem DF transitiva. FNBC, 4FN e 5FN: FNBC: todo determinante, é chave candidata, 4FN: multivalorada. Desnormalização: repete de propósito, leitura mais rápida, decisão consciente.</title>
+<line x1="310" y1="165" x2="200" y2="52" stroke="#0b4f8f" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="52" stroke="#2e7d32" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="165" stroke="#b5562b" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="165" stroke="#6a3d9a" stroke-width="3"/><line x1="310" y1="165" x2="200" y2="278" stroke="#b3261e" stroke-width="3"/><line x1="310" y1="165" x2="420" y2="278" stroke="#4a5868" stroke-width="3"/>
+<ellipse cx="310" cy="165" rx="105" ry="42" fill="#17202a"/><text x="310" y="170" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">Normalização</text>
+
+<rect x="10" y="10" width="190" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="190" height="26" rx="8" fill="#0b4f8f"/><text x="105" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Anomalias</text><text x="105" y="54" font-size="12" fill="#17202a" text-anchor="middle">de inserção</text><text x="105" y="71" font-size="12" fill="#17202a" text-anchor="middle">de atualização</text><text x="105" y="88" font-size="12" fill="#17202a" text-anchor="middle">de exclusão</text>
+<rect x="420" y="10" width="190" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><rect x="420" y="10" width="190" height="26" rx="8" fill="#2e7d32"/><text x="515" y="28" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Dependência funcional</text><text x="515" y="54" font-size="12" fill="#17202a" text-anchor="middle">X → Y</text><text x="515" y="71" font-size="12" fill="#17202a" text-anchor="middle">parcial, total</text><text x="515" y="88" font-size="12" fill="#17202a" text-anchor="middle">transitiva</text>
+<rect x="10" y="123" width="190" height="84" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><rect x="10" y="123" width="190" height="26" rx="8" fill="#b5562b"/><text x="105" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1FN</text><text x="105" y="167" font-size="12" fill="#17202a" text-anchor="middle">valores atômicos</text><text x="105" y="184" font-size="12" fill="#17202a" text-anchor="middle">sem grupos repetidos</text>
+<rect x="420" y="123" width="190" height="84" rx="8" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/><rect x="420" y="123" width="190" height="26" rx="8" fill="#6a3d9a"/><text x="515" y="141" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2FN e 3FN</text><text x="515" y="167" font-size="12" fill="#17202a" text-anchor="middle">2FN: sem DF parcial</text><text x="515" y="184" font-size="12" fill="#17202a" text-anchor="middle">3FN: sem DF transitiva</text>
+<rect x="10" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/><rect x="10" y="236" width="190" height="26" rx="8" fill="#b3261e"/><text x="105" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">FNBC, 4FN e 5FN</text><text x="105" y="280" font-size="12" fill="#17202a" text-anchor="middle">FNBC: todo determinante</text><text x="105" y="297" font-size="12" fill="#17202a" text-anchor="middle">é chave candidata</text><text x="105" y="314" font-size="12" fill="#17202a" text-anchor="middle">4FN: multivalorada</text>
+<rect x="420" y="236" width="190" height="84" rx="8" fill="#ffffff" stroke="#4a5868" stroke-width="2"/><rect x="420" y="236" width="190" height="26" rx="8" fill="#4a5868"/><text x="515" y="254" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Desnormalização</text><text x="515" y="280" font-size="12" fill="#17202a" text-anchor="middle">repete de propósito</text><text x="515" y="297" font-size="12" fill="#17202a" text-anchor="middle">leitura mais rápida</text><text x="515" y="314" font-size="12" fill="#17202a" text-anchor="middle">decisão consciente</text>
+</svg>
+
+
+<h3>O problema: a tabela de pedidos</h3>
+<p>A Prefeitura de Pelotas controla pedidos de material das suas unidades numa planilha única:</p>
+<pre><code>Pedido 101 | 02/03 | unidade 1 Escola Alfa, Centro
+   itens: 7 Resma A4 R$ 25 x10 ; 9 Toner R$ 300 x2
+Pedido 102 | 05/03 | unidade 2 Posto Saude Sul, Fragata
+   itens: 7 Resma A4 R$ 25 x4
+Pedido 103 | 06/03 | unidade 1 Escola Alfa, Centro
+   itens: 9 Toner R$ 300 x1</code></pre>
+<p>Os dados da Escola Alfa se repetem. A descrição "Toner" também. Essa repetição gera três <strong>anomalias</strong>:</p>
+<ul>
+<li><strong>Inserção</strong>: não dá para cadastrar um produto novo (ex.: grampeador) sem inventar um pedido para ele.</li>
+<li><strong>Atualização</strong>: se a Escola Alfa mudar de nome, é preciso alterar todas as linhas. Esquecer uma deixa o banco inconsistente.</li>
+<li><strong>Exclusão</strong>: apagar o pedido 102, o único do Posto Saúde Sul, apaga junto os dados do posto.</li>
+</ul>
+
+<h3>Dependência funcional</h3>
+<p><strong>X → Y</strong> (lê-se "X determina Y"): sempre que duas linhas têm o mesmo X, têm também o mesmo Y. X é o <strong>determinante</strong>; Y é o <strong>dependente</strong>.</p>
+<ul>
+<li>cod_produto → descricao: o código 9 é sempre "Toner".</li>
+<li>O contrário não vale: duas cidades podem ter o mesmo DDD, então DDD → cidade não vale.</li>
+<li><strong>DF total</strong>: Y depende da chave inteira. Ex.: (num_pedido, cod_produto) → qtd.</li>
+<li><strong>DF parcial</strong>: Y depende só de parte de uma chave composta. Ex.: num_pedido → data.</li>
+<li><strong>DF transitiva</strong>: X → Y e Y → Z, com Y não sendo chave. Ex.: num_pedido → cod_unidade → nome_unidade.</li>
+<li><strong>Dependência multivalorada</strong> (X →→ Y): X determina um <em>conjunto</em> de valores de Y, independente das outras colunas. Ex.: um servidor tem vários idiomas e, à parte, vários cursos.</li>
+</ul>
+
+<svg viewBox="0 0 620 296" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Dependências funcionais da tabela ITEM_PEDIDO na 1FN, com chave composta num_pedido e cod_produto, destacadas em azul. Seta verde: a chave inteira determina qtd, dependência total. Setas laranja: num_pedido sozinho determina cod_unidade, e cod_produto sozinho determina descricao; são dependências parciais, que ferem a 2FN. Seta vermelha: cod_unidade determina nome_unidade; como cod_unidade não é chave, é dependência transitiva, que fere a 3FN.</title>
+<defs>
+<marker id="b5g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2e7d32"/></marker>
+<marker id="b5o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b5562b"/></marker>
+<marker id="b5r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b3261e"/></marker>
+</defs>
+<text x="10" y="22" font-size="14" fill="#17202a">ITEM_PEDIDO na 1FN: chave (num_pedido, cod_produto)</text>
+<g fill="#0b4f8f"><rect x="10" y="120" width="96" height="30"/><rect x="112" y="120" width="96" height="30"/></g>
+<g fill="#ffffff" stroke="#4a5868"><rect x="214" y="120" width="96" height="30"/><rect x="316" y="120" width="96" height="30"/><rect x="418" y="120" width="96" height="30"/><rect x="520" y="120" width="96" height="30"/></g>
+<g font-size="12" text-anchor="middle"><text x="58" y="140" fill="#ffffff">num_pedido</text><text x="160" y="140" fill="#ffffff">cod_produto</text>
+<g fill="#17202a"><text x="262" y="140">qtd</text><text x="364" y="140">cod_unidade</text><text x="466" y="140">nome_unidade</text><text x="568" y="140">descricao</text></g></g>
+<g fill="none" stroke-width="2">
+<path d="M58 150V175H262V156" stroke="#2e7d32" marker-end="url(#b5g)"/><path d="M150 150V175" stroke="#2e7d32"/>
+<path d="M30 150V205H350V156" stroke="#b5562b" marker-end="url(#b5o)"/>
+<path d="M175 120V90H568V114" stroke="#b5562b" marker-end="url(#b5o)"/>
+<path d="M380 150V175H466V156" stroke="#b3261e" marker-end="url(#b5r)"/>
+</g>
+<g font-size="13"><text x="160" y="198" fill="#2e7d32">total</text><text x="190" y="223" fill="#b5562b">parcial (só num_pedido)</text>
+<text x="280" y="82" fill="#b5562b">parcial (só cod_produto)</text><text x="476" y="182" fill="#b3261e">transitiva</text>
+<text x="10" y="248" fill="#2e7d32">Verde: depende da chave inteira (pode ficar).</text>
+<text x="10" y="266" fill="#b5562b">Laranja: depende de parte da chave (fere a 2FN).</text>
+<text x="10" y="284" fill="#b3261e">Vermelho: depende de quem não é chave (fere a 3FN).</text></g>
+</svg>
+
+<h3>As formas normais, degrau por degrau</h3>
+<p>Cada forma normal exige a anterior e mais uma regra. Quem está na 3FN está também na 2FN e na 1FN.</p>
+
+<svg viewBox="0 0 620 265" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Escada das formas normais, subindo da esquerda para a direita. 1FN: sem grupos repetidos e com valores atômicos. 2FN: está na 1FN e não tem dependência parcial da chave. 3FN: está na 2FN e não tem dependência transitiva. FNBC: todo determinante é chave candidata. 4FN e 5FN: tratam dependência multivalorada e dependência de junção. Cada degrau inclui todos os anteriores.</title>
+<rect x="10" y="150" width="116" height="80" fill="#4a5868"/>
+<rect x="130" y="120" width="116" height="110" fill="#b5562b"/>
+<rect x="250" y="90" width="116" height="140" fill="#b3261e"/>
+<rect x="370" y="60" width="116" height="170" fill="#2e7d32"/>
+<rect x="490" y="30" width="116" height="200" fill="#6a3d9a"/>
+<g fill="#ffffff" text-anchor="middle"><g font-size="15"><text x="68" y="172">1FN</text><text x="188" y="142">2FN</text><text x="308" y="112">3FN</text><text x="428" y="82">FNBC</text><text x="548" y="52">4FN e 5FN</text></g>
+<g font-size="12"><text x="68" y="192">sem grupos</text><text x="68" y="208">repetidos;</text><text x="68" y="224">valor atômico</text>
+<text x="188" y="162">1FN + sem</text><text x="188" y="178">dependência</text><text x="188" y="194">parcial</text>
+<text x="308" y="132">2FN + sem</text><text x="308" y="148">dependência</text><text x="308" y="164">transitiva</text>
+<text x="428" y="102">todo</text><text x="428" y="118">determinante</text><text x="428" y="134">é chave</text><text x="428" y="150">candidata</text>
+<text x="548" y="72">4FN: sem</text><text x="548" y="88">multivalorada</text><text x="548" y="104">5FN: sem</text><text x="548" y="120">dependência</text><text x="548" y="136">de junção</text></g></g>
+<text x="10" y="255" font-size="13" fill="#17202a">Cada degrau inclui o anterior. Em prova, 1FN, 2FN e 3FN são as que mais caem.</text>
+</svg>
+
+<h4>1FN: valores atômicos, sem grupos repetidos</h4>
+<p>Cada célula guarda <strong>um</strong> valor só. A lista de itens dentro do pedido é um grupo repetido. Um campo "telefones" com dois números também fere a 1FN.</p>
+<p>Solução: uma linha por item. A tabela vira ITEM_PEDIDO(<u>num_pedido</u>, <u>cod_produto</u>, data, cod_unidade, nome_unidade, bairro, descricao, preco, qtd), com chave composta.</p>
+
+<h4>2FN: sem dependência parcial</h4>
+<p>Todo atributo que não é chave depende da chave <strong>inteira</strong>. Só pode haver problema quando a chave é composta.</p>
+<ul>
+<li>num_pedido → data, cod_unidade, nome_unidade, bairro (parcial).</li>
+<li>cod_produto → descricao, preco (parcial).</li>
+<li>Solução: separar o que depende de cada parte.</li>
+</ul>
+<p>Fica: PEDIDO(<u>num_pedido</u>, data, cod_unidade, nome_unidade, bairro), PRODUTO(<u>cod_produto</u>, descricao, preco) e ITEM(<u>num_pedido</u>, <u>cod_produto</u>, qtd).</p>
+
+<h4>3FN: sem dependência transitiva</h4>
+<p>Atributo não chave não pode depender de outro atributo não chave. Em PEDIDO, num_pedido → cod_unidade → nome_unidade, bairro.</p>
+<p>Solução: tirar os dados da unidade para UNIDADE(<u>cod_unidade</u>, nome_unidade, bairro). PEDIDO fica com cod_unidade como chave estrangeira.</p>
+
+<svg viewBox="0 0 620 215" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Resultado da normalização até a 3FN, com quatro tabelas. UNIDADE: cod_unidade chave primária, nome_unidade, bairro. PEDIDO: num_pedido chave primária, data, cod_unidade chave estrangeira que aponta para UNIDADE. ITEM: num_pedido e cod_produto formam a chave primária e cada um é também chave estrangeira, apontando para PEDIDO e para PRODUTO; qtd. PRODUTO: cod_produto chave primária, descricao, preco. Chaves primárias em azul, chaves estrangeiras em laranja.</title>
+<defs><marker id="b5f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b5562b"/></marker></defs>
+<g fill="#4a5868"><rect x="10" y="40" width="140" height="28"/><rect x="165" y="40" width="140" height="28"/><rect x="320" y="40" width="140" height="28"/><rect x="475" y="40" width="140" height="28"/></g>
+<g fill="#e3eef9" stroke="#0b4f8f"><rect x="10" y="68" width="140" height="28"/><rect x="165" y="68" width="140" height="28"/><rect x="320" y="68" width="140" height="28"/><rect x="320" y="96" width="140" height="28"/><rect x="475" y="68" width="140" height="28"/></g>
+<g fill="#ffffff" stroke="#4a5868"><rect x="10" y="96" width="140" height="28"/><rect x="10" y="124" width="140" height="28"/><rect x="165" y="96" width="140" height="28"/><rect x="320" y="124" width="140" height="28"/><rect x="475" y="96" width="140" height="28"/><rect x="475" y="124" width="140" height="28"/></g>
+<rect x="165" y="124" width="140" height="28" fill="#fdecd9" stroke="#b5562b"/>
+<g font-size="13" fill="#ffffff" text-anchor="middle"><text x="80" y="59">UNIDADE</text><text x="235" y="59">PEDIDO</text><text x="390" y="59">ITEM</text><text x="545" y="59">PRODUTO</text></g>
+<g font-size="12" text-anchor="middle"><g fill="#0b4f8f"><text x="80" y="87">cod_unidade (PK)</text><text x="235" y="87">num_pedido (PK)</text><text x="545" y="87">cod_produto (PK)</text><text x="390" y="87">num_pedido (PK, FK)</text><text x="390" y="115">cod_produto (PK, FK)</text></g>
+<g fill="#17202a"><text x="80" y="115">nome_unidade</text><text x="80" y="143">bairro</text><text x="235" y="115">data</text><text x="390" y="143">qtd</text><text x="545" y="115">descricao</text><text x="545" y="143">preco</text></g>
+<text x="235" y="143" fill="#b5562b">cod_unidade (FK)</text></g>
+<g fill="none" stroke="#b5562b" stroke-width="2"><path d="M165 138H157V82H151" marker-end="url(#b5f)"/><path d="M320 82H306" marker-end="url(#b5f)"/><path d="M460 110H467V82H474" marker-end="url(#b5f)"/></g>
+<g font-size="13"><text x="10" y="24" fill="#17202a">3FN: cada fato num lugar só</text>
+<text x="10" y="180" fill="#0b4f8f">Azul: chave primária (PK). Laranja: chave estrangeira (FK).</text>
+<text x="10" y="200" fill="#2e7d32">Juntar as 4 tabelas devolve as linhas originais: sem perda.</text></g>
+</svg>
+
+<div class="exemplo">
+<p>Conferido no PostgreSQL com os 3 pedidos (4 itens) do início:</p>
+<ol>
+<li>UNIDADE fica com 2 linhas; PEDIDO com 3; PRODUTO com 2; ITEM com 4.</li>
+<li>A Escola Alfa, que aparecia em 3 linhas, agora aparece em 1. Mudar o nome é um UPDATE numa linha só.</li>
+<li>A junção das 4 tabelas pelas chaves devolve exatamente as 4 linhas originais.</li>
+</ol>
+<pre><code>SELECT i.num_pedido, u.nome_unidade,
+       r.descricao, i.qtd
+FROM item i
+JOIN pedido  p USING (num_pedido)
+JOIN unidade u USING (cod_unidade)
+JOIN produto r USING (cod_produto);</code></pre>
+</div>
+<p>Detalhe de projeto: se o preço muda com o tempo, o preço <em>pago</em> deve ir para ITEM. Aí ele depende do item, e não só do produto.</p>
+
+<h3>FNBC, 4FN e 5FN</h3>
+<p><strong>FNBC (Boyce-Codd)</strong>: em toda dependência funcional X → Y que não seja trivial, X é chave candidata (na definição formal, superchave). É uma 3FN mais rígida.</p>
+<div class="exemplo">
+<p>AULA(<u>aluno</u>, <u>disciplina</u>, professor). Cada professor dá uma só disciplina: professor → disciplina.</p>
+<ol>
+<li>A chave é (aluno, disciplina). Não há dependência parcial nem transitiva de atributo não chave: está na 3FN.</li>
+<li>Mas professor determina disciplina e professor não é chave candidata: <strong>não está na FNBC</strong>.</li>
+<li>Solução: PROF_DISC(<u>professor</u>, disciplina) e AULA(<u>aluno</u>, <u>professor</u>).</li>
+</ol>
+</div>
+<ul>
+<li><strong>4FN</strong>: está na FNBC e não tem dependência multivalorada não trivial. Ex.: SERVIDOR(mat, idioma, curso), com idiomas e cursos independentes, vira (mat, idioma) e (mat, curso).</li>
+<li><strong>5FN</strong> (forma normal de projeção-junção): está na 4FN e toda dependência de junção decorre das chaves candidatas. Caso típico: tabela de três colunas que só se decompõe sem perda em três partes, e não em duas.</li>
+</ul>
+
+<h3>Desnormalização</h3>
+<p><strong>Desnormalizar</strong> é repetir dados de propósito para que consultas frequentes façam menos junções.</p>
+<ul>
+<li>Ganho: leitura mais rápida, como em relatórios.</li>
+<li>Custo: redundância volta, e cada atualização precisa mexer em mais de um lugar.</li>
+<li>É uma decisão consciente, feita depois de normalizar, não um erro de projeto.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Tabela na 1FN sem nenhuma chave composta já está na 2FN.</li>
+<li>Dependência parcial fere a 2FN; dependência transitiva fere a 3FN. Não troque.</li>
+<li>Toda tabela na FNBC está na 3FN; o contrário nem sempre.</li>
+<li>FNBC não é a 4FN: a 4FN trata dependência multivalorada.</li>
+<li>X → Y não garante Y → X.</li>
+<li>Desnormalizar aumenta a redundância de propósito; não elimina anomalias.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Redundância causa anomalias de inserção, atualização e exclusão.</li>
+<li>X → Y: mesmo X, sempre o mesmo Y.</li>
+<li>1FN: valores atômicos, sem grupos repetidos.</li>
+<li>2FN: 1FN e nada depende de só parte da chave.</li>
+<li>3FN: 2FN e nenhum não chave depende de outro não chave.</li>
+<li>FNBC: todo determinante é chave candidata.</li>
+<li>4FN: sem dependência multivalorada; 5FN: sem dependência de junção.</li>
+<li>Decompor sem perda: a junção das partes devolve a tabela original.</li>
+<li>Desnormalização troca redundância por consultas mais rápidas.</li>
+</ul>
+</div>

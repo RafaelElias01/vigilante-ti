@@ -1,0 +1,339 @@
+<h2>Administração, organização física e lógica e segurança</h2>
+
+<p>O fim do item 7.4 do edital da PGE-RS cobra o lado do <strong>DBA</strong>: instalar o SGBD, entender como ele guarda os dados (organização lógica e física), fazer backup e manutenção, e proteger o banco. O edital cita <strong>Oracle 11g, MySQL Community Server 5 e PostgreSQL 9, ou versões superiores</strong>. Por isso, este capítulo compara os três lado a lado.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo. No centro, administração de SGBD. Seis ramos. 1, Instalação: portas 1521, 3306 e 5432; cliente e servidor. 2, Organização lógica: tablespace e schema; segmento, extensão e bloco. 3, Organização física: datafile, redo log e control file; WAL, arquivo .ibd e página de 8 kB. 4, Catálogo: information_schema; pg_catalog e visões DBA_. 5, Backup e manutenção: pg_dump e mysqldump; expdp, RMAN e VACUUM. 6, Segurança: usuário, role e privilégio; pg_hba, criptografia e SQL injection.</title>
+<line x1="235" y1="135" x2="200" y2="50" stroke="#4a5868" stroke-width="2"/>
+<line x1="230" y1="150" x2="200" y2="150" stroke="#4a5868" stroke-width="2"/>
+<line x1="235" y1="165" x2="200" y2="250" stroke="#4a5868" stroke-width="2"/>
+<line x1="385" y1="135" x2="420" y2="50" stroke="#4a5868" stroke-width="2"/>
+<line x1="390" y1="150" x2="420" y2="150" stroke="#4a5868" stroke-width="2"/>
+<line x1="385" y1="165" x2="420" y2="250" stroke="#4a5868" stroke-width="2"/>
+<ellipse cx="310" cy="150" rx="82" ry="36" fill="#17202a"/>
+<text x="310" y="147" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">Administração</text>
+<text x="310" y="166" font-size="12" fill="#ffffff" text-anchor="middle">de SGBD</text>
+<rect x="10" y="12" width="190" height="26" fill="#0b4f8f"/>
+<rect x="10" y="38" width="190" height="50" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="105" y="30" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">1. Instalação</text>
+<text x="105" y="58" font-size="12" fill="#17202a" text-anchor="middle">portas 1521 · 3306 · 5432</text>
+<text x="105" y="77" font-size="12" fill="#17202a" text-anchor="middle">cliente × servidor</text>
+<rect x="10" y="112" width="190" height="26" fill="#2e7d32"/>
+<rect x="10" y="138" width="190" height="50" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="105" y="130" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">2. Org. lógica</text>
+<text x="105" y="158" font-size="12" fill="#17202a" text-anchor="middle">tablespace · schema</text>
+<text x="105" y="177" font-size="12" fill="#17202a" text-anchor="middle">segmento · extensão · bloco</text>
+<rect x="10" y="212" width="190" height="26" fill="#b5562b"/>
+<rect x="10" y="238" width="190" height="50" fill="#fdecd9" stroke="#b5562b"/>
+<text x="105" y="230" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">3. Org. física</text>
+<text x="105" y="258" font-size="12" fill="#17202a" text-anchor="middle">datafile · redo · control</text>
+<text x="105" y="277" font-size="12" fill="#17202a" text-anchor="middle">WAL · .ibd · página 8 kB</text>
+<rect x="420" y="12" width="190" height="26" fill="#6a3d9a"/>
+<rect x="420" y="38" width="190" height="50" fill="#ffffff" stroke="#6a3d9a"/>
+<text x="515" y="30" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">4. Catálogo</text>
+<text x="515" y="58" font-size="12" fill="#17202a" text-anchor="middle">information_schema</text>
+<text x="515" y="77" font-size="12" fill="#17202a" text-anchor="middle">pg_catalog · visões DBA_</text>
+<rect x="420" y="112" width="190" height="26" fill="#4a5868"/>
+<rect x="420" y="138" width="190" height="50" fill="#ffffff" stroke="#4a5868"/>
+<text x="515" y="130" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">5. Backup e manutenção</text>
+<text x="515" y="158" font-size="12" fill="#17202a" text-anchor="middle">pg_dump · mysqldump</text>
+<text x="515" y="177" font-size="12" fill="#17202a" text-anchor="middle">expdp · RMAN · VACUUM</text>
+<rect x="420" y="212" width="190" height="26" fill="#b3261e"/>
+<rect x="420" y="238" width="190" height="50" fill="#ffffff" stroke="#b3261e"/>
+<text x="515" y="230" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">6. Segurança</text>
+<text x="515" y="258" font-size="12" fill="#17202a" text-anchor="middle">usuário · role · privilégio</text>
+<text x="515" y="277" font-size="12" fill="#17202a" text-anchor="middle">pg_hba · cripto · injeção</text>
+</svg>
+
+<h3>1. Instalação em linhas gerais</h3>
+<ul>
+<li>Todo SGBD tem um <strong>servidor</strong> (o processo que guarda e entrega os dados) e <strong>clientes</strong> (programas que se conectam a ele pela rede).</li>
+<li>O servidor fica "escutando" uma <strong>porta TCP</strong>. A porta padrão pode ser trocada na configuração.</li>
+<li>No PostgreSQL, o servidor aceita, por padrão, só conexões da própria máquina (<code>listen_addresses = localhost</code>).</li>
+</ul>
+<table>
+<thead><tr><th>SGBD</th><th>Porta padrão</th><th>Cliente de linha de comando</th></tr></thead>
+<tbody>
+<tr><td>Oracle</td><td>1521 (listener do Oracle Net)</td><td>SQL*Plus: <code>sqlplus usuario@identificador</code></td></tr>
+<tr><td>MySQL</td><td>3306 (protocolo clássico)</td><td>mysql: "shell SQL simples"</td></tr>
+<tr><td>PostgreSQL</td><td>5432</td><td>psql: <code>\l</code> lista bancos, <code>\dn</code> schemas, <code>\du</code> roles</td></tr>
+</tbody>
+</table>
+<p>Instalar o PostgreSQL exige iniciar um <strong>cluster</strong> com <code>initdb</code>. Ele cria o diretório de dados e três bancos: <code>postgres</code> (padrão para conectar), <code>template1</code> e <code>template0</code> (modelos para novos bancos).</p>
+
+<h3>2. Oracle: instância × banco, lógico × físico</h3>
+<ul>
+<li><strong>Instância</strong> = memória (SGA) + processos de fundo. É o que "roda".</li>
+<li><strong>Banco</strong> = os arquivos em disco. Uma instância está ligada a um único banco.</li>
+<li><strong>Schema</strong> = conjunto de objetos (tabelas, índices...) de um usuário. Cada usuário tem um schema com o mesmo nome dele.</li>
+</ul>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Armazenamento no Oracle. No topo, a instância: memória SGA mais processos de fundo, ligada a um único banco. À esquerda, a organização lógica em caixas uma dentro da outra: tablespace contém segmentos; segmento, um por objeto como uma tabela, contém extensões; extensão é um grupo de blocos contíguos; bloco é a menor unidade. Exemplos de tablespace: SYSTEM, SYSAUX, UNDO e TEMP. À direita, a organização física: o tablespace é guardado em um ou mais datafiles; o control file registra a estrutura física; o redo log online, com dois ou mais arquivos, registra todas as mudanças.</title>
+<defs><marker id="sE14a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="20" y="10" width="580" height="40" rx="6" fill="#17202a"/>
+<text x="310" y="35" font-size="13" fill="#ffffff" text-anchor="middle">INSTÂNCIA = SGA (memória) + processos de fundo · liga-se a 1 banco</text>
+<text x="160" y="72" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">LÓGICO</text>
+<text x="475" y="72" font-size="13" fill="#b5562b" text-anchor="middle" font-weight="bold">FÍSICO (arquivos)</text>
+<rect x="20" y="82" width="290" height="176" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="35" y="102" font-size="13" fill="#2e7d32" font-weight="bold">Tablespace</text>
+<rect x="35" y="110" width="260" height="110" rx="6" fill="#ffffff" stroke="#0b4f8f"/>
+<text x="48" y="129" font-size="13" fill="#0b4f8f" font-weight="bold">Segmento (1 por objeto)</text>
+<rect x="48" y="137" width="234" height="72" rx="6" fill="#e3eef9" stroke="#6a3d9a"/>
+<text x="60" y="155" font-size="13" fill="#6a3d9a" font-weight="bold">Extensão (blocos contíguos)</text>
+<rect x="60" y="165" width="64" height="32" rx="4" fill="#6a3d9a"/>
+<rect x="130" y="165" width="64" height="32" rx="4" fill="#6a3d9a"/>
+<rect x="200" y="165" width="64" height="32" rx="4" fill="#6a3d9a"/>
+<text x="92" y="186" font-size="12" fill="#ffffff" text-anchor="middle">bloco</text>
+<text x="162" y="186" font-size="12" fill="#ffffff" text-anchor="middle">bloco</text>
+<text x="232" y="186" font-size="12" fill="#ffffff" text-anchor="middle">bloco</text>
+<text x="35" y="240" font-size="12" fill="#17202a">SYSTEM · SYSAUX · UNDO · TEMP</text>
+<line x1="310" y1="120" x2="348" y2="120" stroke="#4a5868" stroke-width="2" marker-end="url(#sE14a)"/>
+<text x="329" y="110" font-size="12" fill="#4a5868" text-anchor="middle">em</text>
+<rect x="350" y="82" width="250" height="56" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="365" y="104" font-size="13" fill="#b5562b" font-weight="bold">Datafiles</text>
+<text x="365" y="125" font-size="12" fill="#17202a">1 ou mais por tablespace</text>
+<rect x="350" y="146" width="250" height="52" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="365" y="166" font-size="13" fill="#b5562b" font-weight="bold">Control file</text>
+<text x="365" y="186" font-size="12" fill="#17202a">registra a estrutura física</text>
+<rect x="350" y="206" width="250" height="52" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="365" y="226" font-size="13" fill="#b5562b" font-weight="bold">Redo log online (2 ou mais)</text>
+<text x="365" y="246" font-size="12" fill="#17202a">registra todas as mudanças</text>
+<text x="310" y="288" font-size="12" fill="#4a5868" text-anchor="middle">bloco &lt; extensão &lt; segmento &lt; tablespace</text>
+</svg>
+
+<table>
+<thead><tr><th>Peça</th><th>O que é</th><th>Detalhe de prova</th></tr></thead>
+<tbody>
+<tr><td>Bloco de dados</td><td>menor unidade que o Oracle usa ou aloca</td><td>nível mais fino</td></tr>
+<tr><td>Extensão</td><td>blocos logicamente contíguos</td><td>fica inteira em um só datafile</td></tr>
+<tr><td>Segmento</td><td>extensões de um objeto (ex.: uma tabela)</td><td>pertence a um só tablespace</td></tr>
+<tr><td>Tablespace</td><td>contêiner lógico de segmentos</td><td>fisicamente, 1 ou mais datafiles</td></tr>
+<tr><td>SYSTEM</td><td>tablespace obrigatório de administração</td><td>guarda o dicionário de dados</td></tr>
+<tr><td>SYSAUX</td><td>auxiliar do SYSTEM</td><td>metadados que não ficam no SYSTEM</td></tr>
+<tr><td>UNDO</td><td>dados de desfazer (undo)</td><td>gerido pelo próprio sistema</td></tr>
+<tr><td>TEMP</td><td>dados que só duram a sessão</td><td>não guarda objeto permanente</td></tr>
+</tbody>
+</table>
+<p>Schema e tablespace são independentes: um tablespace pode ter objetos de vários schemas, e um schema pode espalhar objetos por vários tablespaces.</p>
+
+<h3>3. PostgreSQL e MySQL</h3>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Hierarquia dos três SGBDs em caixas uma dentro da outra. PostgreSQL: cluster, gerido por uma instância do servidor, contém databases; cada database contém schemas, como public; cada schema contém tabelas; cada tabela é um arquivo em páginas de 8 kB. MySQL: servidor contém databases, e database é o mesmo que schema; cada tabela InnoDB vira um arquivo nome.ibd. Oracle: banco com sua instância contém schemas, um por usuário; as tabelas ficam em tablespaces.</title>
+<rect x="10" y="10" width="190" height="210" rx="8" fill="#0b4f8f"/>
+<text x="105" y="30" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">PostgreSQL: cluster</text>
+<rect x="22" y="40" width="166" height="170" rx="6" fill="#e3eef9"/>
+<text x="105" y="58" font-size="13" fill="#0b4f8f" text-anchor="middle" font-weight="bold">database</text>
+<rect x="34" y="66" width="142" height="134" rx="6" fill="#ffffff" stroke="#0b4f8f"/>
+<text x="105" y="84" font-size="13" fill="#0b4f8f" text-anchor="middle">schema (public)</text>
+<rect x="46" y="94" width="118" height="96" rx="6" fill="#0b4f8f"/>
+<text x="105" y="116" font-size="13" fill="#ffffff" text-anchor="middle">tabela</text>
+<text x="105" y="142" font-size="12" fill="#ffffff" text-anchor="middle">1 arquivo</text>
+<text x="105" y="162" font-size="12" fill="#ffffff" text-anchor="middle">páginas 8 kB</text>
+<rect x="215" y="10" width="190" height="210" rx="8" fill="#b5562b"/>
+<text x="310" y="30" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">MySQL: servidor</text>
+<rect x="227" y="40" width="166" height="170" rx="6" fill="#fdecd9"/>
+<text x="310" y="58" font-size="13" fill="#b5562b" text-anchor="middle" font-weight="bold">database = schema</text>
+<text x="310" y="78" font-size="12" fill="#17202a" text-anchor="middle">(um diretório)</text>
+<rect x="251" y="94" width="118" height="96" rx="6" fill="#b5562b"/>
+<text x="310" y="116" font-size="13" fill="#ffffff" text-anchor="middle">tabela InnoDB</text>
+<text x="310" y="142" font-size="12" fill="#ffffff" text-anchor="middle">arquivo</text>
+<text x="310" y="162" font-size="12" fill="#ffffff" text-anchor="middle">nome.ibd</text>
+<rect x="420" y="10" width="190" height="210" rx="8" fill="#2e7d32"/>
+<text x="515" y="30" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">Oracle: banco</text>
+<rect x="432" y="40" width="166" height="170" rx="6" fill="#e4f4ea"/>
+<text x="515" y="58" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">schema = usuário</text>
+<text x="515" y="78" font-size="12" fill="#17202a" text-anchor="middle">(mesmo nome)</text>
+<rect x="456" y="94" width="118" height="96" rx="6" fill="#2e7d32"/>
+<text x="515" y="116" font-size="13" fill="#ffffff" text-anchor="middle">tabela</text>
+<text x="515" y="142" font-size="12" fill="#ffffff" text-anchor="middle">segmento em</text>
+<text x="515" y="162" font-size="12" fill="#ffffff" text-anchor="middle">um tablespace</text>
+</svg>
+
+<h4>PostgreSQL</h4>
+<ul>
+<li><strong>Cluster</strong>: conjunto de bancos geridos por <strong>uma instância</strong> do servidor. No disco, é um diretório (o <strong>diretório de dados</strong>, variável <code>PGDATA</code>).</li>
+<li>Hierarquia: <strong>cluster → database → schema → tabela</strong>. Uma conexão acessa um só database.</li>
+<li>Roles, nomes de databases e de tablespaces valem para o cluster inteiro.</li>
+<li>Todo database novo já tem o schema <code>public</code>. O schema <code>pg_catalog</code> guarda as tabelas do sistema.</li>
+<li>Dentro do PGDATA: <code>base/</code> (um subdiretório por database), <code>global/</code> (tabelas do cluster), <code>pg_wal/</code> (o log WAL) e <code>pg_tblspc/</code> (atalhos para tablespaces).</li>
+<li>Cada tabela e cada índice é um arquivo próprio, dividido em <strong>páginas de 8 kB</strong>; acima de 1 GB, vira segmentos de 1 GB.</li>
+<li><strong>Tablespace</strong> no PostgreSQL é só um diretório extra no disco (<code>CREATE TABLESPACE ... LOCATION</code>). Já nascem <code>pg_default</code> e <code>pg_global</code>.</li>
+<li><strong>WAL</strong> (Write-Ahead Log): a mudança é gravada no log antes de ir para o arquivo da tabela. Após uma queda, o banco refaz (REDO) o que faltou.</li>
+</ul>
+
+<h4>MySQL</h4>
+<ul>
+<li><code>CREATE SCHEMA</code> é sinônimo de <code>CREATE DATABASE</code>. Cada database é um diretório dentro do diretório de dados.</li>
+<li>O MySQL tem <strong>motores de armazenamento</strong>, e cada tabela escolhe o seu (<code>ENGINE=</code>).</li>
+<li>Por padrão, cada tabela InnoDB fica num arquivo próprio <code>nome_da_tabela.ibd</code> (file-per-table).</li>
+</ul>
+<table>
+<thead><tr><th>Ponto</th><th>InnoDB</th><th>MyISAM</th></tr></thead>
+<tbody>
+<tr><td>Transação (COMMIT/ROLLBACK)</td><td>sim, ACID, com recuperação após queda</td><td>não</td></tr>
+<tr><td>Bloqueio</td><td>por linha</td><td>por tabela</td></tr>
+<tr><td>Checagem de chave estrangeira</td><td>sim</td><td>não (só InnoDB e NDB checam)</td></tr>
+<tr><td>Motor padrão</td><td>desde o MySQL 5.5</td><td>antes do 5.5</td></tr>
+</tbody>
+</table>
+
+<h3>4. Dicionário de dados (catálogo)</h3>
+<ul>
+<li>O <strong>dicionário de dados</strong> são tabelas e visões com os <strong>metadados</strong>: quais tabelas, colunas, usuários e privilégios existem.</li>
+<li><strong>information_schema</strong>: visões do <strong>padrão SQL</strong>, portáveis. Existe no PostgreSQL e no MySQL. No MySQL, são somente leitura.</li>
+<li><strong>pg_catalog</strong>: catálogo próprio do PostgreSQL (ex.: <code>pg_class</code>, <code>pg_database</code>), com detalhes que o padrão não cobre.</li>
+<li>No Oracle, o dicionário é somente leitura, pertence ao usuário <code>SYS</code> e fica no tablespace SYSTEM. As visões <code>V$</code> mostram o desempenho atual.</li>
+</ul>
+<table>
+<thead><tr><th>Prefixo Oracle</th><th>Quem usa</th><th>O que mostra</th></tr></thead>
+<tbody>
+<tr><td>USER_</td><td>todos</td><td>objetos que o usuário <strong>possui</strong></td></tr>
+<tr><td>ALL_</td><td>todos</td><td>objetos que o usuário possui <strong>ou pode acessar</strong></td></tr>
+<tr><td>DBA_</td><td>administradores</td><td><strong>todos</strong> os objetos do banco</td></tr>
+</tbody>
+</table>
+<pre><code>-- PostgreSQL 16 (rodado): catálogo padrão
+SELECT table_name FROM information_schema.tables
+ WHERE table_schema = 'public';
+SHOW block_size;           -- 8192, ou seja, 8 kB
+-- Oracle
+SELECT table_name FROM user_tables;
+SELECT tablespace_name FROM dba_tablespaces;</code></pre>
+
+<h3>5. Backup e manutenção</h3>
+<table>
+<thead><tr><th>Tipo</th><th>O que copia</th><th>Ferramentas</th></tr></thead>
+<tbody>
+<tr><td>Lógico</td><td>comandos e dados (tabelas, procedimentos), recriados depois</td><td>pg_dump/pg_restore, mysqldump, Data Pump (expdp/impdp)</td></tr>
+<tr><td>Físico</td><td>os arquivos do banco (datafiles, control file, redo arquivado)</td><td>RMAN (Oracle)</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>pg_dump</strong> copia <strong>um</strong> database, de forma consistente, sem bloquear quem lê ou grava. Roles e tablespaces do cluster: <strong>pg_dumpall</strong>.</li>
+<li>Formato texto (padrão) volta com <code>psql</code>; formatos custom (<code>-Fc</code>), diretório e tar voltam com <code>pg_restore</code>.</li>
+<li><strong>mysqldump</strong> gera comandos SQL que recriam as tabelas e os dados.</li>
+<li>Para a Oracle, o backup físico é a base, e o lógico (Data Pump) é um complemento. O RMAN é a solução preferida.</li>
+</ul>
+
+<svg viewBox="0 0 620 210" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Linha do tempo de backup. Domingo, backup completo. Segunda, terça e quarta, backups parciais. Falha na quinta. Linha de cima, incremental: cada dia copia só o que mudou desde o backup anterior, de qualquer tipo; para restaurar, usam-se o completo mais os três incrementais, quatro conjuntos. Linha de baixo, diferencial: cada dia copia tudo o que mudou desde o último completo, e o arquivo cresce a cada dia; para restaurar, usam-se o completo mais o diferencial de quarta, dois conjuntos.</title>
+<text x="80" y="22" font-size="13" fill="#17202a" text-anchor="middle" font-weight="bold">Dom</text>
+<text x="190" y="22" font-size="13" fill="#17202a" text-anchor="middle" font-weight="bold">Seg</text>
+<text x="300" y="22" font-size="13" fill="#17202a" text-anchor="middle" font-weight="bold">Ter</text>
+<text x="410" y="22" font-size="13" fill="#17202a" text-anchor="middle" font-weight="bold">Qua</text>
+<text x="530" y="22" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="bold">Qui: falha</text>
+<rect x="30" y="34" width="100" height="150" rx="6" fill="#0b4f8f"/>
+<text x="80" y="104" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">Completo</text>
+<text x="80" y="124" font-size="12" fill="#ffffff" text-anchor="middle">tudo</text>
+<text x="140" y="56" font-size="12" fill="#2e7d32" font-weight="bold">Incremental:</text>
+<rect x="160" y="64" width="60" height="30" rx="4" fill="#2e7d32"/>
+<rect x="270" y="64" width="60" height="30" rx="4" fill="#2e7d32"/>
+<rect x="380" y="64" width="60" height="30" rx="4" fill="#2e7d32"/>
+<text x="190" y="84" font-size="12" fill="#ffffff" text-anchor="middle">Seg</text>
+<text x="300" y="84" font-size="12" fill="#ffffff" text-anchor="middle">Ter</text>
+<text x="410" y="84" font-size="12" fill="#ffffff" text-anchor="middle">Qua</text>
+<rect x="460" y="56" width="150" height="46" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="535" y="75" font-size="12" fill="#17202a" text-anchor="middle">completo + 3</text>
+<text x="535" y="93" font-size="12" fill="#17202a" text-anchor="middle">= 4 conjuntos</text>
+<text x="140" y="124" font-size="12" fill="#b5562b" font-weight="bold">Diferencial:</text>
+<rect x="160" y="140" width="40" height="30" rx="4" fill="#b5562b"/>
+<rect x="270" y="140" width="60" height="30" rx="4" fill="#b5562b"/>
+<rect x="380" y="140" width="80" height="30" rx="4" fill="#b5562b" stroke="#17202a" stroke-width="2"/>
+<text x="180" y="160" font-size="12" fill="#ffffff" text-anchor="middle">Seg</text>
+<text x="300" y="160" font-size="12" fill="#ffffff" text-anchor="middle">Ter</text>
+<text x="420" y="160" font-size="12" fill="#ffffff" text-anchor="middle">Qua</text>
+<rect x="470" y="132" width="140" height="46" rx="6" fill="#fdecd9" stroke="#b5562b"/>
+<text x="540" y="151" font-size="12" fill="#17202a" text-anchor="middle">completo + Qua</text>
+<text x="540" y="169" font-size="12" fill="#17202a" text-anchor="middle">= 2 conjuntos</text>
+<text x="310" y="202" font-size="12" fill="#4a5868" text-anchor="middle">incremental: desde o último backup · diferencial: desde o último completo</text>
+</svg>
+
+<div class="exemplo">
+<p>A Procergs faz backup completo no domingo e parcial de segunda a quarta. O disco falha na quinta. Quantos conjuntos restaurar?</p>
+<ol>
+<li><strong>Incremental</strong> (copia o que mudou desde o backup anterior, de qualquer tipo): completo de domingo + seg + ter + qua = <strong>4</strong>, nessa ordem.</li>
+<li><strong>Diferencial</strong> (copia o que mudou desde o último completo): completo + o diferencial mais recente (qua) = <strong>2</strong>.</li>
+<li>Troca: o incremental grava pouco por dia; o diferencial cresce a cada dia, mas restaura com menos conjuntos.</li>
+</ol>
+</div>
+<p>Cuidado com os nomes do RMAN: lá, "incremental <strong>diferencial</strong>" (o padrão) copia desde o último nível 1 ou 0, como o incremental acima. O "incremental <strong>cumulativo</strong>" copia desde o último nível 0, como o diferencial acima. "Full" no RMAN só quer dizer "não incremental".</p>
+
+<h4>Manutenção: VACUUM e ANALYZE (PostgreSQL)</h4>
+<ul>
+<li><strong>VACUUM</strong>: recupera o espaço de linhas apagadas ou atualizadas e protege contra o estouro do contador de transações. O VACUUM comum roda junto com SELECT, INSERT, UPDATE e DELETE.</li>
+<li><strong>VACUUM FULL</strong>: reescreve a tabela inteira, libera mais espaço, mas trava a tabela (bloqueio ACCESS EXCLUSIVE).</li>
+<li><strong>ANALYZE</strong>: coleta <strong>estatísticas</strong> do conteúdo das tabelas (em <code>pg_statistic</code>); o otimizador usa para escolher o plano.</li>
+<li>O <strong>autovacuum</strong>, recomendado, roda VACUUM e ANALYZE sozinho.</li>
+</ul>
+
+<h3>6. Segurança</h3>
+<ul>
+<li><strong>Usuário</strong>: conta que se conecta. <strong>Role</strong> (papel): grupo de privilégios dado a usuários ou a outros roles. No PostgreSQL, <code>CREATE USER</code> é um <code>CREATE ROLE</code> que já vem com LOGIN.</li>
+<li><strong>Privilégio de sistema</strong> (Oracle): fazer uma ação, ou agir sobre qualquer objeto de um tipo (ex.: criar tablespace, apagar linhas de qualquer tabela). Repasse com <code>WITH ADMIN OPTION</code>.</li>
+<li><strong>Privilégio de objeto</strong>: uma ação sobre um objeto específico (ex.: SELECT em <code>rh.servidor</code>). Repasse com <code>WITH GRANT OPTION</code> (capítulo 6).</li>
+<li><strong>Menor privilégio</strong>: cada conta recebe só o que precisa. Conta de aplicação nunca deve ser DBA.</li>
+<li><strong>Schema por dono</strong>: no PostgreSQL, um padrão é <code>CREATE SCHEMA ana AUTHORIZATION ana</code>, sem CREATE para todos no <code>public</code> (já é assim do 15 em diante).</li>
+</ul>
+<pre><code>GRANT CREATE TABLESPACE TO ana WITH ADMIN OPTION; -- sistema
+GRANT SELECT ON rh.servidor TO consulta_rh;       -- objeto
+GRANT consulta_rh TO bia;                          -- role</code></pre>
+<p>Teste no PostgreSQL 16: um role com só SELECT leu as 3 linhas de <code>servidor</code>; o INSERT deu <code>permission denied for table servidor</code>.</p>
+
+<h4>Autenticação no PostgreSQL: pg_hba.conf</h4>
+<pre><code># TIPO  BANCO  USUÁRIO  ENDEREÇO        MÉTODO
+local   all    all                      peer
+host    all    all      10.1.0.0/16     scram-sha-256
+host    all    all      0.0.0.0/0       reject</code></pre>
+<ul>
+<li>As linhas são lidas <strong>de cima para baixo</strong>; vale a <strong>primeira</strong> que casar. Se a senha falhar, as linhas seguintes não são tentadas. Se nenhuma casar, o acesso é negado.</li>
+<li><code>trust</code> deixa entrar <strong>sem senha</strong>; <code>reject</code> recusa; <code>scram-sha-256</code> confere a senha; <code>peer</code> usa o usuário do sistema operacional (só conexão local).</li>
+<li>Depois de editar, é preciso recarregar (<code>pg_ctl reload</code> ou <code>SELECT pg_reload_conf()</code>).</li>
+</ul>
+
+<h4>Auditoria e criptografia</h4>
+<ul>
+<li><strong>Auditoria</strong>: monitorar e registrar a atividade no banco, para responsabilizar e investigar. No Oracle, a auditoria unificada é lida na visão <code>UNIFIED_AUDIT_TRAIL</code>.</li>
+<li><strong>Em repouso</strong> (no disco): o Oracle tem o <strong>TDE</strong> (Transparent Data Encryption), por coluna ou por tablespace, com decifragem transparente para quem tem acesso. No PostgreSQL, a documentação aponta criptografia do sistema de arquivos ou do disco e o módulo <code>pgcrypto</code> para colunas.</li>
+<li><strong>Em trânsito</strong> (na rede): SSL/TLS. No PostgreSQL, <code>ssl = on</code> e linhas <code>hostssl</code> no pg_hba.conf.</li>
+</ul>
+
+<h4>SQL injection e consulta parametrizada</h4>
+<p>O ataque acontece quando o programa <strong>cola</strong> o texto digitado pelo usuário dentro do comando SQL. Rodado no PostgreSQL 16, com 4 contribuintes na tabela e a entrada <code>x' OR '1'='1</code>:</p>
+<pre><code>-- concatenado: o texto vira parte do comando
+SELECT COUNT(*) FROM contribuinte
+ WHERE cpf = 'x' OR '1'='1';          -- 4 linhas
+-- parametrizado: a entrada é só um valor
+PREPARE busca(TEXT) AS
+  SELECT COUNT(*) FROM contribuinte WHERE cpf = $1;
+EXECUTE busca('x'' OR ''1''=''1');    -- 0 linhas</code></pre>
+<p>Com parâmetro, o SQL tem a estrutura definida antes e o valor é ligado depois. O valor não muda a sintaxe. Somado ao menor privilégio, limita o estrago.</p>
+
+<div class="atencao">
+<ul>
+<li>O que mais cai: portas padrão, hierarquia de armazenamento do Oracle, USER_/ALL_/DBA_, tipos de backup e pg_hba.conf.</li>
+<li>Portas: Oracle 1521, MySQL 3306, PostgreSQL 5432.</li>
+<li>Ordem no Oracle: bloco &lt; extensão &lt; segmento &lt; tablespace; tablespace vive em datafiles.</li>
+<li>Instância é memória e processos; banco é o conjunto de arquivos.</li>
+<li>No MySQL, database e schema são a mesma coisa; no PostgreSQL, schema fica dentro do database.</li>
+<li>USER_ mostra o que é seu; ALL_, o que você pode acessar; DBA_, tudo.</li>
+<li>Diferencial: desde o último completo; incremental: desde o último backup.</li>
+<li>pg_hba.conf: vale a primeira linha que casar; trust dispensa senha.</li>
+<li>ANALYZE atualiza estatísticas; VACUUM FULL trava a tabela.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Servidor escuta uma porta; clientes: SQL*Plus, mysql e psql.</li>
+<li>Oracle: instância (SGA + processos) abre um banco (datafiles, control file, redo log).</li>
+<li>Oracle lógico: tablespace, segmento, extensão, bloco; SYSTEM, SYSAUX, UNDO, TEMP.</li>
+<li>PostgreSQL: cluster, database, schema, tabela; WAL em pg_wal; páginas de 8 kB.</li>
+<li>MySQL: database = schema; InnoDB (transação, linha, FK) × MyISAM (tabela, sem transação).</li>
+<li>Catálogo: information_schema (padrão), pg_catalog, visões USER_/ALL_/DBA_.</li>
+<li>Backup lógico (pg_dump, mysqldump, expdp) × físico (RMAN); completo, incremental, diferencial.</li>
+<li>Segurança: roles, menor privilégio, pg_hba.conf, auditoria, TDE e SSL.</li>
+<li>Consulta parametrizada impede que a entrada vire comando (SQL injection).</li>
+</ul>
+</div>

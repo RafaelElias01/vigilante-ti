@@ -1,0 +1,2102 @@
+[
+ {
+  "id": "B001",
+  "capitulo": "01-conceitos-e-sgbd",
+  "enunciado": "Na Procergs, o DBA criou um índice e moveu os arquivos de uma tabela para um disco mais rápido. As tabelas, as colunas e os programas que usam o banco continuaram exatamente iguais. Na arquitetura de três esquemas, essa situação ilustra a",
+  "alternativas": [
+   "independência física de dados, porque o esquema interno mudou sem afetar o esquema conceitual",
+   "integridade referencial, porque as chaves estrangeiras continuaram apontando para linhas existentes",
+   "independência lógica de dados, porque o esquema conceitual foi alterado sem afetar as visões dos usuários",
+   "redundância controlada, porque os mesmos dados passaram a ficar gravados em dois discos diferentes",
+   "independência de visão, porque cada usuário passou a ver o mesmo esquema interno do banco de dados"
+  ],
+  "correta": 0,
+  "comentario": "Certa: índice e local dos arquivos fazem parte do nível interno; mudar o interno sem mexer no conceitual é independência física. As outras: independência lógica seria mudar o esquema conceitual (tabelas, colunas) sem afetar as visões, e aqui o conceitual não mudou; integridade referencial é regra de chave estrangeira, sem relação com índice; os dados foram movidos, não duplicados, então não há redundância; \"independência de visão\" não é termo da arquitetura, e usuário não vê o esquema interno."
+ },
+ {
+  "id": "B002",
+  "capitulo": "01-conceitos-e-sgbd",
+  "enunciado": "Sobre a arquitetura de três esquemas (ANSI/SPARC) de um sistema de banco de dados, assinale a afirmativa correta.",
+  "alternativas": [
+   "A independência lógica consiste em mudar o esquema interno sem alterar o esquema conceitual do banco.",
+   "O nível interno descreve as visões dos usuários finais, e o nível externo descreve como os dados ficam gravados em disco.",
+   "O nível conceitual existe um para cada aplicação, e o nível externo é único para toda a organização.",
+   "O nível externo pode ter vários esquemas, um para cada grupo de usuários, enquanto o conceitual descreve o banco inteiro da organização.",
+   "Os três níveis guardam três cópias completas dos dados, uma em cada nível, para garantir a recuperação."
+  ],
+  "correta": 3,
+  "comentario": "Certa: o nível externo tem várias visões, uma por grupo de usuários, e o conceitual é único, para a organização toda. As outras: visões dos usuários são o nível externo e a gravação em disco é o nível interno, e a afirmação inverte os dois; o conceitual é um só, e o externo é que tem vários; mudar o interno sem afetar o conceitual é independência física, não lógica; os níveis são descrições (esquemas), e os dados ficam gravados uma vez só, no nível interno."
+ },
+ {
+  "id": "B003",
+  "capitulo": "01-conceitos-e-sgbd",
+  "enunciado": "Em janeiro, a Celepar criou a tabela CONTRIBUINTE com as colunas cpf, nome e municipio. Desde então, milhares de linhas são inseridas, alteradas e excluídas todos os dias. Com base nos conceitos de esquema e instância, é correto afirmar que",
+  "alternativas": [
+   "as linhas gravadas formam o esquema, que muda a cada inserção, e as colunas formam a instância, que quase nunca muda",
+   "esquema e instância são sinônimos, e os dois mudam sempre que uma linha é inserida, alterada ou excluída",
+   "a definição das colunas é o esquema, que muda pouco, e o conjunto de linhas de um momento é a instância",
+   "a instância é a cópia de segurança do banco, guardada pelo DBA no fim de cada dia para recuperação",
+   "o esquema fica gravado só nos programas da aplicação, e por isso o SGBD não guarda a definição das colunas"
+  ],
+  "correta": 2,
+  "comentario": "Certa: esquema é a descrição (nome da tabela, colunas, tipos), que muda raramente; instância, ou estado, é o conteúdo num momento, que muda a cada inserção, alteração ou exclusão. As outras: a primeira inverte os dois conceitos; esquema e instância não são sinônimos e só a instância muda a cada linha; cópia de segurança é backup, não instância; o esquema fica no catálogo do próprio SGBD, e não só nos programas."
+ },
+ {
+  "id": "B004",
+  "capitulo": "01-conceitos-e-sgbd",
+  "enunciado": "O SGBD guarda, em tabelas próprias, informações como o nome de cada tabela, os nomes e tipos das colunas, as restrições e os usuários com permissão. Esse conjunto de dados sobre os dados é chamado de",
+  "alternativas": [
+   "visão externa, porque mostra a cada usuário só a parte do banco que lhe interessa",
+   "catálogo ou dicionário de dados, onde ficam os metadados do banco",
+   "log de transações, onde ficam registradas as alterações para recuperação",
+   "esquema externo, porque é definido pelos programadores de cada aplicação",
+   "instância do banco, porque mostra o estado das tabelas num certo momento"
+  ],
+  "correta": 1,
+  "comentario": "Certa: dados sobre dados são metadados, e o SGBD os guarda no catálogo (também chamado de dicionário de dados); no PostgreSQL, ele fica no schema pg_catalog. As outras: visão externa é o recorte do banco que um grupo de usuários vê; o log registra alterações para recuperação, não a estrutura; esquema externo é uma visão, não o repositório de toda a estrutura; instância é o conteúdo das tabelas num momento, e não a descrição delas."
+ },
+ {
+  "id": "B005",
+  "capitulo": "01-conceitos-e-sgbd",
+  "enunciado": "Sobre as linguagens de um SGBD relacional, considere as afirmativas.\nI. CREATE TABLE e ALTER TABLE são comandos de DDL, pois criam ou alteram a estrutura do banco.\nII. UPDATE é um comando de DML, pois altera dados já gravados nas tabelas.\nIII. INSERT é um comando de DDL, pois acrescenta uma nova linha ao esquema da tabela.\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I, apenas.",
+   "II, apenas.",
+   "III, apenas.",
+   "I, II e III.",
+   "I e II, apenas."
+  ],
+  "correta": 4,
+  "comentario": "Certa: I e II estão corretas. CREATE e ALTER mexem na estrutura (DDL); UPDATE mexe nos dados (DML). As outras: \"I, apenas\" e \"II, apenas\" deixam de fora uma afirmativa verdadeira; \"III, apenas\" e \"I, II e III\" incluem a III, que está errada, porque INSERT é DML: ele grava uma linha na instância e não muda o esquema."
+ },
+ {
+  "id": "B006",
+  "capitulo": "01-conceitos-e-sgbd",
+  "enunciado": "Na Prefeitura de Pelotas, o sistema do RH e o sistema da folha de pagamento têm arquivos próprios, e os dois guardam o endereço de cada servidor. Uma servidora mudou de casa, mas só o RH foi atualizado. Agora os dois arquivos mostram endereços diferentes para ela. O problema descrito é",
+  "alternativas": [
+   "inconsistência, causada pela redundância não controlada dos dados em arquivos separados",
+   "falta de independência física, causada pela gravação dos arquivos em discos diferentes",
+   "violação da integridade de entidade, causada por uma chave primária com valor nulo",
+   "falta de atomicidade, causada por uma transação interrompida no meio por queda de energia",
+   "excesso de normalização, causado pela divisão dos dados do servidor em duas tabelas"
+  ],
+  "correta": 0,
+  "comentario": "Certa: o mesmo dado gravado em dois lugares (redundância não controlada) ficou com valores diferentes, e isso é inconsistência, o problema clássico que o SGBD evita centralizando o dado. As outras: independência física trata de mudar o armazenamento sem afetar o esquema conceitual; integridade de entidade fala de chave primária nula, que não aparece no caso; não houve transação interrompida, só uma atualização feita num arquivo e esquecida no outro; normalização reduz redundância, e aqui o problema é justamente a cópia."
+ },
+ {
+  "id": "B007",
+  "capitulo": "01-conceitos-e-sgbd",
+  "enunciado": "No Badesul, um profissional define padrões de nomes para tabelas e colunas, trata os dados como recurso da organização e cuida das regras de negócio sobre eles, sem instalar nem ajustar o SGBD. Outro profissional instala o SGBD, cria usuários, faz backup e ajusta o desempenho. Esses papéis são, respectivamente,",
+  "alternativas": [
+   "DBA e administrador de dados",
+   "usuário final sofisticado e projetista do banco",
+   "projetista do banco e usuário final ocasional",
+   "programador de aplicação e analista de requisitos",
+   "administrador de dados e DBA"
+  ],
+  "correta": 4,
+  "comentario": "Certa: o administrador de dados (AD) cuida do dado como recurso, dos padrões e das regras de negócio; o administrador do banco de dados (DBA) cuida do SGBD funcionando: instalação, usuários, permissões, backup e desempenho. As outras: \"DBA e administrador de dados\" inverte a ordem; usuários finais apenas usam o banco; programadores escrevem os sistemas e analistas levantam requisitos, sem administrar o SGBD; o projetista monta os modelos conceitual e lógico, mas não instala nem faz backup."
+ },
+ {
+  "id": "B008",
+  "capitulo": "01-conceitos-e-sgbd",
+  "enunciado": "No novo sistema de protocolo da Prefeitura de Santa Maria, o cidadão usa o navegador. Um servidor de aplicação concentra as regras de negócio (prazos, tramitação) e só ele se conecta ao servidor onde roda o PostgreSQL. O navegador nunca abre conexão direta com o banco. Essa organização corresponde à arquitetura",
+  "alternativas": [
+   "centralizada, porque todo o processamento fica num único computador central e o navegador funciona apenas como terminal de tela",
+   "cliente/servidor em duas camadas, porque o navegador se conecta direto ao SGBD por uma interface de programação como ODBC ou JDBC",
+   "de três esquemas ANSI/SPARC, porque o navegador corresponde ao nível externo e o servidor de aplicação corresponde ao nível interno",
+   "cliente/servidor em três camadas, em que a camada do meio guarda as regras de negócio e o cliente não acessa o banco direto",
+   "cliente/servidor em duas camadas, com as regras de negócio guardadas em procedimentos dentro do PostgreSQL e chamadas pelo navegador"
+  ],
+  "correta": 3,
+  "comentario": "Certa: cliente/servidor em três camadas, em que a camada do meio guarda as regras de negócio e o cliente não acessa o banco direto. O servidor de aplicação (ou servidor web) fica entre o cliente e o servidor de banco, guarda a lógica de negócio e é o único que fala com o SGBD, o que melhora a segurança. As outras: centralizada põe SGBD, programas e interface num só computador, e aqui há três máquinas; duas camadas ligaria o navegador direto ao SGBD, o que o enunciado proíbe; regras em procedimentos chamados pelo navegador também seria acesso direto do cliente ao banco; a ANSI/SPARC descreve níveis de esquema (externo, conceitual, interno), e não em que máquina cada parte roda."
+ },
+ {
+  "id": "B009",
+  "capitulo": "01-conceitos-e-sgbd",
+  "enunciado": "No banco do TRE-RS, foram executados, em ordem e sem erro, os comandos abaixo (SQL padrão).\nCREATE TABLE eleitor (titulo INTEGER PRIMARY KEY, nome VARCHAR(60) NOT NULL);\nINSERT INTO eleitor VALUES (1, 'Ana');\nINSERT INTO eleitor VALUES (2, 'Bruno');\nINSERT INTO eleitor VALUES (3, 'Carla');\nDELETE FROM eleitor WHERE titulo = 2;\nALTER TABLE eleitor ADD COLUMN zona INTEGER;\nAo final, a tabela eleitor tem",
+  "alternativas": [
+   "3 linhas e 2 colunas",
+   "2 linhas e 3 colunas",
+   "2 linhas e 2 colunas",
+   "3 linhas e 3 colunas",
+   "1 linha e 3 colunas"
+  ],
+  "correta": 1,
+  "comentario": "Certa: entraram 3 linhas e o DELETE tirou a do título 2, sobrando 2; o ALTER TABLE acrescentou a coluna zona às colunas titulo e nome, somando 3. As outras: \"3 linhas\" ignora o DELETE; \"2 colunas\" ignora o ALTER TABLE; \"1 linha\" apaga mais do que o WHERE pediu, pois só o título 2 atende à condição."
+ },
+ {
+  "id": "B010",
+  "capitulo": "01-conceitos-e-sgbd",
+  "enunciado": "Na fase de projeto de banco de dados de um novo sistema da Prefeitura de Canoas, a equipe pegou o diagrama entidade-relacionamento já aprovado e o transformou em tabelas, com chaves primárias e estrangeiras, ainda sem decidir índices nem arquivos. Essa etapa é o projeto",
+  "alternativas": [
+   "conceitual, que descreve o que guardar usando o diagrama ER, sem pensar no SGBD",
+   "físico, que decide índices, partições e arquivos para um SGBD específico",
+   "lógico, que traduz o modelo conceitual para o modelo de dados escolhido",
+   "de requisitos, que levanta junto aos usuários o que o sistema precisa guardar",
+   "externo, que define a visão de cada grupo de usuários sobre as tabelas"
+  ],
+  "correta": 2,
+  "comentario": "Certa: transformar o diagrama ER em tabelas com chaves é o projeto lógico, que leva o conceitual para o modelo do SGBD (no caso, o relacional). As outras: o conceitual é a etapa anterior, que produziu o próprio diagrama ER; o físico vem depois e decide índices e arquivos, o que a equipe ainda não fez; requisitos é o levantamento inicial com os usuários; \"externo\" é um nível da arquitetura ANSI/SPARC, não uma etapa do projeto."
+ },
+ {
+  "id": "B011",
+  "capitulo": "02-modelo-entidade-relacionamento",
+  "enunciado": "No modelo ER do sistema de pessoal da Prefeitura de Joinville, a entidade SERVIDOR tem o atributo data_nascimento. O analista quer mostrar também a idade, sem gravá-la, já que ela pode ser calculada a partir da data. No DER, idade é um atributo",
+  "alternativas": [
+   "multivalorado, desenhado com elipse dupla, porque muda a cada ano",
+   "chave, desenhado com o nome sublinhado, porque identifica o servidor",
+   "composto, desenhado com elipses ligadas, porque reúne dia, mês e ano",
+   "derivado, desenhado com elipse tracejada",
+   "de relacionamento, ligado ao losango entre SERVIDOR e SECRETARIA"
+  ],
+  "correta": 3,
+  "comentario": "Certa: atributo derivado é o que se calcula a partir de outro; idade vem de data_nascimento e, no DER, tem elipse tracejada. As outras: multivalorado é o que tem vários valores ao mesmo tempo (como telefones), e a idade tem um valor só; composto é o que se divide em partes, e a idade é um número; idade não identifica ninguém, porque muitos servidores têm a mesma; atributo de relacionamento pertence à ligação entre entidades, e a idade é do próprio servidor."
+ },
+ {
+  "id": "B012",
+  "capitulo": "02-modelo-entidade-relacionamento",
+  "enunciado": "No sistema de saúde do servidor do IPE, cada DEPENDENTE é identificado pelo nome somente dentro do titular: dois titulares podem ter, cada um, um dependente chamado Pedro. DEPENDENTE não tem atributo que, sozinho, o identifique. No modelo ER, DEPENDENTE é",
+  "alternativas": [
+   "uma entidade forte com atributo multivalorado, desenhada com elipse dupla",
+   "um atributo composto de SERVIDOR, desenhado com elipses ligadas entre si",
+   "uma entidade fraca, com chave parcial e participação total no relacionamento identificador",
+   "um relacionamento ternário entre SERVIDOR, NOME e PARENTESCO",
+   "uma especialização total e disjunta de SERVIDOR, com a letra d no círculo"
+  ],
+  "correta": 2,
+  "comentario": "Certa: entidade sem chave própria, identificada pela chave da dona (o titular) mais uma chave parcial (o nome), é entidade fraca; ela sempre tem participação total no relacionamento identificador (losango duplo). As outras: entidade forte tem chave própria, e o DEPENDENTE não tem; ele tem atributos próprios e é uma coisa do mundo real, não um atributo; NOME e PARENTESCO são atributos, não entidades; especialização exigiria que o dependente fosse um tipo de servidor, o que não é."
+ },
+ {
+  "id": "B013",
+  "capitulo": "02-modelo-entidade-relacionamento",
+  "enunciado": "No sistema de protocolo do TJ-RS, todo PROCESSO precisa ter exatamente um SERVIDOR responsável. Um servidor pode ser responsável por nenhum, um ou vários processos. Sobre o relacionamento entre SERVIDOR e PROCESSO, é correto afirmar que",
+  "alternativas": [
+   "é 1:N, e a participação de SERVIDOR é total, pois todo servidor precisa ter processo",
+   "é N:M, porque um servidor pode ter vários processos e o processo pode trocar de responsável",
+   "é 1:1, pois cada processo tem exatamente um responsável",
+   "é 1:N, e a participação de PROCESSO é total, pois todo processo precisa de um responsável",
+   "é N:1 com participação parcial dos dois lados, porque um servidor pode não ter nenhum processo"
+  ],
+  "correta": 3,
+  "comentario": "Certa: um servidor liga-se a N processos e cada processo a 1 servidor, então é 1:N; como todo processo precisa de responsável, o mínimo de PROCESSO é 1, e a participação dele é total. As outras: N:M exigiria vários responsáveis ao mesmo tempo para um processo; 1:1 exigiria que cada servidor tivesse no máximo um processo; o servidor pode ter zero processos, então a participação dele é parcial, e não total; o lado de PROCESSO tem mínimo 1, logo não são os dois lados parciais."
+ },
+ {
+  "id": "B014",
+  "capitulo": "02-modelo-entidade-relacionamento",
+  "enunciado": "Na Secretaria de Obras de Caxias do Sul, cada vistoria registra, ao mesmo tempo, qual FISCAL vistoriou qual OBRA usando qual VEÍCULO. O analista desenhou um único losango, VISTORIA, ligado às três entidades. O grau desse relacionamento é",
+  "alternativas": [
+   "unário, pois há um único losango no diagrama",
+   "binário, pois todo relacionamento liga duas entidades",
+   "quaternário, pois o losango também conta como participante",
+   "N:M, pois um fiscal pode vistoriar várias obras",
+   "ternário, pois participam três tipos de entidade"
+  ],
+  "correta": 4,
+  "comentario": "Certa: grau é o número de tipos de entidade que participam do relacionamento; FISCAL, OBRA e VEÍCULO são três, então é ternário. As outras: o número de losangos não define o grau; nem todo relacionamento é binário, e este liga três entidades; o losango é o próprio relacionamento, não um participante; N:M é cardinalidade (quantos no máximo), não grau."
+ },
+ {
+  "id": "B015",
+  "capitulo": "02-modelo-entidade-relacionamento",
+  "enunciado": "No modelo de pessoal da Câmara de Porto Alegre, SERVIDOR é especializado em EFETIVO e COMISSIONADO. Todo servidor é obrigatoriamente de um desses tipos, e nenhum servidor pode ser dos dois ao mesmo tempo. Essa especialização é",
+  "alternativas": [
+   "parcial e disjunta",
+   "total e sobreposta",
+   "total e disjunta",
+   "parcial e sobreposta",
+   "total e agregada"
+  ],
+  "correta": 2,
+  "comentario": "Certa: total porque todo servidor está em pelo menos uma subclasse; disjunta porque ninguém fica em mais de uma (letra d no círculo). As outras: parcial permitiria servidor sem tipo; sobreposta permitiria ser efetivo e comissionado ao mesmo tempo; agregação é outro conceito, em que um relacionamento é tratado como entidade, e não é restrição de especialização."
+ },
+ {
+  "id": "B016",
+  "capitulo": "02-modelo-entidade-relacionamento",
+  "enunciado": "O cadastro de fornecedores da Central de Licitações do RS permite que cada fornecedor informe quantos telefones quiser: um fornecedor tem só um, outro tem quatro. No DER, o atributo telefone deve ser representado como atributo",
+  "alternativas": [
+   "multivalorado, com elipse de contorno duplo",
+   "derivado, com elipse de contorno tracejado",
+   "chave, com o nome sublinhado na elipse",
+   "composto, dividido em DDD e número",
+   "de relacionamento, ligado ao losango de compra"
+  ],
+  "correta": 0,
+  "comentario": "Certa: quando a mesma entidade pode ter vários valores para o atributo, ele é multivalorado; no DER, a elipse tem contorno duplo. As outras: derivado é calculado a partir de outro dado, e o telefone é informado; telefone não identifica o fornecedor; dividir em DDD e número tornaria o atributo composto, mas não resolve ter vários telefones; o telefone é do fornecedor, e não de um relacionamento."
+ },
+ {
+  "id": "B017",
+  "capitulo": "02-modelo-entidade-relacionamento",
+  "enunciado": "Na Procempa, um SERVIDOR pode atuar em vários PROJETOS, e cada projeto tem vários servidores. O sistema precisa guardar quantas horas por semana cada servidor dedica a cada projeto. No modelo ER, o atributo horas deve ficar",
+  "alternativas": [
+   "na entidade SERVIDOR, porque é o servidor que trabalha as horas",
+   "no relacionamento entre SERVIDOR e PROJETO, como atributo de relacionamento",
+   "em uma nova entidade fraca HORAS, ligada só a SERVIDOR",
+   "na entidade PROJETO, porque o projeto controla o seu orçamento de horas",
+   "em uma especialização de PROJETO chamada PROJETO_COM_HORAS"
+  ],
+  "correta": 1,
+  "comentario": "Certa: as horas dependem do par servidor-projeto, e não de um lado só; é um atributo do relacionamento N:M. As outras: em SERVIDOR haveria um só valor para todos os projetos dele; em PROJETO haveria um só valor para todos os servidores; uma entidade fraca ligada só a SERVIDOR perderia o vínculo com o projeto; especialização separa tipos de projeto, e não guarda dados de uma ligação."
+ },
+ {
+  "id": "B018",
+  "capitulo": "02-modelo-entidade-relacionamento",
+  "enunciado": "Em um diagrama na notação pé de galinha (crow's foot) do Banrisul, a linha liga AGÊNCIA a CONTRATO. Na ponta junto a CONTRATO aparecem, a partir da entidade, um pé de galinha e, mais afastado, um círculo. Essa ponta indica que",
+  "alternativas": [
+   "cada contrato pertence a no mínimo zero e no máximo muitas agências",
+   "cada agência tem no mínimo um contrato e no máximo muitos",
+   "cada agência tem exatamente um contrato, que é obrigatório",
+   "cada contrato tem exatamente uma agência, e a ligação é obrigatória",
+   "cada agência pode ter nenhum ou muitos contratos"
+  ],
+  "correta": 4,
+  "comentario": "Certa: a ponta junto a CONTRATO diz quantos contratos se ligam a uma agência; o símbolo mais perto da entidade é o máximo (pé = muitos) e o mais longe é o mínimo (círculo = zero). Logo, uma agência tem de 0 a N contratos. As outras: a ponta junto a CONTRATO fala da quantidade de contratos, e não de agências por contrato; exatamente um seria traço e traço; o mínimo um seria um traço no lugar do círculo."
+ },
+ {
+  "id": "B019",
+  "capitulo": "02-modelo-entidade-relacionamento",
+  "enunciado": "Sobre o modelo entidade-relacionamento, considere as afirmativas.\nI. Foi proposto por Peter Chen, em 1976, e é usado no projeto conceitual.\nII. Na notação de Chen, as entidades são desenhadas como losangos, e os relacionamentos, como retângulos.\nIII. Em um autorrelacionamento, o mesmo tipo de entidade participa duas vezes, e os nomes dos papéis dão o sentido de cada participação.\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I e III, apenas.",
+   "II, apenas.",
+   "I e II, apenas.",
+   "II e III, apenas.",
+   "I, apenas."
+  ],
+  "correta": 0,
+  "comentario": "Certa: I e III estão corretas. Chen publicou o modelo em 1976, e ele serve ao projeto conceitual; no autorrelacionamento (como SERVIDOR chefia SERVIDOR), os papéis chefe e subordinado mostram o sentido. As outras: \"I, apenas\" deixa de fora a III, que é verdadeira; as que incluem a II estão erradas, porque Chen desenha entidade em retângulo e relacionamento em losango, o inverso do que diz a II."
+ },
+ {
+  "id": "B020",
+  "capitulo": "02-modelo-entidade-relacionamento",
+  "enunciado": "No modelo da Fundação de Proteção Ambiental, o relacionamento SERVIDOR atua em PROJETO precisa, ele mesmo, ligar-se a EQUIPAMENTO, para registrar qual equipamento cada servidor usa em cada projeto. O recurso do MER que trata um relacionamento como se fosse uma entidade, para que ele participe de outro relacionamento, é a",
+  "alternativas": [
+   "especialização",
+   "agregação",
+   "generalização",
+   "entidade fraca",
+   "cardinalidade mínima"
+  ],
+  "correta": 1,
+  "comentario": "Certa: agregação é tratar um relacionamento como entidade de nível mais alto, para que ele participe de outro relacionamento. As outras: especialização cria subclasses a partir de uma entidade geral; generalização junta entidades parecidas numa superclasse; entidade fraca é a que depende de outra para ser identificada; cardinalidade mínima diz se a participação é obrigatória, sem transformar relacionamento em entidade."
+ },
+ {
+  "id": "B021",
+  "capitulo": "03-modelo-relacional-e-chaves",
+  "enunciado": "Na base da Procergs, a relação VEICULO tem os atributos placa, renavam, modelo, ano e municipio, e hoje guarda 8 tuplas. O grau e a cardinalidade dessa relação são, respectivamente,",
+  "alternativas": [
+   "8 e 5",
+   "5 e 5",
+   "40 e 8",
+   "8 e 8",
+   "5 e 8"
+  ],
+  "correta": 4,
+  "comentario": "Certa: grau é o número de atributos (colunas), que são 5; cardinalidade é o número de tuplas (linhas), que são 8. As outras: \"8 e 5\" inverte os dois conceitos; \"5 e 5\" e \"8 e 8\" repetem um mesmo número para conceitos diferentes; 40 é o número de células (5 × 8), que não é grau nem cardinalidade."
+ },
+ {
+  "id": "B022",
+  "capitulo": "03-modelo-relacional-e-chaves",
+  "enunciado": "A relação ELEITOR(titulo, cpf, nome, zona) do TRE-SC tem as seguintes regras: não existem dois eleitores com o mesmo título, nem dois com o mesmo CPF; nome e zona podem se repetir. Sobre as chaves dessa relação, é correto afirmar que",
+  "alternativas": [
+   "{titulo, nome} é chave candidata, porque nunca se repete entre dois eleitores",
+   "{titulo} e {cpf} são chaves candidatas, e {titulo, nome} é superchave",
+   "{nome, zona} é superchave, porque juntos identificam o eleitor na seção",
+   "só pode existir uma chave candidata, que é obrigatoriamente a chave primária",
+   "{cpf} é chave estrangeira, porque o CPF vem da Receita Federal"
+  ],
+  "correta": 1,
+  "comentario": "Certa: título e CPF, cada um sozinho, não se repetem e são mínimos, então são chaves candidatas; {titulo, nome} também não se repete, por isso é superchave, mas não é mínima. As outras: {titulo, nome} não é candidata, pois tirando nome continua identificando; nome e zona podem se repetir juntos, então não formam superchave; uma relação pode ter várias candidatas, e uma delas é escolhida como primária; chave estrangeira é a que referencia outra tabela do banco, e não a origem do dado."
+ },
+ {
+  "id": "B023",
+  "capitulo": "03-modelo-relacional-e-chaves",
+  "enunciado": "No banco da Secretaria da Fazenda de SC, a tabela CONTRIBUINTE tem a chave primária inscricao. Um analista tentou gravar um contribuinte sem informar a inscrição, deixando-a nula, e o SGBD recusou. A regra que impediu a gravação é a integridade",
+  "alternativas": [
+   "referencial, que exige que a chave estrangeira aponte para linha existente",
+   "de domínio, que exige que o valor do CPF tenha 11 dígitos",
+   "semântica, que exige que o nome do contribuinte seja único",
+   "de vazio, que impede qualquer coluna com valor nulo",
+   "de entidade, que proíbe valor nulo na chave primária"
+  ],
+  "correta": 4,
+  "comentario": "Certa: integridade de entidade diz que a chave primária não pode ser nula (e não se repete), porque é ela que identifica a tupla. As outras: integridade referencial fala de chave estrangeira, e o caso é de chave primária; integridade de domínio fala do valor estar no conjunto permitido, e não da chave nula; não há regra de que o nome seja único; não existe regra que proíba nulo em toda coluna, e colunas comuns e chaves estrangeiras podem ser nulas."
+ },
+ {
+  "id": "B024",
+  "capitulo": "03-modelo-relacional-e-chaves",
+  "enunciado": "Considere as tabelas a seguir, criadas no banco de uma prefeitura, e os comandos executados depois, um a um, em modo de confirmação automática (cada comando é sua própria transação). Comandos que violam restrições são recusados e não alteram nada.\nCREATE TABLE secretaria (cod_sec INTEGER PRIMARY KEY, sigla VARCHAR(10));\nCREATE TABLE servidor (matricula INTEGER PRIMARY KEY, nome VARCHAR(40) NOT NULL, cod_sec INTEGER REFERENCES secretaria (cod_sec));\nINSERT INTO secretaria VALUES (1, 'SMED');\nINSERT INTO secretaria VALUES (2, 'SMS');\nINSERT INTO servidor VALUES (101, 'Ana', 1);\nINSERT INTO servidor VALUES (102, 'Bruno', 3);\nINSERT INTO servidor VALUES (103, 'Carla', NULL);\nINSERT INTO servidor VALUES (101, 'Davi', 2);\nINSERT INTO servidor VALUES (104, 'Eva', 2);\nO resultado de SELECT COUNT(*) FROM servidor; é",
+  "alternativas": [
+   "2",
+   "5",
+   "4",
+   "3",
+   "1"
+  ],
+  "correta": 3,
+  "comentario": "Certa: Ana entra; Bruno é recusado porque a secretaria 3 não existe (integridade referencial); Carla entra, porque a chave estrangeira pode ser nula; Davi é recusado porque a matrícula 101 já existe (chave primária repetida); Eva entra. Ficam 3 linhas. As outras: 5 contaria todos os comandos, inclusive os recusados; 4 aceitaria um dos dois recusados; 2 recusaria também Carla, mas FK nula é aceita quando a coluna não tem NOT NULL; 1 recusaria Carla e Eva sem motivo."
+ },
+ {
+  "id": "B025",
+  "capitulo": "03-modelo-relacional-e-chaves",
+  "enunciado": "No modelo ER do sistema de capacitação da Escola de Governo do RS, SERVIDOR e CURSO têm um relacionamento N:M (um servidor faz vários cursos; um curso tem vários servidores). No mapeamento para o modelo relacional, esse relacionamento vira",
+  "alternativas": [
+   "uma tabela associativa com as chaves estrangeiras matricula e cod_curso, que juntas formam a chave primária",
+   "uma chave estrangeira matricula na tabela CURSO, que guarda o primeiro inscrito",
+   "uma chave estrangeira cod_curso na tabela SERVIDOR, que guarda o último curso feito",
+   "uma coluna multivalorada cursos na tabela SERVIDOR, com a lista dos cursos separados por vírgula",
+   "uma fusão de SERVIDOR e CURSO numa só tabela, com uma linha para cada servidor"
+  ],
+  "correta": 0,
+  "comentario": "Certa: N:M sempre gera uma tabela nova (associativa), com as chaves das duas entidades como chaves estrangeiras; juntas elas formam a chave primária composta. As outras: uma FK em SERVIDOR só guardaria um curso por servidor; uma FK em CURSO só guardaria um servidor por curso; lista separada por vírgula fere a regra dos valores atômicos; fundir as tabelas só se discute em 1:1 e, aqui, repetiria os dados dos cursos em cada servidor."
+ },
+ {
+  "id": "B026",
+  "capitulo": "03-modelo-relacional-e-chaves",
+  "enunciado": "No modelo ER da Polícia Civil, uma DELEGACIA tem vários INQUÉRITOS, e cada inquérito pertence a exatamente uma delegacia (relacionamento 1:N). No mapeamento para tabelas, a regra correta é",
+  "alternativas": [
+   "criar a FK cod_inquerito na tabela DELEGACIA, apontando para INQUERITO",
+   "criar uma tabela associativa DELEGACIA_INQUERITO, obrigatória em todo relacionamento",
+   "criar a FK cod_delegacia na tabela INQUERITO, que é o lado N",
+   "criar a FK cod_delegacia em INQUERITO e também a FK cod_inquerito em DELEGACIA",
+   "fundir DELEGACIA e INQUERITO numa só tabela, com a delegacia repetida em cada linha"
+  ],
+  "correta": 2,
+  "comentario": "Certa: no 1:N, a chave primária do lado 1 (DELEGACIA) vai como chave estrangeira para a tabela do lado N (INQUERITO); cada inquérito guarda a sua única delegacia. As outras: a FK no lado 1 exigiria guardar vários inquéritos numa coluna só; tabela associativa é a regra do N:M, e não é obrigatória no 1:N; fundir as tabelas repetiria os dados da delegacia; FKs nos dois lados criam redundância e não são necessárias."
+ },
+ {
+  "id": "B027",
+  "capitulo": "03-modelo-relacional-e-chaves",
+  "enunciado": "A entidade PACIENTE, do sistema do Grupo Hospitalar Conceição, tem a chave prontuario e o atributo multivalorado telefone (um paciente pode ter vários telefones). No mapeamento para o modelo relacional, o atributo telefone deve",
+  "alternativas": [
+   "virar uma coluna telefone na tabela PACIENTE, com todos os números separados por ponto e vírgula",
+   "virar uma nova tabela, com prontuario como chave estrangeira e a chave primária formada por prontuario e numero",
+   "ser descartado, porque o modelo relacional não aceita atributos multivalorados de forma alguma",
+   "virar a chave primária de PACIENTE, no lugar do prontuario",
+   "virar várias colunas fixas, telefone1, telefone2 e telefone3, na tabela PACIENTE"
+  ],
+  "correta": 1,
+  "comentario": "Certa: atributo multivalorado vira uma nova tabela, que recebe a chave da entidade (prontuario) como FK; a chave primária é prontuario mais o número. As outras: vários números numa célula ferem a regra dos valores atômicos; o dado não é descartado, ele só muda de lugar; telefone se repete e pode faltar, então não serve de chave primária; colunas fixas limitam a quantidade de telefones e deixam várias células nulas."
+ },
+ {
+  "id": "B028",
+  "capitulo": "03-modelo-relacional-e-chaves",
+  "enunciado": "Na tabela CONTRATO do Badesul, o analista criou a coluna id_contrato, um número sequencial gerado pelo SGBD, sem nenhum significado para o negócio, e a usou como chave primária, em vez de usar o número do contrato impresso no papel. A coluna id_contrato é uma chave",
+  "alternativas": [
+   "estrangeira, porque foi gerada pelo SGBD e não pelo usuário",
+   "alternativa, porque não é a chave natural do contrato",
+   "substituta (surrogate), porque não vem dos dados do negócio",
+   "natural, porque identifica cada contrato de forma única",
+   "parcial, porque só identifica o contrato dentro da agência"
+  ],
+  "correta": 2,
+  "comentario": "Certa: chave substituta (surrogate) é um identificador criado só para isso, sem significado no negócio, como um número sequencial. As outras: chave estrangeira é a que referencia outra tabela, e a origem do valor não muda isso; alternativa é uma candidata que não foi escolhida como primária, e id_contrato foi escolhida; chave natural é a que vem dos dados, como o número do contrato; chave parcial é conceito de entidade fraca no modelo ER."
+ },
+ {
+  "id": "B029",
+  "capitulo": "03-modelo-relacional-e-chaves",
+  "enunciado": "Sobre as propriedades de uma relação no modelo relacional, assinale a afirmativa correta.",
+  "alternativas": [
+   "O valor NULL equivale a zero nas colunas numéricas e a texto vazio nas colunas de texto.",
+   "Duas tuplas podem ser idênticas, desde que estejam em posições diferentes da tabela.",
+   "Cada célula pode guardar uma lista de valores, desde que separados por vírgula.",
+   "A ordem das tuplas não importa: trocar as linhas de posição não muda a relação.",
+   "A chave estrangeira não pode se repetir, porque cada valor só pode aparecer uma vez."
+  ],
+  "correta": 3,
+  "comentario": "Certa: relação é um conjunto de tuplas, e conjunto não tem ordem; mudar a posição das linhas não muda a relação. As outras: conjunto não tem elementos repetidos, então não há tuplas idênticas; os valores devem ser atômicos, um por célula; NULL é ausência de valor, e não zero nem texto vazio; a chave estrangeira pode se repetir, como vários servidores na mesma secretaria."
+ },
+ {
+  "id": "B030",
+  "capitulo": "03-modelo-relacional-e-chaves",
+  "enunciado": "Considere as tabelas abaixo e os comandos executados em seguida, sem erro (SQL padrão).\nCREATE TABLE setor (cod_setor INTEGER PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE servidor (matricula INTEGER PRIMARY KEY, cod_setor INTEGER REFERENCES setor (cod_setor) ON DELETE SET NULL);\nINSERT INTO setor VALUES (1, 'Protocolo'), (2, 'Compras');\nINSERT INTO servidor VALUES (10, 1), (20, 2), (30, 2), (40, NULL);\nDELETE FROM setor WHERE cod_setor = 2;\nO resultado de SELECT COUNT(*) FROM servidor WHERE cod_setor IS NULL; é",
+  "alternativas": [
+   "3",
+   "2",
+   "1",
+   "4",
+   "0"
+  ],
+  "correta": 0,
+  "comentario": "Certa: ON DELETE SET NULL deixa nula a FK das linhas que apontavam para o setor apagado; os servidores 20 e 30 ficam com cod_setor nulo e se somam ao 40, que já era nulo: 3 linhas. As outras: 1 contaria só o 40, como se a exclusão não afetasse ninguém; 2 esquece o 40, que já era nulo; 4 incluiria o servidor 10, que continua no setor 1; 0 seria o caso de CASCADE apagando 20 e 30 e não contando o 40, que segue nulo."
+ },
+ {
+  "id": "B031",
+  "capitulo": "04-algebra-relacional",
+  "enunciado": "Um analista da Procergs precisa obter, da relação CONTRATO, apenas as tuplas cujo valor seja maior que R$ 100 mil, mantendo todos os atributos. Na álgebra relacional, a operação adequada é a",
+  "alternativas": [
+   "projeção (π), que corresponde à lista de colunas da cláusula SELECT",
+   "renomeação (ρ), que corresponde ao apelido AS do SQL",
+   "junção natural (⋈), que corresponde ao NATURAL JOIN do SQL",
+   "divisão (÷), que corresponde ao operador IN do SQL",
+   "seleção (σ), que corresponde à cláusula WHERE do SQL"
+  ],
+  "correta": 4,
+  "comentario": "Certa: a seleção σ filtra linhas (tuplas) por uma condição e mantém todos os atributos; no SQL, isso é o WHERE. As outras: a projeção escolhe colunas, não linhas; a renomeação só troca nomes de relação ou atributo; a divisão responde perguntas do tipo \"para todos\" e não equivale ao IN; a junção natural combina duas relações, e aqui há uma relação só."
+ },
+ {
+  "id": "B032",
+  "capitulo": "04-algebra-relacional",
+  "enunciado": "No TRE-RS, a relação R tem 4 atributos e 6 tuplas, e a relação S tem 3 atributos e 5 tuplas. O produto cartesiano R × S tem",
+  "alternativas": [
+   "7 atributos e 30 tuplas",
+   "12 atributos e 30 tuplas",
+   "7 atributos e 11 tuplas",
+   "12 atributos e 11 tuplas",
+   "4 atributos e 30 tuplas, pois os nomes iguais se fundem"
+  ],
+  "correta": 0,
+  "comentario": "Certa: no produto cartesiano, os graus se somam (4 + 3 = 7 atributos) e as cardinalidades se multiplicam (6 × 5 = 30 tuplas). As outras: 12 atributos multiplica os graus, o que está errado; 11 tuplas soma as cardinalidades, o que também está errado; a combinação 12 e 11 inverte as duas regras; o produto não funde atributos de mesmo nome, isso é a junção natural."
+ },
+ {
+  "id": "B033",
+  "capitulo": "04-algebra-relacional",
+  "enunciado": "A relação SERVIDOR(mat, nome, lotacao) da Prefeitura de Pelotas tem 6 tuplas, com estas lotações: Pelotas, Rio Grande, Pelotas, Bagé, Pelotas e Rio Grande. Sobre π lotacao (SERVIDOR), é correto afirmar que tem",
+  "alternativas": [
+   "6 tuplas e equivale a SELECT lotacao FROM servidor",
+   "6 tuplas e equivale a SELECT DISTINCT lotacao FROM servidor",
+   "3 tuplas e equivale a SELECT DISTINCT lotacao FROM servidor",
+   "3 tuplas e equivale a SELECT lotacao FROM servidor, que já elimina repetidas",
+   "1 tupla, pois a projeção devolve só o valor mais frequente"
+  ],
+  "correta": 2,
+  "comentario": "Certa: a projeção da álgebra devolve um conjunto, então os valores repetidos aparecem uma vez: Pelotas, Rio Grande e Bagé, 3 tuplas. No SQL, isso exige DISTINCT: com DISTINCT a consulta traz 3 linhas; sem ele, traz 6. As outras: 6 tuplas é o resultado do SQL sem DISTINCT, não da projeção; 6 tuplas com DISTINCT é impossível; o SELECT sem DISTINCT não elimina repetidas; a projeção não escolhe o valor mais frequente."
+ },
+ {
+  "id": "B034",
+  "capitulo": "04-algebra-relacional",
+  "enunciado": "Para que as operações de união, interseção e diferença possam ser aplicadas a duas relações, elas precisam ser compatíveis para união. Essa compatibilidade exige que as relações",
+  "alternativas": [
+   "tenham o mesmo número de tuplas e a mesma chave primária",
+   "tenham o mesmo grau e atributos correspondentes, na mesma ordem, com domínios compatíveis",
+   "tenham exatamente os mesmos nomes de atributos, em qualquer ordem",
+   "tenham pelo menos um atributo em comum, como na junção natural",
+   "estejam ambas na terceira forma normal e sem valores nulos"
+  ],
+  "correta": 1,
+  "comentario": "Certa: compatibilidade de união é ter o mesmo número de atributos (grau) e, na mesma ordem, domínios compatíveis. As outras: o número de tuplas pode ser diferente e não se exige chave igual; os nomes dos atributos podem ser diferentes; ter um atributo em comum é condição da junção natural, não da união; forma normal e nulos não têm relação com essa regra."
+ },
+ {
+  "id": "B035",
+  "capitulo": "04-algebra-relacional",
+  "enunciado": "No TRE-RS, A é a relação dos mesários treinados em 2024 {Ana, Beto, Caio, Duda} e B, a dos treinados em 2025 {Caio, Duda, Elis}, ambas com o atributo único nome. Assinale a alternativa correta.",
+  "alternativas": [
+   "A − B = {Elis} e A ∪ B tem 7 tuplas",
+   "A − B = {Caio, Duda} e A ∪ B tem 5 tuplas",
+   "A − B = {Ana, Beto} e A ∪ B tem 7 tuplas",
+   "A − B = {Ana, Beto} e A ∪ B tem 5 tuplas",
+   "A − B = B − A, pois a diferença é comutativa"
+  ],
+  "correta": 3,
+  "comentario": "Certa: A − B tem quem está em A e não está em B, ou seja, Ana e Beto; a união junta todos sem repetir Caio e Duda: Ana, Beto, Caio, Duda e Elis, 5 tuplas. Em SQL: EXCEPT e UNION. As outras: Elis é B − A, não A − B, e a união não tem 7 tuplas; Caio e Duda formam a interseção; 7 tuplas seria UNION ALL, que mantém repetidas; a diferença não é comutativa, pois B − A = {Elis}."
+ },
+ {
+  "id": "B036",
+  "capitulo": "04-algebra-relacional",
+  "enunciado": "Na Celepar, PROJETO(cod_proj, nome, cod_equipe) tem as tuplas (P1, Portal, E1), (P2, App, E2), (P3, BI, E9) e (P4, ERP, E1). EQUIPE(cod_equipe, lider) tem (E1, Lia), (E2, Rui) e (E3, Teo). A junção natural PROJETO ⋈ EQUIPE tem",
+  "alternativas": [
+   "4 tuplas e 5 atributos",
+   "3 tuplas e 4 atributos",
+   "12 tuplas e 5 atributos",
+   "3 tuplas e 5 atributos",
+   "2 tuplas e 4 atributos"
+  ],
+  "correta": 1,
+  "comentario": "Certa: a junção natural compara o atributo comum cod_equipe. Combinam P1-E1, P2-E2 e P4-E1, então são 3 tuplas; P3 (E9) e E3 ficam de fora. O cod_equipe aparece uma vez só: 3 + 2 − 1 = 4 atributos. Em SQL: NATURAL JOIN. As outras: 4 tuplas incluiria P3, que não tem par; 12 tuplas é o produto cartesiano; 5 atributos repetiria cod_equipe, como numa equijunção; 2 tuplas esquece que E1 combina com dois projetos."
+ },
+ {
+  "id": "B037",
+  "capitulo": "04-algebra-relacional",
+  "enunciado": "Considere as mesmas relações PROJETO, com os projetos P1 (E1), P2 (E2), P3 (E9) e P4 (E1), e EQUIPE, com as equipes E1 (Lia), E2 (Rui) e E3 (Teo). Sobre as junções externas entre PROJETO e EQUIPE pelo atributo cod_equipe, é correto afirmar:",
+  "alternativas": [
+   "A junção externa à esquerda (PROJETO à esquerda) retorna 3 tuplas, pois P3 é descartado.",
+   "A junção externa à direita (EQUIPE à direita) retorna 3 tuplas, pois E3 é descartada.",
+   "A junção externa completa retorna 5 tuplas.",
+   "Na junção externa à esquerda, P3 aparece com lider igual a Lia.",
+   "Na junção externa à direita, a equipe E3 aparece com nome do projeto e líder nulos."
+  ],
+  "correta": 2,
+  "comentario": "Certa: a junção externa completa traz os 3 pares que combinam, mais P3 sem equipe e mais E3 sem projeto: 5 tuplas. Em SQL: NATURAL FULL JOIN. As outras: a externa à esquerda guarda P3 com nulos e retorna 4 tuplas; a externa à direita guarda E3 e também retorna 4 tuplas; P3 fica com líder nulo, não com Lia; E3 aparece com nome do projeto nulo, mas o líder é Teo, que vem da própria EQUIPE."
+ },
+ {
+  "id": "B038",
+  "capitulo": "04-algebra-relacional",
+  "enunciado": "No Badesul, ANALISOU(analista, tipo) registra: Rita analisou Agro, Indústria e Comércio; Saulo, Agro e Comércio; Tiago, Agro, Indústria, Comércio e Serviço; Vera, só Indústria. TIPO(tipo) contém Agro, Indústria e Comércio. O resultado de ANALISOU ÷ TIPO é",
+  "alternativas": [
+   "apenas Rita, a única que analisou exatamente os tipos da relação TIPO",
+   "Rita, Saulo e Tiago, que analisaram pelo menos o tipo Agro",
+   "apenas Tiago, o único que analisou mais tipos do que a relação TIPO",
+   "Saulo e Vera, que não analisaram todos os tipos",
+   "Rita e Tiago"
+  ],
+  "correta": 4,
+  "comentario": "Certa: a divisão traz quem analisou todos os tipos de TIPO. Rita analisou os três; Tiago analisou os três e mais Serviço, e analisar um tipo a mais não o exclui. Em SQL, escreve-se com NOT EXISTS duplo. As outras: Tiago também entra, pois a divisão não exige lista exata; Saulo não analisou Indústria; Rita também entra; Saulo e Vera são justamente os que ficam de fora."
+ },
+ {
+  "id": "B039",
+  "capitulo": "04-algebra-relacional",
+  "enunciado": "Sobre a correspondência entre álgebra relacional e SQL, considere as afirmações.\nI. A seleção (σ) corresponde à cláusula WHERE.\nII. A projeção (π) corresponde à lista do SELECT com DISTINCT, pois o SELECT, por padrão, não elimina linhas repetidas.\nIII. A divisão (÷) tem, no SQL padrão, um operador próprio chamado DIVIDE.\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I e II, apenas.",
+   "I, apenas.",
+   "I e III, apenas.",
+   "II e III, apenas.",
+   "I, II e III."
+  ],
+  "correta": 0,
+  "comentario": "Certa: I e II estão corretas. A seleção filtra linhas como o WHERE, e a projeção elimina repetidas, o que no SQL exige DISTINCT. As outras: \"I, apenas\" deixa de fora a II, que está correta; as opções que incluem a III estão erradas, pois o SQL não tem operador de divisão, que se escreve com NOT EXISTS duplo ou com GROUP BY e HAVING COUNT; \"II e III, apenas\" ainda deixa de fora a I."
+ },
+ {
+  "id": "B040",
+  "capitulo": "04-algebra-relacional",
+  "enunciado": "Sobre as operações de junção da álgebra relacional, assinale a alternativa correta.",
+  "alternativas": [
+   "A equijunção elimina as colunas repetidas, e é isso que a diferencia da junção natural.",
+   "Se as relações não têm atributos de mesmo nome, a junção natural retorna uma relação vazia.",
+   "A junção theta aceita apenas o operador de igualdade na condição.",
+   "A junção theta equivale a uma seleção aplicada ao produto cartesiano.",
+   "A renomeação (ρ) altera os valores das tuplas para que a junção encontre pares."
+  ],
+  "correta": 3,
+  "comentario": "Certa: a junção theta é definida como σθ(R × S), uma seleção com a condição θ sobre o produto cartesiano. As outras: quem mostra a coluna comum uma vez só é a junção natural, e a equijunção a mostra duas vezes; sem atributo comum, a junção natural vira produto cartesiano, não relação vazia; a junção theta aceita =, <, >, ≤, ≥ e ≠, e a que só usa igualdade é a equijunção; a renomeação só muda nomes, nunca valores."
+ },
+ {
+  "id": "B041",
+  "capitulo": "05-normalizacao",
+  "enunciado": "Na Prefeitura de Pelotas, a tabela PEDIDO_MATERIAL guarda, em cada linha, o número do pedido, a data e os dados completos da unidade que pediu (código, nome e bairro). O Posto de Saúde Sul só fez o pedido 102. Ao excluir esse pedido, os dados do posto somem do banco. Esse problema é chamado de anomalia de",
+  "alternativas": [
+   "inserção, pois falta uma linha própria para guardar o novo posto",
+   "exclusão, pois apagar um fato levou junto outro fato não relacionado",
+   "atualização, pois o nome do posto aparece repetido em várias linhas",
+   "integridade referencial, pois a chave estrangeira do pedido ficou sem par",
+   "junção, pois a tabela não pode mais ser reconstruída a partir das partes"
+  ],
+  "correta": 1,
+  "comentario": "Certa: é anomalia de exclusão. Apagar o pedido (um fato) apagou também os dados do posto (outro fato), porque os dois moram na mesma linha. As outras: anomalia de inserção é não conseguir cadastrar algo sem inventar outro dado, como um posto sem pedido; anomalia de atualização é ter de alterar a mesma informação em várias linhas; não há chave estrangeira na tabela única, então não se trata de integridade referencial; \"anomalia de junção\" não é uma das três anomalias clássicas, que são inserção, atualização e exclusão."
+ },
+ {
+  "id": "B042",
+  "capitulo": "05-normalizacao",
+  "enunciado": "Um analista do TRE-RS recebeu a tabela LOCAL(cidade, uf, ddd) com as linhas (Pelotas, RS, 53), (Rio Grande, RS, 53), (Canoas, RS, 51) e (Curitiba, PR, 41). Considerando apenas essas linhas, a dependência funcional contrariada pelos dados é",
+  "alternativas": [
+   "cidade → uf",
+   "cidade → ddd",
+   "ddd → cidade",
+   "ddd → uf",
+   "cidade → (uf, ddd)"
+  ],
+  "correta": 2,
+  "comentario": "Certa: ddd → cidade exigiria que o mesmo DDD levasse sempre à mesma cidade, mas o DDD 53 aparece com Pelotas e com Rio Grande. As outras: cada cidade aparece uma vez só, então cidade → uf, cidade → ddd e cidade → (uf, ddd) não são contrariadas por essas linhas; cada DDD aparece com uma UF só (53 com RS, 51 com RS, 41 com PR), então ddd → uf também não é contrariada. Lembre: os dados podem mostrar que uma DF não vale, mas não provam sozinhos que ela vale."
+ },
+ {
+  "id": "B043",
+  "capitulo": "05-normalizacao",
+  "enunciado": "Na Celepar, a tabela CONTATO(cpf, nome, telefones) tem cpf como chave primária e guarda, no campo telefones, valores como \"41 3333-1111, 41 9999-2222\". Sobre essa tabela, é correto afirmar que ela",
+  "alternativas": [
+   "fere a 2FN, porque o campo telefones depende só de parte da chave primária",
+   "fere a 1FN, porque o campo telefones guarda mais de um valor na mesma célula",
+   "fere a 3FN, porque telefones depende de nome, que não é atributo chave",
+   "está na FNBC, porque cpf é chave e determina todos os outros atributos",
+   "está na 1FN, porque o texto com vírgulas é um único valor do tipo VARCHAR"
+  ],
+  "correta": 1,
+  "comentario": "Certa: a 1FN exige valores atômicos; uma célula com dois telefones é um atributo multivalorado. A solução é uma tabela TELEFONE(cpf, numero). As outras: a chave cpf tem uma coluna só, então não existe \"parte da chave\" e não há dependência parcial; nada indica que telefones dependa de nome; quem não está na 1FN não está em nenhuma forma normal acima dela, nem na FNBC; guardar a lista como texto não a torna atômica, pois o campo continua representando vários valores."
+ },
+ {
+  "id": "B044",
+  "capitulo": "05-normalizacao",
+  "enunciado": "Na Procergs, a tabela INSCRICAO(cod_servidor, cod_curso, nome_servidor, nota) tem chave primária (cod_servidor, cod_curso). Sabe-se que cod_servidor → nome_servidor. Sobre essa tabela, é correto afirmar que",
+  "alternativas": [
+   "está na 2FN, pois todos os atributos dependem da chave primária",
+   "fere a 1FN, pois a chave primária é composta por duas colunas",
+   "está na 2FN, mas fere a 3FN, pois nome_servidor depende de um atributo não chave",
+   "fere a 2FN, pois nome_servidor depende de só parte da chave",
+   "está na FNBC, pois cod_servidor faz parte da chave primária"
+  ],
+  "correta": 3,
+  "comentario": "Certa: nome_servidor depende só de cod_servidor, que é parte da chave composta. Isso é dependência parcial e fere a 2FN. A solução é SERVIDOR(cod_servidor, nome_servidor) e INSCRICAO(cod_servidor, cod_curso, nota). As outras: na 2FN, cada atributo não chave precisa depender da chave inteira, e nome_servidor não depende; chave composta é permitida na 1FN; cod_servidor é parte da chave, então a dependência é parcial (2FN), não transitiva (3FN); um determinante que é só parte da chave não é superchave, então a tabela não está na FNBC."
+ },
+ {
+  "id": "B045",
+  "capitulo": "05-normalizacao",
+  "enunciado": "No Badesul, a tabela FUNCIONARIO(mat, nome, cod_setor, nome_setor) tem chave primária mat, e vale cod_setor → nome_setor. Para levar essa tabela à 3FN, o correto é",
+  "alternativas": [
+   "criar SETOR(cod_setor, nome_setor) e deixar cod_setor em FUNCIONARIO como chave estrangeira",
+   "manter a tabela como está, pois chave primária simples já garante a 3FN",
+   "criar a chave composta (mat, cod_setor), pois a tabela fere a 2FN",
+   "criar SETOR(cod_setor, nome_setor) e tirar cod_setor de FUNCIONARIO, que fica só com mat e nome",
+   "dividir nome_setor em várias colunas atômicas, pois a tabela fere a 1FN"
+  ],
+  "correta": 0,
+  "comentario": "Certa: há dependência transitiva (mat → cod_setor → nome_setor), que fere a 3FN. Separa-se SETOR(cod_setor, nome_setor) e cod_setor fica em FUNCIONARIO como chave estrangeira. As outras: com chave simples não existe dependência parcial, então a tabela já está na 2FN; chave simples garante a 2FN, não a 3FN; tirar cod_setor de FUNCIONARIO perde a informação de qual setor é de cada funcionário; nome_setor já é atômico, e a 1FN não é o problema."
+ },
+ {
+  "id": "B046",
+  "capitulo": "05-normalizacao",
+  "enunciado": "No TRE-SC, a tabela TREINO(mesario, modulo, instrutor) tem chave primária (mesario, modulo). Cada instrutor dá um só módulo (instrutor → modulo), e um módulo pode ter vários instrutores. Essa tabela está",
+  "alternativas": [
+   "fora da 3FN, pois instrutor é atributo não chave que determina outro não chave",
+   "na FNBC, pois não há dependência parcial nem transitiva de atributo não chave",
+   "fora da 2FN, pois modulo depende só de instrutor, que é parte da chave primária",
+   "na 3FN, mas não na FNBC, pois instrutor determina modulo e não é chave candidata",
+   "na 4FN, pois a dependência instrutor → modulo é uma dependência multivalorada"
+  ],
+  "correta": 3,
+  "comentario": "Certa: não há dependência parcial nem transitiva de atributo não chave, então está na 3FN. Mas na FNBC todo determinante precisa ser chave candidata (superchave), e instrutor não é: por isso não está na FNBC. A solução é INSTRUTOR_MODULO(instrutor, modulo) e TREINO(mesario, instrutor). As outras: estar na 3FN não basta para a FNBC; instrutor não faz parte da chave primária (mesario, modulo); modulo é atributo de chave, e na 3FN é permitido que ele seja determinado por outro atributo; a 4FN exige estar na FNBC, e instrutor → modulo é dependência funcional comum, não multivalorada."
+ },
+ {
+  "id": "B047",
+  "capitulo": "05-normalizacao",
+  "enunciado": "Sobre as formas normais, considere as afirmações.\nI. Toda tabela na FNBC também está na 3FN.\nII. Uma tabela na 1FN cujas chaves candidatas têm, todas, uma coluna só já está na 2FN.\nIII. A 4FN elimina as dependências de junção, e a 5FN elimina as dependências multivaloradas.\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I, apenas.",
+   "II, apenas.",
+   "I e II, apenas.",
+   "I e III, apenas.",
+   "I, II e III."
+  ],
+  "correta": 2,
+  "comentario": "Certa: I e II estão corretas. A FNBC é uma 3FN mais rígida, então quem está na FNBC está na 3FN. Sem chave composta não existe \"parte da chave\", logo não há dependência parcial e a 2FN vem de graça. As outras: \"I, apenas\" e \"II, apenas\" deixam de fora uma afirmação correta; as opções que incluem a III estão erradas, pois ela troca as formas: a 4FN trata da dependência multivalorada, e a 5FN, da dependência de junção."
+ },
+ {
+  "id": "B048",
+  "capitulo": "05-normalizacao",
+  "enunciado": "Na Prefeitura de Pelotas, a tabela ITEM_PEDIDO(num_pedido, cod_produto, data, cod_unidade, nome_unidade, descricao, qtd), já na 1FN e com chave (num_pedido, cod_produto), tem 4 linhas: (101, 7, 02/03, 1, Escola Alfa, Resma, 10), (101, 9, 02/03, 1, Escola Alfa, Toner, 2), (102, 7, 05/03, 2, Posto Sul, Resma, 4) e (103, 9, 06/03, 1, Escola Alfa, Toner, 1). Ela é decomposta na 3FN em UNIDADE(cod_unidade, nome_unidade), PEDIDO(num_pedido, data, cod_unidade), PRODUTO(cod_produto, descricao) e ITEM(num_pedido, cod_produto, qtd), sem linhas repetidas. As quantidades de linhas de UNIDADE, PEDIDO, PRODUTO e ITEM são, respectivamente,",
+  "alternativas": [
+   "1, 3, 2 e 4",
+   "2, 3, 4 e 2",
+   "2, 4, 2 e 4",
+   "4, 4, 4 e 4",
+   "2, 3, 2 e 4"
+  ],
+  "correta": 4,
+  "comentario": "Certa: UNIDADE tem as unidades 1 e 2 (2 linhas); PEDIDO tem 101, 102 e 103 (3 linhas); PRODUTO tem 7 e 9 (2 linhas); ITEM mantém os 4 itens (4 linhas). Conferindo em SQL com SELECT DISTINCT, deu 2, 3, 2 e 4. As outras: 1 unidade esquece o Posto Sul; 4 pedidos repete o pedido 101, que tem dois itens; 4 linhas em todas as tabelas seria só copiar sem eliminar a redundância; 4 produtos e 2 itens troca as contagens de PRODUTO e ITEM."
+ },
+ {
+  "id": "B049",
+  "capitulo": "05-normalizacao",
+  "enunciado": "No Detran-RS, a tabela HABILIDADE(mat, idioma, curso) registra idiomas e cursos dos servidores, que são independentes entre si. A servidora de matrícula 10 fala 2 idiomas e fez 3 cursos, e a tabela precisa de 6 linhas para ela, uma para cada combinação. Ao levar a tabela para a 4FN, decompondo-a em (mat, idioma) e (mat, curso), essa servidora passa a ocupar",
+  "alternativas": [
+   "5 linhas no total: 2 na tabela de idiomas e 3 na de cursos",
+   "3 linhas, uma para cada curso, com os idiomas guardados numa lista",
+   "1 linha, pois mat passa a ser a chave primária das duas tabelas",
+   "12 linhas, pois cada uma das duas tabelas repete as 6 combinações",
+   "6 linhas, pois a decomposição na 4FN não muda a quantidade de linhas"
+  ],
+  "correta": 0,
+  "comentario": "Certa: há dependência multivalorada (mat →→ idioma e mat →→ curso). Na 4FN, cada fato fica na sua tabela: 2 linhas de idiomas e 3 de cursos, 5 no total. A junção das duas partes devolve as 6 combinações, então a decomposição é sem perda. Conferido em SQL. As outras: a 4FN existe justamente para tirar essa repetição, e as linhas caem de 6 para 5; guardar idiomas numa lista feriria a 1FN; mat sozinho não é chave, pois a servidora tem mais de um idioma e mais de um curso; cada tabela guarda só a sua parte, sem repetir as combinações."
+ },
+ {
+  "id": "B050",
+  "capitulo": "05-normalizacao",
+  "enunciado": "A equipe de relatórios da Procergs decidiu copiar o nome do município para a tabela de atendimentos, que já tinha o código do município, para que os relatórios não precisem de uma junção. Essa decisão é um caso de",
+  "alternativas": [
+   "normalização para a 3FN, pois elimina uma dependência transitiva entre atributos",
+   "erro de projeto, pois tabela desnormalizada nunca pode existir num banco em produção",
+   "eliminação de anomalias, pois os dados repetidos ficam mais fáceis de manter atualizados",
+   "decomposição sem perda, pois a junção das tabelas continua devolvendo a tabela original",
+   "desnormalização, que aumenta a redundância de propósito e obriga a atualizar o nome em mais de um lugar"
+  ],
+  "correta": 4,
+  "comentario": "Certa: desnormalizar é repetir dados de propósito para ler mais rápido. O custo é a redundância: se o município mudar de nome, é preciso atualizar mais de um lugar. As outras: a cópia cria uma dependência transitiva (código do município → nome), em vez de eliminar; a desnormalização é uma decisão consciente, feita depois de normalizar, e não um erro por si só; não houve decomposição, e sim o contrário; dados repetidos aumentam o risco de anomalia de atualização, não o diminuem."
+ },
+ {
+  "id": "B051",
+  "capitulo": "06-sql-ddl-e-dcl",
+  "enunciado": "Segundo a classificação usual dos subconjuntos da SQL, os comandos GRANT e REVOKE pertencem à",
+  "alternativas": [
+   "DCL, pois controlam o acesso aos dados",
+   "DML, pois modificam as linhas das tabelas de privilégios",
+   "TCL, pois só valem depois de confirmados com COMMIT",
+   "DQL, pois consultam as permissões de cada usuário",
+   "DDL, pois alteram a estrutura das tabelas do banco"
+  ],
+  "correta": 0,
+  "comentario": "Certa: na classificação usual, GRANT e REVOKE formam a DCL (linguagem de controle de dados), que dá e tira permissões. As outras: a DDL cria e altera estruturas (CREATE, ALTER, DROP); a DML manipula linhas (INSERT, UPDATE, DELETE); a TCL controla transações (COMMIT, ROLLBACK); a DQL é a consulta (SELECT). Atenção: a documentação do Oracle põe GRANT e REVOKE na DDL; se a questão citar um SGBD, vale a regra dele."
+ },
+ {
+  "id": "B052",
+  "capitulo": "06-sql-ddl-e-dcl",
+  "enunciado": "Na Prefeitura de Canoas, a coluna uf foi criada como CHAR(10) e a coluna sigla, como VARCHAR(10). Nas duas foi gravado o texto \"RS\". Segundo a documentação do PostgreSQL, é correto afirmar que",
+  "alternativas": [
+   "as duas colunas guardam só 2 posições, pois CHAR e VARCHAR são sinônimos",
+   "a coluna CHAR(10) guarda \"RS\" e mais 8 caracteres nulos, e a VARCHAR(10) guarda os 2 caracteres e 8 espaços",
+   "a coluna VARCHAR(10) completa o valor com espaços até 10 posições, e a CHAR(10) guarda só os 2 caracteres",
+   "as duas colunas recusam o valor, pois o texto é menor que o tamanho que foi declarado",
+   "a coluna CHAR(10) completa o valor com espaços até 10 posições, e a VARCHAR(10) guarda só os 2 caracteres"
+  ],
+  "correta": 4,
+  "comentario": "Certa: CHAR(n) tem tamanho fixo e completa com espaços; VARCHAR(n) guarda só o texto, até n caracteres. As outras: CHAR e VARCHAR não são sinônimos; o enchimento com espaços é do CHAR, não do VARCHAR; texto menor que n é aceito, e o erro acontece só com texto maior que n; o enchimento é feito com espaços, não com nulos, e o VARCHAR não completa nada."
+ },
+ {
+  "id": "B053",
+  "capitulo": "06-sql-ddl-e-dcl",
+  "enunciado": "No Badesul, a coluna valor_parcela foi declarada como NUMERIC(6,2). O maior valor positivo que essa coluna aceita é",
+  "alternativas": [
+   "999999,99",
+   "999999",
+   "9999,99",
+   "99,9999",
+   "99999,99"
+  ],
+  "correta": 2,
+  "comentario": "Certa: em NUMERIC(p,s), p é o total de dígitos e s é a quantidade depois da vírgula. Com 6 dígitos e 2 decimais, sobram 4 para a parte inteira: 9999,99. As outras: 999999,99 tem 8 dígitos; 999999 tem 6 dígitos inteiros e não deixa espaço para os 2 decimais; 99,9999 tem 4 casas decimais, mas a escala é 2; 99999,99 tem 7 dígitos, um a mais que a precisão."
+ },
+ {
+  "id": "B054",
+  "capitulo": "06-sql-ddl-e-dcl",
+  "enunciado": "No PostgreSQL, a tabela BOLSA foi criada com o comando\nCREATE TABLE bolsa (id INTEGER PRIMARY KEY, valor NUMERIC(10,2) CHECK (valor > 0));\nEm seguida, foram executados, um de cada vez e fora de transação explícita:\nINSERT INTO bolsa VALUES (1, 1500);\nINSERT INTO bolsa VALUES (2, NULL);\nINSERT INTO bolsa VALUES (3, 0);\nINSERT INTO bolsa VALUES (1, 800);\nAo final, a tabela BOLSA tem",
+  "alternativas": [
+   "2 linhas, pois o valor nulo passa no CHECK e os dois últimos comandos falham",
+   "1 linha, pois o CHECK recusa tanto o valor nulo quanto o valor zero",
+   "3 linhas, pois o CHECK só é conferido quando a transação termina",
+   "nenhuma linha, pois o erro no terceiro comando desfaz os comandos anteriores",
+   "2 linhas: a de id 2 e a de id 1 com valor 800, que substituiu a primeira"
+  ],
+  "correta": 0,
+  "comentario": "Certa: (1, 1500) entra; (2, NULL) entra, pois o CHECK com resultado nulo é aceito; (3, 0) falha no CHECK, pois 0 > 0 é falso; (1, 800) falha na chave primária, pois o id 1 já existe. Ficam 2 linhas. As outras: o CHECK não barra o nulo, e para isso seria preciso NOT NULL; o CHECK é conferido a cada comando; fora de transação explícita, cada INSERT vale sozinho, e um erro não desfaz os anteriores; INSERT não substitui linha com chave repetida, ele dá erro."
+ },
+ {
+  "id": "B055",
+  "capitulo": "06-sql-ddl-e-dcl",
+  "enunciado": "No PostgreSQL, a tabela SERVIDOR tem a coluna sigla_sec com FOREIGN KEY para SECRETARIA(sigla), declarada sem cláusula ON DELETE. A secretaria SMED tem 3 servidores. O comando DELETE FROM secretaria WHERE sigla = 'SMED'; resulta em",
+  "alternativas": [
+   "exclusão da SMED e dos 3 servidores, pois a ação padrão da chave estrangeira é CASCADE",
+   "exclusão da SMED, e a coluna sigla_sec dos 3 servidores passa a ser nula (SET NULL)",
+   "exclusão só da SMED, deixando os 3 servidores apontando para uma sigla que não existe",
+   "erro, pois a ação padrão é NO ACTION e ainda existem servidores que referenciam a SMED",
+   "erro, pois o DELETE numa tabela com chave primária exige sempre a cláusula CASCADE"
+  ],
+  "correta": 3,
+  "comentario": "Certa: sem ON DELETE, a ação padrão é NO ACTION: se ainda há linhas que referenciam a SMED, o PostgreSQL dá erro e nada é apagado. As outras: CASCADE e SET NULL só valem se forem declarados na chave estrangeira; deixar servidores apontando para sigla inexistente é exatamente o que a integridade referencial impede; o DELETE não tem cláusula CASCADE, e uma secretaria sem servidores seria apagada normalmente."
+ },
+ {
+  "id": "B056",
+  "capitulo": "06-sql-ddl-e-dcl",
+  "enunciado": "Sobre os comandos DROP TABLE, TRUNCATE TABLE e DELETE, assinale a alternativa correta.",
+  "alternativas": [
+   "DROP TABLE apaga todas as linhas, mas mantém a estrutura da tabela para uso futuro.",
+   "Dos três, só o DELETE aceita WHERE; TRUNCATE e DELETE mantêm a estrutura da tabela.",
+   "DELETE sem WHERE apaga a tabela e a sua definição, da mesma forma que o DROP TABLE.",
+   "No PostgreSQL, TRUNCATE dispara os gatilhos ON DELETE de cada linha apagada.",
+   "TRUNCATE TABLE aceita a cláusula WHERE para apagar só parte das linhas da tabela."
+  ],
+  "correta": 1,
+  "comentario": "Certa: só o DELETE aceita WHERE; TRUNCATE e DELETE apagam linhas e a tabela continua existindo. As outras: DROP TABLE apaga a tabela inteira, com a definição; TRUNCATE não aceita WHERE; DELETE sem WHERE apaga todas as linhas, mas a tabela continua lá, vazia; a documentação do PostgreSQL diz que TRUNCATE não dispara gatilhos ON DELETE."
+ },
+ {
+  "id": "B057",
+  "capitulo": "06-sql-ddl-e-dcl",
+  "enunciado": "No PostgreSQL 16, a tabela LOG_ACESSO tem 5 linhas. Executa-se:\nBEGIN;\nTRUNCATE TABLE log_acesso;\nROLLBACK;\nSELECT COUNT(*) FROM log_acesso;\nO resultado do SELECT é",
+  "alternativas": [
+   "um erro, pois o TRUNCATE não pode ser usado depois de BEGIN",
+   "0, pois o TRUNCATE é DDL e faz COMMIT implícito no PostgreSQL",
+   "0, pois o ROLLBACK não desfaz comandos que não aceitam WHERE",
+   "5, pois no PostgreSQL o TRUNCATE é desfeito pelo ROLLBACK",
+   "um erro, pois a tabela deixou de existir depois do TRUNCATE"
+  ],
+  "correta": 3,
+  "comentario": "Certa: no PostgreSQL, o TRUNCATE é seguro dentro de transação: se ela não for confirmada, as linhas voltam. O COUNT dá 5. As outras: o COMMIT implícito do TRUNCATE acontece no MySQL e no Oracle, não no PostgreSQL; o ROLLBACK não depende de o comando aceitar WHERE; o TRUNCATE pode ser usado dentro de BEGIN; o TRUNCATE esvazia a tabela, mas ela continua existindo."
+ },
+ {
+  "id": "B058",
+  "capitulo": "06-sql-ddl-e-dcl",
+  "enunciado": "No PostgreSQL, o DBA executou GRANT SELECT ON contrato TO ana WITH GRANT OPTION; e, depois, Ana executou GRANT SELECT ON contrato TO bia; Considere as afirmações.\nI. Bia pode consultar a tabela contrato.\nII. Bia pode repassar o SELECT a outro usuário, pois recebeu o privilégio de quem tinha GRANT OPTION.\nIII. Se o DBA executar REVOKE GRANT OPTION FOR SELECT ON contrato FROM ana CASCADE; Ana continua podendo consultar a tabela contrato.\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I, apenas.",
+   "II, apenas.",
+   "I, II e III.",
+   "II e III, apenas.",
+   "I e III, apenas."
+  ],
+  "correta": 4,
+  "comentario": "Certa: I e III estão corretas. Bia recebeu SELECT de Ana, que podia repassar. REVOKE GRANT OPTION FOR tira de Ana só o direito de repassar; o SELECT dela fica (o CASCADE leva junto o que Ana tinha repassado). As outras: \"I, apenas\" deixa de fora a III, que está correta; as opções que incluem a II estão erradas, pois Bia recebeu o privilégio sem WITH GRANT OPTION e por isso não pode repassá-lo; \"II e III, apenas\" ainda deixa de fora a I."
+ },
+ {
+  "id": "B059",
+  "capitulo": "06-sql-ddl-e-dcl",
+  "enunciado": "Sobre restrições e privilégios no PostgreSQL, assinale a alternativa correta.",
+  "alternativas": [
+   "Uma tabela pode ter várias chaves primárias, desde que cada uma tenha uma coluna só.",
+   "Uma tabela tem no máximo uma chave primária, mas pode ter várias restrições UNIQUE.",
+   "GRANT ... TO PUBLIC alcança só os usuários que já existem no momento do comando.",
+   "É possível dar WITH GRANT OPTION a PUBLIC, desde que o privilégio seja só SELECT.",
+   "Um papel (role) não pode receber privilégios; só os usuários individuais podem."
+  ],
+  "correta": 1,
+  "comentario": "Certa: a documentação diz que uma tabela pode ter no máximo uma chave primária (que pode ter várias colunas), e ela pode ter várias restrições UNIQUE. As outras: duas chaves primárias na mesma tabela não são aceitas; PUBLIC inclui também os papéis criados depois; a documentação diz que GRANT OPTION não pode ser dado a PUBLIC; o papel existe justamente para receber privilégios e ser dado às pessoas, como em GRANT leitura TO bia."
+ },
+ {
+  "id": "B060",
+  "capitulo": "06-sql-ddl-e-dcl",
+  "enunciado": "No PostgreSQL, a tabela SERVIDOR já tem as linhas (1, 'Ana Lima') e (2, 'Al'), nas colunas matricula e nome. O DBA executa:\nALTER TABLE servidor ADD CONSTRAINT ck_nome CHECK (char_length(nome) >= 3);\nO resultado é",
+  "alternativas": [
+   "a restrição é criada, e a linha de nome 'Al' é apagada automaticamente pelo banco",
+   "a restrição é criada, mas só vale para as linhas inseridas depois do comando",
+   "erro, pois o comando confere as linhas existentes e a de nome 'Al' viola a regra",
+   "a restrição é criada, e o nome 'Al' é completado com um espaço para ter 3 caracteres",
+   "erro, pois uma restrição CHECK só pode ser declarada no CREATE TABLE, nunca no ALTER"
+  ],
+  "correta": 2,
+  "comentario": "Certa: ADD CONSTRAINT confere as linhas que já existem; como 'Al' tem 2 caracteres, o comando falha e a restrição não é criada. As outras: o banco nunca apaga linhas para criar uma restrição; a conferência das linhas antigas só é pulada se o comando usar NOT VALID, o que não é o caso; o banco não altera os dados para encaixá-los na regra; CHECK pode ser acrescentado com ALTER TABLE ... ADD CONSTRAINT."
+ },
+ {
+  "id": "B061",
+  "capitulo": "07-sql-consultas-e-agregacao",
+  "enunciado": "Na Prefeitura de Pelotas, a tabela BOLSISTA tem a coluna valor com estes 5 registros: 400, NULL, 600, NULL e 500. Qual é o resultado de SELECT COUNT(*), COUNT(valor), AVG(valor) FROM bolsista; no PostgreSQL?",
+  "alternativas": [
+   "5, 5 e 300",
+   "5, 3 e 500",
+   "3, 3 e 500",
+   "5, 3 e 300",
+   "5, 5 e 500"
+  ],
+  "correta": 1,
+  "comentario": "Certa: COUNT(*) conta as 5 linhas, COUNT(valor) conta só os 3 valores não nulos, e AVG ignora NULL, dividindo 1500 por 3, o que dá 500. As outras: \"5, 5 e 300\" trata NULL como zero nas duas funções; \"3, 3 e 500\" erra ao dizer que COUNT(*) pula linhas com NULL; \"5, 3 e 300\" divide a soma por 5, como se NULL fosse zero na média; \"5, 5 e 500\" erra ao dizer que COUNT(valor) conta NULL."
+ },
+ {
+  "id": "B062",
+  "capitulo": "07-sql-consultas-e-agregacao",
+  "enunciado": "Um analista do TRE-RS escreveu SELECT * FROM contato WHERE email = NULL; para listar os contatos sem e-mail. Há dois contatos sem e-mail, mas a consulta devolveu zero linhas. Qual é a explicação correta?",
+  "alternativas": [
+   "O SGBD converteu NULL em zero, e nenhum e-mail é igual a zero, por isso não houve resultado.",
+   "O operador = não funciona com colunas de texto; o certo é usar LIKE NULL para achar os valores ausentes.",
+   "A consulta deveria funcionar; o resultado vazio indica que os contatos têm e-mail igual a uma string vazia.",
+   "O padrão SQL proíbe a palavra NULL no WHERE, e o SGBD ignorou a condição inteira por isso.",
+   "A comparação com NULL resulta em desconhecido (NULL), e o WHERE só aceita linhas cuja condição é verdadeira; o certo é usar IS NULL."
+  ],
+  "correta": 4,
+  "comentario": "Certa: comparar qualquer valor com NULL usando = dá NULL (desconhecido), não TRUE, e o WHERE descarta essas linhas; o teste correto é IS NULL. As outras: o = funciona com texto, e LIKE NULL também resultaria em desconhecido; a string vazia é um valor e não explica o caso, pois os contatos têm NULL; a palavra NULL é permitida no WHERE, tanto que IS NULL existe; o SGBD não converte NULL em zero numa comparação."
+ },
+ {
+  "id": "B063",
+  "capitulo": "07-sql-consultas-e-agregacao",
+  "enunciado": "Na Procergs, a tabela PROCESSO tem as linhas (num, tipo, dias): (1, obra, 10), (2, obra, 40), (3, licenca, 50), (4, licenca, 20), (5, multa, 60), (6, multa, 5). Quantas linhas devolve SELECT * FROM processo WHERE tipo = 'obra' OR tipo = 'licenca' AND dias > 30; ?",
+  "alternativas": [
+   "2 linhas, porque a condição vale como (obra OU licenca) E dias acima de 30",
+   "4 linhas, porque a condição pega todos os processos de obra e de licença",
+   "1 linha, porque só o processo de licença com 50 dias atende às três comparações",
+   "3 linhas, porque o AND é avaliado antes do OR",
+   "6 linhas, porque o OR faz a condição valer para toda a tabela"
+  ],
+  "correta": 3,
+  "comentario": "Certa: AND tem precedência sobre OR, então a condição é tipo = 'obra' OR (tipo = 'licenca' AND dias > 30); entram os processos 1 e 2 (obra, qualquer prazo) e o 3 (licença com 50 dias), total de 3 linhas. As outras: 2 linhas seria o resultado com parênteses em volta do OR; 4 linhas ignora o filtro de dias; 1 linha exige as comparações juntas, o que não ocorre com OR; 6 linhas ignora que multa não atende a nenhuma parte da condição."
+ },
+ {
+  "id": "B064",
+  "capitulo": "07-sql-consultas-e-agregacao",
+  "enunciado": "Na Prefeitura de Canoas, a tabela FISCAL tem (nome, idade): (Marta, 30), (Paulo, 45), (Laura, 29), (Davi, 45), (Saulo, 46), (Mauro, 35). Quantas linhas devolve SELECT nome FROM fiscal WHERE idade BETWEEN 30 AND 45 AND nome LIKE '_a%'; ?",
+  "alternativas": [
+   "4 linhas: Marta, Paulo, Davi e Mauro",
+   "2 linhas, porque BETWEEN exclui as idades 30 e 45, que são as pontas da faixa",
+   "6 linhas, porque todos os nomes têm a letra a na segunda posição",
+   "0 linha, porque o caractere _ no LIKE exige um sublinhado no texto",
+   "3 linhas, porque Davi não tem a letra a na segunda posição do nome"
+  ],
+  "correta": 0,
+  "comentario": "Certa: BETWEEN inclui as pontas, então valem as idades de 30 a 45 (Marta, Paulo, Davi e Mauro); e '_a%' quer qualquer primeira letra, depois a, depois qualquer coisa, o que todos esses nomes cumprem. As outras: BETWEEN não exclui as pontas; Laura (29) e Saulo (46) ficam fora pela idade, embora tenham a na segunda letra; o _ é curinga de um caractere, não um sublinhado literal; Davi tem a na segunda posição."
+ },
+ {
+  "id": "B065",
+  "capitulo": "07-sql-consultas-e-agregacao",
+  "enunciado": "Sobre as cláusulas WHERE e HAVING do SQL, considere as afirmações. I. WHERE filtra linhas antes de o GROUP BY formar os grupos. II. HAVING pode usar funções de agregação, como COUNT(*) > 2. III. Uma condição como SUM(valor) > 1000 pode ser escrita tanto no WHERE quanto no HAVING, com o mesmo efeito. Está correto o que se afirma em",
+  "alternativas": [
+   "I, II e III",
+   "II e III, apenas",
+   "I e III, apenas",
+   "I, apenas",
+   "I e II, apenas"
+  ],
+  "correta": 4,
+  "comentario": "Certa: I e II estão certas, pois WHERE filtra linhas antes do agrupamento e HAVING filtra grupos usando agregações. A III está errada, pois agregação não é permitida no WHERE; o PostgreSQL responde \"aggregate functions are not allowed in WHERE\". As outras: \"I, II e III\" aceita a III; \"II e III, apenas\" aceita a III e recusa a I; \"I e III, apenas\" aceita a III e recusa a II; \"I, apenas\" recusa a II, que está certa."
+ },
+ {
+  "id": "B066",
+  "capitulo": "07-sql-consultas-e-agregacao",
+  "enunciado": "Na Celepar, a consulta SELECT nome, salario * 12 AS anual FROM servidor WHERE anual > 50000; deu erro dizendo que a coluna anual não existe. Considerando a ordem lógica de processamento do SELECT, qual é a causa?",
+  "alternativas": [
+   "O ORDER BY é processado antes do WHERE, e a falta de ORDER BY impediu o uso do apelido.",
+   "Apelidos criados com AS só podem conter letras maiúsculas, e por isso anual não foi reconhecido.",
+   "O WHERE é processado antes da lista do SELECT, onde o apelido anual é criado, então o apelido ainda não existe nessa etapa.",
+   "Expressões aritméticas como salario * 12 não podem ganhar apelido em nenhum SGBD.",
+   "O apelido só vale dentro do GROUP BY, que é processado antes do FROM."
+  ],
+  "correta": 2,
+  "comentario": "Certa: na ordem lógica (FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY), o apelido nasce no SELECT, depois do WHERE; ele pode ser usado no ORDER BY, que vem depois. As outras: o apelido em minúsculas é válido; o ORDER BY é processado depois do WHERE, não antes; expressões podem ter apelido normalmente; o GROUP BY vem depois do FROM, e o apelido não nasce nele."
+ },
+ {
+  "id": "B067",
+  "capitulo": "07-sql-consultas-e-agregacao",
+  "enunciado": "No Badesul, a tabela EMPENHO tem (secretaria, valor): (SMED, 100), (SMED, 300), (SMS, 50), (SMS, 70), (SMS, 400), (SMO, 900), (SMO, 20). Qual é o resultado de SELECT secretaria, SUM(valor) AS total FROM empenho WHERE valor >= 50 GROUP BY secretaria HAVING COUNT(*) >= 2 ORDER BY total DESC; ?",
+  "alternativas": [
+   "SMS 520 e SMED 400, nesta ordem",
+   "SMO 900, SMS 520 e SMED 400, nesta ordem",
+   "SMO 920, SMS 520 e SMED 400, nesta ordem",
+   "SMED 400 e SMS 520, nesta ordem",
+   "SMS 470 e SMED 400, nesta ordem"
+  ],
+  "correta": 0,
+  "comentario": "Certa: o WHERE tira o empenho de 20 antes de agrupar; a SMO fica com uma linha só e cai no HAVING; sobram SMS (50 + 70 + 400 = 520) e SMED (100 + 300 = 400), em ordem decrescente de total. As outras: \"SMO 920\" ignora o WHERE; \"SMO 900\" esquece que o HAVING exige ao menos 2 linhas no grupo; \"SMED 400 e SMS 520\" está em ordem crescente, contrária ao DESC; \"SMS 470\" descarta o valor 50, mas >= inclui 50."
+ },
+ {
+  "id": "B068",
+  "capitulo": "07-sql-consultas-e-agregacao",
+  "enunciado": "Um técnico da Prefeitura de Joinville precisa listar só os 5 maiores salários em três SGBDs diferentes. Assinale a correspondência correta entre o recurso e o SGBD.",
+  "alternativas": [
+   "LIMIT 5 no SQL Server; TOP 5 no PostgreSQL; FETCH FIRST 5 ROWS ONLY só no MySQL",
+   "TOP 5 no MySQL; LIMIT 5 no SQL Server; FETCH FIRST 5 ROWS ONLY não existe no padrão SQL",
+   "LIMIT 5 no PostgreSQL e no MySQL; TOP 5 no SQL Server; FETCH FIRST 5 ROWS ONLY é a forma do padrão SQL",
+   "LIMIT 5 é a forma do padrão SQL:2008 e TOP 5 é a única forma aceita pelo PostgreSQL",
+   "ROWNUM 5 no PostgreSQL; LIMIT 5 no SQL Server; TOP 5 é a forma do padrão SQL:2008"
+  ],
+  "correta": 2,
+  "comentario": "Certa: LIMIT é a sintaxe do PostgreSQL, também usada pelo MySQL; TOP é a do SQL Server; FETCH FIRST n ROWS ONLY foi introduzido pelo padrão SQL:2008 e o PostgreSQL também aceita. As outras: o SQL Server usa TOP e o PostgreSQL não usa TOP; o MySQL não usa TOP e FETCH FIRST é do padrão; ROWNUM não é recurso do PostgreSQL e TOP não é a forma do padrão; LIMIT não é a forma do padrão SQL:2008 e o PostgreSQL não aceita TOP."
+ },
+ {
+  "id": "B069",
+  "capitulo": "07-sql-consultas-e-agregacao",
+  "enunciado": "No PostgreSQL 16, a tabela AVALIACAO tem (nome, nota): (A, 7), (B, NULL), (C, 9). Sem usar NULLS FIRST nem NULLS LAST, qual é a ordem das linhas em SELECT * FROM avaliacao ORDER BY nota DESC; ?",
+  "alternativas": [
+   "C, A e B, porque NULL é sempre posto no fim, em qualquer ordenação",
+   "B, C e A, porque com DESC o PostgreSQL põe NULL no início, como se fosse maior que todos",
+   "C, B e A, porque NULL é tratado como zero e fica entre as notas",
+   "A, C e B, porque o DESC só inverte a ordem dos valores preenchidos e nunca muda a posição das linhas com NULL",
+   "A consulta dá erro, porque não é possível ordenar uma coluna que contém NULL"
+  ],
+  "correta": 1,
+  "comentario": "Certa: no PostgreSQL, o padrão é NULLS LAST com ASC e NULLS FIRST com DESC, como se NULL fosse maior que qualquer valor; o teste devolveu B, C e A. As outras: NULL no fim valeria com ASC, não com DESC; NULL não vira zero na ordenação; A, C e B é ordem crescente, e o DESC muda a posição dos NULL; ordenar coluna com NULL não dá erro."
+ },
+ {
+  "id": "B070",
+  "capitulo": "07-sql-consultas-e-agregacao",
+  "enunciado": "Sobre funções de agregação no PostgreSQL, considere as afirmações. I. COUNT(DISTINCT x) conta os valores diferentes de x, sem contar NULL. II. SUM(x) de uma consulta que não seleciona nenhuma linha devolve 0. III. AVG(x) calcula a média só dos valores não nulos de x. Está correto o que se afirma em",
+  "alternativas": [
+   "I, apenas",
+   "II e III, apenas",
+   "I e II, apenas",
+   "I e III, apenas",
+   "I, II e III"
+  ],
+  "correta": 3,
+  "comentario": "Certa: I e III estão certas; COUNT(DISTINCT x) conta valores diferentes não nulos e AVG ignora NULL. A II está errada: sem linhas, SUM devolve NULL, não 0 (só COUNT devolve 0); o COALESCE serve para trocar esse NULL por zero. As outras: \"I, apenas\" recusa a III, que está certa; \"II e III, apenas\" aceita a II e recusa a I; \"I e II, apenas\" aceita a II; \"I, II e III\" aceita a II."
+ },
+ {
+  "id": "B071",
+  "capitulo": "08-sql-juncoes-e-subconsultas",
+  "enunciado": "Considere, na Prefeitura de Pelotas, as tabelas UNIDADE (cod, nome) com (1, Centro), (2, Fragata), (3, Laranjal) e AGENTE (mat, nome, cod) com (10, Rui, 1), (11, Lia, 1), (12, Teo, 2), (13, Ivo, NULL). Qual é o resultado de SELECT a.nome, u.nome FROM agente a LEFT JOIN unidade u ON a.cod = u.cod; ?",
+  "alternativas": [
+   "3 linhas: só Rui, Lia e Teo, cada um com a sua unidade",
+   "4 linhas: Rui e Lia no Centro, Teo no Fragata e Laranjal com agente NULL",
+   "4 linhas: Rui, Lia e Teo com as suas unidades, e Ivo com unidade NULL",
+   "5 linhas: os quatro agentes e mais Laranjal com agente NULL",
+   "12 linhas: cada agente combinado com cada unidade"
+  ],
+  "correta": 2,
+  "comentario": "Certa: o LEFT JOIN mantém todas as linhas de AGENTE, a tabela da esquerda; Ivo não casa com nenhuma unidade e aparece com NULL nas colunas de UNIDADE. As outras: 3 linhas é o INNER JOIN; Laranjal com agente NULL apareceria num RIGHT JOIN, que preserva UNIDADE; 5 linhas é o FULL OUTER JOIN; 12 linhas é o CROSS JOIN."
+ },
+ {
+  "id": "B072",
+  "capitulo": "08-sql-juncoes-e-subconsultas",
+  "enunciado": "Considere, na Prefeitura de Pelotas, as tabelas UNIDADE (cod, nome) com (1, Centro), (2, Fragata), (3, Laranjal) e AGENTE (mat, nome, cod) com (10, Rui, 1), (11, Lia, 1), (12, Teo, 2), (13, Ivo, NULL). Quantas linhas devolve SELECT a.nome, u.nome FROM agente a FULL OUTER JOIN unidade u ON a.cod = u.cod; ?",
+  "alternativas": [
+   "3 linhas",
+   "5 linhas",
+   "7 linhas",
+   "4 linhas",
+   "12 linhas"
+  ],
+  "correta": 1,
+  "comentario": "Certa: o FULL OUTER JOIN traz os 3 pares que casam (Rui-Centro, Lia-Centro, Teo-Fragata), mais Ivo com unidade NULL e mais Laranjal com agente NULL, total de 5 linhas, como mostrou o PostgreSQL. As outras: 3 linhas é o INNER JOIN; 4 linhas é o resultado de um LEFT ou de um RIGHT JOIN; 7 linhas soma as tabelas sem casar os pares; 12 linhas é o produto cartesiano."
+ },
+ {
+  "id": "B073",
+  "capitulo": "08-sql-juncoes-e-subconsultas",
+  "enunciado": "Considere, na Prefeitura de Pelotas, as tabelas UNIDADE (cod, nome) com (1, Centro), (2, Fragata), (3, Laranjal) e AGENTE (mat, nome, cod) com (10, Rui, 1), (11, Lia, 1), (12, Teo, 2), (13, Ivo, NULL). Quantas linhas devolve SELECT * FROM agente CROSS JOIN unidade; ?",
+  "alternativas": [
+   "12 linhas, uma para cada combinação de agente com unidade",
+   "3 linhas, uma para cada agente que tem unidade",
+   "7 linhas, a soma das linhas das duas tabelas",
+   "4 linhas, uma para cada agente da tabela AGENTE",
+   "Nenhuma linha, porque o CROSS JOIN exige uma condição ON"
+  ],
+  "correta": 0,
+  "comentario": "Certa: CROSS JOIN é o produto cartesiano; com 4 e 3 linhas, o resultado tem 4 × 3 = 12 linhas. As outras: 3 linhas é o INNER JOIN; somar as linhas não é o que o CROSS JOIN faz; 4 linhas lembra um LEFT JOIN; o CROSS JOIN não usa ON, ele combina tudo com tudo."
+ },
+ {
+  "id": "B074",
+  "capitulo": "08-sql-juncoes-e-subconsultas",
+  "enunciado": "Considere, na Prefeitura de Pelotas, as tabelas UNIDADE (cod, nome) com (1, Centro), (2, Fragata), (3, Laranjal) e AGENTE (mat, nome, cod) com (10, Rui, 1), (11, Lia, 1), (12, Teo, 2), (13, Ivo, NULL). Um analista quer as unidades sem nenhum agente e escreve SELECT nome FROM unidade WHERE cod NOT IN (SELECT cod FROM agente); . O que o PostgreSQL devolve?",
+  "alternativas": [
+   "Laranjal, porque é a única unidade cujo código não aparece em AGENTE",
+   "Laranjal e Fragata, porque cada uma tem no máximo um agente",
+   "Um erro, porque a subconsulta devolve mais de uma linha",
+   "Nenhuma linha, porque a lista da subconsulta contém um NULL",
+   "As três unidades, porque o NULL de Ivo anula o filtro do NOT IN"
+  ],
+  "correta": 3,
+  "comentario": "Certa: a lista é (1, 1, 2, NULL); para Laranjal, 3 <> NULL dá desconhecido, e TRUE AND desconhecido resulta desconhecido, então o WHERE descarta a linha; o teste devolveu 0 linhas. Com NOT EXISTS, o resultado seria Laranjal. As outras: Laranjal sairia só sem o NULL na lista; Fragata tem agente e o NOT IN não conta agentes; IN e NOT IN aceitam subconsulta com várias linhas; o NULL não faz todas passarem, faz todas caírem."
+ },
+ {
+  "id": "B075",
+  "capitulo": "08-sql-juncoes-e-subconsultas",
+  "enunciado": "Considere, na Prefeitura de Pelotas, as tabelas UNIDADE (cod, nome) com (1, Centro), (2, Fragata), (3, Laranjal) e AGENTE (mat, nome, cod) com (10, Rui, 1), (11, Lia, 1), (12, Teo, 2), (13, Ivo, NULL). As duas tabelas têm as colunas cod e nome. Sobre as junções com USING e NATURAL entre AGENTE e UNIDADE, assinale a correta.",
+  "alternativas": [
+   "JOIN ... USING (cod) e NATURAL JOIN dão sempre o mesmo resultado, porque os dois casam só pela chave estrangeira.",
+   "USING (cod) repete a coluna cod duas vezes no resultado, uma de cada tabela.",
+   "USING só pode ser usado com LEFT JOIN, nunca com INNER JOIN.",
+   "NATURAL JOIN é obrigatório quando as tabelas têm colunas com o mesmo nome.",
+   "NATURAL JOIN casa pelas duas colunas de mesmo nome, cod e nome, e por isso devolve 0 linhas aqui, enquanto USING (cod) devolve 3."
+  ],
+  "correta": 4,
+  "comentario": "Certa: NATURAL monta a lista de USING com todas as colunas de mesmo nome; exigir cod e nome iguais não casa ninguém (nenhum agente se chama como uma unidade), e o teste deu 0 linhas, contra 3 com USING (cod). As outras: os dois só coincidem quando a única coluna em comum é a chave; USING suprime a coluna repetida; o NATURAL é opcional, e o ON resolve qualquer caso; USING funciona em INNER e em junções externas."
+ },
+ {
+  "id": "B076",
+  "capitulo": "08-sql-juncoes-e-subconsultas",
+  "enunciado": "No Detran-RS, a tabela FUNC (mat, nome, chefe) tem (1, Rosa, NULL), (2, Caio, 1), (3, Nina, 1), (4, Otto, 2), em que chefe é chave estrangeira para mat da própria tabela. Qual consulta lista o nome de cada funcionário ao lado do nome do seu chefe, só para quem tem chefe?",
+  "alternativas": [
+   "SELECT f.nome, f.chefe FROM func f WHERE f.chefe IS NOT NULL;",
+   "SELECT nome, nome FROM func WHERE chefe = mat;",
+   "SELECT f.nome, c.nome FROM func f JOIN func c ON f.chefe = c.mat;",
+   "SELECT f.nome, c.nome FROM func f CROSS JOIN func c;",
+   "SELECT f.nome, c.nome FROM func f JOIN func c ON f.mat = c.mat;"
+  ],
+  "correta": 2,
+  "comentario": "Certa: a autojunção usa a mesma tabela com dois apelidos e casa o chefe de f com a matrícula de c; o resultado é Caio-Rosa, Nina-Rosa e Otto-Caio. As outras: f.chefe mostra o número do chefe, não o nome; chefe = mat na mesma linha nunca é verdade aqui e repete o próprio nome; o CROSS JOIN gera 16 combinações sem critério; f.mat = c.mat casa cada um consigo mesmo."
+ },
+ {
+  "id": "B077",
+  "capitulo": "08-sql-juncoes-e-subconsultas",
+  "enunciado": "Sobre subconsultas em SQL, assinale a correta.",
+  "alternativas": [
+   "Uma subconsulta correlacionada é executada uma única vez, antes da consulta externa, e o resultado é reaproveitado.",
+   "EXISTS devolve TRUE só quando a subconsulta devolve exatamente uma linha.",
+   "Uma subconsulta escalar que devolve duas linhas é aceita, e o SGBD usa a primeira delas.",
+   "Uma subconsulta no FROM dispensa parênteses quando recebe um apelido.",
+   "Uma subconsulta correlacionada referencia uma coluna da consulta externa e é avaliada de novo para cada linha dela."
+  ],
+  "correta": 4,
+  "comentario": "Certa: na subconsulta correlacionada, a coluna de fora age como constante em cada avaliação, e a subconsulta é avaliada para cada linha da consulta externa. As outras: rodar uma vez só descreve a subconsulta não correlacionada; EXISTS é TRUE com pelo menos uma linha, não exatamente uma; subconsulta escalar com mais de uma linha dá erro; tabela derivada no FROM vai sempre entre parênteses."
+ },
+ {
+  "id": "B078",
+  "capitulo": "08-sql-juncoes-e-subconsultas",
+  "enunciado": "Na Celepar, a tabela CONTRATO tem (orgao, valor): (Procergs, 100), (Procergs, 300), (Celepar, 200), (Celepar, 400), (Badesul, 350). Quantas linhas devolve SELECT * FROM contrato WHERE valor > ALL (SELECT valor FROM contrato WHERE orgao = 'Procergs'); ?",
+  "alternativas": [
+   "4 linhas, os contratos maiores que pelo menos um valor da Procergs",
+   "2 linhas, os contratos de 400 e de 350",
+   "5 linhas, porque ALL faz a condição valer para a tabela toda",
+   "3 linhas, os contratos de 300, 400 e 350",
+   "1 linha, só o contrato de 400, que é o maior de todos"
+  ],
+  "correta": 1,
+  "comentario": "Certa: > ALL exige ser maior que todos os valores da lista (100 e 300), ou seja, maior que 300: sobram 400 e 350. As outras: \"maior que pelo menos um\" é o > ANY, que daria 4 linhas; ALL não libera a tabela toda; 300 não é maior que 300; o 350 também passa, pois é maior que 100 e que 300."
+ },
+ {
+  "id": "B079",
+  "capitulo": "08-sql-juncoes-e-subconsultas",
+  "enunciado": "No TRE-SC, a tabela INSCRITO_A tem os CPFs 1, 2, 2 e 3, e a tabela INSCRITO_B tem 2, 3 e 4. Quantas linhas devolvem, respectivamente, A UNION B e A UNION ALL B (consultando a coluna cpf)?",
+  "alternativas": [
+   "4 e 7",
+   "7 e 4",
+   "4 e 4",
+   "3 e 7",
+   "2 e 7"
+  ],
+  "correta": 0,
+  "comentario": "Certa: UNION tira as repetidas e fica com 1, 2, 3 e 4 (4 linhas); UNION ALL mantém todas, 4 + 3 = 7 linhas. As outras: \"7 e 4\" troca os dois operadores; \"4 e 4\" supõe que UNION ALL também tira repetidas; \"3 e 7\" esquece um dos valores distintos; \"2 e 7\" confunde UNION com INTERSECT, que daria 2 linhas (os CPFs 2 e 3)."
+ },
+ {
+  "id": "B080",
+  "capitulo": "08-sql-juncoes-e-subconsultas",
+  "enunciado": "Sobre os operadores de conjunto, considere as afirmações. I. EXCEPT devolve as linhas do primeiro SELECT que não estão no segundo; no Oracle, o operador equivalente se chama MINUS. II. INTERSECT devolve as linhas que aparecem nos dois resultados. III. Em A EXCEPT B e B EXCEPT A o resultado é sempre o mesmo, pois a operação é comutativa. Está correto o que se afirma em",
+  "alternativas": [
+   "I, apenas",
+   "II e III, apenas",
+   "I, II e III",
+   "I e II, apenas",
+   "III, apenas"
+  ],
+  "correta": 3,
+  "comentario": "Certa: I e II estão certas. A III está errada: a diferença não é comutativa; com A = {1, 2} e B = {2, 3}, A EXCEPT B dá 1, e B EXCEPT A dá 3. As outras: \"I, apenas\" recusa a II, que está certa; \"II e III, apenas\" aceita a III e recusa a I; \"I, II e III\" aceita a III; \"III, apenas\" aceita só a afirmação errada."
+ },
+ {
+  "id": "B081",
+  "capitulo": "09-sql-dml-e-visoes",
+  "enunciado": "Na Prefeitura de Caxias do Sul, a tabela CARGO tem os salários 1000, 2000 e 3000. Um técnico executou UPDATE cargo SET salario = salario + 100; e esqueceu o WHERE. Qual é a soma dos salários depois do comando?",
+  "alternativas": [
+   "6000, porque um UPDATE sem WHERE não altera nenhuma linha",
+   "6300, porque sem WHERE todas as linhas são alteradas",
+   "6100, porque sem WHERE só a primeira linha é alterada",
+   "6200, porque sem WHERE só as duas primeiras linhas são alteradas",
+   "Erro, porque o SGBD exige WHERE em todo UPDATE"
+  ],
+  "correta": 1,
+  "comentario": "Certa: sem WHERE, o UPDATE vale para todas as linhas; as três ganham 100 e a soma vai de 6000 para 6300, como no teste. As outras: o UPDATE sem WHERE altera, e não ignora, as linhas; o SGBD não exige WHERE; não existe regra de alterar só a primeira linha nem só as duas primeiras."
+ },
+ {
+  "id": "B082",
+  "capitulo": "09-sql-dml-e-visoes",
+  "enunciado": "Na Secretaria de Educação, ESCOLA (cod, nome) tem as escolas 1 e 2. TURMA (id, cod_escola) tem a chave estrangeira com ON DELETE CASCADE e as linhas (1, 1), (2, 1), (3, 2). PROFESSOR (id, cod_escola) tem a chave estrangeira com ON DELETE SET NULL e as linhas (1, 1), (2, 2), (3, 1). Após DELETE FROM escola WHERE cod = 1; , quantas linhas ficam em TURMA e em PROFESSOR?",
+  "alternativas": [
+   "1 turma e 3 professores, sendo 2 professores com cod_escola NULL",
+   "1 turma e 1 professor, porque as duas ações apagam os filhos",
+   "3 turmas e 3 professores, porque o DELETE falha ao encontrar filhos",
+   "3 turmas e 1 professor, porque CASCADE preserva e SET NULL apaga",
+   "1 turma e 3 professores, todos com cod_escola NULL"
+  ],
+  "correta": 0,
+  "comentario": "Certa: CASCADE apaga as turmas 1 e 2 junto com a escola 1 e sobra a turma 3; SET NULL mantém os 3 professores, mas os dois da escola 1 ficam com cod_escola NULL. As outras: o DELETE não falha, pois as ações estão definidas; SET NULL não apaga linhas; os papéis de CASCADE e SET NULL estão trocados; o professor 2 continua ligado à escola 2."
+ },
+ {
+  "id": "B083",
+  "capitulo": "09-sql-dml-e-visoes",
+  "enunciado": "Sobre as ações referenciais de uma chave estrangeira no PostgreSQL, considere as afirmações. I. Se nada for escrito em ON DELETE, vale NO ACTION, e apagar um pai que ainda tem filhos gera erro. II. RESTRICT e NO ACTION geram erro ao apagar um pai com filhos; a diferença é que NO ACTION permite adiar a checagem para mais tarde na transação. III. ON UPDATE CASCADE copia o novo valor da chave do pai para as linhas filhas. Está correto o que se afirma em",
+  "alternativas": [
+   "I e II, apenas",
+   "I, apenas",
+   "II e III, apenas",
+   "I e III, apenas",
+   "I, II e III"
+  ],
+  "correta": 4,
+  "comentario": "Certa: as três estão corretas segundo a documentação do PostgreSQL: NO ACTION é o padrão; a diferença essencial para RESTRICT é poder adiar a checagem; e com ON UPDATE CASCADE os valores atualizados são copiados para os filhos, como no teste em que o filho passou de 5 para 9. As outras: \"I, apenas\", \"II e III, apenas\", \"I e III, apenas\" e \"I e II, apenas\" deixam de fora pelo menos uma afirmação correta."
+ },
+ {
+  "id": "B084",
+  "capitulo": "09-sql-dml-e-visoes",
+  "enunciado": "Na Procergs, a tabela PROTOCOLO foi criada com num INT PRIMARY KEY, assunto VARCHAR(20), status VARCHAR(10) DEFAULT 'aberto' e obs VARCHAR(20). Depois foi executado INSERT INTO protocolo (assunto, num) VALUES ('alvara', 7); . Como fica a linha gravada?",
+  "alternativas": [
+   "num 7, assunto alvara, status NULL e obs NULL",
+   "num 7, assunto alvara, status aberto e obs NULL",
+   "num 7, assunto alvara, status vazio e obs vazio",
+   "O comando falha, porque a lista de colunas está fora da ordem da tabela",
+   "O comando falha, porque todas as colunas precisam receber um valor"
+  ],
+  "correta": 1,
+  "comentario": "Certa: as colunas listadas podem vir em qualquer ordem; as que ficam de fora recebem o DEFAULT declarado (status = aberto) ou, sem DEFAULT, NULL (obs). As outras: status tem DEFAULT e não fica NULL; a ordem da lista não precisa seguir a da tabela; coluna omitida vira NULL, não texto vazio; não é obrigatório informar todas as colunas."
+ },
+ {
+  "id": "B085",
+  "capitulo": "09-sql-dml-e-visoes",
+  "enunciado": "No Badesul, ORGAO tem só a sigla SEFA, e SERVIDOR (mat PRIMARY KEY, sigla com FOREIGN KEY para ORGAO, salario com CHECK (salario > 0)) começa vazia. Cada comando abaixo roda separado, em autocommit: (1, 'SEFA', 5000); (1, 'SEFA', 6000); (2, 'SEMA', 4000); (3, 'SEFA', 0); (4, NULL, 3000). Quantas linhas ficam em SERVIDOR?",
+  "alternativas": [
+   "5 linhas, porque as restrições só são conferidas no fim do dia",
+   "4 linhas, porque só a matrícula 1 repetida é recusada",
+   "1 linha, só a primeira matrícula 1",
+   "3 linhas, porque só o INSERT com salário 0 é recusado",
+   "2 linhas: a matrícula 1 com 5000 e a matrícula 4"
+  ],
+  "correta": 4,
+  "comentario": "Certa: a segunda matrícula 1 viola a chave primária, a sigla SEMA viola a chave estrangeira e o salário 0 viola o CHECK; a matrícula 4 entra, pois chave estrangeira NULL não precisa de pai. Ficam 2 linhas, como no teste. As outras: as restrições são conferidas em cada comando; a matrícula 4 com sigla NULL é aceita; a PK e a FK também recusam linhas; a FK e o CHECK também recusam linhas."
+ },
+ {
+  "id": "B086",
+  "capitulo": "09-sql-dml-e-visoes",
+  "enunciado": "Sobre visões (CREATE VIEW) em bancos relacionais, assinale a correta.",
+  "alternativas": [
+   "Uma visão comum guarda uma cópia dos dados em disco, que precisa de REFRESH para ser atualizada.",
+   "Uma visão só pode ser criada sobre uma única tabela e nunca sobre uma junção.",
+   "Uma visão pode servir de mecanismo de segurança, dando acesso aos dados por ela sem dar acesso direto às tabelas base.",
+   "Apagar uma linha pela visão nunca afeta a tabela base, pois a visão é independente.",
+   "Toda visão aceita INSERT, UPDATE e DELETE, qualquer que seja a consulta que a define."
+  ],
+  "correta": 2,
+  "comentario": "Certa: a documentação da Microsoft cita a visão como mecanismo de segurança, que dá acesso aos dados sem permissão direta nas tabelas base, além de simplificar o que cada usuário vê. As outras: guardar cópia e usar REFRESH é próprio da visão materializada; uma visão pode juntar várias tabelas; numa visão atualizável, a mudança vai para a tabela base; visões com GROUP BY, DISTINCT ou agregação não são atualizáveis automaticamente."
+ },
+ {
+  "id": "B087",
+  "capitulo": "09-sql-dml-e-visoes",
+  "enunciado": "No TJ-RS, a tabela CHAMADO tem (1, alta) e (2, baixa). Foi criada a visão CREATE VIEW v_urgente AS SELECT id, prioridade FROM chamado WHERE prioridade = 'alta' WITH CHECK OPTION; . Em seguida, rodaram separados: INSERT INTO v_urgente VALUES (3, 'baixa'); UPDATE v_urgente SET prioridade = 'baixa' WHERE id = 1; INSERT INTO v_urgente VALUES (4, 'alta'); . Quantas linhas ficam em CHAMADO?",
+  "alternativas": [
+   "4 linhas, porque a visão só filtra a leitura e não confere o que é gravado",
+   "2 linhas, porque uma visão nunca aceita INSERT",
+   "5 linhas, porque cada comando executado acrescenta uma linha",
+   "3 linhas, porque só o INSERT com prioridade alta é aceito",
+   "1 linha, porque o UPDATE apaga a linha que sai da visão"
+  ],
+  "correta": 3,
+  "comentario": "Certa: com WITH CHECK OPTION, a linha nova tem de continuar visível pela visão; o INSERT com baixa e o UPDATE para baixa são recusados (new row violates check option), e só o INSERT do chamado 4 entra, ficando 3 linhas. As outras: 4 linhas seria o caso sem CHECK OPTION; uma visão simples de uma tabela aceita INSERT; um UPDATE não acrescenta linhas; o UPDATE recusado não apaga nada."
+ },
+ {
+  "id": "B088",
+  "capitulo": "09-sql-dml-e-visoes",
+  "enunciado": "No PostgreSQL, sobre visões atualizáveis automaticamente, considere estas visões sobre a tabela CHAMADO (id, prioridade). V1: SELECT id, prioridade FROM chamado WHERE id > 1. V2: SELECT DISTINCT prioridade FROM chamado. V3: SELECT prioridade, COUNT(*) AS n FROM chamado GROUP BY prioridade. Em qual delas um UPDATE direto funciona?",
+  "alternativas": [
+   "Só em V1",
+   "Só em V2, porque DISTINCT garante uma linha por valor",
+   "Em V1 e V3, porque as duas leem uma tabela só",
+   "Em V2 e V3, porque não têm cláusula WHERE",
+   "Nas três, porque todas leem uma tabela só"
+  ],
+  "correta": 0,
+  "comentario": "Certa: V1 tem uma tabela só no FROM e nenhum DISTINCT, GROUP BY ou agregação, então é atualizável; no teste, V2 deu \"Views containing DISTINCT are not automatically updatable\" e V3 deu o mesmo erro para GROUP BY. As outras: o DISTINCT impede a atualização automática; ler uma tabela só não basta quando há GROUP BY e agregação; a falta de WHERE não torna a visão atualizável; V2 e V3 falham."
+ },
+ {
+  "id": "B089",
+  "capitulo": "09-sql-dml-e-visoes",
+  "enunciado": "No PostgreSQL, a tabela MULTA tinha dois valores, 100 e 200. Foi criada CREATE MATERIALIZED VIEW mv_total AS SELECT SUM(valor) AS total FROM multa; . Depois foi inserida a multa de 300. Quais valores mostra SELECT total FROM mv_total; antes e depois de REFRESH MATERIALIZED VIEW mv_total; ?",
+  "alternativas": [
+   "600 antes e 600 depois, porque a visão materializada lê a tabela a cada consulta",
+   "NULL antes e 600 depois, porque a visão nasce vazia até o primeiro REFRESH",
+   "300 antes e 600 depois",
+   "300 antes e 300 depois, porque o REFRESH só apaga a cópia guardada",
+   "600 antes e 300 depois, porque o REFRESH volta ao valor da criação"
+  ],
+  "correta": 2,
+  "comentario": "Certa: a visão materializada guarda o resultado de quando foi criada (300); o INSERT não muda a cópia, que só é recalculada pelo REFRESH (600), como no teste. As outras: ler a tabela a cada consulta é o que faz a visão comum; ela nasce preenchida, a menos que se use WITH NO DATA; o REFRESH recalcula, não apaga; o REFRESH não volta ao valor antigo."
+ },
+ {
+  "id": "B090",
+  "capitulo": "09-sql-dml-e-visoes",
+  "enunciado": "Na Prefeitura de Florianópolis, a tabela DIARIA tem desconto INT CHECK (desconto >= 0). Rodaram separados: INSERT de desconto 10; INSERT de desconto NULL; INSERT de desconto -5. Quantas linhas entram?",
+  "alternativas": [
+   "0 linha, porque o CHECK recusa todos os comandos depois de um erro",
+   "1 linha, só a de desconto 10, porque NULL não satisfaz o CHECK",
+   "3 linhas, porque CHECK só gera aviso, não erro",
+   "2 linhas, a de desconto 10 e a de desconto NULL",
+   "1 linha, só a de desconto NULL, porque 10 e -5 são números"
+  ],
+  "correta": 3,
+  "comentario": "Certa: um CHECK é satisfeito quando a expressão dá TRUE ou NULL; com desconto NULL, a condição dá desconhecido e a linha entra; só -5 dá FALSE e é recusado. Para barrar NULL, use NOT NULL. As outras: NULL não é recusado pelo CHECK; o CHECK gera erro, e o -5 não entra; cada INSERT é conferido sozinho; o desconto 10 satisfaz o CHECK."
+ },
+ {
+  "id": "B091",
+  "capitulo": "10-transacoes-e-concorrencia",
+  "enunciado": "Na Procergs, a equipe de banco de dados explica aos estagiários qual parte do SGBD responde por cada propriedade ACID. Qual propriedade é garantida principalmente pelo controle de concorrência, com bloqueios ou MVCC?",
+  "alternativas": [
+   "Atomicidade, porque o controle de concorrência desfaz as operações de transações que falham",
+   "Durabilidade, porque o controle de concorrência grava em disco tudo o que foi confirmado",
+   "Isolamento, porque o controle de concorrência impede que uma transação veja o trabalho incompleto de outra",
+   "Consistência, porque o controle de concorrência é quem escreve as regras de negócio da transação",
+   "Durabilidade e atomicidade juntas, porque ambas dependem só da ordem em que as transações rodam"
+  ],
+  "correta": 2,
+  "comentario": "Certa: o isolamento é tarefa do controle de concorrência (bloqueios, MVCC), que faz cada transação rodar como se estivesse sozinha. As outras: atomicidade é garantida pelo subsistema de recuperação, que usa o log para desfazer; durabilidade também é do subsistema de recuperação, que refaz pelo log o que foi confirmado; a consistência depende do programador da transação e das restrições de integridade, não é o controle de concorrência que escreve regras de negócio; durabilidade e atomicidade dependem do log e da recuperação, não da ordem de execução."
+ },
+ {
+  "id": "B092",
+  "capitulo": "10-transacoes-e-concorrencia",
+  "enunciado": "No PostgreSQL, a tabela conta do Badesul tem a linha id = 1 com saldo 1000. É executado:\nBEGIN;\nUPDATE conta SET saldo = saldo - 200 WHERE id = 1;\nSAVEPOINT s1;\nUPDATE conta SET saldo = saldo - 300 WHERE id = 1;\nROLLBACK TO SAVEPOINT s1;\nUPDATE conta SET saldo = saldo + 50 WHERE id = 1;\nCOMMIT;\nQual é o saldo final da conta 1?",
+  "alternativas": [
+   "500",
+   "550",
+   "1000",
+   "1050",
+   "850"
+  ],
+  "correta": 4,
+  "comentario": "Certa: 1000 - 200 = 800 antes da marca s1; o débito de 300 é desfeito pelo ROLLBACK TO SAVEPOINT, voltando a 800; somando 50, fica 850, confirmado pelo COMMIT (resultado conferido no PostgreSQL 16). As outras: 550 aplicaria o débito de 300 que foi desfeito; 1000 supõe que o ROLLBACK TO desfaz a transação inteira, mas ele só volta até a marca; 1050 ignora o débito de 200, que veio antes da marca; 500 desconsidera o crédito de 50 e mantém o débito de 300."
+ },
+ {
+  "id": "B093",
+  "capitulo": "10-transacoes-e-concorrencia",
+  "enunciado": "No TRE-RS, a transação T1 lê o salário do servidor 7 e obtém 5000. Em seguida, T2 altera esse salário para 5500 e faz COMMIT. Ainda dentro da mesma transação, T1 lê de novo o salário do servidor 7 e obtém 5500. Que anomalia ocorreu?",
+  "alternativas": [
+   "Leitura suja, porque T1 leu um valor que T2 ainda não havia confirmado",
+   "Leitura não repetível, porque a mesma linha lida duas vezes por T1 mostrou valores diferentes",
+   "Leitura fantasma, porque o conjunto de linhas devolvido pela consulta de T1 ganhou linhas novas",
+   "Atualização perdida, porque a gravação de T2 apagou uma gravação feita antes por T1",
+   "Deadlock, porque T1 e T2 ficaram esperando uma pela outra até o SGBD abortar uma delas"
+  ],
+  "correta": 1,
+  "comentario": "Certa: a mesma linha, lida duas vezes pela mesma transação, voltou com valor diferente porque outra transação alterou e confirmou no meio; isso é leitura não repetível (aparece no READ COMMITTED; foi reproduzido no PostgreSQL 16). As outras: leitura suja exigiria ler um valor ainda não confirmado, e T2 já tinha feito COMMIT; atualização perdida exige que duas transações gravem e uma gravação suma, mas T1 só leu; leitura fantasma trata de linhas que aparecem ou somem no conjunto, não do valor de uma linha; deadlock é espera circular, e aqui ninguém ficou esperando."
+ },
+ {
+  "id": "B094",
+  "capitulo": "10-transacoes-e-concorrencia",
+  "enunciado": "A Celepar avalia SGBDs para um novo sistema. Considerando o nível de isolamento padrão informado na documentação oficial de cada produto, assinale a correta.",
+  "alternativas": [
+   "PostgreSQL usa READ COMMITTED por padrão; MySQL com InnoDB usa REPEATABLE READ",
+   "PostgreSQL usa SERIALIZABLE por padrão; MySQL com InnoDB usa READ COMMITTED",
+   "SQL Server usa READ UNCOMMITTED por padrão; Oracle usa REPEATABLE READ",
+   "Oracle usa SERIALIZABLE por padrão; SQL Server usa REPEATABLE READ",
+   "MySQL com InnoDB usa SERIALIZABLE por padrão; PostgreSQL usa REPEATABLE READ"
+  ],
+  "correta": 0,
+  "comentario": "Certa: a documentação do PostgreSQL diz que Read Committed é o nível padrão, e a do MySQL diz que o padrão do InnoDB é REPEATABLE READ. As outras: o PostgreSQL não usa SERIALIZABLE por padrão e o InnoDB não usa READ COMMITTED por padrão; o padrão do SQL Server é READ COMMITTED e o do Oracle é read committed (o Oracle nem oferece REPEATABLE READ); Oracle não usa SERIALIZABLE por padrão e SQL Server não usa REPEATABLE READ por padrão; o InnoDB usa REPEATABLE READ e o PostgreSQL usa READ COMMITTED."
+ },
+ {
+  "id": "B095",
+  "capitulo": "10-transacoes-e-concorrencia",
+  "enunciado": "Sobre o protocolo de bloqueio em duas fases (2PL), considere:\nI. Na fase de crescimento, a transação obtém bloqueios e não libera nenhum.\nII. Depois de liberar o primeiro bloqueio, a transação não pode obter novos bloqueios.\nIII. O 2PL básico impede a ocorrência de deadlock entre transações.\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I, apenas.",
+   "III, apenas.",
+   "I e II, apenas.",
+   "I, II e III.",
+   "I e III, apenas."
+  ],
+  "correta": 2,
+  "comentario": "Certa: I e II descrevem as duas fases do 2PL: crescimento (só obtém) e encolhimento, que começa ao liberar o primeiro bloqueio e a partir daí só libera. A III é falsa: o 2PL garante serializabilidade, mas não evita deadlock, pois duas transações podem segurar bloqueios e esperar uma pela outra. As outras: só I deixa de fora a II, que também é verdadeira; só III marca justamente a falsa; I e III inclui a falsa e exclui a II; I, II e III inclui a III, que é falsa."
+ },
+ {
+  "id": "B096",
+  "capitulo": "10-transacoes-e-concorrencia",
+  "enunciado": "No PostgreSQL da Prefeitura de Caxias do Sul, a transação T1 bloqueou a linha da conta 1 e espera a conta 2, enquanto T2 bloqueou a conta 2 e espera a conta 1. Segundo a documentação do PostgreSQL, o que acontece?",
+  "alternativas": [
+   "As duas transações ficam esperando para sempre, até que o DBA cancele uma delas manualmente",
+   "O SGBD confirma as duas transações, aplicando primeiro a que começou antes",
+   "O SGBD converte os bloqueios exclusivos em compartilhados para que as duas sigam ao mesmo tempo",
+   "O SGBD detecta o deadlock e aborta uma das transações, deixando a outra concluir",
+   "O SGBD desfaz as duas transações e as executa de novo em ordem serial, sem avisar a aplicação"
+  ],
+  "correta": 3,
+  "comentario": "Certa: a documentação diz que o PostgreSQL detecta automaticamente o deadlock e o resolve abortando uma das transações envolvidas, permitindo que a outra termine; no teste local, T1 recebeu 'deadlock detected' e T2 fez COMMIT. As outras: não há espera eterna, pois a detecção é automática; o SGBD não confirma as duas, já que elas estão em ciclo de espera; bloqueios exclusivos não viram compartilhados para resolver o impasse; o SGBD não desfaz as duas nem as reexecuta sozinho, ele aborta uma e devolve erro à aplicação."
+ },
+ {
+  "id": "B097",
+  "capitulo": "10-transacoes-e-concorrencia",
+  "enunciado": "A transação T1 da Corsan tem bloqueio compartilhado (de leitura) sobre um registro. Em seguida, T2 pede bloqueio compartilhado sobre o mesmo registro e T3 pede bloqueio exclusivo sobre ele. O que ocorre, pelas regras de compatibilidade de bloqueios?",
+  "alternativas": [
+   "T2 e T3 recebem os bloqueios na hora, pois o registro ainda não foi alterado por nenhuma das transações envolvidas",
+   "T2 recebe o bloqueio na hora; T3 espera até os bloqueios compartilhados serem liberados",
+   "T2 espera até T1 terminar; T3 recebe o bloqueio exclusivo na hora",
+   "T2 e T3 esperam, pois nenhum outro bloqueio é aceito enquanto T1 tiver o seu",
+   "T3 recebe o bloqueio exclusivo e T1 perde o seu bloqueio compartilhado automaticamente"
+  ],
+  "correta": 1,
+  "comentario": "Certa: bloqueio compartilhado é compatível com outro compartilhado, então T2 o recebe; o exclusivo é incompatível com qualquer outro, então T3 espera. As outras: T3 não pode receber o exclusivo com compartilhados ativos, mesmo sem alteração feita; T2 não precisa esperar, pois S com S é compatível, e T3 não recebe na hora; dizer que nada é aceito ignora a compatibilidade entre compartilhados; o SGBD não retira o bloqueio de T1 para atender T3."
+ },
+ {
+  "id": "B098",
+  "capitulo": "10-transacoes-e-concorrencia",
+  "enunciado": "Após uma queda de energia no servidor de banco da Secretaria da Fazenda, o SGBD reinicia e usa o log de transações (write-ahead log). Sobre esse processo, assinale a correta.",
+  "alternativas": [
+   "O log só é gravado depois que as páginas de dados chegam ao disco, por isso a recuperação lê apenas os arquivos de dados",
+   "Transações sem COMMIT na hora da queda são refeitas (REDO), para que o trabalho delas não se perca",
+   "O checkpoint apaga o log a cada COMMIT, por isso a recuperação sempre começa do primeiro registro do log",
+   "A recuperação desfaz todas as transações do dia, confirmadas ou não, e volta o banco ao último backup completo",
+   "Mudanças de transações confirmadas são refeitas pelo log (REDO), e as de transações não confirmadas são desfeitas (UNDO)"
+  ],
+  "correta": 4,
+  "comentario": "Certa: transações confirmadas cujas mudanças talvez não estivessem nos arquivos são refeitas a partir do log (durabilidade), e as não confirmadas são desfeitas (atomicidade). As outras: a regra do write-ahead log é o contrário, o registro do log vai ao disco antes da página de dados; transações sem COMMIT são desfeitas, não refeitas; o checkpoint marca o ponto em que os arquivos já têm tudo o que veio antes dele, e a recuperação começa a partir do último checkpoint, não do primeiro registro; a recuperação não descarta transações confirmadas nem depende de voltar ao backup."
+ },
+ {
+  "id": "B099",
+  "capitulo": "10-transacoes-e-concorrencia",
+  "enunciado": "No psql (PostgreSQL), em modo autocommit e sem ter executado BEGIN, um analista do TCE-RS roda:\nUPDATE servidor SET salario = 0 WHERE id = 2;\nROLLBACK;\nO que acontece com o salário do servidor 2?",
+  "alternativas": [
+   "O salário fica 0, porque o UPDATE já foi confirmado sozinho e o ROLLBACK não tem transação aberta",
+   "O salário volta ao valor anterior, porque o ROLLBACK desfaz o último comando executado",
+   "O UPDATE fica pendente até o próximo COMMIT da sessão, e o ROLLBACK seguinte o descarta por completo, devolvendo o valor original",
+   "O PostgreSQL recusa o UPDATE, pois comandos de alteração exigem BEGIN antes",
+   "O salário fica nulo, porque o ROLLBACK sem transação apaga o valor gravado"
+  ],
+  "correta": 0,
+  "comentario": "Certa: sem BEGIN, cada comando recebe BEGIN e COMMIT implícitos; o UPDATE já está confirmado e o ROLLBACK só gera o aviso de que não há transação em andamento (conferido no PostgreSQL 16, o salário ficou 0). As outras: o ROLLBACK não desfaz um comando já confirmado; em autocommit nada fica pendente esperando COMMIT; o PostgreSQL aceita UPDATE sem BEGIN; o ROLLBACK sem transação não altera dado algum, então o valor não vira nulo."
+ },
+ {
+  "id": "B100",
+  "capitulo": "10-transacoes-e-concorrencia",
+  "enunciado": "Segundo a tabela de níveis de isolamento do padrão SQL, qual é o nível mais baixo que impede a leitura não repetível, mas ainda permite a leitura fantasma?",
+  "alternativas": [
+   "READ UNCOMMITTED",
+   "READ COMMITTED",
+   "SERIALIZABLE",
+   "REPEATABLE READ",
+   "SNAPSHOT"
+  ],
+  "correta": 3,
+  "comentario": "Certa: pelo padrão SQL, REPEATABLE READ impede leitura suja e não repetível, mas ainda permite fantasma (no PostgreSQL, ele também não deixa fantasma, mas a pergunta é sobre o padrão). As outras: READ UNCOMMITTED permite as três leituras problemáticas; READ COMMITTED impede só a leitura suja; SERIALIZABLE impede também a fantasma; SNAPSHOT não é um dos quatro níveis do padrão SQL, é um nível do SQL Server."
+ },
+ {
+  "id": "B101",
+  "capitulo": "11-indices-procedimentos-e-gatilhos",
+  "enunciado": "No PostgreSQL da Prefeitura de Santa Maria, um índice foi criado com USING HASH sobre a coluna cpf da tabela contribuinte. Qual consulta pode se beneficiar desse índice?",
+  "alternativas": [
+   "SELECT * FROM contribuinte WHERE cpf BETWEEN '100' AND '200'",
+   "SELECT * FROM contribuinte WHERE cpf > '50000000000'",
+   "SELECT * FROM contribuinte ORDER BY cpf",
+   "SELECT * FROM contribuinte WHERE cpf LIKE '012%'",
+   "SELECT * FROM contribuinte WHERE cpf = '01234567890'"
+  ],
+  "correta": 4,
+  "comentario": "Certa: o índice hash guarda um código calculado do valor e só atende comparações de igualdade, como cpf = '...'. As outras: BETWEEN é busca por faixa, que pede árvore B; ORDER BY precisa das chaves em ordem, e o hash não mantém ordem; LIKE com prefixo é tratado como faixa e só aproveita B-tree; o operador > também é comparação de faixa."
+ },
+ {
+  "id": "B102",
+  "capitulo": "11-indices-procedimentos-e-gatilhos",
+  "enunciado": "Na Procergs, a tabela guia tem um índice B-tree composto nas colunas (ano, mes, uf), nessa ordem. Pela regra do prefixo mais à esquerda, qual filtro aproveita o índice de forma mais eficiente?",
+  "alternativas": [
+   "WHERE mes = 5 AND uf = 'RS'",
+   "WHERE uf = 'RS'",
+   "WHERE ano = 2025 AND mes = 5",
+   "WHERE mes = 5",
+   "WHERE uf = 'RS' AND mes BETWEEN 1 AND 6"
+  ],
+  "correta": 2,
+  "comentario": "Certa: ano e mes formam um prefixo à esquerda do índice (ano, mes, uf), então a busca vai direto ao trecho certo. As outras: mes e uf sem ano não começam pela primeira coluna; só uf é a última coluna do índice; só mes também pula a coluna da esquerda; uf com faixa de mes também não restringe a coluna ano. A documentação do MySQL diz que, sem prefixo à esquerda, o índice não é usado para a busca; a do PostgreSQL diz que o índice é mais eficiente com restrições nas colunas da esquerda."
+ },
+ {
+  "id": "B103",
+  "capitulo": "11-indices-procedimentos-e-gatilhos",
+  "enunciado": "A coluna nome da tabela servidor, no PostgreSQL do TRE-SC, tem dois índices B-tree: um com a classe de operadores padrão e outro com a classe text_pattern_ops. Qual consulta NÃO consegue usar nenhum desses índices para localizar as linhas?",
+  "alternativas": [
+   "WHERE nome LIKE '%Souza'",
+   "WHERE nome = 'Ana Souza'",
+   "WHERE nome LIKE 'Ana%'",
+   "WHERE nome >= 'M'",
+   "WHERE nome BETWEEN 'A' AND 'C'"
+  ],
+  "correta": 0,
+  "comentario": "Certa: com % no início, o padrão não tem começo fixo e a B-tree não sabe onde começar; o PostgreSQL faz varredura sequencial (conferido com EXPLAIN: Seq Scan). As outras: igualdade usa a B-tree; LIKE com prefixo fixo usa o índice com a classe text_pattern_ops (conferido: Index Scan); >= é faixa, atendida pelo índice com a classe padrão (a documentação avisa que text_pattern_ops não serve para <, <=, > e >=); BETWEEN também é faixa, atendida pelo índice com a classe padrão."
+ },
+ {
+  "id": "B104",
+  "capitulo": "11-indices-procedimentos-e-gatilhos",
+  "enunciado": "Sobre índices agrupados (clustered) e não agrupados, assinale a correta.",
+  "alternativas": [
+   "Uma tabela pode ter vários índices agrupados, um para cada coluna consultada com frequência",
+   "O índice não agrupado guarda as próprias linhas da tabela na ordem da chave",
+   "No SQL Server, criar uma PRIMARY KEY nunca gera índice agrupado, só índice não agrupado",
+   "Uma tabela só pode ter um índice agrupado, porque as linhas só podem ficar gravadas em uma ordem",
+   "No MySQL com InnoDB, os índices secundários não guardam nenhuma informação da chave primária"
+  ],
+  "correta": 3,
+  "comentario": "Certa: o índice agrupado ordena as próprias linhas pela chave, e elas só podem estar em uma ordem física, por isso há no máximo um por tabela. As outras: vários agrupados é impossível pelo mesmo motivo; quem guarda as linhas na ordem da chave é o agrupado, o não agrupado é estrutura separada com ponteiro; no SQL Server a PRIMARY KEY cria índice agrupado se ainda não houver um; no InnoDB cada registro do índice secundário contém as colunas da chave primária."
+ },
+ {
+  "id": "B105",
+  "capitulo": "11-indices-procedimentos-e-gatilhos",
+  "enunciado": "No PostgreSQL do Detran-RS, a tabela contrato tem 6 linhas, 4 com situacao = 'A'. Ela tem dois gatilhos AFTER UPDATE: t_linha (FOR EACH ROW) e t_comando (FOR EACH STATEMENT); cada disparo insere uma linha em log_contrato, que começa vazia. São executados:\nUPDATE contrato SET valor = valor * 1.05 WHERE situacao = 'A';\nUPDATE contrato SET valor = 0 WHERE situacao = 'X';\nQuantas linhas log_contrato terá ao final?",
+  "alternativas": [
+   "4",
+   "5",
+   "2",
+   "8",
+   "6"
+  ],
+  "correta": 4,
+  "comentario": "Certa: o primeiro UPDATE afeta 4 linhas, disparando t_linha 4 vezes e t_comando 1 vez; o segundo não afeta nenhuma linha, mas t_comando dispara mesmo assim, pois gatilho por comando roda uma vez por operação ainda que nenhuma linha mude: 4 + 1 + 1 = 6 (conferido no PostgreSQL 16). As outras: 4 conta só o gatilho por linha; 5 esquece o disparo do comando que não afetou linhas; 8 conta disparos por linha também no segundo UPDATE, que não afetou nada; 2 conta só os disparos por comando."
+ },
+ {
+  "id": "B106",
+  "capitulo": "11-indices-procedimentos-e-gatilhos",
+  "enunciado": "A Prefeitura de Joinville quer um gatilho AFTER DELETE FOR EACH ROW, em PL/pgSQL, que grave numa tabela de auditoria a matrícula e o salário do servidor excluído. De onde a função do gatilho deve ler esses valores?",
+  "alternativas": [
+   "Do registro NEW, que guarda a linha que acabou de ser removida",
+   "Da variável TG_OP, que guarda o conteúdo da linha afetada",
+   "De uma nova consulta SELECT na própria tabela, que ainda mostra a linha depois do DELETE",
+   "Do registro OLD, que guarda a linha como era antes da exclusão",
+   "De NEW e OLD ao mesmo tempo, que em DELETE têm o mesmo conteúdo"
+  ],
+  "correta": 3,
+  "comentario": "Certa: em gatilho por linha, OLD é a linha antiga em UPDATE e DELETE; no DELETE é a linha que sai. As outras: NEW é nulo em DELETE, pois não há linha nova; num AFTER DELETE a linha já foi removida para o próprio comando, então buscá-la de novo não é o caminho; TG_OP só informa o nome da operação ('DELETE'), não os dados; NEW e OLD não são iguais em DELETE, NEW é nulo."
+ },
+ {
+  "id": "B107",
+  "capitulo": "11-indices-procedimentos-e-gatilhos",
+  "enunciado": "No PostgreSQL da Secretaria de Saúde, a tabela empenho tem um gatilho BEFORE INSERT FOR EACH ROW cuja função devolve NULL quando NEW.valor <= 0 e devolve NEW nos demais casos. Partindo da tabela vazia, executa-se:\nINSERT INTO empenho VALUES (1, 150), (2, -40), (3, 0), (4, 90);\nQuantas linhas a tabela terá e qual a soma da coluna valor?",
+  "alternativas": [
+   "4 linhas, soma 200",
+   "2 linhas, soma 240",
+   "Nenhuma linha, pois o comando inteiro é cancelado",
+   "3 linhas, soma 240",
+   "2 linhas, soma 200"
+  ],
+  "correta": 1,
+  "comentario": "Certa: gatilho BEFORE por linha que devolve NULL faz o SGBD pular a operação naquela linha; os valores -40 e 0 são descartados e entram só 150 e 90, somando 240 (conferido no PostgreSQL 16). As outras: 4 linhas ignora o efeito do NULL; 3 linhas trataria o 0 como válido, mas a condição é <= 0; devolver NULL pula só a linha, não cancela o INSERT inteiro (para isso seria preciso gerar um erro); 2 linhas com soma 200 erra a conta, pois 150 + 90 = 240."
+ },
+ {
+  "id": "B108",
+  "capitulo": "11-indices-procedimentos-e-gatilhos",
+  "enunciado": "No PostgreSQL 16, sobre procedimentos (CREATE PROCEDURE) e funções (CREATE FUNCTION), assinale a correta.",
+  "alternativas": [
+   "O procedimento é chamado com CALL e não devolve valor de função; a função é chamada dentro de um comando, como SELECT",
+   "A função é chamada com CALL e pode dar COMMIT; o procedimento só pode ser usado dentro de SELECT",
+   "Procedimento e função são idênticos no PostgreSQL; a diferença é só o nome do comando de criação",
+   "O procedimento precisa da cláusula RETURNS, e a função não pode receber parâmetros",
+   "A função pode dar COMMIT no meio da execução quando chamada em SELECT, mas o procedimento nunca pode controlar transação alguma"
+  ],
+  "correta": 0,
+  "comentario": "Certa: a documentação diz que o procedimento é chamado isoladamente com CALL e não devolve valor de função, enquanto a função é chamada como parte de uma consulta ou comando DML. As outras: inverte os papéis, pois CALL é do procedimento e quem pode dar COMMIT é o procedimento; não são idênticos, diferem na chamada, no retorno e no controle de transação; é o procedimento que não tem RETURNS, e funções recebem parâmetros normalmente; é o contrário, o procedimento pode dar COMMIT (se o CALL não estiver num bloco de transação) e a função não."
+ },
+ {
+  "id": "B109",
+  "capitulo": "11-indices-procedimentos-e-gatilhos",
+  "enunciado": "Sobre índices em bancos relacionais, considere:\nI. Um índice pode evitar que o SGBD leia a tabela inteira, linha por linha, para achar poucos registros.\nII. Cada índice a mais na tabela aumenta o trabalho de INSERT, UPDATE e DELETE, pois o índice também precisa ser atualizado.\nIII. Indexar uma coluna com poucos valores distintos, como sexo, sempre melhora muito as consultas sobre ela.\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I, apenas.",
+   "I e II, apenas.",
+   "I, II e III.",
+   "II e III, apenas.",
+   "II, apenas."
+  ],
+  "correta": 1,
+  "comentario": "Certa: I e II são verdadeiras; o índice evita a varredura completa e, por outro lado, precisa ser mantido em cada alteração da tabela. A III é falsa: a documentação do SQL Server alerta que índice em coluna com muitas linhas e poucos valores distintos pode não melhorar o desempenho. As outras: só I deixa de fora a II, que é verdadeira; só II deixa de fora a I; I, II e III inclui a falsa; II e III inclui a falsa e exclui a I."
+ },
+ {
+  "id": "B110",
+  "capitulo": "11-indices-procedimentos-e-gatilhos",
+  "enunciado": "Um DBA da Celepar quer ver o plano de execução de um DELETE grande sem correr o risco de apagar dados. No PostgreSQL, o que é correto afirmar?",
+  "alternativas": [
+   "EXPLAIN ANALYZE é o mais indicado, pois só estima custos e nunca executa o comando",
+   "EXPLAIN e EXPLAIN ANALYZE executam o DELETE; não há forma de ver o plano sem apagar",
+   "EXPLAIN mostra o plano sem executar; EXPLAIN ANALYZE executa o DELETE de verdade, apagando as linhas",
+   "EXPLAIN só funciona com SELECT; para DELETE é preciso usar SHOW PLAN",
+   "EXPLAIN ANALYZE executa o comando, mas sempre desfaz tudo ao final, então é seguro"
+  ],
+  "correta": 2,
+  "comentario": "Certa: EXPLAIN mostra o plano que o otimizador criaria; com ANALYZE, a documentação diz que o comando é executado de verdade e seus efeitos acontecem normalmente. As outras: EXPLAIN ANALYZE executa, não só estima; o EXPLAIN simples não executa; EXPLAIN aceita DELETE, e SHOW PLAN não é comando do PostgreSQL; EXPLAIN ANALYZE não desfaz sozinho, seria preciso envolvê-lo em BEGIN e ROLLBACK."
+ },
+ {
+  "id": "B111",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "A equipe de arquitetura da Procempa montou uma lista ligando produtos NoSQL ao tipo de modelo de dados. Qual associação está correta?",
+  "alternativas": [
+   "Redis: chave-valor; MongoDB: documento; Cassandra: família de colunas; Neo4j: grafo",
+   "MongoDB: família de colunas; Cassandra: documento; Redis: chave-valor; Neo4j: grafo",
+   "Neo4j: documento; MongoDB: grafo",
+   "Cassandra: chave-valor; Redis: família de colunas",
+   "Redis: grafo; Neo4j: chave-valor; MongoDB: documento; Cassandra: família de colunas"
+  ],
+  "correta": 0,
+  "comentario": "Certa: Redis guarda valores achados pela chave; MongoDB guarda documentos BSON; Cassandra usa o modelo de colunas largas particionadas (família de colunas); Neo4j guarda nós, relações e propriedades. As outras: a lista que põe Redis como grafo e Neo4j como chave-valor troca esses dois; a que põe MongoDB como família de colunas e Cassandra como documento troca esses dois; Neo4j é grafo e MongoDB é documento, invertidos; Cassandra é família de colunas e Redis é chave-valor, invertidos."
+ },
+ {
+  "id": "B112",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "Sobre o teorema CAP, proposto por Eric Brewer para sistemas distribuídos que compartilham dados, qual é a leitura correta?",
+  "alternativas": [
+   "Todo banco distribuído escolhe, de forma fixa, duas das três propriedades e abre mão da terceira em qualquer situação",
+   "O teorema afirma que é possível ter consistência, disponibilidade e tolerância a partição ao mesmo tempo, se houver réplicas suficientes",
+   "A tolerância a partição é opcional, e os bancos NoSQL normalmente abrem mão dela para ganhar consistência",
+   "Quando ocorre partição de rede, o sistema precisa escolher entre consistência e disponibilidade; sem partição, pode ter as duas",
+   "O C do CAP significa consistência no sentido do ACID, isto é, respeito às restrições de integridade do esquema"
+  ],
+  "correta": 3,
+  "comentario": "Certa: Brewer escreveu que a fórmula '2 de 3' engana; partições são raras e, quando presentes, o projetista escolhe entre consistência e disponibilidade. As outras: a escolha não é fixa para qualquer situação, ela vale na partição; em sistema distribuído a partição pode acontecer e não dá para simplesmente abrir mão de tolerá-la; o teorema diz justamente que não dá para ter as três durante a partição; o C do CAP é ter uma cópia única e atualizada do dado, não as restrições de integridade do ACID."
+ },
+ {
+  "id": "B113",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "Muitos bancos NoSQL seguem o modelo BASE, em contraste com o ACID. O que significa a sigla BASE?",
+  "alternativas": [
+   "Banco Atômico, Seguro e Estável",
+   "Bloqueio Automático, Serialização e Escalonamento consistente de transações concorrentes",
+   "Basicamente Atômico, Sem estado e Estritamente consistente",
+   "Base de dados Analítica, Sumarizada e Estruturada",
+   "Basicamente disponível, estado flexível (soft state) e consistência eventual"
+  ],
+  "correta": 4,
+  "comentario": "Certa: BASE vem de Basically Available, Soft state, Eventually consistent, ou seja, prioriza disponibilidade e aceita que as réplicas fiquem iguais com o tempo. As outras: Banco Atômico, Seguro e Estável não é a sigla e lembra propriedades do ACID; Bloqueio Automático, Serialização e Escalonamento mistura termos de controle de concorrência; Basicamente Atômico e Estritamente consistente contradiz a ideia de consistência eventual; Base Analítica, Sumarizada e Estruturada descreve mais um data warehouse do que o BASE."
+ },
+ {
+  "id": "B114",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "Segundo a definição de Bill Inmon, o data warehouse é orientado a assunto, integrado, variante no tempo e não volátil. No contexto do DW da Secretaria da Fazenda, o que quer dizer não volátil?",
+  "alternativas": [
+   "Depois de carregados, os dados não são alterados nem apagados pelas operações do dia a dia; são consultados",
+   "Os dados ficam gravados em memória não volátil, como SSD, e por isso não se perdem quando falta energia elétrica no servidor",
+   "Os dados são atualizados em tempo real a cada transação, como no sistema OLTP de arrecadação",
+   "Cada dado tem uma marca de tempo, o que permite guardar o histórico",
+   "Os dados de várias fontes são padronizados em nomes, códigos e unidades"
+  ],
+  "correta": 0,
+  "comentario": "Certa: não volátil quer dizer que, uma vez no DW, o dado fica estável e não é mudado pela rotina operacional, só lido. As outras: o termo não fala do tipo de memória ou disco; atualização a cada transação é característica do OLTP, que opera o negócio, enquanto o DW atende o OLAP, que analisa; a marca de tempo e o histórico são a característica variante no tempo; padronizar dados de várias fontes é a característica integrado."
+ },
+ {
+  "id": "B115",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "O Badesul está modelando um data mart de financiamentos. Sobre o esquema estrela e o esquema floco de neve, assinale a correta.",
+  "alternativas": [
+   "No esquema estrela, a tabela fato fica normalizada em várias tabelas e as dimensões ficam juntas numa só",
+   "No floco de neve, as dimensões são normalizadas em mais tabelas (ex.: município ligado a estado); na estrela, cada dimensão é uma tabela desnormalizada",
+   "No floco de neve não há tabela fato; só dimensões ligadas entre si",
+   "Estrela e floco de neve diferem só no nome; a estrutura das tabelas é a mesma",
+   "No esquema estrela, as medidas numéricas ficam nas dimensões, e a tabela fato guarda só descrições textuais"
+  ],
+  "correta": 1,
+  "comentario": "Certa: o floco de neve normaliza as dimensões em várias tabelas, enquanto a estrela mantém cada dimensão numa tabela só, ligada direto à fato. As outras: na estrela quem fica no centro é a fato e quem é desnormalizada é a dimensão; o floco de neve também tem tabela fato; os dois diferem justamente na normalização das dimensões; é o contrário, as medidas numéricas ficam na fato e as descrições nas dimensões."
+ },
+ {
+  "id": "B116",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "No DW de atendimentos da Secretaria de Saúde do RS, a fato_atendimento (grão mensal) liga-se a dim_tempo (ano, mes) e dim_unidade (cidade). Para Pelotas há: nov/2024 = 120, dez/2024 = 80, jan/2025 = 150, fev/2025 = 90. Para Rio Grande: nov/2024 = 60, dez/2024 = 70, jan/2025 = 40, fev/2025 = 110. A consulta faz um roll-up de mês para ano:\nSELECT u.cidade, t.ano, SUM(f.qtd)\nFROM fato_atendimento f\nJOIN dim_tempo t ON t.id_tempo = f.id_tempo\nJOIN dim_unidade u ON u.id_unid = f.id_unid\nGROUP BY u.cidade, t.ano;\nQuais totais aparecem para 2025?",
+  "alternativas": [
+   "Pelotas 200 e Rio Grande 130",
+   "Pelotas 440 e Rio Grande 280",
+   "Pelotas 240 e Rio Grande 150",
+   "Pelotas 240 e Rio Grande 130",
+   "Pelotas 150 e Rio Grande 110"
+  ],
+  "correta": 2,
+  "comentario": "Certa: em 2025, Pelotas soma 150 + 90 = 240 e Rio Grande soma 40 + 110 = 150 (conferido no PostgreSQL 16). As outras: 200 e 130 são os totais de 2024; 440 e 280 somam os dois anos, sem agrupar por ano; 150 e 110 são só o maior mês de cada cidade em 2025; 240 e 130 mistura o total de Pelotas em 2025 com o de Rio Grande em 2024."
+ },
+ {
+  "id": "B117",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "Um analista da Prefeitura de Florianópolis olha um cubo de arrecadação com as dimensões tempo, bairro e tributo. Ele fixa o ano de 2025 e passa a ver só bairro × tributo daquele ano. Qual operação OLAP ele fez?",
+  "alternativas": [
+   "Roll-up",
+   "Slice",
+   "Drill-down",
+   "Pivot",
+   "ELT"
+  ],
+  "correta": 1,
+  "comentario": "Certa: slice é selecionar um valor em uma dimensão (ano = 2025), cortando uma fatia do cubo com as demais dimensões. As outras: roll-up resume subindo na hierarquia, como de mês para ano; drill-down detalha descendo na hierarquia, como de ano para mês; pivot gira os eixos da visão sem filtrar; ELT é um jeito de carregar dados no DW (extrair, carregar, transformar), não uma operação de consulta OLAP."
+ },
+ {
+  "id": "B118",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "A Procergs centralizou os logs dos seus sistemas na pilha ELK (Elasticsearch, Logstash e Kibana). Sobre o Elasticsearch, assinale a correta.",
+  "alternativas": [
+   "É um banco chave-valor em memória, como o Redis, e só encontra um log quando se informa a chave exata com que ele foi gravado.",
+   "Guarda os logs em tabelas relacionais normalizadas e usa o bloqueio em duas fases (2PL) para responder às buscas por palavras.",
+   "É um banco de grafos: cada log vira um nó, e a busca percorre as relações entre os nós até achar o termo que foi pedido.",
+   "Não divide os dados entre máquinas: cada índice fica inteiro em um único nó, e as réplicas nunca podem atender leituras.",
+   "Guarda documentos JSON em índices e usa índice invertido, devolvendo os resultados ordenados por uma nota de relevância."
+  ],
+  "correta": 4,
+  "comentario": "Certa: guarda documentos JSON em índices e usa índice invertido, devolvendo os resultados ordenados por uma nota de relevância. O Elasticsearch é um motor de busca e análise distribuído, baseado no Apache Lucene; o índice invertido liga cada termo aos documentos que o contêm, e cada resultado ganha um _score (BM25). As outras: chave-valor em memória é o Redis, e o Elasticsearch busca por palavras, sem exigir a chave; ele não usa tabelas relacionais normalizadas nem 2PL para buscar; grafo de nós e relações é o modelo do Neo4j; o Elasticsearch divide cada índice em shards espalhados pelos nós, e as réplicas são cópias que dão redundância e atendem leituras."
+ },
+ {
+  "id": "B119",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "Sobre escalabilidade em bancos distribuídos como o MongoDB, considere:\nI. Sharding distribui os dados entre várias máquinas, cada uma com uma parte deles.\nII. Replicação mantém cópias dos mesmos dados em várias máquinas, dando redundância e alta disponibilidade.\nIII. Escalar verticalmente é acrescentar mais servidores ao conjunto.\nEstá correto o que se afirma em",
+  "alternativas": [
+   "II e III, apenas.",
+   "I, apenas.",
+   "I e II, apenas.",
+   "I, II e III.",
+   "III, apenas."
+  ],
+  "correta": 2,
+  "comentario": "Certa: I e II estão de acordo com a documentação do MongoDB: sharding distribui os dados entre máquinas, e o replica set mantém o mesmo conjunto de dados em vários processos, para redundância e alta disponibilidade. A III é falsa: acrescentar servidores é escalar horizontalmente; escalar verticalmente é aumentar CPU, memória ou disco de um único servidor. As outras: só I deixa de fora a II, que é verdadeira; II e III inclui a falsa e exclui a I; I, II e III inclui a falsa; só III marca apenas a falsa."
+ },
+ {
+  "id": "B120",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "Na modelagem dimensional de Kimball para o DW do Banrisul, a tabela fato de vendas de seguros foi definida com o grão 'uma linha por apólice vendida'. Sobre fatos, dimensões e grão, assinale a correta.",
+  "alternativas": [
+   "O grão define quais dimensões existem, mas a fato pode misturar linhas diárias e mensais sem problema",
+   "A tabela fato guarda as descrições textuais, como nome do cliente e da agência, e as dimensões guardam os valores numéricos",
+   "Quanto mais grosso o grão (por exemplo, total por ano), mais detalhes a análise consegue mostrar",
+   "Todas as linhas da fato devem ter o mesmo grão; com uma linha por apólice, dá para somar por agência e por mês, mas não o contrário",
+   "As tabelas de dimensão não têm chave primária; quem tem chave é só a tabela fato"
+  ],
+  "correta": 3,
+  "comentario": "Certa: Kimball pede um grão uniforme na tabela fato; partindo do grão fino (por apólice) dá para agregar por agência e mês, mas um total já resumido não volta ao detalhe. As outras: misturar linhas diárias e mensais na mesma fato quebra o grão uniforme; é o contrário, a fato guarda as medidas e as dimensões guardam o contexto textual; grão grosso tem menos detalhe, não mais; cada dimensão tem uma chave primária, e a fato tem chaves estrangeiras que apontam para elas."
+ },
+ {
+  "id": "B121",
+  "capitulo": "13-plsql-cursores-e-excecoes",
+  "enunciado": "Um analista da Procergs escreve um bloco anônimo em PL/SQL no Oracle. Sobre a estrutura desse bloco, assinale a afirmativa correta.",
+  "alternativas": [
+   "As partes DECLARE, BEGIN e EXCEPTION são todas obrigatórias, nessa ordem, antes do END",
+   "A parte EXCEPTION é obrigatória sempre que o bloco tiver algum comando SELECT INTO",
+   "Blocos não podem ser aninhados, isto é, um BEGIN nunca pode conter outro bloco completo",
+   "Um bloco anônimo fica guardado no dicionário de dados e pode ser chamado pelo nome depois",
+   "Só a parte executável, entre BEGIN e END, é obrigatória; DECLARE e EXCEPTION são opcionais"
+  ],
+  "correta": 4,
+  "comentario": "Certa: segundo a documentação da Oracle, só a parte executável é obrigatória; a declarativa (DECLARE) e a de tratamento (EXCEPTION) são opcionais. As outras: DECLARE e EXCEPTION não são obrigatórias; SELECT INTO não obriga a ter EXCEPTION (sem tratador, o erro apenas propaga); o bloco anônimo roda uma vez e não fica guardado no banco, e o que fica guardado com nome é o subprograma; blocos podem ser aninhados, pois um bloco é um comando e pode aparecer onde cabe um comando."
+ },
+ {
+  "id": "B122",
+  "capitulo": "13-plsql-cursores-e-excecoes",
+  "enunciado": "Na Prefeitura de Pelotas, a tabela SERVIDOR tem as colunas matricula, nome e salario. Em PL/SQL, as declarações\nv_sal servidor.salario%TYPE;\nr_serv servidor%ROWTYPE;\ncriam, respectivamente,",
+  "alternativas": [
+   "um gatilho sobre a coluna salario e uma visão que mostra todas as colunas da tabela SERVIDOR",
+   "uma constante com o maior salário da tabela e um cursor que percorre todas as suas linhas",
+   "uma variável já preenchida com o salário da primeira linha e uma cópia física da tabela inteira",
+   "uma variável do mesmo tipo da coluna salario e um registro com um campo para cada coluna",
+   "uma variável NUMBER fixa, que não acompanha mudanças na coluna, e um vetor só de matrículas"
+  ],
+  "correta": 3,
+  "comentario": "Certa: %TYPE declara um item com o mesmo tipo de uma coluna ou variável (e acompanha se a coluna mudar); %ROWTYPE declara um registro com um campo de mesmo nome e tipo para cada coluna da linha. As outras: %TYPE não cria constante nem calcula máximo, e %ROWTYPE não é cursor; nenhuma das duas preenche valor (a variável começa NULL) nem copia a tabela; não se cria gatilho nem visão com esses atributos; a vantagem do %TYPE é justamente acompanhar mudanças no tipo da coluna, e %ROWTYPE traz todas as colunas, não só a matrícula."
+ },
+ {
+  "id": "B123",
+  "capitulo": "13-plsql-cursores-e-excecoes",
+  "enunciado": "No Oracle, a tabela CONTRIBUINTE do Badesul não tem nenhuma linha com uf = 'SC'. Um bloco PL/SQL, sem parte EXCEPTION, executa em sequência:\nSELECT COUNT(*) INTO v_qtd FROM contribuinte WHERE uf = 'SC';\nSELECT nome INTO v_nome FROM contribuinte WHERE uf = 'SC';\nO que acontece?",
+  "alternativas": [
+   "os dois comandos geram NO_DATA_FOUND, pois nenhum dos dois encontra linha com uf = 'SC'",
+   "os dois comandos terminam sem erro, deixando tanto v_qtd quanto v_nome com o valor NULL",
+   "o primeiro guarda 0 em v_qtd, sem erro; o segundo gera a exceção NO_DATA_FOUND",
+   "o primeiro gera TOO_MANY_ROWS, e o segundo deixa v_nome com o valor NULL, sem nenhum erro",
+   "o primeiro guarda NULL em v_qtd e gera NO_DATA_FOUND, e o segundo nem chega a rodar"
+  ],
+  "correta": 2,
+  "comentario": "Certa: um SELECT INTO com função de agregação nunca gera NO_DATA_FOUND, porque COUNT(*) sempre devolve um valor (aqui, 0); já o SELECT INTO comum que não traz linha gera NO_DATA_FOUND. As outras: o COUNT(*) não gera NO_DATA_FOUND; no Oracle o SELECT INTO sem linha não deixa NULL em silêncio (isso é o PL/pgSQL sem STRICT); TOO_MANY_ROWS exige mais de uma linha, e o COUNT devolve uma só; o COUNT(*) devolve 0, não NULL, e não gera erro."
+ },
+ {
+  "id": "B124",
+  "capitulo": "13-plsql-cursores-e-excecoes",
+  "enunciado": "Considere o trecho abaixo, válido em PL/SQL e em PL/pgSQL, com v_total iniciado em 0:\nFOR i IN 1..6 LOOP\n  IF MOD(i, 3) = 0 THEN\n    v_total := v_total + 10;\n  ELSIF MOD(i, 2) = 0 THEN\n    v_total := v_total + i;\n  ELSE\n    v_total := v_total + 1;\n  END IF;\nEND LOOP;\nAo final, v_total vale",
+  "alternativas": [
+   "24",
+   "34",
+   "21",
+   "28",
+   "18"
+  ],
+  "correta": 3,
+  "comentario": "Certa: i=1 soma 1 (total 1); i=2 soma 2 (3); i=3 soma 10 (13); i=4 soma 4 (17); i=5 soma 1 (18); i=6 é múltiplo de 3, entra no primeiro ramo e soma 10 (28). Rodado no PostgreSQL 16: 28. As outras: 24 trata o 6 como par no ELSIF, mas o IF testa antes o múltiplo de 3; 21 é só a soma de 1 a 6; 34 soma 10 e também 6 no i=6, mas o IF executa um único ramo; 18 é o total parado no i=5."
+ },
+ {
+  "id": "B125",
+  "capitulo": "13-plsql-cursores-e-excecoes",
+  "enunciado": "Sobre pacotes (packages) em PL/SQL do Oracle, considere as afirmativas.\nI. A especificação declara os itens públicos, que podem ser usados fora do pacote.\nII. O corpo implementa os subprogramas e cursores declarados na especificação e pode ter itens privados.\nIII. Qualquer alteração no corpo obriga a reescrever a especificação e todas as chamadas ao pacote.\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I, apenas",
+   "II, apenas",
+   "I e III, apenas",
+   "I, II e III",
+   "I e II, apenas"
+  ],
+  "correta": 4,
+  "comentario": "Certa: a especificação declara os itens públicos (I) e o corpo traz o código dos subprogramas e as consultas dos cursores públicos, podendo ter itens privados (II). As outras: só I ou só II deixam de fora uma afirmativa verdadeira; III é falsa, pois a documentação diz que dá para mudar o corpo sem mudar a especificação nem as referências aos itens públicos (o corpo é uma caixa-preta), por isso I e III e as três juntas também erram."
+ },
+ {
+  "id": "B126",
+  "capitulo": "13-plsql-cursores-e-excecoes",
+  "enunciado": "No Oracle, a tabela SERVIDOR do TRE-RS tem 5 linhas, 3 delas com uf = 'RS'. Dentro de um bloco PL/SQL, logo após o comando\nUPDATE servidor SET salario = salario * 1.05 WHERE uf = 'RS';\nos atributos do cursor implícito valem",
+  "alternativas": [
+   "SQL%ROWCOUNT = 3, SQL%FOUND = FALSE e SQL%ISOPEN = TRUE",
+   "SQL%ROWCOUNT = 5, SQL%FOUND = TRUE e SQL%ISOPEN = TRUE",
+   "SQL%ROWCOUNT = 3, SQL%FOUND = TRUE e SQL%ISOPEN = FALSE",
+   "SQL%ROWCOUNT = 0, SQL%NOTFOUND = TRUE e SQL%ISOPEN = FALSE",
+   "SQL%ROWCOUNT = 1, SQL%FOUND = TRUE e SQL%ISOPEN = NULL"
+  ],
+  "correta": 2,
+  "comentario": "Certa: SQL%ROWCOUNT conta as linhas afetadas pelo UPDATE (3), SQL%FOUND é TRUE porque ao menos uma linha foi afetada, e SQL%ISOPEN é sempre FALSE, pois o banco fecha o cursor implícito logo após o comando. As outras: 5 é o total da tabela, não das linhas afetadas, e SQL%ISOPEN nunca é TRUE; com 3 linhas afetadas SQL%FOUND é TRUE; 0 e SQL%NOTFOUND = TRUE valeriam só se nenhuma linha fosse alterada; ROWCOUNT não é 1 (é o total de linhas, não um indicador), e SQL%ISOPEN nunca vale NULL, nem antes do primeiro comando; o que vale NULL antes de qualquer comando SQL são SQL%FOUND, SQL%NOTFOUND e SQL%ROWCOUNT."
+ },
+ {
+  "id": "B127",
+  "capitulo": "13-plsql-cursores-e-excecoes",
+  "enunciado": "Na Celepar, um programador usa um cursor explícito c em PL/SQL do Oracle. Assinale a afirmativa correta.",
+  "alternativas": [
+   "A sequência certa é OPEN, DECLARE, FETCH e CLOSE, e o DECLARE pode vir depois do BEGIN",
+   "Quando o FETCH não traz linha, c%NOTFOUND fica TRUE; reabrir o cursor aberto gera CURSOR_ALREADY_OPEN",
+   "Logo após o OPEN e antes do primeiro FETCH, c%ROWCOUNT vale NULL e c%FOUND vale FALSE",
+   "No cursor FOR loop, o programador precisa dar OPEN antes do laço e CLOSE logo depois dele",
+   "Depois do CLOSE, consultar c%ROWCOUNT devolve o total de linhas lidas, sem erro algum"
+  ],
+  "correta": 1,
+  "comentario": "Certa: c%NOTFOUND é TRUE quando o último FETCH não trouxe linha, e abrir um cursor explícito que já está aberto gera CURSOR_ALREADY_OPEN. As outras: a ordem é declarar (no DECLARE), abrir, buscar e fechar; logo após o OPEN, %ROWCOUNT vale 0 e %FOUND vale NULL; o cursor FOR loop abre, busca e fecha o cursor sozinho; depois do CLOSE, consultar qualquer atributo que não seja %ISOPEN gera INVALID_CURSOR."
+ },
+ {
+  "id": "B128",
+  "capitulo": "13-plsql-cursores-e-excecoes",
+  "enunciado": "Numa procedure PL/SQL da PGE-RS, o analista quer devolver ao chamador um erro com número e mensagem próprios quando o valor de um precatório passa do limite. Assinale o comando correto.",
+  "alternativas": [
+   "RAISE_APPLICATION_ERROR(-20500, 'Valor acima do limite'), com número de -20000 a -20999",
+   "RAISE_APPLICATION_ERROR(20500, 'Valor acima do limite'), pois o número precisa ser positivo",
+   "RAISE NO_DATA_FOUND('Valor acima do limite'), pois as exceções predefinidas aceitam mensagem",
+   "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Valor acima do limite', que é a sintaxe do Oracle",
+   "RAISE_APPLICATION_ERROR(-1476, 'Valor acima do limite'), usando o número de ZERO_DIVIDE"
+  ],
+  "correta": 0,
+  "comentario": "Certa: RAISE_APPLICATION_ERROR recebe um código inteiro na faixa de -20000 a -20999 e uma mensagem de até 2048 bytes. As outras: -1476 é o código de ZERO_DIVIDE e está fora da faixa permitida; o número tem de ser negativo, dentro da faixa; RAISE com exceção predefinida não recebe mensagem entre parênteses; SIGNAL SQLSTATE '45000' é a forma do MySQL, não do Oracle."
+ },
+ {
+  "id": "B129",
+  "capitulo": "13-plsql-cursores-e-excecoes",
+  "enunciado": "No PostgreSQL 16, a tabela PROTOCOLO (num INTEGER PRIMARY KEY, setor VARCHAR(20)) está vazia. Executa-se:\nDO $$\nBEGIN\n  INSERT INTO protocolo VALUES (1, 'Protocolo');\n  BEGIN\n    INSERT INTO protocolo VALUES (2, 'Arquivo');\n    INSERT INTO protocolo VALUES (3, 'Juridico');\n    INSERT INTO protocolo VALUES (2, 'Repetido');\n  EXCEPTION\n    WHEN unique_violation THEN\n      INSERT INTO protocolo VALUES (9, 'Erro');\n  END;\n  INSERT INTO protocolo VALUES (4, 'Financeiro');\nEND $$;\nQuantas linhas a tabela tem ao final?",
+  "alternativas": [
+   "5",
+   "3",
+   "4",
+   "2",
+   "0"
+  ],
+  "correta": 1,
+  "comentario": "Certa: o terceiro INSERT do bloco interno repete a chave 2 e gera unique_violation; quando o EXCEPTION pega o erro, o PL/pgSQL desfaz tudo o que o bloco interno gravou (as linhas 2 e 3); depois rodam o INSERT do tratador (9) e o INSERT final (4). Ficam 1, 9 e 4: 3 linhas (rodado no PostgreSQL 16). As outras: 5 ignora que as linhas 2 e 3 são desfeitas; 4 desfaz só a linha repetida; 2 esquece a linha 9 gravada pelo tratador; 0 supõe que o erro derruba o bloco inteiro, mas ele foi tratado."
+ },
+ {
+  "id": "B130",
+  "capitulo": "13-plsql-cursores-e-excecoes",
+  "enunciado": "Numa stored procedure do MySQL que percorre um cursor, o programador declara:\nDECLARE CONTINUE HANDLER FOR NOT FOUND SET fim = 1;\nSobre esse comando, assinale a afirmativa correta.",
+  "alternativas": [
+   "Quando o FETCH não achar mais linhas, fim recebe 1 e a execução segue no comando seguinte",
+   "O handler deve ser declarado antes das variáveis e dos cursores, logo no início do BEGIN",
+   "NOT FOUND só é disparado por divisão por zero e chave duplicada, nunca pelo fim do cursor",
+   "Quando o cursor acabar, a procedure é encerrada na hora, porque CONTINUE e EXIT são sinônimos",
+   "Para gerar um erro próprio no MySQL, usa-se RAISE_APPLICATION_ERROR dentro do handler"
+  ],
+  "correta": 0,
+  "comentario": "Certa: NOT FOUND cobre a classe de SQLSTATE '02', que ocorre quando o cursor não tem mais linhas; com CONTINUE, o handler executa SET fim = 1 e o programa continua. As outras: com EXIT o bloco BEGIN ... END termina, por isso CONTINUE e EXIT não são sinônimos; a ordem exigida é variáveis e condições, depois cursores e só então handlers; divisão por zero e chave duplicada são erros (SQLEXCEPTION), não NOT FOUND; no MySQL o erro próprio é gerado com SIGNAL, e RAISE_APPLICATION_ERROR é do Oracle."
+ },
+ {
+  "id": "B131",
+  "capitulo": "14-administracao-organizacao-e-seguranca",
+  "enunciado": "Ao instalar servidores de banco de dados na Procergs, um analista anota as portas TCP padrão de cada SGBD. Assinale a associação correta.",
+  "alternativas": [
+   "Oracle 5432, MySQL 1521 e PostgreSQL 3306",
+   "Oracle 1521, MySQL 3306 e PostgreSQL 5432",
+   "Oracle 1433, MySQL 5432 e PostgreSQL 3306",
+   "Oracle 3306, MySQL 1521 e PostgreSQL 5432",
+   "Oracle 1521, MySQL 5432 e PostgreSQL 3306"
+  ],
+  "correta": 1,
+  "comentario": "Certa: o listener do Oracle Net usa 1521, o MySQL usa 3306 no protocolo clássico e o PostgreSQL usa 5432, todas modificáveis na configuração. As outras: trocam os números entre os SGBDs; 5432 é do PostgreSQL, não do Oracle; 1433 não é porta do Oracle; 3306 é do MySQL; 5432 não é do MySQL nem 3306 do PostgreSQL."
+ },
+ {
+  "id": "B132",
+  "capitulo": "14-administracao-organizacao-e-seguranca",
+  "enunciado": "No Oracle, a organização lógica do armazenamento, da menor para a maior unidade, segue a ordem",
+  "alternativas": [
+   "tablespace, segmento, extensão e bloco de dados",
+   "bloco de dados, segmento, extensão e tablespace",
+   "bloco de dados, extensão, segmento e tablespace",
+   "extensão, bloco de dados, tablespace e segmento",
+   "datafile, tablespace, segmento e bloco de dados"
+  ],
+  "correta": 2,
+  "comentario": "Certa: o bloco de dados é a menor unidade; a extensão é um conjunto de blocos contíguos; o segmento é o conjunto de extensões de um objeto, como uma tabela; o tablespace é o contêiner lógico de segmentos. As outras: tablespace, segmento, extensão e bloco é a ordem inversa, da maior para a menor; segmento é maior que extensão, não menor; extensão é feita de blocos, logo vem depois do bloco, e o segmento fica abaixo do tablespace; datafile é estrutura física, não lógica, e a ordem está invertida."
+ },
+ {
+  "id": "B133",
+  "capitulo": "14-administracao-organizacao-e-seguranca",
+  "enunciado": "Sobre o Oracle Database, considere as afirmativas.\nI. A instância é formada pela memória (SGA) e pelos processos de fundo, e está ligada a um único banco.\nII. O control file registra a estrutura física do banco, e o redo log online registra as mudanças feitas nos dados.\nIII. Privilégio de sistema é a permissão para uma ação sobre um objeto específico, como SELECT na tabela RH.SERVIDOR.\nEstá correto o que se afirma em",
+  "alternativas": [
+   "III, apenas",
+   "I, apenas",
+   "II e III, apenas",
+   "I, II e III",
+   "I e II, apenas"
+  ],
+  "correta": 4,
+  "comentario": "Certa: I e II estão de acordo com o glossário da Oracle (instância = SGA + processos de fundo, associada a um só banco; control file com a estrutura física; redo log online com as mudanças). As outras: só I deixa de fora a II, que é verdadeira; III é falsa, pois a ação sobre um objeto específico é privilégio de objeto, e o de sistema é a ação geral ou sobre qualquer objeto de um tipo; por isso II e III, as três juntas e só III também erram."
+ },
+ {
+  "id": "B134",
+  "capitulo": "14-administracao-organizacao-e-seguranca",
+  "enunciado": "Sobre a organização do PostgreSQL 16, assinale a afirmativa correta.",
+  "alternativas": [
+   "Um schema contém vários databases, e uma conexão consulta tabelas de todos os databases do cluster",
+   "Os arquivos do WAL ficam dentro de cada schema, num subdiretório próprio chamado pg_schema_wal",
+   "A hierarquia é cluster, database, schema e tabela, e cada tabela fica em arquivo próprio",
+   "As tabelas são guardadas em páginas de 64 kB, tamanho que pode ser mudado com ALTER TABLE",
+   "Tablespace no PostgreSQL é um arquivo autônomo, que pode ser copiado e anexado a outro cluster"
+  ],
+  "correta": 2,
+  "comentario": "Certa: a documentação dá a hierarquia cluster, database, schema e tabela, e diz que cada tabela e cada índice é guardado em arquivo separado. As outras: é o database que contém schemas, e uma conexão acessa um só database; o WAL fica no subdiretório pg_wal do diretório de dados; tablespaces dependem de metadados do diretório principal e não podem ser anexados a outro cluster; a página padrão tem 8 kB (SHOW block_size deu 8192) e só muda ao compilar o servidor."
+ },
+ {
+  "id": "B135",
+  "capitulo": "14-administracao-organizacao-e-seguranca",
+  "enunciado": "Na Prefeitura de Caxias do Sul, um servidor MySQL 8 tem tabelas InnoDB e MyISAM. Assinale a afirmativa correta.",
+  "alternativas": [
+   "CREATE SCHEMA cria um schema dentro de um database já existente, como no PostgreSQL",
+   "MyISAM tem COMMIT e ROLLBACK e bloqueia só a linha alterada; já o InnoDB bloqueia a tabela inteira",
+   "Todas as tabelas de um mesmo database precisam usar obrigatoriamente o mesmo motor",
+   "InnoDB tem transações com COMMIT e ROLLBACK e bloqueio por linha; MyISAM não tem transações",
+   "Cada tabela InnoDB file-per-table fica num arquivo de extensão .myd dentro do database"
+  ],
+  "correta": 3,
+  "comentario": "Certa: o InnoDB é transacional (ACID, com COMMIT, ROLLBACK e recuperação após queda) e bloqueia por linha; o MyISAM não tem transações e bloqueia a tabela. As outras: no MySQL, CREATE SCHEMA é sinônimo de CREATE DATABASE; as características de MyISAM e InnoDB estão trocadas; cada tabela pode ter seu próprio motor; a tabela InnoDB file-per-table fica no arquivo nome_da_tabela.ibd."
+ },
+ {
+  "id": "B136",
+  "capitulo": "14-administracao-organizacao-e-seguranca",
+  "enunciado": "Um auditor, conectado ao Oracle com um usuário comum, quer listar as tabelas de outros schemas sobre as quais recebeu privilégio, além das suas próprias. A visão do dicionário adequada é",
+  "alternativas": [
+   "ALL_TABLES",
+   "USER_TABLES",
+   "DBA_TABLES",
+   "V$DATAFILE",
+   "UNIFIED_AUDIT_TRAIL"
+  ],
+  "correta": 0,
+  "comentario": "Certa: as visões ALL_ mostram os objetos que o usuário possui e também aqueles a que tem acesso por privilégio ou role. As outras: USER_TABLES mostra só as tabelas do próprio usuário; DBA_TABLES mostra todas as tabelas do banco e é destinada a administradores; V$DATAFILE é visão dinâmica de desempenho, com dados dos datafiles; UNIFIED_AUDIT_TRAIL mostra os registros da auditoria unificada, não a lista de tabelas."
+ },
+ {
+  "id": "B137",
+  "capitulo": "14-administracao-organizacao-e-seguranca",
+  "enunciado": "No Badesul, o DBA faz backup completo no domingo à noite e um backup parcial em cada noite de segunda a quinta. O disco falha na sexta pela manhã. Pela definição usual (diferencial: o que mudou desde o último completo; incremental: o que mudou desde o último backup de qualquer tipo), quantos conjuntos, contando o completo, precisam ser restaurados?",
+  "alternativas": [
+   "5 conjuntos com diferenciais e 2 com incrementais",
+   "2 conjuntos com diferenciais e 5 com incrementais",
+   "1 conjunto com diferenciais, o de quinta, e 4 com incrementais",
+   "2 conjuntos nos dois casos, pois só o último parcial importa",
+   "5 conjuntos nos dois casos, pois todo parcial deve ser restaurado"
+  ],
+  "correta": 1,
+  "comentario": "Certa: com diferenciais, basta o completo de domingo e o diferencial mais recente (quinta): 2. Com incrementais, é preciso o completo e todos os incrementais em ordem (segunda, terça, quarta e quinta): 5. As outras: os números estão trocados; no incremental cada dia guarda só a mudança do dia, então não basta o último; o diferencial sempre precisa do completo como base; no diferencial não é preciso restaurar os parciais anteriores ao último."
+ },
+ {
+  "id": "B138",
+  "capitulo": "14-administracao-organizacao-e-seguranca",
+  "enunciado": "Sobre ferramentas e rotinas de administração de bancos de dados, assinale a afirmativa correta.",
+  "alternativas": [
+   "O pg_dump copia todos os databases do cluster e também os roles, sem precisar do pg_dumpall",
+   "Os utilitários expdp e impdp fazem backup físico, e o RMAN faz só backup lógico das tabelas",
+   "O VACUUM FULL roda junto com INSERT e UPDATE na tabela, sem nenhum bloqueio exclusivo",
+   "O ANALYZE coleta estatísticas das tabelas, que o otimizador do PostgreSQL usa no plano",
+   "O mysqldump copia os arquivos .ibd byte a byte, por isso gera um backup físico do MySQL"
+  ],
+  "correta": 3,
+  "comentario": "Certa: ANALYZE coleta estatísticas do conteúdo das tabelas e as grava em pg_statistic, e o otimizador as usa para escolher o plano mais eficiente. As outras: o pg_dump copia um só database, e roles e tablespaces exigem pg_dumpall; o VACUUM FULL exige bloqueio ACCESS EXCLUSIVE e reescreve a tabela; o Data Pump (expdp/impdp) faz backup lógico e o RMAN faz backup físico; o mysqldump é backup lógico, que gera comandos SQL."
+ },
+ {
+  "id": "B139",
+  "capitulo": "14-administracao-organizacao-e-seguranca",
+  "enunciado": "O pg_hba.conf de um servidor PostgreSQL da Celepar tem, nesta ordem, as linhas:\nhost  all  all  10.1.0.0/16  reject\nhost  all  all  10.1.5.0/24  scram-sha-256\nhost  all  all  0.0.0.0/0    trust\nUm usuário tenta se conectar por TCP/IP a partir do endereço 10.1.5.20. O resultado é que a conexão",
+  "alternativas": [
+   "é recusada, pois vale a primeira linha que casa, e 10.1.5.20 está dentro de 10.1.0.0/16",
+   "entra sem senha, pois a última linha, com trust, vale para qualquer endereço de origem",
+   "pede a senha e, se ela falhar, o servidor tenta em seguida a linha com o método trust",
+   "é aceita sem senha, porque o método reject só vale para conexões locais por socket",
+   "pede senha por SCRAM-SHA-256, pois a linha com a faixa de endereços mais específica sempre tem prioridade"
+  ],
+  "correta": 0,
+  "comentario": "Certa: o PostgreSQL usa a primeira linha que casar com tipo de conexão, endereço, banco e usuário; 10.1.5.20 está na faixa 10.1.0.0/16 da primeira linha, cujo método é reject. As outras: não existe prioridade da faixa mais específica, vale a ordem do arquivo; a linha com trust nem é examinada, pois uma anterior já casou; não há tentativa da linha seguinte quando a autenticação falha; reject vale para o tipo da linha, aqui host (TCP/IP)."
+ },
+ {
+  "id": "B140",
+  "capitulo": "14-administracao-organizacao-e-seguranca",
+  "enunciado": "Um sistema da Prefeitura de Pelotas monta a consulta juntando três pedaços de texto: SELECT COUNT(*) FROM contribuinte WHERE cpf = ' (com apóstrofo no fim), a entrada digitada e um apóstrofo final. A tabela tem 4 contribuintes. Um atacante digita x' OR '1'='1. No PostgreSQL, a consulta montada devolve ____; se a mesma entrada fosse passada como parâmetro de uma consulta preparada (WHERE cpf = $1), devolveria ____.",
+  "alternativas": [
+   "0 e 4",
+   "1 e 1",
+   "4 e 4",
+   "erro de sintaxe e 0",
+   "4 e 0"
+  ],
+  "correta": 4,
+  "comentario": "Certa: colada no comando, a entrada gera WHERE cpf = 'x' OR '1'='1', condição verdadeira para todas as linhas, e o COUNT dá 4; como parâmetro, o texto inteiro vira só um valor de CPF, que não existe, e o COUNT dá 0 (os dois casos rodados no PostgreSQL 16). As outras: os números estão invertidos; nenhuma das duas formas devolve 1, pois nenhum CPF é igual ao texto digitado e o OR libera todas; o comando montado é sintaticamente válido, por isso não dá erro; com parâmetro a entrada não altera a sintaxe, logo não devolve 4."
+ },
+ {
+  "id": "B141",
+  "capitulo": "15-big-data-mineracao-e-aprendizado-de-maquina",
+  "enunciado": "A Procergs avalia um projeto de Big Data que recebe, a cada segundo, leituras de milhares de sensores de trânsito, além de fotos de câmeras e planilhas enviadas pelas prefeituras. Sobre os Vs do Big Data, assinale a correta.",
+  "alternativas": [
+   "Velocidade é a taxa com que os dados chegam; variedade é a mistura de tipos e fontes, como leituras, fotos e planilhas",
+   "Variedade significa que os dados chegam sempre no mesmo formato, o que permite guardar tudo em uma única tabela",
+   "Volume trata da rapidez com que os dados chegam e precisam ser tratados, como as leituras de sensores a cada segundo",
+   "Veracidade mede o tamanho total do conjunto de dados, em terabytes ou petabytes, guardado nos servidores do cluster",
+   "Valor indica a velocidade da rede entre os servidores do cluster, que precisa ser alta para o projeto ser viável"
+  ],
+  "correta": 0,
+  "comentario": "Certa: velocidade é a taxa de chegada dos dados e variedade é a diversidade de tipos, fontes e formatos. As outras: a rapidez de chegada é velocidade, não volume (volume é o tamanho); variedade é justamente o contrário de formato único; o tamanho do conjunto é volume, e veracidade trata da exatidão e da confiança no dado; valor é a riqueza que se tira dos dados, não a velocidade da rede."
+ },
+ {
+  "id": "B142",
+  "capitulo": "15-big-data-mineracao-e-aprendizado-de-maquina",
+  "enunciado": "O TCE-RS recebe três tipos de arquivo: (1) a tabela de empenhos de um banco relacional, com colunas fixas; (2) arquivos JSON de uma API, com marcações de campo, mas nem sempre os mesmos campos em cada registro; (3) gravações em áudio das sessões plenárias. A classificação correta, nessa ordem, é:",
+  "alternativas": [
+   "(1) semiestruturado; (2) estruturado; (3) não estruturado",
+   "(1) estruturado; (2) não estruturado; (3) semiestruturado",
+   "(1) estruturado; (2) semiestruturado; (3) não estruturado",
+   "(1) estruturado; (2) estruturado; (3) semiestruturado",
+   "(1) não estruturado; (2) semiestruturado; (3) estruturado"
+  ],
+  "correta": 2,
+  "comentario": "Certa: tabela com modelo definido antes é estruturada; JSON e XML trazem marcações, mas sem esquema rígido, e por isso são semiestruturados; áudio não tem modelo de dados predefinido e é não estruturado. As outras: trocar JSON e áudio de lugar inverte os conceitos; a tabela relacional não é semiestruturada e o JSON de campos variáveis não é estruturado; o JSON tem marcações e o áudio não tem nenhuma; a tabela de empenhos tem colunas fixas, logo não é não estruturada, e o áudio não é estruturado."
+ },
+ {
+  "id": "B143",
+  "capitulo": "15-big-data-mineracao-e-aprendizado-de-maquina",
+  "enunciado": "Sobre o Apache Hadoop, considere as afirmações.\nI. No HDFS, os arquivos são divididos em blocos guardados em DataNodes, e um NameNode gerencia o espaço de nomes (os metadados).\nII. No MapReduce, a fase map gera pares chave-valor; o framework ordena e agrupa esses pares por chave; a fase reduce combina os valores de cada chave.\nIII. O HDFS foi projetado para muitas alterações pequenas e interativas no meio dos arquivos, com baixa latência, como um banco OLTP.\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I, apenas",
+   "II, apenas",
+   "I, II e III",
+   "I e II, apenas",
+   "II e III, apenas"
+  ],
+  "correta": 3,
+  "comentario": "Certa: I e II descrevem a arquitetura mestre/escravo do HDFS e o fluxo map, agrupamento por chave e reduce. As outras: só I deixa de fora a II, que também está certa; só II deixa de fora a I; I, II e III inclui a III, que está errada, pois o HDFS é feito para processamento em lote, no modelo gravar uma vez e ler muitas, priorizando vazão e não baixa latência; II e III inclui a III errada e exclui a I certa."
+ },
+ {
+  "id": "B144",
+  "capitulo": "15-big-data-mineracao-e-aprendizado-de-maquina",
+  "enunciado": "Na Secretaria da Fazenda de Santa Catarina, uma equipe segue o processo KDD descrito por Fayyad, Piatetsky-Shapiro e Smyth (1996) para achar padrões de sonegação. Assinale a correta.",
+  "alternativas": [
+   "Mineração de dados e KDD são sinônimos exatos: os dois nomes indicam o processo inteiro, da seleção até a avaliação",
+   "A mineração é uma das etapas do KDD; antes dela vêm seleção, pré-processamento e transformação, e depois a interpretação",
+   "O KDD é estritamente sequencial: terminada uma etapa, a equipe não pode mais voltar a ela, mesmo com resultado ruim",
+   "A interpretação e a avaliação dos padrões vêm antes da seleção dos dados, para definir o que será minerado em seguida",
+   "O pré-processamento é a etapa final do KDD, na qual os padrões encontrados viram relatórios para os gestores da Fazenda"
+  ],
+  "correta": 1,
+  "comentario": "Certa: no KDD, a mineração de dados é a etapa que aplica os algoritmos, entre a transformação e a interpretação/avaliação. As outras: o artigo distingue KDD (processo inteiro) de mineração (uma etapa); o processo é interativo e iterativo, com volta a etapas anteriores; interpretação e avaliação vêm no fim, depois da mineração; pré-processamento (limpeza) vem no começo, logo após a seleção."
+ },
+ {
+  "id": "B145",
+  "capitulo": "15-big-data-mineracao-e-aprendizado-de-maquina",
+  "enunciado": "A Prefeitura de Caxias do Sul analisou 8 pedidos de material: {papel, toner}, {papel, caneta}, {papel, toner, caneta}, {toner}, {papel, toner}, {caneta}, {papel}, {papel, toner, grampo}. Para a regra de associação {papel} → {toner}, o suporte e a confiança são, respectivamente:",
+  "alternativas": [
+   "62,5% e 80%",
+   "50% e 80%",
+   "75% e 66,7%",
+   "50% e 66,7%",
+   "66,7% e 50%"
+  ],
+  "correta": 3,
+  "comentario": "Certa: papel aparece em 6 pedidos, toner em 5 e os dois juntos em 4. Suporte = 4/8 = 50%; confiança = 4/6 ≈ 66,7%. As outras: 62,5% é o suporte só de toner (5/8) e 80% é a confiança da regra inversa {toner} → {papel} (4/5); 50% e 80% usa a confiança da regra inversa; 75% é o suporte só de papel (6/8), não do par; 66,7% e 50% troca a ordem pedida."
+ },
+ {
+  "id": "B146",
+  "capitulo": "15-big-data-mineracao-e-aprendizado-de-maquina",
+  "enunciado": "Associe cada situação da Celepar ao tipo de aprendizado.\n(1) Prever se um pedido de licença será deferido, a partir de 5 mil pedidos antigos já marcados como deferido ou indeferido.\n(2) Separar cidadãos em grupos por perfil de uso do portal, sem nenhum grupo definido antes.\n(3) Um programa que controla semáforos testa ações e recebe recompensa quando a fila de carros diminui.\nA sequência correta é:",
+  "alternativas": [
+   "semissupervisionado; supervisionado; não supervisionado",
+   "não supervisionado; supervisionado; por reforço",
+   "supervisionado; por reforço; não supervisionado",
+   "por reforço; não supervisionado; supervisionado",
+   "supervisionado; não supervisionado; por reforço"
+  ],
+  "correta": 4,
+  "comentario": "Certa: (1) todos os exemplos de treino têm a resposta (rótulo), então é supervisionado; (2) não há rótulo e o objetivo é achar grupos, então é não supervisionado (agrupamento); (3) um agente age no ambiente e aprende por recompensa, então é por reforço. As outras: trocar (1) e (2) inverte a presença de rótulo; a situação (2) não tem recompensa nem agente agindo; a situação (1) tem rótulos prontos, não recompensa; semissupervisionado exigiria só parte dos exemplos rotulada, e a (3) não é não supervisionada."
+ },
+ {
+  "id": "B147",
+  "capitulo": "15-big-data-mineracao-e-aprendizado-de-maquina",
+  "enunciado": "Um analista do Banrisul estuda algoritmos de aprendizado de máquina. Assinale a correta.",
+  "alternativas": [
+   "A regressão logística serve para prever valores contínuos, como o saldo médio do cliente, e por isso leva 'regressão' no nome",
+   "O k-means é não supervisionado e forma k grupos; a árvore de decisão é supervisionada e faz classificação e regressão",
+   "O k-NN e o k-means são não supervisionados e agrupam os dados; nos dois, o k é o número de grupos a formar no fim",
+   "O Naive Bayes é um algoritmo de agrupamento sem rótulos que supõe que os atributos dependem fortemente uns dos outros",
+   "A SVM é um método não supervisionado usado só para agrupar clientes parecidos, sem servir para classificação de casos"
+  ],
+  "correta": 1,
+  "comentario": "Certa: o k-means agrupa dados sem rótulo em k grupos, e a árvore de decisão é um método supervisionado de classificação e regressão. As outras: apesar do nome, a regressão logística é um modelo de classificação; o k-NN é supervisionado e o k é o número de vizinhos que votam, enquanto no k-means o k é o número de grupos; o Naive Bayes é supervisionado, de classificação, e supõe independência condicional entre os atributos; a SVM é supervisionada e serve a classificação, regressão e detecção de outliers."
+ },
+ {
+  "id": "B148",
+  "capitulo": "15-big-data-mineracao-e-aprendizado-de-maquina",
+  "enunciado": "No cadastro de servidores da Prefeitura de Pelotas há três variáveis: escolaridade (fundamental, médio, superior), número de dependentes e salário. A classificação correta, nessa ordem, é:",
+  "alternativas": [
+   "qualitativa ordinal; quantitativa discreta; quantitativa contínua",
+   "quantitativa discreta; qualitativa ordinal; quantitativa contínua",
+   "qualitativa ordinal; quantitativa contínua; quantitativa discreta",
+   "qualitativa nominal; quantitativa discreta; qualitativa ordinal",
+   "qualitativa nominal; quantitativa contínua; quantitativa discreta"
+  ],
+  "correta": 0,
+  "comentario": "Certa: escolaridade tem categorias com ordem (ordinal); número de dependentes é contagem (discreta); salário é medida em um intervalo de números reais (contínua). As outras: escolaridade não é nominal, pois há ordem, e dependentes não é contínua; a escolaridade não é quantitativa e dependentes não é qualitativa; trocar discreta e contínua erra as duas quantitativas; salário não é qualitativo e escolaridade não é nominal."
+ },
+ {
+  "id": "B149",
+  "capitulo": "15-big-data-mineracao-e-aprendizado-de-maquina",
+  "enunciado": "Um modelo do TRE-RS aponta suspeitas de filiação partidária irregular. No teste com 200 casos houve 36 verdadeiros positivos, 4 falsos positivos, 12 falsos negativos e 148 verdadeiros negativos. Acurácia, precisão e revocação valem, respectivamente:",
+  "alternativas": [
+   "92%, 75% e 90%",
+   "92%, 90% e 25%",
+   "90%, 92% e 75%",
+   "75%, 90% e 92%",
+   "92%, 90% e 75%"
+  ],
+  "correta": 4,
+  "comentario": "Certa: acurácia = (36 + 148)/200 = 184/200 = 92%; precisão = VP/(VP + FP) = 36/40 = 90%; revocação = VP/(VP + FN) = 36/48 = 75%. As outras: 92%, 75% e 90% troca precisão e revocação; 90%, 92% e 75% troca acurácia e precisão; 75%, 90% e 92% põe a revocação no lugar da acurácia; 25% é a fração de positivos reais que o modelo deixou escapar (12/48), não a revocação."
+ },
+ {
+  "id": "B150",
+  "capitulo": "15-big-data-mineracao-e-aprendizado-de-maquina",
+  "enunciado": "Um cientista de dados do Badesul treinou uma árvore de decisão muito profunda. Ela acertou 99% dos casos de treino, mas só 70% dos casos de teste, que nunca tinha visto. Assinale a correta.",
+  "alternativas": [
+   "É underfitting: o modelo é simples demais, e a correção é aumentar ainda mais a profundidade da árvore de decisão",
+   "O resultado é ótimo, pois o que importa é o acerto nos dados de treino, que mostra o desempenho real do modelo",
+   "É overfitting: a árvore decorou o treino, até o ruído; limitar a profundidade ou podar ajuda o modelo a generalizar",
+   "O certo seria medir o modelo nos próprios dados de treino, já que o conjunto de teste só serve para treinar mais",
+   "A diferença mostra que faltam atributos, e a única saída é trocar a árvore de decisão por uma regressão linear simples"
+  ],
+  "correta": 2,
+  "comentario": "Certa: acerto altíssimo no treino e baixo no teste é o sinal de overfitting, e podar ou limitar a profundidade da árvore são formas de evitá-lo. As outras: underfitting tem acerto baixo já no treino, e aprofundar a árvore pioraria o overfitting; o desempenho real se mede em dados que o modelo não viu (teste); avaliar no treino esconde o overfitting, e o teste serve para medir, não para treinar; não há base para dizer que faltam atributos nem que trocar de algoritmo é a única saída."
+ }
+]
