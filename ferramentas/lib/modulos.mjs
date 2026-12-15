@@ -28,10 +28,25 @@ export async function resolverModulo(nome) {
   const todos = await listarModulos();
   const exato = todos.find((m) => m.nome === nome);
   if (exato) return exato;
-  const semNumero = (n) => n.replace(/^\d+-/, '');
-  const achado = todos.find((m) => semNumero(m.nome) === semNumero(nome));
-  if (!achado) throw new Error(`modulo "${nome}" nao encontrado (procurei em ${BASES.join(', ')})`);
-  return achado;
+  // Nome antigo (ex.: 02-governanca-gestao-ti): casa com o campo "antes" do modulo.json, nunca so pelo nome sem numero.
+  const candidatos = [];
+  for (const m of todos) {
+    try {
+      const meta = JSON.parse(await readFile(path.join(m.dir, 'modulo.json'), 'utf8'));
+      if (meta.antes && path.basename(meta.antes) === nome) candidatos.push(m);
+    } catch (e) {
+      if (e.code !== 'ENOENT') throw new Error(`modulo.json invalido em ${m.dir}: ${e.message}`);
+    }
+  }
+  if (!candidatos.length) {
+    // ultimo recurso: mesmo nome sem o numero, so se for unico
+    const sem = (n) => n.replace(/^\d+-/, '');
+    const iguais = todos.filter((x) => sem(x.nome) === sem(nome));
+    if (iguais.length === 1) return iguais[0];
+  }
+  if (candidatos.length > 1) throw new Error(`nome antigo "${nome}" e ambiguo: ${candidatos.map((c) => c.nome).join(', ')}`);
+  if (!candidatos.length) throw new Error(`modulo "${nome}" nao encontrado (procurei em ${BASES.join(', ')})`);
+  return candidatos[0];
 }
 
 export async function lerBanco(mod) {

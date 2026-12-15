@@ -14,7 +14,9 @@ const args = process.argv.slice(2);
 const iConc = args.indexOf('--concurso');
 const concurso = iConc >= 0 ? args[iConc + 1] : 'pge-rs-analista-informatica';
 const pedido = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--concurso');
-if (!pedido) { console.error('Uso: node ferramentas/gerar.mjs <modulo> [--concurso <id>]'); process.exit(2); }
+const USO = 'Uso: node ferramentas/gerar.mjs <modulo> [--concurso <id>]';
+if (!pedido) { console.error(USO); process.exit(2); }
+if (!/^[a-z0-9][a-z0-9-]*$/.test(concurso ?? '')) { console.error(`--concurso precisa de um id (letras minusculas, numeros e hifen).\n${USO}`); process.exit(2); }
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const LETRAS = ['A', 'B', 'C', 'D', 'E'];
@@ -26,12 +28,17 @@ const pasta = path.basename(meta.antes || mod.nome);
 const banco = JSON.parse(await readFile(path.join(dir, 'questoes.json'), 'utf8'));
 const erros = validarBanco(banco);
 const contagem = [0, 0, 0, 0, 0];
-for (const q of banco) contagem[q.correta]++;
-if (banco.length >= 10 && Math.max(...contagem) > Math.ceil(banco.length * 0.3)) {
+for (const q of banco) if (Number.isInteger(q.correta) && q.correta >= 0 && q.correta <= 4) contagem[q.correta]++;
+if (!erros.length && banco.length >= 10 && Math.max(...contagem) > Math.ceil(banco.length * 0.3)) {
   erros.push(`gabarito concentrado numa letra (${LETRAS.map((l, i) => `${l}=${contagem[i]}`).join(', ')}); distribua melhor`);
 }
 const nomes = (await readdir(path.join(dir, 'capitulos'))).filter((n) => n.endsWith('.html')).sort();
 const ids = new Set(nomes.map((n) => n.replace(/\.html$/, '')));
+for (const nome of nomes) {
+  const h = await readFile(path.join(dir, 'capitulos', nome), 'utf8');
+  if ((h.match(/<h2[\s>]/g) || []).length !== 1) erros.push(`${nome}: precisa de exatamente um <h2>`);
+  if (/<\/?(section|style|script)\b/i.test(h)) erros.push(`${nome}: tag proibida (section, style ou script)`);
+}
 for (const q of banco) if (!ids.has(q.capitulo)) erros.push(`${q.id}: capítulo "${q.capitulo}" não existe`);
 if (erros.length) { console.error(erros.join('\n')); process.exit(1); }
 

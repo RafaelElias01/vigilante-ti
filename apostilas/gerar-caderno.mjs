@@ -8,4 +8,6 @@ import path from 'node:path';
 
 const gerar = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'ferramentas', 'gerar.mjs');
 const r = spawnSync(process.execPath, [gerar, ...process.argv.slice(2)], { stdio: 'inherit' });
+if (r.error) console.error(`Nao consegui rodar ferramentas/gerar.mjs: ${r.error.message}`);
+else if (r.signal) console.error(`ferramentas/gerar.mjs terminou pelo sinal ${r.signal}`);
 process.exit(r.status ?? 1);
