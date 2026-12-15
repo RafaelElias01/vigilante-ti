@@ -12,6 +12,10 @@ const LIMITE = 0.30;
 const LETRAS = ['A', 'B', 'C', 'D', 'E'];
 const args = process.argv.slice(2);
 const idConcurso = args.includes('--concurso') ? args[args.indexOf('--concurso') + 1] : null;
+if (args.includes('--concurso') && (!idConcurso || idConcurso.startsWith('--'))) {
+  console.error('Uso: node ferramentas/conferir.mjs --concurso <id-do-concurso>  (faltou o id depois de --concurso)');
+  process.exit(2);
+}
 const posicionais = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--concurso');
 
 let totalErros = 0;
@@ -50,28 +54,37 @@ async function conferirModulo(mod) {
   const banco = await lerBanco(mod);
   const capitulos = await listarCapitulos(mod);
   const ids = new Set(capitulos);
-  erros.push(...validarBanco(banco));
+  const errosBanco = validarBanco(banco);
+  erros.push(...errosBanco);
   for (const q of banco) if (!ids.has(q.capitulo)) erros.push(`${q.id}: capitulo "${q.capitulo}" nao existe`);
+  // As contas abaixo leem alternativas[correta] e o comentario: so com questao que passou no validador
+  // (com correta fora de 0 a 4, por exemplo, o script quebrava com excecao em vez de listar os erros).
+  const boas = banco.filter((q) => !validarBanco([q]).length && Array.isArray(q.alternativas) && Number.isInteger(q.correta)
+    && q.correta >= 0 && q.correta < q.alternativas.length && typeof q.comentario === 'string');
+  if (boas.length < banco.length) info.push(`${banco.length - boas.length} questao(oes) com erro de formato ficaram fora das contas abaixo`);
 
   // Vies de tamanho: a correta e a mais longa (com empate) em no maximo 30%.
-  const longa = banco.filter((q) => q.alternativas?.length === 5 && q.alternativas[q.correta].length >= Math.max(...q.alternativas.map((a) => a.length)));
-  const estrita = banco.filter((q) => q.alternativas?.length === 5 && q.alternativas.every((a, i) => i === q.correta || q.alternativas[q.correta].length > a.length));
-  const pctLonga = longa.length / banco.length;
-  info.push(`${banco.length} questoes, ${capitulos.length} capitulos; correta mais longa: ${(pctLonga * 100).toFixed(1)}% com empate (${longa.length}), ${(estrita.length / banco.length * 100).toFixed(1)}% sem empate (${estrita.length})`);
+  const longa = boas.filter((q) => q.alternativas?.length === 5 && q.alternativas[q.correta].length >= Math.max(...q.alternativas.map((a) => a.length)));
+  const estrita = boas.filter((q) => q.alternativas?.length === 5 && q.alternativas.every((a, i) => i === q.correta || q.alternativas[q.correta].length > a.length));
+  const pctLonga = boas.length ? longa.length / boas.length : 0;
+  info.push(`${banco.length} questoes, ${capitulos.length} capitulos; correta mais longa: ${(pctLonga * 100).toFixed(1)}% com empate (${longa.length}), ${(boas.length ? estrita.length / boas.length * 100 : 0).toFixed(1)}% sem empate (${estrita.length})`);
   if (pctLonga > LIMITE) erros.push(`correta e a mais longa em ${(pctLonga * 100).toFixed(1)}% das questoes (limite ${LIMITE * 100}%)`);
 
   // Vies de letra (so com 10 questoes ou mais).
   const cont = [0, 0, 0, 0, 0];
-  for (const q of banco) cont[q.correta]++;
+  for (const q of boas) cont[q.correta]++;
   info.push(`gabarito ${LETRAS.map((l, i) => `${l}=${cont[i]}`).join(' ')}`);
-  if (banco.length >= 10 && Math.max(...cont) / banco.length > LIMITE) {
+  if (boas.length >= 10 && Math.max(...cont) / boas.length > LIMITE) {
     erros.push(`gabarito concentrado numa letra (${LETRAS.map((l, i) => `${l}=${cont[i]}`).join(', ')}): mais de ${LIMITE * 100}%`);
   }
 
   // Comentario: "Por que as demais estao erradas" tem que citar cada errada ATUAL e nao a correta.
+  // Item da lista = "- <alternativa inteira> — <motivo>". Casar so pelo comeco do texto falhava:
+  // "Apenas I" casava com "Apenas I e II — ...". Agora o texto da alternativa tem que acabar no separador.
+  const citaAlternativa = (item, alt) => item === alt || (item.startsWith(alt) && /^\s*[—–:-](\s|$)/.test(item.slice(alt.length)));
   let comLinha = 0;
   let livres = 0;
-  for (const q of banco) {
+  for (const q of boas) {
     if (q.alternativas?.length !== 5) continue;
     const linhas = q.comentario.split('\n');
     const i = linhas.findIndex((l) => /^Por que as demais est(ã|a)o erradas:?$/.test(l.trim()));
@@ -85,11 +98,11 @@ async function conferirModulo(mod) {
     const itens = linhas.slice(i + 1).filter((l) => l.startsWith('- ')).map((l) => l.slice(2));
     const erradas = q.alternativas.filter((_, k) => k !== q.correta);
     for (const alt of erradas) {
-      const n = itens.filter((l) => l.startsWith(alt)).length;
+      const n = itens.filter((l) => citaAlternativa(l, alt)).length;
       if (n !== 1) erros.push(`${q.id}: alternativa errada "${alt.slice(0, 50)}..." aparece ${n}x na lista do comentario (esperado 1)`);
     }
     if (itens.length !== erradas.length) erros.push(`${q.id}: lista do comentario tem ${itens.length} itens, esperado ${erradas.length}`);
-    if (itens.some((l) => l.startsWith(q.alternativas[q.correta]) && !erradas.some((a) => l.startsWith(a)))) {
+    if (itens.some((l) => citaAlternativa(l, q.alternativas[q.correta]))) {
       erros.push(`${q.id}: a lista de erradas cita a alternativa correta`);
     }
   }
@@ -118,10 +131,15 @@ async function conferirConcurso(id) {
   return [...mods];
 }
 
+// Um erro inesperado (modulo citado que nao existe, JSON quebrado) vira ERRO no relatorio e o resumo sai mesmo assim.
+const falhou = (titulo, e) => relatar(titulo, [e?.message || String(e)], []);
 let modulos = posicionais;
-if (idConcurso) modulos = [...new Set([...modulos, ...(await conferirConcurso(idConcurso))])];
-else if (!modulos.length) modulos = (await listarModulos()).map((m) => m.nome);
-for (const nome of modulos) await conferirModulo(await resolverModulo(nome));
+if (idConcurso) {
+  try { modulos = [...new Set([...modulos, ...(await conferirConcurso(idConcurso))])]; } catch (e) { falhou(`concurso ${idConcurso}`, e); }
+} else if (!modulos.length) modulos = (await listarModulos()).map((m) => m.nome);
+for (const nome of modulos) {
+  try { await conferirModulo(await resolverModulo(nome)); } catch (e) { falhou(`modulo ${nome}`, e); }
+}
 
 console.log(`\nResumo: ${totalErros} erro(s), ${totalAvisos} aviso(s).`);
 process.exit(totalErros ? 1 : 0);
