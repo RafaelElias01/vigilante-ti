@@ -19,6 +19,7 @@ texto confere com a estrutura oficial (sumário, itens 1 a 18). Risco: diferenç
 ---
 
 ## Cap. 01 — Interpretação de textos
+- Pressupostos, subentendidos, expressões definidas e quantificadas, estrutura do texto (acréscimo de 15/12/2026): conceitos de linguística textual, sem regra normativa.
 Sem regra normativa. Única referência: o uso de "este/esse" na referência textual.
 - MRPR, 11.10.3 "Situação no texto": "a) Usa-se este(a)/isto para introduzir referência que, no texto, ainda será mencionado." / "c) Emprega-se esse(a)/isso quando a informação já foi mencionada no texto."
 
@@ -32,6 +33,7 @@ Sem regra normativa. Única referência: o uso de "este/esse" na referência tex
 - Tabela de conectivos (classificação das conjunções): gramática tradicional, ver PENDENTE.
 
 ## Cap. 04 — Semântica
+- Hiponímia e campo semântico (acréscimo de 15/12/2026): sem regra normativa; a divergência de nomes (campo lexical × campo semântico) está dita no texto.
 - MRPR, 12.1: "Já o termo paronímia designa o fenômeno que ocorre com palavras semelhantes (mas não idênticas) quanto à grafia ou à pronúncia. É fonte de muitas dúvidas, como entre descrição (ato de descrever) e discrição (qualidade do que é discreto), retificar (corrigir) e ratificar (confirmar)."
 - MRPR, 12.1, pares usados na apostila (copiados da lista): "Absolver: inocentar, relevar da culpa imputada. Absorver: embeber em si, esgotar."; "Acender: atear (fogo), inflamar. Ascender: subir, elevar-se."; "Acerca de: sobre, a respeito de. A cerca de: a uma distância aproximada de ou a um tempo aproximado de. Há cerca de: faz aproximadamente (tanto tempo), existe aproximadamente."; "Ao encontro de: para junto de; favorável a. De encontro a: contra; em prejuízo de."; "Cessão: ato de ceder. Seção: setor, subdivisão de um todo, repartição, divisão."; "Deferir: consentir, atender, despachar favoravelmente, conceder. Diferir: ser diferente, discordar; adiar, retardar, dilatar."; "Descriminar: absolver de crime, tirar a culpa de. Discriminar: diferençar, separar, discernir."; "Eminente (eminência): alto, elevado, sublime. Iminente (iminência): que está prestes a acontecer, pendente, próximo."; "Infligir: cominar, aplicar (pena, castigo, repreensão, derrota). Infringir: transgredir, violar, desrespeitar (lei, regulamento, etc.)"; "Ratificar: validar, confirmar, comprovar. Retificar: corrigir, emendar, alterar"; "Tráfego: trânsito de veículos, percurso, transporte. Tráfico: negócio ilícito, comércio, negociação."; "Incipiente: iniciante, principiante. Insipiente: ignorante, insensato."
 - MRPR, 12.1 (a/há): "A: A preposição é utilizada em expressões que indicam futuro ou distâncias relativas. Há: O verbo haver é usado em expressões que indicam tempo transcorrido." e "Quando empregado para designar tempo passado, o verbo haver dispensa o uso da palavra atrás: *Há dois anos atrás estive em Brasília. (forma pleonástica)"
@@ -43,7 +45,20 @@ Sem regra normativa. Única referência: o uso de "este/esse" na referência tex
 - MCSF, "Onde/em que": "Onde indica lugar físico. Se não for lugar físico, use em que, no qual, na qual."
 - MCSF, "A fim de/afim": "A locução a fim de equivale a para, com o objetivo de ou com vontade de. O adjetivo afim revela semelhança, afinidade ou parentesco."
 
-## Cap. 05 — Ortografia e hífen
+## Cap. 05 — Fonologia: sons, letras e divisão silábica
+- AO, Base XX (divisão silábica), lida em 15/12/2026 no endereço do Planalto (tabela de fontes). Trechos literais:
+  - "A divisão silábica, que em regra se faz pela soletração"
+  - Alínea 2º (dígrafos separáveis): "bir- reme, cor- roer, pror- rogar, as- segurar, bis- secular, sos- segar"
+  - Alínea 4º (ditongos): "as que pertencem a ditongos deste tipo nunca se separam"; exemplos "ai- roso, cadei- ra, insti- tui, ora- ção, sacris- tães, traves- sões"
+  - Alínea 4º (vogais que se separam): "ala- úde, áre- as, ca- apeba, co- ordenar, do- er, flu- idez, perdo- as, vo- os"
+  - Alínea 5º: "Os digramas gu e qu, em que o u se não pronuncia, nunca se separam da vogal ou ditongo imediato"; "ne- gue, ne- guei", "pe- que, pe- quei"
+  - Alíneas 1º, 3º e 6º (lidas, sem trecho literal copiado nesta rodada): grupos consoante + l/r indivisíveis, com exceção de prefixos em b/d (sub-li-nhar); mais de duas consoantes, separa antes da última salvo grupo indivisível (ex-plicar, abs-tenção); repetição do hífen na quebra de linha de palavra composta.
+- Fonema, dígrafo, encontros vocálicos e consonantais, prosódia e ortoepia: terminologia da Nomenclatura Gramatical Brasileira (Portaria MEC nº 36/1959); sem regra normativa. Contagens de letras e fonemas conferidas pela pronúncia-padrão.
+
+## Cap. 06 — Estrutura e formação de palavras
+- Sem regra normativa. Elementos mórficos e processos de formação seguem a terminologia da NGB (radical, afixos, desinências, vogal temática; derivação prefixal, sufixal, parassintética, regressiva, imprópria; composição por justaposição e aglutinação). Exemplos de formação conferidos nas etimologias usuais (planalto, aguardente, embora, fidalgo, automóvel).
+
+## Cap. 07 — Ortografia e hífen
 - AO, Base XIV (trema): "O trema, sinal de diérese, é inteiramente suprimido em palavras portuguesas ou aportuguesadas." e "Conserva-se, no entanto, o trema, de acordo com a Base I, 3º, em palavras derivadas de nomes próprios estrangeiros: hübneriano, de Hübner, mülleriano, de Müller, etc."
 - AO, Base II, 2º b (h interior): "Quando, por via de composição, passa a interior e o elemento em que figura se aglutina ao precedente: biebdomadário, desarmonia, desumano, exaurir, inábil, lobisomem, reabilitar, reaver"
 - AO, Base XIX, 1º b: "Nos nomes dos dias, meses, estações do ano: segunda-feira; outubro; primavera." (minúscula)
@@ -68,7 +83,7 @@ Sem regra normativa. Única referência: o uso de "este/esse" na referência tex
 - MRPR, 8: "Sugere-se consultar o Vocabulário Ortográfico da Língua Portuguesa (Volp) ou outro dicionário para verificar a ortografia das palavras."
 - MRPR, 4.3: cargos com hífen: "a) cargos formados pelo adjetivo 'geral': diretor-geral, relator-geral, ouvidor-geral" [...] "f) cargos formados com os prefixos 'ex' ou 'vice': ex-diretor, vice-coordenador."
 
-## Cap. 06 — Acentuação gráfica
+## Cap. 08 — Acentuação gráfica
 - AO, Base VIII, 1º a: "As palavras oxítonas terminadas nas vogais tónicas/tônicas abertas grafadas –a, –e ou –o, seguidas ou não de –s: está, estás, já, olá; até, é, és, olé, pontapé(s); avó(s), dominó(s), paletó(s), só(s)."
 - AO, Base VIII, 1º c: "As palavras oxítonas com mais de uma sílaba terminadas no ditongo nasal grafado –em [...] ou –ens: acém, detém, deténs, entretém, entreténs, harém, haréns, porém, provém, provéns, também"
 - AO, Base VIII, 1º d: "As palavras oxítonas com os ditongos abertos grafados –éi, –éu ou –ói, podendo estes dois últimos ser seguidos ou não de –s: anéis, batéis, fiéis, papéis; céu(s), chapéu(s), ilhéu(s), véu(s); corrói (de corroer), herói(s), remói (de remoer), sóis."
@@ -90,21 +105,24 @@ Sem regra normativa. Única referência: o uso de "este/esse" na referência tex
 - AO, Base XI, 1º b: "As chamadas proparoxítonas aparentes [...] que terminam por seqüências vocálicas pós-tónicas/pós-tônicas praticamente consideradas como ditongos crescentes (-ea, -eo, -ia, -ie, -io, -oa, -ua, -uo, etc.): álea, náusea; etéreo, níveo; enciclopédia, glória; barbárie, série; lírio, prélio; mágoa, nódoa"
 - AO, Base XIII, 1º: "Nos advérbios em –mente, derivados de adjetivos com acento agudo ou circunflexo, estes são suprimidos: avidamente (de ávido) [...] facilmente (de fácil) [...] somente (de só)"
 
-## Cap. 07 — Classes de palavras
+## Cap. 09 — Classes de palavras
+- Flexão nominal (gênero, número, grau), locuções e interjeições (acréscimo de 15/12/2026): gramática tradicional, sem regra normativa oficial. PENDENTE de conferência em gramática: lista de superlativos eruditos e gêneros que geram dúvida.
 - MRPR, 11.10.1: "a) Emprega-se este(a)/isto quando o termo referente estiver próximo ao emissor, ou seja, de quem fala ou redige." / "b) Emprega-se esse(a)/isso quando o termo referente estiver próximo ao receptor" / "c) Emprega-se aquele(a)/aquilo quando o termo referente estiver distante tanto do emissor quanto do receptor da mensagem." Exemplos: "Este Departamento solicita dispensa de licitação." / "Solicito esclarecimentos a esse Ministério sobre irregularidades no Contrato."
 - MRPR, 11.10.2: "a) emprega-se este(a) para referir-se ao tempo presente" / "b) emprega-se esse(a) para se referir ao tempo passado" / "c) emprega-se aquele(a)/aquilo em relação a um tempo passado mais longínquo, ou histórico."
 - Demais conteúdos (dez classes, pronomes pessoais, cujo, bastante, funções de "que" e "se"): gramática tradicional, ver PENDENTE. O "se" com verbo transitivo indireto tem apoio no MRPR, 11.7.1 i (ver Cap. 11).
 
-## Cap. 08 — Verbos
+## Cap. 10 — Verbos
+- Aspecto verbal e valores dos tempos (acréscimo de 15/12/2026): sem regra normativa; os nomes dos aspectos variam entre autores (durativo/progressivo, iterativo/frequentativo).
 - MRPR, 11.8.1 (Assistir): "Nesta acepção, o verbo não pode ser apassivado; assim, na norma padrão, é incorreta a frase: A reunião foi assistida por dez pessoas."
 - Conjugação, correlação de tempos, particípios e imperativo: gramática tradicional, ver PENDENTE.
 
-## Cap. 09 — Sintaxe
+## Cap. 11 — Sintaxe
+- Sintaxe da ordem e equivalências de estruturas (acréscimo de 15/12/2026): sem regra normativa; a passagem ativa → passiva com o verbo ser no tempo da ativa repete a regra do cap. 10.
 - MRPR, 11.1: "Sempre que a frase possuir pelo menos um verbo, recebe o nome de período, que terá tantas orações quantos forem os verbos não auxiliares que o constituem."
 - MRPR, 11.1: ordem direta "(sujeito) – verbo – (complementos) – (adjunto adverbial)"
 - MRPR, 11.2: "De acordo com a gramática normativa, o sujeito da oração não pode ser preposicionado." Exemplos: "Errado: É tempo do Congresso votar a emenda. Certo: É tempo de o Congresso votar a emenda."
 
-## Cap. 10 — Pontuação
+## Cap. 12 — Pontuação
 - MRPR, 11.9.1: "É importante registrar que constitui erro usar a vírgula entre termos que mantêm entre si estreita ligação sintática – por exemplo, entre sujeito e verbo, entre verbos ou nomes e seus complementos." Exemplo: "Errado: O Presidente da República, indicou, sua posição no assunto."
 - MRPR, 11.9.1 b: "As intercalações, por cortarem o que está sintaticamente ligado, devem ser colocadas entre vírgulas"
 - MRPR, 11.9.1 c: "Expressões corretivas, explicativas, escusativas, tais como 'isto é', 'ou melhor', 'quer dizer', data venia, 'ou seja', 'por exemplo' etc., devem ser colocadas entre vírgulas"
@@ -120,7 +138,7 @@ Sem regra normativa. Única referência: o uso de "este/esse" na referência tex
 - MRPR, 11.9.5 (conferido na revisão de 12/12/2026): "Seu uso na redação oficial fica geralmente restrito aos discursos e às peças de retórica".
 - MCSF, verbete "Etc." (conferido em 12/12/2026): "A vírgula antes é facultativa. Recomenda-se, no entanto, não usá-la."
 
-## Cap. 11 — Concordância
+## Cap. 13 — Concordância
 - MRPR, 11.7.1: "Regra geral: o verbo concorda com seu sujeito em pessoa e número."
 - MRPR, 11.7.1 (conferido em 12/12/2026): "Tu e o teu colega devem (e não deveis) ter mais calma."
 - MRPR, 11.7.1 a II: haver no sentido de existir: "Errado: Se houverem dúvidas, favor perguntar. Certo: Se houver dúvidas, favor perguntar."
@@ -139,13 +157,13 @@ Sem regra normativa. Única referência: o uso de "este/esse" na referência tex
 - MRPR, 11.7.2 b: "possível: em expressões superlativas, este adjetivo ora aparece invariável, ora flexionado (embora no português moderno se prefira empregá-lo no plural)"
 - MCSF, "Mesmo": "Quando usado depois de substantivo ou pronome pessoal, concorda com o termo a que se refere." / "Quando tem o sentido de realmente, de fato, não varia."
 
-## Cap. 12 — Regência
+## Cap. 14 — Regência
 - MRPR, 11.8.1 (todos copiados do item): "Aspirar: no sentido de respirar, é verbo transitivo direto [...] No sentido de desejar ardentemente, de pretender, é transitivo indireto, regendo a preposição 'a'"; "Assistir: no sentido de auxiliar, ajudar, socorrer, pode ser transitivo direto ou indireto [...] No sentido de estar presente, comparecer, ver é transitivo indireto, regendo a preposição 'a' [...] Nesta acepção, o verbo não pode ser apassivado"; "Implicar: no sentido de acarretar, produzir como consequência, é transitivo direto [...] O Convênio implica na aceitação... – é inovação sintática bastante frequente no Brasil. Mesmo assim, aconselha-se manter a sintaxe originária"; "Obedecer: obedecer a alguém ou a alguma coisa (obedecer-lhe)"; "Preferir: preferir uma coisa (preferi-la) a outra (evite: preferir uma coisa do que outra)"; "Visar: com o sentido de ter por finalidade, a regência originária é transitiva indireta, com a preposição a. Tem-se admitido, contudo, seu emprego com o transitivo direto com essa mesma acepção"; "Custar: [...] No sentido de ser difícil, este verbo se usa na 3a pessoa do sing., na norma padrão: Custa-me entender esse problema."; "Consistir: consistir em alguma coisa (consistir de é anglicismo)"; "Pedir: [...] Pediu aos interessados (pediu-lhes) que (e não *para que) procurassem a repartição"; "Informar: informar alguém (informá-lo) de alguma coisa [...] Ou informar a alguém (informar-lhe) alguma coisa"; "Atender: O Prefeito atendeu ao pedido (atendeu a algo) do vereador. ou: O Prefeito atendeu o telefone (atendeu algo)."; "Comparecer: comparecer a (ou em) algum lugar ou evento"
 - MRPR, 11.8.1, Observação: "os verbos que regem determinada preposição, ao serem empregados em orações introduzidas por pronome relativo, mantêm essa regência [...] Esses são os recursos de que o Estado dispõe (e não recursos que dispõe"
 - MRPR, 11.8: "em regra, a regência dos nomes segue a dos verbos que lhes correspondem"
 - MCSF, "Visar": "Antes de verbo no infinitivo, porém, não use a preposição." (guia de estilo; ver PENDENTE)
 
-## Cap. 13 — Crase
+## Cap. 15 — Crase
 - AO, Base XII, 1º: "Emprega-se o acento grave: a) Na contração da preposição a com as formas femininas do artigo ou pronome demonstrativo o: à (de a + a), às (de a + as); b) Na contração da preposição a com os demonstrativos aquele, aquela, aqueles, aquelas e aquilo [...]: àquele(s), àquela(s), àquilo"
 - MCSF, "Crase": "Crase é a contração da preposição a com outro a, que pode ser artigo definido ou pronome demonstrativo (aquela, aquele, aquilo). É indicada pelo acento grave." / "Como regra geral, só se usa crase antes de palavras femininas. A exceção são os pronomes demonstrativos aquele e aquilo. Em alguns casos, a palavra feminina está subentendida, como ocorre normalmente com moda e maneira: salto à Luís XV (à moda de Luís XV)"
 - MCSF: "Para saber se a palavra feminina aceita ou não o artigo, troque-a por uma masculina" / "Ou substitua a preposição a pela preposição para: Quando foi para a Bahia. / Em visita à (a+a) Bahia." / "Em visita a Rondônia. Aqui não ocorre crase"
@@ -156,13 +174,13 @@ Sem regra normativa. Única referência: o uso de "este/esse" na referência tex
 - MCSF: "nos casos em que a distância é determinada (expressão à distância de), a crase ocorre e, assim, o acento é obrigatório"
 - MCSF, outro verbete: "Crase: use crase nas indicações de horas definidas — A reunião será às 14h."
 
-## Cap. 14 — Colocação pronominal
+## Cap. 16 — Colocação pronominal
 - MRPR, 9.1: o hífen serve "b) para unir pronomes átonos a verbos: agradeceu-lhe" e "O hífen de composição vocabular ou de ênclise e mesóclise é repetido quando coincide com translineação".
 - AO, Base XVII, 1º: "Emprega-se o hífen na ênclise e na tmese: amá-lo, dá-se, deixa-o, partir-lhe; amá-lo-ei, enviar-lhe-emos."
 - AO, Base VIII, 1º b e 2º b; Base X, 3º: acento nas formas com -lo, -la (adorá-lo, detê-lo, compô-la, atraí-lo).
 - Regras de próclise, ênclise e mesóclise: gramática tradicional; nenhuma fonte oficial encontrada. Ver PENDENTE.
 
-## Cap. 15 — Redação oficial
+## Cap. 17 — Redação oficial
 - MRPR, 2: "Em uma frase, pode-se dizer que redação oficial é a maneira pela qual o Poder Público redige comunicações oficiais e atos normativos."
 - MRPR, 3: "A redação oficial deve caracterizar-se por: clareza e precisão; objetividade; concisão; coesão e coerência; impessoalidade; formalidade e padronização; e uso da norma padrão da língua portuguesa."
 - MRPR, 3.1: "A clareza deve ser a qualidade básica de todo texto oficial."
