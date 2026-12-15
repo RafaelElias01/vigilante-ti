@@ -11,7 +11,7 @@ Para retomar em outra sessão: leia `RETOMAR.md`.
 | # | Apostila | Estado |
 |---|---|---|
 | 01 | Português | Pronta (vinda do vigilante-ti, 123 questões). Faltam: hiponímia, equivalência de estruturas, checagem item a item do programa |
-| 02 | Governança e Gestão de TI | Pronta e conferida por 2 Opus (61 questões, 0 itens sem fonte). Cobertura do programa em `concursos/pge-rs-analista-informatica/COBERTURA.md` (gerado; E1.1 a E1.4 cobertos/parciais, o resto fora). HTML em `gerado/pge-rs-analista-informatica/` (sem PDF) |
+| 02 | Governança e Gestão de TI | EM APROFUNDAMENTO (15/12). Caps. 02 ITIL (~4.900 palavras) e 03 ISO 20000 (~2.700): reescritos e com as 2 conferências Opus aplicadas. Cap. 04 COBIT (~3.900): reescrito, só a 1ª conferência Opus aplicada; a 2ª foi INTERROMPIDA a pedido do dono (conferir se o HTML ficou íntegro). Caps. 01 e 05–09 ainda enxutos (não aprofundados). Banco: 108 questões, validador 0 erros. NÃO publicar antes de aprofundar o resto e fechar as 2 conferências. Cobertura em `concursos/pge-rs-analista-informatica/COBERTURA.md` |
 | 03–11 | Eng. Software, Desenvolvimento, Segurança, Redes, SO, BD, Sistemas de Computação, Inglês, Direito | Não começadas. Ordem sugerida: BD, Redes, SO, Segurança, Eng. Software, Desenvolvimento, Sist. Computação; Inglês e Direito por último |
 
 Gerar: `node ferramentas/gerar.mjs <modulo>` (da raiz `PGE`; o comando antigo `node apostilas/gerar-caderno.mjs 02-governanca-gestao-ti` continua funcionando). Saída em `gerado/pge-rs-analista-informatica/`. Conferir: `node ferramentas/conferir.mjs`. Resposta e comentário ficam logo abaixo de cada questão.
@@ -30,7 +30,7 @@ Decisoes do dono: D1 2o concurso = IFFar (pasta so na E5); D3 mover agora; D4 se
 - [ ] Defeito real achado pelo `conferir.mjs` (E1), nao corrigido: apostila de Portugues, correta e a mais longa em 47,2% das questoes com empate (36,6% sem empate), acima do limite de 30%. A 02 (Governanca) passa (29,5% com empate).
 
 ## Pendente
-- [ ] QUALIDADE (dono, 15/12): toda apostila no padrao de cursinho profissional (ver skill). A 02 Governanca tem ~4.800 palavras de teoria (~20 pag.), abaixo do padrao (Portugues: 13.600): aprofundar capitulo por capitulo, com Sonnet escrevendo e 2 Opus conferindo, ANTES de publicar no site.
+- [ ] QUALIDADE (dono, 15/12): toda apostila no padrão de cursinho. Governança: feitos 02, 03 (2 conferências) e 04 (1 conferência). Falta: 2ª conferência do 04 (rodar com UM Opus por vez, regra do dono) e aprofundar 01, 05, 06, 07, 08, 09 (mesmo fluxo: Sonnet escreve, Opus 1, Opus 2 independente; correções das questões vão para modulos/governanca-gestao-ti/_rascunho/ e eu aplico ao questoes.json). REGRA DO DONO 15/12: só 1 Opus por vez.
 - [ ] DESIGN do site (dono, 15/12): depois da publicacao das apostilas, melhorar o design de https://rafaelelias01.github.io/vigilante-ti/ com um agente de UI; mexe em src/pagina.mjs: exige `npm run visual`, code review e olhar os prints.
 - [ ] ENVIO: repositório local próprio nesta pasta (PGE/.git), sem remoto. Fazer code review do código, criar repositório PÚBLICO (nome a combinar) (dono mandou publicar tudo; fontes "não redistribuir" ficam no .gitignore) e push. Reaproveitar `.github/workflows/apostilas.yml` do vigilante-ti para PDF e simulado.
 - [ ] Apostila de Raciocínio Lógico do vigilante-ti (02-raciocinio-logico) pode servir se o edital novo cobrar a matéria.

@@ -1,66 +1,339 @@
 <h2>ITIL v3</h2>
 
-<p>ITIL (Information Technology Infrastructure Library) é um conjunto de boas práticas de <strong>gerenciamento de serviços de TI</strong>. O edital cita a <strong>versão 3</strong>, organizada em um <strong>ciclo de vida de 5 estágios</strong>, cada um descrito em um livro.</p>
+<p><strong>Objetivo do capítulo:</strong> ao terminar, você deve saber dizer, para cada um dos cinco estágios do ciclo de vida da ITIL v3, qual é o seu propósito e quais processos e funções o compõem; separar sem hesitar incidente, problema, requisição de serviço, evento e mudança; e resolver as questões de situação-problema que a banca monta com esses conceitos.</p>
+
+<p><strong>Mapa do que cai:</strong> (1) o que é a ITIL e a versão cobrada; (2) conceitos de base (serviço, utilidade e garantia, processo x função, papéis e RACI); (3) Estratégia de Serviço; (4) Desenho de Serviço; (5) Transição de Serviço, com mudança, configuração e liberação; (6) Operação de Serviço, o estágio mais cobrado, com incidente, problema, requisição, evento, acesso e as quatro funções; (7) Melhoria Contínua de Serviço; (8) um exemplo resolvido passo a passo; (9) resumo de revisão. Na análise de provas de TI de bancas gaúchas feita neste projeto (arquivo de estilo da Fundatec), a ITIL aparece em 11 questões de 8 provas, inclusive na prova da PGE/RS de 2021, geralmente pedindo nome de processo, estágio a que pertence ou definição curta.</p>
 
 <div class="atencao">
 <ul>
-<li><strong>Versões:</strong> a ITIL v3 (2007, atualizada em 2011) foi substituída pela ITIL 4 (fevereiro de 2019), que trabalha com Sistema de Valor de Serviço e cadeia de valor de serviço. Para esta prova, valem os conceitos da v3.</li>
+<li><strong>Versão cobrada:</strong> o edital pede ITIL v3. Ela teve a edição de 2007 e a atualização chamada ITIL 2011 (o glossário oficial é de maio de 2007, atualizado em julho de 2011) e foi sucedida pela ITIL 4, lançada em fevereiro de 2019.</li>
+<li>A ITIL 4 é organizada em torno do sistema de valor de serviço e da cadeia de valor de serviço, e não do ciclo de vida em cinco estágios. Todo o conteúdo abaixo é da v3 (glossário oficial 2011). Se o enunciado não disser a versão, responda pela v3.</li>
 </ul>
 </div>
 
-<h3>Ciclo de vida e processos de cada estágio</h3>
+<h3>1. O que é a ITIL</h3>
+
+<p>ITIL (Information Technology Infrastructure Library) é um conjunto de boas práticas de <strong>gerenciamento de serviços de TI</strong>. Ela descreve como a área de TI deve planejar, projetar, colocar no ar, operar e melhorar os serviços que entrega ao negócio. A v3 organiza o conteúdo em <strong>cinco estágios do ciclo de vida do serviço</strong>, cada um descrito em um volume: Estratégia, Desenho, Transição, Operação e Melhoria Contínua.</p>
+
+<p>Há um detalhe de certificação que costuma ser cobrado: a certificação ITIL é concedida a pessoas, e não a organizações. A certificação de organização existe na norma ISO/IEC 20000, tratada em outro capítulo.</p>
+
+<p>O glossário oficial avisa que a maioria dos processos tem atividades que se espalham por mais de um estágio. Por isso, a associação "processo → estágio" segue o estágio que o glossário usa para listá-lo.</p>
+
+<h3>2. Conceitos de base</h3>
+
+<h4>Serviço, utilidade e garantia</h4>
+<p>Serviço é um meio de entregar valor ao cliente, facilitando os resultados que ele quer alcançar, sem que ele precise assumir custos e riscos específicos. O valor para o negócio nasce da combinação de dois elementos:</p>
 <table>
-<thead><tr><th>Estágio</th><th>Objetivo</th><th>Processos principais</th></tr></thead>
+<thead><tr><th>Elemento</th><th>Em uma frase</th><th>Exemplo</th></tr></thead>
 <tbody>
-<tr><td>Estratégia de Serviço</td><td>Definir a perspectiva, a posição, os planos e os padrões do provedor</td><td>Estratégia, portfólio de serviços, financeiro, demanda, relacionamento com o negócio</td></tr>
-<tr><td>Desenho de Serviço</td><td>Projetar os serviços, práticas, processos e políticas que realizam a estratégia</td><td>Catálogo de serviços, nível de serviço, disponibilidade, capacidade, continuidade, segurança da informação, fornecedores</td></tr>
-<tr><td>Transição de Serviço</td><td>Garantir que serviços novos, modificados ou retirados atendam às expectativas do negócio</td><td>Mudança, configuração e ativo, liberação e implantação, validação e teste, avaliação, conhecimento</td></tr>
-<tr><td>Operação de Serviço</td><td>Entregar e gerenciar os serviços nos níveis acordados</td><td>Evento, incidente, requisição, acesso, problema</td></tr>
-<tr><td>Melhoria Contínua de Serviço</td><td>Identificar e implementar melhorias, alinhando os serviços às necessidades do negócio</td><td>Processo de melhoria em 7 passos</td></tr>
+<tr><td>Utilidade (utility)</td><td>O que o serviço faz; torna o serviço "adequado ao propósito"</td><td>O sistema emite a certidão</td></tr>
+<tr><td>Garantia (warranty)</td><td>Como o serviço é entregue; torna o serviço "adequado ao uso"</td><td>Emite 24 horas por dia, sem lentidão e com segurança</td></tr>
+</tbody>
+</table>
+<p>Um serviço com muita utilidade e pouca garantia faz o que se espera, mas cai com frequência. Um serviço com muita garantia e pouca utilidade é estável, mas não resolve a necessidade do cliente. Só a combinação cria valor.</p>
+
+<h4>Processo x função</h4>
+<p><strong>Processo</strong> é um conjunto estruturado de atividades, desenhado para atingir um objetivo específico; recebe entradas definidas e as transforma em saídas definidas. <strong>Função</strong> é uma equipe ou grupo de pessoas, com as ferramentas e outros recursos que usam, para executar um ou mais processos ou atividades. O Service Desk é o exemplo clássico de função, e não de processo.</p>
+
+<h4>Acordos</h4>
+<table>
+<thead><tr><th>Sigla</th><th>Entre quem</th><th>Para quê</th></tr></thead>
+<tbody>
+<tr><td>SLA (acordo de nível de serviço)</td><td>Provedor de serviço de TI e cliente</td><td>Descreve o serviço, registra as metas de nível de serviço e as responsabilidades de cada parte</td></tr>
+<tr><td>OLA (acordo de nível operacional)</td><td>Provedor de TI e outra parte da mesma organização</td><td>Apoia a entrega dos serviços ao cliente</td></tr>
+<tr><td>UC (contrato de apoio)</td><td>Provedor de TI e terceiro</td><td>Define metas e responsabilidades para cumprir o que está nos SLAs</td></tr>
+</tbody>
+</table>
+<p>Macete de leitura: o <strong>SLA</strong> olha para fora (cliente), o <strong>OLA</strong> olha para dentro (outra área da casa), o <strong>UC</strong> olha para o fornecedor externo.</p>
+
+<h4>Papéis e RACI</h4>
+<p>O RACI é o modelo usado para definir papéis e responsabilidades: <strong>R</strong>esponsible (responsável, quem executa), <strong>A</strong>ccountable (quem responde pelo resultado; é um só por atividade), <strong>C</strong>onsulted (consultado) e <strong>I</strong>nformed (informado). O glossário também cita o dono do serviço (service owner), responsável por um serviço em todo o ciclo de vida, e o gerente de relacionamento com o negócio (BRM), responsável pela relação com um ou mais clientes.</p>
+
+<h4>Métricas</h4>
+<p>Um <strong>fator crítico de sucesso (CSF)</strong> é algo que precisa acontecer para o serviço, processo ou projeto dar certo. Um <strong>indicador-chave de desempenho (KPI)</strong> é a métrica escolhida para medir se cada CSF foi atingido. Exemplo do próprio glossário: o CSF "proteger os serviços de TI ao fazer mudanças" pode ser medido pelos KPIs "redução percentual de mudanças malsucedidas" e "redução percentual de mudanças que causam incidentes". O glossário também cita como KPIs o percentual de mudanças que levam a incidentes e a taxa de correção na primeira tentativa (first-time fix rate).</p>
+
+<h3>3. Estratégia de Serviço</h3>
+
+<p>Define a <strong>perspectiva, a posição, os planos e os padrões</strong> de que o provedor precisa para atender aos resultados de negócio da organização (em inglês, perspective, position, plans e patterns, quatro palavras com P). É o estágio do "por quê" e do "para quem".</p>
+
+<table>
+<thead><tr><th>Processo</th><th>Objetivo</th><th>Exemplo na PGE</th></tr></thead>
+<tbody>
+<tr><td>Gerenciamento da Estratégia para Serviços de TI</td><td>Definir e manter perspectiva, posição, planos e padrões, e garantir que a estratégia atinja os resultados de negócio</td><td>Decidir que os sistemas de processo digital são prioridade do triênio</td></tr>
+<tr><td>Gerenciamento do Portfólio de Serviços</td><td>Ter o conjunto certo de serviços, no nível de investimento adequado, avaliando o valor de negócio de cada um</td><td>Decidir quais serviços novos entram no portfólio e quais são aposentados</td></tr>
+<tr><td>Gerenciamento Financeiro para Serviços de TI</td><td>Garantir financiamento para projetar, desenvolver e entregar serviços de forma econômica; orçamento, contabilização e cobrança</td><td>Comparar o custo real do serviço de e-mail com o orçado</td></tr>
+<tr><td>Gerenciamento da Demanda</td><td>Entender, antecipar e influenciar a demanda dos clientes; trabalha com Capacidade</td><td>Prever o pico de acessos no fim do prazo de um tributo</td></tr>
+<tr><td>Gerenciamento do Relacionamento com o Negócio</td><td>Manter relação positiva com os clientes, identificar necessidades e garantir que o catálogo as atenda; ligado a Nível de Serviço</td><td>Reunião periódica com a área demandante</td></tr>
 </tbody>
 </table>
 
-<h3>Conceitos básicos</h3>
-<ul>
-<li><strong>Serviço:</strong> meio de entregar valor ao cliente, sem que ele assuma custos e riscos específicos. Valor = <strong>utilidade</strong> (o que faz) + <strong>garantia</strong> (como funciona: disponibilidade, capacidade, continuidade, segurança).</li>
-<li><strong>SLA</strong> (acordo de nível de serviço): entre o provedor e o cliente. <strong>OLA</strong>: acordo interno entre áreas do provedor. <strong>Contrato de apoio (UC)</strong>: com fornecedor externo.</li>
-<li><strong>CMDB:</strong> base de dados com os itens de configuração (ICs) e seus relacionamentos; faz parte do Sistema de Gerenciamento de Configuração.</li>
-<li><strong>Função x processo:</strong> processo é um conjunto de atividades com entrada e saída; função é uma equipe ou grupo de pessoas, com as ferramentas que usa, que executa processos ou atividades. Service Desk, Gerenciamento Técnico, Operações de TI e Gerenciamento de Aplicativos são <strong>funções</strong> da Operação de Serviço.</li>
-</ul>
-
-<h3>Operação de Serviço: o que a banca mais cobra</h3>
-<table>
-<thead><tr><th>Item</th><th>Definição</th><th>Exemplo</th></tr></thead>
-<tbody>
-<tr><td>Incidente</td><td>Interrupção não planejada ou redução da qualidade de um serviço. Meta: restaurar o serviço o mais rápido possível</td><td>O e-mail parou de funcionar</td></tr>
-<tr><td>Problema</td><td>Causa raiz de um ou mais incidentes. Meta: achar e remover a causa, prevenir recorrência</td><td>Falha recorrente do servidor de e-mail</td></tr>
-<tr><td>Requisição de serviço</td><td>Pedido de usuário por informação, conselho, acesso ou serviço padrão (tratada no Cumprimento de Requisição)</td><td>Pedir instalação de software homologado</td></tr>
-<tr><td>Mudança</td><td>Adição, modificação ou remoção de algo que possa afetar serviços (tratada no Gerenciamento de Mudança)</td><td>Atualizar versão do banco de dados</td></tr>
-</tbody>
-</table>
-<ul>
-<li><strong>Solução de contorno (workaround):</strong> restaura o serviço sem eliminar a causa. <strong>Erro conhecido:</strong> problema com causa raiz identificada e solução de contorno, registrado no <strong>KEDB</strong>.</li>
-<li><strong>Evento:</strong> mudança de estado relevante para a gestão de um serviço de TI ou de outro item de configuração; o termo também designa o alerta ou a notificação. Eventos muitas vezes, mas não sempre, levam ao registro de incidentes.</li>
-<li><strong>Service Desk:</strong> ponto único de contato entre usuários e a TI. Tipos: local, centralizado, virtual e "follow-the-sun".</li>
-<li><strong>Mudança:</strong> tipos normal, padrão (pré-autorizada, baixo risco) e emergencial. <strong>RFC</strong> é a requisição de mudança; o <strong>CAB</strong> apoia a avaliação, a priorização, a autorização e o agendamento das mudanças; o <strong>ECAB</strong>, subgrupo do CAB, decide sobre as mudanças emergenciais, que seguem procedimento específico do Gerenciamento de Mudança.</li>
-</ul>
+<h4>Portfólio, catálogo e pipeline</h4>
+<p>O <strong>portfólio de serviços</strong> é o conjunto completo de serviços do provedor e tem três categorias: <strong>pipeline</strong> (propostos ou em desenvolvimento), <strong>catálogo</strong> (ativos ou disponíveis para implantação) e <strong>serviços aposentados</strong>. O catálogo é parte do portfólio. O pipeline não costuma ser publicado para os clientes. O catálogo guarda dois tipos de serviço: os <strong>voltados ao cliente</strong> (visíveis ao negócio) e os <strong>de apoio</strong> (necessários ao provedor para entregar os primeiros).</p>
 
 <div class="atencao">
 <ul>
-<li><strong>Fato:</strong> o incidente é tratado para restaurar o serviço; o problema é tratado para eliminar a causa.</li>
-<li>Erro comum: achar que resolver o incidente com solução de contorno encerra o problema. A causa raiz continua até ser corrigida.</li>
-<li><strong>Fato:</strong> pedir informação sobre um software novo ou solicitar instalação padrão é requisição, tratada no Cumprimento de Requisição.</li>
+<li><strong>Fato:</strong> o Gerenciamento do Catálogo de Serviços pertence ao Desenho de Serviço; o do Portfólio, à Estratégia de Serviço.</li>
+<li>Erro comum: tratar catálogo e portfólio como sinônimos. O catálogo é só uma das três partes do portfólio.</li>
+</ul>
+</div>
+
+<h3>4. Desenho de Serviço</h3>
+
+<p>Inclui o desenho dos serviços, das práticas de governança, dos processos e das políticas necessários para realizar a estratégia e facilitar a introdução de serviços nos ambientes de suporte. Os processos listados no glossário são: <strong>coordenação do desenho, catálogo de serviços, nível de serviço, disponibilidade, capacidade, continuidade de serviços de TI, segurança da informação e fornecedores</strong>.</p>
+
+<h4>Os 4 Ps do desenho</h4>
+<p>O desenho considera quatro elementos que precisam estar presentes juntos: <strong>pessoas</strong> (people), <strong>processos</strong> (processes), <strong>produtos</strong> (products: tecnologia e ferramentas) e <strong>parceiros</strong> (partners: fornecedores e terceiros críticos). Não confunda com perspectiva, posição, planos e padrões, que são o que a Estratégia de Serviço define: as duas listas começam com P em inglês, e a banca pode explorar essa troca.</p>
+
+<h4>Os processos, um a um</h4>
+<ul>
+<li><strong>Coordenação do Desenho:</strong> coordena todas as atividades, processos e recursos do desenho, para que serviços novos ou alterados sejam projetados de forma consistente.</li>
+<li><strong>Gerenciamento do Catálogo de Serviços:</strong> fornece e mantém o catálogo e garante que ele esteja disponível a quem está autorizado a acessá-lo.</li>
+<li><strong>Gerenciamento do Nível de Serviço (SLM):</strong> negocia SLAs viáveis e garante que sejam cumpridos; monitora e reporta níveis, faz revisões periódicas com os clientes e garante que OLAs e contratos de apoio sejam adequados às metas. Uma meta de nível de serviço deve ser SMART: específica, mensurável, alcançável, relevante e com prazo definido.</li>
+<li><strong>Gerenciamento da Disponibilidade:</strong> garante que os serviços atendam às necessidades atuais e futuras de disponibilidade do negócio, de forma econômica. A disponibilidade é determinada por <strong>confiabilidade, manutenibilidade, serviceability, desempenho e segurança</strong> (serviceability é a capacidade de um fornecedor externo cumprir os termos do contrato) e é normalmente expressa em porcentagem, calculada com base no tempo de serviço acordado e na indisponibilidade (downtime).</li>
+<li><strong>Gerenciamento da Capacidade:</strong> garante que a capacidade e o desempenho atendam aos requisitos acordados, de forma econômica e no tempo certo. Tem três subprocessos: capacidade de <strong>negócio</strong> (necessidades futuras do negócio), de <strong>serviço</strong> e de <strong>componente</strong> (capacidade, uso e desempenho de cada item de configuração).</li>
+<li><strong>Gerenciamento da Continuidade de Serviços de TI (ITSCM):</strong> gerencia riscos que podem afetar seriamente os serviços; garante o nível mínimo de serviço acordado e planeja a recuperação; apoia a continuidade de negócio.</li>
+<li><strong>Gerenciamento da Segurança da Informação:</strong> garante que a confidencialidade, a integridade e a disponibilidade dos ativos, das informações, dos dados e dos serviços de TI correspondam às necessidades acordadas do negócio. Seu escopo é mais amplo que o da TI e inclui papel, acesso a prédios e telefonemas.</li>
+<li><strong>Gerenciamento de Fornecedores:</strong> obtém valor pelo dinheiro dos fornecedores, garante que contratos e acordos apoiem o negócio e que os fornecedores cumpram o contratado.</li>
+</ul>
+
+<h4>Continuidade: BIA, RTO, RPO e opções de recuperação</h4>
+<p>A <strong>análise de impacto no negócio (BIA)</strong> identifica funções vitais do negócio e suas dependências e define os requisitos de recuperação dos serviços de TI. Dois deles são cobrados com frequência:</p>
+<table>
+<thead><tr><th>Sigla</th><th>Significado</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>RTO (objetivo de tempo de recuperação)</td><td>Tempo máximo permitido para recuperar o serviço depois da interrupção</td><td>O sistema deve voltar em até 4 horas</td></tr>
+<tr><td>RPO (objetivo de ponto de recuperação)</td><td>Quantidade máxima de dados que pode ser perdida, expressa como tempo antes da falha</td><td>Backup diário permite perder até 24 horas de dados</td></tr>
+</tbody>
+</table>
+<p>As estratégias de recuperação citadas no glossário são: solução de contorno manual, acordo recíproco e as opções <strong>gradual, intermediária e imediata/rápida</strong>:</p>
+<table>
+<thead><tr><th>Opção</th><th>Também chamada de</th><th>Característica</th></tr></thead>
+<tbody>
+<tr><td>Gradual</td><td>Cold standby</td><td>Instalações com ambiente e cabeamento, sem computadores; em geral mais de três dias</td></tr>
+<tr><td>Intermediária</td><td>Warm standby</td><td>Instalação compartilhada com sistemas e rede, ainda a configurar e com dados a restaurar; de um a três dias</td></tr>
+<tr><td>Rápida</td><td>Hot standby</td><td>Instalação dedicada com sistemas já configurados; em geral até 24 horas</td></tr>
+</tbody>
+</table>
+<p>A opção <strong>imediata</strong>, também chamada de hot standby no glossário, recupera o serviço sem perda significativa e usa espelhamento, balanceamento de carga e sites divididos.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> RTO fala de tempo para voltar; RPO fala de quantidade de dados que se admite perder.</li>
+<li>Erro comum: trocar os dois. Backup diário define um RPO de até 24 horas, e isso nada diz sobre quanto tempo a restauração levará.</li>
+</ul>
+</div>
+
+<h3>5. Transição de Serviço</h3>
+
+<p>Garante que serviços <strong>novos, modificados ou retirados</strong> atendam às expectativas do negócio documentadas nos estágios de estratégia e desenho. Processos: <strong>planejamento e suporte da transição, mudança, ativos de serviço e configuração, liberação e implantação, validação e teste de serviço, avaliação de mudança e conhecimento</strong>.</p>
+
+<h4>Gerenciamento de Mudança</h4>
+<p><strong>Mudança</strong> é a adição, modificação ou remoção de qualquer coisa que possa ter efeito sobre os serviços de TI (arquiteturas, processos, ferramentas, métricas e documentação inclusive). O processo controla o ciclo de vida de todas as mudanças, permitindo que as benéficas sejam feitas com o mínimo de interrupção.</p>
+
+<table>
+<thead><tr><th>Tipo</th><th>Característica</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Padrão</td><td>Pré-autorizada, de baixo risco, relativamente comum, segue procedimento ou instrução de trabalho; não exige RFC a cada vez</td><td>Fornecer equipamento padrão a um funcionário novo</td></tr>
+<tr><td>Normal</td><td>Não é nem padrão nem emergencial; segue as etapas definidas do processo</td><td>Atualizar a versão do banco de dados</td></tr>
+<tr><td>Emergencial</td><td>Precisa entrar o mais rápido possível, por exemplo para resolver incidente grave ou aplicar correção de segurança; tem procedimento específico</td><td>Correção urgente de vulnerabilidade explorada</td></tr>
+</tbody>
+</table>
+
+<h4>Fluxo de uma mudança normal</h4>
+<ol>
+<li>Alguém abre uma <strong>RFC (requisição de mudança)</strong>: proposta formal de mudança, com os detalhes do que se quer alterar, em papel ou eletronicamente.</li>
+<li>Cria-se o <strong>registro de mudança</strong>, que documenta o ciclo de vida de uma única mudança e deve referenciar os itens de configuração afetados. O registro é criado para toda RFC recebida, mesmo para as depois rejeitadas.</li>
+<li>A mudança é avaliada, priorizada, autorizada e agendada, com o apoio do <strong>CAB (comitê consultivo de mudanças)</strong>, formado em geral por representantes de todas as áreas do provedor, do negócio e de terceiros como fornecedores.</li>
+<li>A mudança é implantada, preferencialmente dentro de uma <strong>janela de mudança</strong>: período regular e acordado em que mudanças e liberações podem ser implementadas com impacto mínimo nos serviços. As janelas costumam estar documentadas nos SLAs.</li>
+<li>Se a mudança ou liberação não der certo, aplica-se o <strong>back-out</strong>: restaurar o serviço ou item de configuração para a linha de base anterior.</li>
+<li>Faz-se a revisão pós-implementação (PIR) e o encerramento.</li>
+</ol>
+<p>Na mudança emergencial, as decisões cabem ao <strong>ECAB</strong>, subgrupo do CAB cuja composição pode ser definida na hora, conforme a natureza da emergência. Um <strong>modelo de mudança (change model)</strong> é uma forma repetível de tratar uma categoria de mudança, com passos já acordados; pode ser simples ou muito complexo.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> RFC é a proposta formal da mudança; o registro de mudança é o documento do ciclo de vida de uma mudança. O glossário avisa que o termo RFC é muitas vezes usado, de forma indevida, para o registro de mudança ou para a própria mudança.</li>
+<li>Erro comum: achar que mudança emergencial dispensa controle. Ela segue procedimento próprio, e o ECAB decide.</li>
+<li>Erro comum: achar que a mudança padrão precisa passar pelo CAB a cada execução. Ela é pré-autorizada, e o glossário diz que não é exigida RFC para implementá-la: o registro e o acompanhamento usam outro mecanismo, como a requisição de serviço.</li>
+<li>O glossário dá a redefinição de senha como exemplo de requisição de serviço e também de mudança padrão: o pedido do usuário chega ao Service Desk como requisição de serviço, e a execução, por ser pré-autorizada, não passa pelo CAB.</li>
+</ul>
+</div>
+
+<h4>Configuração e ativos: CI, CMDB, CMS, SKMS e DML</h4>
+<p>O <strong>item de configuração (IC ou CI)</strong> é qualquer componente ou ativo de serviço que precise ser gerenciado para entregar um serviço de TI: serviços, hardware, software, prédios, pessoas e documentação formal, inclusive SLAs. Os ICs ficam sob controle do Gerenciamento de Mudança. Cada IC tem atributos (nome, localização, versão, custo) e relacionamentos com outros ICs.</p>
+<table>
+<thead><tr><th>Sigla</th><th>O que é</th><th>Relação</th></tr></thead>
+<tbody>
+<tr><td>CMDB</td><td>Banco de dados com os registros de configuração: atributos dos ICs e relacionamentos entre eles</td><td>O CMS mantém um ou mais CMDBs</td></tr>
+<tr><td>CMS</td><td>Conjunto de ferramentas, dados e informações de apoio ao Gerenciamento de Ativos e Configuração; pode incluir dados de incidentes, problemas, erros conhecidos, mudanças e liberações</td><td>Faz parte do SKMS</td></tr>
+<tr><td>SKMS</td><td>Conjunto de ferramentas e bancos de dados para gerenciar conhecimento, informação e dados de todo o ciclo de vida dos serviços</td><td>Inclui o CMS e outros sistemas</td></tr>
+<tr><td>DML (biblioteca de mídia definitiva)</td><td>Um ou mais locais com as versões definitivas e autorizadas de todos os ICs de software, mais licenças e documentação associadas</td><td>É uma área lógica única, controlada pelo Gerenciamento de Ativos e Configuração e registrada no CMS</td></tr>
+</tbody>
+</table>
+<p>Uma <strong>linha de base de configuração</strong> é a configuração formalmente acordada e gerida pelo Gerenciamento de Mudança, usada como base para futuras construções, liberações e mudanças. Para memorizar a hierarquia de abrangência: CMDB cabe dentro do CMS e o CMS cabe dentro do SKMS.</p>
+
+<h4>Liberação e Implantação</h4>
+<p>O processo planeja, agenda e controla a construção, o teste e a implantação das liberações, entregando as novas funcionalidades que o negócio exige e protegendo a integridade dos serviços existentes. Termos que o glossário define:</p>
+<ul>
+<li><strong>Liberação (release):</strong> uma ou mais mudanças em um serviço de TI, construídas, testadas e implantadas juntas. Pode incluir hardware, software, documentação e processos.</li>
+<li><strong>Unidade de liberação:</strong> componentes do serviço normalmente liberados juntos. <strong>Pacote de liberação:</strong> conjunto de ICs construídos, testados e implantados juntos como uma única liberação; em geral inclui uma ou mais unidades.</li>
+<li><strong>Registro de liberação:</strong> define o conteúdo da liberação e se relaciona com todos os ICs afetados.</li>
+<li><strong>Implantação (deployment):</strong> a atividade de levar hardware, software, documentação ou processo novos ou alterados ao ambiente de produção; faz parte do processo de Liberação e Implantação.</li>
+<li><strong>Piloto:</strong> implantação limitada de um serviço, liberação ou processo no ambiente real, para reduzir risco e obter retorno e aceitação dos usuários.</li>
+<li><strong>Suporte de início de vida (early life support):</strong> fase ao fim da implantação e antes da plena aceitação do serviço na operação. Nela, o provedor revisa KPIs, níveis de serviço e limites de monitoramento, pode melhorar o serviço e reforçar recursos de incidente e problema.</li>
+</ul>
+
+<h4>Os demais processos da Transição</h4>
+<ul>
+<li><strong>Planejamento e Suporte da Transição:</strong> planeja todos os processos da transição e coordena os recursos de que precisam.</li>
+<li><strong>Validação e Teste de Serviço:</strong> garante que o serviço novo ou alterado corresponde à especificação do desenho e atenderá às necessidades do negócio.</li>
+<li><strong>Avaliação de Mudança:</strong> avaliação formal de um serviço novo ou alterado, para garantir que os riscos foram gerenciados e ajudar a decidir a autorização.</li>
+<li><strong>Gerenciamento do Conhecimento:</strong> compartilha perspectivas, ideias, experiência e informação e garante que estejam no lugar e no momento certos, evitando redescobrir o que já se sabe.</li>
+</ul>
+
+<h3>6. Operação de Serviço</h3>
+
+<p>Coordena e executa as atividades e processos necessários para entregar e gerenciar serviços nos <strong>níveis acordados</strong> para usuários e clientes; gerencia também a tecnologia usada para entregar e apoiar os serviços. <strong>Processos:</strong> evento, incidente, requisição de serviço (cumprimento de requisição), problema e acesso. <strong>Funções:</strong> Service Desk, Gerência Técnica, Operações de TI e Gerência de Aplicações.</p>
+
+<table>
+<thead><tr><th>Conceito</th><th>Definição e meta</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Evento</td><td>Mudança de estado relevante para a gestão de um serviço ou IC; também é o alerta ou a notificação criada por serviço, IC ou ferramenta de monitoramento</td><td>Disco chegou a 90% de uso</td></tr>
+<tr><td>Incidente</td><td>Interrupção não planejada ou redução da qualidade de um serviço. Meta: restaurar a operação normal o mais rápido possível, minimizando o impacto no negócio</td><td>O e-mail parou de funcionar</td></tr>
+<tr><td>Problema</td><td>Causa de um ou mais incidentes. Meta: investigar a causa, prevenir incidentes e minimizar o impacto dos que não puderem ser evitados</td><td>Falha toda segunda-feira no servidor de e-mail</td></tr>
+<tr><td>Requisição de serviço</td><td>Pedido formal de usuário por algo: informação, conselho, redefinição de senha, instalação de estação para novo usuário</td><td>Pedir um software homologado</td></tr>
+<tr><td>Mudança</td><td>Alteração controlada (Transição de Serviço)</td><td>Migrar a versão do banco de dados</td></tr>
+</tbody>
+</table>
+
+<h4>Gerenciamento de Eventos</h4>
+<p>Gerencia os eventos durante todo o ciclo de vida e é uma das principais atividades de Operações de TI. Os eventos costumam exigir ação da equipe de operação e muitas vezes levam ao registro de incidentes. O <strong>monitoramento ativo</strong> usa verificações automáticas periódicas para descobrir o estado atual; o <strong>monitoramento proativo</strong> procura padrões de eventos para prever falhas futuras; o monitoramento <strong>reativo</strong> acontece em resposta a um evento, como disparar um job quando outro termina. Um alerta é a notificação de que um limite foi atingido, algo mudou ou ocorreu uma falha.</p>
+
+<h4>Gerenciamento de Incidentes</h4>
+<p>Um detalhe que a banca explora: a falha de um IC que ainda não afetou o serviço também é incidente. O exemplo do glossário é a falha de um disco de um conjunto espelhado.</p>
+<p>O ciclo de vida expandido do incidente é formado por <strong>detecção, diagnóstico, reparo, recuperação e restauração</strong>. A detecção torna o incidente conhecido do provedor, de forma automática ou pelo registro feito por um usuário. O diagnóstico busca a solução de contorno do incidente ou a causa raiz do problema.</p>
+<p>O fluxo típico de tratamento tem estas atividades (a descrição vem do glossário e dos subprocessos de incidente da ITIL V3 descritos no wiki aberto IT Process Maps; a ordem é a usual, e cada organização a adapta):</p>
+<ol>
+<li><strong>Registro e categorização:</strong> abre-se o registro do incidente e o classifica por categoria (as categorias agrupam incidentes semelhantes). O Service Desk pode usar roteiros de diagnóstico, que são perguntas estruturadas para classificar, resolver e encaminhar.</li>
+<li><strong>Priorização:</strong> a prioridade, categoria que indica a importância relativa, decorre de impacto e urgência.</li>
+<li><strong>Diagnóstico e resolução inicial</strong> pelo primeiro nível de suporte.</li>
+<li><strong>Escalonamento</strong>, se o primeiro nível não resolver ou o prazo estiver em risco.</li>
+<li><strong>Resolução e recuperação</strong>, por solução definitiva ou por solução de contorno.</li>
+<li><strong>Encerramento e avaliação:</strong> confirma-se que o usuário está satisfeito e o incidente vai para o estado final (fechado), em que nenhuma ação adicional é tomada.</li>
+</ol>
+
+<h4>Prioridade = impacto + urgência</h4>
+<ul>
+<li><strong>Impacto:</strong> medida do efeito de um incidente, problema ou mudança sobre os processos de negócio; costuma basear-se em como os níveis de serviço serão afetados.</li>
+<li><strong>Urgência:</strong> medida de quanto tempo falta até que o incidente, problema ou mudança cause impacto significativo no negócio.</li>
+<li><strong>Prioridade:</strong> categoria baseada em impacto e urgência, usada para definir os prazos das ações. O SLA pode dizer, por exemplo, que incidentes de prioridade 2 devem ser resolvidos em 12 horas.</li>
+</ul>
+<p>O <strong>incidente grave (major incident)</strong> é a categoria mais alta de impacto, que causa interrupção significativa do negócio.</p>
+<p>O glossário define que impacto e urgência são usados para atribuir a prioridade, e dá como exemplo um SLA com prazo para a prioridade 2; os níveis da escala e os prazos de cada um ficam no SLA de cada organização. O glossário dá o motivo de impacto alto e urgência baixa existirem: um incidente de alto impacto pode ter baixa urgência se o efeito sobre o negócio só chegar no fim do exercício financeiro.</p>
+
+<h4>Escalonamento</h4>
+<p>Escalonamento é a atividade de obter recursos adicionais quando necessários para cumprir metas de nível de serviço ou expectativas do cliente. É mais associado a incidentes, problemas e reclamações. Há dois tipos:</p>
+<table>
+<thead><tr><th>Tipo</th><th>O que faz</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Funcional</td><td>Transfere o incidente, problema ou mudança a uma equipe técnica com maior nível de especialização</td><td>O Service Desk passa o caso ao time de banco de dados</td></tr>
+<tr><td>Hierárquico</td><td>Informa ou envolve níveis mais altos da gerência</td><td>Avisar o gerente porque o prazo do SLA está para vencer</td></tr>
+</tbody>
+</table>
+<p>O glossário define o <strong>suporte de primeira linha</strong> como o primeiro nível de uma hierarquia de grupos de suporte, e cada nível seguinte tem habilidades mais especializadas ou mais tempo e recursos.</p>
+
+<h4>Gerenciamento de Problemas</h4>
+<p>Gerencia o ciclo de vida de todos os problemas. Um <strong>problema</strong> é a causa de um ou mais incidentes, e a causa em geral não é conhecida quando o registro é aberto. A <strong>causa raiz</strong> é a causa subjacente ou original do incidente ou problema. O Gerenciamento de Problemas tem uma parte <strong>proativa</strong>, que analisa registros de incidentes e dados de outros processos para identificar tendências ou problemas significativos que passariam despercebidos.</p>
+<ul>
+<li><strong>Solução de contorno (workaround):</strong> reduz ou elimina o impacto de um incidente ou problema para o qual ainda não há resolução completa, como reiniciar um IC que falhou. Para problemas, fica documentada no registro de erro conhecido; para incidentes sem problema associado, fica no registro do incidente.</li>
+<li><strong>Erro conhecido:</strong> problema com causa raiz documentada e solução de contorno. O <strong>registro de erro conhecido</strong> documenta seu ciclo de vida, e o banco de dados deles é o <strong>KEDB</strong>, criado pelo Gerenciamento de Problemas e usado por incidente e problema.</li>
+</ul>
+
+<h4>Cumprimento de Requisição e Gerenciamento de Acesso</h4>
+<p>O <strong>Cumprimento de Requisição</strong> gerencia o ciclo de vida das requisições de serviço, em geral com o Service Desk. Uma requisição pode ser vinculada a uma RFC como parte do atendimento. O <strong>Gerenciamento de Acesso</strong> permite que usuários autorizados usem serviços, dados ou outros ativos, e implementa as políticas da Segurança da Informação; também é chamado de gerenciamento de direitos ou de identidade.</p>
+
+<h4>As quatro funções da Operação</h4>
+<table>
+<thead><tr><th>Função</th><th>Responsabilidade</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Service Desk</td><td>Ponto único de contato entre o provedor e os usuários; trata incidentes e requisições e cuida da comunicação com os usuários</td><td>Central de atendimento que registra o chamado</td></tr>
+<tr><td>Gerência Técnica</td><td>Fornece as habilidades técnicas e o gerenciamento da infraestrutura; define papéis dos grupos de suporte, ferramentas, processos e procedimentos</td><td>Equipe de banco de dados e redes</td></tr>
+<tr><td>Operações de TI</td><td>Executa as atividades diárias para gerenciar os serviços e a infraestrutura; inclui o controle de operações (monitoramento e controle) e a gerência de instalações</td><td>Monitorar o datacenter, rodar jobs, cuidar de energia e refrigeração</td></tr>
+<tr><td>Gerência de Aplicações</td><td>Gerencia as aplicações ao longo de todo o ciclo de vida</td><td>Equipe que mantém o sistema de processos judiciais</td></tr>
+</tbody>
+</table>
+
+<h4>Tipos de Service Desk e função dos usuários</h4>
+<p>Quanto à localização, o Service Desk pode ser <strong>local</strong>, <strong>centralizado</strong>, <strong>virtual</strong> e <strong>follow the sun</strong>. O local fica junto dos usuários; o centralizado atende vários locais de usuários a partir de um único local de suporte; o virtual atende vários locais de usuários a partir de vários locais de suporte, usando tecnologia para funcionar como uma só central. No follow the sun, que a ITIL descreve como uso de service desks e grupos de suporte ao redor do mundo, chamados, incidentes, problemas e requisições passam entre grupos em fusos horários diferentes, para dar atendimento 24 horas por dia, 7 dias por semana. O <strong>superusuário</strong> é o usuário que ajuda os outros e a comunicação com o Service Desk, geralmente especialista nos processos de negócio apoiados pelo serviço.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> incidente restaura o serviço; problema investiga e elimina a causa; requisição atende pedido padronizado; mudança altera o ambiente com controle.</li>
+<li>Erro comum: achar que uma solução de contorno encerra o problema. Ela apenas reduz o impacto, e a causa raiz permanece até ser corrigida.</li>
 <li>Erro comum: tratar o Service Desk como processo. Ele é uma função.</li>
-<li><strong>Fato:</strong> o Gerenciamento de Mudança está na Transição de Serviço; o de Incidente e o de Problema, na Operação de Serviço.</li>
+<li><strong>Fato:</strong> o Gerenciamento de Mudança pertence à Transição de Serviço, e o de Incidente e o de Problema, à Operação.</li>
+<li>Erro comum: achar que todo contato com o Service Desk é incidente. Pedir uma senha nova é requisição de serviço.</li>
 </ul>
 </div>
+
+<h3>7. Melhoria Contínua de Serviço (CSI)</h3>
+
+<p>Garante que os serviços fiquem alinhados às necessidades de negócio que mudam, identificando e implementando melhorias nos serviços e nos processos. O desempenho do provedor é medido continuamente, e as melhorias visam mais eficiência, eficácia e custo-efetividade. O estágio inclui o <strong>processo de melhoria de sete passos</strong>, e o glossário associa a ele também o relatório de serviço (atividades que produzem relatórios de desempenho e tendências em relação aos níveis de serviço). As oportunidades de melhoria ficam registradas no <strong>registro de CSI</strong>, que o glossário define como banco de dados ou documento estruturado para registrar e gerenciar as oportunidades de melhoria durante todo o ciclo de vida.</p>
+<ul>
+<li><strong>Eficácia:</strong> mede se os objetivos de um processo, serviço ou atividade foram atingidos.</li>
+<li><strong>Eficiência:</strong> mede se foi usada a quantidade certa de recursos para entregá-los.</li>
+<li><strong>Custo-efetividade:</strong> mede o equilíbrio entre eficácia e custo.</li>
+<li><strong>Linha de base (baseline) e benchmarking:</strong> a linha de base é a fotografia (snapshot) usada como ponto de referência; o benchmarking compara um referencial com outros dados, como uma fotografia mais recente, dados do setor ou melhores práticas.</li>
+<li><strong>Ciclo de Deming (PDCA):</strong> planejar, fazer, verificar e agir.</li>
+<li><strong>Balanced Scorecard:</strong> ferramenta de Kaplan e Norton que desdobra uma estratégia em KPIs; tem quatro grandes áreas, cada uma com poucos KPIs.</li>
+<li><strong>CMMI e COBIT</strong> são citados no glossário como referências para melhoria de processos e orientação para processos de TI, respectivamente.</li>
+</ul>
+
+<h3>8. Exemplo resolvido: classificar e priorizar um chamado</h3>
+
+<p><strong>Situação:</strong> às 8h30, o Service Desk recebe 40 ligações de servidores dizendo que o sistema de protocolo está fora do ar. Há um prazo processual que vence hoje. Os técnicos reiniciam o servidor de aplicação e o sistema volta às 9h10. A mesma falha já ocorreu nas três últimas semanas.</p>
+
+<h4>Passo a passo</h4>
+<ol>
+<li><strong>Classificar o contato.</strong> É um incidente (interrupção não planejada de um serviço), e não requisição de serviço (ninguém pediu algo padronizado) nem mudança (nada foi alterado de forma planejada).</li>
+<li><strong>Registrar e categorizar.</strong> Abre-se um único registro de incidente e o associa às ligações semelhantes. Categoria: aplicação, serviço de protocolo.</li>
+<li><strong>Medir impacto e urgência.</strong> O impacto é alto (muitos usuários e um serviço crítico fora do ar); a urgência é alta (o prazo vence hoje). Com impacto e urgência altos, a prioridade é elevada; o número do nível e o prazo vêm da escala definida no SLA da organização.</li>
+<li><strong>Diagnosticar e escalar.</strong> Se o primeiro nível não resolve, faz-se o escalonamento funcional à Gerência de Aplicações. Se o prazo do SLA estiver em risco, faz-se o escalonamento hierárquico, avisando a gerência.</li>
+<li><strong>Restaurar.</strong> O reinício do servidor é uma <strong>solução de contorno</strong>: reduz o impacto sem eliminar a causa. O incidente é resolvido e depois encerrado.</li>
+<li><strong>Tratar a recorrência.</strong> Como a falha se repete, abre-se um <strong>problema</strong>. O Gerenciamento de Problemas investiga a causa raiz. Quando a causa raiz é documentada e a correção definitiva ainda não chegou, o problema passa a ser um <strong>erro conhecido</strong> (causa raiz documentada e solução de contorno) no KEDB, para que o Service Desk resolva as próximas ocorrências rapidamente.</li>
+<li><strong>Corrigir pela mudança.</strong> A correção definitiva (por exemplo, atualizar uma biblioteca) entra como <strong>RFC</strong> no Gerenciamento de Mudança, é avaliada e autorizada, com apoio do CAB, e liberada pelo processo de Liberação e Implantação.</li>
+</ol>
+<p>Resultado: um mesmo caso passou por Incidente, Problema, Mudança e Liberação, mostrando como os processos se encadeiam.</p>
+
+<h3>9. O que a banca costuma cobrar</h3>
+<ul>
+<li>Nome do estágio a que pertence cada processo: Mudança, Configuração e Liberação são da Transição; Incidente e Problema, da Operação; Catálogo, Nível de Serviço e Disponibilidade, do Desenho; Portfólio e Demanda, da Estratégia.</li>
+<li>Diferença entre incidente, problema, requisição, evento e mudança, em situação-problema com chamado de usuário.</li>
+<li>Tipos de mudança e as siglas RFC, CAB e ECAB.</li>
+<li>Siglas dos acordos (SLA, OLA, UC) e dos repositórios (CMDB, CMS, SKMS, DML, KEDB).</li>
+<li>Service Desk como função e ponto único de contato; as quatro funções da Operação.</li>
+</ul>
 
 <div class="resumo">
 <ul>
-<li>5 estágios: Estratégia, Desenho, Transição, Operação, Melhoria Contínua.</li>
-<li>Valor = utilidade + garantia.</li>
-<li>Incidente restaura; problema elimina a causa; requisição atende pedido padrão; mudança altera o ambiente com controle.</li>
-<li>Service Desk é função e ponto único de contato.</li>
-<li>CMDB guarda ICs; KEDB guarda erros conhecidos.</li>
+<li>A ITIL v3 organiza o gerenciamento de serviços em cinco estágios: Estratégia, Desenho, Transição, Operação e Melhoria Contínua de Serviço.</li>
+<li>O valor do serviço é a combinação de utilidade (o que faz) e garantia (como é entregue).</li>
+<li>Processo é conjunto de atividades; função é equipe com seus recursos, como o Service Desk.</li>
+<li>SLA é com o cliente, OLA é com outra área interna, e o contrato de apoio é com o fornecedor externo.</li>
+<li>Estratégia tem estratégia, portfólio, financeiro, demanda e relacionamento com o negócio.</li>
+<li>Desenho tem coordenação, catálogo, nível de serviço, disponibilidade, capacidade, continuidade, segurança e fornecedores.</li>
+<li>Transição tem planejamento, mudança, ativos e configuração, liberação e implantação, validação e teste, avaliação de mudança e conhecimento.</li>
+<li>Operação tem os processos evento, incidente, requisição, problema e acesso, e as funções Service Desk, Gerência Técnica, Operações de TI e Gerência de Aplicações.</li>
+<li>Incidente é interrupção não planejada ou queda de qualidade, e a meta é restaurar o serviço o mais rápido possível.</li>
+<li>Problema é a causa de um ou mais incidentes, e a meta é investigar a causa e evitar recorrência.</li>
+<li>Erro conhecido é problema com causa raiz e solução de contorno documentadas, guardado no KEDB.</li>
+<li>Prioridade é definida por impacto e urgência.</li>
+<li>Escalonamento funcional passa o caso a um técnico mais especializado; o hierárquico envolve a gerência.</li>
+<li>Mudança pode ser padrão (pré-autorizada), normal ou emergencial; o CAB apoia a decisão e o ECAB decide as emergenciais.</li>
+<li>RFC é a proposta formal de mudança.</li>
+<li>O CMDB guarda os registros de configuração, o CMS o contém e o SKMS contém o CMS.</li>
+<li>A DML guarda as versões definitivas e autorizadas do software.</li>
+<li>RTO é o tempo máximo para recuperar o serviço, e RPO é a quantidade máxima de dados que pode ser perdida.</li>
+<li>A Melhoria Contínua tem o processo de sete passos e o registro de CSI.</li>
 </ul>
 </div>

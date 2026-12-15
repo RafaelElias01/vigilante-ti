@@ -76,3 +76,25 @@ Cada linha foi aberta nesta data (WebFetch, ou PDF baixado com curl e lido com `
 ## PENDENTE
 
 Nenhum. Na 2ª revisão (15/12/2026), os itens que estavam aqui foram confirmados (tabela acima) ou retirados do texto. Retirados por falta de fonte: "objetivo do OKR é qualitativo", "3 a 5 KRs", "atingir cerca de 70%", "Kanban significa cartão visual", "semana de 40 horas", "folga zero" do caminho crítico, lista de restrições do PMBOK, subtipos de matriz (fraca/balanceada/forte), "governança = o quê, gestão = como", "DevOps não é cargo", a linha CMMI e ISO/IEC 27002 da tabela, a associação prática-visão do Management 3.0 e a posição (direita/esquerda/base) dos blocos do BMC. Detalhes em `REVISAO-OPUS-2.md`.
+
+## Capítulo 02 (ITIL v3), conferências Opus 1 e 2 (15/12/2026)
+
+Base: glossário oficial ITIL 2011 (PDF lido). Fatos que o glossário não traz, confirmados em outras fontes abertas:
+- Tipos de Service Desk (local, centralizado, virtual): https://en.wikibooks.org/wiki/IT_Service_Management/Organization
+- 4 Ps do desenho de serviço: https://dev.blogs.bmc.com/four-ps-itil-service-design e Wikiversity (IT Service Management/Service Design)
+- RACI com um só "A" por atividade: blog da BMC sobre papéis ITIL
+- Fluxo do incidente (encerramento e avaliação): https://wiki.en.it-processmaps.com/index.php/Incident_Management
+- Certificação ITIL só para pessoas: advisera.com/20000academy
+- ITIL 4 em fevereiro de 2019: https://www.axelos.com/news/axelos-launches-itil4-foundation (28/02/2019); descrição "built around the service value system" na TOPdesk
+- Removido por falta de fonte aberta: tabela numérica impacto × urgência; rótulo "4 Ps da estratégia"; 7 Rs; "4 perspectivas"; nomes dos 7 passos da CSI.
+
+## Capítulo 03 (ISO/IEC 20000), conferências Opus 1 e 2 (15/12/2026)
+
+A norma completa é paga: o capítulo atribui à ISO só o que está na amostra oficial (sumário, prefácio, definições 2.1–2.15, cláusulas 1 a 4.1) e rotula à parte o que vem do glossário ITIL 2011.
+- ISO/IEC 20000-1:2005 (amostra) e redline 2018 x 2011: cdn.standards.iteh.ai (samples/41332 e samples/70636)
+- ISO/IEC 20000-2:2012 (amostra): https://cdn.standards.iteh.ai/samples/51987/11b81b91be24483fb45047352e399aa8/ISO-IEC-20000-2-2012.pdf
+- BCS, "BS 15000 - past, present and future" e "BS 15000 to ISO/IEC 20000 - What difference does it make?": https://www.bcs.org/articles-opinion-and-research/
+- Glossário ITIL 2011: https://htmlscript.auburn.edu/oit/ITILV3_Glossary.pdf
+- Prova PGE 2021, questão 35 (ISO/IEC 20.000 entre as alternativas); edital, item 1.2
+- Removido por só ter a Wikipedia como fonte: Parte 11, meses de 2011 e 2018, "BS 15000 criada para refletir a ITIL".
+- Não aberto: texto das cláusulas 6 a 10 (norma paga); iso.org bloqueou o acesso (Cloudflare).
