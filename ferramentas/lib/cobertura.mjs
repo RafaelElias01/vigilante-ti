@@ -16,24 +16,42 @@ export async function carregarConcurso(id) {
   return { dir, concurso, programa, cobertura };
 }
 
-const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// Normaliza para comparar termo com texto: sem acento, minusculas, aspas curvas/entidades viram aspas retas,
+// espacos repetidos viram um (antes, termo com aspas ou espaco duplo nunca casava).
+const norm = (s) => s
+  .replace(/&quot;|&ldquo;|&rdquo;|&laquo;|&raquo;|&#34;/g, '"').replace(/&#39;|&apos;|&lsquo;|&rsquo;/g, "'").replace(/&nbsp;|&#160;/g, ' ')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[“”„«»]/g, '"').replace(/[‘’`´]/g, "'")
+  .replace(/\s+/g, ' ').trim();
 
 // Devolve { erros, avisos }.
 export async function validarCobertura({ concurso, programa, cobertura }) {
   const erros = [];
   const avisos = [];
   const ids = new Set();
-  const cache = new Map(); // "modulo/capitulo" -> texto normalizado ou null
+  const cache = new Map(); // "modulo/capitulo" -> { texto } ou { erro }
+  // Antes, qualquer excecao (modulo.json quebrado, pasta sem permissao) virava "capitulo nao existe".
+  // Agora so diz "nao existe" quando nao existe; o resto mostra a causa real.
   const textoDe = async (ref) => {
     if (cache.has(ref)) return cache.get(ref);
-    let texto = null;
-    const [m, cap] = ref.split('/');
-    try {
-      const mod = await resolverModulo(m);
-      if ((await listarCapitulos(mod)).includes(cap)) texto = norm(textoPuro(await lerCapitulo(mod, cap)));
-    } catch { /* texto fica null */ }
-    cache.set(ref, texto);
-    return texto;
+    const [m, cap, ...resto] = String(ref).split('/');
+    let r = { erro: `capitulo "${ref}" nao pode ser lido` };
+    if (!m || !cap || resto.length) r = { erro: `capitulo "${ref}": referencia invalida (use modulo/capitulo)` };
+    else {
+      let mod = null;
+      try { mod = await resolverModulo(m); } catch (e) {
+        r = { erro: /nao encontrado/.test(e.message) ? `capitulo "${ref}": modulo "${m}" nao existe` : `capitulo "${ref}": ${e.message}` };
+      }
+      if (mod) {
+        try {
+          r = (await listarCapitulos(mod)).includes(cap)
+            ? { texto: norm(textoPuro(await lerCapitulo(mod, cap))) }
+            : { erro: `capitulo "${ref}" nao existe` };
+        } catch (e) { r = { erro: `capitulo "${ref}": erro ao ler (${e.message})` }; }
+      }
+    }
+    cache.set(ref, r);
+    return r;
   };
   for (const item of programa.itens) {
     if (ids.has(item.id)) erros.push(`programa: item ${item.id} repetido`);
@@ -48,8 +66,8 @@ export async function validarCobertura({ concurso, programa, cobertura }) {
     const textos = [];
     for (const ref of caps) {
       const t = await textoDe(ref);
-      if (t === null) erros.push(`cobertura ${item.id}: capitulo "${ref}" nao existe`);
-      else textos.push(t);
+      if (t.erro) erros.push(`cobertura ${item.id}: ${t.erro}`);
+      else textos.push(t.texto);
     }
     if (c.status === 'coberto') {
       for (const termo of item.termos || []) {
@@ -66,6 +84,10 @@ const cel = (t) => String(t ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ');
 
 export function gerarCoberturaMd({ concurso, programa, cobertura }) {
   const cont = { coberto: 0, parcial: 0, fora: 0 };
+  // A frase do edital novo depende da situacao do concurso.json (antes saia sempre, mesmo com edital publicado).
+  const situacao = concurso.situacao === 'aguardando-edital'
+    ? 'O edital novo ainda nao foi publicado; confira quando sair.'
+    : `Situacao do concurso: ${concurso.situacao || 'nao informada'}; confira se o programa acima e o do edital vigente.`;
   const linhas = [];
   for (const item of programa.itens) {
     const c = cobertura.itens[item.id] || { status: 'fora', nota: 'sem entrada' };
@@ -78,7 +100,7 @@ export function gerarCoberturaMd({ concurso, programa, cobertura }) {
     '',
     '> GERADO por `node ferramentas/gerar-cobertura.mjs ' + concurso.id + '` a partir de `cobertura.json` e do programa. Nao editar a mao.',
     '',
-    `Programa: edital ${programa.edicao} (${programa.fonte}). O edital novo ainda nao foi publicado; confira quando sair.`,
+    `Programa: edital ${programa.edicao} (${programa.fonte}). ${situacao}`,
     `Itens: ${programa.itens.length} (coberto ${cont.coberto}, parcial ${cont.parcial}, fora ${cont.fora}).`,
     '',
     '| Item | Programa (trecho) | Status | Capitulos | Nota |',

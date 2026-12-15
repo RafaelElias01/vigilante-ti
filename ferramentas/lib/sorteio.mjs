@@ -6,7 +6,8 @@
 // (?<![\p{L}]) no lugar de \b, que não funciona antes de "ú".
 const POSICOES = [
   /(?<![\p{L}])([Aa]lternativas?|[Ll]etras?|[Oo]p(ç|c)(ã|a)o|[Oo]p(ç|c)(õ|o)es|[Ii]tem|[Ii]tens) +(\([a-eA-E]\)|[a-e]\)|[A-E](?![\p{L}'"-]))/u,
-  /(correta|certa|errada|incorreta) é (a )?(letra )?[A-E](?= *([.;,)]|$))/u,
+  // A letra pode vir seguida de texto ("A correta é B porque..."); só não vale letra colada em palavra, número ou sigla (C++, C#).
+  /([Cc]orreta|[Cc]erta|[Ee]rrada|[Ii]ncorreta) é (a )?(letra )?[A-E](?![\p{L}\p{N}'"+#-])/u,
   /(?<![\p{L}])(primeira|segunda|terceira|quarta|quinta|(ú|u)ltima) (alternativa|op(ç|c)(ã|a)o)/iu,
   /(alternativas?|op(ç|c)(ã|a)o|op(ç|c)(õ|o)es) +(anterior(es)?|acima)(?![\p{L}])/iu,
   /(todas|nenhuma) (as|das) anteriores|(duas|tr(ê|e)s) anteriores/iu,
