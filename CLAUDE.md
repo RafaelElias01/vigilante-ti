@@ -22,6 +22,7 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
 - `node --test apostilas/test/*.test.mjs`: numeração, sumário, banco e simulado no celular (precisa de `pdftotext`).
 - Sem Chromium na máquina: numa branch `apostila/...`, o workflow `apostilas.yml` gera, testa e grava `apostilas/publicado/` na própria branch.
 - Apostila 02 (Raciocínio Lógico): sem fonte externa; contas conferidas em Python (ver `02-raciocinio-logico/FONTES.md`).
+- Apostila 03 (Direito Administrativo): cada regra de lei com trecho literal em `03-direito-administrativo/FONTES.md`. Valores de dispensa (Lei 14.133, art. 75) mudam todo ano por decreto: conferir em janeiro.
 
 ## Regras do projeto
 - Educação com o site: um pedido por vez, pausa (`pausaEntrePedidosMs`) e limite
