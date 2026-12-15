@@ -127,3 +127,8 @@ cap. 10 é uma dica de conferência errada, não uma fórmula errada).
   mas quem seguir um livro com outra ordem não é prejudicado. Não alterei.
 - O teste `apostilas/test/apostila.test.mjs` não rodou neste ambiente (falta o pacote
   `@axe-core/playwright`); rodei só os dois validadores pedidos.
+
+## Acréscimo de 15/12/2026 (regra do dono: apostilas visuais)
+
+- Esquemas coloridos nos capítulos 02, 03, 05, 08 e 11, que eram só texto; agora todo capítulo tem esquema.
+  Eles só resumem regras e exemplos que já estavam no texto (nenhuma conta nova). Falta revisão independente.
