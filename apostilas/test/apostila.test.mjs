@@ -108,7 +108,7 @@ test('PDF numerado em todas as páginas e simulado que funciona no celular', { t
 });
 
 // Já aconteceu: a certa em sequência fixa (A, C, E, B, D) e quase sempre a mais longa.
-for (const pasta of ['01-portugues', '02-raciocinio-logico', '03-direito-administrativo']) test(`o banco real não entrega a resposta pela posição nem pelo tamanho (${pasta})`, async () => {
+for (const pasta of ['01-portugues', '02-raciocinio-logico', '03-direito-administrativo', '04-informatica-basica']) test(`o banco real não entrega a resposta pela posição nem pelo tamanho (${pasta})`, async () => {
   const q = JSON.parse(await readFile(new URL(`../${pasta}/questoes.json`, import.meta.url), 'utf8'));
   for (let passo = 1; passo <= 10; passo++) {
     const iguais = q.slice(passo).filter((x, i) => x.correta === q[i].correta).length;

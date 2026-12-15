@@ -1,0 +1,190 @@
+<h2>Computação em nuvem e trabalho colaborativo</h2>
+
+<p>Na computação em nuvem, programas, arquivos e servidores ficam com um provedor e são usados pela internet. Este capítulo segue a definição oficial do NIST (Instituto Nacional de Padrões e Tecnologia dos EUA, publicação SP 800-145), que tem definições semelhantes no glossário do GSI, e mostra o uso prático: armazenamento, compartilhamento, edição simultânea e reuniões on-line.</p>
+
+<h3>O que é nuvem</h3>
+<p>Segundo o NIST, é um modelo que dá <strong>acesso pela rede, conveniente e sob demanda</strong>, a um conjunto compartilhado de recursos (redes, servidores, armazenamento, aplicações e serviços), que são liberados e devolvidos rapidamente, com pouco esforço de gestão.</p>
+<table>
+<thead><tr><th>Característica essencial</th><th>Em palavras simples</th></tr></thead>
+<tbody>
+<tr><td>Autoatendimento sob demanda</td><td>o cliente contrata mais recursos sozinho, sem falar com uma pessoa do provedor</td></tr>
+<tr><td>Amplo acesso pela rede</td><td>usa-se de computador, celular ou tablet, pela rede</td></tr>
+<tr><td>Agrupamento de recursos</td><td>os mesmos equipamentos atendem vários clientes</td></tr>
+<tr><td>Elasticidade rápida</td><td>aumenta ou diminui conforme a necessidade</td></tr>
+<tr><td>Serviço medido</td><td>o uso é medido, controlado e informado; paga-se pelo que se usa</td></tr>
+</tbody>
+</table>
+
+<h3>Modelos de serviço: IaaS, PaaS e SaaS</h3>
+<ul>
+<li><strong>IaaS</strong> (infraestrutura como serviço): o cliente recebe processamento, armazenamento e rede e instala o que quiser, inclusive o sistema operacional.</li>
+<li><strong>PaaS</strong> (plataforma como serviço): o cliente publica os próprios sistemas usando linguagens e ferramentas do provedor; não mexe no sistema operacional.</li>
+<li><strong>SaaS</strong> (software como serviço): o cliente só usa o programa pronto, pelo navegador ou aplicativo; ajusta apenas configurações de usuário.</li>
+</ul>
+
+<svg viewBox="0 0 620 320" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quem cuida do quê. Na IaaS o cliente cuida da aplicação, do ambiente de execução e do sistema operacional, e o provedor da infraestrutura. Na PaaS o cliente cuida só da aplicação. Na SaaS o provedor cuida de tudo. Exemplos: IaaS, servidor virtual alugado; PaaS, plataforma para publicar sistema; SaaS, Gmail, Docs e Microsoft 365 na web.</title>
+<text x="245" y="26" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">IaaS</text>
+<text x="395" y="26" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">PaaS</text>
+<text x="545" y="26" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">SaaS</text>
+<text x="10" y="65" font-size="13" fill="#17202a">Aplicação</text>
+<text x="10" y="110" font-size="13" fill="#17202a">Ambiente de execução</text>
+<text x="10" y="155" font-size="13" fill="#17202a">Sistema operacional</text>
+<text x="10" y="200" font-size="13" fill="#17202a">Infraestrutura</text>
+<rect x="180" y="40" width="130" height="40" fill="#fdecd9" stroke="#b5562b"/>
+<text x="245" y="65" font-size="13" fill="#b5562b" text-anchor="middle">cliente</text>
+<rect x="180" y="85" width="130" height="40" fill="#fdecd9" stroke="#b5562b"/>
+<text x="245" y="110" font-size="13" fill="#b5562b" text-anchor="middle">cliente</text>
+<rect x="180" y="130" width="130" height="40" fill="#fdecd9" stroke="#b5562b"/>
+<text x="245" y="155" font-size="13" fill="#b5562b" text-anchor="middle">cliente</text>
+<rect x="180" y="175" width="130" height="40" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="245" y="200" font-size="13" fill="#0b4f8f" text-anchor="middle">provedor</text>
+<rect x="330" y="40" width="130" height="40" fill="#fdecd9" stroke="#b5562b"/>
+<text x="395" y="65" font-size="13" fill="#b5562b" text-anchor="middle">cliente</text>
+<rect x="330" y="85" width="130" height="40" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="395" y="110" font-size="13" fill="#0b4f8f" text-anchor="middle">provedor</text>
+<rect x="330" y="130" width="130" height="40" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="395" y="155" font-size="13" fill="#0b4f8f" text-anchor="middle">provedor</text>
+<rect x="330" y="175" width="130" height="40" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="395" y="200" font-size="13" fill="#0b4f8f" text-anchor="middle">provedor</text>
+<rect x="480" y="40" width="130" height="175" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="545" y="125" font-size="13" fill="#0b4f8f" text-anchor="middle">provedor</text>
+<text x="545" y="143" font-size="12" fill="#0b4f8f" text-anchor="middle">cuida de tudo</text>
+<text x="245" y="245" font-size="12" fill="#17202a" text-anchor="middle">servidor virtual</text>
+<text x="245" y="261" font-size="12" fill="#17202a" text-anchor="middle">alugado</text>
+<text x="395" y="245" font-size="12" fill="#17202a" text-anchor="middle">plataforma para</text>
+<text x="395" y="261" font-size="12" fill="#17202a" text-anchor="middle">publicar sistema</text>
+<text x="545" y="245" font-size="12" fill="#17202a" text-anchor="middle">Gmail, Docs,</text>
+<text x="545" y="261" font-size="12" fill="#17202a" text-anchor="middle">Microsoft 365 web</text>
+<text x="10" y="253" font-size="13" fill="#17202a">Exemplo</text>
+<rect x="180" y="290" width="16" height="16" fill="#fdecd9" stroke="#b5562b"/>
+<text x="204" y="303" font-size="13" fill="#17202a">o cliente gerencia</text>
+<rect x="380" y="290" width="16" height="16" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="404" y="303" font-size="13" fill="#17202a">o provedor gerencia</text>
+</svg>
+
+<div class="atencao">
+<ul>
+<li>Do IaaS para o SaaS, o cliente cuida de cada vez menos coisas.</li>
+<li>Usar Gmail, Google Docs ou Word na web é usar <strong>SaaS</strong>.</li>
+<li>Em nenhum dos três o cliente gerencia a infraestrutura física do provedor.</li>
+</ul>
+</div>
+
+<h3>Modelos de implantação</h3>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro modelos de implantação segundo o NIST: pública, de uso aberto ao público em geral; privada, de uso exclusivo de uma organização; comunitária, de uso exclusivo de uma comunidade de organizações com interesses comuns; híbrida, duas ou mais nuvens distintas ligadas, com dados e aplicações portáveis</title>
+<rect x="10" y="10" width="295" height="100" rx="10" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="25" y="38" font-size="15" font-weight="bold" fill="#0b4f8f">Pública</text>
+<text x="25" y="65" font-size="13" fill="#17202a">uso aberto ao público em geral</text>
+<text x="25" y="87" font-size="13" fill="#17202a">fica nas instalações do provedor</text>
+<rect x="315" y="10" width="295" height="100" rx="10" fill="#fdecd9" stroke="#b5562b"/>
+<text x="330" y="38" font-size="15" font-weight="bold" fill="#b5562b">Privada</text>
+<text x="330" y="65" font-size="13" fill="#17202a">uso exclusivo de uma organização</text>
+<text x="330" y="87" font-size="13" fill="#17202a">pode ficar dentro ou fora dela</text>
+<rect x="10" y="120" width="295" height="100" rx="10" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="25" y="148" font-size="15" font-weight="bold" fill="#2e7d32">Comunitária</text>
+<text x="25" y="175" font-size="13" fill="#17202a">uso exclusivo de uma comunidade</text>
+<text x="25" y="197" font-size="13" fill="#17202a">de órgãos com interesses comuns</text>
+<rect x="315" y="120" width="295" height="100" rx="10" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="330" y="148" font-size="15" font-weight="bold" fill="#6a3d9a">Híbrida</text>
+<text x="330" y="175" font-size="13" fill="#17202a">duas ou mais nuvens distintas</text>
+<text x="330" y="197" font-size="13" fill="#17202a">ligadas, com dados portáveis</text>
+</svg>
+
+<div class="exemplo">
+<p>Classifique cada situação.</p>
+<ol>
+<li>Uma secretaria aluga máquinas virtuais de um grande provedor aberto a qualquer cliente: nuvem <strong>pública</strong> (e serviço IaaS).</li>
+<li>Os tribunais de um estado montam uma nuvem só para eles, com regras comuns: nuvem <strong>comunitária</strong>.</li>
+<li>A prefeitura mantém os dados sensíveis na nuvem privada e usa a pública nos picos de acesso: nuvem <strong>híbrida</strong>.</li>
+</ol>
+</div>
+
+<h3>Armazenamento, sincronização e backup</h3>
+<p>OneDrive (Microsoft) e Google Drive (Google) guardam arquivos na nuvem e os <strong>sincronizam</strong> com computador e celular. Sincronizar é manter tudo igual nos aparelhos; fazer backup é guardar uma cópia separada, de outro momento.</p>
+
+<svg viewBox="0 0 620 190" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>À esquerda, sincronização: PC, nuvem e celular ligados por setas duplas; apagar ou cifrar um arquivo em um aparelho muda em todos. À direita, backup: o original gera, numa seta de mão única, uma cópia de ontem, que fica independente.</title>
+<defs><marker id="seta12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<text x="150" y="22" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">Sincronização</text>
+<rect x="10" y="45" width="70" height="44" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="45" y="72" font-size="13" fill="#17202a" text-anchor="middle">PC</text>
+<rect x="115" y="45" width="70" height="44" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="150" y="72" font-size="13" fill="#17202a" text-anchor="middle">Nuvem</text>
+<rect x="220" y="45" width="70" height="44" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="255" y="72" font-size="13" fill="#17202a" text-anchor="middle">Celular</text>
+<line x1="82" y1="67" x2="113" y2="67" stroke="#4a5868" stroke-width="2" marker-start="url(#seta12)" marker-end="url(#seta12)"/>
+<line x1="187" y1="67" x2="218" y2="67" stroke="#4a5868" stroke-width="2" marker-start="url(#seta12)" marker-end="url(#seta12)"/>
+<text x="150" y="125" font-size="12" fill="#b3261e" text-anchor="middle">apagou ou cifrou em um aparelho:</text>
+<text x="150" y="143" font-size="12" fill="#b3261e" text-anchor="middle">a mudança chega a todos</text>
+<line x1="310" y1="10" x2="310" y2="180" stroke="#4a5868" stroke-dasharray="4 4"/>
+<text x="470" y="22" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Backup</text>
+<rect x="330" y="45" width="100" height="44" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="380" y="72" font-size="13" fill="#17202a" text-anchor="middle">Original</text>
+<rect x="500" y="45" width="110" height="44" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="555" y="63" font-size="13" fill="#17202a" text-anchor="middle">Cópia</text>
+<text x="555" y="80" font-size="13" fill="#17202a" text-anchor="middle">de ontem</text>
+<line x1="430" y1="67" x2="498" y2="67" stroke="#4a5868" stroke-width="2" marker-end="url(#seta12)"/>
+<text x="464" y="59" font-size="12" fill="#2e7d32" text-anchor="middle">copia</text>
+<text x="470" y="125" font-size="12" fill="#2e7d32" text-anchor="middle">cópia separada, de outro momento:</text>
+<text x="470" y="143" font-size="12" fill="#2e7d32" text-anchor="middle">permite recuperar o que se perdeu</text>
+</svg>
+
+<ul>
+<li>Arquivo apagado do OneDrive vai para a lixeira do OneDrive: em conta pessoal, sai de lá após 30 dias; em conta de trabalho ou escola, após 93 dias (o administrador pode mudar).</li>
+</ul>
+
+<h3>Compartilhamento e permissões</h3>
+<table>
+<thead><tr><th>Google Drive</th><th>OneDrive (trabalho ou escola)</th><th>O que a pessoa pode fazer</th></tr></thead>
+<tbody>
+<tr><td>Leitor</td><td>Pode exibir</td><td>ver, sem alterar</td></tr>
+<tr><td>Comentador</td><td>Pode revisar (sugere alterações)</td><td>ver e comentar ou sugerir</td></tr>
+<tr><td>Editor</td><td>Pode editar</td><td>ver e alterar; no Drive, também compartilhar</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Link restrito:</strong> só abre quem recebeu acesso. <strong>Qualquer pessoa com o link</strong> (Drive) ou <strong>Qualquer pessoa</strong> (OneDrive): abre sem entrar na conta, inclusive gente de fora.</li>
+<li>No OneDrive dá para pôr <strong>data de expiração</strong> e <strong>senha</strong> num link.</li>
+<li>No Google Drive, o editor pode compartilhar, mas não pode mudar o proprietário.</li>
+</ul>
+
+<h3>Edição simultânea e histórico de versões</h3>
+<ul>
+<li><strong>Coautoria:</strong> várias pessoas editam o mesmo arquivo ao mesmo tempo. No Microsoft 365, o arquivo precisa estar no OneDrive ou no SharePoint; o <strong>Salvamento Automático</strong> grava as mudanças na nuvem e cada um vê as alterações dos outros em poucos segundos.</li>
+<li><strong>Google Docs:</strong> clique em <strong>Última edição</strong>, no canto superior direito, para abrir o histórico; escolha uma versão e use <strong>Restaurar esta versão</strong>. Também é possível <strong>nomear</strong> uma versão.</li>
+<li>No Excel para Microsoft 365, para restaurar uma versão antiga, espere que ninguém mais esteja editando o arquivo.</li>
+</ul>
+
+<h3>Reuniões on-line</h3>
+<ul>
+<li><strong>Microsoft Teams</strong> e <strong>Google Meet</strong>: reuniões por vídeo e voz, com chat e compartilhamento de tela.</li>
+<li>Como entrar: pelo link de convite (no Teams, também pela ID da reunião), no navegador ou no aplicativo.</li>
+<li>No Meet, o botão <strong>Apresentar agora</strong> compartilha uma guia, uma janela ou a tela inteira.</li>
+<li>Os dois são exemplos de <strong>SaaS</strong>.</li>
+</ul>
+
+<h3>Vantagens e riscos</h3>
+<table>
+<thead><tr><th>Vantagens</th><th>Riscos e cuidados</th></tr></thead>
+<tbody>
+<tr><td>acesso de qualquer lugar e aparelho</td><td>sem internet, o acesso fica comprometido</td></tr>
+<tr><td>paga-se pelo que se usa; cresce e diminui rápido</td><td>dados ficam com terceiros: privacidade e contrato importam</td></tr>
+<tr><td>trabalho em equipe no mesmo arquivo</td><td>link aberto demais expõe documentos</td></tr>
+<tr><td>o provedor cuida de equipamentos e atualizações</td><td>conta invadida expõe tudo: use verificação em duas etapas</td></tr>
+</tbody>
+</table>
+
+<div class="resumo">
+<ul>
+<li>Nuvem (NIST): acesso pela rede, sob demanda, a recursos compartilhados e elásticos, com uso medido.</li>
+<li>IaaS: o cliente instala até o sistema operacional. PaaS: publica seus sistemas. SaaS: só usa o programa pronto.</li>
+<li>Pública: aberta a todos. Privada: uma organização. Comunitária: grupo com interesses comuns. Híbrida: duas ou mais combinadas.</li>
+<li>Sincronização replica até exclusões; backup é cópia separada de outro momento.</li>
+<li>Drive: Leitor, Comentador, Editor. OneDrive: Pode exibir, Pode revisar, Pode editar.</li>
+<li>"Qualquer pessoa com o link" abre sem login: use com cuidado.</li>
+<li>Coautoria no Microsoft 365 exige arquivo no OneDrive ou SharePoint; histórico de versões permite restaurar.</li>
+</ul>
+</div>

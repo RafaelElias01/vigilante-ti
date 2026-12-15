@@ -28,3 +28,4 @@ tr{break-inside:avoid}
 .sumario li span:nth-child(2){flex:1;border-bottom:1px dotted var(--borda)}
 .sumario a{color:var(--texto);text-decoration:none}
 .marca{font-weight:700;color:var(--suave);margin:0}
+kbd{display:inline-block;min-width:1.6em;text-align:center;border:1px solid #8a99ab;border-bottom-width:3px;border-radius:4px;background:#fff;padding:0 .35em;font:600 10.5pt/1.45 "Segoe UI",system-ui,sans-serif;color:var(--texto);white-space:nowrap}

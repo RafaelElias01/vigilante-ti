@@ -1,0 +1,215 @@
+<h2>Hardware e software</h2>
+
+<p><strong>Hardware</strong> é a parte física do computador: peças, placas e cabos. <strong>Software</strong> é a parte lógica: os programas e os dados. O hardware executa; o software diz o que executar. Este capítulo mostra as peças principais, as unidades de medida e os tipos de software.</p>
+
+<h3>Como as peças conversam</h3>
+<p>Todo computador segue o mesmo caminho: a <strong>entrada</strong> recebe dados, a <strong>CPU</strong> processa usando a <strong>memória RAM</strong>, a <strong>saída</strong> mostra o resultado e o <strong>armazenamento</strong> guarda tudo de forma permanente.</p>
+
+<svg viewBox="0 0 600 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Esquema do computador: dispositivos de entrada (teclado, mouse, scanner) enviam dados à CPU, que tem unidade de controle, ULA e registradores; a CPU troca dados com a memória RAM, que é volátil; a CPU envia resultados à saída (monitor, impressora, som); a RAM troca dados com o armazenamento permanente (HD, SSD, pendrive); os barramentos da placa-mãe ligam tudo</title>
+<defs><marker id="i01seta" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="60" width="130" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="75" y="85" font-size="14" font-weight="bold" text-anchor="middle" fill="#0b4f8f">ENTRADA</text>
+<text x="75" y="110" font-size="12" text-anchor="middle" fill="#17202a">teclado</text>
+<text x="75" y="128" font-size="12" text-anchor="middle" fill="#17202a">mouse</text>
+<text x="75" y="146" font-size="12" text-anchor="middle" fill="#17202a">scanner</text>
+<rect x="180" y="15" width="150" height="105" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="255" y="38" font-size="15" font-weight="bold" text-anchor="middle" fill="#b5562b">CPU</text>
+<text x="255" y="62" font-size="12" text-anchor="middle" fill="#17202a">UC: controla</text>
+<text x="255" y="82" font-size="12" text-anchor="middle" fill="#17202a">ULA: calcula</text>
+<text x="255" y="102" font-size="12" text-anchor="middle" fill="#17202a">registradores</text>
+<rect x="180" y="165" width="150" height="55" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="255" y="188" font-size="13" font-weight="bold" text-anchor="middle" fill="#2e7d32">Memória RAM</text>
+<text x="255" y="208" font-size="12" text-anchor="middle" fill="#17202a">volátil</text>
+<rect x="370" y="20" width="220" height="70" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="480" y="45" font-size="14" font-weight="bold" text-anchor="middle" fill="#6a3d9a">SAÍDA</text>
+<text x="480" y="70" font-size="12" text-anchor="middle" fill="#17202a">monitor, impressora, som</text>
+<rect x="370" y="150" width="220" height="70" rx="8" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="480" y="175" font-size="14" font-weight="bold" text-anchor="middle" fill="#b3261e">ARMAZENAMENTO</text>
+<text x="480" y="200" font-size="12" text-anchor="middle" fill="#17202a">HD, SSD, pendrive (permanente)</text>
+<line x1="140" y1="105" x2="176" y2="78" stroke="#4a5868" stroke-width="2" marker-end="url(#i01seta)"/>
+<line x1="330" y1="55" x2="366" y2="55" stroke="#4a5868" stroke-width="2" marker-end="url(#i01seta)"/>
+<line x1="255" y1="123" x2="255" y2="162" stroke="#4a5868" stroke-width="2" marker-start="url(#i01seta)" marker-end="url(#i01seta)"/>
+<line x1="333" y1="192" x2="367" y2="192" stroke="#4a5868" stroke-width="2" marker-start="url(#i01seta)" marker-end="url(#i01seta)"/>
+<text x="300" y="242" font-size="12" text-anchor="middle" fill="#4a5868">barramentos (trilhas da placa-mãe) ligam tudo</text>
+</svg>
+
+<h3>CPU (processador)</h3>
+<ul>
+<li><strong>UC (Unidade de Controle):</strong> busca as instruções e coordena as outras partes.</li>
+<li><strong>ULA (Unidade Lógica e Aritmética):</strong> faz as contas e as comparações.</li>
+<li><strong>Registradores:</strong> memórias minúsculas e rapidíssimas dentro da CPU.</li>
+<li><strong>Núcleos:</strong> cada núcleo é um "processador" capaz de trabalhar ao mesmo tempo que os outros.</li>
+<li><strong>Clock:</strong> ritmo de trabalho, medido em GHz (bilhões de ciclos por segundo).</li>
+</ul>
+
+<h3>Memórias</h3>
+<table>
+<thead><tr><th>Memória</th><th>Perde os dados sem energia?</th><th>Para que serve</th></tr></thead>
+<tbody>
+<tr><td>Registradores</td><td>Sim (volátil)</td><td>Dados da instrução que a CPU executa agora</td></tr>
+<tr><td>Cache (L1, L2, L3)</td><td>Sim (volátil)</td><td>Cópia do que a CPU usa muito; feita de SRAM, mais rápida e mais cara</td></tr>
+<tr><td>RAM</td><td>Sim (volátil)</td><td>Memória principal, de trabalho; feita de DRAM; guarda os programas abertos</td></tr>
+<tr><td>ROM e flash da placa-mãe</td><td>Não</td><td>Guardam o firmware de inicialização (BIOS/UEFI)</td></tr>
+</tbody>
+</table>
+<p>ROM quer dizer <em>Read Only Memory</em> (memória só de leitura). Variações:</p>
+<ul>
+<li><strong>PROM:</strong> gravada uma única vez, não se regrava.</li>
+<li><strong>EPROM:</strong> apagada com luz ultravioleta e regravada.</li>
+<li><strong>EEPROM:</strong> apagada eletricamente e regravada.</li>
+<li><strong>Memória flash:</strong> tipo de EEPROM rápida, usada em SSD, pendrive e cartão de memória.</li>
+</ul>
+
+<h3>Hierarquia de memória</h3>
+<p>Memória rápida é cara e pequena; memória grande é barata e lenta. Por isso o computador usa vários níveis. Quanto mais perto da CPU, mais rápido.</p>
+
+<svg viewBox="0 0 620 240" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Pirâmide da hierarquia de memória, do topo para a base: registradores (volátil), cache L1, L2 e L3 (volátil), memória RAM (volátil) e, na base, SSD, HD e pendrive (não volátil). Uma seta para baixo indica que o topo é mais rápido, mais caro por bit e de menor capacidade, e a base é mais lenta, mais barata por bit e de maior capacidade</title>
+<defs><marker id="i01desce" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="130" y="15" width="180" height="45" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="220" y="43" font-size="12" text-anchor="middle" fill="#17202a">Registradores (volátil)</text>
+<rect x="95" y="70" width="250" height="45" rx="6" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="220" y="98" font-size="12" text-anchor="middle" fill="#17202a">Cache L1, L2, L3 (volátil)</text>
+<rect x="60" y="125" width="320" height="45" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="220" y="153" font-size="12" text-anchor="middle" fill="#17202a">Memória RAM (volátil)</text>
+<rect x="25" y="180" width="390" height="45" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="220" y="208" font-size="12" text-anchor="middle" fill="#17202a">SSD, HD, pendrive (não volátil)</text>
+<line x1="445" y1="20" x2="445" y2="222" stroke="#4a5868" stroke-width="2" marker-end="url(#i01desce)"/>
+<text x="458" y="30" font-size="13" font-weight="bold" fill="#b5562b">Topo:</text>
+<text x="458" y="48" font-size="12" fill="#17202a">mais rápido</text>
+<text x="458" y="66" font-size="12" fill="#17202a">mais caro por bit</text>
+<text x="458" y="84" font-size="12" fill="#17202a">menor capacidade</text>
+<text x="458" y="170" font-size="13" font-weight="bold" fill="#0b4f8f">Base:</text>
+<text x="458" y="188" font-size="12" fill="#17202a">mais lenta</text>
+<text x="458" y="206" font-size="12" fill="#17202a">mais barata por bit</text>
+<text x="458" y="224" font-size="12" fill="#17202a">maior capacidade</text>
+</svg>
+
+<h3>Armazenamento</h3>
+<table>
+<thead><tr><th>Dispositivo</th><th>Como grava</th><th>Características</th></tr></thead>
+<tbody>
+<tr><td>HD (disco rígido)</td><td>Discos magnéticos que giram</td><td>Barato por GB, mais lento, tem partes móveis</td></tr>
+<tr><td>SSD</td><td>Memória flash</td><td>Muito mais rápido, sem partes móveis, silencioso</td></tr>
+<tr><td>Pendrive e cartão</td><td>Memória flash</td><td>Pequenos e removíveis, ligados por USB ou leitor</td></tr>
+</tbody>
+</table>
+
+<h3>Placa-mãe e barramentos</h3>
+<ul>
+<li><strong>Placa-mãe:</strong> a placa principal, onde se encaixam CPU, RAM, placas de expansão e cabos de disco.</li>
+<li><strong>Barramento:</strong> conjunto de trilhas que transporta sinais. Divide-se em barramento de <strong>dados</strong>, de <strong>endereços</strong> e de <strong>controle</strong>.</li>
+<li>Exemplos de conexões: <strong>PCI Express</strong> (placa de vídeo, SSD NVMe), <strong>SATA</strong> (HD e SSD com cabo) e <strong>USB</strong> (periféricos externos).</li>
+</ul>
+
+<h3>Periféricos</h3>
+<table>
+<thead><tr><th>Entrada</th><th>Saída</th><th>Entrada e saída</th></tr></thead>
+<tbody>
+<tr><td>Teclado, mouse</td><td>Monitor comum</td><td>Tela sensível ao toque</td></tr>
+<tr><td>Scanner, webcam</td><td>Impressora</td><td>Multifuncional (imprime e digitaliza)</td></tr>
+<tr><td>Microfone, leitor biométrico</td><td>Caixa de som, projetor</td><td>Pendrive, HD externo, placa de rede</td></tr>
+</tbody>
+</table>
+
+<h3>Unidades de medida</h3>
+<ul>
+<li><strong>bit</strong> (b): menor unidade, vale 0 ou 1.</li>
+<li><strong>byte</strong> (B): 8 bits; guarda, por exemplo, uma letra simples.</li>
+</ul>
+<table>
+<thead><tr><th>Decimal (SI)</th><th>Binário (IEC)</th><th>Diferença</th></tr></thead>
+<tbody>
+<tr><td>1 KB = 1.000 bytes</td><td>1 KiB = 1.024 bytes</td><td>2,4%</td></tr>
+<tr><td>1 MB = 1.000 KB</td><td>1 MiB = 1.024 KiB</td><td>cerca de 4,9%</td></tr>
+<tr><td>1 GB = 1.000 MB</td><td>1 GiB = 1.024 MiB</td><td>cerca de 7,4%</td></tr>
+<tr><td>1 TB = 1.000 GB</td><td>1 TiB = 1.024 GiB</td><td>cerca de 10%</td></tr>
+</tbody>
+</table>
+<p>Os nomes kibi, mebi, gibi e tebi foram aprovados pela IEC em 1998 para evitar a confusão. Muitas provas e programas ainda usam "KB = 1.024 bytes"; leia o enunciado com atenção.</p>
+
+<div class="exemplo">
+<p>Um HD vendido como 1 TB, quanto aparece num programa que conta em potências de 1.024?</p>
+<ol>
+<li>1 TB = 1.000.000.000.000 bytes (10<sup>12</sup>).</li>
+<li>1 GiB = 1.024 × 1.024 × 1.024 = 1.073.741.824 bytes.</li>
+<li>10<sup>12</sup> ÷ 1.073.741.824 ≈ <strong>931 GiB</strong>. Nenhum byte sumiu: só mudou a régua.</li>
+</ol>
+</div>
+
+<h4>Velocidade: Mbps × MB/s</h4>
+<p>Internet é medida em <strong>bits</strong> por segundo (Mbps, b minúsculo). Download de arquivo costuma aparecer em <strong>bytes</strong> por segundo (MB/s, B maiúsculo).</p>
+
+<svg viewBox="0 0 600 130" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Conversão de velocidade: 100 Mbps, megabits por segundo, dividido por 8 dá 12,5 MB/s, megabytes por segundo; para voltar, multiplica-se MB/s por 8</title>
+<defs><marker id="i01div" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b5562b"/></marker></defs>
+<rect x="20" y="15" width="200" height="70" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="120" y="45" font-size="16" font-weight="bold" text-anchor="middle" fill="#0b4f8f">100 Mbps</text>
+<text x="120" y="68" font-size="12" text-anchor="middle" fill="#17202a">megabits por segundo</text>
+<line x1="230" y1="50" x2="366" y2="50" stroke="#b5562b" stroke-width="3" marker-end="url(#i01div)"/>
+<text x="298" y="40" font-size="16" font-weight="bold" text-anchor="middle" fill="#b5562b">÷ 8</text>
+<rect x="380" y="15" width="200" height="70" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="480" y="45" font-size="16" font-weight="bold" text-anchor="middle" fill="#2e7d32">12,5 MB/s</text>
+<text x="480" y="68" font-size="12" text-anchor="middle" fill="#17202a">megabytes por segundo</text>
+<text x="300" y="115" font-size="13" text-anchor="middle" fill="#17202a">Para voltar: MB/s × 8 = Mbps</text>
+</svg>
+
+<div class="exemplo">
+<p>Quanto tempo leva, no mínimo, para baixar um arquivo de 600 MB numa conexão de 100 Mbps?</p>
+<ol>
+<li>Passe o arquivo para bits: 600 MB × 8 = 4.800 Mb.</li>
+<li>Divida pela velocidade: 4.800 ÷ 100 = <strong>48 segundos</strong>.</li>
+<li>Na prática demora um pouco mais, por causa de perdas na rede.</li>
+</ol>
+</div>
+
+<h3>Tipos de software</h3>
+<table>
+<thead><tr><th>Tipo</th><th>O que faz</th><th>Exemplos</th></tr></thead>
+<tbody>
+<tr><td>Básico (de sistema)</td><td>Controla o hardware e serve de base</td><td>Windows, Linux, drivers</td></tr>
+<tr><td>Aplicativo</td><td>Resolve tarefas do usuário</td><td>Editor de texto, navegador, planilha</td></tr>
+<tr><td>Utilitário</td><td>Faz manutenção e apoio</td><td>Antivírus, compactador, backup</td></tr>
+<tr><td>Firmware</td><td>Fica gravado no próprio equipamento</td><td>BIOS/UEFI, programa de roteador</td></tr>
+</tbody>
+</table>
+
+<h4>Licenças</h4>
+<ul>
+<li><strong>Software livre:</strong> garante 4 liberdades: executar para qualquer propósito (0), estudar e adaptar (1, exige o código-fonte), redistribuir cópias (2) e distribuir versões modificadas (3). "Livre" é liberdade, não preço: pode ser vendido.</li>
+<li><strong>Código aberto (open source):</strong> código disponível e licença que atende aos critérios da Open Source Initiative; na prática, quase sempre coincide com o software livre.</li>
+<li><strong>Freeware:</strong> gratuito; permite redistribuir, mas não modificar, e o código não é fornecido.</li>
+<li><strong>Shareware:</strong> pode ser copiado e testado, mas quem continua usando deve pagar a licença.</li>
+<li><strong>Proprietário:</strong> o dono restringe uso, cópia ou modificação; pode ser pago ou gratuito.</li>
+<li><strong>Domínio público:</strong> sem direitos autorais; qualquer um pode usar, copiar e modificar.</li>
+</ul>
+
+<h3>BIOS e UEFI</h3>
+<ul>
+<li>São <strong>firmwares</strong> da placa-mãe: rodam ao ligar o computador, fazem a checagem inicial do hardware e entregam o controle ao sistema operacional.</li>
+<li><strong>BIOS</strong> é o padrão antigo. <strong>UEFI</strong> é a versão moderna, com interface padronizada para os carregadores de boot.</li>
+<li>O Windows 11 exige firmware <strong>UEFI compatível com Inicialização Segura</strong> (Secure Boot) e <strong>TPM 2.0</strong>.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>A ROM <strong>não</strong> é volátil; a RAM e a cache são.</li>
+<li>Cache é memória, não armazenamento: some ao desligar.</li>
+<li>b minúsculo = bit; B maiúsculo = byte. 100 Mbps não é 100 MB/s.</li>
+<li>Software livre pode ser pago; freeware é grátis mas não é livre.</li>
+<li>Pendrive e HD externo são de entrada e saída: gravam e leem dados.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>CPU = UC (controla) + ULA (calcula) + registradores.</li>
+<li>Hierarquia: registradores, cache, RAM, armazenamento; descendo, fica mais lento, maior e mais barato por bit.</li>
+<li>Voláteis: registradores, cache e RAM. Não voláteis: ROM, flash, SSD, HD.</li>
+<li>1 byte = 8 bits; KB = 1.000 bytes; KiB = 1.024 bytes.</li>
+<li>Mbps ÷ 8 = MB/s.</li>
+<li>Software básico, aplicativo, utilitário e firmware; livre (4 liberdades), freeware, shareware, proprietário.</li>
+<li>UEFI substitui a BIOS; o Windows 11 pede UEFI com Inicialização Segura e TPM 2.0.</li>
+</ul>
+</div>
