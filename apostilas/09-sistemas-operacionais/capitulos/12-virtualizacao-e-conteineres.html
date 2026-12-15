@@ -1,0 +1,211 @@
+<h2>Virtualização e contêineres</h2>
+
+<p>Virtualizar é criar, por software, um ambiente que se comporta como outro. Uma máquina física pode rodar vários servidores isolados: o do sistema de RH, o do protocolo, o do site. Isso economiza hardware, energia e espaço no datacenter. A apostila 04 apresentou a nuvem (IaaS, PaaS e SaaS); a virtualização é a base técnica do IaaS.</p>
+
+<h3>Máquina virtual e hipervisor</h3>
+<ul>
+<li><strong>Máquina virtual (VM)</strong>: computador simulado, com processador, memória, disco e rede virtuais, onde roda um sistema operacional completo, o <strong>convidado</strong> (guest).</li>
+<li><strong>Hospedeiro</strong> (host): a máquina real.</li>
+<li><strong>Hipervisor</strong> (ou monitor de máquinas virtuais): o software que cria as VMs, divide o hardware entre elas e as mantém isoladas.</li>
+</ul>
+
+<h4>Tipo 1 × tipo 2</h4>
+<table>
+<thead><tr><th>Tipo</th><th>Onde roda</th><th>Exemplos</th></tr></thead>
+<tbody>
+<tr><td>Tipo 1 (nativo, bare metal)</td><td>Direto sobre o hardware, sem SO por baixo</td><td>Hyper-V, VMware ESXi, Xen</td></tr>
+<tr><td>Tipo 2 (hospedado)</td><td>Como programa dentro de um SO já instalado</td><td>VirtualBox, VMware Workstation</td></tr>
+</tbody>
+</table>
+<p><strong>E o KVM?</strong> As fontes divergem. O KVM é um módulo do kernel Linux que transforma o próprio Linux em hipervisor. A Red Hat o classifica como <strong>tipo 1</strong>, porque o hipervisor está dentro do núcleo, que roda direto no hardware. O livro de Maziero (UFPR) o coloca como <strong>tipo 2</strong>, porque ele depende de um sistema operacional completo por baixo. Em prova, leia o enunciado: se a banca seguir um autor, ela costuma dizer qual.</p>
+<p>No Hyper-V, o hipervisor fica sob todas as partições; a partição raiz (pai) roda Windows e cria as partições filhas, onde ficam os convidados.</p>
+
+<svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três pilhas comparadas, de baixo para cima. Hipervisor tipo 1: hardware, hipervisor, e por cima dois sistemas convidados, cada um com seu aplicativo. Hipervisor tipo 2: hardware, sistema operacional hospedeiro, hipervisor como programa, e por cima dois sistemas convidados com aplicativos. Contêineres: hardware, sistema operacional hospedeiro com um único kernel, motor de contêineres, e por cima contêineres que têm só o aplicativo e suas bibliotecas, sem sistema convidado; todos compartilham o kernel do hospedeiro.</title>
+<text x="100" y="18" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Hipervisor tipo 1</text>
+<text x="310" y="18" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">Hipervisor tipo 2</text>
+<text x="520" y="18" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Contêineres</text>
+<rect x="10" y="74" width="86" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="53" y="94" font-size="13" fill="#17202a" text-anchor="middle">App</text>
+<rect x="104" y="74" width="86" height="30" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="147" y="94" font-size="13" fill="#17202a" text-anchor="middle">App</text>
+<rect x="10" y="108" width="86" height="40" rx="4" fill="#6a3d9a"/>
+<text x="53" y="124" font-size="12" fill="#ffffff" text-anchor="middle">SO</text>
+<text x="53" y="140" font-size="12" fill="#ffffff" text-anchor="middle">convidado</text>
+<rect x="104" y="108" width="86" height="40" rx="4" fill="#6a3d9a"/>
+<text x="147" y="124" font-size="12" fill="#ffffff" text-anchor="middle">SO</text>
+<text x="147" y="140" font-size="12" fill="#ffffff" text-anchor="middle">convidado</text>
+<rect x="10" y="150" width="180" height="40" rx="4" fill="#0b4f8f"/>
+<text x="100" y="175" font-size="13" fill="#ffffff" text-anchor="middle">Hipervisor</text>
+<rect x="10" y="194" width="180" height="40" rx="4" fill="#17202a"/>
+<text x="100" y="219" font-size="13" fill="#ffffff" text-anchor="middle">Hardware</text>
+<rect x="220" y="30" width="86" height="30" rx="4" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="263" y="50" font-size="13" fill="#17202a" text-anchor="middle">App</text>
+<rect x="314" y="30" width="86" height="30" rx="4" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="357" y="50" font-size="13" fill="#17202a" text-anchor="middle">App</text>
+<rect x="220" y="64" width="86" height="40" rx="4" fill="#6a3d9a"/>
+<text x="263" y="80" font-size="12" fill="#ffffff" text-anchor="middle">SO</text>
+<text x="263" y="96" font-size="12" fill="#ffffff" text-anchor="middle">convidado</text>
+<rect x="314" y="64" width="86" height="40" rx="4" fill="#6a3d9a"/>
+<text x="357" y="80" font-size="12" fill="#ffffff" text-anchor="middle">SO</text>
+<text x="357" y="96" font-size="12" fill="#ffffff" text-anchor="middle">convidado</text>
+<rect x="220" y="108" width="180" height="38" rx="4" fill="#b5562b"/>
+<text x="310" y="132" font-size="13" fill="#ffffff" text-anchor="middle">Hipervisor (programa)</text>
+<rect x="220" y="150" width="180" height="40" rx="4" fill="#4a5868"/>
+<text x="310" y="175" font-size="13" fill="#ffffff" text-anchor="middle">SO hospedeiro</text>
+<rect x="220" y="194" width="180" height="40" rx="4" fill="#17202a"/>
+<text x="310" y="219" font-size="13" fill="#ffffff" text-anchor="middle">Hardware</text>
+<rect x="430" y="64" width="56" height="40" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="458" y="89" font-size="12" fill="#17202a" text-anchor="middle">App</text>
+<rect x="492" y="64" width="56" height="40" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="520" y="89" font-size="12" fill="#17202a" text-anchor="middle">App</text>
+<rect x="554" y="64" width="56" height="40" rx="4" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="582" y="89" font-size="12" fill="#17202a" text-anchor="middle">App</text>
+<rect x="430" y="108" width="180" height="38" rx="4" fill="#2e7d32"/>
+<text x="520" y="132" font-size="13" fill="#ffffff" text-anchor="middle">Motor de contêineres</text>
+<rect x="430" y="150" width="180" height="40" rx="4" fill="#4a5868"/>
+<text x="520" y="168" font-size="12" fill="#ffffff" text-anchor="middle">SO hospedeiro</text>
+<text x="520" y="184" font-size="12" fill="#ffffff" text-anchor="middle">(um só kernel)</text>
+<rect x="430" y="194" width="180" height="40" rx="4" fill="#17202a"/>
+<text x="520" y="219" font-size="13" fill="#ffffff" text-anchor="middle">Hardware</text>
+<text x="100" y="258" font-size="12" fill="#17202a" text-anchor="middle">um SO inteiro por VM</text>
+<text x="310" y="258" font-size="12" fill="#17202a" text-anchor="middle">um SO inteiro por VM</text>
+<text x="520" y="258" font-size="12" fill="#b3261e" text-anchor="middle">sem SO convidado</text>
+</svg>
+
+<h3>Técnicas de virtualização</h3>
+<ul>
+<li><strong>Virtualização total</strong> (completa): o convidado roda sem nenhuma alteração, como se estivesse numa máquina real.</li>
+<li><strong>Paravirtualização</strong>: parte do sistema convidado é reescrita para conversar diretamente com o hipervisor, em vez de usar as instruções difíceis de virtualizar. Ganha desempenho, mas exige um convidado modificado.</li>
+<li><strong>Assistida por hardware</strong>: o processador traz extensões próprias para virtualização: <strong>Intel VT</strong> (VT-x) e <strong>AMD-V</strong>. O Hyper-V exige uma delas. Com elas, a virtualização total fica rápida sem mexer no convidado.</li>
+</ul>
+
+<h3>Recursos de gestão de VMs</h3>
+<ul>
+<li><strong>Snapshot</strong> (instantâneo): salva o estado da VM num momento. Depois dá para voltar a ele, mesmo com muitas mudanças no meio. Útil antes de uma atualização arriscada.</li>
+<li><strong>Clonagem</strong>: cria uma cópia da VM. No VirtualBox, o <em>clone completo</em> copia todos os discos e funciona sozinho; o <em>clone vinculado</em> cria discos de diferenças e depende dos discos da VM original.</li>
+<li><strong>Migração ao vivo</strong> (live migration): move uma VM <strong>ligada</strong> de um hospedeiro para outro, sem parada percebida pelos usuários. Serve para manutenção de hardware sem desligar o serviço.</li>
+</ul>
+
+<h3>Contêineres</h3>
+<p>Um contêiner é um processo comum do hospedeiro que roda <strong>isolado</strong>. Ele não tem sistema operacional próprio: <strong>todos os contêineres compartilham o kernel do hospedeiro</strong>. Por isso são mais leves que VMs: não há um sistema convidado inteiro para carregar. Em troca, um contêiner Linux precisa de um kernel Linux por baixo.</p>
+<p>O isolamento vem de dois recursos do kernel Linux:</p>
+<ul>
+<li><strong>Namespaces</strong>: dão a cada contêiner a sua própria visão de um recurso. Tipos: PID (processos), Network (rede), Mount (montagens), UTS (nome da máquina), IPC, User (usuários), Cgroup e Time. Um contêiner não vê os processos do outro.</li>
+<li><strong>cgroups</strong> (grupos de controle): <strong>contabilizam e limitam</strong> o uso de CPU, memória e E/S de um grupo de processos.</li>
+</ul>
+<p>Macete: namespace <strong>esconde</strong> (o que o processo vê); cgroup <strong>limita</strong> (quanto o processo usa).</p>
+
+<h3>Docker</h3>
+<ul>
+<li><strong>Imagem</strong>: pacote imutável com tudo o que o contêiner precisa para iniciar: arquivos, bibliotecas, configuração. É uma pilha ordenada de <strong>camadas</strong>; cada camada guarda arquivos adicionados, alterados ou apagados. Camadas iguais são guardadas uma vez só e reaproveitadas entre imagens.</li>
+<li><strong>Contêiner</strong>: uma execução da imagem. O Docker põe uma camada fina <strong>gravável</strong> por cima das camadas da imagem. Da mesma imagem saem vários contêineres.</li>
+<li><strong>Registro</strong>: serviço que armazena imagens para baixar (<code>pull</code>) e enviar (<code>push</code>). O <strong>Docker Hub</strong> é o registro público padrão.</li>
+<li><strong>Volume</strong>: área de dados persistente, gerida pelo Docker. Os dados continuam mesmo depois que o contêiner é removido.</li>
+</ul>
+
+<svg viewBox="0 0 620 210" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo do Docker. O Dockerfile passa pelo comando docker build e vira uma imagem, formada por camadas empilhadas: FROM, RUN e COPY, todas somente leitura. A imagem pode ir e voltar do registro Docker Hub com push e pull. Com docker run, a imagem dá origem a dois contêineres; cada contêiner tem a sua própria camada gravável por cima das camadas da imagem, que são compartilhadas.</title>
+<defs><marker id="seta-09-12-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="60" width="110" height="60" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="65" y="95" font-size="14" fill="#17202a" text-anchor="middle">Dockerfile</text>
+<line x1="120" y1="90" x2="178" y2="90" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-12-a)"/>
+<text x="149" y="80" font-size="12" fill="#4a5868" text-anchor="middle">build</text>
+<text x="250" y="30" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Imagem (só leitura)</text>
+<rect x="180" y="40" width="140" height="30" rx="4" fill="#0b4f8f"/>
+<text x="250" y="60" font-size="13" fill="#ffffff" text-anchor="middle">COPY app</text>
+<rect x="180" y="74" width="140" height="30" rx="4" fill="#0b4f8f"/>
+<text x="250" y="94" font-size="13" fill="#ffffff" text-anchor="middle">RUN instala libs</text>
+<rect x="180" y="108" width="140" height="30" rx="4" fill="#0b4f8f"/>
+<text x="250" y="128" font-size="13" fill="#ffffff" text-anchor="middle">FROM base</text>
+<rect x="180" y="160" width="140" height="40" rx="6" fill="#6a3d9a"/>
+<text x="250" y="185" font-size="13" fill="#ffffff" text-anchor="middle">Docker Hub</text>
+<line x1="235" y1="140" x2="235" y2="158" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-12-a)"/>
+<line x1="265" y1="158" x2="265" y2="140" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-12-a)"/>
+<text x="215" y="153" font-size="12" fill="#4a5868" text-anchor="end">push</text>
+<text x="285" y="153" font-size="12" fill="#4a5868" text-anchor="start">pull</text>
+<line x1="320" y1="90" x2="378" y2="90" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-12-a)"/>
+<text x="349" y="80" font-size="12" fill="#4a5868" text-anchor="middle">run</text>
+<rect x="380" y="40" width="110" height="34" rx="4" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="435" y="62" font-size="12" fill="#17202a" text-anchor="middle">camada gravável</text>
+<rect x="380" y="78" width="110" height="60" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="435" y="104" font-size="12" fill="#17202a" text-anchor="middle">camadas da</text>
+<text x="435" y="122" font-size="12" fill="#17202a" text-anchor="middle">imagem</text>
+<text x="435" y="158" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">contêiner 1</text>
+<rect x="500" y="40" width="110" height="34" rx="4" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="555" y="62" font-size="12" fill="#17202a" text-anchor="middle">camada gravável</text>
+<rect x="500" y="78" width="110" height="60" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="555" y="104" font-size="12" fill="#17202a" text-anchor="middle">camadas da</text>
+<text x="555" y="122" font-size="12" fill="#17202a" text-anchor="middle">imagem</text>
+<text x="555" y="158" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">contêiner 2</text>
+<text x="495" y="190" font-size="12" fill="#17202a" text-anchor="middle">mesma imagem, camadas compartilhadas</text>
+</svg>
+
+<h4>Dockerfile</h4>
+<pre><code>FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+EXPOSE 8000
+ENTRYPOINT ["python", "app.py"]
+CMD ["--porta", "8000"]</code></pre>
+<ul>
+<li><code>FROM</code>: imagem base; inicia o estágio de construção.</li>
+<li><code>RUN</code>: executa um comando durante o <em>build</em> e grava o resultado numa nova camada.</li>
+<li><code>COPY</code>: copia arquivos do contexto de build para a imagem.</li>
+<li><code>ENTRYPOINT</code>: faz o contêiner funcionar como um executável fixo.</li>
+<li><code>CMD</code>: valores padrão de execução; só o último <code>CMD</code> vale. Argumentos dados no <code>docker run</code> <strong>substituem</strong> o <code>CMD</code>, mas o <code>ENTRYPOINT</code> continua.</li>
+<li><code>EXPOSE</code>: só documenta a porta; <strong>não publica</strong>. Quem publica é o <code>-p</code> no <code>docker run</code>.</li>
+</ul>
+
+<h4>Comandos essenciais</h4>
+<pre><code>docker build -t protocolo:1.0 .   # cria a imagem
+docker images                     # lista imagens
+docker run -d -p 8080:8000 --name web protocolo:1.0
+docker ps          # contêineres em execução
+docker ps -a       # todos, inclusive parados
+docker exec -it web sh   # shell dentro do contêiner
+docker stop web    # SIGTERM e, após o prazo, SIGKILL
+docker rm web      # remove o contêiner parado
+docker run -d -v dados:/dados protocolo:1.0</code></pre>
+<p>No <code>-p 8080:8000</code>, o primeiro número é a porta do <strong>hospedeiro</strong> e o segundo é a do <strong>contêiner</strong>. <code>-d</code> roda em segundo plano; <code>-it</code> junta entrada interativa (<code>-i</code>) e terminal (<code>-t</code>). <code>docker rm -f</code> remove até um contêiner em execução.</p>
+<p><strong>Docker Compose</strong>: ferramenta para definir e rodar aplicações com vários contêineres (ex.: site + banco) num único arquivo YAML, subindo tudo com um só comando.</p>
+
+<h3>Orquestração: Kubernetes</h3>
+<p>Com centenas de contêineres em várias máquinas, é preciso um orquestrador. O mais cobrado é o <strong>Kubernetes</strong>:</p>
+<ul>
+<li><strong>Cluster</strong>: um plano de controle (control plane) e um ou mais nós de trabalho.</li>
+<li><strong>Nó</strong> (node): máquina de trabalho onde os pods rodam. O agente <code>kubelet</code> garante que os pods do nó estejam rodando.</li>
+<li><strong>Pod</strong>: a <strong>menor unidade</strong> que se implanta no Kubernetes. Grupo de um ou mais contêineres que compartilham armazenamento e rede.</li>
+<li><strong>Deployment</strong>: gerencia um conjunto de pods de uma aplicação, em geral uma aplicação que não guarda estado.</li>
+<li><strong>Service</strong>: expõe a aplicação dos pods num ponto de acesso único e estável, mesmo com a carga dividida entre vários pods.</li>
+</ul>
+<p>No plano de controle ficam o <code>kube-apiserver</code> (a API), o <code>etcd</code> (banco chave-valor com o estado do cluster) e o <code>kube-scheduler</code> (escolhe o nó de cada pod).</p>
+
+<div class="atencao">
+<ul>
+<li>Tipo 1 roda sobre o hardware; tipo 2 roda como programa sobre um SO hospedeiro.</li>
+<li>VirtualBox e VMware Workstation são tipo 2; Hyper-V, ESXi e Xen são tipo 1.</li>
+<li>KVM tem classificação divergente entre autores; não decore só uma resposta.</li>
+<li>Contêiner não tem kernel próprio: compartilha o kernel do hospedeiro.</li>
+<li>Namespaces isolam a visão; cgroups limitam e contabilizam recursos.</li>
+<li><code>EXPOSE</code> não publica porta; <code>-p hospedeiro:contêiner</code> publica.</li>
+<li>Argumentos do <code>docker run</code> substituem o <code>CMD</code>, não o <code>ENTRYPOINT</code>.</li>
+<li>O pod, e não o contêiner, é a menor unidade implantável do Kubernetes.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Hipervisor cria e isola VMs; cada VM tem o seu SO convidado.</li>
+<li>Tipo 1 (bare metal): Hyper-V, ESXi, Xen; tipo 2 (hospedado): VirtualBox, VMware Workstation.</li>
+<li>Virtualização total não altera o convidado; paravirtualização altera; Intel VT e AMD-V dão apoio de hardware.</li>
+<li>Snapshot guarda um estado; clone copia a VM; migração ao vivo move a VM ligada.</li>
+<li>Contêineres compartilham o kernel e usam namespaces e cgroups.</li>
+<li>Imagem é imutável e feita de camadas; contêiner é a imagem rodando com uma camada gravável.</li>
+<li>Dockerfile: FROM, RUN, COPY, CMD, ENTRYPOINT, EXPOSE.</li>
+<li>docker run -d -p, ps, images, stop, rm, exec -it, build -t; volume guarda dados persistentes.</li>
+<li>Kubernetes: cluster, nó, pod, deployment e service.</li>
+</ul>
+</div>

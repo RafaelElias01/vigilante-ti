@@ -1,0 +1,271 @@
+<h2>Linux: comandos e permissões</h2>
+
+<p>A apostila 04 apresentou a árvore de diretórios, os comandos básicos e o <code>chmod</code> com rwx. Este capítulo aprofunda: redirecionamento, pipes, filtros de texto, <code>find</code>, <code>umask</code>, bits especiais, contas de usuário e controle de processos. Todas as saídas abaixo foram geradas num Linux de teste.</p>
+
+<h3>Shell e prompt</h3>
+<p>O <strong>shell</strong> é o programa que lê o que você digita e executa. O mais comum é o <strong>bash</strong>. O prompt costuma mostrar usuário, máquina e pasta: <code>ana@srv01:~$</code>. O último símbolo indica quem é você: <code>$</code> para usuário comum e <code>#</code> quando o UID efetivo é 0 (root).</p>
+
+<h3>Redirecionamento e pipes</h3>
+<p>Todo processo nasce com três canais, identificados por números (descritores):</p>
+<ul>
+<li><strong>0 = entrada padrão</strong> (stdin): por padrão, o teclado.</li>
+<li><strong>1 = saída padrão</strong> (stdout): por padrão, a tela.</li>
+<li><strong>2 = saída de erro</strong> (stderr): também a tela, mas é um canal separado.</li>
+</ul>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os três canais de um comando. A entrada padrão, número 0, vem do teclado ou de um arquivo com o sinal menor. A saída padrão, número 1, vai para a tela, ou para um arquivo com maior (sobrescreve) ou maior maior (acrescenta). A saída de erro, número 2, vai para a tela ou para um arquivo com 2 maior; 2 maior e-comercial 1 manda os erros para onde a saída 1 estiver indo. Embaixo, o pipe, barra vertical, liga a saída 1 de um comando à entrada 0 do próximo: cut, depois sort, depois uniq -c.</title>
+<defs><marker id="seta-09-09-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<g font-size="12" fill="#17202a">
+<rect x="10" y="40" width="150" height="50" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="85" y="60" text-anchor="middle">teclado</text>
+<text x="85" y="78" text-anchor="middle">ou  &lt; arquivo</text>
+<line x1="160" y1="65" x2="238" y2="65" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-09-a)"/>
+<text x="199" y="57" text-anchor="middle" fill="#0b4f8f">0 stdin</text>
+<rect x="240" y="30" width="130" height="70" rx="8" fill="#17202a"/>
+<text x="305" y="70" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">comando</text>
+<line x1="370" y1="45" x2="448" y2="30" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-09-a)"/>
+<text x="400" y="28" text-anchor="middle" fill="#2e7d32">1 stdout</text>
+<rect x="450" y="10" width="160" height="42" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="530" y="28" text-anchor="middle">tela, ou &gt; arq</text>
+<text x="530" y="44" text-anchor="middle">(&gt;&gt; acrescenta)</text>
+<line x1="370" y1="85" x2="448" y2="100" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-09-a)"/>
+<text x="400" y="112" text-anchor="middle" fill="#b3261e">2 stderr</text>
+<rect x="450" y="78" width="160" height="42" rx="6" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="530" y="96" text-anchor="middle">tela, ou 2&gt; arq</text>
+<text x="530" y="112" text-anchor="middle">(2&gt;&amp;1 = vai junto do 1)</text>
+<text x="10" y="152" font-size="13" font-weight="bold">Pipe ( | ): a saída 1 de um vira a entrada 0 do próximo</text>
+<rect x="10" y="168" width="150" height="40" rx="6" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="85" y="193" text-anchor="middle">cut -d: -f7</text>
+<rect x="235" y="168" width="150" height="40" rx="6" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="310" y="193" text-anchor="middle">sort</text>
+<rect x="460" y="168" width="150" height="40" rx="6" fill="#fdf0e6" stroke="#b5562b"/>
+<text x="535" y="193" text-anchor="middle">uniq -c</text>
+<line x1="160" y1="188" x2="233" y2="188" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-09-a)"/>
+<line x1="385" y1="188" x2="458" y2="188" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-09-a)"/>
+<text x="197" y="182" text-anchor="middle" font-size="14" font-weight="bold">|</text>
+<text x="422" y="182" text-anchor="middle" font-size="14" font-weight="bold">|</text>
+</g>
+</svg>
+
+<table>
+<thead><tr><th>Operador</th><th>O que faz</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td><code>&gt;</code></td><td>manda a saída para arquivo; cria ou <strong>apaga o conteúdo</strong> antes</td><td><code>ls &gt; lista.txt</code></td></tr>
+<tr><td><code>&gt;&gt;</code></td><td>acrescenta no fim do arquivo</td><td><code>date &gt;&gt; log.txt</code></td></tr>
+<tr><td><code>&lt;</code></td><td>lê a entrada de um arquivo</td><td><code>wc -l &lt; nomes.txt</code></td></tr>
+<tr><td><code>2&gt;</code></td><td>manda só os erros para arquivo</td><td><code>find / -name x 2&gt; /dev/null</code></td></tr>
+<tr><td><code>2&gt;&amp;1</code></td><td>manda os erros para onde a saída 1 está indo</td><td><code>cmd &gt; tudo.txt 2&gt;&amp;1</code></td></tr>
+<tr><td><code>|</code></td><td>liga a saída de um comando à entrada do próximo</td><td><code>ps aux | grep ssh</code></td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<pre><code>$ ls usuarios.txt naoexiste &gt; saida.txt 2&gt; erros.txt
+$ cat erros.txt
+ls: cannot access 'naoexiste': No such file or directory
+$ echo um &gt; n.txt; echo dois &gt; n.txt
+$ echo tres &gt;&gt; n.txt
+$ cat n.txt
+dois
+tres
+$ wc -l usuarios.txt
+6 usuarios.txt
+$ wc -l &lt; usuarios.txt
+6</code></pre>
+<p><strong>A ordem importa.</strong> <code>cmd &gt; arq 2&gt;&amp;1</code> põe saída e erros no arquivo. Já <code>cmd 2&gt;&amp;1 &gt; arq</code> põe só a saída: o 2 copiou o destino do 1 (a tela) antes de o 1 ser redirecionado. O atalho <code>&amp;&gt; arq</code> equivale à primeira forma.</p>
+</div>
+
+<h3>Comandos de texto e busca</h3>
+<table>
+<thead><tr><th>Comando</th><th>O que faz</th><th>Opções que caem</th></tr></thead>
+<tbody>
+<tr><td><code>cat</code>, <code>less</code></td><td>mostra tudo de uma vez; mostra página a página</td><td>no less, <kbd>/</kbd> busca e <kbd>q</kbd> sai</td></tr>
+<tr><td><code>head</code>, <code>tail</code></td><td>primeiras e últimas linhas (padrão: 10)</td><td><code>-n 5</code>; <code>tail -f</code> segue o arquivo crescendo (logs)</td></tr>
+<tr><td><code>grep</code></td><td>mostra linhas que casam com um padrão</td><td><code>-i</code> ignora maiúsculas, <code>-r</code> subpastas, <code>-v</code> inverte, <code>-n</code> número da linha, <code>-c</code> conta</td></tr>
+<tr><td><code>wc</code></td><td>conta linhas, palavras e bytes, nessa ordem</td><td><code>-l</code> linhas, <code>-w</code> palavras, <code>-c</code> bytes</td></tr>
+<tr><td><code>sort</code></td><td>ordena linhas</td><td><code>-n</code> numérico, <code>-r</code> inverso, <code>-t: -k3</code> campo 3</td></tr>
+<tr><td><code>uniq</code></td><td>junta linhas repetidas <strong>vizinhas</strong></td><td><code>-c</code> conta; use depois de <code>sort</code></td></tr>
+<tr><td><code>cut</code></td><td>recorta campos ou caracteres</td><td><code>-d:</code> separador, <code>-f1,3</code> campos, <code>-c1-5</code> caracteres</td></tr>
+<tr><td><code>locate</code></td><td>busca nomes numa base de dados pronta</td><td>rápido, mas só acha o que estava na última atualização da base</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p>Quantos usuários usam cada shell? O 7º campo de cada linha no formato do <code>/etc/passwd</code> é o shell.</p>
+<pre><code>$ cut -d: -f7 usuarios.txt | sort | uniq -c | sort -rn
+      3 /bin/bash
+      2 /usr/sbin/nologin
+      1 /bin/zsh
+$ grep -i erro app.log
+ERRO falha ao abrir banco
+Erro timeout na rede
+$ grep -c -i erro app.log
+2
+$ grep -vc nologin usuarios.txt
+4</code></pre>
+<p>Sem o <code>sort</code> antes, o <code>uniq -c</code> devolveria seis linhas com contagem 1, porque os repetidos não estavam lado a lado.</p>
+</div>
+
+<h4>find: busca por nome, tipo, tamanho e data</h4>
+<ul>
+<li><code>-name "*.txt"</code>: casa o nome (sem as pastas) com o padrão; <code>-iname</code> ignora maiúsculas.</li>
+<li><code>-type f</code> arquivo comum, <code>-type d</code> diretório, <code>-type l</code> link simbólico.</li>
+<li><code>-size +1M</code> maior que 1 MiB. Sem sinal, tamanho exato. O find arredonda o tamanho para cima na unidade: <code>-size -10k</code> pega até 9 KiB, e <code>-size -1M</code> só arquivos vazios.</li>
+<li><code>-mtime +7</code>: modificado há mais de 7 dias; <code>-mtime -1</code>: há menos de 1 dia (períodos de 24 h).</li>
+</ul>
+<pre><code>$ find busca -size +1M
+busca/grande.iso
+$ find busca -mtime +7
+busca/fotos/velho.txt
+$ find busca -type l
+busca/atalho</code></pre>
+
+<h3>Permissões a fundo</h3>
+<p>Revisão rápida: r = 4, w = 2, x = 1; cada dígito octal é um trio (dono, grupo, outros). A novidade aqui é o <strong>quarto dígito</strong>, à esquerda, que guarda os bits especiais: 4 = SUID, 2 = SGID, 1 = sticky.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Decomposição de -rwxr-x---: o primeiro caractere, traço, é o tipo arquivo comum; dono rwx vale 4 mais 2 mais 1, igual a 7; grupo r-x vale 4 mais 0 mais 1, igual a 5; outros sem permissão vale 0; modo 750. Com o quarto dígito: chmod 4750 dá -rwsr-x---, o s minúsculo aparece no lugar do x do dono (SUID com x); chmod 2750 dá -rwxr-s---, s no x do grupo (SGID); chmod 1777 numa pasta dá drwxrwxrwt, t no x dos outros (sticky). Letra maiúscula, S ou T, significa bit especial ligado sem o x por baixo: chmod 4644 dá -rwSr--r--.</title>
+<g font-size="12" fill="#17202a">
+<g text-anchor="middle">
+<rect x="20" y="14" width="40" height="40" rx="4" fill="#4a5868"/><text x="40" y="40" font-size="15" fill="#ffffff">-</text>
+<rect x="80" y="14" width="40" height="40" rx="4" fill="#0b4f8f"/><text x="100" y="40" font-size="15" fill="#ffffff">r</text>
+<rect x="122" y="14" width="40" height="40" rx="4" fill="#0b4f8f"/><text x="142" y="40" font-size="15" fill="#ffffff">w</text>
+<rect x="164" y="14" width="40" height="40" rx="4" fill="#0b4f8f"/><text x="184" y="40" font-size="15" fill="#ffffff">x</text>
+<rect x="226" y="14" width="40" height="40" rx="4" fill="#2e7d32"/><text x="246" y="40" font-size="15" fill="#ffffff">r</text>
+<rect x="268" y="14" width="40" height="40" rx="4" fill="#2e7d32"/><text x="288" y="40" font-size="15" fill="#ffffff">-</text>
+<rect x="310" y="14" width="40" height="40" rx="4" fill="#2e7d32"/><text x="330" y="40" font-size="15" fill="#ffffff">x</text>
+<rect x="372" y="14" width="40" height="40" rx="4" fill="#b5562b"/><text x="392" y="40" font-size="15" fill="#ffffff">-</text>
+<rect x="414" y="14" width="40" height="40" rx="4" fill="#b5562b"/><text x="434" y="40" font-size="15" fill="#ffffff">-</text>
+<rect x="456" y="14" width="40" height="40" rx="4" fill="#b5562b"/><text x="476" y="40" font-size="15" fill="#ffffff">-</text>
+<text x="40" y="74">tipo</text>
+<text x="142" y="74">dono: 4+2+1</text>
+<text x="288" y="74">grupo: 4+0+1</text>
+<text x="434" y="74">outros: 0+0+0</text>
+<text x="142" y="96" font-size="15" font-weight="bold" fill="#0b4f8f">7</text>
+<text x="288" y="96" font-size="15" font-weight="bold" fill="#2e7d32">5</text>
+<text x="434" y="96" font-size="15" font-weight="bold" fill="#b5562b">0</text>
+<text x="560" y="40" font-size="15" font-weight="bold">= 750</text>
+<rect x="10" y="118" width="600" height="174" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="310" y="140" font-size="14" font-weight="bold" fill="#6a3d9a">4º dígito (à esquerda): 4 = SUID, 2 = SGID, 1 = sticky</text>
+<text x="110" y="168" font-weight="bold">comando</text>
+<text x="290" y="168" font-weight="bold">ls -l mostra</text>
+<text x="490" y="168" font-weight="bold">onde aparece</text>
+<text x="110" y="192">chmod 4750 prog</text>
+<text x="290" y="192">-rwsr-x---</text>
+<text x="490" y="192">s no x do dono</text>
+<text x="110" y="214">chmod 2750 prog</text>
+<text x="290" y="214">-rwxr-s---</text>
+<text x="490" y="214">s no x do grupo</text>
+<text x="110" y="236">chmod 1777 pasta</text>
+<text x="290" y="236">drwxrwxrwt</text>
+<text x="490" y="236">t no x dos outros</text>
+<text x="110" y="258">chmod 4644 prog</text>
+<text x="290" y="258">-rwSr--r--</text>
+<text x="490" y="258">S maiúsculo: sem x</text>
+<text x="310" y="282" fill="#6a3d9a">minúscula (s, t) = bit especial + x;  maiúscula (S, T) = bit especial sem x</text>
+</g>
+</g>
+</svg>
+
+<ul>
+<li><strong>chmod simbólico</strong>: <code>u</code>, <code>g</code>, <code>o</code>, <code>a</code> com <code>+</code>, <code>-</code> ou <code>=</code>. Ex.: partindo de 750, <code>chmod g+w,o+r</code> dá 774. <code>chmod u+s</code> liga o SUID; <code>chmod +t</code> liga o sticky.</li>
+<li><strong>chown</strong> troca o dono (e o grupo, com <code>chown ana:ti arq</code>); <strong>chgrp</strong> troca só o grupo (<code>chgrp ti arq</code>). Só um processo privilegiado (root) troca o dono; o dono pode trocar o grupo para um grupo do qual faz parte.</li>
+<li><strong>SUID</strong> (4): o programa roda com o UID do <strong>dono do arquivo</strong>. Ex.: <code>/usr/bin/passwd</code> é <code>-rwsr-xr-x</code>, dono root, e por isso consegue gravar a senha num arquivo que só o root altera.</li>
+<li><strong>SGID</strong> (2): no arquivo, roda com o grupo do arquivo. Na <strong>pasta</strong>, os arquivos criados nela herdam o grupo da pasta: ótimo para pastas de equipe (<code>chmod 2770</code>).</li>
+<li><strong>Sticky bit</strong> (1): numa pasta, só o dono do arquivo, o dono da pasta ou o root podem apagar ou renomear o arquivo. É o caso de <code>/tmp</code>, que é <code>drwxrwxrwt</code> (1777). No teste, o usuário <code>nobody</code> não conseguiu apagar um arquivo do root numa pasta 1777, mas conseguiu numa pasta 0777.</li>
+</ul>
+
+<h4>umask: as permissões de quem nasce</h4>
+<p>O <code>umask</code> diz quais permissões <strong>tirar</strong> de arquivos e pastas novos. O ponto de partida é 666 para arquivo (o x não vem por padrão) e 777 para pasta. A conta exata é "partida E NÃO umask"; com os valores comuns, dá o mesmo que subtrair dígito a dígito.</p>
+<div class="exemplo">
+<ol>
+<li><code>umask 022</code>: arquivo 666 − 022 = <strong>644</strong> (rw-r--r--); pasta 777 − 022 = <strong>755</strong> (rwxr-xr-x).</li>
+<li><code>umask 027</code>: arquivo <strong>640</strong>; pasta <strong>750</strong>. O 7 tira tudo dos outros.</li>
+<li><code>umask 077</code>: arquivo <strong>600</strong>; pasta <strong>700</strong>. Só o dono acessa.</li>
+<li>Pegadinha: com <code>umask 027</code>, o arquivo dá 640, e não 6−0, 6−2, 6−7. O que não existe não se tira: na conta bit a bit, 6 sem 7 é 0.</li>
+</ol>
+<pre><code>$ umask 027; touch b.txt; mkdir pasta2
+$ stat -c '%A %a %n' b.txt pasta2
+-rw-r----- 640 b.txt
+drwxr-x--- 750 pasta2
+$ umask -S
+u=rwx,g=rx,o=</code></pre>
+<p>O <code>umask -S</code> mostra o que <strong>fica</strong> liberado: com 027, os outros ficam sem nada.</p>
+</div>
+
+<h3>Usuários e grupos</h3>
+<p>Cada linha do <code>/etc/passwd</code> tem <strong>7 campos</strong> separados por dois-pontos:</p>
+<pre><code>ana:x:1001:1001:Ana Souza:/home/ana:/bin/bash
+ 1  2   3    4      5         6         7</code></pre>
+<p>Campos: 1 login; 2 senha (o <code>x</code> diz que ela está no <code>/etc/shadow</code>); 3 UID; 4 GID do grupo principal; 5 comentário (nome completo, campo GECOS); 6 pasta pessoal; 7 shell de login (<code>/usr/sbin/nologin</code> impede login interativo).</p>
+<ul>
+<li><code>/etc/shadow</code>: guarda a senha cifrada e as regras de validade (9 campos). Não pode ser lido por usuários comuns. Senha começando com <code>!</code> está bloqueada.</li>
+<li><code>/etc/group</code>: 4 campos: <code>nome:senha:GID:lista_de_membros</code>.</li>
+<li><code>id</code>: mostra UID, GID e grupos. Ex.: <code>uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)</code>.</li>
+<li><code>useradd -m -s /bin/bash bruno</code>: cria a conta; <code>-m</code> cria a pasta pessoal (sem ele, depende da configuração <code>CREATE_HOME</code>).</li>
+<li><code>usermod -aG ti bruno</code>: <strong>acrescenta</strong> bruno ao grupo ti. Sem o <code>-a</code>, o <code>-G</code> substitui a lista e tira o usuário dos grupos não citados.</li>
+<li><code>passwd</code>: troca a própria senha; só o root troca a de outro usuário. <code>passwd -l</code> bloqueia (põe <code>!</code> no shadow).</li>
+</ul>
+<table>
+<thead><tr><th>Aspecto</th><th>su</th><th>sudo</th></tr></thead>
+<tbody>
+<tr><td>O que faz</td><td>abre um shell como outro usuário (root, se nenhum for dado)</td><td>executa um comando como root ou outro usuário, se a política permitir</td></tr>
+<tr><td>Senha pedida</td><td>a do usuário de <strong>destino</strong></td><td>a do <strong>próprio</strong> usuário (no padrão do Ubuntu)</td></tr>
+<tr><td>Controle</td><td>quem sabe a senha do root vira root</td><td>regras no <code>/etc/sudoers</code> (editar com <code>visudo</code>) e registro dos comandos</td></tr>
+</tbody>
+</table>
+<p><code>su -</code> (ou <code>su -l</code>) carrega o ambiente completo do usuário de destino, como num login.</p>
+
+<h3>Processos na linha de comando</h3>
+<ul>
+<li><code>ps aux</code>: lista todos os processos (sintaxe BSD). A coluna STAT mostra o estado: <code>R</code> executando ou pronto, <code>S</code> dormindo, <code>D</code> dormindo sem interrupção (E/S), <code>T</code> parado, <code>Z</code> zumbi.</li>
+<li><code>top</code>: visão em tempo real; a coluna NI mostra o nice; a tecla <kbd>k</kbd> envia um sinal.</li>
+<li><code>kill PID</code> envia <strong>SIGTERM (15)</strong>, o padrão: pede para encerrar, e o processo pode tratar ou até ignorar. <code>kill -9 PID</code> envia <strong>SIGKILL (9)</strong>, que não pode ser capturado nem ignorado.</li>
+<li>Outros sinais: SIGHUP (1), SIGINT (2, o <kbd>Ctrl</kbd>+<kbd>C</kbd>), SIGTSTP (20, o <kbd>Ctrl</kbd>+<kbd>Z</kbd>), SIGSTOP (19) e SIGCONT (18). Números válidos no x86; <code>kill -l</code> lista.</li>
+<li><code>nice -n 10 cmd</code>: inicia com prioridade menor. O nice vai de <strong>−20</strong> (mais favorecido) a <strong>19</strong> (menos); sem <code>-n</code>, soma 10. <code>renice</code> muda um processo que já roda. Usuário comum só <strong>aumenta</strong> o nice; baixar exige root.</li>
+<li><code>cmd &amp;</code> roda em segundo plano; <code>jobs</code> lista; <kbd>Ctrl</kbd>+<kbd>Z</kbd> suspende; <code>bg %1</code> continua em segundo plano; <code>fg %1</code> traz para a frente.</li>
+<li><code>nohup cmd &amp;</code>: o comando ignora o SIGHUP e continua após o logout; se a saída for o terminal, vai para <code>nohup.out</code>.</li>
+</ul>
+<pre><code>$ sleep 300 &amp;
+$ jobs
+[1]+  Running                 sleep 300 &amp;
+$ kill -STOP %1; ps -o stat= -p $!
+T
+$ bg %1
+[1]+ sleep 300 &amp;
+$ kill %1; wait %1; echo $?
+[1]+  Terminated              sleep 300
+143
+$ nice -n 10 sleep 100 &amp;
+$ renice -n 15 -p $!
+3746 (process ID) old priority 10, new priority 15</code></pre>
+<p>O código 143 é 128 + 15: o processo terminou pelo sinal 15. Com <code>kill -9</code>, seria 137 (128 + 9). No teste, um processo que ignorava SIGTERM continuou vivo e só morreu com SIGKILL.</p>
+
+<div class="atencao">
+<ul>
+<li><code>&gt;</code> apaga o conteúdo anterior; <code>&gt;&gt;</code> acrescenta.</li>
+<li><code>cmd &gt; arq 2&gt;&amp;1</code> junta tudo; <code>cmd 2&gt;&amp;1 &gt; arq</code> deixa os erros na tela.</li>
+<li><code>uniq</code> só junta repetidos vizinhos: ordene antes com <code>sort</code>.</li>
+<li><code>find -mtime +7</code> é mais de 7 dias; <code>-7</code> é menos de 7 dias.</li>
+<li>umask 022 gera 644 para arquivo e 755 para pasta; arquivo novo não ganha x.</li>
+<li>s minúsculo = bit especial com x; S maiúsculo = bit especial sem x.</li>
+<li><code>usermod -G</code> sem <code>-a</code> tira o usuário dos outros grupos.</li>
+<li>kill sem número envia SIGTERM (15); SIGKILL (9) não pode ser ignorado.</li>
+<li>Usuário comum só aumenta o nice (menos prioridade); valores negativos exigem root.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Canais: 0 entrada, 1 saída, 2 erro; <code>&gt;</code>, <code>&gt;&gt;</code>, <code>&lt;</code>, <code>2&gt;</code>, <code>2&gt;&amp;1</code> e o pipe <code>|</code>.</li>
+<li>Filtros: head, tail -f, grep (-i -r -v -n -c), wc, sort, uniq -c, cut -d -f.</li>
+<li>find por nome, tipo (f, d, l), tamanho (+/-) e data (-mtime em dias).</li>
+<li>4º dígito do chmod: 4 SUID, 2 SGID, 1 sticky; /tmp é 1777 (drwxrwxrwt).</li>
+<li>umask tira permissões: 022 gera 644 e 755; 077 gera 600 e 700.</li>
+<li>/etc/passwd tem 7 campos; a senha cifrada fica no /etc/shadow.</li>
+<li>usermod -aG acrescenta grupo; su pede a senha do destino; sudo, a do próprio usuário.</li>
+<li>SIGTERM 15 pede, SIGKILL 9 força; nice de −20 a 19.</li>
+<li>&amp;, jobs, fg, bg, Ctrl+Z e nohup controlam jobs.</li>
+</ul>
+</div>

@@ -1,0 +1,231 @@
+<h2>Linux: administração do sistema</h2>
+
+<p>O capítulo anterior mostrou comandos e permissões, e a apostila 04 apresentou a árvore de diretórios e o <code>apt</code>. Agora o foco é o trabalho do administrador: onde cada coisa fica, como o sistema liga, como controlar serviços, ler logs, instalar pacotes, agendar tarefas e montar discos.</p>
+
+<h3>FHS: o papel de cada diretório</h3>
+<p>A FHS (<em>Filesystem Hierarchy Standard</em>, versão 3.0) é o padrão que diz o que vai em cada pasta. As bancas cobram estes:</p>
+<table>
+<thead><tr><th>Diretório</th><th>O que guarda</th></tr></thead>
+<tbody>
+<tr><td><code>/boot</code></td><td>Arquivos estáticos do carregador de boot: kernel e initramfs</td></tr>
+<tr><td><code>/etc</code></td><td>Configuração do sistema, própria desta máquina</td></tr>
+<tr><td><code>/dev</code></td><td>Arquivos de dispositivo (discos, partições, terminais)</td></tr>
+<tr><td><code>/proc</code></td><td>Sistema de arquivos virtual com dados de processos e do kernel</td></tr>
+<tr><td><code>/sys</code></td><td>Sistema de arquivos virtual com dados de dispositivos e drivers</td></tr>
+<tr><td><code>/run</code></td><td>Dados de execução desde o último boot (ex.: arquivos de PID)</td></tr>
+<tr><td><code>/var/log</code></td><td>Arquivos de log</td></tr>
+<tr><td><code>/usr</code></td><td>Hierarquia secundária: programas e bibliotecas, compartilháveis e só de leitura</td></tr>
+<tr><td><code>/opt</code></td><td>Pacotes de software adicionais (de terceiros)</td></tr>
+<tr><td><code>/srv</code></td><td>Dados dos serviços que a máquina oferece (site web, FTP)</td></tr>
+</tbody>
+</table>
+<p><code>/proc</code> e <code>/sys</code> são sistemas de arquivos virtuais: o conteúdo vem do kernel, não de arquivos gravados no disco. O comando <code>mount</code> mostra "proc on /proc type proc".</p>
+
+<h3>Como o Linux liga</h3>
+<p>A apostila 04 explicou BIOS e UEFI. Depois do firmware, a sequência é esta:</p>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Sequência de boot do Linux em quatro caixas ligadas por setas. Um: firmware UEFI, inicializa o hardware. Dois: carregador GRUB 2, lê o grub.cfg e carrega o kernel. Três: kernel mais initramfs; o initramfs é um arquivo cpio compactado que acha e monta a raiz. Quatro: systemd, o PID 1, que leva o sistema ao default.target, que é graphical.target ou multi-user.target.</title>
+<defs><marker id="seta-09-10-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="20" width="130" height="80" rx="8" fill="#4a5868"/>
+<text x="75" y="48" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Firmware</text>
+<text x="75" y="68" font-size="13" fill="#ffffff" text-anchor="middle">UEFI</text>
+<text x="75" y="88" font-size="12" fill="#ffffff" text-anchor="middle">inicia o hardware</text>
+<line x1="140" y1="60" x2="166" y2="60" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-10-a)"/>
+<rect x="168" y="20" width="130" height="80" rx="8" fill="#0b4f8f"/>
+<text x="233" y="48" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">2. GRUB 2</text>
+<text x="233" y="68" font-size="12" fill="#ffffff" text-anchor="middle">lê o grub.cfg</text>
+<text x="233" y="88" font-size="12" fill="#ffffff" text-anchor="middle">carrega o kernel</text>
+<line x1="298" y1="60" x2="324" y2="60" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-10-a)"/>
+<rect x="326" y="20" width="130" height="80" rx="8" fill="#6a3d9a"/>
+<text x="391" y="48" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Kernel</text>
+<text x="391" y="68" font-size="12" fill="#ffffff" text-anchor="middle">+ initramfs</text>
+<text x="391" y="88" font-size="12" fill="#ffffff" text-anchor="middle">monta a raiz /</text>
+<line x1="456" y1="60" x2="482" y2="60" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-09-10-a)"/>
+<rect x="484" y="20" width="126" height="80" rx="8" fill="#2e7d32"/>
+<text x="547" y="48" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">4. systemd</text>
+<text x="547" y="68" font-size="13" fill="#ffffff" text-anchor="middle">PID 1</text>
+<text x="547" y="88" font-size="12" fill="#ffffff" text-anchor="middle">sobe os serviços</text>
+<rect x="10" y="120" width="600" height="70" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="310" y="145" font-size="13" fill="#17202a" text-anchor="middle">initramfs = arquivo cpio compactado que o kernel abre na memória</text>
+<text x="310" y="168" font-size="13" fill="#17202a" text-anchor="middle">o systemd leva ao default.target: graphical.target ou multi-user.target</text>
+</svg>
+
+<ul>
+<li><strong>GRUB 2</strong> é o carregador de boot mais comum. O arquivo <code>grub.cfg</code> é gerado pelo <code>grub-mkconfig</code>; o administrador edita <code>/etc/default/grub</code> e gera de novo.</li>
+<li><strong>initramfs</strong>: o kernel o descompacta na memória. Ele traz os módulos para achar o disco da raiz.</li>
+<li><strong>PID 1</strong>: o primeiro processo de usuário. Nas distribuições atuais é o <strong>systemd</strong>; nas antigas era o <code>init</code> do SysV.</li>
+</ul>
+
+<h3>systemd e o systemctl</h3>
+<p>O systemd organiza tudo em <strong>units</strong>. O sufixo diz o tipo: <code>.service</code> (serviço), <code>.socket</code>, <code>.mount</code> (ponto de montagem), <code>.timer</code> (agendamento), <code>.target</code> (grupo de units). As units do administrador ficam em <code>/etc/systemd/system</code>; as dos pacotes, em <code>/usr/lib/systemd/system</code>.</p>
+<pre><code>systemctl status nginx    # estado atual da unit
+systemctl start nginx     # inicia agora
+systemctl stop nginx      # para agora
+systemctl restart nginx   # para e inicia de novo
+systemctl reload nginx    # relê a configuração
+systemctl enable nginx    # inicia nos próximos boots
+systemctl disable nginx   # não inicia mais no boot
+systemctl enable --now nginx   # habilita E inicia já
+systemctl get-default     # target padrão do boot
+systemctl set-default multi-user.target</code></pre>
+<p>Guarde a diferença: <code>start</code> age <strong>agora</strong>; <code>enable</code> age <strong>no boot</strong>. O <code>enable</code> sozinho não inicia o serviço.</p>
+
+<h4>Targets × runlevels do SysV</h4>
+<p>No SysV, o sistema tinha níveis de execução (runlevels) de 0 a 6. O systemd usa targets e mantém a equivalência:</p>
+<table>
+<thead><tr><th>Runlevel</th><th>Target do systemd</th><th>Situação</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><code>poweroff.target</code></td><td>Desligar</td></tr>
+<tr><td>1</td><td><code>rescue.target</code></td><td>Monousuário, manutenção</td></tr>
+<tr><td>2, 3, 4</td><td><code>multi-user.target</code></td><td>Multiusuário, só texto (servidor)</td></tr>
+<tr><td>5</td><td><code>graphical.target</code></td><td>Multiusuário com interface gráfica</td></tr>
+<tr><td>6</td><td><code>reboot.target</code></td><td>Reiniciar</td></tr>
+</tbody>
+</table>
+
+<h3>Logs: journalctl e /var/log</h3>
+<p>O systemd guarda os logs no <strong>journal</strong>, lido com <code>journalctl</code>. Sem opções, ele mostra do registro mais antigo para o mais novo.</p>
+<pre><code>journalctl -u sshd        # só as mensagens da unit sshd
+journalctl -f             # segue: mostra as novas ao vivo
+journalctl -b             # só o boot atual
+journalctl -p err         # só prioridade err ou pior
+journalctl -u nginx -f    # combina: nginx, ao vivo</code></pre>
+<p>Muitas distribuições também têm o <strong>rsyslog</strong>, um serviço de log que recebe mensagens e as grava em arquivos de texto dentro de <code>/var/log</code>. Sua configuração fica em <code>/etc/rsyslog.conf</code>. O <code>tail -f</code> faz para um arquivo o que o <code>journalctl -f</code> faz para o journal.</p>
+
+<h3>Pacotes: família Debian × família Red Hat</h3>
+<ul>
+<li><strong>Debian/Ubuntu</strong>: pacotes <code>.deb</code>. O <code>dpkg</code> é a ferramenta de nível médio, que instala um arquivo <code>.deb</code> local e não baixa nada; o <code>apt</code> é a interface amigável, que baixa do repositório junto com as dependências.</li>
+<li><strong>Red Hat/Fedora</strong>: pacotes <code>.rpm</code>. O <code>rpm</code> é o nível baixo; o <code>dnf</code> é a interface de alto nível. No RHEL 9, <code>yum</code> é um apelido (alias) do <code>dnf</code>.</li>
+</ul>
+<table>
+<thead><tr><th>Tarefa</th><th>Debian / Ubuntu</th><th>Red Hat / Fedora</th></tr></thead>
+<tbody>
+<tr><td>Instalar do repositório</td><td><code>apt install pkg</code></td><td><code>dnf install pkg</code></td></tr>
+<tr><td>Remover</td><td><code>apt remove pkg</code></td><td><code>dnf remove pkg</code></td></tr>
+<tr><td>Atualizar tudo</td><td><code>apt update</code> + <code>apt upgrade</code></td><td><code>dnf upgrade</code></td></tr>
+<tr><td>Procurar</td><td><code>apt search termo</code></td><td><code>dnf search termo</code></td></tr>
+<tr><td>Instalar arquivo local</td><td><code>dpkg -i pkg.deb</code></td><td><code>rpm -i pkg.rpm</code></td></tr>
+<tr><td>Listar instalados</td><td><code>dpkg -l</code></td><td><code>rpm -qa</code></td></tr>
+<tr><td>Arquivos de um pacote</td><td><code>dpkg -L pkg</code></td><td><code>rpm -ql pkg</code></td></tr>
+<tr><td>Qual pacote tem o arquivo</td><td><code>dpkg -S /caminho</code></td><td><code>rpm -qf /caminho</code></td></tr>
+</tbody>
+</table>
+<p>Detalhes: <code>dpkg -r</code> remove e mantém os arquivos de configuração; <code>dpkg -P</code> (purge) apaga também a configuração. <code>rpm -U</code> instala ou atualiza; <code>rpm -e</code> remove.</p>
+
+<h3>Agendamento: cron, at e timers</h3>
+<p>O <strong>cron</strong> roda comandos em horários repetidos. Cada usuário edita a sua tabela com <code>crontab -e</code>, vê com <code>crontab -l</code> e apaga com <code>crontab -r</code>. Cada linha tem 5 campos de tempo e depois o comando:</p>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os cinco campos de uma linha do crontab, da esquerda para a direita: minuto de 0 a 59, hora de 0 a 23, dia do mês de 1 a 31, mês de 1 a 12, dia da semana de 0 a 7, em que 0 e 7 são domingo; depois vem o comando. Exemplo: 0 2 asterisco asterisco 1-5 barra backup.sh roda às 2h00 de segunda a sexta. Símbolos: asterisco é qualquer valor, vírgula é lista, hífen é faixa e barra é passo; asterisco barra 15 no minuto significa a cada 15 minutos.</title>
+<rect x="10" y="10" width="100" height="70" rx="6" fill="#0b4f8f"/>
+<text x="60" y="37" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">minuto</text>
+<text x="60" y="60" font-size="13" fill="#ffffff" text-anchor="middle">0-59</text>
+<rect x="116" y="10" width="100" height="70" rx="6" fill="#2e7d32"/>
+<text x="166" y="37" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">hora</text>
+<text x="166" y="60" font-size="13" fill="#ffffff" text-anchor="middle">0-23</text>
+<rect x="222" y="10" width="100" height="70" rx="6" fill="#b5562b"/>
+<text x="272" y="37" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">dia do mês</text>
+<text x="272" y="60" font-size="13" fill="#ffffff" text-anchor="middle">1-31</text>
+<rect x="328" y="10" width="100" height="70" rx="6" fill="#6a3d9a"/>
+<text x="378" y="37" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">mês</text>
+<text x="378" y="60" font-size="13" fill="#ffffff" text-anchor="middle">1-12</text>
+<rect x="434" y="10" width="100" height="70" rx="6" fill="#b3261e"/>
+<text x="484" y="37" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">dia semana</text>
+<text x="484" y="60" font-size="12" fill="#ffffff" text-anchor="middle">0-7 (0,7=dom)</text>
+<rect x="540" y="10" width="70" height="70" rx="6" fill="#4a5868"/>
+<text x="575" y="50" font-size="13" fill="#ffffff" text-anchor="middle">comando</text>
+<text x="60" y="118" font-size="15" font-weight="bold" fill="#0b4f8f" text-anchor="middle">0</text>
+<text x="166" y="118" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">2</text>
+<text x="272" y="118" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="middle">*</text>
+<text x="378" y="118" font-size="15" font-weight="bold" fill="#6a3d9a" text-anchor="middle">*</text>
+<text x="484" y="118" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">1-5</text>
+<text x="575" y="118" font-size="13" fill="#17202a" text-anchor="middle">backup.sh</text>
+<text x="310" y="145" font-size="13" fill="#17202a" text-anchor="middle">= às 2h00, de segunda (1) a sexta (5), todo dia do mês, todo mês</text>
+<rect x="10" y="160" width="600" height="60" rx="6" fill="#eef1f4" stroke="#4a5868"/>
+<text x="85" y="184" font-size="13" fill="#17202a" text-anchor="middle">* = qualquer valor</text>
+<text x="235" y="184" font-size="13" fill="#17202a" text-anchor="middle">, = lista (1,15)</text>
+<text x="385" y="184" font-size="13" fill="#17202a" text-anchor="middle">- = faixa (8-18)</text>
+<text x="525" y="184" font-size="13" fill="#17202a" text-anchor="middle">/ = passo</text>
+<text x="310" y="207" font-size="13" fill="#17202a" text-anchor="middle">*/15 no minuto = a cada 15 minutos (00, 15, 30, 45)</text>
+</svg>
+
+<div class="exemplo">
+<p>A Procergs quer um script de verificação a cada 15 minutos, das 8h às 18h, em dias úteis: <code>*/15 8-18 * * 1-5 /opt/verifica.sh</code>. Quantas vezes roda numa segunda? A faixa 8-18 tem 11 horas (8, 9, ..., 18). Em cada hora, 4 execuções (00, 15, 30, 45). Total: 11 × 4 = 44. A última é às 18h45, e não às 18h00: a hora 18 entra inteira.</p>
+</div>
+
+<ul>
+<li>Se o dia do mês <strong>e</strong> o dia da semana forem preenchidos (nenhum é <code>*</code>), basta <strong>um</strong> casar. <code>30 4 1,15 * 5</code> roda às 4h30 nos dias 1 e 15 <strong>e também</strong> em toda sexta.</li>
+<li><code>at</code> agenda um comando para rodar <strong>uma vez</strong> no futuro (ex.: <code>at 22:00</code>).</li>
+<li><strong>Timers do systemd</strong>: units <code>.timer</code> que ativam um serviço por horário, alternativa moderna ao cron.</li>
+</ul>
+
+<h3>Discos e montagem</h3>
+<p>No Linux há uma árvore só, a partir de <code>/</code>. Montar é pendurar o sistema de arquivos de um dispositivo num diretório (o ponto de montagem).</p>
+<pre><code>lsblk                  # discos e partições em árvore
+blkid                  # UUID, LABEL e TYPE de cada partição
+mount /dev/sdb1 /mnt/dados   # monta
+umount /mnt/dados            # desmonta
+mount -a               # monta tudo o que está no fstab
+df -h                  # espaço livre por sistema de arquivos
+du -sh /var/log        # total ocupado por uma pasta</code></pre>
+<p>O <code>/etc/fstab</code> diz o que montar no boot. Cada linha tem 6 campos:</p>
+<pre><code># dispositivo    ponto   tipo  opções    dump passo
+UUID=3f2a-77c1   /       ext4  defaults  0    1
+UUID=9b0e-12d4   /dados  xfs   defaults  0    2</code></pre>
+<ol>
+<li><strong>Dispositivo</strong>: <code>/dev/sdb1</code>, <code>UUID=...</code> ou <code>LABEL=...</code>.</li>
+<li><strong>Ponto de montagem</strong>: onde aparece na árvore.</li>
+<li><strong>Tipo</strong>: ext4, xfs, vfat, nfs, swap...</li>
+<li><strong>Opções</strong>: <code>defaults</code>, <code>ro</code>, <code>noauto</code>...</li>
+<li><strong>dump</strong>: usado pelo programa de backup <code>dump</code>; quase sempre 0.</li>
+<li><strong>passo do fsck</strong>: 1 para a raiz, 2 para os demais, 0 para não verificar.</li>
+</ol>
+
+<h3>Rede: o básico do administrador</h3>
+<p>A teoria de redes fica na apostila própria. Aqui, só os comandos do pacote <strong>iproute2</strong>, que substituem os antigos do <strong>net-tools</strong>:</p>
+<table>
+<thead><tr><th>Atual</th><th>Antigo</th><th>Mostra</th></tr></thead>
+<tbody>
+<tr><td><code>ip addr</code></td><td><code>ifconfig</code></td><td>Interfaces e endereços IP</td></tr>
+<tr><td><code>ip route</code></td><td><code>netstat -r</code></td><td>Tabela de rotas</td></tr>
+<tr><td><code>ss -tulpn</code></td><td><code>netstat -tulpn</code></td><td>Portas abertas e processos</td></tr>
+</tbody>
+</table>
+<p>Em <code>ss -tulpn</code>: <code>-t</code> TCP, <code>-u</code> UDP, <code>-l</code> só as que escutam, <code>-p</code> mostra o processo, <code>-n</code> números em vez de nomes. O próprio manual do <code>netstat</code> diz que ele é quase obsoleto e indica o <code>ss</code>.</p>
+
+<h3>Compactação: tar e gzip</h3>
+<pre><code>tar -czvf backup.tar.gz relatorios   # cria e compacta
+tar -tzvf backup.tar.gz              # lista o conteúdo
+tar -xzvf backup.tar.gz -C destino   # extrai em destino
+gzip log.txt      # vira log.txt.gz; o original some
+gzip -k log.txt   # compacta e mantém o original
+gunzip log.txt.gz # volta a ser log.txt</code></pre>
+<p>Letras do <code>tar</code>: <code>c</code> cria, <code>x</code> extrai, <code>t</code> lista, <code>z</code> passa pelo gzip, <code>v</code> mostra os nomes, <code>f</code> indica o arquivo. O <code>tar</code> sozinho só junta; quem compacta é o gzip. O <code>gzip</code> trabalha com um arquivo por vez, por isso se usa junto com o <code>tar</code>.</p>
+
+<div class="atencao">
+<ul>
+<li><code>systemctl enable</code> não inicia o serviço agora; para isso use <code>start</code> ou <code>enable --now</code>.</li>
+<li>Runlevel 3 corresponde a <code>multi-user.target</code>; runlevel 5 a <code>graphical.target</code>.</li>
+<li>No cron, a faixa <code>8-18</code> inclui a hora 18 inteira: com <code>*/15</code>, a última execução é às 18h45.</li>
+<li>No cron, 0 e 7 são domingo; 1-5 é de segunda a sexta.</li>
+<li>Último campo do fstab igual a 0 significa que o fsck não verifica aquele sistema de arquivos.</li>
+<li><code>/proc</code> e <code>/sys</code> são virtuais; <code>/srv</code> guarda dados de serviços; <code>/opt</code> guarda software adicional.</li>
+<li><code>gzip arquivo</code> apaga o original; <code>tar -c</code> sem <code>-z</code> não compacta.</li>
+<li><code>dpkg</code> e <code>rpm</code> instalam o arquivo que você já tem; quem baixa do repositório com as dependências é <code>apt</code> ou <code>dnf</code>.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>FHS 3.0: /etc configuração, /var/log logs, /boot kernel e initramfs, /dev dispositivos, /srv dados de serviços, /opt software adicional.</li>
+<li>Boot: firmware UEFI, GRUB 2, kernel com initramfs, systemd como PID 1.</li>
+<li>systemctl: start, stop, restart, reload e status agem agora; enable e disable agem no boot.</li>
+<li>Targets: poweroff 0, rescue 1, multi-user 2 a 4, graphical 5, reboot 6.</li>
+<li>journalctl: -u filtra a unit, -f segue ao vivo, -b mostra o boot atual.</li>
+<li>Debian: dpkg e apt; Red Hat: rpm e dnf (yum é apelido do dnf no RHEL 9).</li>
+<li>cron: minuto, hora, dia do mês, mês, dia da semana; crontab -e edita, -l lista.</li>
+<li>fstab: dispositivo, ponto, tipo, opções, dump, passo do fsck.</li>
+<li>ip addr, ip route e ss -tulpn substituem ifconfig, netstat -r e netstat.</li>
+</ul>
+</div>
