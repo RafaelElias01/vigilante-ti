@@ -1678,5 +1678,509 @@
     ],
     "correta": 4,
     "comentario": "Certa: a documentação do Kubernetes define o pod como a menor unidade implantável, um grupo de um ou mais contêineres com armazenamento e rede compartilhados. As outras: o contêiner roda sempre dentro de um pod; o nó é a máquina de trabalho onde os pods rodam; o Service expõe a aplicação dos pods num ponto de acesso estável; o Deployment gerencia um conjunto de pods."
+  },
+  {
+    "id": "O121",
+    "capitulo": "13-sistemas-operacionais-de-rede-e-windows-server",
+    "enunciado": "Em relação a sistemas operacionais de rede e distribuídos, é correto afirmar:",
+    "alternativas": [
+      "SO de rede só existe em computadores sem placa de rede.",
+      "SO distribuído e SO de rede são sinônimos.",
+      "O SO distribuído é fracamente acoplado e o SO de rede é fortemente acoplado.",
+      "No SO de rede, todas as máquinas compartilham um único núcleo, e o usuário não sabe onde está cada recurso.",
+      "No SO de rede, cada computador executa seu próprio sistema operacional e os recursos são compartilhados entre eles; o SO distribuído busca dar uma visão única e transparente dos recursos."
+    ],
+    "correta": 4,
+    "comentario": "Certa: SO de rede tem máquinas independentes que compartilham serviços; o distribuído busca transparência. O SO de rede não usa núcleo único e o usuário sabe onde está o recurso. O acoplamento é o contrário: rede é fraco, distribuído é forte. Não são sinônimos."
+  },
+  {
+    "id": "O122",
+    "capitulo": "13-sistemas-operacionais-de-rede-e-windows-server",
+    "enunciado": "Sobre a opção de instalação Server Core do Windows Server, é correto afirmar:",
+    "alternativas": [
+      "Ela impede qualquer administração remota.",
+      "Ela não permite instalar a função DNS.",
+      "Ela inclui a área de trabalho completa com o Explorer.",
+      "Ela é uma instalação mínima, sem área de trabalho, com menor superfície de ataque, gerenciada por linha de comando, PowerShell, sconfig ou ferramentas remotas.",
+      "Ela só existe na edição Essentials."
+    ],
+    "correta": 3,
+    "comentario": "Certa: Server Core é mínimo, sem desktop e com menor superfície de ataque. Não tem área de trabalho, existe nas edições Standard e Datacenter, suporta DNS e foi feito justamente para ser administrado remotamente."
+  },
+  {
+    "id": "O123",
+    "capitulo": "13-sistemas-operacionais-de-rede-e-windows-server",
+    "enunciado": "No Windows Server, o comando PowerShell usado para instalar uma função como o DHCP é:",
+    "alternativas": [
+      "Get-Process.",
+      "Set-ExecutionPolicy.",
+      "Test-NetConnection.",
+      "Install-WindowsFeature.",
+      "New-Item."
+    ],
+    "correta": 3,
+    "comentario": "Certa: Install-WindowsFeature instala funções e recursos. Get-Process lista processos. Set-ExecutionPolicy define a política de scripts. New-Item cria arquivos e pastas. Test-NetConnection testa conectividade."
+  },
+  {
+    "id": "O124",
+    "capitulo": "13-sistemas-operacionais-de-rede-e-windows-server",
+    "enunciado": "A função do Windows Server que transforma o servidor em controlador de domínio, armazenando contas de usuários e grupos e aplicando GPOs, é:",
+    "alternativas": [
+      "Serviços de Impressão e Documentos.",
+      "AD DS (Serviços de Domínio do Active Directory).",
+      "Hyper-V.",
+      "IIS.",
+      "WSUS."
+    ],
+    "correta": 1,
+    "comentario": "Certa: AD DS. Hyper-V é o hipervisor. IIS é o servidor web. WSUS distribui atualizações. Serviços de Impressão cuidam das impressoras."
+  },
+  {
+    "id": "O125",
+    "capitulo": "13-sistemas-operacionais-de-rede-e-windows-server",
+    "enunciado": "Quanto ao licenciamento de virtualização no Windows Server, a edição que dá direito a máquinas virtuais ilimitadas no host licenciado é a:",
+    "alternativas": [
+      "Datacenter.",
+      "Server Core.",
+      "Pro.",
+      "Home.",
+      "Standard."
+    ],
+    "correta": 0,
+    "comentario": "Certa: Datacenter, para ambientes muito virtualizados. A Standard dá direito a 2 VMs por licença. Home e Pro são edições do Windows cliente. Server Core é opção de instalação, não edição."
+  },
+  {
+    "id": "O126",
+    "capitulo": "13-sistemas-operacionais-de-rede-e-windows-server",
+    "enunciado": "Para administrar um servidor Windows Server instalado em modo Server Core a partir de uma estação Windows 11, usando consoles gráficos, o administrador pode usar:",
+    "alternativas": [
+      "O Gerenciador de Dispositivos local da estação, sem conexão ao servidor.",
+      "O Paint.",
+      "RSAT ou Windows Admin Center.",
+      "O Prompt de Comando do próprio servidor, apenas localmente.",
+      "Apenas o Bloco de Notas."
+    ],
+    "correta": 2,
+    "comentario": "Certa: RSAT e Windows Admin Center administram remotamente. Bloco de Notas e Paint não administram servidores. O Gerenciador de Dispositivos local não atua no servidor. A administração local por prompt existe, mas não é a forma gráfica pedida."
+  },
+  {
+    "id": "O127",
+    "capitulo": "13-sistemas-operacionais-de-rede-e-windows-server",
+    "enunciado": "O protocolo de Área de Trabalho Remota usado para acessar graficamente um Windows Server utiliza, por padrão, a porta:",
+    "alternativas": [
+      "TCP 22.",
+      "UDP 53.",
+      "TCP 445.",
+      "TCP 3389.",
+      "TCP 80."
+    ],
+    "correta": 3,
+    "comentario": "Certa: RDP usa TCP 3389. 22 é SSH. 80 é HTTP. UDP 53 é DNS. 445 é SMB."
+  },
+  {
+    "id": "O128",
+    "capitulo": "13-sistemas-operacionais-de-rede-e-windows-server",
+    "enunciado": "Em uma rede Windows organizada como grupo de trabalho, diferentemente de um domínio:",
+    "alternativas": [
+      "É obrigatório ter o AD DS instalado.",
+      "As contas de usuário ficam centralizadas no controlador de domínio.",
+      "Os computadores não podem compartilhar pastas.",
+      "As GPOs são aplicadas a todas as máquinas pelo servidor.",
+      "Cada computador mantém suas próprias contas locais, sem autenticação centralizada."
+    ],
+    "correta": 4,
+    "comentario": "Certa: no grupo de trabalho cada máquina tem as suas contas. Contas centralizadas, GPO e AD DS são do domínio. Grupo de trabalho também compartilha pastas."
+  },
+  {
+    "id": "O129",
+    "capitulo": "13-sistemas-operacionais-de-rede-e-windows-server",
+    "enunciado": "No Windows Server, um complemento como o BitLocker ou o Backup do Windows Server, que não é o papel principal do servidor, é classificado como:",
+    "alternativas": [
+      "Escopo.",
+      "Recurso (feature).",
+      "Função (role).",
+      "Floresta.",
+      "Zona."
+    ],
+    "correta": 1,
+    "comentario": "Certa: recurso (feature). Função é o papel principal, como DNS ou AD DS. Zona é do DNS. Floresta é a estrutura maior do Active Directory. Escopo é do DHCP."
+  },
+  {
+    "id": "O130",
+    "capitulo": "14-discos-no-windows-e-diagnostico",
+    "enunciado": "Em um disco básico com esquema de partição MBR, é possível criar no máximo:",
+    "alternativas": [
+      "128 partições primárias.",
+      "Quatro partições primárias, ou três primárias e uma estendida.",
+      "Uma única partição.",
+      "Duas partições primárias e duas estendidas.",
+      "Ilimitadas partições primárias."
+    ],
+    "correta": 1,
+    "comentario": "Certa: quatro primárias, ou três primárias e uma estendida com unidades lógicas. 128 é o limite do GPT no Windows. Duas estendidas não são permitidas. Uma só ou ilimitadas não correspondem ao MBR."
+  },
+  {
+    "id": "O131",
+    "capitulo": "14-discos-no-windows-e-diagnostico",
+    "enunciado": "No Windows, o volume dinâmico que grava os dados em faixas em vários discos, aumentando o desempenho, mas sem tolerância a falhas, é o volume:",
+    "alternativas": [
+      "Distribuído (striped).",
+      "Espelhado.",
+      "Simples.",
+      "Estendido com paridade.",
+      "RAID-5."
+    ],
+    "correta": 0,
+    "comentario": "Certa: distribuído, equivalente ao RAID 0. Espelhado e RAID-5 têm tolerância a falhas. Simples usa um disco só. Estendido junta discos em sequência e não tem paridade."
+  },
+  {
+    "id": "O132",
+    "capitulo": "14-discos-no-windows-e-diagnostico",
+    "enunciado": "Um técnico suspeita que arquivos protegidos do sistema Windows foram corrompidos. O comando indicado para verificar e reparar esses arquivos é:",
+    "alternativas": [
+      "sfc /scannow.",
+      "ipconfig /flushdns.",
+      "tracert.",
+      "diskpart clean.",
+      "netstat -ano."
+    ],
+    "correta": 0,
+    "comentario": "Certa: sfc /scannow verifica e repara arquivos protegidos. ipconfig /flushdns limpa o cache DNS. netstat -ano lista conexões. diskpart clean apaga a tabela de partições. tracert mostra a rota."
+  },
+  {
+    "id": "O133",
+    "capitulo": "14-discos-no-windows-e-diagnostico",
+    "enunciado": "Segundo a Microsoft, para dados que precisam de tolerância a falhas de disco, em vez dos discos dinâmicos, hoje é recomendado usar:",
+    "alternativas": [
+      "O comando defrag.",
+      "Volumes FAT32.",
+      "Discos MBR com partição estendida.",
+      "Espaços de Armazenamento (Storage Spaces).",
+      "Partição de recuperação."
+    ],
+    "correta": 3,
+    "comentario": "Certa: Espaços de Armazenamento. Partição estendida e FAT32 não dão tolerância a falhas. Partição de recuperação guarda ferramentas de reparo. defrag otimiza o disco."
+  },
+  {
+    "id": "O134",
+    "capitulo": "14-discos-no-windows-e-diagnostico",
+    "enunciado": "No Windows, o log do Visualizador de Eventos que registra logons, falhas de logon e eventos de auditoria é o log:",
+    "alternativas": [
+      "Aplicativo.",
+      "Sistema.",
+      "Eventos encaminhados.",
+      "Segurança.",
+      "Instalação."
+    ],
+    "correta": 3,
+    "comentario": "Certa: Segurança. Aplicativo registra eventos de programas. Sistema registra drivers e serviços do Windows. Instalação registra instalações de atualizações. Eventos encaminhados recebe eventos de outras máquinas."
+  },
+  {
+    "id": "O135",
+    "capitulo": "14-discos-no-windows-e-diagnostico",
+    "enunciado": "O comando do Windows que mostra as conexões de rede ativas, as portas em escuta e o número do processo (PID) responsável por cada uma é:",
+    "alternativas": [
+      "ipconfig /all.",
+      "nslookup.",
+      "ping -t.",
+      "netstat -ano.",
+      "chkdsk /r."
+    ],
+    "correta": 3,
+    "comentario": "Certa: netstat -ano. ipconfig /all mostra a configuração das interfaces. ping -t testa alcance sem parar. nslookup consulta DNS. chkdsk /r verifica o disco."
+  },
+  {
+    "id": "O136",
+    "capitulo": "14-discos-no-windows-e-diagnostico",
+    "enunciado": "No Linux, para descobrir qual sistema de arquivos está sem espaço livre, o comando mais direto é:",
+    "alternativas": [
+      "df -h.",
+      "free -h.",
+      "ss -tulpn.",
+      "top.",
+      "dmesg."
+    ],
+    "correta": 0,
+    "comentario": "Certa: df -h mostra o espaço por sistema de arquivos. free -h mostra memória. top mostra processos. ss -tulpn mostra portas. dmesg mostra mensagens do núcleo."
+  },
+  {
+    "id": "O137",
+    "capitulo": "14-discos-no-windows-e-diagnostico",
+    "enunciado": "Um disco de 4 TB precisa ser usado inteiro como uma única partição em um servidor com UEFI. O estilo de partição adequado é:",
+    "alternativas": [
+      "FAT32, porque é o mais compatível.",
+      "GPT, porque o MBR fica limitado a cerca de 2 TB.",
+      "MBR, porque permite partição estendida.",
+      "Disco dinâmico estendido, obrigatoriamente.",
+      "Nenhum, pois discos acima de 2 TB não funcionam no Windows."
+    ],
+    "correta": 1,
+    "comentario": "Certa: GPT supera o limite de cerca de 2 TB do MBR. Partição estendida não resolve o limite. FAT32 é sistema de arquivos, não estilo de partição. Disco dinâmico não é obrigatório. Discos grandes funcionam com GPT."
+  },
+  {
+    "id": "O138",
+    "capitulo": "14-discos-no-windows-e-diagnostico",
+    "enunciado": "No diskpart, o comando que apaga a tabela de partições do disco selecionado, exigindo cuidado para não escolher o disco errado, é:",
+    "alternativas": [
+      "assign.",
+      "select volume.",
+      "list disk.",
+      "format fs=ntfs quick.",
+      "clean."
+    ],
+    "correta": 4,
+    "comentario": "Certa: clean apaga a tabela de partições. list disk só lista os discos. assign atribui letra. format formata uma partição já criada. select volume escolhe um volume."
+  },
+  {
+    "id": "O139",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Em um shell script bash, a variável especial que contém a quantidade de parâmetros passados ao script é:",
+    "alternativas": [
+      "$$.",
+      "$@.",
+      "$?.",
+      "$#.",
+      "$0."
+    ],
+    "correta": 3,
+    "comentario": "Certa: $# é a quantidade. $0 é o nome do script. $? é o código de saída do último comando. $$ é o PID do shell. $@ são todos os parâmetros."
+  },
+  {
+    "id": "O140",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Após executar um comando em um script, o administrador quer saber se ele terminou com sucesso. Deve consultar:",
+    "alternativas": [
+      "$$, que vale 0 em caso de falha.",
+      "$#, que vale 1 em caso de sucesso.",
+      "$?, que vale 0 em caso de sucesso.",
+      "$0, que guarda a mensagem de erro.",
+      "$1, que guarda o resultado."
+    ],
+    "correta": 2,
+    "comentario": "Certa: $? guarda o código de saída, e 0 indica sucesso. $# conta parâmetros. $0 é o nome do script. $$ é o PID. $1 é o primeiro parâmetro."
+  },
+  {
+    "id": "O141",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "O teste [ -d /backup ] em um script bash é verdadeiro quando:",
+    "alternativas": [
+      "/backup é um arquivo comum.",
+      "/backup está vazio.",
+      "/backup tem permissão de execução.",
+      "/backup existe e é um diretório.",
+      "/backup é um link simbólico quebrado."
+    ],
+    "correta": 3,
+    "comentario": "Certa: -d testa se existe e é diretório. Arquivo comum é -f. Texto vazio é -z, que vale para strings. Execução é -x. Link quebrado não satisfaz -d."
+  },
+  {
+    "id": "O142",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Para comparar se dois números inteiros são iguais dentro de colchetes em bash, usa-se o operador:",
+    "alternativas": [
+      "-ne.",
+      "==, sempre.",
+      "-eq.",
+      "-z.",
+      "=~."
+    ],
+    "correta": 2,
+    "comentario": "Certa: -eq compara números iguais. = e == comparam textos. -ne é diferente. =~ é expressão regular no [[ ]]. -z testa texto vazio."
+  },
+  {
+    "id": "O143",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Em bash, a estrutura condicional case é encerrada pela palavra:",
+    "alternativas": [
+      "esac.",
+      "fi.",
+      "done.",
+      "endcase.",
+      "end."
+    ],
+    "correta": 0,
+    "comentario": "Certa: case fecha com esac. if fecha com fi. Laços fecham com done. end e endcase não existem no bash."
+  },
+  {
+    "id": "O144",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "A primeira linha #!/bin/bash de um script serve para:",
+    "alternativas": [
+      "Agendar o script no cron.",
+      "Indicar o interpretador que executará o arquivo.",
+      "Comentar o nome do autor.",
+      "Dar permissão de execução automaticamente.",
+      "Definir a variável PATH."
+    ],
+    "correta": 1,
+    "comentario": "Certa: o shebang indica o interpretador. Comentário comum também começa com #, mas o #! na primeira linha tem essa função especial. Permissão vem do chmod +x. PATH e cron não são definidos por essa linha."
+  },
+  {
+    "id": "O145",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Ao tentar rodar ./limpa.sh, recém-criado, o usuário recebe \"permissão negada\". A correção adequada é:",
+    "alternativas": [
+      "mv limpa.sh /tmp.",
+      "rm limpa.sh.",
+      "chmod +x limpa.sh.",
+      "cat limpa.sh.",
+      "chown root limpa.sh."
+    ],
+    "correta": 2,
+    "comentario": "Certa: chmod +x dá a permissão de execução. rm apaga o arquivo. chown muda o dono, mas não dá execução. mv só move. cat só mostra o conteúdo."
+  },
+  {
+    "id": "O146",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Considere o trecho: nome=Ana; echo 'Olá $nome'. A saída será:",
+    "alternativas": [
+      "Erro de sintaxe",
+      "Olá $nome",
+      "Olá",
+      "Olá Ana",
+      "Ana"
+    ],
+    "correta": 1,
+    "comentario": "Certa: aspas simples não expandem variáveis, então sai o texto literal \"Olá $nome\". Com aspas duplas sairia \"Olá Ana\". Não há erro de sintaxe e a palavra Olá aparece na saída."
+  },
+  {
+    "id": "O147",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "O laço que percorre uma lista de itens, como todos os arquivos .log de uma pasta, executando comandos para cada um, é:",
+    "alternativas": [
+      "for item in lista; do ... done.",
+      "exit 0.",
+      "case ... esac.",
+      "read item.",
+      "if ...; then ... fi."
+    ],
+    "correta": 0,
+    "comentario": "Certa: for percorre a lista. if decide uma vez. case escolhe por padrão. exit encerra o script. read lê do teclado."
+  },
+  {
+    "id": "O148",
+    "capitulo": "16-android",
+    "enunciado": "A base da plataforma Android, responsável por drivers, gerência de memória e processos, é:",
+    "alternativas": [
+      "O núcleo do Windows NT.",
+      "O núcleo XNU do macOS.",
+      "A máquina virtual Java da Oracle.",
+      "O framework .NET.",
+      "O núcleo Linux."
+    ],
+    "correta": 4,
+    "comentario": "Certa: o Android é construído sobre o núcleo Linux. Windows NT, XNU, JVM da Oracle e .NET não são a base do Android; o Android usa o ART para executar os apps."
+  },
+  {
+    "id": "O149",
+    "capitulo": "16-android",
+    "enunciado": "O componente de um aplicativo Android que representa uma tela com interface para o usuário é:",
+    "alternativas": [
+      "Intent filter.",
+      "Content provider.",
+      "Activity.",
+      "Broadcast receiver.",
+      "Service."
+    ],
+    "correta": 2,
+    "comentario": "Certa: Activity é uma tela. Service roda em segundo plano sem interface. Broadcast receiver responde a avisos do sistema. Content provider compartilha dados. Intent filter declara que intents um componente aceita."
+  },
+  {
+    "id": "O150",
+    "capitulo": "16-android",
+    "enunciado": "No Android, as intents podem ativar diretamente os componentes:",
+    "alternativas": [
+      "Activities e content providers apenas.",
+      "Activities, services e broadcast receivers.",
+      "Somente content providers.",
+      "Somente o núcleo Linux.",
+      "Nenhum componente; servem só para banco de dados."
+    ],
+    "correta": 1,
+    "comentario": "Certa: intents ativam activities, services e broadcast receivers. O content provider é acessado por um ContentResolver. Intents são mensagens entre componentes, não banco de dados, e não ativam o núcleo."
+  },
+  {
+    "id": "O151",
+    "capitulo": "16-android",
+    "enunciado": "O arquivo em que um aplicativo Android declara seus componentes e as permissões que solicita é o:",
+    "alternativas": [
+      "strings.xml.",
+      "index.html.",
+      "build.gradle apenas.",
+      "classes.dex.",
+      "AndroidManifest.xml."
+    ],
+    "correta": 4,
+    "comentario": "Certa: AndroidManifest.xml. build.gradle configura a compilação. strings.xml guarda textos. index.html é página web. classes.dex é o bytecode compilado."
+  },
+  {
+    "id": "O152",
+    "capitulo": "16-android",
+    "enunciado": "No modelo de segurança do Android, cada aplicativo:",
+    "alternativas": [
+      "Recebe um ID de usuário Linux próprio e roda isolado no seu processo, com o mínimo de privilégios.",
+      "Dispensa assinatura digital.",
+      "Roda como superusuário (root) por padrão.",
+      "Pode ler os dados de qualquer outro app sem permissão.",
+      "Compartilha a mesma área de memória com todos os outros apps."
+    ],
+    "correta": 0,
+    "comentario": "Certa: cada app é um usuário Linux diferente, isolado em sandbox, com menor privilégio. Não roda como root, não compartilha memória nem lê dados alheios sem permissão, e precisa ser assinado."
+  },
+  {
+    "id": "O153",
+    "capitulo": "16-android",
+    "enunciado": "O ambiente de execução que roda os aplicativos Android atuais, executando bytecode no formato DEX, é o:",
+    "alternativas": [
+      "Node.js.",
+      "ART (Android Runtime).",
+      "Hyper-V.",
+      "JRE da Oracle.",
+      "CLR do .NET."
+    ],
+    "correta": 1,
+    "comentario": "Certa: o ART, que substituiu a Dalvik. JRE é o ambiente Java do desktop. CLR é do .NET. Node.js executa JavaScript no servidor. Hyper-V é hipervisor."
+  },
+  {
+    "id": "O154",
+    "capitulo": "16-android",
+    "enunciado": "Um aplicativo Android precisa acessar a câmera. A partir do Android 6.0, essa permissão perigosa:",
+    "alternativas": [
+      "Exige que o aparelho esteja com root.",
+      "Dispensa declaração no manifesto.",
+      "É concedida automaticamente e nunca aparece para o usuário.",
+      "Só pode ser concedida pelo fabricante do aparelho.",
+      "É declarada no manifesto e pedida ao usuário em tempo de execução, quando o app vai usá-la."
+    ],
+    "correta": 4,
+    "comentario": "Certa: permissão perigosa vai no manifesto e é pedida ao usuário na hora do uso. Não é automática, não depende do fabricante, precisa ser declarada e não exige root."
+  },
+  {
+    "id": "O155",
+    "capitulo": "16-android",
+    "enunciado": "Na arquitetura do Android, a camada que fornece interfaces padrão para expor recursos do hardware, como câmera e Bluetooth, ao framework de APIs é a:",
+    "alternativas": [
+      "Play Store.",
+      "Camada de apresentação do modelo OSI.",
+      "HAL (camada de abstração de hardware).",
+      "Camada de aplicativos do sistema.",
+      "Tabela de partições GPT."
+    ],
+    "correta": 2,
+    "comentario": "Certa: a HAL. Aplicativos do sistema ficam no topo da pilha. Play Store é a loja. Camada de apresentação é do modelo OSI. GPT é esquema de partição de disco."
+  },
+  {
+    "id": "O156",
+    "capitulo": "16-android",
+    "enunciado": "O componente Android indicado para tocar música em segundo plano, mesmo quando o usuário troca de aplicativo, é o:",
+    "alternativas": [
+      "AndroidManifest.",
+      "Service.",
+      "Broadcast receiver.",
+      "Content provider.",
+      "Activity."
+    ],
+    "correta": 1,
+    "comentario": "Certa: Service mantém o trabalho em segundo plano. Activity é tela. Content provider compartilha dados. AndroidManifest é arquivo de declaração. Broadcast receiver só reage a avisos."
   }
 ]

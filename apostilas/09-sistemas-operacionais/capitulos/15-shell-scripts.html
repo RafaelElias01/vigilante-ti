@@ -1,0 +1,153 @@
+<h2>Shell scripts no Linux</h2>
+
+<p>O capítulo 9 ensinou os comandos e o capítulo 10, o agendamento com cron. Aqui você junta os dois: um <strong>shell script</strong> é um arquivo de texto com comandos que o shell executa em sequência, com variáveis, testes e laços. É assim que se automatizam backups, limpezas e verificações.</p>
+
+<h3>Anatomia de um script</h3>
+<svg viewBox="0 0 620 116" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Do arquivo à execução de um script. Escrever o arquivo começando com a linha shebang, cerquilha exclamação bin bash. Dar permissão de execução com chmod mais x. Executar com ponto barra nome do script, ou com bash script. Conferir o código de saída com a variável interrogação: zero é sucesso.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Script: escrever, permitir, executar, conferir</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="138" height="80" rx="8" fill="#0b4f8f"/>
+<text x="69" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Escrever</text>
+<text x="69" y="76" font-size="12" fill="#ffffff" text-anchor="middle">1ª linha:</text>
+<text x="69" y="92" font-size="12" fill="#ffffff" text-anchor="middle">#!/bin/bash</text>
+<line x1="140" y1="72" x2="156" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="160" y="32" width="138" height="80" rx="8" fill="#2e7d32"/>
+<text x="230" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Permitir</text>
+<text x="230" y="76" font-size="12" fill="#ffffff" text-anchor="middle">chmod +x backup.sh</text>
+<line x1="301" y1="72" x2="317" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="138" height="80" rx="8" fill="#b5562b"/>
+<text x="390" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Executar</text>
+<text x="390" y="76" font-size="12" fill="#ffffff" text-anchor="middle">./backup.sh pasta</text>
+<line x1="462" y1="72" x2="478" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="482" y="32" width="138" height="80" rx="8" fill="#6a3d9a"/>
+<text x="551" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Conferir</text>
+<text x="551" y="76" font-size="12" fill="#ffffff" text-anchor="middle">echo $? (0 =</text>
+<text x="551" y="92" font-size="12" fill="#ffffff" text-anchor="middle">sucesso)</text>
+</svg>
+<pre><code>#!/bin/bash
+# backup.sh: compacta uma pasta e guarda com a data
+origem="$1"
+destino="/backup"
+
+if [ $# -ne 1 ]; then
+  echo "Uso: $0 pasta"
+  exit 1
+fi
+
+if [ ! -d "$origem" ]; then
+  echo "Pasta $origem não existe"
+  exit 2
+fi
+
+arquivo="$destino/$(basename "$origem")-$(date +%F).tar.gz"
+tar -czf "$arquivo" "$origem"</code></pre>
+<ul>
+<li>A primeira linha, <strong>#!/bin/bash</strong> (shebang), diz qual interpretador executa o arquivo. Linhas com # são comentários.</li>
+<li>Sem chmod +x, o ./backup.sh dá "permissão negada"; dá para rodar mesmo assim com bash backup.sh.</li>
+<li><strong>Variável</strong>: nome=valor, sem espaço ao redor do =. Para usar, $nome. Aspas duplas expandem variáveis; aspas simples não.</li>
+<li><strong>Substituição de comando</strong>: $(comando) coloca a saída do comando no texto, como em $(date +%F).</li>
+<li><strong>exit</strong> encerra o script com um código: 0 para sucesso, outro número para erro.</li>
+</ul>
+
+<h3>Parâmetros especiais</h3>
+<table>
+<thead><tr><th>Variável</th><th>Significado</th><th>Exemplo com ./t.sh a b c</th></tr></thead>
+<tbody>
+<tr><td>$0</td><td>Nome do script</td><td>./t.sh</td></tr>
+<tr><td>$1, $2...</td><td>Parâmetros posicionais</td><td>$1 = a, $2 = b</td></tr>
+<tr><td>$#</td><td>Quantidade de parâmetros</td><td>3</td></tr>
+<tr><td>$@ e $*</td><td>Todos os parâmetros</td><td>a b c</td></tr>
+<tr><td>$?</td><td>Código de saída do último comando</td><td>0 se deu certo</td></tr>
+<tr><td>$$</td><td>PID do próprio shell</td><td>um número, como 4123</td></tr>
+</tbody>
+</table>
+
+<h3>Testes: o comando test e os colchetes</h3>
+<table>
+<thead><tr><th>Teste</th><th>Verdadeiro quando</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>-f arquivo</td><td>Existe e é arquivo comum</td><td>[ -f /etc/passwd ]</td></tr>
+<tr><td>-d pasta</td><td>Existe e é diretório</td><td>[ -d /backup ]</td></tr>
+<tr><td>-e caminho</td><td>Existe</td><td>[ -e "$arq" ]</td></tr>
+<tr><td>-r, -w, -x</td><td>Pode ler, escrever, executar</td><td>[ -x script.sh ]</td></tr>
+<tr><td>-z texto / -n texto</td><td>Texto vazio / não vazio</td><td>[ -z "$1" ]</td></tr>
+<tr><td>-eq -ne -lt -le -gt -ge</td><td>Comparação de números</td><td>[ $# -ge 1 ]</td></tr>
+<tr><td>= e !=</td><td>Comparação de textos</td><td>[ "$resp" = "s" ]</td></tr>
+</tbody>
+</table>
+<ul>
+<li>O [ ] é o comando test: precisa de espaço depois do [ e antes do ]. O ! nega o teste.</li>
+<li>Pegadinha: em shell, -eq compara números e = compara textos (o contrário do que se espera vindo de outras linguagens). Os sinais &lt; e &gt; dentro de [ ] são redirecionamento, não comparação.</li>
+<li>&amp;&amp; executa o segundo comando só se o primeiro der certo; || executa só se o primeiro falhar: mkdir /backup || exit 1.</li>
+</ul>
+
+<h3>Estruturas de controle</h3>
+<svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Estruturas de controle do bash. if com then, elif, else e fecha com fi. case com padrões, cada um terminado por dois pontos e vírgulas, e fecha com esac. for percorre uma lista, com do e done. while repete enquanto o teste for verdadeiro. until repete até o teste ficar verdadeiro.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Decidir e repetir no bash</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="32" width="90" height="33" rx="8" fill="#0b4f8f"/>
+<text x="45" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">if</text>
+<text x="102" y="52" font-size="12" fill="#17202a" text-anchor="start">if [ teste ]; then ... elif ... else ... fi</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="73" width="90" height="33" rx="8" fill="#2e7d32"/>
+<text x="45" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">case</text>
+<text x="102" y="94" font-size="12" fill="#17202a" text-anchor="start">case $x in a) ... ;; *) ... ;; esac</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="114" width="90" height="33" rx="8" fill="#b5562b"/>
+<text x="45" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">for</text>
+<text x="102" y="134" font-size="12" fill="#17202a" text-anchor="start">for f in *.log; do ... done</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="155" width="90" height="33" rx="8" fill="#6a3d9a"/>
+<text x="45" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">while</text>
+<text x="102" y="176" font-size="12" fill="#17202a" text-anchor="start">while [ $i -le 3 ]; do ... done</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="196" width="90" height="33" rx="8" fill="#b3261e"/>
+<text x="45" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">until</text>
+<text x="102" y="216" font-size="12" fill="#17202a" text-anchor="start">until [ teste ]; do ... done</text>
+</svg>
+<pre><code>for arq in /var/log/app/*.log; do
+  gzip "$arq"
+done
+
+i=1
+while [ $i -le 3 ]; do
+  echo "tentativa $i"
+  i=$((i+1))
+done
+
+case "$1" in
+  start) echo "iniciando" ;;
+  stop|parar) echo "parando" ;;
+  *) echo "uso: $0 start|stop" ;;
+esac
+
+limpar() {
+  find /tmp/app -mtime +7 -delete
+}
+limpar</code></pre>
+<ul>
+<li>Cada estrutura fecha com a palavra ao contrário: <strong>if/fi</strong>, <strong>case/esac</strong>; os laços fecham com <strong>done</strong>.</li>
+<li>Aritmética: $((i+1)). <strong>read nome</strong> lê uma resposta do teclado. <strong>Funções</strong>: nome() { comandos; }, chamadas pelo nome.</li>
+<li>Para agendar: uma linha no crontab, como 0 2 * * * /usr/local/bin/backup.sh /dados (todo dia às 2h).</li>
+<li>No Windows, o equivalente são os arquivos <strong>.bat</strong> (cmd) e, hoje, os scripts <strong>.ps1</strong> do PowerShell.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Shebang: #!/bin/bash na primeira linha; chmod +x para executar.</li>
+<li>$# quantidade, $@ todos, $0 nome, $? código de saída, $$ PID.</li>
+<li>-eq compara números; = compara textos; espaço obrigatório dentro de [ ].</li>
+<li>if fecha com fi; case com esac; for e while com done.</li>
+<li>Variável sem espaço no =; aspas simples não expandem variáveis.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Script é uma lista de comandos com variáveis, testes e laços.</li>
+<li>Parâmetros chegam em $1, $2..., e o código de saída sai em $?.</li>
+<li>Com cron, o script vira rotina automática.</li>
+</ul>
+</div>
