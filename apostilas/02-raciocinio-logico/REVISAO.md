@@ -132,4 +132,4 @@ cap. 10 é uma dica de conferência errada, não uma fórmula errada).
 
 - Esquemas coloridos nos capítulos 02, 03, 05, 08 e 11, que eram só texto; agora todo capítulo tem esquema.
   Eles só resumem regras e exemplos que já estavam no texto (nenhuma conta nova). Falta revisão independente.
-- 16/12/2026: code review dos esquemas. Corrigidos: passo 4 do cap. 11, seta entre as duas saídas do cap. 05, erros marcados como erro (caps. 03 e 05). Pendente (texto antigo do cap. 05): o método de validade não diz que é preciso testar todos os casos de conclusão F.
+- 16/12/2026: code review dos esquemas. Corrigidos: passo 4 do cap. 11, seta entre as duas saídas do cap. 05, erros marcados como erro (caps. 03 e 05). O passo 3 do método de validade (texto antigo do cap. 05) passou a exigir o teste de todos os casos de conclusão F (aprovado pelo dono em 16/12/2026).
