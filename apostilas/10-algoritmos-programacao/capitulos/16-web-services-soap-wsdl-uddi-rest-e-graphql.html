@@ -1,0 +1,181 @@
+<h2>Web services: SOAP, WSDL, UDDI, REST e GraphQL</h2>
+
+<p>Um <strong>web service</strong> é um sistema que oferece funções a outros sistemas pela rede, usando padrões da web (HTTP, XML, JSON). Assim um programa em Java conversa com outro em PHP sem saber como o outro foi feito. O edital cobra duas famílias: a dos padrões XML (SOAP, WSDL, UDDI) e a das APIs leves (REST e GraphQL).</p>
+
+<h3>A família SOAP</h3>
+<svg viewBox="0 0 620 116" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Triângulo dos web services SOAP. O provedor descreve o serviço em WSDL. Publica no registro UDDI. O consumidor procura no UDDI e lê o WSDL. Depois invoca o serviço trocando mensagens SOAP.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">SOAP, WSDL e UDDI juntos</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="138" height="80" rx="8" fill="#0b4f8f"/>
+<text x="69" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Descrever</text>
+<text x="69" y="76" font-size="12" fill="#ffffff" text-anchor="middle">provedor escreve o</text>
+<text x="69" y="92" font-size="12" fill="#ffffff" text-anchor="middle">WSDL</text>
+<line x1="140" y1="72" x2="156" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="160" y="32" width="138" height="80" rx="8" fill="#2e7d32"/>
+<text x="230" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Publicar</text>
+<text x="230" y="76" font-size="12" fill="#ffffff" text-anchor="middle">registra no UDDI</text>
+<line x1="301" y1="72" x2="317" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="138" height="80" rx="8" fill="#b5562b"/>
+<text x="390" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Descobrir</text>
+<text x="390" y="76" font-size="12" fill="#ffffff" text-anchor="middle">consumidor acha no</text>
+<text x="390" y="92" font-size="12" fill="#ffffff" text-anchor="middle">UDDI</text>
+<line x1="462" y1="72" x2="478" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="482" y="32" width="138" height="80" rx="8" fill="#6a3d9a"/>
+<text x="551" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Invocar</text>
+<text x="551" y="76" font-size="12" fill="#ffffff" text-anchor="middle">chama com mensagem</text>
+<text x="551" y="92" font-size="12" fill="#ffffff" text-anchor="middle">SOAP</text>
+</svg>
+<ul>
+<li>O <strong>provedor</strong> descreve o serviço em <strong>WSDL</strong> e o publica no registro <strong>UDDI</strong>; o <strong>consumidor</strong> procura no registro, lê o WSDL e chama o serviço com mensagens <strong>SOAP</strong>.</li>
+<li>É o triângulo clássico da arquitetura orientada a serviços (SOA): publicar, descobrir e invocar.</li>
+</ul>
+
+<h3>SOAP</h3>
+<p>SOAP 1.2 "is a lightweight protocol intended for exchanging structured information in a decentralized, distributed environment". A mensagem é sempre XML.</p>
+<pre><code>&lt;?xml version="1.0"?&gt;
+&lt;env:Envelope xmlns:env="http://www.w3.org/2003/05/soap-envelope"&gt;
+  &lt;env:Header&gt;
+    &lt;!-- opcional: segurança, transação... --&gt;
+  &lt;/env:Header&gt;
+  &lt;env:Body&gt;
+    &lt;m:ConsultarProcesso xmlns:m="http://exemplo.gov.br/processos"&gt;
+      &lt;m:numero&gt;2021001234&lt;/m:numero&gt;
+    &lt;/m:ConsultarProcesso&gt;
+  &lt;/env:Body&gt;
+&lt;/env:Envelope&gt;</code></pre>
+<ul>
+<li><strong>Envelope</strong>: elemento raiz, obrigatório. Dentro dele, um <strong>Header</strong> opcional (segurança, transação, roteamento) e um <strong>Body</strong> obrigatório, com a chamada ou a resposta.</li>
+<li>Erros vêm num elemento <strong>Fault</strong> dentro do Body, com <strong>Code</strong> e <strong>Reason</strong> obrigatórios (Node, Role e Detail são opcionais).</li>
+<li>Independe do transporte: o mais comum é HTTP POST, mas pode ir por SMTP ou fila de mensagens. Normas de apoio: WS-Security, WS-Addressing e WS-ReliableMessaging.</li>
+</ul>
+
+<h3>WSDL</h3>
+<ul>
+<li>WSDL 2.0 "is an XML language for describing Web services": diz o que o serviço faz, como chamar e onde ele está. É o "contrato".</li>
+<li>Partes do WSDL 2.0: <strong>types</strong> (tipos, em XML Schema), <strong>interface</strong> (as operações), <strong>binding</strong> (formato da mensagem e protocolo) e <strong>service</strong> com seus <strong>endpoints</strong> (endereços).</li>
+<li>No WSDL 1.1, que ainda cai em prova, os nomes eram outros: message, portType (equivale à interface), binding e service com port (equivale ao endpoint).</li>
+<li>Ferramentas geram o código cliente a partir do WSDL (stubs).</li>
+</ul>
+
+<h3>UDDI</h3>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Páginas do registro UDDI. Brancas: nome da empresa, contato e descrição. Amarelas: categorias por taxonomias como NAICS, ISO 3166 e UNSPSC. Verdes: dados técnicos, com referências às especificações do serviço.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">UDDI: as três páginas</text>
+<rect x="0" y="32" width="200" height="110" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#455a64"/>
+<text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Brancas</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">nome,</text>
+<text x="100" y="106" font-size="12" fill="#17202a" text-anchor="middle">contato e</text>
+<text x="100" y="128" font-size="12" fill="#17202a" text-anchor="middle">descrição</text>
+<rect x="210" y="32" width="200" height="110" rx="8" fill="#fdf6dc" stroke="#8a6d00" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#8a6d00"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Amarelas</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">categorias:</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">NAICS, ISO</text>
+<text x="310" y="128" font-size="12" fill="#17202a" text-anchor="middle">3166, UNSPSC</text>
+<rect x="420" y="32" width="200" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#2e7d32"/>
+<text x="520" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Verdes</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">dados</text>
+<text x="520" y="106" font-size="12" fill="#17202a" text-anchor="middle">técnicos;</text>
+<text x="520" y="128" font-size="12" fill="#17202a" text-anchor="middle">o WSDL</text>
+</svg>
+<ul>
+<li>UDDI (Universal Description, Discovery and Integration) é o registro onde os serviços são publicados e descobertos.</li>
+<li><strong>Páginas brancas</strong>: nome da empresa, contato e descrição. <strong>Páginas amarelas</strong>: categorias por taxonomias como NAICS, ISO 3166 (região) e UNSPSC (produtos e serviços). <strong>Páginas verdes</strong>: informações técnicas, com referências às especificações do serviço (o WSDL).</li>
+<li>Na prática caiu em desuso, mas o conceito ainda é pergunta clássica.</li>
+</ul>
+
+<h3>REST</h3>
+<p>REST (Representational State Transfer) é um <strong>estilo arquitetural</strong>, não um protocolo: foi descrito por Roy Fielding na tese de 2000. Cada coisa do sistema é um <strong>recurso</strong> com endereço (URI), manipulado pelos métodos do próprio HTTP.</p>
+<svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Métodos HTTP no REST. GET lê, é seguro e idempotente. POST cria, não é seguro nem idempotente. PUT substitui o recurso inteiro e é idempotente. PATCH altera parte. DELETE apaga e é idempotente.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">REST: o verbo diz a ação</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="32" width="100" height="33" rx="8" fill="#2e7d32"/>
+<text x="50" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">GET</text>
+<text x="112" y="52" font-size="12" fill="#17202a" text-anchor="start">lê; seguro e idempotente</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="73" width="100" height="33" rx="8" fill="#b5562b"/>
+<text x="50" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">POST</text>
+<text x="112" y="94" font-size="12" fill="#17202a" text-anchor="start">cria; nem seguro nem idempotente</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="114" width="100" height="33" rx="8" fill="#0b4f8f"/>
+<text x="50" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">PUT</text>
+<text x="112" y="134" font-size="12" fill="#17202a" text-anchor="start">substitui inteiro; idempotente</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="155" width="100" height="33" rx="8" fill="#6a3d9a"/>
+<text x="50" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">PATCH</text>
+<text x="112" y="176" font-size="12" fill="#17202a" text-anchor="start">altera só uma parte</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="196" width="100" height="33" rx="8" fill="#b3261e"/>
+<text x="50" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DELETE</text>
+<text x="112" y="216" font-size="12" fill="#17202a" text-anchor="start">apaga; idempotente</text>
+</svg>
+<ul>
+<li>Restrições do estilo: cliente-servidor; <strong>sem estado</strong> (stateless: cada requisição traz tudo de que precisa); respostas que podem ir para cache; interface uniforme; sistema em camadas; código sob demanda (a única opcional).</li>
+<li>Métodos: GET lê; POST cria; PUT substitui o recurso inteiro; PATCH altera parte; DELETE apaga.</li>
+<li><strong>Seguro</strong> é o método que não altera o servidor (GET, HEAD, OPTIONS). <strong>Idempotente</strong> é o que, repetido, deixa o mesmo resultado que uma vez só (GET, PUT, DELETE). POST não é seguro nem idempotente: dois POST criam dois pedidos.</li>
+<li>Códigos de status: 200 OK, 201 Created, 204 No Content, 400 requisição inválida, 401 sem autenticação, 403 proibido, 404 não encontrado, 500 erro no servidor.</li>
+<li>O formato mais usado é JSON, mas REST aceita qualquer representação (XML, HTML, texto).</li>
+</ul>
+<pre><code>GET    /processos/2021001234        -&gt; 200 OK com o JSON do processo
+POST   /processos                   -&gt; 201 Created (novo processo)
+PUT    /processos/2021001234        -&gt; 200 OK (substituiu tudo)
+PATCH  /processos/2021001234        -&gt; 200 OK (mudou só a situação)
+DELETE /processos/2021001234        -&gt; 204 No Content
+GET    /processos/9999              -&gt; 404 Not Found</code></pre>
+
+<h3>GraphQL</h3>
+<p>"GraphQL is a query language for APIs and a runtime for fulfilling those queries with your existing data." O cliente pede exatamente os campos que quer, num único endereço.</p>
+<pre><code># schema publicado pelo servidor
+type Livro { id: ID!  titulo: String!  autor: Autor  paginas: Int }
+type Autor { nome: String! }
+type Query { livro(id: ID!): Livro }
+
+# consulta do cliente: só os campos que ele quer
+query {
+  livro(id: "7") { titulo autor { nome } }
+}
+
+# resposta (JSON)
+{ "data": { "livro": { "titulo": "Dom Casmurro", "autor": { "nome": "Machado de Assis" } } } }</code></pre>
+<ul>
+<li>O servidor publica um <strong>schema</strong> tipado. Tipos raiz: <strong>Query</strong> (leitura, obrigatório), <strong>Mutation</strong> (alteração) e <strong>Subscription</strong> (avisos em tempo real), os dois últimos opcionais.</li>
+<li>Escalares embutidos: Int, Float, String, Boolean e ID. O ponto de exclamação marca campo não nulo (String!); colchetes marcam lista ([Livro]).</li>
+<li>Resolve dois problemas do REST: <strong>over-fetching</strong> (receber campos que você não pediu) e <strong>under-fetching</strong> (precisar de várias chamadas para montar uma tela).</li>
+<li>Normalmente roda num único endpoint (/graphql), por HTTP POST, com resposta em JSON.</li>
+</ul>
+
+<table>
+<thead><tr><th>Ponto</th><th>SOAP</th><th>REST / GraphQL</th></tr></thead>
+<tbody>
+<tr><td>O que é</td><td>Protocolo, com envelope XML</td><td>Estilo arquitetural / linguagem de consulta</td></tr>
+<tr><td>Contrato</td><td>WSDL</td><td>OpenAPI (REST, opcional) / schema GraphQL</td></tr>
+<tr><td>Formato</td><td>Só XML</td><td>Qualquer um; quase sempre JSON</td></tr>
+<tr><td>Endereços</td><td>Um endpoint, várias operações</td><td>Um URI por recurso / um endpoint só</td></tr>
+<tr><td>Erros</td><td>Fault no Body</td><td>Código HTTP / campo errors na resposta</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>SOAP: Envelope e Body obrigatórios; Header opcional.</li>
+<li>WSDL descreve; UDDI registra; SOAP transporta a chamada.</li>
+<li>UDDI: brancas, amarelas e verdes.</li>
+<li>REST é estilo, não protocolo; é sem estado.</li>
+<li>PUT e DELETE são idempotentes; POST não.</li>
+<li>GraphQL: Query obrigatória; Mutation e Subscription opcionais.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Triângulo SOA: provedor publica, consumidor descobre e invoca.</li>
+<li>WSDL 2.0: types, interface, binding, service e endpoint.</li>
+<li>REST: recursos com URI e métodos HTTP.</li>
+<li>Status 2xx sucesso, 4xx erro do cliente, 5xx erro do servidor.</li>
+<li>GraphQL: o cliente escolhe os campos, num endpoint só.</li>
+</ul>
+</div>

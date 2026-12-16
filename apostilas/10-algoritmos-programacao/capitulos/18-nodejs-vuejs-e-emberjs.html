@@ -1,0 +1,164 @@
+<h2>Node.js, Vue.js e Ember.js</h2>
+
+<p>Os três usam JavaScript, mas em lugares diferentes: o <strong>Node.js</strong> roda JavaScript fora do navegador, no servidor; o <strong>Vue.js</strong> e o <strong>Ember.js</strong> são frameworks para construir a interface que roda no navegador.</p>
+
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Onde cada tecnologia roda. Node.js: no servidor, é um ambiente de execução de JavaScript. Vue.js: no navegador, framework progressivo e reativo de interface. Ember.js: no navegador, framework de convenção sobre configuração para aplicações de página única.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">JavaScript em três lugares</text>
+<rect x="0" y="32" width="200" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#2e7d32"/>
+<text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Node.js</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">servidor;</text>
+<text x="100" y="106" font-size="12" fill="#17202a" text-anchor="middle">runtime</text>
+<text x="100" y="128" font-size="12" fill="#17202a" text-anchor="middle">JavaScript</text>
+<rect x="210" y="32" width="200" height="110" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#00695c"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Vue.js</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">navegador;</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">progressivo</text>
+<text x="310" y="128" font-size="12" fill="#17202a" text-anchor="middle">e reativo</text>
+<rect x="420" y="32" width="200" height="110" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#b5562b"/>
+<text x="520" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Ember.js</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">navegador;</text>
+<text x="520" y="106" font-size="12" fill="#17202a" text-anchor="middle">convenção</text>
+<text x="520" y="128" font-size="12" fill="#17202a" text-anchor="middle">sobre config.</text>
+</svg>
+
+<h3>Node.js</h3>
+<p>O site oficial define: "As an asynchronous event-driven JavaScript runtime, Node.js is designed to build scalable network applications."</p>
+<pre><code>// servidor.js  (node servidor.js)
+const http = require('http');
+http.createServer((req, res) =&gt; {
+  res.writeHead(200, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify({ ok: true, rota: req.url }));
+}).listen(3000);</code></pre>
+<ul>
+<li>Teste local: o servidor acima, na porta 3000, respondeu {"ok":true,"rota":"/teste"} para GET /teste.</li>
+<li>É um <strong>ambiente de execução</strong> (runtime), não uma linguagem nem um framework. Usa o motor V8, o mesmo do Chrome.</li>
+<li>Modelo de <strong>thread única com event loop</strong>: em vez de abrir uma thread por conexão, o Node registra callbacks e segue atendendo. A documentação diz que "the process never blocks except when the I/O is performed using synchronous methods" e que não há travas (locks).</li>
+<li>Por isso vai bem em aplicações com muita entrada e saída (APIs, chat, streaming) e mal em cálculo pesado que ocupa a CPU, que trava o event loop.</li>
+<li><strong>npm</strong> é o gerenciador de pacotes. O arquivo <strong>package.json</strong> lista nome, versão, scripts e dependências; npm install baixa tudo para node_modules.</li>
+<li>Módulos: require (CommonJS) ou import/export (ES modules). Express é o framework web mais conhecido sobre o Node.</li>
+</ul>
+
+<h3>Vue.js</h3>
+<p>Vue "is a JavaScript framework for building user interfaces", construído sobre HTML, CSS e JavaScript com "a declarative, component-based programming model". O site o chama de "The Progressive Framework": dá para usar só num pedaço da página e crescer até uma aplicação inteira.</p>
+<pre><code>&lt;!-- Contador.vue (componente de arquivo único) --&gt;
+&lt;script setup&gt;
+import { ref } from 'vue'
+const count = ref(0)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="count++"&gt;Cliques: {{ count }}&lt;/button&gt;
+  &lt;p v-if="count &gt; 3"&gt;Muitos cliques!&lt;/p&gt;
+&lt;/template&gt;</code></pre>
+<svg viewBox="0 0 620 116" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Reatividade no Vue. O usuário clica. O estado muda, por exemplo count passa a 1. O Vue percebe a mudança porque acompanha o estado. A tela é atualizada sozinha, sem código para mexer no DOM.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Vue: mudou o dado, muda a tela</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="138" height="80" rx="8" fill="#0b4f8f"/>
+<text x="69" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Evento</text>
+<text x="69" y="76" font-size="12" fill="#ffffff" text-anchor="middle">usuário clica</text>
+<line x1="140" y1="72" x2="156" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="160" y="32" width="138" height="80" rx="8" fill="#b5562b"/>
+<text x="230" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Estado</text>
+<text x="230" y="76" font-size="12" fill="#ffffff" text-anchor="middle">count muda</text>
+<line x1="301" y1="72" x2="317" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="138" height="80" rx="8" fill="#6a3d9a"/>
+<text x="390" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Vue percebe</text>
+<text x="390" y="76" font-size="12" fill="#ffffff" text-anchor="middle">acompanha o estado</text>
+<line x1="462" y1="72" x2="478" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="482" y="32" width="138" height="80" rx="8" fill="#2e7d32"/>
+<text x="551" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Tela</text>
+<text x="551" y="76" font-size="12" fill="#ffffff" text-anchor="middle">DOM atualizado</text>
+<text x="551" y="92" font-size="12" fill="#ffffff" text-anchor="middle">sozinho</text>
+</svg>
+<ul>
+<li><strong>Renderização declarativa</strong>: o template diz o que mostrar ({{ count }}); o Vue cuida de atualizar a tela.</li>
+<li><strong>Reatividade</strong>: o Vue "automatically tracks JavaScript state changes and efficiently updates the DOM when changes happen". Mudou o dado, a tela muda; é o paradigma reativo do capítulo 13 aplicado à interface.</li>
+<li>Diretivas: v-if (mostra se), v-for (repete), v-bind ou : (liga atributo), v-on ou @ (evento) e v-model (liga campo de formulário ao dado nos dois sentidos).</li>
+<li><strong>Componente de arquivo único</strong> (SFC, extensão .vue): junta template, script e style num arquivo só.</li>
+<li>Dois estilos de API: <strong>Options API</strong> (objeto com data, methods, computed) e <strong>Composition API</strong> (funções como ref e computed, normalmente com &lt;script setup&gt;).</li>
+</ul>
+
+<h3>Ember.js</h3>
+<svg viewBox="0 0 620 166" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Peças do Ember.js. Router: liga cada URL a um estado da aplicação. Componentes: pedaços da interface. Serviços: estado e lógica compartilhados. Templates: sintaxe Handlebars. Ember Data: modelos e conversa com a API. Ember CLI: gera e organiza o projeto.</title>
+<rect x="130" y="4" width="360" height="34" rx="22" fill="#455a64"/>
+<text x="310" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Ember.js</text>
+<line x1="310" y1="38" x2="48" y2="72" stroke="#0b4f8f" stroke-width="3"/>
+<rect x="0" y="72" width="95" height="30" rx="8" fill="#0b4f8f"/>
+<text x="48" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Router</text>
+<rect x="0" y="108" width="95" height="54" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="48" y="128" font-size="12" fill="#17202a" text-anchor="middle">URL vira</text>
+<text x="48" y="150" font-size="12" fill="#17202a" text-anchor="middle">estado</text>
+<line x1="310" y1="38" x2="152" y2="72" stroke="#2e7d32" stroke-width="3"/>
+<rect x="105" y="72" width="95" height="30" rx="8" fill="#2e7d32"/>
+<text x="152" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Componentes</text>
+<rect x="105" y="108" width="95" height="54" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="152" y="128" font-size="12" fill="#17202a" text-anchor="middle">pedaços da</text>
+<text x="152" y="150" font-size="12" fill="#17202a" text-anchor="middle">interface</text>
+<line x1="310" y1="38" x2="258" y2="72" stroke="#6a3d9a" stroke-width="3"/>
+<rect x="210" y="72" width="95" height="30" rx="8" fill="#6a3d9a"/>
+<text x="258" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Serviços</text>
+<rect x="210" y="108" width="95" height="54" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="258" y="128" font-size="12" fill="#17202a" text-anchor="middle">estado</text>
+<text x="258" y="150" font-size="12" fill="#17202a" text-anchor="middle">compartilhado</text>
+<line x1="310" y1="38" x2="362" y2="72" stroke="#b5562b" stroke-width="3"/>
+<rect x="315" y="72" width="95" height="30" rx="8" fill="#b5562b"/>
+<text x="362" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Templates</text>
+<rect x="315" y="108" width="95" height="54" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="362" y="128" font-size="12" fill="#17202a" text-anchor="middle">sintaxe</text>
+<text x="362" y="150" font-size="12" fill="#17202a" text-anchor="middle">Handlebars</text>
+<line x1="310" y1="38" x2="468" y2="72" stroke="#00695c" stroke-width="3"/>
+<rect x="420" y="72" width="95" height="30" rx="8" fill="#00695c"/>
+<text x="468" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Ember Data</text>
+<rect x="420" y="108" width="95" height="54" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="468" y="128" font-size="12" fill="#17202a" text-anchor="middle">modelos</text>
+<text x="468" y="150" font-size="12" fill="#17202a" text-anchor="middle">e API</text>
+<line x1="310" y1="38" x2="572" y2="72" stroke="#455a64" stroke-width="3"/>
+<rect x="525" y="72" width="95" height="30" rx="8" fill="#455a64"/>
+<text x="572" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Ember CLI</text>
+<rect x="525" y="108" width="95" height="54" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<text x="572" y="128" font-size="12" fill="#17202a" text-anchor="middle">gera o</text>
+<text x="572" y="150" font-size="12" fill="#17202a" text-anchor="middle">projeto</text>
+</svg>
+<ul>
+<li>Ember é um framework JavaScript de código aberto para aplicações web de página única, que segue o padrão de componentes e serviços.</li>
+<li>Como o Ruby on Rails, aposta em <strong>convenção sobre configuração</strong> (CoC) e em <strong>não se repetir</strong> (DRY): se você segue os nomes padrão, quase não configura nada.</li>
+<li><strong>Ember CLI</strong> cria o projeto e gera rotas, componentes e serviços com a estrutura certa. <strong>Ember Data</strong> cuida dos modelos e da comunicação com a API.</li>
+<li>O <strong>router</strong> liga cada URL a um estado da aplicação; os templates usam a sintaxe Handlebars (o motor do Ember se chamou HTMLBars, depois Glimmer).</li>
+<li>Criado por Yehuda Katz, com primeira versão em 2011. É mais "opinativo" que o Vue: traz as decisões prontas.</li>
+</ul>
+
+<table>
+<thead><tr><th>Ponto</th><th>Vue.js</th><th>Ember.js</th></tr></thead>
+<tbody>
+<tr><td>Filosofia</td><td>Progressivo: adota aos poucos</td><td>Convenção sobre configuração</td></tr>
+<tr><td>Ferramentas</td><td>Escolhe as peças (Vite, Pinia)</td><td>Ember CLI e Ember Data já incluídos</td></tr>
+<tr><td>Template</td><td>HTML com diretivas v-</td><td>Handlebars</td></tr>
+<tr><td>Rotas</td><td>Vue Router (pacote oficial)</td><td>Router central do framework</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>Node.js é runtime, não linguagem nem framework.</li>
+<li>Node: uma thread e event loop; I/O não bloqueia.</li>
+<li>CPU pesada trava o event loop do Node.</li>
+<li>Vue: progressivo, declarativo e reativo.</li>
+<li>v-model liga nos dois sentidos.</li>
+<li>Ember: convenção sobre configuração, Ember CLI, Ember Data.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Node: V8 fora do navegador; npm e package.json.</li>
+<li>Vue: templates com {{ }}, diretivas e componentes .vue.</li>
+<li>Options API e Composition API.</li>
+<li>Ember: rotas por URL, Handlebars, CoC e DRY.</li>
+</ul>
+</div>

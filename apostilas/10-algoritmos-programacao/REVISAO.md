@@ -266,3 +266,9 @@ A única dúvida às cegas foi a **A109**. A linha `Circulo c = (Circulo) f;` s�
 - **`record` gera `equals` e `hashCode`.** Conferido só rodando (o resultado "Pelotas"). Não abri a página da API de `Record`.
 - **Classificação forte × fraca** (C e JavaScript como fracas, Python como forte; capítulo 12 e A115). Não há definição oficial única. O capítulo avisa disso, e o comportamento foi conferido rodando: C trunca 3.99 para 3, e o node dá "11" para `1 + '1'` e 10 para `'5' * 2`.
 - **Exemplos de aplicação de pilha** (desfazer, botão voltar): continuam ilustrativos, sem fonte, como os escritores marcaram.
+
+## Complemento de 16/12/2026
+
+- Capítulos 13 a 19 e questões A121–A183 escritos para cobrir o que faltava do edital PGE-RS 2021 (desenvolvimento web). Cada capítulo tem esquemas coloridos, todos renderizados e conferidos à vista.
+- Conferência automática local: "ok: 19 capítulos, 183 questões".
+- Pendente: revisão cega dos capítulos 13 a 19; abrir a RFC 9110 para as definições de métodos seguros e idempotentes; rodar os exemplos de Vue e Spring Boot num ambiente com essas ferramentas.

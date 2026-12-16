@@ -1,0 +1,208 @@
+<h2>Spring e Maven</h2>
+
+<p>No mundo Java, duas ferramentas aparecem em quase todo projeto corporativo: o <strong>Maven</strong>, que organiza o projeto, baixa as bibliotecas e faz o build, e o <strong>Spring</strong>, o framework que monta a aplicação ligando os objetos entre si.</p>
+
+<h3>Maven: o projeto descrito num arquivo</h3>
+<p>A documentação define o POM: "A Project Object Model or POM is the fundamental unit of work in Maven. It is an XML file that contains information about the project and configuration details used by Maven to build the project."</p>
+<pre><code>&lt;project xmlns="http://maven.apache.org/POM/4.0.0"&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;groupId&gt;br.gov.rs.pge&lt;/groupId&gt;
+  &lt;artifactId&gt;consulta-processos&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0-SNAPSHOT&lt;/version&gt;
+  &lt;packaging&gt;jar&lt;/packaging&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+      &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+      &lt;version&gt;5.10.2&lt;/version&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/project&gt;</code></pre>
+<ul>
+<li>O mínimo de um pom.xml: project, modelVersion (4.0.0), <strong>groupId</strong> (a organização, como br.gov.rs.pge), <strong>artifactId</strong> (o nome do projeto) e <strong>version</strong>.</li>
+<li>Esses três formam as <strong>coordenadas</strong> do artefato, escritas groupId:artifactId:version.</li>
+<li>Versão com -SNAPSHOT indica versão em desenvolvimento, que ainda muda.</li>
+<li>Dependências são baixadas de repositórios (o Maven Central) para o repositório local, na pasta .m2. Dependências das dependências vêm junto (dependências transitivas).</li>
+<li>scope diz quando a dependência vale: compile (padrão), test (só nos testes, como o JUnit), provided (o servidor já fornece) e runtime.</li>
+<li>Estrutura padrão (convenção sobre configuração): src/main/java, src/main/resources, src/test/java; o resultado vai para target.</li>
+</ul>
+
+<h3>Ciclo de vida do Maven</h3>
+<svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fases do ciclo default do Maven, em ordem. validate confere o projeto. compile compila o código. test roda os testes. package gera o JAR ou WAR. verify faz verificações extras. install copia para o repositório local. deploy envia ao repositório remoto. Pedir uma fase roda todas as anteriores.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Maven: cada fase roda as anteriores</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="70" height="96" rx="8" fill="#455a64"/>
+<text x="35" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">validate</text>
+<text x="35" y="76" font-size="12" fill="#ffffff" text-anchor="middle">confere</text>
+<text x="35" y="92" font-size="12" fill="#ffffff" text-anchor="middle">o</text>
+<text x="35" y="108" font-size="12" fill="#ffffff" text-anchor="middle">projeto</text>
+<line x1="72" y1="80" x2="88" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="92" y="32" width="70" height="96" rx="8" fill="#0b4f8f"/>
+<text x="127" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">compile</text>
+<text x="127" y="76" font-size="12" fill="#ffffff" text-anchor="middle">compila</text>
+<text x="127" y="92" font-size="12" fill="#ffffff" text-anchor="middle">o código</text>
+<line x1="163" y1="80" x2="179" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="183" y="32" width="70" height="96" rx="8" fill="#2e7d32"/>
+<text x="218" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">test</text>
+<text x="218" y="76" font-size="12" fill="#ffffff" text-anchor="middle">roda os</text>
+<text x="218" y="92" font-size="12" fill="#ffffff" text-anchor="middle">testes</text>
+<line x1="255" y1="80" x2="271" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="275" y="32" width="70" height="96" rx="8" fill="#b5562b"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">package</text>
+<text x="310" y="76" font-size="12" fill="#ffffff" text-anchor="middle">gera JAR</text>
+<text x="310" y="92" font-size="12" fill="#ffffff" text-anchor="middle">ou WAR</text>
+<line x1="347" y1="80" x2="363" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="367" y="32" width="70" height="96" rx="8" fill="#00695c"/>
+<text x="402" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">verify</text>
+<text x="402" y="76" font-size="12" fill="#ffffff" text-anchor="middle">checagens</text>
+<text x="402" y="92" font-size="12" fill="#ffffff" text-anchor="middle">extras</text>
+<line x1="439" y1="80" x2="455" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="459" y="32" width="70" height="96" rx="8" fill="#6a3d9a"/>
+<text x="493" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">install</text>
+<text x="493" y="76" font-size="12" fill="#ffffff" text-anchor="middle">repositório</text>
+<text x="493" y="92" font-size="12" fill="#ffffff" text-anchor="middle">local</text>
+<line x1="530" y1="80" x2="546" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="550" y="32" width="70" height="96" rx="8" fill="#b3261e"/>
+<text x="585" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">deploy</text>
+<text x="585" y="76" font-size="12" fill="#ffffff" text-anchor="middle">repositório</text>
+<text x="585" y="92" font-size="12" fill="#ffffff" text-anchor="middle">remoto</text>
+</svg>
+<ul>
+<li>Três ciclos embutidos: <strong>default</strong> (constrói e implanta), <strong>clean</strong> (apaga o que foi gerado) e <strong>site</strong> (gera a documentação do projeto).</li>
+<li>Fases principais do default, em ordem: validate, compile, test, package, verify, install e deploy.</li>
+<li>Pedir uma fase executa todas as anteriores: mvn package roda validate, compile e test antes de empacotar.</li>
+<li>package gera o JAR ou WAR em target; install copia para o repositório local, para outros projetos da máquina usarem; deploy envia para o repositório remoto.</li>
+<li>Comando comum: mvn clean install (limpa e depois constrói até install). As fases são executadas por plugins (compiler, surefire para testes, jar).</li>
+</ul>
+
+<h3>Spring: inversão de controle e injeção de dependência</h3>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Injeção de dependência no Spring. Sem Spring, a classe cria o que usa com new, e fica acoplada. Com Spring, o contêiner cria os beans. Depois injeta as dependências pelo construtor, setter ou campo. Resultado: baixo acoplamento e testes fáceis.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">IoC: o contêiner monta os objetos</text>
+<rect x="0" y="32" width="148" height="110" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="0" y="32" width="148" height="32" rx="8" fill="#b3261e"/>
+<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Sem Spring</text>
+<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">a classe faz</text>
+<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">new; fica</text>
+<text x="74" y="128" font-size="12" fill="#17202a" text-anchor="middle">acoplada</text>
+<rect x="158" y="32" width="148" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="158" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
+<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Contêiner</text>
+<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">cria e</text>
+<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">guarda os</text>
+<text x="231" y="128" font-size="12" fill="#17202a" text-anchor="middle">beans</text>
+<rect x="315" y="32" width="148" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="315" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
+<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Injeta</text>
+<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">construtor,</text>
+<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">setter ou</text>
+<text x="389" y="128" font-size="12" fill="#17202a" text-anchor="middle">campo</text>
+<rect x="472" y="32" width="148" height="110" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="472" y="32" width="148" height="32" rx="8" fill="#6a3d9a"/>
+<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Resultado</text>
+<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">baixo</text>
+<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">acoplamento;</text>
+<text x="546" y="128" font-size="12" fill="#17202a" text-anchor="middle">testes fáceis</text>
+</svg>
+<ul>
+<li>Sem Spring, a própria classe cria o que usa (new RepositorioJdbc()). Com Spring, quem cria e entrega os objetos é o <strong>contêiner</strong>: o controle foi invertido.</li>
+<li>A documentação explica que a injeção de dependência (DI) "is a specialized form of IoC": os objetos declaram do que precisam (no construtor, num setter ou num campo) e o contêiner injeta.</li>
+<li>Os objetos gerenciados pelo contêiner se chamam <strong>beans</strong>. O BeanFactory é a interface básica do contêiner; o <strong>ApplicationContext</strong> é uma subinterface que acrescenta eventos, internacionalização e integração com a web.</li>
+<li>Configuração por anotações: @Component (e as especializações @Service, @Repository e @Controller), @Autowired para injetar e @Configuration com métodos @Bean. O XML ainda existe, mas é o jeito antigo.</li>
+<li>Vantagens: baixo acoplamento e testes mais fáceis, porque dá para injetar uma versão falsa da dependência.</li>
+</ul>
+<pre><code>@Repository
+class ProcessoRepositorio {
+    Processo buscar(String numero) { /* consulta ao banco */ return null; }
+}
+
+@Service
+class ProcessoServico {
+    private final ProcessoRepositorio repo;
+    ProcessoServico(ProcessoRepositorio repo) {   // injeção pelo construtor
+        this.repo = repo;
+    }
+}</code></pre>
+
+<h3>Módulos e Spring Boot</h3>
+<svg viewBox="0 0 620 166" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Spring e seus módulos. Core: contêiner de IoC. AOP: aspectos como log e transação. Data: acesso a dados. Web MVC: aplicações web e APIs REST. Security: autenticação e autorização. Boot: starters, servidor embutido e execução com java -jar.</title>
+<rect x="130" y="4" width="360" height="34" rx="22" fill="#455a64"/>
+<text x="310" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Spring</text>
+<line x1="310" y1="38" x2="48" y2="72" stroke="#0b4f8f" stroke-width="3"/>
+<rect x="0" y="72" width="95" height="30" rx="8" fill="#0b4f8f"/>
+<text x="48" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Core</text>
+<rect x="0" y="108" width="95" height="54" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="48" y="128" font-size="12" fill="#17202a" text-anchor="middle">contêiner</text>
+<text x="48" y="150" font-size="12" fill="#17202a" text-anchor="middle">de IoC</text>
+<line x1="310" y1="38" x2="152" y2="72" stroke="#6a3d9a" stroke-width="3"/>
+<rect x="105" y="72" width="95" height="30" rx="8" fill="#6a3d9a"/>
+<text x="152" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">AOP</text>
+<rect x="105" y="108" width="95" height="54" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="152" y="128" font-size="12" fill="#17202a" text-anchor="middle">log,</text>
+<text x="152" y="150" font-size="12" fill="#17202a" text-anchor="middle">transação</text>
+<line x1="310" y1="38" x2="258" y2="72" stroke="#2e7d32" stroke-width="3"/>
+<rect x="210" y="72" width="95" height="30" rx="8" fill="#2e7d32"/>
+<text x="258" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Data</text>
+<rect x="210" y="108" width="95" height="54" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="258" y="128" font-size="12" fill="#17202a" text-anchor="middle">acesso a</text>
+<text x="258" y="150" font-size="12" fill="#17202a" text-anchor="middle">dados</text>
+<line x1="310" y1="38" x2="362" y2="72" stroke="#b5562b" stroke-width="3"/>
+<rect x="315" y="72" width="95" height="30" rx="8" fill="#b5562b"/>
+<text x="362" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Web MVC</text>
+<rect x="315" y="108" width="95" height="54" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="362" y="128" font-size="12" fill="#17202a" text-anchor="middle">web e</text>
+<text x="362" y="150" font-size="12" fill="#17202a" text-anchor="middle">APIs REST</text>
+<line x1="310" y1="38" x2="468" y2="72" stroke="#b3261e" stroke-width="3"/>
+<rect x="420" y="72" width="95" height="30" rx="8" fill="#b3261e"/>
+<text x="468" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Security</text>
+<rect x="420" y="108" width="95" height="54" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<text x="468" y="128" font-size="12" fill="#17202a" text-anchor="middle">login e</text>
+<text x="468" y="150" font-size="12" fill="#17202a" text-anchor="middle">permissões</text>
+<line x1="310" y1="38" x2="572" y2="72" stroke="#00695c" stroke-width="3"/>
+<rect x="525" y="72" width="95" height="30" rx="8" fill="#00695c"/>
+<text x="572" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Boot</text>
+<rect x="525" y="108" width="95" height="54" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="572" y="128" font-size="12" fill="#17202a" text-anchor="middle">starters;</text>
+<text x="572" y="150" font-size="12" fill="#17202a" text-anchor="middle">java -jar</text>
+</svg>
+<ul>
+<li>O Spring é dividido em módulos: Core (o contêiner de IoC), AOP (programação orientada a aspectos, para log, transação e segurança separados da regra de negócio), Data (acesso a dados), Web MVC (aplicações web e APIs REST), Security e outros.</li>
+<li>O <strong>Spring Boot</strong> facilita criar aplicações "stand-alone, production-grade" que "you can just run": servidor embutido (Tomcat, Jetty ou Undertow, sem gerar WAR) e "absolutely no code generation and no requirement for XML configuration".</li>
+<li>Os <strong>starters</strong> (spring-boot-starter-web, por exemplo) são dependências que já trazem tudo o que um tipo de aplicação precisa; a configuração automática decide o resto pelo que encontra no classpath.</li>
+<li>A aplicação vira um JAR que roda com java -jar app.jar.</li>
+</ul>
+<pre><code>@SpringBootApplication
+@RestController
+public class App {
+    @GetMapping("/ola")
+    String ola() { return "Olá"; }
+
+    public static void main(String[] args) {
+        SpringApplication.run(App.class, args);   // sobe o Tomcat embutido
+    }
+}
+// mvn package  -&gt;  java -jar target/app.jar</code></pre>
+
+<div class="atencao">
+<ul>
+<li>Coordenadas Maven: groupId:artifactId:version.</li>
+<li>Fases do default em ordem: validate, compile, test, package, verify, install, deploy.</li>
+<li>Pedir uma fase roda todas as anteriores.</li>
+<li>install: repositório local; deploy: repositório remoto.</li>
+<li>DI é uma forma especializada de IoC.</li>
+<li>ApplicationContext é subinterface do BeanFactory.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>POM: XML com o projeto, dependências e build.</li>
+<li>Ciclos: default, clean e site.</li>
+<li>Spring: contêiner cria e injeta beans.</li>
+<li>@Component, @Service, @Repository, @Controller, @Autowired.</li>
+<li>Spring Boot: starters, servidor embutido, java -jar.</li>
+</ul>
+</div>
