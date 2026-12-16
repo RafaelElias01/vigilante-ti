@@ -26,3 +26,13 @@ test('o aviso traz prazo e links, não afirma diploma e não marca ninguém', ()
   assert.match(corpo, /confira o edital oficial/i);
   for (const texto of [titulo, corpo]) assert.doesNotMatch(texto, /@fulano|#12|<b>/);
 });
+
+test('texto de terceiros não vira link, e o aviso tem tamanho limitado', () => {
+  const sujo = { ...concurso, orgao: 'Veja www.falso.example e https://falso.example &commat;x' };
+  const { corpo } = gerarAviso([sujo], []);
+  assert.doesNotMatch(corpo, /www\.falso|https:\/\/falso|&commat;/);
+  const muitos = Array.from({ length: 45 }, (_, i) => ({ ...concurso, url: `${concurso.url}-${i}` }));
+  const grande = gerarAviso(muitos, muitos).corpo;
+  assert.equal(grande.match(/^### /gm).length, 30);
+  assert.match(grande, /E mais 15 no /);
+});
