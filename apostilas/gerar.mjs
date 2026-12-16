@@ -24,6 +24,7 @@ export const APOSTILAS = [
   { numero: 8, pasta: '08-engenharia-software', titulo: 'Engenharia de Software' },
   { numero: 9, pasta: '09-sistemas-operacionais', titulo: 'Sistemas Operacionais' },
   { numero: 10, pasta: '10-algoritmos-programacao', titulo: 'Algoritmos e Programação' },
+  { numero: 11, pasta: '11-governanca-de-ti', titulo: 'Governança de TI' },
 ];
 const doisDigitos = (n) => String(n).padStart(2, '0');
 
