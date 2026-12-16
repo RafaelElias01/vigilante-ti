@@ -9,7 +9,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { cifrar, paraB64 } from './modelo/cofre.mjs';
-import { origem } from './modelo/origem.mjs';
+import { BANCOS, arquivosDoBanco, montarBanco } from './banco/montar.mjs';
+import { origem, origemDe } from './modelo/origem.mjs';
 import { validarBanco } from './modelo/sorteio.mjs';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
@@ -131,10 +132,23 @@ export async function montarSimulado(titulo, { banco = null, cifrado = null }) {
     .replace('__CIFRADO__', () => emScript(cifrado));
 }
 
+// Banco de questões do concurso: mesma trava do simulado (banco cifrado, abre com a senha).
+export async function montarPaginaBanco(dados, { banco = null, cifrado = null }) {
+  return (await modelo('banco.html'))
+    .replaceAll('__TITULO__', dados.titulo)
+    .replaceAll('__ID__', dados.id)
+    .replace('__SORTEIO__', semExport(await modelo('sorteio.mjs')))
+    .replace('__COFRE__', semExport(await modelo('cofre.mjs')))
+    .replace('__BANCO__', () => emScript(banco))
+    .replace('__CIFRADO__', () => emScript(cifrado));
+}
+
+export const nomeDoBanco = (id) => `Banco-${id}.html`;
+
 export const lerChave = async () => JSON.parse(await readFile(path.join(RAIZ, 'chave.json'), 'utf8'));
 
 // Vai para a página só o que está cifrado: PDF, banco do simulado e a chave privada (protegida pela senha).
-export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'), chave } = {}) {
+export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'), chave, bancos = BANCOS } = {}) {
   chave ??= await lerChave();
   await mkdir(destino, { recursive: true });
   // Cifrar de novo muda todos os bytes e o git guardaria outra cópia: só quem mudou é regravado.
@@ -142,7 +156,7 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
   const marca = createHash('sha256').update(JSON.stringify(chave)).digest('hex').slice(0, 16);
   const existe = (nome) => access(path.join(destino, nome)).then(() => true, () => false);
   const lista = [];
-  const escritos = new Set(['lista.json', 'baixar.html']);
+  const escritos = new Set(['lista.json', 'baixar.html', 'banco.json']);
   for (const f of feitos) {
     const nome = path.basename(f.arqPdf);
     const cifrado = `${nome}.cifrado`;
@@ -170,6 +184,37 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
       chave: marca,
     });
   }
+  // Bancos de questões: também só regrava quando o conteúdo ou a chave mudou.
+  const bancosAntes = await readFile(path.join(destino, 'banco.json'), 'utf8').then(JSON.parse).catch(() => []);
+  const listaBancos = [];
+  for (const b of bancos) {
+    const arquivo = nomeDoBanco(b.id);
+    escritos.add(arquivo);
+    const classificacao = JSON.parse(await readFile(path.join(RAIZ, 'banco', b.id, 'classificacao.json'), 'utf8'));
+    const impressao = await origemDe(arquivosDoBanco(b.id, classificacao));
+    const antigo = bancosAntes.find((a) => a.id === b.id && a.origem === impressao && a.chave === marca);
+    if (antigo && (await existe(arquivo))) {
+      listaBancos.push(antigo);
+      continue;
+    }
+    const dados = await montarBanco(b.id, APOSTILAS);
+    const cifrado = paraB64(await cifrar(new TextEncoder().encode(JSON.stringify(dados)), chave));
+    await writeFile(path.join(destino, arquivo), paraPublicar(await montarPaginaBanco(dados, { cifrado: { chave, dados: cifrado } })), 'utf8');
+    const porDificuldade = Object.fromEntries(['facil', 'media', 'dificil'].map((d) => [d, dados.questoes.filter((q) => q.dificuldade === d).length]));
+    listaBancos.push({
+      id: b.id,
+      titulo: b.titulo,
+      arquivo,
+      questoes: dados.questoes.length,
+      novas: dados.questoes.filter((q) => !q.apostila).length,
+      jaCaiu: dados.questoes.filter((q) => q.origem === 'ja-caiu').length,
+      itens: dados.itens.length,
+      porDificuldade,
+      origem: impressao,
+      chave: marca,
+    });
+  }
+  await writeFile(path.join(destino, 'banco.json'), `${JSON.stringify(listaBancos, null, 2)}\n`, 'utf8');
   const paraBaixar = lista.map(({ numero, titulo, nome, cifrado }) => ({ numero, titulo, nome, cifrado }));
   const baixar = (await modelo('baixar.html'))
     .replace('__COFRE__', semExport(await modelo('cofre.mjs')))
@@ -221,6 +266,12 @@ export async function gerar() {
       const arqSimulado = path.join(saida, `Simulado-${doisDigitos(apostila.numero)}-${apostila.pasta.slice(3)}.html`);
       await writeFile(arqSimulado, await montarSimulado(apostila.titulo, { banco: questoes }), 'utf8');
       feitos.push({ apostila, arqPdf, arqSimulado, paginas, capitulos: capitulos.length, questoes: questoes.length, banco: questoes });
+    }
+    // Banco em claro, para conferir no navegador.
+    for (const b of BANCOS) {
+      const dados = await montarBanco(b.id, APOSTILAS);
+      await writeFile(path.join(saida, nomeDoBanco(b.id)), await montarPaginaBanco(dados, { banco: dados }), 'utf8');
+      console.log(`${nomeDoBanco(b.id)}: ${dados.questoes.length} questões, ${dados.itens.length} itens do edital`);
     }
   } finally {
     await navegador.close();

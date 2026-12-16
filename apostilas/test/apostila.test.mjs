@@ -185,6 +185,33 @@ test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, as
     assert.ok((await pagina.locator('.volta a').boundingBox()).height >= 44);
     assert.deepEqual((await new AxeBuilder({ page: pagina }).analyze()).violations.map((v) => v.id), []);
 
+    // Banco de questões do concurso: mesma senha da aba, filtros, resposta com comentário e esquema.
+    const [b] = JSON.parse(await readFile(path.join(pasta, 'banco.json'), 'utf8'));
+    await pagina.goto(`${base}${b.arquivo}`);
+    await pagina.locator('#conteudo').waitFor();
+    assert.equal(await pagina.locator('#lista fieldset').count(), 10);
+    assert.match(await pagina.textContent('#resumo'), new RegExp(`^${b.questoes} questões`));
+    await pagina.selectOption('#f-fonte', 'banco');
+    assert.match(await pagina.textContent('#resumo'), new RegExp(`^${b.novas} questões`));
+    const primeira = pagina.locator('#lista fieldset').first();
+    await primeira.locator('input').first().check();
+    await primeira.locator('button').click();
+    await primeira.locator('.comentario').waitFor();
+    const esquema = primeira.locator('img.esquema');
+    await esquema.waitFor();
+    assert.ok(await esquema.evaluate((img) => img.complete && img.naturalWidth > 0), 'esquema não carregou');
+    assert.match(await pagina.textContent('#resumo'), /respondeu 1/);
+    await pagina.selectOption('#f-situacao', 'nao');
+    assert.match(await pagina.textContent('#resumo'), new RegExp(`^${b.novas - 1} questões`));
+    await pagina.selectOption('#f-situacao', '');
+    await pagina.selectOption('#f-fonte', '');
+    await pagina.selectOption('#f-dificuldade', 'dificil');
+    await pagina.click('#proxima');
+    assert.match(await pagina.textContent('#pagina'), /^Página 2 de/);
+    assert.ok(await pagina.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+    assert.deepEqual((await new AxeBuilder({ page: pagina }).analyze()).violations.map((v) => v.id), []);
+    assert.deepEqual(erros, []);
+
     // Mesma aba: a senha já digitada vale para baixar o PDF.
     await pagina.goto(`${base}baixar.html#${a.numero}`);
     assert.equal(await pagina.inputValue('#senha'), senha);
