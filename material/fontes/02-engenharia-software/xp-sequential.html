@@ -1,0 +1,180 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html><head>
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="description" content="Develop in parallel, integrate in sequence.">
+<meta name="keywords" content="Extreme Programming, XP, Agile, software development, contiuous integration, integration">
+<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1">
+<meta name="Author" content="Don Wells"><title>Sequential Integration</title>
+
+<meta content="Don Wells" name="author"></head>
+<body style="color: black; background-color: white;" alink="#cc0000" link="red" vlink="#990000">
+<script language="JavaScript"><!--
+function imageOn (name) {
+if (document.images) {
+document[name].src = xpOn.src}}
+function imageOff (name) {
+if(document.images) {
+document[name].src = xpOff.src}}
+if (document.images) {
+xpOff=new Image();
+xpOff.src="../images/xplinktn.gif"; xpOn= new Image();
+xpOn.src="../images/xpontiny.gif";}
+//--></script>
+<table bgcolor="white" border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+<tbody>
+<tr>
+<td width="100%">
+<center>
+<table border="0" width="940">
+<tbody>
+<tr>
+<td width="940">
+<center>
+<table border="0" cellpadding="0" cellspacing="0" height="62" width="940">
+<tbody>
+<tr>
+<td height="62" width="108"><a href="http://www.extremeprogramming.org"> <img style="border: 0px solid ; width: 108px; height: 62px;" alt="Extreme Programming home" src="../images/xplogo.gif">
+</a></td>
+<th height="62" width="704">
+<h2>Sequential Integration</h2>
+</th>
+<td height="62" width="108">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</center>
+</td>
+</tr>
+<tr>
+<th width="940">
+<table style="width: 940px;" border="0" cellpadding="0" cellspacing="10">
+<tbody>
+<tr>
+<td valign="top" width="300">
+<div style="text-align: justify;"><img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Without
+controlling integration developers test their code and
+integrate believing all is well. But because of parallel integration
+there is a combination of source code which has not
+been tested together before. Integration problems happen
+without detection.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Further
+problems happen when there is no clear cut latest version. This applies
+not only to the source code but the <a href="unittests.html">unit
+test suite</a> which must verify the source code correctness. If
+you can not lay your hands on a complete, correct, and consistent test
+suite you will be chasing bugs that do not exist and passing up bugs
+that do.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">You
+can have developers own specific classes. Class owners integrate
+and&nbsp; commit to the repository properly. Interclass
+dependencies
+can still be wrong. Class owners can become bottle necks if one class
+requires many changes and it doesn't solve the whole problem.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Yet
+another way is to appoint an integrator or integration team.
+Integrating code from multiple developers is more than a single person
+can handle. And a team of people is too big a resource to integrate
+more than once a month. In this environment developers work with
+obsolete versions which are then erroneously re-integrated into the
+code base.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Many
+projects use on a source code repository tool to control integration.
+Most source code
+repositories seem to encourage sequential development and parallel
+integration. That is, they lock a file so only one developer can add
+functionality at a time. They allow anyone to<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">
+</div>
+</td>
+<td valign="top" width="300">
+<div style="text-align: justify;">release
+at anytime
+because overwrites have been controlled at the individual file level.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">These
+solutions do not address the root problem.
+You want developers to be able to proceed in parallel,
+making changes to any part of the system required, but you also want an
+error free integration that doesn't lose changes. Like a dozen
+steaming
+locomotives headed for the switching yard at the same time,
+there is
+going to be trouble. Instead of restricting development to being
+sequential in nature let's rethink
+the problem. Our locomotives can all get into the switching yard
+without a crash if they just take turns. We need to do this with code
+integration as well.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Strictly
+sequential (or single threaded) integration by the developers
+themselves in combination with <a href="collective.html">collective
+code ownership</a> is a simple solution to this problem. All new
+code is released to the source code&nbsp;repository by taking
+turns. That is, only one development pair integrates, tests and commits
+changes&nbsp;at any given moment. Single threaded integration
+allows a latest version to be consistently identified.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">This
+is not to imply that you can not integrate your own changes with the
+latest version at your own workstation any time you want. You just
+can't release your changes to the team
+without waiting for your turn.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Development
+proceeds in parallel while integration is sequential. It seems counter
+intuitive to many developers because their experience is that
+integration takes forever so it should be done
+</div>
+</td>
+<td style="width: 300px; vertical-align: top; text-align: center;">
+<div style="text-align: justify;"><img alt="Steam Locomotive" src="images/switchyard.jpg" style="border: 0px solid ; width: 300px; height: 396px;" hspace="0"><br>
+as few times as
+possible. Instead integrate more often so that it is very fast and easy.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Some
+sort of sequencing mechanism is required. The simplest thing is a <a href="dedicated.html">single
+computer dedicated</a> to integration. Development pairs are
+implicitly sequenced by take turns using it. But a physical
+token passed from developer to developer also works.&nbsp;<a href="integrateoften.html">Integrating
+and releasing code often</a> shortens the time needed to hold the
+lock and thus minimizes the wait time to acquire the lock. <a href="../rules.html" onmouseover="imageOn('next')" onmouseout="imageOff('next')"><img style="border: 0px solid ; width: 25px; height: 12px;" src="../images/xplinktn.gif" alt="XP Rules" name="next"></a><a href="../rules.html" onmouseover="imageOn('next')" onmouseout="imageOff('next')">
+</a></div>
+</td>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+<tr>
+<td width="940">
+<p align="center"><a href="http://www.extremeprogramming.org">ExtremeProgramming.org
+home</a> | <a href="../rules.html" onmouseover="imageOn('next')" onmouseout="imageOff('next')">XP
+Rules</a> | <a href="integrateoften.html">Integrate
+Often</a>
+| <a href="../donwells.html">About the Author</a>
+</p>
+</td>
+</tr>
+<tr>
+<td width="940">
+<p align="center"><font size="1">Copyright
+1999 Don Wells all rights reserved.</font> </p>
+</td>
+</tr>
+<tr>
+<td>
+<p align="center">
+<script type="text/javascript"><!--
+google_ad_client = "pub-0183963099949674";
+/* 728x90textandimages */
+google_ad_slot = "1641022922";
+google_ad_width = 728;
+google_ad_height = 90;
+//-->
+</script>
+<script type="text/javascript" src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script></p>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+</td>
+</tr>
+</tbody>
+</table>
+</body></html>

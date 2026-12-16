@@ -1,0 +1,1109 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>02-governanca-gestao-ti</title><style>
+@page{size:A4;margin:18mm 16mm 22mm;@bottom-center{content:"Página " counter(page) " de " counter(pages);font:9pt sans-serif;color:#444}}
+body{font:11pt/1.45 Georgia,serif;color:#111}
+h2{font:700 16pt sans-serif;border-bottom:2px solid #222;padding-bottom:3px;break-before:page}
+section.cap:first-of-type h2{break-before:auto}
+h3.ex{font:700 12pt sans-serif;margin-top:18px;background:#eee;padding:4px 8px}
+.q{break-inside:avoid;margin:12px 0;border-bottom:1px dotted #aaa;padding-bottom:8px}
+.enun{white-space:pre-wrap;margin-bottom:4px}
+ol[type=A]{margin:4px 0 6px 22px;padding:0}ol[type=A] li{white-space:pre-wrap;margin:2px 0}
+.resp{border-left:4px solid #1a6;background:#f2faf5;padding:4px 10px;font-size:10pt}.resp p{margin:3px 0;white-space:pre-wrap}
+table{border-collapse:collapse}td,th{border:1px solid #777;padding:3px 6px}
+.atencao,.resumo{border:1px solid #999;padding:6px 10px;margin:8px 0}.atencao{border-color:#b30;background:#fff4f0}
+</style></head><body><section class="cap"><h2>Governança de TI</h2>
+
+<p>Governança de TI é o conjunto de estruturas, processos e mecanismos de relacionamento que garante que a TI <strong>sustente e amplie a estratégia e os objetivos da organização</strong> (De Haes e Van Grembergen). Quem governa é o <strong>órgão de governança</strong> (proprietários, conselho, diretores, sócios, alta administração), segundo a ISO/IEC 38500. A banca cobra a diferença entre <strong>governar</strong> e <strong>gerir</strong>, as áreas de foco e os modelos de referência.</p>
+
+<h3>Governança x gestão</h3>
+<table>
+<thead><tr><th>Governança</th><th>Gestão</th><th>Ideia-chave</th></tr></thead>
+<tbody>
+<tr><td>Avaliar, dirigir e monitorar (ISO/IEC 38500; domínio EDM do COBIT 5)</td><td>Planejar, construir, executar e monitorar (COBIT 5)</td><td>A gestão age de acordo com a direção definida pela governança</td></tr>
+<tr><td>Cabe ao órgão de governança</td><td>Cabe à gestão executiva</td><td>Governança de TI é parte da governança corporativa (ISO/IEC 38500)</td></tr>
+</tbody>
+</table>
+
+<h3>As cinco áreas de foco (IT Governance Institute)</h3>
+<ul>
+<li><strong>Alinhamento estratégico:</strong> TI alinhada às estratégias do negócio.</li>
+<li><strong>Entrega de valor:</strong> a TI entrega os benefícios prometidos.</li>
+<li><strong>Gestão de recursos:</strong> uso otimizado de aplicativos, informações, infraestrutura e pessoas.</li>
+<li><strong>Gestão de riscos:</strong> riscos conhecidos, com responsabilidades claras.</li>
+<li><strong>Mensuração de desempenho:</strong> acompanhar a execução da estratégia e a entrega dos serviços; o COBIT 4.1 cita o Balanced Scorecard.</li>
+</ul>
+
+<h3>Objetivo, mecanismos e decisões</h3>
+<ul>
+<li>Objetivo (ISO/IEC 38500): uso eficaz, eficiente e aceitável da TI na organização.</li>
+<li>Mecanismos (De Haes e Van Grembergen): estruturas (papéis, comitês), processos (decisão estratégica e monitoração) e mecanismos de relacionamento (participação do negócio e da TI, diálogo, aprendizado compartilhado).</li>
+<li>Cinco decisões de TI (Weill e Ross): princípios de TI, arquitetura de TI, infraestrutura de TI, necessidades de aplicações de negócio e priorização e investimentos em TI.</li>
+</ul>
+
+<h3>Modelos e melhores práticas (quem faz o quê)</h3>
+<table>
+<thead><tr><th>Referência</th><th>Foco</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>COBIT</td><td>Governança e controle de TI</td><td>ISACA/ITGI; processos, objetivos de controle, métricas e maturidade</td></tr>
+<tr><td>ITIL</td><td>Gerenciamento de serviços de TI</td><td>Boas práticas; a certificação ITIL é só de pessoas, não de empresas</td></tr>
+<tr><td>ISO/IEC 20000</td><td>Gestão de serviços de TI</td><td>Norma certificável (organizações)</td></tr>
+<tr><td>ISO/IEC 38500</td><td>Governança de TI</td><td>Princípios (edições 2008 e 2015): responsabilidade, estratégia, aquisição, desempenho, conformidade e comportamento humano</td></tr>
+<tr><td>PMBOK</td><td>Gerenciamento de projetos</td><td>Guia do PMI</td></tr>
+<tr><td>ISO/IEC 27001</td><td>Segurança da informação</td><td>Requisitos do sistema de gestão de segurança da informação</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> o COBIT é o modelo voltado à governança e ao controle de TI; o ITIL trata de gerenciamento de serviços; o PMBOK, de projetos.</li>
+<li><strong>Fato:</strong> COBIT e ITIL podem ser usados juntos. O guia conjunto ITGI/OGC (2008) recomenda o COBIT como modelo geral de controle e a ITIL como orientação detalhada de gerenciamento de serviços.</li>
+<li>Erro comum: achar que ITIL e COBIT competem e que adotar um obriga a abandonar o outro.</li>
+<li><strong>Fato:</strong> governança de TI cabe ao órgão de governança da organização, não apenas ao departamento de TI.</li>
+<li><strong>Versões:</strong> os seis princípios da ISO/IEC 38500 são das edições de 2008 e 2015 (a vigente na prova de 2021). A 3ª edição, de 2024, reorganizou os princípios, alinhados à ISO 37000, e acrescentou "engajar as partes interessadas" ao modelo avaliar, dirigir e monitorar.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Governança = avaliar, dirigir e monitorar; gestão = planejar, construir, executar e monitorar.</li>
+<li>Cinco áreas: alinhamento estratégico, valor, recursos, riscos, desempenho.</li>
+<li>COBIT governa e controla; ITIL e ISO 20000 tratam de serviços; PMBOK de projetos; ISO 38500 de princípios de governança.</li>
+<li>Governança de TI integra a governança corporativa.</li>
+</ul>
+</div>
+
+<h3 class="ex">Exercícios no estilo da banca (Fundatec)</h3>
+<div class="q"><p class="enun"><b>QUESTÃO 1</b> – No contexto da governança de TI, é correto afirmar sobre a relação entre governança e gestão de TI:</p><ol type="A"><li>A governança cuida da execução diária dos serviços, enquanto a gestão define as diretrizes estratégicas da organização.</li><li>Governança e gestão de TI são sinônimos; a única diferença é o cargo de quem as exerce, sem distinção de objetivos.</li><li>A governança de TI é atribuição exclusiva do departamento de TI, sem participação da alta direção ou das partes interessadas.</li><li>A governança avalia, dirige e monitora a TI; a gestão planeja, constrói, executa e monitora para cumprir o direcionamento.</li><li>A gestão de TI avalia e dirige a estratégia; a governança apenas controla o orçamento do departamento.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: governança avalia, dirige e monitora; gestão planeja, constrói, executa e monitora.
+Erro comum: achar que governança e gestão são a mesma coisa ou que a governança é tarefa só do departamento de TI.
+Por que as demais estão erradas:
+- A governança cuida da execução diária dos serviços, enquanto a gestão define as diretrizes estratégicas da organização. — os papéis estão trocados: diretrizes vêm da governança e a execução, da gestão.
+- Governança e gestão de TI são sinônimos; a única diferença é o cargo de quem as exerce, sem distinção de objetivos. — são funções distintas, com responsabilidades e objetivos diferentes.
+- A governança de TI é atribuição exclusiva do departamento de TI, sem participação da alta direção ou das partes interessadas. — a governança de TI integra a governança corporativa e cabe ao órgão de governança da organização.
+- A gestão de TI avalia e dirige a estratégia; a governança apenas controla o orçamento do departamento. — avaliar e dirigir são atividades de governança, e a governança não se limita ao orçamento.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 2</b> – Sobre as áreas de foco da governança de TI, analise as assertivas.
+
+I. O alinhamento estratégico busca integrar a TI às estratégias e aos objetivos do negócio.
+II. A mensuração de desempenho acompanha a execução da estratégia e a entrega dos serviços de TI.
+III. A entrega de valor busca garantir que a TI proporcione os benefícios prometidos ao negócio.
+IV. A gestão de riscos é tarefa exclusiva da área de segurança e não faz parte da governança de TI.
+
+Quais estão corretas?</p><ol type="A"><li>Apenas I e II.</li><li>Apenas I, II e III.</li><li>Apenas II e IV.</li><li>Apenas III e IV.</li><li>I, II, III e IV.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: alinhamento estratégico, entrega de valor, gestão de recursos, gestão de riscos e mensuração de desempenho são as cinco áreas de foco da governança de TI. A gestão de riscos é uma delas.
+Assertiva I: correta. Assertiva II: correta. Assertiva III: correta.
+Assertiva IV: errada. Erro comum: achar que risco é assunto só de segurança; a governança de TI exige riscos conhecidos e responsabilidades definidas.
+Por isso estão corretas apenas I, II e III.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 3</b> – As cinco áreas de foco da governança de TI (IT Governance Institute) são as seguintes, EXCETO:</p><ol type="A"><li>Alinhamento estratégico entre a TI e o negócio.</li><li>Entrega de valor ao negócio pela TI.</li><li>Gestão de riscos de TI.</li><li>Mensuração do desempenho da TI.</li><li>Gerenciamento de configuração.</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: as áreas de foco são alinhamento estratégico, entrega de valor, gestão de recursos, gestão de riscos e mensuração de desempenho. Gerenciamento de configuração é processo da ITIL (Transição de Serviço), não área de foco.
+Por que as demais estão erradas:
+- Alinhamento estratégico entre a TI e o negócio. — é uma das cinco áreas de foco.
+- Entrega de valor ao negócio pela TI. — é uma das cinco áreas de foco.
+- Gestão de riscos de TI. — é uma das cinco áreas de foco.
+- Mensuração do desempenho da TI. — é uma das cinco áreas de foco.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 4</b> – Um órgão público deseja adotar um modelo voltado especificamente à governança e ao controle de TI, com domínios, processos, objetivos de controle, métricas e níveis de maturidade. A referência mais adequada é o:</p><ol type="A"><li>COBIT.</li><li>PMBOK.</li><li>Scrum.</li><li>ISO/IEC 27001.</li><li>ISO/IEC 20000.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: o COBIT é o modelo de governança e controle de TI, organizado em domínios e processos, com objetivos de controle, métricas e maturidade.
+Erro comum: achar que o ITIL ocupa esse lugar; ele trata de gerenciamento de serviços.
+Por que as demais estão erradas:
+- PMBOK. — é guia de gerenciamento de projetos, não de governança de TI.
+- Scrum. — é framework ágil de desenvolvimento, sem processos de controle de TI.
+- ISO/IEC 27001. — trata do sistema de gestão da segurança da informação.
+- ISO/IEC 20000. — especifica requisitos de gestão de serviços de TI, sem a estrutura de domínios, objetivos de controle e maturidade.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 5</b> – Associe as referências da coluna 1 à finalidade principal da coluna 2.
+
+Coluna 1
+1. COBIT
+2. ITIL
+3. PMBOK
+4. ISO/IEC 38500
+
+Coluna 2
+( ) Boas práticas de gerenciamento de serviços de TI.
+( ) Guia de gerenciamento de projetos.
+( ) Governança e controle de TI, com domínios e processos.
+( ) Princípios para a governança corporativa de TI.
+
+A ordem correta de preenchimento, de cima para baixo, é:</p><ol type="A"><li>2 – 3 – 1 – 4.</li><li>2 – 1 – 3 – 4.</li><li>1 – 3 – 2 – 4.</li><li>3 – 2 – 1 – 4.</li><li>2 – 3 – 4 – 1.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: ITIL = serviços; PMBOK = projetos; COBIT = governança e controle de TI; ISO/IEC 38500 = princípios de governança corporativa de TI.
+Por que as demais estão erradas:
+- 2 – 1 – 3 – 4. — o PMBOK é o guia de projetos e o COBIT, o de governança e controle.
+- 1 – 3 – 2 – 4. — o COBIT não é o guia de serviços; esse é o ITIL, e o ITIL não é o modelo de governança.
+- 3 – 2 – 1 – 4. — o PMBOK não trata de serviços, e a primeira finalidade pertence ao ITIL.
+- 2 – 3 – 4 – 1. — o COBIT é o modelo de governança e controle de TI, e a ISO/IEC 38500 é a de princípios de governança.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 6</b> – É INCORRETO afirmar, sobre governança de TI e suas referências:</p><ol type="A"><li>A governança de TI faz parte da governança corporativa.</li><li>O Balanced Scorecard é um instrumento usado para medir o desempenho da estratégia, inclusive a de TI.</li><li>A ISO/IEC 38500 (edições 2008 e 2015) apresenta os princípios de responsabilidade, estratégia, aquisição, desempenho, conformidade e comportamento humano.</li><li>ITIL e COBIT são modelos concorrentes, e a organização que adota um deve necessariamente abandonar o outro.</li><li>O alinhamento estratégico é um dos focos da governança de TI.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: ITIL e COBIT podem ser usados juntos; o guia conjunto ITGI/OGC (2008) recomenda o COBIT como modelo geral de controle e a ITIL como orientação detalhada de gerenciamento de serviços.
+Erro comum: achar que os modelos se excluem.
+Por que as demais estão erradas:
+- A governança de TI faz parte da governança corporativa. — afirmação correta: a TI deve estar integrada à direção da organização.
+- O Balanced Scorecard é um instrumento usado para medir o desempenho da estratégia, inclusive a de TI. — afirmação correta e ligada à área de foco de mensuração de desempenho.
+- A ISO/IEC 38500 (edições 2008 e 2015) apresenta os princípios de responsabilidade, estratégia, aquisição, desempenho, conformidade e comportamento humano. — afirmação correta: são os seis princípios dessas edições.
+- O alinhamento estratégico é um dos focos da governança de TI. — afirmação correta.</p></div></div>
+</section>
+<section class="cap"><h2>ITIL v3</h2>
+
+<p>ITIL (Information Technology Infrastructure Library) é um conjunto de boas práticas de <strong>gerenciamento de serviços de TI</strong>. O edital cita a <strong>versão 3</strong>, organizada em um <strong>ciclo de vida de 5 estágios</strong>, cada um descrito em um livro.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Versões:</strong> a ITIL v3 (2007, atualizada em 2011) foi substituída pela ITIL 4 (fevereiro de 2019), que trabalha com Sistema de Valor de Serviço e cadeia de valor de serviço. Para esta prova, valem os conceitos da v3.</li>
+</ul>
+</div>
+
+<h3>Ciclo de vida e processos de cada estágio</h3>
+<table>
+<thead><tr><th>Estágio</th><th>Objetivo</th><th>Processos principais</th></tr></thead>
+<tbody>
+<tr><td>Estratégia de Serviço</td><td>Definir a perspectiva, a posição, os planos e os padrões do provedor</td><td>Estratégia, portfólio de serviços, financeiro, demanda, relacionamento com o negócio</td></tr>
+<tr><td>Desenho de Serviço</td><td>Projetar os serviços, práticas, processos e políticas que realizam a estratégia</td><td>Catálogo de serviços, nível de serviço, disponibilidade, capacidade, continuidade, segurança da informação, fornecedores</td></tr>
+<tr><td>Transição de Serviço</td><td>Garantir que serviços novos, modificados ou retirados atendam às expectativas do negócio</td><td>Mudança, configuração e ativo, liberação e implantação, validação e teste, avaliação, conhecimento</td></tr>
+<tr><td>Operação de Serviço</td><td>Entregar e gerenciar os serviços nos níveis acordados</td><td>Evento, incidente, requisição, acesso, problema</td></tr>
+<tr><td>Melhoria Contínua de Serviço</td><td>Identificar e implementar melhorias, alinhando os serviços às necessidades do negócio</td><td>Processo de melhoria em 7 passos</td></tr>
+</tbody>
+</table>
+
+<h3>Conceitos básicos</h3>
+<ul>
+<li><strong>Serviço:</strong> meio de entregar valor ao cliente, sem que ele assuma custos e riscos específicos. Valor = <strong>utilidade</strong> (o que faz) + <strong>garantia</strong> (como funciona: disponibilidade, capacidade, continuidade, segurança).</li>
+<li><strong>SLA</strong> (acordo de nível de serviço): entre o provedor e o cliente. <strong>OLA</strong>: acordo interno entre áreas do provedor. <strong>Contrato de apoio (UC)</strong>: com fornecedor externo.</li>
+<li><strong>CMDB:</strong> base de dados com os itens de configuração (ICs) e seus relacionamentos; faz parte do Sistema de Gerenciamento de Configuração.</li>
+<li><strong>Função x processo:</strong> processo é um conjunto de atividades com entrada e saída; função é uma equipe ou grupo de pessoas, com as ferramentas que usa, que executa processos ou atividades. Service Desk, Gerenciamento Técnico, Operações de TI e Gerenciamento de Aplicativos são <strong>funções</strong> da Operação de Serviço.</li>
+</ul>
+
+<h3>Operação de Serviço: o que a banca mais cobra</h3>
+<table>
+<thead><tr><th>Item</th><th>Definição</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Incidente</td><td>Interrupção não planejada ou redução da qualidade de um serviço. Meta: restaurar o serviço o mais rápido possível</td><td>O e-mail parou de funcionar</td></tr>
+<tr><td>Problema</td><td>Causa raiz de um ou mais incidentes. Meta: achar e remover a causa, prevenir recorrência</td><td>Falha recorrente do servidor de e-mail</td></tr>
+<tr><td>Requisição de serviço</td><td>Pedido de usuário por informação, conselho, acesso ou serviço padrão (tratada no Cumprimento de Requisição)</td><td>Pedir instalação de software homologado</td></tr>
+<tr><td>Mudança</td><td>Adição, modificação ou remoção de algo que possa afetar serviços (tratada no Gerenciamento de Mudança)</td><td>Atualizar versão do banco de dados</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Solução de contorno (workaround):</strong> restaura o serviço sem eliminar a causa. <strong>Erro conhecido:</strong> problema com causa raiz identificada e solução de contorno, registrado no <strong>KEDB</strong>.</li>
+<li><strong>Evento:</strong> mudança de estado relevante para a gestão de um serviço de TI ou de outro item de configuração; o termo também designa o alerta ou a notificação. Eventos muitas vezes, mas não sempre, levam ao registro de incidentes.</li>
+<li><strong>Service Desk:</strong> ponto único de contato entre usuários e a TI. Tipos: local, centralizado, virtual e "follow-the-sun".</li>
+<li><strong>Mudança:</strong> tipos normal, padrão (pré-autorizada, baixo risco) e emergencial. <strong>RFC</strong> é a requisição de mudança; o <strong>CAB</strong> apoia a avaliação, a priorização, a autorização e o agendamento das mudanças; o <strong>ECAB</strong>, subgrupo do CAB, decide sobre as mudanças emergenciais, que seguem procedimento específico do Gerenciamento de Mudança.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> o incidente é tratado para restaurar o serviço; o problema é tratado para eliminar a causa.</li>
+<li>Erro comum: achar que resolver o incidente com solução de contorno encerra o problema. A causa raiz continua até ser corrigida.</li>
+<li><strong>Fato:</strong> pedir informação sobre um software novo ou solicitar instalação padrão é requisição, tratada no Cumprimento de Requisição.</li>
+<li>Erro comum: tratar o Service Desk como processo. Ele é uma função.</li>
+<li><strong>Fato:</strong> o Gerenciamento de Mudança está na Transição de Serviço; o de Incidente e o de Problema, na Operação de Serviço.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>5 estágios: Estratégia, Desenho, Transição, Operação, Melhoria Contínua.</li>
+<li>Valor = utilidade + garantia.</li>
+<li>Incidente restaura; problema elimina a causa; requisição atende pedido padrão; mudança altera o ambiente com controle.</li>
+<li>Service Desk é função e ponto único de contato.</li>
+<li>CMDB guarda ICs; KEDB guarda erros conhecidos.</li>
+</ul>
+</div>
+
+<h3 class="ex">Exercícios no estilo da banca (Fundatec)</h3>
+<div class="q"><p class="enun"><b>QUESTÃO 7</b> – Pela manhã, vários usuários informam que o sistema de protocolo está fora do ar. A equipe reinicia o servidor e o serviço volta, mas a mesma falha se repete toda semana. Para identificar e eliminar a causa raiz das falhas repetidas, o processo mais adequado, no contexto da ITIL V3, é o de Gerenciamento de:</p><ol type="A"><li>Incidente.</li><li>Cumprimento de Requisição.</li><li>Problema.</li><li>Mudança.</li><li>Eventos.</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: o Gerenciamento de Problema investiga a causa raiz de um ou mais incidentes e busca removê-la para evitar recorrência.
+Erro comum: achar que reiniciar o servidor resolveu o problema; isso restaurou o serviço, mas a causa continua.
+Por que as demais estão erradas:
+- Incidente. — busca restaurar o serviço com rapidez, não eliminar a causa raiz.
+- Cumprimento de Requisição. — trata pedidos padronizados dos usuários, não falhas recorrentes.
+- Mudança. — controla alterações no ambiente, não investiga causas.
+- Eventos. — monitora ocorrências do ambiente, sem análise de causa raiz.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 8</b> – Um analista liga para o Service Desk informando que não consegue acessar o sistema de folha de pagamento desde ontem, embora acessasse normalmente até então. No contexto da ITIL V3, o processo mais adequado para restaurar o serviço o mais rápido possível é o de Gerenciamento de:</p><ol type="A"><li>Problema.</li><li>Incidente.</li><li>Cumprimento de Requisição.</li><li>Mudança.</li><li>Nível de Serviço.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: incidente é a interrupção não planejada ou a redução da qualidade de um serviço; o objetivo é restaurar a operação normal com a máxima rapidez.
+Erro comum: achar que todo contato com o Service Desk é incidente; pedidos padronizados são requisições.
+Por que as demais estão erradas:
+- Problema. — busca a causa raiz, não a restauração imediata.
+- Cumprimento de Requisição. — atende pedidos padronizados, como redefinir uma senha; aqui houve interrupção de algo que funcionava.
+- Mudança. — controla a implantação de alterações.
+- Nível de Serviço. — negocia e monitora acordos de nível de serviço, sem tratar a falha em si.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 9</b> – Uma servidora solicita ao Service Desk a redefinição de sua senha de acesso, serviço padronizado e constante do catálogo. Segundo a ITIL V3, a solicitação deve ser tratada como:</p><ol type="A"><li>Incidente grave, no processo de Gerenciamento de Incidente.</li><li>Problema, no processo de Gerenciamento de Problema.</li><li>Mudança emergencial, avaliada pelo ECAB.</li><li>Mudança normal, avaliada pelo CAB.</li><li>Requisição de serviço, no Cumprimento de Requisição.</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: pedido de usuário por serviço padronizado (informação, conselho, redefinição de senha) é requisição de serviço e é tratado no Cumprimento de Requisição.
+Por que as demais estão erradas:
+- Incidente grave, no processo de Gerenciamento de Incidente. — não houve falha do serviço; trata-se de pedido padronizado.
+- Problema, no processo de Gerenciamento de Problema. — não há causa raiz a investigar.
+- Mudança emergencial, avaliada pelo ECAB. — não altera o ambiente de forma a exigir avaliação de mudança.
+- Mudança normal, avaliada pelo CAB. — pedidos padronizados de baixo risco não passam pelo CAB.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 10</b> – Sobre os estágios do ciclo de vida do serviço na ITIL V3 (edição 2011), analise as assertivas.
+
+I. A Estratégia de Serviço define a perspectiva, a posição, os planos e os padrões do provedor de serviços e inclui processos como o Gerenciamento do Portfólio de Serviços e o Gerenciamento Financeiro.
+II. O Desenho de Serviço inclui processos como o Gerenciamento de Capacidade e o Gerenciamento de Disponibilidade.
+III. A Operação de Serviço contém o processo de Gerenciamento de Mudança.
+IV. A Melhoria Contínua de Serviço identifica e implementa melhorias nos serviços de TI, para mantê-los alinhados às necessidades do negócio.
+
+Quais estão corretas?</p><ol type="A"><li>Apenas I e II.</li><li>Apenas II e III.</li><li>Apenas I, II e IV.</li><li>Apenas III e IV.</li><li>I, II, III e IV.</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: o Gerenciamento de Mudança pertence à Transição de Serviço; a Operação de Serviço contém evento, incidente, requisição, acesso e problema.
+Assertiva I: correta. Assertiva II: correta. Assertiva IV: correta.
+Assertiva III: errada. Erro comum: achar que mudança é atividade de operação por afetar o ambiente em produção; ela é controlada na Transição.
+Por isso estão corretas apenas I, II e IV.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 11</b> – Associe os processos da coluna 1 aos estágios do ciclo de vida da ITIL V3 da coluna 2.
+
+Coluna 1
+1. Gerenciamento do Portfólio de Serviços
+2. Gerenciamento de Capacidade
+3. Gerenciamento de Liberação e Implantação
+4. Gerenciamento de Problema
+
+Coluna 2
+( ) Estratégia de Serviço
+( ) Desenho de Serviço
+( ) Transição de Serviço
+( ) Operação de Serviço
+
+A ordem correta de preenchimento, de cima para baixo, é:</p><ol type="A"><li>2 – 1 – 3 – 4.</li><li>1 – 2 – 3 – 4.</li><li>1 – 2 – 4 – 3.</li><li>1 – 3 – 2 – 4.</li><li>4 – 2 – 3 – 1.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: portfólio de serviços = Estratégia; capacidade = Desenho; liberação e implantação = Transição; problema = Operação.
+Por que as demais estão erradas:
+- 2 – 1 – 3 – 4. — o portfólio é da Estratégia e a capacidade é do Desenho.
+- 1 – 2 – 4 – 3. — Liberação e Implantação é da Transição, e Problema é da Operação.
+- 1 – 3 – 2 – 4. — Capacidade pertence ao Desenho, e Liberação e Implantação, à Transição.
+- 4 – 2 – 3 – 1. — Problema é da Operação e o portfólio, da Estratégia.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 12</b> – Sobre o Service Desk na ITIL V3, é correto afirmar, EXCETO:</p><ol type="A"><li>É um processo do Desenho de Serviço, responsável por projetar serviços.</li><li>É uma função da Operação de Serviço.</li><li>É o ponto único de contato entre os usuários e a área de TI no dia a dia.</li><li>Pode ser organizado de forma local, centralizada ou virtual.</li><li>Registra e classifica incidentes e requisições de serviço.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: o Service Desk é uma função da Operação de Serviço e o ponto único de contato dos usuários; projetar serviços é papel do Desenho de Serviço.
+Erro comum: tratar o Service Desk como processo.
+Por que as demais estão erradas:
+- É uma função da Operação de Serviço. — afirmação correta.
+- É o ponto único de contato entre os usuários e a área de TI no dia a dia. — afirmação correta.
+- Pode ser organizado de forma local, centralizada ou virtual. — afirmação correta.
+- Registra e classifica incidentes e requisições de serviço. — afirmação correta.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 13</b> – É INCORRETO afirmar, sobre o Gerenciamento de Mudança na ITIL V3:</p><ol type="A"><li>A requisição de mudança (RFC) é o registro formal de uma proposta de mudança.</li><li>O CAB assessora a avaliação e a priorização das mudanças.</li><li>A mudança padrão é pré-autorizada, de baixo risco e segue procedimento estabelecido.</li><li>A mudança emergencial dispensa qualquer avaliação por causa da urgência.</li><li>O Gerenciamento de Mudança integra a Transição de Serviço.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: a mudança emergencial segue procedimento específico do Gerenciamento de Mudança, e as decisões sobre ela cabem ao ECAB, subgrupo do CAB.
+Erro comum: achar que urgência dispensa controle.
+Por que as demais estão erradas:
+- A requisição de mudança (RFC) é o registro formal de uma proposta de mudança. — afirmação correta.
+- O CAB assessora a avaliação e a priorização das mudanças. — afirmação correta.
+- A mudança padrão é pré-autorizada, de baixo risco e segue procedimento estabelecido. — afirmação correta.
+- O Gerenciamento de Mudança integra a Transição de Serviço. — afirmação correta.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 14</b> – A equipe de TI identificou a causa raiz de falhas recorrentes em um serviço, mas a correção definitiva só será possível no próximo semestre. Enquanto isso, os técnicos aplicam um procedimento que restaura o serviço sempre que a falha ocorre. Na ITIL V3, o problema com causa raiz identificada e solução de contorno documentada é denominado:</p><ol type="A"><li>Requisição de mudança (RFC), registrada no CMDB.</li><li>Evento, registrado no Service Desk.</li><li>Erro conhecido, registrado na base de erros conhecidos.</li><li>Incidente grave, registrado no catálogo de serviços.</li><li>Item de configuração, registrado no portfólio de serviços.</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: erro conhecido é o problema com causa raiz identificada e solução de contorno; fica registrado no KEDB.
+Erro comum: achar que a solução de contorno elimina o problema; ele só será encerrado com a correção da causa.
+Por que as demais estão erradas:
+- Requisição de mudança (RFC), registrada no CMDB. — a RFC propõe mudança; o CMDB guarda itens de configuração.
+- Evento, registrado no Service Desk. — evento é mudança de estado relevante para a gestão de um serviço ou item de configuração, não um problema com causa conhecida.
+- Incidente grave, registrado no catálogo de serviços. — incidente grave exige resposta urgente e o catálogo lista serviços ofertados.
+- Item de configuração, registrado no portfólio de serviços. — item de configuração é componente que precisa ser gerenciado.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 15</b> – Na ITIL V3, o acordo firmado entre a área de TI e outra área interna da própria organização, que apoia a entrega de um serviço ao cliente, é denominado:</p><ol type="A"><li>Acordo de nível de serviço (SLA).</li><li>Contrato de apoio (UC).</li><li>Catálogo de serviços.</li><li>Base de dados de gerenciamento de configuração (CMDB).</li><li>Acordo de nível operacional (OLA).</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: OLA é acordo interno entre áreas do provedor; SLA é com o cliente; contrato de apoio é com fornecedor externo.
+Por que as demais estão erradas:
+- Acordo de nível de serviço (SLA). — é firmado entre o provedor de serviços e o cliente.
+- Contrato de apoio (UC). — é firmado com um fornecedor externo.
+- Catálogo de serviços. — é a lista de serviços ofertados, não um acordo.
+- Base de dados de gerenciamento de configuração (CMDB). — armazena itens de configuração e seus relacionamentos.</p></div></div>
+</section>
+<section class="cap"><h2>ISO/IEC 20000</h2>
+
+<p>A ISO/IEC 20000 é a norma internacional de <strong>gestão de serviços de TI</strong>. Nasceu da norma britânica BS 15000, criada para refletir as práticas da ITIL, e pode ser implementada com a ITIL ou com outros modelos de boas práticas. Ao contrário da ITIL (boas práticas; a certificação ITIL é só de pessoas), a ISO/IEC 20000 permite <strong>certificar a organização</strong>.</p>
+
+<h3>Estrutura</h3>
+<ul>
+<li><strong>Parte 1 (20000-1):</strong> traz os <strong>requisitos</strong> (na edição 2005, o título era "Specification"; nas de 2011 e 2018, requisitos do sistema de gestão de serviços, SGS). É o critério usado pelo auditor na avaliação de conformidade, ou seja, na certificação.</li>
+<li><strong>Parte 2 (20000-2):</strong> orientações para aplicar o SGS (na edição 2005, o título era "Code of practice", código de prática).</li>
+<li>As edições 2005 e 2011 da Parte 1 adotam expressamente o ciclo <strong>PDCA</strong> (Planejar, Executar, Verificar, Agir); a de 2011 exige o PDCA em todas as partes do SGS e dos serviços.</li>
+<li>Os requisitos são genéricos e valem para todas as organizações, qualquer que seja o tipo, o porte ou a natureza dos serviços.</li>
+</ul>
+
+<h3>Grupos de processos (edição 2005)</h3>
+<table>
+<thead><tr><th>Grupo</th><th>Processos</th><th>Ideia</th></tr></thead>
+<tbody>
+<tr><td>Entrega</td><td>Nível de serviço, relatórios, continuidade e disponibilidade, orçamento e contabilização, capacidade, segurança da informação</td><td>Entregar o serviço combinado</td></tr>
+<tr><td>Relacionamento</td><td>Relacionamento com o negócio, gerenciamento de fornecedores</td><td>Alinhar cliente e fornecedor</td></tr>
+<tr><td>Resolução</td><td>Gerenciamento de incidente, gerenciamento de problema</td><td>Restaurar e eliminar causas</td></tr>
+<tr><td>Controle</td><td>Configuração, mudança</td><td>Controlar o ambiente</td></tr>
+<tr><td>Liberação</td><td>Gerenciamento de liberação</td><td>Colocar em produção</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li><strong>Versões:</strong> a ISO/IEC 20000-1 teve novas edições (2011 e 2018). A edição de 2018 adotou a estrutura comum das normas ISO de sistema de gestão (Anexo SL: contexto da organização, liderança, planejamento, suporte, operação, avaliação de desempenho, melhoria) e retirou a figura e as referências ao PDCA, porque vários métodos de melhoria podem ser usados. A prova de 2021 cita apenas "ISO/IEC 20.000".</li>
+<li><strong>Fato:</strong> a certificação ISO/IEC 20000 vale para a organização; a certificação ITIL é só de pessoas.</li>
+<li><strong>Fato:</strong> a Parte 1 traz os requisitos auditáveis e é a base da certificação.</li>
+<li>Erro comum: achar que a certificação se faz pela Parte 2, que só traz orientações.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>ISO/IEC 20000 = gestão de serviços de TI, certifica organizações.</li>
+<li>Parte 1 = requisitos; Parte 2 = orientações (código de prática na edição 2005).</li>
+<li>PDCA expresso nas edições 2005 e 2011; origem na BS 15000; pode ser usada com a ITIL.</li>
+<li>Grupos (2005): entrega, relacionamento, resolução, controle e liberação.</li>
+</ul>
+</div>
+
+<h3 class="ex">Exercícios no estilo da banca (Fundatec)</h3>
+<div class="q"><p class="enun"><b>QUESTÃO 16</b> – Sobre a norma ISO/IEC 20000, é correto afirmar:</p><ol type="A"><li>Aplica-se somente a grandes empresas privadas que vendem serviços de TI.</li><li>Permite certificar a organização, com base nos requisitos da Parte 1.</li><li>Define o ciclo de vida do serviço em cinco estágios, cada um em um livro.</li><li>Trata exclusivamente de gerenciamento de projetos de software.</li><li>É composta apenas de um código de prática com recomendações não auditáveis.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: a ISO/IEC 20000 é a norma de gestão de serviços de TI e a Parte 1 especifica requisitos que permitem certificar a organização.
+Erro comum: confundir a norma com a ITIL, cuja certificação é só de pessoas.
+Por que as demais estão erradas:
+- Aplica-se somente a grandes empresas privadas que vendem serviços de TI. — os requisitos valem para todas as organizações, de qualquer tipo ou porte.
+- Define o ciclo de vida do serviço em cinco estágios, cada um em um livro. — a estrutura de cinco livros é da ITIL v3.
+- Trata exclusivamente de gerenciamento de projetos de software. — trata de gestão de serviços de TI.
+- É composta apenas de um código de prática com recomendações não auditáveis. — a Parte 1 traz requisitos, usados na auditoria; a Parte 2 traz orientações (código de prática na edição 2005).</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 17</b> – Sobre a série ISO/IEC 20000, com a Parte 1 na edição de 2011, analise as assertivas.
+
+I. A Parte 1 especifica requisitos para o provedor de serviços planejar, implementar e melhorar um sistema de gestão de serviços.
+II. A Parte 2 traz orientações para a aplicação do sistema de gestão de serviços.
+III. A Parte 1 exige o ciclo PDCA (planejar, executar, verificar e agir) em todo o sistema de gestão de serviços.
+IV. A Parte 1 é restrita a empresas privadas de TI e não se aplica a órgãos públicos.
+
+Quais estão corretas?</p><ol type="A"><li>Apenas I e IV.</li><li>Apenas II e III.</li><li>Apenas I, II e III.</li><li>Apenas III e IV.</li><li>I, II, III e IV.</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: na edição 2011, a Parte 1 traz os requisitos do sistema de gestão de serviços e exige o PDCA; a Parte 2 traz orientações; os requisitos valem para todos os provedores de serviço, de qualquer tipo ou porte. (A edição 2018 retirou as referências ao PDCA.)
+Assertiva I: correta. Assertiva II: correta. Assertiva III: correta.
+Assertiva IV: errada. Erro comum: achar que a norma só serve a empresas privadas de TI; o tipo de organização não importa.
+Por isso estão corretas apenas I, II e III.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 18</b> – Associe os grupos de processos da ISO/IEC 20000 (edição 2005) da coluna 1 aos processos da coluna 2.
+
+Coluna 1
+1. Resolução
+2. Controle
+3. Relacionamento
+4. Entrega
+
+Coluna 2
+( ) Gerenciamento de configuração e de mudança.
+( ) Gerenciamento de incidente e de problema.
+( ) Gerenciamento de nível de serviço e de capacidade.
+( ) Gerenciamento de fornecedores.
+
+A ordem correta de preenchimento, de cima para baixo, é:</p><ol type="A"><li>1 – 2 – 4 – 3.</li><li>2 – 1 – 3 – 4.</li><li>3 – 1 – 4 – 2.</li><li>2 – 1 – 4 – 3.</li><li>4 – 2 – 1 – 3.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: Controle = configuração e mudança; Resolução = incidente e problema; Entrega = nível de serviço, capacidade, continuidade e outros; Relacionamento = negócio e fornecedores.
+Por que as demais estão erradas:
+- 1 – 2 – 4 – 3. — configuração e mudança são de Controle; incidente e problema, de Resolução.
+- 2 – 1 – 3 – 4. — nível de serviço e capacidade são de Entrega, e fornecedores, de Relacionamento.
+- 3 – 1 – 4 – 2. — configuração e mudança não são de Relacionamento, e fornecedores não são de Controle.
+- 4 – 2 – 1 – 3. — incidente e problema são de Resolução e nível de serviço e capacidade, de Entrega.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 19</b> – Uma empresa de tecnologia quer demonstrar a seus clientes que seus processos de gestão de serviços de TI atendem a requisitos internacionais auditáveis, por meio de certificação da organização. A referência mais adequada é:</p><ol type="A"><li>ITIL V3, cuja certificação é concedida à organização.</li><li>COBIT 4.1, por ser norma certificável de serviços.</li><li>ISO/IEC 20000-1.</li><li>PMBOK 5, que audita serviços de TI.</li><li>Manifesto Ágil, que especifica requisitos de serviço.</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: a ISO/IEC 20000-1 contém requisitos auditáveis e permite certificar a organização.
+Por que as demais estão erradas:
+- ITIL V3, cuja certificação é concedida à organização. — a certificação da ITIL é de pessoas; é um conjunto de boas práticas.
+- COBIT 4.1, por ser norma certificável de serviços. — é modelo de governança e controle, não norma certificável de serviços.
+- PMBOK 5, que audita serviços de TI. — é guia de gerenciamento de projetos.
+- Manifesto Ágil, que especifica requisitos de serviço. — declara valores e princípios, sem requisitos auditáveis.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 20</b> – É INCORRETO afirmar, sobre a relação entre a ISO/IEC 20000 e a ITIL:</p><ol type="A"><li>A ISO/IEC 20000 é publicação da ITIL e substitui os cinco livros do ciclo de vida.</li><li>Ambas tratam de gestão de serviços de TI.</li><li>A ITIL oferece orientação de boas práticas, enquanto a norma estabelece requisitos.</li><li>A norma tem origem na norma britânica BS 15000.</li><li>Uma organização pode adotar a ITIL como apoio para atender aos requisitos da norma.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: a ISO/IEC 20000 é norma internacional da ISO/IEC, com requisitos auditáveis; a ITIL é conjunto de boas práticas, e a norma não a substitui. A norma pode ser implementada com a ITIL ou com outros modelos.
+Erro comum: achar que a norma é parte da ITIL.
+Por que as demais estão erradas:
+- Ambas tratam de gestão de serviços de TI. — afirmação correta.
+- A ITIL oferece orientação de boas práticas, enquanto a norma estabelece requisitos. — afirmação correta.
+- A norma tem origem na norma britânica BS 15000. — afirmação correta.
+- Uma organização pode adotar a ITIL como apoio para atender aos requisitos da norma. — afirmação correta.</p></div></div>
+</section>
+<section class="cap"><h2>COBIT 4.1</h2>
+
+<p>O COBIT (Control Objectives for Information and related Technology), do ITGI/ISACA, é um modelo de <strong>governança e controle de TI</strong>. A versão do edital é a <strong>4.1</strong>, organizada em <strong>4 domínios e 34 processos</strong>.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Versões:</strong> o COBIT 5 (2012) separou governança (EDM) de gestão (APO, BAI, DSS, MEA) e o COBIT 2019 trouxe fatores de projeto e objetivos de governança e gestão. A estrutura PO, AI, DS, ME é do 4.1.</li>
+</ul>
+</div>
+
+<h3>Os 4 domínios</h3>
+<table>
+<thead><tr><th>Domínio</th><th>Sigla</th><th>Processos</th></tr></thead>
+<tbody>
+<tr><td>Planejar e Organizar</td><td>PO</td><td>10 (PO1 a PO10)</td></tr>
+<tr><td>Adquirir e Implementar</td><td>AI</td><td>7 (AI1 a AI7)</td></tr>
+<tr><td>Entregar e Suportar</td><td>DS</td><td>13 (DS1 a DS13)</td></tr>
+<tr><td>Monitorar e Avaliar</td><td>ME</td><td>4 (ME1 a ME4)</td></tr>
+</tbody>
+</table>
+<p>Soma: 10 + 7 + 13 + 4 = <strong>34 processos</strong>.</p>
+
+<h3>Processos em linhas gerais</h3>
+<ul>
+<li><strong>PO:</strong> plano estratégico de TI, arquitetura da informação, direção tecnológica, processos e organização de TI, investimentos, comunicação das metas, recursos humanos, qualidade, riscos, projetos.</li>
+<li><strong>AI:</strong> identificar soluções, adquirir e manter aplicativos e infraestrutura, habilitar operação e uso, adquirir recursos, gerenciar mudanças, instalar e homologar.</li>
+<li><strong>DS:</strong> níveis de serviço, serviços de terceiros, desempenho e capacidade, continuidade, segurança, custos, treinamento, service desk e incidentes (DS8), configuração (DS9), problemas (DS10), dados, ambiente físico, operações.</li>
+<li><strong>ME:</strong> monitorar o desempenho de TI, controles internos, conformidade com requisitos externos, prover governança de TI (ME4).</li>
+</ul>
+
+<h3>Elementos do modelo</h3>
+<ul>
+<li><strong>7 critérios de informação:</strong> eficácia, eficiência, confidencialidade, integridade, disponibilidade, conformidade e confiabilidade.</li>
+<li><strong>4 recursos de TI:</strong> aplicativos, informações, infraestrutura e pessoas.</li>
+<li><strong>5 áreas de foco:</strong> alinhamento estratégico, entrega de valor, gestão de recursos, gestão de riscos e mensuração de desempenho.</li>
+<li><strong>Modelo de maturidade (0 a 5):</strong> 0 inexistente, 1 inicial/ad hoc, 2 repetível porém intuitivo, 3 processo definido, 4 gerenciado e mensurável, 5 otimizado.</li>
+<li><strong>Metas e métricas:</strong> cascata de metas (negócio, TI, processo); medidas de resultado (outcome measures, chamadas de KGI antes do 4.1) e indicadores de desempenho (performance indicators, antes KPI); matriz RACI para responsabilidades; Balanced Scorecard como referência.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> o gerenciamento de projetos (PO10) é processo do domínio Planejar e Organizar; o de mudanças (AI6) é de Adquirir e Implementar; o de incidentes (DS8) e o de problemas (DS10) são de Entregar e Suportar.</li>
+<li>Erro comum: achar que "Entregar e Suportar" trata só de suporte ao usuário. Ele inclui níveis de serviço, continuidade, segurança, operações e ambiente físico.</li>
+<li><strong>Fato:</strong> no 4.1, o monitoramento e a governança de TI formam o domínio ME.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>4 domínios: PO (10), AI (7), DS (13), ME (4) = 34 processos.</li>
+<li>7 critérios de informação, 4 recursos de TI, 5 áreas de foco.</li>
+<li>Maturidade de 0 a 5.</li>
+<li>COBIT = modelo geral de governança e controle; a ITIL dá orientação detalhada de serviços (guia ITGI/OGC).</li>
+</ul>
+</div>
+
+<h3 class="ex">Exercícios no estilo da banca (Fundatec)</h3>
+<div class="q"><p class="enun"><b>QUESTÃO 21</b> – A estrutura do COBIT 4.1 é composta por:</p><ol type="A"><li>5 domínios e 34 processos.</li><li>3 domínios e 27 processos.</li><li>4 domínios e 40 processos.</li><li>6 domínios e 37 processos.</li><li>4 domínios e 34 processos.</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: o COBIT 4.1 tem 4 domínios (PO, AI, DS e ME) e 34 processos: 10 + 7 + 13 + 4.
+Por que as demais estão erradas:
+- 5 domínios e 34 processos. — são quatro domínios: PO, AI, DS e ME.
+- 3 domínios e 27 processos. — o modelo tem quatro domínios e 34 processos.
+- 4 domínios e 40 processos. — a soma dos processos dos quatro domínios é 34.
+- 6 domínios e 37 processos. — o número de domínios e de processos está incorreto.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 22</b> – Uma organização que adota o COBIT 4.1 está definindo o plano estratégico de TI, a arquitetura da informação e a avaliação de riscos de TI. Esses processos pertencem ao domínio:</p><ol type="A"><li>Adquirir e Implementar (AI).</li><li>Entregar e Suportar (DS).</li><li>Planejar e Organizar (PO).</li><li>Monitorar e Avaliar (ME).</li><li>Avaliar, Dirigir e Monitorar (EDM).</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: plano estratégico de TI (PO1), arquitetura da informação (PO2) e riscos (PO9) são processos do domínio Planejar e Organizar.
+Por que as demais estão erradas:
+- Adquirir e Implementar (AI). — trata de identificar, adquirir, implementar e manter soluções e mudanças.
+- Entregar e Suportar (DS). — trata da entrega dos serviços e do suporte, como service desk, continuidade e segurança.
+- Monitorar e Avaliar (ME). — trata de monitoração de desempenho, controles internos e conformidade.
+- Avaliar, Dirigir e Monitorar (EDM). — é domínio do COBIT 5; o COBIT 4.1 não o possui.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 23</b> – Associe os processos da coluna 2 aos domínios do COBIT 4.1 da coluna 1.
+
+Coluna 1
+1. Planejar e Organizar
+2. Adquirir e Implementar
+3. Entregar e Suportar
+4. Monitorar e Avaliar
+
+Coluna 2
+( ) Gerenciar mudanças.
+( ) Gerenciar o service desk e os incidentes.
+( ) Gerenciar projetos.
+( ) Prover governança de TI.
+
+A ordem correta de preenchimento, de cima para baixo, é:</p><ol type="A"><li>1 – 3 – 2 – 4.</li><li>2 – 1 – 3 – 4.</li><li>3 – 2 – 1 – 4.</li><li>2 – 3 – 4 – 1.</li><li>2 – 3 – 1 – 4.</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: mudanças = AI6; service desk e incidentes = DS8; projetos = PO10; governança de TI = ME4.
+Por que as demais estão erradas:
+- 1 – 3 – 2 – 4. — mudanças pertencem a Adquirir e Implementar, e projetos a Planejar e Organizar.
+- 2 – 1 – 3 – 4. — o service desk e os incidentes são do domínio Entregar e Suportar, e projetos, de Planejar e Organizar.
+- 3 – 2 – 1 – 4. — mudanças não são de Entregar e Suportar, e o service desk não é de Adquirir e Implementar.
+- 2 – 3 – 4 – 1. — projetos pertencem a Planejar e Organizar, e a governança de TI, a Monitorar e Avaliar.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 24</b> – Os critérios de informação do COBIT 4.1 são os seguintes, EXCETO:</p><ol type="A"><li>Escalabilidade.</li><li>Eficácia.</li><li>Integridade.</li><li>Disponibilidade.</li><li>Conformidade.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: os sete critérios são eficácia, eficiência, confidencialidade, integridade, disponibilidade, conformidade e confiabilidade.
+Por que as demais estão erradas:
+- Eficácia. — é um dos sete critérios.
+- Integridade. — é um dos sete critérios.
+- Disponibilidade. — é um dos sete critérios.
+- Conformidade. — é um dos sete critérios.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 25</b> – Sobre o modelo de maturidade do COBIT 4.1, analise as assertivas.
+
+I. O nível 0 representa a inexistência de processo.
+II. O nível 2 corresponde a processo repetível, porém intuitivo.
+III. O nível 3 corresponde a processo otimizado, com melhoria contínua.
+IV. O nível 5 corresponde a processo otimizado.
+
+Quais estão corretas?</p><ol type="A"><li>Apenas I, II e IV.</li><li>Apenas I e III.</li><li>Apenas II e III.</li><li>Apenas III e IV.</li><li>I, II, III e IV.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: a escala vai de 0 (inexistente) a 5 (otimizado), passando por 1 inicial/ad hoc, 2 repetível porém intuitivo, 3 processo definido e 4 gerenciado e mensurável.
+Assertiva I: correta. Assertiva II: correta. Assertiva IV: correta.
+Assertiva III: errada. Erro comum: achar que o nível 3 é o mais alto; ele é o de processo definido, e o otimizado é o 5.
+Por isso estão corretas apenas I, II e IV.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 26</b> – É INCORRETO afirmar, sobre o COBIT 4.1:</p><ol type="A"><li>Os recursos de TI são aplicativos, informações, infraestrutura e pessoas.</li><li>Os recursos de TI são apenas dois: hardware e software.</li><li>A cascata de metas liga as metas do negócio às de TI e às dos processos.</li><li>A matriz RACI é usada para atribuir responsabilidades nos processos.</li><li>Cada processo apresenta objetivos de controle e modelo de maturidade.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: os quatro recursos de TI do COBIT são aplicativos, informações, infraestrutura e pessoas.
+Erro comum: reduzir os recursos de TI a hardware e software.
+Por que as demais estão erradas:
+- Os recursos de TI são aplicativos, informações, infraestrutura e pessoas. — afirmação correta.
+- A cascata de metas liga as metas do negócio às de TI e às dos processos. — afirmação correta.
+- A matriz RACI é usada para atribuir responsabilidades nos processos. — afirmação correta.
+- Cada processo apresenta objetivos de controle e modelo de maturidade. — afirmação correta.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 27</b> – No COBIT 4.1, os processos do domínio Monitorar e Avaliar (ME) são:</p><ol type="A"><li>Definir o plano estratégico de TI, a arquitetura da informação, a direção tecnológica, gerenciar a qualidade, os riscos e os projetos.</li><li>Identificar soluções automatizadas, adquirir e manter software aplicativo e infraestrutura, gerenciar mudanças e instalar e homologar soluções.</li><li>Gerenciar níveis de serviço, serviços de terceiros, desempenho e capacidade, continuidade, segurança, problemas e operações.</li><li>Monitorar o desempenho de TI, monitorar os controles internos, assegurar a conformidade externa e prover a governança de TI.</li><li>Gerenciar investimentos, recursos humanos, configuração e ambiente físico, mais a comunicação das diretrizes da administração.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: o domínio ME tem 4 processos: desempenho de TI, controles internos, conformidade com requisitos externos e governança de TI.
+Por que as demais estão erradas:
+- Definir o plano estratégico de TI, a arquitetura da informação, a direção tecnológica, gerenciar a qualidade, os riscos e os projetos. — são processos de Planejar e Organizar.
+- Identificar soluções automatizadas, adquirir e manter software aplicativo e infraestrutura, gerenciar mudanças e instalar e homologar soluções. — são processos de Adquirir e Implementar.
+- Gerenciar níveis de serviço, serviços de terceiros, desempenho e capacidade, continuidade, segurança, problemas e operações. — são processos de Entregar e Suportar.
+- Gerenciar investimentos, recursos humanos, configuração e ambiente físico, mais a comunicação das diretrizes da administração. — mistura processos de Planejar e Organizar e de Entregar e Suportar.</p></div></div>
+</section>
+<section class="cap"><h2>PMBOK 5</h2>
+
+<p>O PMBOK (Guia do Conjunto de Conhecimentos em Gerenciamento de Projetos), do PMI, organiza o gerenciamento de projetos em <strong>5 grupos de processos</strong>, <strong>10 áreas de conhecimento</strong> e, na 5ª edição, <strong>47 processos</strong>.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Versões:</strong> o PMBOK 6 tem 49 processos e renomeou Tempo para Cronograma e Recursos Humanos para Recursos. O PMBOK 7 (2021) trocou os grupos de processos e as áreas de conhecimento por princípios e domínios de desempenho; a 8ª edição manteve princípios e domínios e voltou a trazer orientação sobre processos. Para esta prova, valem as 10 áreas e os 47 processos do PMBOK 5.</li>
+</ul>
+</div>
+
+<h3>Conceitos</h3>
+<ul>
+<li><strong>Projeto:</strong> esforço temporário empreendido para criar um produto, serviço ou resultado exclusivo. <strong>Elaboração progressiva</strong>: processo iterativo de aumentar o nível de detalhe do plano à medida que surgem mais informações e estimativas mais precisas.</li>
+<li><strong>Programa:</strong> projetos, subprogramas e atividades relacionados, gerenciados de forma coordenada para obter benefícios que não se obteriam gerenciando-os individualmente. <strong>Portfólio:</strong> projetos, programas, subportfólios e operações gerenciados em grupo para atingir objetivos estratégicos. <strong>PMO:</strong> escritório de gerenciamento de projetos.</li>
+<li><strong>Partes interessadas (stakeholders):</strong> indivíduo, grupo ou organização que pode afetar, ser afetado ou sentir-se afetado por uma decisão, atividade ou resultado do projeto. O gerente de projetos é a pessoa designada para liderar a equipe responsável por alcançar os objetivos do projeto.</li>
+<li><strong>Estruturas organizacionais:</strong> funcional (o gerente de projetos tem autoridade limitada), matricial (o gerente de projetos divide a autoridade com o gerente funcional) e projetizada (o gerente de projetos tem autoridade total para atribuir trabalho e aplicar recursos).</li>
+<li><strong>Ciclo de vida:</strong> série de fases pelas quais o projeto passa, do início ao término. Os grupos de processos não são fases do projeto.</li>
+</ul>
+
+<h3>Os 5 grupos de processos</h3>
+<p>Iniciação (2 processos), Planejamento (24), Execução (8), Monitoramento e Controle (11) e Encerramento (2). Total: 47.</p>
+
+<h3>As 10 áreas de conhecimento</h3>
+<table>
+<thead><tr><th>Área</th><th>Nº de processos</th><th>Destaques</th></tr></thead>
+<tbody>
+<tr><td>Integração</td><td>6</td><td>Termo de abertura, plano do projeto, controle integrado de mudanças, encerramento</td></tr>
+<tr><td>Escopo</td><td>6</td><td>Coletar requisitos, definir escopo, criar EAP, validar escopo, controlar escopo</td></tr>
+<tr><td>Tempo</td><td>7</td><td>Definir e sequenciar atividades, estimar, desenvolver cronograma</td></tr>
+<tr><td>Custos</td><td>4</td><td>Estimar custos, determinar orçamento</td></tr>
+<tr><td>Qualidade</td><td>3</td><td>Planejar, realizar garantia, controlar qualidade</td></tr>
+<tr><td>Recursos Humanos</td><td>4</td><td>Mobilizar, desenvolver e gerenciar a equipe</td></tr>
+<tr><td>Comunicações</td><td>3</td><td>Planejar, gerenciar e controlar</td></tr>
+<tr><td>Riscos</td><td>6</td><td>Identificar, análises qualitativa e quantitativa, respostas</td></tr>
+<tr><td>Aquisições</td><td>4</td><td>Planejar, conduzir, controlar e encerrar</td></tr>
+<tr><td>Partes Interessadas</td><td>4</td><td>Identificar, planejar, gerenciar e controlar o engajamento</td></tr>
+</tbody>
+</table>
+<p>A área de <strong>Partes Interessadas</strong> é a novidade do PMBOK 5 (a 4ª edição tinha 9 áreas e 42 processos).</p>
+
+<h3>Pontos importantes</h3>
+<ul>
+<li><strong>Termo de abertura:</strong> autoriza formalmente o projeto e dá autoridade ao gerente; é emitido pelo patrocinador ou iniciador do projeto.</li>
+<li><strong>EAP (WBS):</strong> decomposição hierárquica de todo o escopo do trabalho a ser executado pela equipe para atingir os objetivos e criar as entregas.</li>
+<li><strong>Validar escopo:</strong> processo de formalizar a aceitação das entregas concluídas do projeto; recebe as entregas verificadas, isto é, já conferidas quanto à correção no processo Controlar a qualidade.</li>
+<li><strong>Caminho crítico:</strong> a sequência de atividades que forma o caminho mais longo do projeto e determina a menor duração possível. Por isso, atrasar uma atividade crítica atrasa o término do projeto. Folga total é quanto uma atividade pode atrasar sem atrasar o término do projeto.</li>
+<li><strong>Restrição:</strong> fator limitante que afeta a execução de um portfólio, programa, projeto ou processo.</li>
+<li><strong>Valor agregado:</strong> gerenciamento do valor agregado (EVM) combina medidas de escopo, cronograma, custo e recursos para avaliar desempenho e progresso; usa valor planejado (VP), valor agregado (VA) e custo real (CR).</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> validar o escopo formaliza a aceitação das entregas concluídas; a conferência da correção das entregas ocorre antes, em Controlar a qualidade.</li>
+<li>Erro comum: confundir grupos de processos com fases do projeto. Grupos de processos não são fases.</li>
+<li><strong>Fato:</strong> o gerenciamento das partes interessadas é a 10ª área do PMBOK 5.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>5 grupos, 10 áreas, 47 processos (PMBOK 5).</li>
+<li>Grupos: iniciação, planejamento, execução, monitoramento e controle, encerramento.</li>
+<li>Área nova: Partes Interessadas.</li>
+<li>Projeto é temporário e exclusivo; programa e portfólio agrupam projetos.</li>
+<li>Termo de abertura autoriza o projeto; EAP decompõe o escopo.</li>
+</ul>
+</div>
+
+<h3 class="ex">Exercícios no estilo da banca (Fundatec)</h3>
+<div class="q"><p class="enun"><b>QUESTÃO 28</b> – Segundo o PMBOK 5, o gerenciamento de projetos é organizado em:</p><ol type="A"><li>9 áreas de conhecimento, 5 grupos de processos e 42 processos.</li><li>10 áreas de conhecimento, 5 grupos de processos e 49 processos.</li><li>5 áreas de conhecimento, 10 grupos de processos e 47 processos.</li><li>10 áreas de conhecimento, 5 grupos de processos e 47 processos.</li><li>8 áreas de conhecimento, 4 grupos de processos e 40 processos.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: o PMBOK 5 tem 10 áreas, 5 grupos (iniciação, planejamento, execução, monitoramento e controle, encerramento) e 47 processos.
+Por que as demais estão erradas:
+- 9 áreas de conhecimento, 5 grupos de processos e 42 processos. — são números da 4ª edição; a 5ª acrescentou a área de partes interessadas.
+- 10 áreas de conhecimento, 5 grupos de processos e 49 processos. — o número de 49 processos é do PMBOK 6.
+- 5 áreas de conhecimento, 10 grupos de processos e 47 processos. — os números de áreas e de grupos estão trocados.
+- 8 áreas de conhecimento, 4 grupos de processos e 40 processos. — os números não correspondem a nenhuma edição do guia.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 29</b> – Qual área de conhecimento foi acrescentada na quinta edição do PMBOK, em relação à quarta?</p><ol type="A"><li>Gerenciamento da Integração do Projeto.</li><li>Gerenciamento das Partes Interessadas.</li><li>Gerenciamento de Riscos do Projeto.</li><li>Gerenciamento das Aquisições do Projeto.</li><li>Gerenciamento das Comunicações do Projeto.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: a área de Partes Interessadas, com 4 processos, foi a novidade do PMBOK 5.
+Por que as demais estão erradas:
+- Gerenciamento da Integração do Projeto. — já existia na 4ª edição.
+- Gerenciamento de Riscos do Projeto. — já existia na 4ª edição.
+- Gerenciamento das Aquisições do Projeto. — já existia na 4ª edição.
+- Gerenciamento das Comunicações do Projeto. — já existia na 4ª edição.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 30</b> – Ao final de uma fase do projeto, as entregas, já verificadas internamente pela equipe, são apresentadas ao patrocinador, que as inspeciona e formaliza a aceitação. No PMBOK 5, esse processo é:</p><ol type="A"><li>Validar o escopo.</li><li>Controlar a qualidade.</li><li>Controlar o escopo.</li><li>Planejar o gerenciamento do escopo.</li><li>Realizar o controle integrado de mudanças.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: no PMBOK 5, Validar o escopo é o processo de formalizar a aceitação das entregas concluídas do projeto; ele recebe as entregas verificadas em Controlar a qualidade.
+Erro comum: confundir validar o escopo (aceitação formal) com controlar a qualidade (conferência da correção das entregas).
+Por que as demais estão erradas:
+- Controlar a qualidade. — confere a correção das entregas antes da aceitação; não formaliza a aceitação.
+- Controlar o escopo. — não é o processo de formalizar a aceitação das entregas.
+- Planejar o gerenciamento do escopo. — é processo de planejamento, não de aceitação de entregas.
+- Realizar o controle integrado de mudanças. — trata solicitações de mudança, não a aceitação de entregas.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 31</b> – Associe os processos da coluna 2 aos grupos de processos do PMBOK 5 da coluna 1.
+
+Coluna 1
+1. Iniciação
+2. Planejamento
+3. Execução
+4. Monitoramento e Controle
+
+Coluna 2
+( ) Desenvolver o termo de abertura do projeto.
+( ) Criar a estrutura analítica do projeto (EAP).
+( ) Gerenciar a equipe do projeto.
+( ) Controlar o cronograma.
+
+A ordem correta de preenchimento, de cima para baixo, é:</p><ol type="A"><li>2 – 1 – 3 – 4.</li><li>1 – 2 – 4 – 3.</li><li>1 – 3 – 2 – 4.</li><li>3 – 2 – 1 – 4.</li><li>1 – 2 – 3 – 4.</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: termo de abertura = Iniciação; EAP = Planejamento; gerenciar a equipe = Execução; controlar o cronograma = Monitoramento e Controle.
+Por que as demais estão erradas:
+- 2 – 1 – 3 – 4. — o termo de abertura é da Iniciação e a EAP, do Planejamento.
+- 1 – 2 – 4 – 3. — gerenciar a equipe é da Execução e controlar o cronograma, do Monitoramento e Controle.
+- 1 – 3 – 2 – 4. — a EAP é criada no Planejamento e a equipe é gerenciada na Execução.
+- 3 – 2 – 1 – 4. — o termo de abertura é da Iniciação, e gerenciar a equipe, da Execução.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 32</b> – Analise as assertivas abaixo sobre conceitos de gerenciamento de projetos definidos pelo PMI e assinale V, se verdadeiras, ou F, se falsas.
+
+( ) Projeto é um esforço temporário empreendido para criar um produto, serviço ou resultado exclusivo.
+( ) As atividades do caminho crítico possuem folga positiva e podem atrasar sem afetar o término do projeto.
+( ) Portfólio é o conjunto de projetos, programas, subportfólios e operações gerenciados em grupo para atingir objetivos estratégicos.
+( ) O termo de abertura autoriza formalmente o projeto e dá ao gerente de projetos autoridade para aplicar recursos.
+
+A ordem correta de preenchimento dos parênteses, de cima para baixo, é:</p><ol type="A"><li>V – F – F – V.</li><li>F – V – V – V.</li><li>V – V – V – F.</li><li>V – V – V – V.</li><li>V – F – V – V.</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: o caminho crítico é o caminho mais longo do projeto e determina a menor duração possível; por isso, atrasar uma atividade crítica atrasa o término do projeto.
+Primeira: verdadeira. Terceira: verdadeira. Quarta: verdadeira.
+Segunda: falsa. Erro comum: achar que uma atividade do caminho crítico pode atrasar sem afetar o término; isso só vale para quem tem folga total.
+Por isso a sequência é V – F – V – V.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 33</b> – As áreas de conhecimento do PMBOK 5 incluem as seguintes, EXCETO:</p><ol type="A"><li>Gerenciamento do Escopo.</li><li>Gerenciamento das Comunicações.</li><li>Gerenciamento da Governança de TI.</li><li>Gerenciamento das Partes Interessadas.</li><li>Gerenciamento dos Riscos.</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: as dez áreas são integração, escopo, tempo, custos, qualidade, recursos humanos, comunicações, riscos, aquisições e partes interessadas; governança de TI não é uma delas.
+Por que as demais estão erradas:
+- Gerenciamento do Escopo. — é área de conhecimento.
+- Gerenciamento das Comunicações. — é área de conhecimento.
+- Gerenciamento das Partes Interessadas. — é área de conhecimento.
+- Gerenciamento dos Riscos. — é área de conhecimento.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 34</b> – Segundo o PMI, o documento que autoriza formalmente a existência do projeto e dá ao gerente de projetos autoridade para aplicar recursos organizacionais às atividades é:</p><ol type="A"><li>A declaração do escopo do projeto.</li><li>O plano de gerenciamento do projeto.</li><li>A estrutura analítica do projeto (EAP).</li><li>O registro das partes interessadas.</li><li>O termo de abertura do projeto.</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: o termo de abertura é emitido pelo iniciador ou patrocinador e autoriza o projeto.
+Por que as demais estão erradas:
+- A declaração do escopo do projeto. — descreve o escopo, as principais entregas, as premissas e as restrições, sem autorizar o projeto.
+- O plano de gerenciamento do projeto. — define como o projeto será executado, monitorado e controlado.
+- A estrutura analítica do projeto (EAP). — decompõe o escopo em pacotes de trabalho.
+- O registro das partes interessadas. — lista as partes interessadas e informações sobre elas.</p></div></div>
+</section>
+<section class="cap"><h2>Manifesto Ágil, XP e Scrum</h2>
+
+<p>O Manifesto para Desenvolvimento Ágil de Software foi redigido em 2001 por 17 signatários. Ele declara <strong>4 valores</strong> e é detalhado em <strong>12 princípios</strong>. XP e Scrum são métodos que o aplicam. A prova de 2021 cobrou o Scrum de forma discursiva (eventos, artefatos e o que fazer com itens não concluídos), então vale decorar o Guia do Scrum.</p>
+
+<h3>Os 4 valores do Manifesto</h3>
+<ul>
+<li><strong>Indivíduos e interações</strong> mais que processos e ferramentas.</li>
+<li><strong>Software em funcionamento</strong> mais que documentação abrangente.</li>
+<li><strong>Colaboração com o cliente</strong> mais que negociação de contratos.</li>
+<li><strong>Responder a mudanças</strong> mais que seguir um plano.</li>
+</ul>
+<p>Os itens da direita têm valor, mas os da esquerda valem mais. Princípios de destaque: satisfazer o cliente com entregas contínuas e adiantadas de software de valor; aceitar mudanças de requisitos, mesmo tardias; entregar com frequência (de semanas a poucos meses, preferindo o menor prazo); software funcionando é a principal medida de progresso; ritmo sustentável; simplicidade ("a arte de maximizar a quantidade de trabalho não realizado"); equipes auto-organizadas; reflexão e ajuste periódicos.</p>
+
+<h3>XP (Extreme Programming)</h3>
+<ul>
+<li><strong>Valores:</strong> comunicação, simplicidade, feedback e coragem (1999); respeito foi acrescentado na 2ª edição de <em>Extreme Programming Explained</em>.</li>
+<li><strong>Práticas:</strong> jogo do planejamento, pequenas versões, metáfora, projeto simples, testes (incluindo TDD), refatoração, programação em pares, propriedade coletiva do código, integração contínua, ritmo sustentável, cliente presente (time inteiro) e padrões de codificação.</li>
+<li><strong>Papéis citados na literatura do XP:</strong> cliente, programador, coach (treinador) e rastreador (tracker); algumas fontes acrescentam testador e gerente.</li>
+<li>Ciclo: requisitos escritos como histórias de usuário, estimados no jogo do planejamento; pequenas versões frequentes; testes de aceitação escritos pelo cliente com os testadores.</li>
+</ul>
+
+<h3>Scrum (Guia do Scrum 2020)</h3>
+<p>Scrum é um framework leve para gerar valor por soluções adaptativas para problemas complexos. Baseia-se no <strong>empirismo</strong>: <strong>transparência, inspeção e adaptação</strong>. Valores: compromisso, foco, abertura, respeito e coragem.</p>
+
+<table>
+<thead><tr><th>Categoria</th><th>Itens</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Time Scrum (3 responsabilidades)</td><td>Product Owner, Scrum Master, Developers</td><td>Um só time, sem subtimes nem hierarquia; geralmente até 10 pessoas</td></tr>
+<tr><td>Eventos (5)</td><td>Sprint, Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective</td><td>A Sprint contém os outros quatro</td></tr>
+<tr><td>Artefatos (3)</td><td>Product Backlog, Sprint Backlog, Incremento</td><td>Cada um tem um compromisso</td></tr>
+</tbody>
+</table>
+
+<h3>Papéis</h3>
+<ul>
+<li><strong>Product Owner:</strong> maximiza o valor do produto; gerencia o Product Backlog (desenvolve e comunica o Product Goal, cria e ordena os itens). É uma pessoa, não um comitê.</li>
+<li><strong>Scrum Master:</strong> responsável por estabelecer o Scrum; serve ao time, ao Product Owner e à organização. É líder-servidor, não chefe do time.</li>
+<li><strong>Developers:</strong> criam qualquer aspecto de um Incremento utilizável a cada Sprint; planejam a Sprint (Sprint Backlog), seguem a Definição de Pronto e se adaptam diariamente.</li>
+</ul>
+
+<h3>Eventos</h3>
+<ul>
+<li><strong>Sprint:</strong> duração fixa de <strong>um mês ou menos</strong>; nova Sprint começa logo após o fim da anterior. Só o Product Owner pode cancelá-la.</li>
+<li><strong>Sprint Planning:</strong> define o trabalho da Sprint, respondendo por que a Sprint é valiosa (Sprint Goal), o que pode ser feito e como. Máximo de 8 horas para Sprint de um mês.</li>
+<li><strong>Daily Scrum:</strong> 15 minutos, para os Developers, todo dia, no mesmo horário e local; inspeciona o progresso rumo ao Sprint Goal.</li>
+<li><strong>Sprint Review:</strong> inspeciona o resultado da Sprint com as partes interessadas e adapta o Product Backlog. Máximo de 4 horas para Sprint de um mês. Não é mera apresentação.</li>
+<li><strong>Sprint Retrospective:</strong> o time inspeciona a si mesmo (pessoas, interações, processos, ferramentas, Definição de Pronto) e planeja melhorias. Máximo de 3 horas para Sprint de um mês.</li>
+</ul>
+
+<h3>Artefatos e compromissos</h3>
+<table>
+<thead><tr><th>Artefato</th><th>Compromisso</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td>Product Backlog</td><td>Product Goal (Meta do Produto)</td><td>Lista ordenada do que é necessário para melhorar o produto</td></tr>
+<tr><td>Sprint Backlog</td><td>Sprint Goal (Meta da Sprint)</td><td>Sprint Goal + itens selecionados + plano de entrega; pertence aos Developers</td></tr>
+<tr><td>Incremento</td><td>Definição de Pronto (DoD)</td><td>Passo concreto rumo ao Product Goal; só é Incremento se atender à DoD</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> o Guia do Scrum 2020 fala em Developers (não "Time de Desenvolvimento") e não prescreve mais as "três perguntas" da Daily Scrum.</li>
+<li><strong>Fato:</strong> itens do Sprint Backlog não concluídos ao fim da Sprint voltam ao Product Backlog para nova avaliação; a Sprint não é prorrogada.</li>
+<li>Erro comum: achar que o Scrum Master gerencia o time ou que a Sprint pode ser estendida para terminar o trabalho. Ela tem duração fixa.</li>
+<li><strong>Fato:</strong> o Sprint Goal não muda durante a Sprint; o escopo pode ser renegociado com o Product Owner à medida que se aprende mais.</li>
+<li><strong>Fato:</strong> Sprint Planning, Daily Scrum, Sprint Review e Sprint Retrospective são eventos dentro da Sprint. O Scrum Master não é dono da Daily.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Manifesto: 4 valores, 12 princípios.</li>
+<li>XP: valores comunicação, simplicidade, feedback, coragem, respeito; TDD, par, integração contínua.</li>
+<li>Scrum 2020: 3 papéis (PO, SM, Developers), 5 eventos, 3 artefatos com compromissos.</li>
+<li>Daily 15 min; Sprint até 1 mês; Planning 8 h, Review 4 h, Retro 3 h (Sprint de 1 mês).</li>
+<li>Product Backlog, Product Goal; Sprint Backlog, Sprint Goal; Incremento, Definição de Pronto.</li>
+</ul>
+</div>
+
+<h3 class="ex">Exercícios no estilo da banca (Fundatec)</h3>
+<div class="q"><p class="enun"><b>QUESTÃO 35</b> – O Manifesto Ágil declara, como um dos seus valores:</p><ol type="A"><li>Processos e ferramentas mais que indivíduos e interações.</li><li>Negociação de contratos mais que colaboração com o cliente.</li><li>Seguir um plano mais que responder a mudanças.</li><li>Software em funcionamento mais que documentação abrangente.</li><li>Documentação abrangente em lugar de software em funcionamento.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: os quatro valores colocam indivíduos e interações, software em funcionamento, colaboração com o cliente e resposta a mudanças acima de processos, documentação, contratos e planos. Os itens secundários têm valor, mas valem menos.
+Por que as demais estão erradas:
+- Processos e ferramentas mais que indivíduos e interações. — o Manifesto valoriza mais os indivíduos e as interações.
+- Negociação de contratos mais que colaboração com o cliente. — o Manifesto valoriza mais a colaboração com o cliente.
+- Seguir um plano mais que responder a mudanças. — o Manifesto valoriza mais responder a mudanças.
+- Documentação abrangente em lugar de software em funcionamento. — a documentação tem valor, mas o software em funcionamento vale mais.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 36</b> – Sobre a composição do Time Scrum segundo o Guia do Scrum 2020, é correto afirmar, EXCETO:</p><ol type="A"><li>Subdivide-se em times de desenvolvimento, de testes e de negócio, cada um com hierarquia.</li><li>É formado por um Scrum Master, um Product Owner e Developers.</li><li>É multifuncional e autogerenciado.</li><li>Não há subtimes nem hierarquias dentro do Time Scrum.</li><li>Todos os integrantes são responsáveis por criar um Incremento valioso e utilizável a cada Sprint.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: o Time Scrum é uma unidade coesa, sem subtimes nem hierarquias.
+Erro comum: achar que existem times separados de desenvolvimento e de testes dentro do Time Scrum.
+Por que as demais estão erradas:
+- É formado por um Scrum Master, um Product Owner e Developers. — afirmação correta.
+- É multifuncional e autogerenciado. — afirmação correta.
+- Não há subtimes nem hierarquias dentro do Time Scrum. — afirmação correta.
+- Todos os integrantes são responsáveis por criar um Incremento valioso e utilizável a cada Sprint. — afirmação correta.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 37</b> – Ao final da Sprint, dois itens do Sprint Backlog não foram concluídos e não atendem à Definição de Pronto. De acordo com o Guia do Scrum 2020, o procedimento adequado é:</p><ol type="A"><li>Estender a Sprint até que os itens sejam concluídos, respeitando o limite de um mês.</li><li>Incluí-los no Incremento e registrar a pendência de qualidade para a próxima Sprint.</li><li>Devolvê-los ao Product Backlog, sem incluí-los no Incremento.</li><li>Cancelar a Sprint, ato que cabe ao Scrum Master, e reiniciar o planejamento.</li><li>Movê-los automaticamente para a Sprint seguinte, sem reavaliação do Product Owner.</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: item que não atende à Definição de Pronto não é Incremento: volta ao Product Backlog, onde o Product Owner o reavalia.
+Erro comum: achar que a Sprint pode ser prorrogada para terminar o trabalho.
+Por que as demais estão erradas:
+- Estender a Sprint até que os itens sejam concluídos, respeitando o limite de um mês. — a Sprint tem duração fixa e não é estendida.
+- Incluí-los no Incremento e registrar a pendência de qualidade para a próxima Sprint. — só é Incremento o que atende à Definição de Pronto.
+- Cancelar a Sprint, ato que cabe ao Scrum Master, e reiniciar o planejamento. — só o Product Owner tem autoridade para cancelar a Sprint, o que pode ocorrer se o Sprint Goal se tornar obsoleto.
+- Movê-los automaticamente para a Sprint seguinte, sem reavaliação do Product Owner. — o Product Owner reavalia e reordena antes de qualquer nova seleção.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 38</b> – Segundo o Guia do Scrum 2020, é o responsável por maximizar o valor do produto resultante do trabalho do Time Scrum e pela gestão efetiva do Product Backlog:</p><ol type="A"><li>O Scrum Master.</li><li>O Product Owner.</li><li>Os Developers.</li><li>O gerente de projetos da organização.</li><li>O patrocinador do produto, em substituição ao time.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: o Product Owner é uma pessoa, não um comitê, e responde pelo valor do produto e pelo Product Backlog.
+Por que as demais estão erradas:
+- O Scrum Master. — é responsável por estabelecer o Scrum e a eficácia do time.
+- Os Developers. — criam o Incremento e planejam a Sprint.
+- O gerente de projetos da organização. — não é papel do Scrum.
+- O patrocinador do produto, em substituição ao time. — o Product Owner é uma pessoa do Time Scrum, e não um comitê ou substituto.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 39</b> – Associe os eventos do Scrum da coluna 1 aos seus propósitos da coluna 2.
+
+Coluna 1
+1. Sprint Planning
+2. Daily Scrum
+3. Sprint Review
+4. Sprint Retrospective
+
+Coluna 2
+( ) Inspecionar o progresso rumo ao Sprint Goal e adaptar o Sprint Backlog.
+( ) Inspecionar o resultado da Sprint com as partes interessadas e adaptar o Product Backlog.
+( ) Planejar formas de aumentar a qualidade e a eficácia do time.
+( ) Definir por que a Sprint é valiosa, o que pode ser feito e como.
+
+A ordem correta de preenchimento, de cima para baixo, é:</p><ol type="A"><li>1 – 3 – 4 – 2.</li><li>2 – 4 – 3 – 1.</li><li>3 – 2 – 4 – 1.</li><li>2 – 3 – 1 – 4.</li><li>2 – 3 – 4 – 1.</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: Daily = progresso rumo ao Sprint Goal; Review = resultado com as partes interessadas; Retrospectiva = melhoria do time; Planning = trabalho da Sprint.
+Erro comum: confundir a Review (produto) com a Retrospectiva (processo do time).
+Por que as demais estão erradas:
+- 1 – 3 – 4 – 2. — o planejamento define o trabalho da Sprint e a Daily inspeciona o progresso.
+- 2 – 4 – 3 – 1. — a inspeção com as partes interessadas é a Review, e a melhoria do time é a Retrospectiva.
+- 3 – 2 – 4 – 1. — a Review não inspeciona o progresso diário, e a Daily não é a inspeção com as partes interessadas.
+- 2 – 3 – 1 – 4. — o planejamento da Sprint é da Sprint Planning, e a melhoria do time, da Retrospectiva.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 40</b> – Sobre o Scrum segundo o Guia do Scrum 2020, analise as assertivas.
+
+I. A Daily Scrum é um evento de 15 minutos para os Developers.
+II. A Definição de Pronto é o compromisso do Product Backlog.
+III. A Sprint tem duração fixa de, no máximo, um mês.
+IV. A Sprint Review é o evento em que o Time Scrum e as partes interessadas inspecionam o resultado da Sprint.
+
+Quais estão corretas?</p><ol type="A"><li>Apenas I e II.</li><li>Apenas I, III e IV.</li><li>Apenas II e III.</li><li>Apenas II e IV.</li><li>I, II, III e IV.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: o compromisso do Product Backlog é o Product Goal; o do Sprint Backlog é o Sprint Goal; o do Incremento é a Definição de Pronto.
+Assertiva I: correta. Assertiva III: correta. Assertiva IV: correta.
+Assertiva II: errada. Erro comum: ligar a Definição de Pronto ao Product Backlog; ela pertence ao Incremento.
+Por isso estão corretas apenas I, III e IV.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 41</b> – Para uma Sprint de um mês, o tempo máximo da Sprint Review, segundo o Guia do Scrum 2020, é de:</p><ol type="A"><li>Duas horas.</li><li>Quatro horas.</li><li>Três horas.</li><li>Oito horas.</li><li>Quinze minutos.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: Sprint de um mês: Planning até 8 horas, Review até 4 horas, Retrospectiva até 3 horas; a Daily tem 15 minutos.
+Por que as demais estão erradas:
+- Duas horas. — o limite é de quatro horas.
+- Três horas. — é o limite máximo da Retrospectiva.
+- Oito horas. — é o limite máximo da Sprint Planning.
+- Quinze minutos. — é a duração da Daily Scrum.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 42</b> – No Scrum, o compromisso associado ao Incremento é:</p><ol type="A"><li>A Definição de Pronto.</li><li>O Product Goal.</li><li>O Sprint Goal.</li><li>A velocidade do time.</li><li>O plano de entrega da Sprint.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: Product Backlog tem o Product Goal; Sprint Backlog tem o Sprint Goal; Incremento tem a Definição de Pronto.
+Por que as demais estão erradas:
+- O Product Goal. — é o compromisso do Product Backlog.
+- O Sprint Goal. — é o compromisso do Sprint Backlog.
+- A velocidade do time. — é uma métrica, e não um compromisso do Guia do Scrum.
+- O plano de entrega da Sprint. — compõe o Sprint Backlog, e não define o compromisso do Incremento.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 43</b> – Um conjunto de práticas características do XP (Extreme Programming) é:</p><ol type="A"><li>Sprint Planning, Daily Scrum, Sprint Review e Sprint Retrospective.</li><li>Quadro visual, limite de itens em andamento e métricas de lead time.</li><li>Termo de abertura, EAP, caminho crítico e valor agregado.</li><li>Programação em pares, integração contínua, refatoração e TDD.</li><li>Mapa de empatia, proposta de valor e estrutura de custos.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: o XP prevê programação em pares, integração contínua, refatoração, TDD, propriedade coletiva do código, ritmo sustentável e cliente presente.
+Por que as demais estão erradas:
+- Sprint Planning, Daily Scrum, Sprint Review e Sprint Retrospective. — são eventos do Scrum.
+- Quadro visual, limite de itens em andamento e métricas de lead time. — são práticas do Kanban.
+- Termo de abertura, EAP, caminho crítico e valor agregado. — são conceitos do PMBOK.
+- Mapa de empatia, proposta de valor e estrutura de custos. — são elementos de canvas de negócio.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 44</b> – Os valores do XP são os seguintes, EXCETO:</p><ol type="A"><li>Comunicação.</li><li>Simplicidade.</li><li>Documentação abrangente.</li><li>Feedback.</li><li>Coragem.</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: os valores do XP são comunicação, simplicidade, feedback, coragem e respeito; a documentação abrangente não é valor, e o Manifesto Ágil a coloca abaixo do software em funcionamento.
+Por que as demais estão erradas:
+- Comunicação. — é um dos valores do XP.
+- Simplicidade. — é um dos valores do XP.
+- Feedback. — é um dos valores do XP.
+- Coragem. — é um dos valores do XP.</p></div></div>
+</section>
+<section class="cap"><h2>Kanban, Lean e OKR</h2>
+
+<p>Kanban e Lean tratam de <strong>fluxo e eliminação de desperdício</strong>. OKR trata de <strong>definir e acompanhar metas</strong>. A banca cobra definições curtas e a diferença para o Scrum.</p>
+
+<h3>Kanban</h3>
+<p>"Kanban" é palavra japonesa traduzida como "sinal" ou "quadro de sinalização": no Sistema Toyota de Produção, o kanban é o sinal que autoriza produzir ou retirar itens em um sistema puxado. O método Kanban para desenvolvimento de software tem raízes na manufatura enxuta (David J. Anderson). Funciona por <strong>sistema puxado</strong>: o trabalho novo é puxado quando há capacidade.</p>
+<ul>
+<li><strong>Quadro:</strong> colunas representam as etapas do fluxo (por exemplo, a fazer, em andamento, pronto).</li>
+<li><strong>Limite de trabalho em andamento (WIP):</strong> política que restringe a quantidade de trabalho permitida em uma parte do sistema (por exemplo, numa coluna); reduz a multitarefa e ajuda a aumentar a vazão.</li>
+<li><strong>Práticas (Kanban University):</strong> visualizar, limitar o WIP, gerenciar o fluxo, tornar explícitas as políticas, implementar ciclos de feedback e melhorar colaborativamente, evoluir experimentalmente.</li>
+<li><strong>Métricas:</strong> lead time do cliente (do recebimento da solicitação até a entrega), cycle time (tempo decorrido entre o início e o término do item), WIP (itens iniciados e não terminados) e vazão (throughput: itens terminados por unidade de tempo).</li>
+<li>Não define papéis próprios (o Kanban Guide fala só em membros do sistema Kanban); as revisões podem ser contínuas, em intervalos regulares ou as duas coisas; a mudança é evolutiva, começando pelo que se faz hoje.</li>
+</ul>
+
+<table>
+<thead><tr><th>Ponto</th><th>Scrum</th><th>Kanban</th></tr></thead>
+<tbody>
+<tr><td>Cadência</td><td>Sprints de duração fixa (um mês ou menos)</td><td>Sem iteração obrigatória; revisões contínuas ou periódicas</td></tr>
+<tr><td>Papéis</td><td>PO, SM, Developers</td><td>Nenhum prescrito</td></tr>
+<tr><td>Limite</td><td>Itens selecionados na Sprint Planning</td><td>Limite de WIP</td></tr>
+</tbody>
+</table>
+
+<h3>Lean</h3>
+<p>O termo <strong>produção enxuta</strong> (lean) foi cunhado por pesquisadores do MIT para descrever o Sistema Toyota de Produção. Os 5 princípios (Womack e Jones, 1996): especificar o valor do ponto de vista do cliente, identificar o fluxo de valor, fazer o fluxo, deixar o cliente puxar e buscar a perfeição.</p>
+<p>No software (Mary e Tom Poppendieck), os <strong>7 princípios do Lean Software Development</strong>: eliminar desperdícios, amplificar o aprendizado, decidir o mais tarde possível, entregar o mais rápido possível, empoderar a equipe, construir com integridade e ver o todo.</p>
+<ul>
+<li>Desperdícios no software (Poppendieck, 2003): trabalho parcialmente pronto, processos extras, funcionalidades extras, troca de tarefas, espera, movimentação (passagens de trabalho) e defeitos.</li>
+<li><strong>Kaizen:</strong> palavra japonesa que significa melhoria contínua. <strong>Just in time:</strong> produzir e entregar só o necessário, quando necessário e na quantidade necessária.</li>
+</ul>
+
+<h3>OKR (Objectives and Key Results)</h3>
+<p>Método de gestão de metas criado por Andy Grove na Intel; John Doerr o apresentou aos fundadores do Google em 1999.</p>
+<ul>
+<li><strong>Objetivo (O):</strong> o que se quer alcançar; significativo, concreto, orientado à ação e, de preferência, inspirador. Os ciclos costumam ser trimestrais.</li>
+<li><strong>Resultados-chave (KR):</strong> mensuráveis e verificáveis, avaliados com número (o Google usa escala de 0 a 1,0); mostram se o objetivo foi atingido; são poucos por objetivo.</li>
+<li>OKRs públicos dentro da organização, para que todos vejam os objetivos; metas ousadas, em que a nota média de 0,6 a 0,7 é considerada o ponto ideal (Google).</li>
+<li>OKR não é lista de tarefas. Segundo John Doerr, o OKR deve ficar separado da remuneração (salário e bônus), para não estimular metas fáceis.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> o objetivo do OKR diz o que se quer alcançar; o resultado-chave é mensurável e verificável.</li>
+<li>Erro comum: tratar o resultado-chave como atividade ("fazer reunião"). Ele mede resultado, não tarefa.</li>
+<li><strong>Fato:</strong> o limite de WIP e a sinalização para puxar trabalho caracterizam o sistema Kanban; sem eles há apenas um quadro visual.</li>
+<li><strong>Fato:</strong> o lead time do cliente começa quando a solicitação é recebida e inclui a espera na fila; o cycle time começa quando o trabalho é iniciado.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Kanban: quadro, WIP, fluxo puxado, métricas de lead e cycle time.</li>
+<li>Lean: valor, eliminar desperdício, melhoria contínua, origem Toyota.</li>
+<li>OKR: objetivo + resultados-chave mensuráveis; ciclos em geral trimestrais; transparência; separado da remuneração.</li>
+</ul>
+</div>
+
+<h3 class="ex">Exercícios no estilo da banca (Fundatec)</h3>
+<div class="q"><p class="enun"><b>QUESTÃO 45</b> – O que diferencia o método Kanban de um simples quadro de tarefas é:</p><ol type="A"><li>Limitar o trabalho em andamento (WIP) em cada etapa, com produção puxada.</li><li>Organizar o trabalho em Sprints de duração fixa, com planejamento no início de cada uma.</li><li>Exigir os papéis de Product Owner e Scrum Master.</li><li>Planejar todo o escopo antes do início e congelá-lo até o final.</li><li>Dispensar a visualização do fluxo de trabalho.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: o Kanban visualiza o fluxo e limita o WIP; o trabalho é puxado quando há capacidade.
+Erro comum: achar que o Kanban é só um quadro com colunas.
+Por que as demais estão erradas:
+- Organizar o trabalho em Sprints de duração fixa, com planejamento no início de cada uma. — é característica do Scrum.
+- Exigir os papéis de Product Owner e Scrum Master. — o Kanban não prescreve papéis.
+- Planejar todo o escopo antes do início e congelá-lo até o final. — o Kanban trabalha com fluxo contínuo e mudança evolutiva.
+- Dispensar a visualização do fluxo de trabalho. — visualizar o fluxo é a primeira prática do método.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 46</b> – Em uma equipe de suporte, a coluna "em análise" tem 15 cartões enquanto a coluna "em teste" está vazia, e o tempo de entrega cresce. A prática do Kanban que ajuda a evitar esse acúmulo é:</p><ol type="A"><li>Fixar Sprints de duas semanas.</li><li>Aumentar o número de reuniões diárias.</li><li>Retirar as políticas explícitas do quadro.</li><li>Limitar o trabalho em andamento (WIP) nas colunas.</li><li>Abrir mais itens em paralelo para aproveitar a capacidade da equipe.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: o limite de WIP restringe a quantidade de trabalho em cada parte do fluxo; reduz a multitarefa, ajuda a aumentar a vazão e faz a equipe só puxar trabalho novo quando há capacidade.
+Por que as demais estão erradas:
+- Fixar Sprints de duas semanas. — é prática do Scrum, e não elimina o acúmulo.
+- Aumentar o número de reuniões diárias. — não limita a quantidade de itens em andamento.
+- Retirar as políticas explícitas do quadro. — tornar as políticas explícitas é uma das práticas do Kanban.
+- Abrir mais itens em paralelo para aproveitar a capacidade da equipe. — aumenta o acúmulo e o tempo de espera.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 47</b> – Na cultura Lean aplicada ao desenvolvimento de software, são considerados desperdícios os seguintes itens, EXCETO:</p><ol type="A"><li>Trabalho parcialmente pronto, que consome esforço sem entregar valor.</li><li>Funcionalidades que ninguém utiliza e que aumentam o custo de manutenção.</li><li>Retrabalho causado por defeitos encontrados tarde no processo.</li><li>Esperas por aprovações que atrasam a entrega ao cliente.</li><li>Entrega frequente de pequenos incrementos validados com o cliente.</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: entregar rápido e em pequenos lotes, com feedback do cliente, é princípio do Lean; desperdício é o que não agrega valor.
+Por que as demais estão erradas:
+- Trabalho parcialmente pronto, que consome esforço sem entregar valor. — é desperdício, pois consome esforço sem gerar valor entregue.
+- Funcionalidades que ninguém utiliza e que aumentam o custo de manutenção. — são desperdício.
+- Retrabalho causado por defeitos encontrados tarde no processo. — é desperdício.
+- Esperas por aprovações que atrasam a entrega ao cliente. — são desperdício.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 48</b> – Sobre OKR (Objectives and Key Results), é correto afirmar:</p><ol type="A"><li>O objetivo é um número exato, e os resultados-chave são descrições subjetivas.</li><li>O objetivo diz o que se quer alcançar; os resultados-chave são mensuráveis.</li><li>Os resultados-chave são listas de tarefas a serem executadas.</li><li>As metas são definidas pela alta direção e mantidas sem visibilidade para as demais áreas.</li><li>Segundo John Doerr, o OKR deve ser atrelado diretamente à remuneração.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: no OKR, o objetivo diz o que se quer alcançar e os resultados-chave são mensuráveis e verificáveis; os ciclos costumam ser trimestrais.
+Erro comum: tratar o resultado-chave como atividade ("fazer uma reunião") em vez de medida de resultado.
+Por que as demais estão erradas:
+- O objetivo é um número exato, e os resultados-chave são descrições subjetivas. — a natureza dos dois está trocada.
+- Os resultados-chave são listas de tarefas a serem executadas. — medem resultados, e não tarefas.
+- As metas são definidas pela alta direção e mantidas sem visibilidade para as demais áreas. — os OKRs são públicos dentro da organização.
+- Segundo John Doerr, o OKR deve ser atrelado diretamente à remuneração. — Doerr defende separar o OKR da remuneração (salário e bônus), para não estimular metas fáceis.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 49</b> – Analise as assertivas abaixo sobre Kanban, Lean e OKR e assinale V, se verdadeiras, ou F, se falsas.
+
+( ) O lead time do cliente vai do recebimento da solicitação até a entrega e inclui o tempo de espera.
+( ) O Lean tem origem no Sistema Toyota de Produção.
+( ) O Kanban exige iterações de duração fixa de duas semanas.
+( ) O OKR costuma trabalhar com ciclos curtos, como o trimestral.
+
+A ordem correta de preenchimento dos parênteses, de cima para baixo, é:</p><ol type="A"><li>V – F – F – V.</li><li>F – V – F – V.</li><li>V – V – V – F.</li><li>V – V – F – V.</li><li>V – V – V – V.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: o Kanban trabalha com fluxo contínuo e não prescreve iterações de duração fixa.
+Primeira: verdadeira. Segunda: verdadeira. Quarta: verdadeira.
+Terceira: falsa. Erro comum: confundir o Kanban com o Scrum, que tem Sprints de duração fixa.
+Por isso a sequência é V – V – F – V.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 50</b> – Associe os conceitos da coluna 1 às definições da coluna 2.
+
+Coluna 1
+1. Lead time
+2. WIP
+3. Kaizen
+4. Resultado-chave (KR)
+
+Coluna 2
+( ) Melhoria contínua.
+( ) Quantidade de itens em andamento.
+( ) Tempo entre a solicitação e a entrega de um item.
+( ) Medida quantitativa que indica o avanço rumo a um objetivo.
+
+A ordem correta de preenchimento, de cima para baixo, é:</p><ol type="A"><li>2 – 3 – 1 – 4.</li><li>3 – 1 – 2 – 4.</li><li>3 – 2 – 1 – 4.</li><li>3 – 2 – 4 – 1.</li><li>1 – 2 – 3 – 4.</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: Kaizen = melhoria contínua; WIP = itens em andamento; lead time = da solicitação à entrega; KR = medida de avanço do objetivo.
+Por que as demais estão erradas:
+- 2 – 3 – 1 – 4. — Kaizen é a melhoria contínua, e WIP é a quantidade de itens em andamento.
+- 3 – 1 – 2 – 4. — WIP é a quantidade de itens em andamento, e lead time é o tempo até a entrega.
+- 3 – 2 – 4 – 1. — lead time é o tempo entre a solicitação e a entrega, e o resultado-chave mede o avanço rumo ao objetivo.
+- 1 – 2 – 3 – 4. — Lead time e Kaizen estão trocados.</p></div></div>
+</section>
+<section class="cap"><h2>Canvas, proposição de valor e Management 3.0</h2>
+
+<p>Canvas são quadros visuais que organizam ideias em blocos. Três estão no edital: o Business Model Canvas, o Project Model Canvas e o Canvas da Proposta de Valor. Management 3.0 trata de liderança e gestão de equipes ágeis.</p>
+
+<h3>Business Model Canvas (BMC)</h3>
+<p>Proposto por Alexander Osterwalder (2005, em trabalho orientado por Yves Pigneur): descreve em uma página como a organização cria, entrega e captura valor, em <strong>9 blocos</strong>.</p>
+<table>
+<thead><tr><th>Grupo</th><th>Blocos</th><th>Ideia</th></tr></thead>
+<tbody>
+<tr><td>Oferta</td><td>Proposta de valor</td><td>O que se oferece</td></tr>
+<tr><td>Clientes</td><td>Segmentos de clientes, canais, relacionamento com clientes</td><td>Para quem e como se chega a ele</td></tr>
+<tr><td>Infraestrutura</td><td>Atividades-chave, recursos principais, parcerias principais</td><td>Como se entrega</td></tr>
+<tr><td>Finanças</td><td>Estrutura de custos, fontes de receita</td><td>Quanto custa e quanto rende</td></tr>
+</tbody>
+</table>
+
+<h3>Proposição de valor</h3>
+<p>A <strong>proposta de valor</strong> é o conjunto de produtos e serviços que a organização oferece para atender às necessidades dos clientes. O <strong>Value Proposition Canvas</strong> detalha esse bloco do BMC em duas partes.</p>
+<ul>
+<li><strong>Perfil do cliente:</strong> tarefas (o que o cliente tenta fazer), dores e ganhos.</li>
+<li><strong>Mapa de valor:</strong> produtos e serviços, aliviadores de dores e criadores de ganhos.</li>
+<li><strong>Encaixe (fit):</strong> quando o mapa de valor responde às dores, ganhos e tarefas do cliente.</li>
+</ul>
+
+<h3>Project Model Canvas (PMC)</h3>
+<p>Criado por José Finocchio Júnior: modelo visual para planejar projeto em uma página, com blocos agrupados nas perguntas <strong>Por quê? O quê? Quem? Como? Quando? Quanto?</strong></p>
+<ul>
+<li>Por quê: justificativas, objetivos (SMART) e benefícios.</li>
+<li>O quê: produto, requisitos.</li>
+<li>Quem: stakeholders externos e equipe.</li>
+<li>Como: premissas, grupos de entregas e restrições.</li>
+<li>Quando e quanto: riscos, linha do tempo e custos.</li>
+</ul>
+
+<h3>Management 3.0</h3>
+<p>Abordagem de Jurgen Appelo para gestão e liderança em organizações ágeis, vistas como sistemas complexos adaptativos, e não como máquinas. Para Appelo, todo mundo gerencia alguma coisa: as pessoas devem liderar os colegas, e não controlá-los. As <strong>6 visões</strong>:</p>
+<table>
+<thead><tr><th>Visão</th><th>Tradução</th></tr></thead>
+<tbody>
+<tr><td>Energize People</td><td>Energizar as pessoas</td></tr>
+<tr><td>Empower Teams</td><td>Dar autonomia às equipes</td></tr>
+<tr><td>Align Constraints</td><td>Alinhar as restrições</td></tr>
+<tr><td>Develop Competence</td><td>Desenvolver competências</td></tr>
+<tr><td>Grow Structure</td><td>Fazer crescer a estrutura</td></tr>
+<tr><td>Improve Everything</td><td>Melhorar tudo</td></tr>
+</tbody>
+</table>
+<p>Práticas: Moving Motivators, Delegation Poker, Kudo Box, Merit Money, Celebration Grids, Team Competency Matrix (matriz de competências).</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> o BMC descreve o modelo de negócio da organização; o PMC descreve um projeto; o Value Proposition Canvas detalha o bloco proposta de valor do BMC.</li>
+<li>Erro comum: achar que o PMC é uma versão do BMC com outro nome. Os blocos e a finalidade são diferentes.</li>
+<li><strong>Fato:</strong> no Value Proposition Canvas, "dores" e "ganhos" pertencem ao perfil do cliente.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>BMC: 9 blocos, criado por Osterwalder e Pigneur.</li>
+<li>Proposta de valor: perfil do cliente (tarefas, dores, ganhos) + mapa de valor.</li>
+<li>PMC: projeto em uma página (por quê, o quê, quem, como, quando, quanto).</li>
+<li>Management 3.0: Jurgen Appelo; organização como sistema complexo adaptativo; 6 visões.</li>
+</ul>
+</div>
+
+<h3 class="ex">Exercícios no estilo da banca (Fundatec)</h3>
+<div class="q"><p class="enun"><b>QUESTÃO 51</b> – Os blocos do Business Model Canvas (BMC) incluem os seguintes, EXCETO:</p><ol type="A"><li>Proposta de valor.</li><li>Linha do tempo.</li><li>Segmentos de clientes.</li><li>Estrutura de custos.</li><li>Parcerias principais.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: o BMC tem nove blocos; a linha do tempo é bloco do Project Model Canvas.
+Por que as demais estão erradas:
+- Proposta de valor. — é bloco do BMC.
+- Segmentos de clientes. — é bloco do BMC.
+- Estrutura de custos. — é bloco do BMC.
+- Parcerias principais. — é bloco do BMC.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 52</b> – O Project Model Canvas (PMC) é uma ferramenta que:</p><ol type="A"><li>Organiza o planejamento do projeto em uma página, em blocos visuais.</li><li>Descreve em nove blocos como uma organização cria, entrega e captura valor para seus clientes.</li><li>Detalha as dores, os ganhos e as tarefas do cliente em relação ao produto.</li><li>Define metas com objetivos e resultados-chave trimestrais.</li><li>Substitui o plano de gerenciamento do projeto do PMBOK, dispensando outros documentos.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: o PMC, de José Finocchio Júnior, organiza o projeto em um quadro visual, com justificativas, objetivos, benefícios, produto, requisitos, entregas, riscos, linha do tempo e custos.
+Erro comum: achar que o PMC é o BMC aplicado a projetos, com os mesmos blocos.
+Por que as demais estão erradas:
+- Descreve em nove blocos como uma organização cria, entrega e captura valor para seus clientes. — é a descrição do Business Model Canvas.
+- Detalha as dores, os ganhos e as tarefas do cliente em relação ao produto. — é a descrição do Canvas da Proposta de Valor.
+- Define metas com objetivos e resultados-chave trimestrais. — é a descrição do OKR.
+- Substitui o plano de gerenciamento do projeto do PMBOK, dispensando outros documentos. — o PMC apoia o planejamento inicial, e não elimina a necessidade de documentos do projeto.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 53</b> – No Canvas da Proposta de Valor, pertencem ao perfil do cliente:</p><ol type="A"><li>Produtos e serviços, aliviadores de dores e criadores de ganhos.</li><li>Canais, relacionamento com clientes e fontes de receita.</li><li>Parcerias principais, atividades-chave e recursos principais.</li><li>Estrutura de custos e linha do tempo.</li><li>Tarefas, dores e ganhos.</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: perfil do cliente = tarefas, dores e ganhos; mapa de valor = produtos e serviços, aliviadores de dores e criadores de ganhos; o encaixe ocorre quando um responde ao outro.
+Por que as demais estão erradas:
+- Produtos e serviços, aliviadores de dores e criadores de ganhos. — compõem o mapa de valor.
+- Canais, relacionamento com clientes e fontes de receita. — são blocos do Business Model Canvas.
+- Parcerias principais, atividades-chave e recursos principais. — são blocos do grupo infraestrutura do BMC.
+- Estrutura de custos e linha do tempo. — não fazem parte do perfil do cliente.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 54</b> – A ideia central do Management 3.0, de Jurgen Appelo, é:</p><ol type="A"><li>Aplicar um modelo de maturidade de cinco níveis aos processos de software e certificar a organização.</li><li>Dividir o trabalho em Sprints, com Product Owner e Scrum Master, e entregar incrementos a cada ciclo.</li><li>Tratar a organização como sistema complexo adaptativo, com a gestão compartilhada com as equipes.</li><li>Definir objetivos e resultados-chave trimestrais.</li><li>Centralizar a decisão no gerente, cabendo à equipe apenas executar o que for determinado.</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: o Management 3.0 vê a organização como sistema complexo adaptativo, defende que as pessoas liderem os colegas em vez de controlá-los e oferece práticas como Moving Motivators, Delegation Poker e Kudo Box.
+Por que as demais estão erradas:
+- Aplicar um modelo de maturidade de cinco níveis aos processos de software e certificar a organização. — descreve um modelo de maturidade com certificação, que não é a proposta do Management 3.0.
+- Dividir o trabalho em Sprints, com Product Owner e Scrum Master, e entregar incrementos a cada ciclo. — é o framework Scrum.
+- Definir objetivos e resultados-chave trimestrais. — é o método OKR.
+- Centralizar a decisão no gerente, cabendo à equipe apenas executar o que for determinado. — contraria a proposta, que defende empoderar as equipes.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 55</b> – Associe as ferramentas da coluna 1 às descrições da coluna 2.
+
+Coluna 1
+1. Business Model Canvas
+2. Value Proposition Canvas
+3. Project Model Canvas
+4. Management 3.0
+
+Coluna 2
+( ) Detalha o encaixe entre as dores e os ganhos do cliente e os produtos e serviços ofertados.
+( ) Descreve nove blocos do modelo de negócio da organização.
+( ) Organiza justificativas, objetivos, benefícios e entregas de um projeto em um quadro.
+( ) Reúne práticas de liderança, como Delegation Poker e Moving Motivators.
+
+A ordem correta de preenchimento, de cima para baixo, é:</p><ol type="A"><li>1 – 2 – 3 – 4.</li><li>2 – 3 – 1 – 4.</li><li>2 – 1 – 4 – 3.</li><li>2 – 1 – 3 – 4.</li><li>3 – 1 – 2 – 4.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: Value Proposition Canvas = encaixe com o cliente; BMC = modelo de negócio; PMC = projeto; Management 3.0 = liderança.
+Por que as demais estão erradas:
+- 1 – 2 – 3 – 4. — o encaixe de dores e ganhos é do Value Proposition Canvas, e os nove blocos, do BMC.
+- 2 – 3 – 1 – 4. — os nove blocos são do BMC, e o quadro de projeto é o PMC.
+- 2 – 1 – 4 – 3. — o quadro de projeto é o PMC e Delegation Poker é do Management 3.0.
+- 3 – 1 – 2 – 4. — o PMC não detalha dores e ganhos do cliente, e o quadro de projeto não é o Value Proposition Canvas.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 56</b> – Uma gerente quer registrar, em uma página e de forma colaborativa, a justificativa, os objetivos, os benefícios, os requisitos, os riscos, a linha do tempo e os custos de um novo projeto de TI do órgão. A ferramenta mais adequada é:</p><ol type="A"><li>Business Model Canvas.</li><li>Project Model Canvas.</li><li>Value Proposition Canvas.</li><li>Quadro Kanban.</li><li>OKR.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: o Project Model Canvas serve para planejar projetos em uma página.
+Por que as demais estão erradas:
+- Business Model Canvas. — descreve o modelo de negócio da organização, e não um projeto.
+- Value Proposition Canvas. — trata do encaixe entre produto e cliente.
+- Quadro Kanban. — organiza o fluxo de trabalho, e não o planejamento do projeto.
+- OKR. — define objetivos e resultados-chave, sem estruturar o planejamento do projeto.</p></div></div>
+</section>
+<section class="cap"><h2>DevOps</h2>
+
+<p>DevOps é a <strong>combinação de filosofias culturais, práticas e ferramentas</strong> (AWS) que une desenvolvimento (Dev) e operações (Ops), com pessoas, processos e tecnologia, para entregar aplicações e serviços mais rápido e com mais confiabilidade. Sem a mudança de cultura, a automação sozinha não traz todos os benefícios (Microsoft).</p>
+
+<h3>CALMS</h3>
+<table>
+<thead><tr><th>Letra</th><th>Significado</th><th>Ideia</th></tr></thead>
+<tbody>
+<tr><td>C</td><td>Culture (cultura)</td><td>Colaboração e responsabilidade compartilhada entre Dev e Ops</td></tr>
+<tr><td>A</td><td>Automation (automação)</td><td>Build, testes, implantação e infraestrutura automatizados</td></tr>
+<tr><td>L</td><td>Lean</td><td>Fluxo, lotes pequenos, eliminação de desperdício</td></tr>
+<tr><td>M</td><td>Measurement (medição)</td><td>Métricas de entrega e de operação</td></tr>
+<tr><td>S</td><td>Sharing (compartilhamento)</td><td>Conhecimento e feedback compartilhados</td></tr>
+</tbody>
+</table>
+
+<h3>As três maneiras (The Three Ways)</h3>
+<ul>
+<li><strong>1ª, Fluxo:</strong> acelerar o fluxo de trabalho de Dev até Ops e o cliente (lotes pequenos, limite de WIP, automação).</li>
+<li><strong>2ª, Feedback:</strong> criar ciclos de feedback rápidos, da operação de volta ao desenvolvimento (monitoramento, testes automatizados).</li>
+<li><strong>3ª, Aprendizado e experimentação contínuos:</strong> cultura de confiança, tolerância a falhas, prática e melhoria constantes.</li>
+</ul>
+
+<h3>Práticas e conceitos</h3>
+<ul>
+<li><strong>Integração contínua (CI):</strong> integrar o código com frequência, com build e testes automáticos.</li>
+<li><strong>Entrega contínua:</strong> o software está sempre pronto para ir a produção, com aprovação manual no último passo. <strong>Implantação contínua:</strong> todo código que passa nos testes vai a produção automaticamente.</li>
+<li><strong>Infraestrutura como código (IaC):</strong> ambiente descrito e versionado em arquivos.</li>
+<li><strong>Monitoramento e observabilidade</strong> contínuos; pipeline de entrega; contêineres.</li>
+<li>Métricas de entrega (DORA): frequência de implantação, tempo de entrega de mudanças, tempo de recuperação e taxa de falha de mudanças. São as quatro clássicas; hoje o DORA acrescenta uma quinta, a taxa de retrabalho de implantação.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> DevOps exige cultura de colaboração; ferramentas apoiam, mas não bastam.</li>
+<li>Erro comum: achar que DevOps é só uma ferramenta de automação.</li>
+<li><strong>Fato:</strong> no modelo DevOps, desenvolvimento e operações deixam de trabalhar isolados; às vezes as duas equipes se fundem em uma só.</li>
+<li><strong>Fato:</strong> a diferença entre entrega contínua e implantação contínua está em haver ou não aprovação manual antes da produção.</li>
+<li><strong>Fato:</strong> o "L" do CALMS é Lean.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>DevOps = cultura + automação + medição + compartilhamento, integrando Dev e Ops.</li>
+<li>CALMS: Culture, Automation, Lean, Measurement, Sharing.</li>
+<li>Três maneiras: fluxo, feedback, aprendizado contínuo.</li>
+<li>CI/CD e IaC são práticas centrais.</li>
+</ul>
+</div>
+
+<h3 class="ex">Exercícios no estilo da banca (Fundatec)</h3>
+<div class="q"><p class="enun"><b>QUESTÃO 57</b> – No DevOps, o acrônimo CALMS significa:</p><ol type="A"><li>Cultura, agilidade, liderança, métricas e segurança.</li><li>Código, arquitetura, logs, monitoramento e escalabilidade.</li><li>Cultura, automação, Lean, medição e compartilhamento.</li><li>Colaboração, automação, linhas de base, manutenção e suporte.</li><li>Comunicação, aprendizado, liderança, melhoria e sustentabilidade.</li></ol><div class="resp"><b>Resposta: C</b><p>Fato: CALMS = Culture, Automation, Lean, Measurement, Sharing.
+Por que as demais estão erradas:
+- Cultura, agilidade, liderança, métricas e segurança. — o acrônimo não inclui agilidade, liderança nem segurança.
+- Código, arquitetura, logs, monitoramento e escalabilidade. — não é o significado do acrônimo.
+- Colaboração, automação, linhas de base, manutenção e suporte. — o C é de cultura e o L, de Lean.
+- Comunicação, aprendizado, liderança, melhoria e sustentabilidade. — não é o significado do acrônimo.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 58</b> – Nas Três Maneiras (The Three Ways) do DevOps, a que trata de criar ciclos rápidos de retorno da operação para o desenvolvimento, por meio de monitoramento e testes automatizados, é a do:</p><ol type="A"><li>Fluxo.</li><li>Aprendizado e experimentação contínuos.</li><li>Empirismo.</li><li>Feedback.</li><li>Planejamento preditivo.</li></ol><div class="resp"><b>Resposta: D</b><p>Fato: as Três Maneiras são fluxo, feedback e aprendizado e experimentação contínuos.
+Por que as demais estão erradas:
+- Fluxo. — trata de acelerar o trabalho do desenvolvimento até a operação, com lotes pequenos e automação.
+- Aprendizado e experimentação contínuos. — trata da cultura de confiança e de melhoria constante.
+- Empirismo. — é fundamento do Scrum (transparência, inspeção e adaptação), e não uma das Três Maneiras.
+- Planejamento preditivo. — não é uma das Três Maneiras.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 59</b> – Sobre entrega contínua e implantação contínua, é correto afirmar:</p><ol type="A"><li>Na entrega contínua a implantação em produção é sempre automática, e na implantação contínua há aprovação manual.</li><li>A entrega contínua dispensa testes automatizados, pois a validação é feita só na produção.</li><li>São sinônimos e não há diferença entre elas.</li><li>A implantação contínua se aplica apenas a infraestrutura física, e não a software.</li><li>Na entrega contínua há aprovação manual antes da produção; na implantação contínua, o deploy é automático.</li></ol><div class="resp"><b>Resposta: E</b><p>Fato: a diferença está na aprovação manual: com ela, entrega contínua; sem ela, implantação contínua.
+Por que as demais estão erradas:
+- Na entrega contínua a implantação em produção é sempre automática, e na implantação contínua há aprovação manual. — a diferença está invertida.
+- A entrega contínua dispensa testes automatizados, pois a validação é feita só na produção. — os testes automatizados são base das duas práticas.
+- São sinônimos e não há diferença entre elas. — diferem na presença da aprovação manual antes da produção.
+- A implantação contínua se aplica apenas a infraestrutura física, e não a software. — aplica-se a software, inclusive em nuvem.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 60</b> – É INCORRETO afirmar, sobre DevOps:</p><ol type="A"><li>É essencialmente uma ferramenta de automação; a cultura de colaboração é dispensável.</li><li>Integra as áreas de desenvolvimento e operações.</li><li>A infraestrutura como código descreve e versiona os ambientes em arquivos.</li><li>A integração contínua automatiza a construção e os testes do código a cada integração.</li><li>Métricas e monitoramento fazem parte das práticas.</li></ol><div class="resp"><b>Resposta: A</b><p>Fato: DevOps é antes de tudo cultura de colaboração; as ferramentas apoiam essa cultura.
+Erro comum: achar que adotar ferramentas de automação equivale a adotar DevOps.
+Por que as demais estão erradas:
+- Integra as áreas de desenvolvimento e operações. — afirmação correta.
+- A infraestrutura como código descreve e versiona os ambientes em arquivos. — afirmação correta.
+- A integração contínua automatiza a construção e os testes do código a cada integração. — afirmação correta.
+- Métricas e monitoramento fazem parte das práticas. — afirmação correta.</p></div></div>
+<div class="q"><p class="enun"><b>QUESTÃO 61</b> – Uma equipe de desenvolvimento entrega o código ao time de operações apenas ao final do projeto; as falhas só aparecem em produção, e cada área culpa a outra, sem objetivos em comum. O pilar do CALMS que ataca diretamente esse problema é:</p><ol type="A"><li>Automação.</li><li>Cultura.</li><li>Lean.</li><li>Medição.</li><li>Segurança.</li></ol><div class="resp"><b>Resposta: B</b><p>Fato: a cultura de colaboração e responsabilidade compartilhada entre desenvolvimento e operações é o centro do DevOps.
+Por que as demais estão erradas:
+- Automação. — agiliza build e implantação, mas não resolve a falta de objetivos comuns.
+- Lean. — trata de fluxo e lotes pequenos, e não da relação entre as áreas.
+- Medição. — fornece dados, mas o problema descrito é de relacionamento e responsabilidade.
+- Segurança. — não é um dos cinco pilares do CALMS.</p></div></div>
+</section></body></html>

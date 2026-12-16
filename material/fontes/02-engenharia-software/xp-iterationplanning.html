@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html><head><script><endnote><head>
+<script></script>
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="description" content="iteration planning">
+<meta name="keywords" content="Extreme Programming, XP, Agile, software development, iteration plan, iteration planning">
+<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1">
+<meta name="Author" content="Don Wells"><title>Iteration Planning</title>
+
+<meta content="Don Wells" name="author">
+</head>
+<body style="color: black; background-color: white;" alink="#cc0000" link="red" vlink="#990000">
+<script language="JavaScript"><!--
+function imageOn (name) {
+if (document.images) {
+document[name].src = xpOn.src}}
+function imageOff (name) {
+if(document.images) {
+document[name].src = xpOff.src}}
+if (document.images) {
+xpOff=new Image();
+xpOff.src="../images/xplinktn.gif"; xpOn= new Image();
+xpOn.src="../images/xpontiny.gif";}
+//--></script>
+<table bgcolor="white" border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+<tbody>
+<tr>
+<td width="100%">
+<center>
+<table border="0" width="940">
+<tbody>
+<tr>
+<td width="940">
+<center>
+<table border="0" cellpadding="0" cellspacing="0" height="62" width="940">
+<tbody>
+<tr>
+<td height="62" width="108"><a href="http://www.extremeprogramming.org"> <img style="border: 0px solid ; width: 108px; height: 62px;" alt="Extreme Programming home" src="../images/xplogo.gif">
+</a></td>
+<th height="62" width="704">
+<h2>Iteration Planning</h2>
+</th>
+<td height="62" width="108">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</center>
+</td>
+</tr>
+<tr>
+<th width="940">
+<table style="width: 940px;" border="0" cellpadding="0" cellspacing="10">
+<tbody>
+<tr>
+<td valign="top" width="300">
+<div style="text-align: justify;"><img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">An iteration
+planning meeting is called at the beginning of each <a href="iterative.html">iteration</a> to produce that
+iteration's plan of programming tasks. Each iteration is 1 to 3 weeks
+long. <a href="userstories.html">User stories</a>
+are chosen for this iteration by the customer from the <a href="commit.html">release plan</a> in order of the
+most valuable to the customer first. Failed <a href="functionaltests.html">acceptance tests</a> to be
+fixed are also selected. The customer selects user stories with
+estimates that total up to the <a href="velocity.html">project
+velocity</a> from the last iteration.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">The
+user stories and failed tests are broken down into the programming
+tasks that will support them. Tasks are written down on index cards
+like user stories. While user stories are in the customer's language,
+tasks are in the developer's language. Duplicate tasks can be removed.
+These task cards will be the detailed plan for the iteration. <br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Developers
+sign up to do the tasks and then estimate how long their own tasks will
+take to complete. It is important for the developer who accepts a task
+to also be the one who estimates how long it will take to finish.
+People are not interchangeable and the person who is going to do the
+task must estimate how long it will take.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Each
+task should be estimated as 1, 2, &nbsp;or<br>
+</div>
+</td>
+<td valign="top" width="300">
+<div style="text-align: justify;">3 (add
+1/2 if you need to) ideal programming days in
+duration. Ideal programming days are how long it would take you to
+complete the task if there were no distractions. Tasks which are
+shorter than 1 day can be grouped together. Tasks which are longer than
+3 days should be broken down farther.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Now
+the project velocity is used again to determine if the iteration is
+over booked or not. Total up the time estimates in ideal programming
+days of the tasks, this must not exceed the project velocity from the
+previous iteration. If the iteration has too much then the customer
+must choose user stories to be put off until a later iteration (snow
+plowing).<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">If
+the iteration has too little then another story can be accepted. The
+velocity in task days (iteration planning) overrides the velocity in
+story weeks (<a href="planninggame.html">release
+planning</a>) as it is more accurate.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">It
+is often alarming to see user stories being snow plowed. Don't panic.
+Remember the importance of <a href="unittests.html">unit
+testing</a> and <a href="refactor.html">refactoring</a>.
+A debt in either of these areas will slow you down. Avoid adding any
+functionality <a href="early.html">before it is scheduled</a>.
+Just add what you need for today. Adding anything extra will slow you
+down. </div>
+</td>
+<td valign="top" width="300">
+<p align="justify"> <br>
+<a href="../map/project.html"><img src="../map/images/iterationsml.gif" usemap="#iterationsml" align="bottom" border="0" height="133" width="300"></a><br>
+<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Don't
+be tempted into changing your task and story estimates. The planning
+process relies on the cold reality of consistent estimates, fudging
+them to be a little lower creates more problems.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Keep
+an eye on your project velocity and snow plowing. You may need to
+re-estimate all the stories and re-negotiate the release plan every
+three to five iterations, this is normal. So long as you always
+implement the most valuable stories first you will always be doing as
+much as possible for your customers and management. <br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">An
+iterative development style can add agility to your development
+process. Try just in time planning by not planning specific programming
+tasks farther ahead than the current iteration.<a href="../rules.html" onmouseover="imageOn('next')" onmouseout="imageOff('next')"><img style="border: 0px solid ; width: 25px; height: 12px;" src="../images/xplinktn.gif" alt="XP Rules" name="next" hspace="5"></a></p>
+<p align="justify"></p>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;" colspan="3" rowspan="1"><a href="http://c2.com/cgi/wiki?IterationPlan"><img src="../images/wikiwiki.gif" alt="Portland Pattern Repository" align="bottom" border="0" height="40" hspace="31" width="90"></a><a href="http://xprogramming.com/xpmag/task_estimation.htm"><img src="../images/xprogram.gif" alt="XProgramming.com" align="bottom" border="0" height="40" hspace="28" width="96"></a><a href="http://c2.com/cgi/wiki?EngineeringTask"><img src="../images/wikiwiki.gif" alt="Portland Pattern Repository" align="bottom" border="0" height="40" hspace="31" width="90"></a><a href="http://www.xp123.com/xplor/xp0006b/index.shtml"><img src="../images/xplorations.gif" align="bottom" border="0" height="40" hspace="31" width="90"></a></td>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+<tr>
+<td width="940">
+<p align="center"><a href="http://www.extremeprogramming.org">ExtremeProgramming.org
+home</a> | <a href="../rules.html" onmouseover="imageOn('next')" onmouseout="imageOff('next')">XP
+Rules</a> | <a href="space.html">Open
+Work Space</a>
+| <a href="../donwells.html">About the Author</a>
+</p>
+</td>
+</tr>
+<tr>
+<td width="940">
+<p align="center"><font size="1">Copyright
+1999 Don Wells all rights reserved.</font> </p>
+</td>
+</tr>
+<tr>
+<td>
+<p align="center">
+<script type="text/javascript"><!--
+google_ad_client = "pub-0183963099949674";
+/* 728x90textandimages */
+google_ad_slot = "1641022922";
+google_ad_width = 728;
+google_ad_height = 90;
+//-->
+</script>
+<script type="text/javascript" src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script></p>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+</td>
+</tr>
+</tbody>
+</table>
+<map name="iterationsml"><area shape="Rect" coords="227,83,264,98" href="bugs.html"><area shape="Rect" coords="163,81,225,98" href="standupmeeting.html"><area shape="Rect" coords="75,72,124,108" href="iterationplanning.html"><area shape="Rect" coords="0,120,32,132" href="bugs.html"><area shape="Rect" coords="16,99,70,116" href="functionaltests.html"><area shape="Rect" coords="2,74,39,98" href="iterative.html"><area shape="Rect" coords="40,69,69,89" href="velocity.html"><area shape="Rect" coords="48,47,91,61" href="userstories.html"><area shape="Rect" coords="2,27,39,53" href="commit.html"><area shape="Rect" coords="159,31,231,43" href="velocity.html"><area shape="Rect" coords="159,17,235,31" href="userstories.html"><area shape="Rect" coords="0,2,52,20" href="../map/iteration.html"></map>
+</body></html>

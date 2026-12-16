@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html lang="en-us"><head>
+<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1">
+<meta name="VPSiteProject" content="file:///D|/Web%20Sites/ExtremeProgramming/Project.vpp">
+<meta name="Author" content="Don Wells"><title>Simplicity</title>
+
+<meta content="Don Wells" name="author">
+<meta content="Simplicity is the Key" name="description">
+</head>
+<body style="color: black; background-color: white;" alink="#cc0000" link="red" vlink="#990000">
+<script language="JavaScript"><!--
+function imageOn (name) {
+if (document.images) {
+document[name].src = xpOn.src}}
+function imageOff (name) {
+if(document.images) {
+document[name].src = xpOff.src}}
+if (document.images) {
+xpOff=new Image();
+xpOff.src="../images/xplinktn.gif"; xpOn= new Image();
+xpOn.src="../images/xpontiny.gif";}
+//--></script>
+<table bgcolor="white" border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+<tbody>
+<tr>
+<td width="100%">
+<center>
+<table border="0" width="654">
+<tbody>
+<tr>
+<td width="630">
+<center>
+<table border="0" cellpadding="0" cellspacing="0" height="62" width="630">
+<tbody>
+<tr>
+<td height="62" width="108"><a href="../index.html"><img src="../images/xplogo.gif" alt="XP Home" align="bottom" border="0" height="62" width="108"></a></td>
+<th height="62" width="414">
+<h2>Simplicity is the Key </h2>
+</th>
+<td height="62" width="108">
+<p align="center"><a href="../stories/simple.html" onmouseover="learnedOn()" onmouseout="learnedOff()"><br>
+</a> </p>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+</td>
+</tr>
+<tr>
+<th width="630">
+<table style="width: 630px;" border="0" cellpadding="0" cellspacing="10">
+<tbody>
+<tr>
+<td style="width: 300px; vertical-align: top; text-align: justify;"><img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">A simple
+design always takes less time to finish than a complex one. So always
+do the simplest thing that could possibly work next. If you find
+something
+that is complex replace it with something simple. It's always faster
+and cheaper to replace complex code now, before you waste a lot more
+time on it.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Many
+people try to measure simplicity.
+Simple defies measurement because it is a very subjective quality.
+One person's simple is another person's complex. Adding an advanced
+technology can simplify one application and make a complete mess
+of another.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Within
+your project
+the team decides what is simple. Together you judge your code
+subjectively. I recommend four subjective qualities; Testable,
+Understandable, Browsable, and Explainable (<a rel="nofollow" href="http://www.zacharyspencer.com/2010/03/judging-code-simplicity-fit-it-through-the-tube/" target="_blank">TUBE</a>).<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Testable
+means you can write unit tests and acceptance tests to automatically
+check for problems. This impacts the overall design and
+coupling of
+objects in your application. Break your system into small testable
+units.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Browsable
+is the quality of being able to find what you want when you want it.
+Good names helps you find things. Using polymorphism, delegation, and
+inheritance correctly helps you find things when you need to.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Understandable
+is obvious, but highly subjective. A team that has been working with a
+system a long time will understand it even though someone new is
+completely baffled. So I also recommend explainable as a quality
+that means it's
+easy to show new people how everything works.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Many
+people recommend a measure of simplicity as: Once and only once. It
+is important to remember this has two parts. Everyone seems<img style="border: 0px solid ; width: 45px; height: 1px;" src="../images/pixel.gif" alt="">
+</td>
+<td style="width: 300px; vertical-align: top; text-align: justify;">to
+understand the "only once" part but not the "once and" part. The first
+part means express all the intention of your code even if it means
+duplication.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Consider
+a simple example; you multiply by 100 to turn a fraction into
+percentage and you also multiply by 100 to turn meters into
+centimeters. Should you have a single function that multiplies by 100
+called <small><span style="font-family: Helvetica,Arial,sans-serif;">convertToPercentOrMeters(x)</span></small>?
+NO! Not even if it would remove some duplication. You want two methods;
+<small><span style="font-family: Helvetica,Arial,sans-serif;">converToPercent(aFraction)</span></small>,
+and <small><span style="font-family: Helvetica,Arial,sans-serif;">convertMetersToCentimeters(aLength)</span></small>.
+You want two because they tell you different things. Not just that you
+will multiply by 100 but also why you will multiply by 100 and what
+kinds of numbers are valid inputs.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">One
+thing about simple designs is that they require knowledge to recognize.
+Knowledge is different from information, you can have plenty of
+information and no knowledge. Knowledge is insight into your problem
+domain that develops over time.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Simple
+designs often come after the project has been running for a while. The
+best approach is to create code only for the features you are
+implementing while you search for enough knowledge to reveal the
+simplest design. Then refactor incrementally to implement your new
+understanding and design.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Keep
+things as simple as possible as long as possible by
+never adding <a href="early.html">functionality before</a>
+it is scheduled. Beware though, keeping a design simple is hard
+work.<a href="../rules.html" onmouseover="imageOn('next')" onmouseout="imageOff('next')"><img style="border: 0px solid ; width: 25px; height: 12px;" src="../images/xplinktn.gif" alt="XP Rules" name="next"></a><br>
+<br>
+<a href="http://c2.com/cgi/wiki?DoTheSimplestThingThatCouldPossiblyWork"><img src="../images/wikiwiki.gif" alt="Portland Pattern Repository" align="bottom" border="0" height="40" hspace="5" width="90"></a><a href="http://www.xprogramming.com/Practices/PracSimplest.html"><img src="../images/xprogram.gif" alt="XProgramming.com" align="bottom" border="0" height="40" hspace="2" width="96"></a><a href="http://c2.com/cgi/wiki?WaitingForSimpleIdeas"><img src="../images/wikiwiki.gif" alt="Portland Pattern Repository" align="bottom" border="0" height="40" hspace="5" width="90"></a></td>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+<tr>
+<td width="630">
+<p align="center"><a href="../index.html">ExtremeProgramming.org
+home</a> | <a href="../rules.html" onmouseover="imageOn('next')" onmouseout="imageOff('next')">XP
+Rules</a>
+| <a href="metaphor.html">System Metaphor</a> | <a href="../donwells.html">About the Author</a>
+</p>
+</td>
+</tr>
+<tr>
+<td width="630">
+<p align="center"><font size="1">Copyright
+1999, 2009 Don Wells all rights reserved. TUBE mnemonic created by
+Zachary Spencer.</font> </p>
+</td>
+</tr>
+<tr>
+<td>
+<p align="center">
+<script type="text/javascript"><!--
+google_ad_client = "pub-0183963099949674";
+/* 728x90textandimages */
+google_ad_slot = "1641022922";
+google_ad_width = 728;
+google_ad_height = 90;
+//-->
+</script>
+<script type="text/javascript" src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script></p>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+</td>
+</tr>
+</tbody>
+</table>
+</body></html>
