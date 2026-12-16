@@ -110,6 +110,7 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
     // Endereço repetido na lista: uma vez só, com o prazo mais distante.
     const unicos = new Map();
     for (const i of itens) {
+      if (!ufs.has(i.uf)) continue;
       const outro = unicos.get(i.url);
       if (!outro || dataIso(i.inscricaoAte) > dataIso(outro.inscricaoAte)) unicos.set(i.url, i);
     }
@@ -118,7 +119,7 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       // Vale a data mais distante entre a do edital e a da lista (que pode ter prorrogado).
       const doEdital = Object.hasOwn(prazos, lido.url) ? prazos[lido.url] : '';
       const item = dataIso(doEdital) > dataIso(lido.inscricaoAte) ? { ...lido, inscricaoAte: doEdital } : lido;
-      if (!ufs.has(item.uf) || encerradoHaMuito(item.inscricaoAte)) continue;
+      if (vistosAgora.has(item.url) || encerradoHaMuito(item.inscricaoAte)) continue;
       vistosAgora.add(item.url);
       const antigo = concursos[item.url];
       // O PCI retifica cargos e título depois de publicar: mudou, relê.
