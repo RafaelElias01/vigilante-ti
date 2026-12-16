@@ -272,3 +272,15 @@ A única dúvida às cegas foi a **A109**. A linha `Circulo c = (Circulo) f;` s�
 - Capítulos 13 a 19 e questões A121–A183 escritos para cobrir o que faltava do edital PGE-RS 2021 (desenvolvimento web). Cada capítulo tem esquemas coloridos, todos renderizados e conferidos à vista.
 - Conferência automática local: "ok: 19 capítulos, 183 questões".
 - Pendente: revisão cega dos capítulos 13 a 19; abrir a RFC 9110 para as definições de métodos seguros e idempotentes; rodar os exemplos de Vue e Spring Boot num ambiente com essas ferramentas.
+
+
+## Revisão cega das questões novas — 16/12/2026
+
+Escopo: 63 questões dos capítulos 13 a 19 (A121–A183); código de A122, A124 e A158 rodado no Node 22 e no PHP 8.3. Um revisor que não escreveu as questões resolveu às cegas, gravou as respostas antes de abrir o gabarito e conferiu na fonte cada divergência e cada questão de confiança baixa.
+
+Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de posição.
+
+Correções:
+- A125, comentário: "resolvida" trocado por "assentada (cumprida ou rejeitada)" (MDN, Promise).
+- A158, comentário: aviso de que "${nome}" está obsoleta desde o PHP 8.2 (testado no PHP 8.3.6).
+- A183, comentário, e capítulo 19: o Undertow saiu dos servidores embutidos no Spring Boot 4.0 (guia de migração do Spring Boot 4.0).

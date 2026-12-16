@@ -795,7 +795,7 @@
       "the user must log in, because no credentials were sent."
     ],
     "correta": 3,
-    "comentario": "403 Forbidden: o servidor entendeu quem é, mas nega o acesso. Falta de autenticação seria 401; página inexistente, 404; fora do ar, 503."
+    "comentario": "403 Forbidden: o servidor entendeu o pedido, mas se recusa a atendê-lo; autenticar de novo não muda a resposta. Falta de autenticação seria 401; página inexistente, 404; fora do ar, 503."
   },
   {
     "id": "I058",

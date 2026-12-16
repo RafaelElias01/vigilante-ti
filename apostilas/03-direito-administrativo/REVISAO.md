@@ -270,3 +270,17 @@ de publicar, como nos capítulos 01 a 12.
 - Questões D209 a D218 (7 do capítulo 19, 3 do 22), com a certa nas posições menos usadas do banco.
 - Diagramas renderizados e olhados.
 - **Pendente:** conferir no site da Assembleia (fora do ar daqui) se houve mudança nesses artigos depois de 2012, e a revisão cega dos capítulos 13 a 22.
+
+
+## Revisão cega das questões novas — 16/12/2026
+
+Escopo: 98 questões dos capítulos 13 a 22 (D121–D218), em dois lotes. Um revisor que não escreveu as questões resolveu às cegas, gravou as respostas antes de abrir o gabarito e conferiu na fonte cada divergência e cada questão de confiança baixa.
+
+Resultado: 1 divergência (D136: o revisor marcou a jornada de 44 horas; o gabarito está certo, porque a EC 141/2026 mudou o art. 7º, XIII, para 40 horas, conferido no planalto.gov.br). Nenhum gabarito mudou e nenhuma alternativa mudou de posição.
+
+Correções:
+- D136, comentário: acrescentada a transição da EC 141/2026 (42 horas a partir de 16/12/2026, 40 um ano depois; art. 6º da EC, planalto.gov.br).
+- D178, comentário: a lista das penas do art. 187 da LC 10.098 passa a incluir a multa (inciso VI, LC 11.928/2003).
+- D197, comentário: ressalva do § 3º do art. 68 da Lei 15.612/2021 (interrupção a partir da cientificação do interessado).
+
+Em dúvida: Não conferidos na fonte oficial (site da Assembleia não abriu daqui): Constituição do RS depois da EC 78/2020; LC 11.742 (D166); arts. 197, 201 e 204 da LC 10.098 (D209, D210, D214); art. 24 da Lei 13.694/2011 (D218); Lei 15.612/2021 lida em cópias não oficiais.

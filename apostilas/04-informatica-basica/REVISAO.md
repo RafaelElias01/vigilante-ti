@@ -299,3 +299,13 @@ Observação: as correções foram feitas só em `rev-R2/gabarito-e-comentarios.
 
 - Escritos para cobrir CISC × RISC, ciclo de instrução e E/S (8.1), instalação, upgrade, manutenção e diagnóstico de desktop, notebook, tablet, smartphone e servidor (8.2) e impressoras, FireWire, Bluetooth e placa de som (8.3). 27 questões novas (I121 a I147).
 - PENDENTE: ainda sem revisão cega independente. Fazer antes de publicar, com atenção aos itens marcados como Doutrina no FONTES.md (piconet com sete ativos, etapas da laser, cores P2).
+
+
+## Revisão cega das questões novas — 16/12/2026
+
+Escopo: 27 questões dos capítulos 13 a 15 (I121–I147). Um revisor que não escreveu as questões resolveu às cegas, gravou as respostas antes de abrir o gabarito e conferiu na fonte cada divergência e cada questão de confiança baixa.
+
+Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de posição.
+
+Correções:
+- Nenhuma.
