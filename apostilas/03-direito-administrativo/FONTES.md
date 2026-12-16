@@ -762,3 +762,404 @@ Trechos literais devolvidos pela ferramenta de leitura (limite de cerca de 120 c
 ### PENDENTE
 - Nenhuma regra de lei do capítulo ficou sem conferência.
 - Observação para revisão: a página do Planalto atribui a redação do art. 55-A à "Lei nº 15.452, de 2026", mas o link aponta para a Lei 15.352/2026, e a notícia do Senado confirma que a Lei 15.352/2026 transformou a ANPD em agência. O capítulo cita a Lei 15.352/2026. O inciso VIII do art. 5º, na leitura feita, ainda traz o nome "Autoridade Nacional de Proteção de Dados (ANPD)"; o capítulo usa só a sigla ANPD nesse ponto.
+
+---
+
+## Caps. 13 a 16: Direito Constitucional (Constituição Federal)
+
+Fonte: Constituição Federal compilada no Planalto (https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm), lida no navegador em 15/12/2026, já com as emendas até a EC 141/2026. Trechos literais entre aspas; o resto é resumo do dispositivo.
+
+Art. 1º caput "...constitui-se em Estado Democrático de Direito e tem como fundamentos:" I soberania II cidadania III dignidade da pessoa humana IV valores sociais do trabalho e da livre iniciativa V pluralismo político
+Par. único "Todo o poder emana do povo, que o exerce por meio de representantes eleitos ou diretamente, nos termos desta Constituição."
+Art. 2º "São Poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo e o Judiciário."
+Art. 3º I "construir uma sociedade livre, justa e solidária" II "garantir o desenvolvimento nacional" III "erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais" IV "promover o bem de todos, sem preconceitos de origem, raça, sexo, cor, idade e quaisquer outras formas de discriminação."
+Art. 4º I independência nacional II prevalência dos direitos humanos III autodeterminação dos povos IV não-intervenção V igualdade entre os Estados VI defesa da paz VII solução pacífica dos conflitos VIII repúdio ao terrorismo e ao racismo IX cooperação entre os povos X concessão de asilo político
+Art 5 caput; I; II; IV; X; XI "salvo em caso de flagrante delito ou desastre, ou para prestar socorro, ou, durante o dia, por determinação judicial"; XII "salvo, no último caso, por ordem judicial ... investigação criminal ou instrução processual penal"; XVI reunião "independentemente de autorização ... prévio aviso"; XXXV; XXXVI; XLII racismo "inafiançável e imprescritível"; LV; LVI provas ilícitas; LVII; LXVIII HC; LXIX MS; LXXI MI; LXXII HD; LXXIII; LXXVIII razoável duração (EC45); LXXIX proteção de dados (EC 115/2022); §1º aplicação imediata; §2º; §3º "em dois turnos, por três quintos dos votos ... equivalentes às emendas constitucionais"
+Art. 6º (EC 90/2015) "educação, a saúde, a alimentação, o trabalho, a moradia, o transporte, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância, a assistência aos desamparados"; par. único renda básica familiar (EC 114/2021)
+Art. 7º XIII redação EC 141/2026: "8 (oito) horas diárias e 40 (quarenta) horas semanais"; XVII férias "um terço a mais"; XVIII gestante 120 dias; XXXIII "qualquer trabalho a menores de dezesseis anos, salvo na condição de aprendiz, a partir de quatorze anos"
+Art. 8º "É livre a associação profissional ou sindical"; Art. 9º greve "competindo aos trabalhadores decidir sobre a oportunidade de exercê-lo"
+Art. 12 I a "os nascidos na República Federativa do Brasil, ainda que de pais estrangeiros"; II a "os que, na forma da lei, adquiram a nacionalidade brasileira"; §3º privativos de nato: Presidente e Vice; Presidente da Câmara; Presidente do Senado; Ministro do STF; carreira diplomática; oficial das Forças Armadas; Ministro de Estado da Defesa
+Art. 14 caput "sufrágio universal e pelo voto direto e secreto, com valor igual para todos"; §1º I obrigatórios maiores de 18; II facultativos: analfabetos; maiores de setenta; maiores de 16 e menores de 18; §3º VI idades 35 Pres/Vice/Senador; 30 Gov/Vice; 21 Dep Fed/Est/Distr, Prefeito, Vice-Prefeito, juiz de paz; 18 Vereador; §4º "São inelegíveis os inalistáveis e os analfabetos."
+Art. 17 "É livre a criação, fusão, incorporação e extinção de partidos políticos, resguardados a soberania nacional,"
+Art. 18 "...compreende a União, os Estados, o Distrito Federal e os Municípios, todos autônomos"; §1º "Brasília é a Capital Federal."
+Art. 22 "Compete privativamente à União legislar sobre:" I "direito civil, comercial, penal, processual, eleitoral, agrário,"; par. único LC pode autorizar Estados questões específicas
+Art. 23 "É competência comum da União, dos Estados, do Distrito Federal e dos Municípios:"
+Art. 24 "Compete à União, aos Estados e ao Distrito Federal legislar concorrentemente sobre:" §1º normas gerais; §2º suplementar; §3º plena; §4º "suspende a eficácia da lei estadual, no que lhe for contrário"
+Art. 25 "Os Estados organizam-se e regem-se pelas Constituições e leis que adotarem, observados os princípios desta Constituição."
+Art. 29 "O Município reger-se-á por lei orgânica, votada em dois turnos, com o interstício mínimo de dez dias,"
+Art. 30 I "legislar sobre assuntos de interesse local"; II "suplementar a legislação federal e a estadual no que couber"
+Art. 32 "O Distrito Federal, vedada sua divisão em Municípios, reger-se-á por lei orgânica"; §1º competências reservadas aos Estados e Municípios
+Art. 34 "A União não intervirá nos Estados nem no Distrito Federal, exceto para:" VII a "forma republicana, sistema representativo e regime democrático"
+Art. 35 "O Estado não intervirá em seus Municípios, nem a União nos Municípios localizados em Território Federal,"
+Art. 36 §1º "O decreto de intervenção, que especificará a amplitude, o prazo e as condições de execução"
+Art. 44 "O Poder Legislativo é exercido pelo Congresso Nacional, que se compõe da Câmara dos Deputados e do Senado Federal." par. único "Cada legislatura terá a duração de quatro anos."
+Art. 45 "...eleitos, pelo sistema proporcional"; §1º "nenhuma daquelas unidades da Federação tenha menos de oito ou mais de setenta Deputados"
+Art. 46 "...eleitos segundo o princípio majoritário." §1º "três Senadores, com mandato de oito anos." §2º renovada de quatro em quatro anos, por um e dois terços; §3º dois suplentes
+Art. 47 "por maioria dos votos, presente a maioria absoluta de seus membros"
+Art. 60 I "um terço, no mínimo, dos membros da Câmara dos Deputados ou do Senado Federal" II Presidente III "mais da metade das Assembléias Legislativas"; §1º não na vigência de intervenção federal, estado de defesa ou de sítio; §2º "em dois turnos, ... três quintos dos votos dos respectivos membros"; §3º promulgada pelas Mesas; §4º I forma federativa II voto direto, secreto, universal e periódico III separação dos Poderes IV direitos e garantias individuais; §5º mesma sessão legislativa
+
+## Art. 58 §3 (CPI)
+"§ 3º As comissões parlamentares de inquérito, que terão poderes de investigação próprios das autoridades judiciais, além de outros previstos nos regimentos das respectivas Casas, serão criadas pela Câmara dos Deputados e pelo Senado Federal, em conjunto ou separadamente, mediante requerimento de um terço de seus membros, para a apuração de fato determinado e por prazo certo, sendo suas conclusões, se for o caso, encaminhadas ao Ministério Público, para que promova a responsabilidade civil ou criminal dos infratores."
+## Art. 76
+"Art. 76. O Poder Executivo é exercido pelo Presidente da República, auxiliado pelos Ministros de Estado."
+## Art. 84
+"Art. 84. Compete privativamente ao Presidente da República:" ... "IV - sancionar, promulgar e fazer publicar as leis, bem como expedir decretos e regulamentos para sua fiel execução;" ... "VI - dispor, mediante decreto, sobre:" (EC 32/2001)
+## Art. 85
+"Art. 85. São crimes de responsabilidade os atos do Presidente da República que atentem contra a Constituição Federal e, especialmente, contra:"
+## Art. 92
+"Art. 92. São órgãos do Poder Judiciário: I - o Supremo Tribunal Federal; I-A o Conselho Nacional de Justiça; II - o Superior Tribunal de Justiça; II-A - o Tribunal Superior do Trabalho; III - os Tribunais Regionais Federais e Juízes Federais; IV - os Tribunais e Juízes do Trabalho; V - os Tribunais e Juízes Eleitorais; VI - os Tribunais e Juízes Militares; VII - os Tribunais e Juízes dos Estados e do Distrito Federal e Territórios."
+## Art. 94 (quinto constitucional)
+"Art. 94. Um quinto dos lugares dos Tribunais Regionais Federais, dos Tribunais dos Estados, e do Distrito Federal e Territórios será composto de membros, do Ministério Público, com mais de dez anos de carreira, e de advogados de notório saber jurídico e de reputação ilibada, com mais de dez anos de efetiva atividade profissional, indicados em lista sêxtupla pelos órgãos de representação das respectivas classes."
+"Parágrafo único. Recebidas as indicações, o tribunal formará lista tríplice, enviando-a ao Poder Executivo, que, nos vinte dias subseqüentes, escolherá um de seus integrantes para nomeação."
+## Art. 95
+"Art. 95. Os juízes gozam das seguintes garantias: I - vitaliciedade, que, no primeiro grau, só será adquirida após dois anos de exercício, dependendo a perda do cargo, nesse período, de deliberação do tribunal a que o juiz estiver vinculado, e, nos demais casos, de sentença judicial transitada em julgado; II - inamovibilidade, salvo por motivo de interesse público, na forma do art. 93, VIII; III - irredutibilidade de subsídio, ressalvado o disposto nos arts. 37, X e XI, 39, § 4º, 150, II, 153, III, e 153, § 2º, I."
+"Parágrafo único. Aos juízes é vedado: I - exercer, ainda que em disponibilidade, outro cargo ou função, salvo uma de magistério; II - receber, a qualquer título ou pretexto, custas ou participação em processo; III - dedicar-se à atividade político-partidária. IV - receber ... auxílios ou contribuições de pessoas físicas, entidades públicas ou privadas, ressalvadas as exceções previstas em lei; V - exercer a advocacia no juízo ou tribunal do qual se afastou, antes de decorridos três anos do afastamento do cargo por aposentadoria ou exoneração."
+## Art. 97 (reserva de plenário)
+"Art. 97. Somente pelo voto da maioria absoluta de seus membros ou dos membros do respectivo órgão especial poderão os tribunais declarar a inconstitucionalidade de lei ou ato normativo do Poder Público."
+## Art. 99
+"Art. 99. Ao Poder Judiciário é assegurada autonomia administrativa e financeira."
+## Art. 100 (precatórios, EC 62/2009)
+"Art. 100. Os pagamentos devidos pelas Fazendas Públicas Federal, Estaduais, Distrital e Municipais, em virtude de sentença judiciária, far-se-ão exclusivamente na ordem cronológica de apresentação dos precatórios e à conta dos créditos respectivos, proibida a designação de casos ou de pessoas nas dotações orçamentárias e nos créditos adicionais abertos para este fim."
+§3: "O disposto no caput deste artigo relativamente à expedição de precatórios não se aplica aos pagamentos de obrigações definidas em leis como de pequeno valor ..."
+(§5 atual, EC 136/2025: precatórios apresentados até 1º de fevereiro, pagamento até o final do exercício seguinte.)
+## Art. 101 (EC 122/2022)
+"Art. 101. O Supremo Tribunal Federal compõe-se de onze Ministros, escolhidos dentre cidadãos com mais de trinta e cinco e menos de setenta anos de idade, de notável saber jurídico e reputação ilibada." "Parágrafo único. Os Ministros do Supremo Tribunal Federal serão nomeados pelo Presidente da República, depois de aprovada a escolha pela maioria absoluta do Senado Federal."
+## Art. 102
+"Art. 102. Compete ao Supremo Tribunal Federal, precipuamente, a guarda da Constituição, cabendo-lhe: I - processar e julgar, originariamente: a) a ação direta de inconstitucionalidade de lei ou ato normativo federal ou estadual e a ação declaratória de constitucionalidade de lei ou ato normativo federal;" ... "p) o pedido de medida cautelar das ações diretas de inconstitucionalidade;"
+"III - julgar, mediante recurso extraordinário, as causas decididas em única ou última instância, quando a decisão recorrida: a) contrariar dispositivo desta Constituição; b) declarar a inconstitucionalidade de tratado ou lei federal; c) julgar válida lei ou ato de governo local contestado em face desta Constituição. d) julgar válida lei local contestada em face de lei federal."
+"§ 1º A argüição de descumprimento de preceito fundamental, decorrente desta Constituição, será apreciada pelo Supremo Tribunal Federal, na forma da lei."
+"§ 2º As decisões definitivas de mérito, proferidas pelo Supremo Tribunal Federal, nas ações diretas de inconstitucionalidade e nas ações declaratórias de constitucionalidade produzirão eficácia contra todos e efeito vinculante, relativamente aos demais órgãos do Poder Judiciário e à administração pública direta e indireta, nas esferas federal, estadual e municipal."
+"§ 3º No recurso extraordinário o recorrente deverá demonstrar a repercussão geral das questões constitucionais discutidas no caso, nos termos da lei, a fim de que o Tribunal examine a admissão do recurso, somente podendo recusá-lo pela manifestação de dois terços de seus membros."
+## Art. 103
+"Art. 103. Podem propor a ação direta de inconstitucionalidade e a ação declaratória de constitucionalidade: I - o Presidente da República; II - a Mesa do Senado Federal; III - a Mesa da Câmara dos Deputados; IV - a Mesa de Assembléia Legislativa ou da Câmara Legislativa do Distrito Federal; V - o Governador de Estado ou do Distrito Federal; VI - o Procurador-Geral da República; VII - o Conselho Federal da Ordem dos Advogados do Brasil; VIII - partido político com representação no Congresso Nacional; IX - confederação sindical ou entidade de classe de âmbito nacional."
+"§ 1º O Procurador-Geral da República deverá ser previamente ouvido nas ações de inconstitucionalidade e em todos os processos de competência do Supremo Tribunal Federal."
+"§ 2º Declarada a inconstitucionalidade por omissão de medida para tornar efetiva norma constitucional, será dada ciência ao Poder competente para a adoção das providências necessárias e, em se tratando de órgão administrativo, para fazê-lo em trinta dias."
+"§ 3º Quando o Supremo Tribunal Federal apreciar a inconstitucionalidade, em tese, de norma legal ou ato normativo, citará, previamente, o Advogado-Geral da União, que defenderá o ato ou texto impugnado."
+## Art. 103-A (súmula vinculante)
+"Art. 103-A. O Supremo Tribunal Federal poderá, de ofício ou por provocação, mediante decisão de dois terços dos seus membros, após reiteradas decisões sobre matéria constitucional, aprovar súmula que, a partir de sua publicação na imprensa oficial, terá efeito vinculante em relação aos demais órgãos do Poder Judiciário e à administração pública direta e indireta, nas esferas federal, estadual e municipal, bem como proceder à sua revisão ou cancelamento, na forma estabelecida em lei."
+"§ 3º Do ato administrativo ou decisão judicial que contrariar a súmula aplicável ou que indevidamente a aplicar, caberá reclamação ao Supremo Tribunal Federal ..."
+## Art. 103-B (CNJ)
+"Art. 103-B. O Conselho Nacional de Justiça compõe-se de 15 (quinze) membros com mandato de 2 (dois) anos, admitida 1 (uma) recondução, sendo:" ... "§ 1º O Conselho será presidido pelo Presidente do Supremo Tribunal Federal ..." "§ 4º Compete ao Conselho o controle da atuação administrativa e financeira do Poder Judiciário e do cumprimento dos deveres funcionais dos juízes ..."
+## Art. 45
+"Art. 45. A Câmara dos Deputados compõe-se de representantes do povo, eleitos, pelo sistema proporcional, em cada Estado, em cada Território e no Distrito Federal."
+## Art. 59
+"Art. 59. O processo legislativo compreende a elaboração de: I - emendas à Constituição; II - leis complementares; III - leis ordinárias; IV - leis delegadas; V - medidas provisórias; VI - decretos legislativos; VII - resoluções."
+## Art. 62 (EC 32/2001)
+"Art. 62. Em caso de relevância e urgência, o Presidente da República poderá adotar medidas provisórias, com força de lei, devendo submetê-las de imediato ao Congresso Nacional."
+## Art. 66 §1
+"§ 1º Se o Presidente da República considerar o projeto, no todo ou em parte, inconstitucional ou contrário ao interesse público, vetá-lo-á total ou parcialmente, no prazo de quinze dias úteis, contados da data do recebimento, e comunicará, dentro de quarenta e oito horas, ao Presidente do Senado Federal os motivos do veto."
+## Art. 69
+"Art. 69. As leis complementares serão aprovadas por maioria absoluta."
+## Art. 127
+"Art. 127. O Ministério Público é instituição permanente, essencial à função jurisdicional do Estado, incumbindo-lhe a defesa da ordem jurídica, do regime democrático e dos interesses sociais e individuais indisponíveis."
+"§ 1º - São princípios institucionais do Ministério Público a unidade, a indivisibilidade e a independência funcional."
+## Art. 131
+"Art. 131. A Advocacia-Geral da União é a instituição que, diretamente ou através de órgão vinculado, representa a União, judicial e extrajudicialmente, cabendo-lhe, nos termos da lei complementar que dispuser sobre sua organização e funcionamento, as atividades de consultoria e assessoramento jurídico do Poder Executivo."
+"§ 1º - A Advocacia-Geral da União tem por chefe o Advogado-Geral da União, de livre nomeação pelo Presidente da República dentre cidadãos maiores de trinta e cinco anos, de notável saber jurídico e reputação ilibada."
+"§ 3º - Na execução da dívida ativa de natureza tributária, a representação da União cabe à Procuradoria-Geral da Fazenda Nacional, observado o disposto em lei."
+## Art. 132 (EC 19/1998)
+"Art. 132. Os Procuradores dos Estados e do Distrito Federal, organizados em carreira, na qual o ingresso dependerá de concurso público de provas e títulos, com a participação da Ordem dos Advogados do Brasil em todas as suas fases, exercerão a representação judicial e a consultoria jurídica das respectivas unidades federadas."
+"Parágrafo único. Aos procuradores referidos neste artigo é assegurada estabilidade após três anos de efetivo exercício, mediante avaliação de desempenho perante os órgãos próprios, após relatório circunstanciado das corregedorias."
+## Art. 133
+"Art. 133. O advogado é indispensável à administração da justiça, sendo inviolável por seus atos e manifestações no exercício da profissão, nos limites da lei."
+## Art. 134 (EC 80/2014)
+"Art. 134. A Defensoria Pública é instituição permanente, essencial à função jurisdicional do Estado, incumbindo-lhe, como expressão e instrumento do regime democrático, fundamentalmente, a orientação jurídica, a promoção dos direitos humanos e a defesa, em todos os graus, judicial e extrajudicial, dos direitos individuais e coletivos, de forma integral e gratuita, aos necessitados, na forma do inciso LXXIV do art. 5º desta Constituição Federal."
+"§ 4º São princípios institucionais da Defensoria Pública a unidade, a indivisibilidade e a independência funcional ..."
+## Art. 135
+"Art. 135. Os servidores integrantes das carreiras disciplinadas nas Seções II e III deste Capítulo serão remunerados na forma do art. 39, § 4º."
+## Art. 5º remédios
+"LXVIII - conceder-se-á "habeas-corpus" sempre que alguém sofrer ou se achar ameaçado de sofrer violência ou coação em sua liberdade de locomoção, por ilegalidade ou abuso de poder;"
+"LXIX - conceder-se-á mandado de segurança para proteger direito líquido e certo, não amparado por "habeas-corpus" ou "habeas-data", quando o responsável pela ilegalidade ou abuso de poder for autoridade pública ou agente de pessoa jurídica no exercício de atribuições do Poder Público;"
+"LXXI - conceder-se-á mandado de injunção sempre que a falta de norma regulamentadora torne inviável o exercício dos direitos e liberdades constitucionais e das prerrogativas inerentes à nacionalidade, à soberania e à cidadania;"
+"LXXII - conceder-se-á "habeas-data":"
+"LXXIII - qualquer cidadão é parte legítima para propor ação popular que vise a anular ato lesivo ao patrimônio público ou de entidade de que o Estado participe, à moralidade administrativa, ao meio ambiente e ao patrimônio histórico e cultural, ficando o autor, salvo comprovada má-fé, isento de custas judiciais e do ônus da sucumbência;"
+
+### Doutrina (sem trecho literal)
+
+- Conceitos de constituição (Lassalle, Schmitt, Kelsen), classificação da CF/88, poder constituinte originário e derivado, eficácia das normas (plena, contida, limitada) e controle difuso e concentrado: doutrina corrente de Direito Constitucional.
+
+### PENDENTE
+
+- Nada pendente nos dispositivos citados nos capítulos 13 a 16.
+
+---
+
+## Cap. 17: Constituição do Estado do Rio Grande do Sul
+
+Fonte: Constituição do RS (texto compilado LegisWeb, legisweb.com.br/legislacao/?id=455749, lido 15/12/2026; site da AL-RS fora do ar daqui). CONFERIR no texto oficial da AL-RS antes de revisão.
+Art. 19 caput: "A administração pública direta e indireta de qualquer dos Poderes do Estado e dos municípios, visando à promoção do bem público e à prestação de serviços à comunidade e aos indivíduos que a compõe, observará os princípios da legalidade, da moralidade, da impessoalidade, da publicidade, da legitimidade, da participação, da razoabilidade, da economicidade, da motivação e o seguinte:"
+19 IV "a lei estabelecerá os casos de contratação de pessoal por tempo determinado, para atender a necessidade temporária de excepcional interesse público;" V "a lei reservará percentual de cargos e empregos públicos para as pessoas portadoras de deficiência e definirá os critérios de sua admissão."
+19 §2º "A ação político-administrativa do Estado será acompanhada e avaliada, através de mecanismos estáveis, por Conselhos Populares, na forma da lei."
+Art. 20 caput "A investidura em cargo ou emprego público assim como a admissão de empregados na administração indireta e empresas subsidiárias dependerão de aprovação prévia em concurso público de provas ou de provas e títulos, ressalvadas as nomeações para cargos de provimento em comissão, declarados em lei de livre nomeação e exoneração."
+20 §1º "As provas deverão aferir, com caráter eliminatório, os conhecimentos específicos exigidos para o exercício do cargo." §2º "Os pontos correspondentes aos títulos não poderão somar mais de vinte e cinco por cento do total dos pontos do concurso." §3º "A não-observância do disposto neste artigo acarretará a nulidade do ato e a punição da autoridade responsável."
+20 §4º (EC 12/1995) "Os cargos em comissão destinam-se à transmissão das diretrizes políticas para a execução administrativa e ao assessoramento." §5º "Os cargos em comissão não podem ser ocupados por cônjuges ou companheiros e parentes, consangüíneos, afins ou por adoção, até o segundo grau:" (I Governador, Vice, PGE, Defensor-Geral, Secretários...)
+Art. 21 "Integram a administração indireta as autarquias, sociedades de economia mista, empresas públicas e fundações instituídas ou mantidas pelo Estado." §2º "As fundações públicas ou de direito público instituídas pelo Estado são equiparadas às autarquias, regendo-se por todas as normas a estas aplicáveis."
+Art. 22 "Dependem de lei específica, mediante aprovação por maioria absoluta dos membros da Assembléia Legislativa: I - a criação, extinção, fusão, incorporação ou cisão de qualquer entidade da administração indireta; II - a alienação do controle acionário de sociedade de economia mista."
+22 §2º (EC 31/2002) Banrisul e Corsan: "dependerá de consulta popular, sob a forma de plebiscito." §5º (EC 47/2004) PROCERGS: "dependerá de manifestação favorável da população, sob forma de plebiscito." §4º e §6º (CEEE, CRM, Sulgás, CESA) revogados pela EC 77/2019. ATENÇÃO: a situação da Corsan (§2º) pode ter mudado depois; conferir no texto oficial.
+Art. 23 "Todas as pessoas têm direito, independentemente de pagamento de qualquer natureza, à informação sobre o que consta a seu respeito, a qualquer título, nos registros ou bancos de dados das entidades governamentais ou de caráter público." §1º "Os registros e bancos de dados não poderão conter informações referentes a convicção política, filosófica ou religiosa."
+Art. 24 publicação no DOE (I conclusões de sindicâncias e auditorias; II mensalmente resumo da folha...; V contratos).
+Art. 25 "As empresas sob controle do Estado e as fundações por ele instituídas terão, na respectiva diretoria, no mínimo, um representante dos empregados, eleito diretamente por estes."
+Art. 26 servidor em cargo eletivo: não demitido "no período do registro de sua candidatura até um ano depois do término do mandato".
+Art. 29 direitos: "VI - duração do trabalho normal não superior a oito horas diárias e quarenta semanais, ..." "VIII - remuneração do serviço extraordinário, superior, no mínimo em cinqüenta por cento, à do normal;" "IX - gozo de férias anuais remuneradas com, pelo menos, um terço a mais ..., e pagamento antecipado;" "X - licença à gestante ... cento e vinte dias;"
+Art. 30 "O regime jurídico dos servidores públicos civis do Estado, das autarquias e fundações públicas será único e estabelecido em estatuto, através de lei complementar, ..."
+Art. 31 §3º "As promoções de grau a grau, nos cargos organizados em carreiras, obedecerão aos critérios de merecimento e antigüidade, alternadamente, ..."
+Art. 32 "Os cargos em comissão, criados por lei em número e com remuneração certos e com atribuições definidas de direção, chefia ou assessoramento, são de livre nomeação e exoneração, ..." §1º "Os cargos em comissão não serão organizados em carreira."
+Art. 33 caput "Os vencimentos dos cargos do Poder Legislativo e do Poder Judiciário não poderão ser superiores aos pagos pelo Poder Executivo." §7º "É vedada a participação dos servidores públicos no produto da arrecadação de multas, inclusive da dívida ativa." §8º teto único: "o subsídio mensal, em espécie, dos Desembargadores do Tribunal de Justiça do Estado do Rio Grande do Sul, não se aplicando o disposto neste parágrafo aos subsídios dos Deputados Estaduais."
+Art. 35 "O pagamento da remuneração mensal dos servidores públicos do Estado e das autarquias será realizado até o último dia útil do mês do trabalho prestado." par. único 13º "até o dia 20 de dezembro."
+Art. 38 (aposentadoria): o texto compilado mostra redação antiga; NÃO usar sem conferir (reformas previdenciárias).
+Art. 40 "Decorridos trinta dias da data em que tiver sido protocolado o requerimento da aposentadoria, o servidor público será considerado em licença especial, podendo afastar-se do serviço, salvo se antes tiver sido cientificado do indeferimento do pedido."
+Art. 44 "Nenhum servidor poderá ser diretor ou integrar conselho de empresas fornecedoras ou prestadoras de serviços ou que realizem qualquer modalidade de contrato com o Estado, sob pena de demissão do serviço público."
+Art. 45 "O servidor público processado, civil ou criminalmente, em razão de ato praticado no exercício regular de suas funções terá direito a assistência judiciária pelo Estado."
+
+## Seção II - Da Advocacia-Geral do Estado (arts. 114 a 119), mesma fonte
+Art. 114 "A Advocacia do Estado é atividade inerente ao regime de legalidade na administração pública e será organizada, mediante lei complementar, em regime jurídico especial, sob a forma de sistema, tendo como órgão central a Procuradoria-Geral do Estado, vinculada diretamente ao Governador do Estado e integrante de seu Gabinete."
+Art. 115 "Competem à Procuradoria-Geral do Estado a representação judicial e a consultoria jurídica do Estado, além de outras atribuições que lhe forem cometidas por lei, especialmente:" I "propor orientação jurídico-normativa para a administração pública, direta e indireta;" II "pronunciar-se sobre a legalidade dos atos da administração estadual;" III "promover a unificação da jurisprudência administrativa do Estado;" IV "realizar processos administrativos disciplinares nos casos previstos em lei, emitindo pareceres nos que forem encaminhados à decisão final do Governador;" V "prestar assistência jurídica e administrativa aos Municípios, a título complementar ou supletivo;" VI "representar os interesses da administração pública estadual perante os Tribunais de Contas do Estado e da União."
+Art. 116 "As atribuições da Procuradoria-Geral do Estado serão exercidas pelos Procuradores do Estado, organizados em carreira e regidos por estatuto, observado o regime jurídico decorrente dos arts. 132 e 135 da Constituição Federal."
+116 §1º "Lei complementar disporá sobre o estatuto dos Procuradores do Estado, observados ainda os seguintes princípios:" I "ingresso na carreira, pela classe inicial, mediante concurso público de provas e de títulos, organizado e realizado pela Procuradoria-Geral do Estado, com a participação da Ordem dos Advogados do Brasil;" II "estabilidade após dois anos no exercício do cargo;" (ATENÇÃO: a CF art. 132 par. único, EC 19/98, diz três anos; texto da CE ficou desatualizado; questão não deve cobrar "dois anos" como certo sem ressalva) III "irredutibilidade de vencimentos, sujeitos, entretanto, aos impostos gerais, inclusive os de renda e extraordinários;" IV "progressão na carreira de classe a classe, correspondentes aos graus da carreira da Magistratura estadual, por antigüidade e merecimento, alternadamente, sendo exigido em cada uma o interstício de dois anos de efetivo exercício, salvo se não houver candidato com os requisitos necessários."
+116 §2º "Aplicam-se aos Procuradores do Estado as seguintes vedações:" I "receber, a qualquer título e sob qualquer pretexto, honorários, percentagens ou custas processuais;" II "exercer a advocacia fora das atribuições institucionais;" III "participar de sociedade comercial, na forma da lei;" IV "exercer, ainda que em disponibilidade, qualquer outra função pública, salvo uma de magistério." (ATENÇÃO: o STF, ADI 6053, admitiu honorários de sucumbência para advogados públicos com teto; não afirmar o inciso I como regra vigente sem ressalva; preferir não cobrar.)
+Art. 117 "A Procuradoria-Geral do Estado será chefiada pelo Procurador-Geral do Estado, com prerrogativas de Secretário de Estado, e o cargo será provido em comissão, pelo Governador, devendo a escolha recair em membro da carreira." Par. único "O Estado será citado na pessoa de seu Procurador-Geral."
+Art. 118 "O Procurador do Estado, no exercício do cargo, goza das prerrogativas inerentes à atividade de advocacia, cabendo-lhe requisitar de qualquer autoridade ou órgão da administração estadual, informações, esclarecimentos e diligências que entender necessários ao fiel cumprimento de suas funções."
+Art. 119 "O pessoal dos serviços auxiliares da Procuradoria-Geral do Estado será organizado em carreira, com quadro próprio, sujeito ao regime estatutário e recrutado exclusivamente por concurso público de provas ou de provas e títulos."
+Outros com PGE: art. 82 XV (Governador) "atribuir caráter jurídico-normativo a pareceres da Procuradoria-Geral do Estado, que serão cogentes para a administração pública;" art. 82 XIV nomear o PGE; art. 95 §4º "Quando o Tribunal de Justiça apreciar a inconstitucionalidade, em tese de norma legal ou de ato normativo, citará previamente o Procurador-Geral do Estado, que defenderá o ato ou texto impugnado." art. 95 §3º PGJ ouvido nas ADIs. art. 59 iniciativa de leis (inclui cidadãos e Câmaras Municipais). Art. 5º Poderes; Art. 4º Porto Alegre capital; Art. 6º símbolos (Bandeira, Hino Farroupilha, Armas).
+
+### PENDENTE
+
+- Conferir no texto oficial da Assembleia Legislativa (site fora do ar daqui em 15/12/2026). Não usar art. 22 §§ 2º e 5º (lista de plebiscitos) nem art. 38 sem conferir. Art. 116 § 1º II (dois anos) está desatualizado frente à CF, art. 132.
+
+---
+
+## Caps. 18 e 19: legislação institucional da PGE e LC 10.098/1994
+
+
+## LC 10.098/1994 (Estatuto e Regime Jurídico Único dos servidores civis do RS)
+Fonte: PDF oficial "lc-10098-1994-estatuto-servidores-civis-atualizado", rrf.rs.gov.br (portal do Estado), atualizado até LC 15.680/2021. Deveres/proibições/penas conferidos na compilação conjur (até LC 13.925/2012). PENDENTE: rol de prescrição e prazos do PAD (texto não alcançado); conferir na AL-RS.
+- art. 6º provimento efetivo "dependerá de aprovação prévia em concurso público de provas ou de provas e títulos"
+- art. 7º requisitos de ingresso (nacionalidade, quitação militar/eleitoral, 18 anos, aptidão física e mental, direitos políticos, condições do cargo)
+- art. 10 "São formas de provimento de cargo público:" nomeação, readaptação, reintegração, reversão, aproveitamento e recondução
+- art. 13 desempate: maior nota nas eliminatórias, depois classificatórias, depois sorteio público
+- art. 14 "O prazo de validade do concurso será de até 2 (dois) anos, podendo ser prorrogado, uma única vez, por igual período"
+- art. 18 "Posse é a aceitação expressa do cargo, formalizada com a assinatura do termo no prazo de 15 (quinze) dias" (da nomeação, prorrogável por igual período)
+- art. 20 "Se a posse não se der no prazo referido no artigo 18, será tornada sem efeito a nomeação."
+- art. 22 "Exercício é o efetivo desempenho das atribuições do cargo e dar-se-á no prazo de até 30 (trinta) dias" (da posse)
+- art. 26 "o servidor que interromper o exercício por mais de 30 (trinta) dias consecutivos será demitido por abandono de cargo" (mediante inquérito)
+- art. 28 "Estágio probatório é o período de 3 (três) anos em que o servidor, nomeado em caráter efetivo" — fatores: disciplina, eficiência, responsabilidade, produtividade e assiduidade
+- art. 29 aferição em até 32 meses; insatisfatório: exonerado ou, se estável, reconduzido
+- art. 30 estabilidade "após 3 (três) anos de efetivo exercício, desde que aprovado no estágio probatório"; art. 31 perda do cargo: sentença transitada, PAD com ampla defesa, avaliação periódica de desempenho
+- art. 32 horário fixado pela autoridade máxima; teletrabalho (par. único); art. 32-A redução de jornada 25% a 50% com redução proporcional; art. 33 extraordinário até 25% da carga diária; art. 34 noturno 22h às 5h, hora de 52min30s
+- arts. 39-42 "Readaptação é a forma de investidura do servidor estável em cargo de atribuições" compatíveis com limitação
+- art. 43 reintegração (retorno do demitido, decisão administrativa ou judicial, com ressarcimento)
+- arts. 44-48 "Reversão é o retorno à atividade do servidor aposentado por invalidez"; vedada acima de 70 anos
+- arts. 51-53 aproveitamento (do disponível); não entra em exercício em 30 dias: cassado
+- art. 54 "Recondução é o retorno do servidor estável ao cargo anteriormente ocupado"
+- arts. 55-56 vacância: exoneração, demissão, readaptação, aposentadoria, recondução, falecimento
+- arts. 58-61 remoção (a pedido ou ex officio), permuta, redistribuição (com o cargo), substituição
+- arts. 67-71 férias 30 dias; até três períodos a pedido; acumulação máx. dois períodos por necessidade do serviço
+- art. 128 licenças: saúde, acidente em serviço, pessoa da família, gestante/adotante/paternidade, serviço militar, interesses particulares, acompanhar cônjuge, mandato classista, prêmio por assiduidade, concorrer a mandato, mandato eletivo, especial para aposentadoria
+- art. 177 deveres: I "ser assíduo e pontual ao serviço;" II "tratar com urbanidade as partes, atendendo-as sem preferências pessoais;" IV "ser leal às instituições a que servir;"
+- art. 178 proibições: III "ausentar-se do serviço durante o expediente, sem prévia autorização do chefe imediato;" XVIII "praticar usura, sob qualquer das suas formas;" XXII "receber propinas, comissões, presentes ou vantagens de qualquer espécie, em razão de suas atribuições;"
+- art. 179 "É vedada a acumulação remunerada de cargos públicos, excetuadas as hipóteses previstas em dispositivo constitucional."
+- art. 187 "São penas disciplinares:" repreensão, suspensão, demissão, cassação de disponibilidade, cassação de aposentadoria (multa: alterações LC 11.928/03 — conferir)
+- art. 189 "A suspensão, que não poderá exceder a 90 (noventa) dias"
+
+## LC 11.742/2002 (Lei Orgânica da Advocacia de Estado)
+Fonte: PDF oficial PGE-RS (admin.pge.rs.gov.br, "lec-n-11-742"), atualizado até LC 16.181/2024.
+- art. 1º "A Advocacia de Estado, instituição permanente vinculada à tutela do interesse público"; PGE órgão central, vinculada diretamente ao Governador
+- art. 2º "São funções institucionais da Advocacia de Estado:" I "exercer a representação judicial do Estado, de suas autarquias e fundações de direito público"; II "prestar consultoria jurídica à administração pública estadual direta e indireta"; III "zelar pelo cumprimento da Constituição da República Federativa do Brasil e da Constituição do Estado"; IV "zelar pela constitucionalidade dos atos de governo..."; outras: ação civil pública e improbidade; XVII execução e precatórios; XX responsabilização de PJ (Lei 12.846/2013)
+- art. 10 "A Procuradoria-Geral do Estado será chefiada pelo Procurador-Geral do Estado" (comissão, Governador, membro da carreira, prerrogativas de Secretário)
+- art. 11 grupos de órgãos: I direção superior; II execução especializada por matéria; III coordenação e integração; IV pesquisa e documentação; V execução regional; VI junto aos Tribunais Superiores; VII apoio administrativo; VIII "órgãos de execução direta: os Procuradores do Estado"
+- art. 24 Conselho Superior presidido pelo PGE, 17 membros: 15 Procuradores + PGA Assuntos Jurídicos + Corregedor-Geral
+- art. 25 Corregedoria-Geral "incumbida da inspeção, orientação e disciplina das atividades dos órgãos"
+- art. 34 "A carreira de Procurador de Estado é composta de quatro classes: inicial, intermediária, final e superior."
+- art. 35 ingresso na classe inicial por concurso público de provas e títulos com participação da OAB
+- art. 51 estágio probatório de 3 anos (idoneidade, disciplina, dedicação, eficiência)
+- art. 81 VII "estabilidade, após 3 (três) anos de exercício do cargo, só podendo ser demitido em virtude de sentença judicial"
+- art. 30 requisições atendidas em 15 dias quando não fixado outro prazo
+
+## Decreto 42.819/2004 (estrutura orgânica da PGE)
+Fonte: PDF oficial PGE-RS atualizado até Decreto 56.981/2023.
+- art. 1º regulamenta "A estrutura orgânica e o funcionamento interno da Procuradoria-Geral do Estado"
+- art. 3º §1º direção superior: Gabinete, Conselho Superior, Corregedoria-Geral ("órgão incumbido da inspeção, orientação e disciplina das atividades dos órgãos")
+- art. 5º Gabinete inclui Procuradores-Gerais Adjuntos (Assuntos Jurídicos, Administrativos, Institucionais), Assessoria de Informática (inciso X), Centro de Conciliação e Mediação, Câmara de Conciliação de Precatórios, Escritório de Gestão Estratégica
+- art. 7º Conselho Superior: PGE (presidente), PGA Assuntos Jurídicos, Corregedor-Geral, 15 Procuradores (6 indicados pelo PGE, 9 eleitos)
+- art. 20 PIDAP (Procuradoria de Informação, Documentação e Aperfeiçoamento Profissional); VIII "desenvolver e gerenciar bancos de dados"
+- art. 21 Procuradorias Regionais (sedes por ato do PGE); art. 22 Procuradoria junto aos Tribunais Superiores; art. 23 Departamento de Administração
+
+## Lei 13.380/2010 (Plano de Carreira dos Serviços Auxiliares da PGE)
+Fonte: texto original (aspgers.org.br) + Lei 14.668/2014 compilada até Lei 16.165/2024 (PDF oficial PGE).
+- ementa "Institui o Plano de Carreira e de Vencimentos do Quadro de Pessoal dos Serviços Auxiliares da Procuradoria-Geral do Estado do Rio Grande do Sul"
+- art. 3º ingresso "exclusivamente, por concurso público regulamentado pelo Procurador-Geral do Estado", classe/grau inicial
+- Lei 14.668/2014 "Reorganiza o Quadro de Pessoal dos Serviços Auxiliares da Procuradoria-Geral do Estado": Técnico Administrativo e Técnico em Informática (nível médio, graus A-D); Analistas (superior, graus A-C) incl. Analista de Informática; escolaridade "Curso superior, com habilitação na área de processamento eletrônico de dados ou equivalente."; 40h semanais
+- promoção de grau a grau alternando antiguidade e merecimento (1ª vaga antiguidade), 2 anos no grau, sem estágio probatório em curso, apurada no último dia útil de abril; progressão nível I->II após 1 ano + avaliação de títulos/cursos
+- Atribuições do Analista de Informática: projetar, desenvolver, implantar e manter sistemas; segurança de equipamentos e dados; treinar; documentar e elaborar manuais
+- ATENÇÃO: Lei 16.165/2024 e Resolução PGE 316/2026 (8º concurso dos Serviços Auxiliares, DOE 21/09/2026) falam em carreira de Analista e Técnico em TI; estrutura pode ter mudado. PENDENTE: conferir com o novo edital.
+
+### PENDENTE
+
+- LC 10.098: prazos do processo administrativo disciplinar e prescrição (fora da apostila até conferir).
+- Carreira dos serviços auxiliares: conferir Lei 16.165/2024 e o edital novo.
+
+---
+
+## Cap. 20: Lei 8.987/1995
+
+Fonte: Lei 8.987/1995 (planalto l8987cons.htm, lida 15/12/2026)
+Art. 2º "II - concessão de serviço público: a delegação de sua prestação, feita pelo poder concedente, mediante licitação, na modalidade concorrência ou diálogo competitivo, a pessoa jurídica ou consórcio de empresas que demonstre capacidade para seu desempenho, por sua conta e risco e por prazo determinado;" (Lei 14.133/2021)
+"IV - permissão de serviço público: a delegação, a título precário, mediante licitação, da prestação de serviços públicos, feita pelo poder concedente à pessoa física ou jurídica que demonstre capacidade para seu desempenho, por sua conta e risco."
+Art. 6º "§ 1º Serviço adequado é o que satisfaz as condições de regularidade, continuidade, eficiência, segurança, atualidade, generalidade, cortesia na sua prestação e modicidade das tarifas."
+"§ 3º Não se caracteriza como descontinuidade do serviço a sua interrupção em situação de emergência ou após prévio aviso, quando: I - motivada por razões de ordem técnica ou de segurança das instalações; e, II - por inadimplemento do usuário, considerado o interesse da coletividade."
+"§ 4º A interrupção do serviço na hipótese prevista no inciso II do § 3º deste artigo não poderá iniciar-se na sexta-feira, no sábado ou no domingo, nem em feriado ou no dia anterior a feriado." (Lei 14.015/2020)
+Art. 9º "A tarifa do serviço público concedido será fixada pelo preço da proposta vencedora da licitação e preservada pelas regras de revisão previstas nesta Lei, no edital e no contrato."
+Art. 16 "A outorga de concessão ou permissão não terá caráter de exclusividade, salvo no caso de inviabilidade técnica ou econômica justificada no ato a que se refere o art. 5º desta Lei."
+Art. 25 "Incumbe à concessionária a execução do serviço concedido, cabendo-lhe responder por todos os prejuízos causados ao poder concedente, aos usuários ou a terceiros, sem que a fiscalização exercida pelo órgão competente exclua ou atenue essa responsabilidade."
+Art. 26 "É admitida a subconcessão, nos termos previstos no contrato de concessão, desde que expressamente autorizada pelo poder concedente." §1º "A outorga de subconcessão será sempre precedida de concorrência."
+Art. 27 "A transferência de concessão ou do controle societário da concessionária sem prévia anuência do poder concedente implicará a caducidade da concessão."
+Art. 35 "Extingue-se a concessão por: I - advento do termo contratual;" ... "VI - falência ou extinção da empresa concessionária e falecimento ou incapacidade do titular, no caso de empresa individual." (II a V: encampação, caducidade, rescisão, anulação; conferir texto no planalto antes de citar literal)
+Art. 37 "Considera-se encampação a retomada do serviço pelo poder concedente durante o prazo da concessão, por motivo de interesse público, mediante lei autorizativa específica e após prévio pagamento da indenização, na forma do artigo anterior."
+Art. 38 "A inexecução total ou parcial do contrato acarretará, a critério do poder concedente, a declaração de caducidade da concessão ou a aplicação das sanções contratuais, respeitadas as disposições deste artigo, do art. 27, e as normas convencionadas entre as partes."
+Art. 39 "O contrato de concessão poderá ser rescindido por iniciativa da concessionária, no caso de descumprimento das normas contratuais pelo poder concedente, mediante ação judicial especialmente intentada para esse fim."
+Art. 40 "A permissão de serviço público será formalizada mediante contrato de adesão, que observará os termos desta Lei, das demais normas pertinentes e do edital de licitação, inclusive quanto à precariedade e à revogabilidade unilateral do contrato pelo poder concedente."
+
+### PENDENTE
+
+- Art. 35, II a V: conferir a letra no Planalto antes de citar literal (a apostila só lista as formas).
+
+---
+
+## Cap. 21: Lei estadual 15.612/2021
+
+Fonte: Lei RS 15.612/2021 (processo administrativo estadual). Fonte: LegisWeb (legisweb.com.br/legislacao/?id=413912), texto original publicado DOE 7/5/2021, lido 15/12/2026. Conferir alterações na AL-RS (PENDENTE).
+art 1º aplica-se à Administração Direta e Indireta do RS "aplicando-se também aos órgãos dos Poderes Legislativo e Judiciário, quando no desempenho de função administrativa." §1º "deve tramitar, sempre que possível, em formato eletrônico, admitindo-se ... videoconferência"
+§2º I "órgão: a unidade de atuação integrante da estrutura da Administração Direta e da estrutura da Administração Indireta;" II "entidade: a unidade de atuação dotada de personalidade jurídica;" III "autoridade: o servidor ou agente público dotado de poder de decisão."
+art 2º princípios: I juridicidade e interesse público; II segurança jurídica; III livre iniciativa/empreendedorismo (Lei 15.431/2019); IV "a consensualidade administrativa;" V boa-fé objetiva e moralidade; VI prestação impessoal e eficiente; VII publicidade e transparência; VIII contraditório e ampla defesa; IX razoabilidade e proporcionalidade; X "a modernização e a desburocratização". par. único autocomposição: Lei 14.794/2015 no Executivo.
+art 4º processos específicos por lei própria, esta subsidiária; par. único não se aplica ao procedimento tributário (Lei 6.537/1973).
+art 5º direitos (V "fazer-se assistir, facultativamente, por advogado, salvo quando obrigatória"); art 6º deveres (VII manter dados atualizados, ônus de informar endereço)
+art 7º "pode iniciar-se de ofício ou a pedido de interessado, devendo tramitar em meio eletrônico"; par. único autos físicos exigem motivação.
+art 8º §2º "É vedada à Administração a recusa imotivada de recebimento de documentos"
+art 13 "A competência é irrenunciável"; art 15 não delegáveis: I "a edição de atos de caráter normativo;" II "a decisão de recursos administrativos;" III "as matérias de competência exclusiva do órgão ou autoridade."; art 16 §3º decisões por delegação "considerar-se-ão editadas pelo delegado"; art 17 avocação excepcional e temporária de órgão inferior; art 19 sem competência específica: "autoridade de menor grau hierárquico para decidir".
+art 20 impedimento (parente até terceiro grau); art 21 par. único omissão de comunicar impedimento "constitui falta grave"; art 22 suspeição (amizade íntima ou inimizade notória); art 23 recurso do indeferimento de suspeição "sem efeito suspensivo".
+art 25 dispensa de reconhecimento de firma, autenticação de cópia etc.; par. único não exigir certidão de outro órgão do mesmo Poder (salvo antecedentes criminais, PJ, previstas em lei).
+art 27 ato eletrônico "em qualquer horário até as 24 (vinte e quatro) horas do último dia do prazo."
+art 29 prazo geral "5 (cinco) dias", par. único dilatável "até o dobro".
+art 31 §2º intimação com "antecedência mínima de 3 (três) dias"; art 32 §3º comparecimento supre falta; art 34 desatendimento não importa confissão.
+art 36 provas ilícitas inadmissíveis; art 38 ônus de quem alega; art 41 não atender pedido de dados implica "arquivamento do processo".
+art 43 parecer da PGE: §1º obrigatório e vinculante não emitido: "o processo não terá seguimento"; §2º obrigatório e não vinculante: "poderá ter prosseguimento e ser decidido com sua dispensa"
+art 45 alegações finais "no prazo máximo de 10 (dez) dias"; art 46 providências acauteladoras em risco iminente.
+art 49 participação de terceiros (amicus) em 15 dias; art 50 consulta pública (até 15 dias) e audiência pública; §2º comparecimento "não confere, por si, a condição de interessado"
+art 52 dever de decidir; art 53 "Concluída a instrução ... prazo de até 30 (trinta) dias para decidir, prorrogável por igual período"
+art 54 motivação obrigatória (8 incisos); art 55 consequências práticas; art 57 decisão não fundamentada (como CPC art. 489); art 58 V observar "os pareceres da Procuradoria-Geral do Estado no âmbito do Poder Executivo"; §2º parecer com efeito vinculante: autoridade "responderá civil e administrativamente"
+art 59 compromisso com interessados (após oitiva do órgão jurídico)
+art 63 anular (ilegalidade) / revogar (conveniência ou oportunidade)
+art 68 "O direito de a Administração invalidar os atos administrativos nulos ou anuláveis de que decorram efeitos favoráveis para os destinatários decai em 5 (cinco) anos", salvo má-fé; §1º "insuscetível de suspensão ou de interrupção, não sendo aplicável para situações flagrantemente inconstitucionais"; §2º efeitos patrimoniais contínuos: do primeiro pagamento
+art 71 convalidação de defeitos sanáveis
+art 72 recurso por legalidade e mérito; §1º dirigido a quem decidiu, que pode reconsiderar "no prazo de 5 (cinco) dias"; §2º independe de caução
+art 73 "no máximo por 3 (três) instâncias administrativas"
+art 75 "é de 10 (dez) dias o prazo para interposição de recurso administrativo"; §1º decidir em 30 dias; §2º prorrogável por igual período
+art 77 "Salvo disposição legal em contrário, o recurso não tem efeito suspensivo."
+art 78 demais interessados alegam em "5 (cinco) dias úteis"; art 79 não conhecimento (fora do prazo, órgão incompetente, ilegítimo, exaurida a esfera); §1º órgão incompetente: indica o competente e devolve o prazo
+art 80 par. único gravame (reformatio in pejus) exige cientificação prévia; art 83 revisão de sanções a qualquer tempo, par. único "não poderá resultar agravamento da sanção."
+art 84 §2º "Na contagem de prazo em dias, computar-se-ão somente os dias úteis, salvo disposição expressa em sentido contrário." (diferença em relação à Lei 9.784, que conta dias corridos)
+art 85 prazos não se suspendem salvo força maior
+art 87 prioridade: 60 anos ou mais, pessoa com deficiência, doença grave
+art 88 vigência "90 (noventa) dias após a data de sua publicação."
+
+### PENDENTE
+
+- Alterações posteriores a 7/5/2021: conferir no texto da Assembleia Legislativa.
+
+---
+
+## Cap. 22: Lei 11.340/2006, Lei 12.288/2010 e Lei estadual 13.694/2011
+
+Fonte: Lei 11.340/2006 (Maria da Penha). Fonte: planalto.gov.br l11340.htm, compilado, lido 15/12/2026 (inclui leis de 2026: 15.383, 15.384, 15.380, 15.411, 15.412, 15.438, 15.455).
+Ementa nova (Lei 15.212/2025) termina com "(Lei Maria da Penha)".
+art 1º coibir e prevenir violência doméstica e familiar contra a mulher, "nos termos do § 8º do art. 226 da Constituição Federal"
+art 2º "Toda mulher, independentemente de classe, raça, etnia, orientação sexual, renda, cultura, nível educacional, idade e religião, goza dos direitos fundamentais inerentes à pessoa humana"
+art 5º "configura violência doméstica e familiar contra a mulher qualquer ação ou omissão baseada no gênero que lhe cause morte, lesão, sofrimento físico, sexual ou psicológico e dano moral ou patrimonial:" I "no âmbito da unidade doméstica, compreendida como o espaço de convívio permanente de pessoas, com ou sem vínculo familiar, inclusive as esporadicamente agregadas;" II "no âmbito da família ..." III "em qualquer relação íntima de afeto, na qual o agressor conviva ou tenha convivido com a ofendida, independentemente de coabitação." par. único "As relações pessoais enunciadas neste artigo independem de orientação sexual."
+art 6º "constitui uma das formas de violação dos direitos humanos."
+art 7º formas: I física ("qualquer conduta que ofenda sua integridade ou saúde corporal"); II psicológica (inclui "violação de sua intimidade", Lei 13.772/2018); III sexual; IV patrimonial ("retenção, subtração, destruição parcial ou total de seus objetos, instrumentos de trabalho, documentos pessoais..."); V moral ("qualquer conduta que configure calúnia, difamação ou injúria."); VI "a violência vicária, entendida como qualquer forma de violência praticada contra descendente, ascendente, dependente, enteado, parente, pessoa sob guarda ou responsabilidade direta da mulher ou pessoa de sua rede de apoio, com vistas a atingi-la." (Lei 15.384/2026)
+art 8º política pública: "conjunto articulado de ações da União, dos Estados, do Distrito Federal e dos Municípios e de ações não-governamentais"; IV Delegacias de Atendimento à Mulher; IX currículos escolares
+art 9º §2º I "acesso prioritário à remoção quando servidora pública"; II "manutenção do vínculo trabalhista, quando necessário o afastamento do local de trabalho, por até seis meses."
+art 10-A atendimento "ininterrupto e prestado por servidores - preferencialmente do sexo feminino"
+art 12 III remeter ao juiz "no prazo de 48 (quarenta e oito) horas" pedido de medidas protetivas
+art 12-C afastamento imediato do lar: I juiz; II delegado quando o Município não for sede de comarca; III policial, quando não sede de comarca e sem delegado disponível; §1º juiz comunicado em 24h
+art 12-D monitoração eletrônica imediata (Lei 15.383/2026)
+art 14 Juizados de Violência Doméstica, "competência cível e criminal"; art 14-A divórcio no Juizado, §1º exclui partilha de bens
+art 15 competência por opção da ofendida: domicílio dela, lugar do fato, domicílio do agressor
+art 16 renúncia à representação só "perante o juiz, em audiência especialmente designada"
+art 16-A decadência em "12 (doze) meses" (Lei 15.438/2026)
+art 17 "É vedada a aplicação ... de penas de cesta básica ou outras de prestação pecuniária, bem como a substituição de pena que implique o pagamento isolado de multa."
+art 17-A nome da ofendida sob sigilo (não o do autor)
+art 18 juiz decide em "48 (quarenta e oito) horas"
+art 19 concedidas pelo juiz "a requerimento do Ministério Público ou a pedido da ofendida"; §1º "de imediato, independentemente de audiência das partes e de manifestação do Ministério Público"; §5º "independentemente da tipificação penal da violência, do ajuizamento de ação penal ou cível, da existência de inquérito policial ou do registro de boletim de ocorrência."; §6º "vigorarão enquanto persistir risco"
+art 20 prisão preventiva "decretada pelo juiz, de ofício, a requerimento do Ministério Público ou mediante representação da autoridade policial."
+art 21 par. único "A ofendida não poderá entregar intimação ou notificação ao agressor."
+art 22 (que obrigam o agressor): I suspensão da posse ou restrição do porte de armas; II afastamento do lar; III proibições (aproximação, contato, frequentação); IV restrição/suspensão de visitas; V alimentos provisionais ou provisórios; VI programas de recuperação; VII acompanhamento psicossocial; VIII monitoração eletrônica (2026); §10 medidas cíveis são "título executivo judicial de pleno direito" (Lei 15.412/2026)
+art 23 (à ofendida): encaminhar a programa; recondução ao domicílio; afastamento da ofendida sem prejuízo de bens/guarda/alimentos; separação de corpos; matrícula dos dependentes; VI "auxílio-aluguel ... por período não superior a 6 (seis) meses."
+art 24 proteção patrimonial (restituição de bens, proibição temporária de contratos, suspensão de procurações, caução)
+art 24-A crime: "Descumprir decisão judicial que defere medidas protetivas de urgência previstas nesta Lei:" Pena "reclusão, de 2 (dois) a 5 (cinco) anos, e multa." (Lei 14.994/2024); §1º independe da competência civil ou criminal do juiz; §2º "Na hipótese de prisão em flagrante, apenas a autoridade judicial poderá conceder fiança."; §4º aumento de 1/3 até metade (monitoração)
+art 25 MP intervirá quando não for parte; art 27 acompanhada de advogado (ressalvado art. 19); art 28 Defensoria/assistência gratuita
+art 37 ação coletiva: MP e associação "regularmente constituída há pelo menos um ano"
+art 38-A registro das medidas em banco de dados do CNJ
+art 40-A aplica-se "independentemente da causa ou da motivação dos atos de violência e da condição do ofensor ou da ofendida." (Lei 14.550/2023)
+art 41 "Aos crimes praticados com violência doméstica e familiar contra a mulher, independentemente da pena prevista, não se aplica a Lei nº 9.099"
+art 46 vigência 45 dias.
+Doutrina/jurisprudência (sem citar texto): ADI 4424 e Súmula 542 STJ: lesão corporal em violência doméstica é ação pública incondicionada.
+
+### Lei 12.288/2010 (Estatuto da Igualdade Racial), planalto compilado, lido 15/12/2026
+Fonte: https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12288.htm
+
+Art. 1º "Esta Lei institui o Estatuto da Igualdade Racial, destinado a garantir à população negra a efetivação da igualdade de oportunidades, a defesa dos direitos étnicos individuais, coletivos e difusos e o combate à discriminação e às demais formas de intolerância étnica."
+Par. único:
+I discriminação racial ou étnico-racial: "toda distinção, exclusão, restrição ou preferência baseada em raça, cor, descendência ou origem nacional ou étnica que tenha por objeto anular ou restringir o reconhecimento, gozo ou exercício, em igualdade de condições, de direitos humanos e liberdades fundamentais..." (vida pública ou privada)
+II desigualdade racial: "toda situação injustificada de diferenciação de acesso e fruição de bens, serviços e oportunidades, nas esferas pública e privada, em virtude de raça, cor, descendência ou origem nacional ou étnica;"
+III desigualdade de gênero e raça: "assimetria existente no âmbito da sociedade que acentua a distância social entre mulheres negras e os demais segmentos sociais;"
+IV população negra: "o conjunto de pessoas que se autodeclaram pretas e pardas, conforme o quesito cor ou raça usado pela Fundação Instituto Brasileiro de Geografia e Estatística (IBGE), ou que adotam autodefinição análoga;"
+V políticas públicas: "as ações, iniciativas e programas adotados pelo Estado no cumprimento de suas atribuições institucionais;"
+VI ações afirmativas: "os programas e medidas especiais adotados pelo Estado e pela iniciativa privada para a correção das desigualdades raciais e para a promoção da igualdade de oportunidades."
+Art. 2º "É dever do Estado e da sociedade garantir a igualdade de oportunidades..."
+Art. 3º diretriz político-jurídica: "a inclusão das vítimas de desigualdade étnico-racial, a valorização da igualdade étnica e o fortalecimento da identidade nacional brasileira."
+Art. 4º participação promovida prioritariamente por I–VII (inclusão nas políticas públicas; ação afirmativa; modificação das estruturas institucionais; ajustes normativos; eliminação de obstáculos; estímulo à sociedade civil; programas de ação afirmativa em educação, cultura, esporte, saúde, segurança, trabalho, moradia, comunicação, financiamentos, terra, Justiça). Par. único: ações afirmativas "destinadas a reparar as distorções e desigualdades sociais e demais práticas discriminatórias adotadas, nas esferas pública e privada, durante o processo de formação social do País."
+Art. 5º institui o Sinapir (Título III).
+Título II Direitos fundamentais: Cap. I Saúde (arts. 6–8; Política Nacional de Saúde Integral da População Negra; acesso universal SUS é responsabilidade de todos os entes, adm. direta e indireta; quilombolas incentivos específicos art. 8 par. único)
+Cap. II Educação, cultura, esporte, lazer (arts. 9–22). Art. 11 "Nos estabelecimentos de ensino fundamental e de ensino médio, públicos e privados, é obrigatório o estudo da história geral da África e da história da população negra no Brasil". Art. 15 "O poder público adotará programas de ação afirmativa." Art. 17 sociedades/clubes negros com trajetória comprovada como patrimônio (CF 215/216). Art. 18 quilombos preservação de usos e costumes. Art. 20 capoeira registrada como bem imaterial. Art. 22 "A capoeira é reconhecida como desporto de criação nacional"; §1 livre exercício; §2 "É facultado o ensino da capoeira nas instituições públicas e privadas pelos capoeiristas e mestres tradicionais, pública e formalmente reconhecidos."
+Cap. III Liberdade de consciência e crença (arts. 23–26). Art. 24 religiões de matriz africana I–VIII (VIII comunicação ao MP para ação penal por intolerância religiosa). Art. 25 assistência religiosa a internados, inclusive presos.
+Cap. IV Terra e moradia (arts. 27–37). Art. 31 "Aos remanescentes das comunidades dos quilombos que estejam ocupando suas terras é reconhecida a propriedade definitiva, devendo o Estado emitir-lhes os títulos respectivos." Art. 35 moradia adequada inclui infraestrutura, equipamentos e assistência técnica e jurídica.
+Cap. V Trabalho (arts. 38–42). Art. 38 observa Convenção de 1965 (ONU) e Convenção 111 OIT. Art. 39 igualdade nas contratações do setor público; §2 na adm. pública "por meio de normas estabelecidas ou a serem estabelecidas em legislação específica"; §3 incentivos ao setor privado; §4 "princípio da proporcionalidade de gênero entre os beneficiários"; §5 crédito com ações afirmativas para mulheres negras; §8/§9 (Lei 14.553/2023) registros administrativos com campo étnico-racial por "autoclassificação": admissão/demissão, acidente de trabalho, Sine, Rais, RGPS, IBGE. Art. 40 Codefat. Art. 42 Executivo federal "poderá implementar critérios para provimento de cargos em comissão e funções de confiança destinados a ampliar a participação de negros".
+Cap. VI Comunicação (arts. 43–46). Art. 44 filmes/TV: oportunidades para atores, figurantes e técnicos negros; par. único não se aplica a obras sobre grupos étnicos determinados. Art. 46 adm. federal direta, autárquica, fundacional, EP e SEM federais: cláusulas de participação de artistas negros em contratos publicitários.
+Título III Sinapir: Art. 47 "como forma de organização e de articulação voltadas à implementação do conjunto de políticas e serviços destinados a superar as desigualdades étnicas existentes no País, prestados pelo poder público federal." §1 "Os Estados, o Distrito Federal e os Municípios poderão participar do Sinapir mediante adesão." Art. 48 objetivos I–V (incl. III descentralizar ações afirmativas). Art. 49 plano nacional / PNPIR; §4 (14.553/2023) IBGE a cada 5 anos pesquisa de ocupação étnico-racial no setor público. Art. 50 conselhos estaduais/municipais "de caráter permanente e consultivo, compostos por igual número de representantes" (paritários); par. único prioridade de repasse a quem tiver conselho.
+Cap. IV Ouvidorias e acesso à Justiça: Art. 51 Ouvidorias Permanentes em Defesa da Igualdade Racial, no Legislativo e Executivo federais. Art. 52 acesso a Ouvidoria, Defensoria, MP e Judiciário; par. único mulheres negras em situação de violência. Art. 53 coibir violência policial. Art. 54 discriminação por servidores (Lei 7.716). Art. 55 ação civil pública (Lei 7.347).
+Cap. V Financiamento: Art. 56 PPA/LOA da União observam ações afirmativas; Art. 57 fontes (transferências, doações).
+Disposições finais: Art. 58 medidas não excluem outras; Art. 60 altera Lei 7.716 (art. 4 §2 exigir aparência própria de raça em recrutamento: multa e prestação de serviços); Art. 62 Lei 7.347 art. 13 §2 (dinheiro de condenação por discriminação étnica vai ao fundo); Art. 63 Lei 10.778; Art. 64 Lei 7.716 art. 20 §3 III (interdição de páginas na internet). Art. 65 vigência 90 dias.
+Observação: o Estatuto não cria crime novo próprio; altera a Lei 7.716. Lei 12.990/2014 (cotas em concursos federais) foi substituída pela Lei 15.142/2025 — PENDENTE conferir antes de citar.
+
+### Lei RS 13.694/2011 (Estatuto da Igualdade Racial e de Combate à Intolerância Religiosa do RS)
+Texto oficial (ww3.al.rs.gov.br/filerepository/repLegis/arquivos/13.694.pdf) inacessível em 15/12/2026 (timeout no navegador e no fetch). LegisWeb não tem. PENDENTE conferir texto literal.
+O que foi confirmado, só pelo portal oficial do Governo do RS (estado.rs.gov.br, "Governo do Estado institui o Estatuto da Igualdade Racial"):
+- autoria dep. Raul Carrion, sancionada pelo governador Tarso Genro, DOE de 20/01/2011 (outra fonte jornalística diz 21/01: data PENDENTE);
+- objetivo: superar preconceito, discriminação e desigualdades raciais no RS;
+- saúde: "acesso universal e igualitário ao Sistema Único de Saúde (SUS)"; quilombolas com "incentivos específicos" (condições ambientais etc.);
+- educação: ações afirmativas para acesso da população negra à educação pública em todos os níveis, proporcional à participação na população do Estado;
+- trabalho: políticas afirmativas de igualdade de oportunidades nos empregos públicos;
+- combate à intolerância religiosa, inclusive coibindo meios de comunicação que incitem ódio ou desprezo por motivo religioso.
+Regra: questões só sobre esses pontos gerais; nada de número de artigo.
+
+### PENDENTE
+
+- Lei RS 13.694/2011: texto oficial inacessível em 15/12/2026; questões só sobre os pontos gerais confirmados no portal do Governo do RS.
+- Lei 12.990/2014 e Lei 15.142/2025 (cotas em concursos): fora da apostila até conferir.
+
+## Complemento de 16/12/2026: processo disciplinar da LC 10.098 e Lei estadual 13.694/2011
+
+O site de legislação da Assembleia Legislativa (al.rs.gov.br/legis) não abre a partir daqui. Os textos abaixo são compilações da própria Assembleia, lidas em cópias publicadas por órgãos do Estado ou por terceiros. Antes de publicar, vale uma conferência no site da Assembleia.
+
+### LC 10.098/1994, arts. 189, 190, 197 a 213 e 232 a 246
+- Texto da Assembleia Legislativa publicado pelo IRGA (órgão do Estado), https://irga.rs.gov.br/upload/arquivos/202004/27103545-lc-n-10-098-1994.pdf, lido 16/12/2026: art. 198 ("é obrigada a promover sua apuração imediata", "no prazo de 10 (dez) dias, sob pena de se tornar co-responsável, assegurada ampla defesa ao acusado"); art. 199 (identidade do denunciante, forma escrita); art. 200, I e II ("quando os dados forem insuficientes para sua determinação ou para apontar o servidor faltoso"; "de suspensão por mais de 30 (trinta) dias, demissão, cassação de aposentadoria ou de disponibilidade"); art. 201 ("concluída no prazo máximo de 30 (trinta) dias úteis, podendo ser prorrogado por até igual período"); art. 202, § 3º ("no prazo de 3 (três) dias úteis"); art. 204 e parágrafo único ("pelo prazo de até 60 (sessenta) dias, sem prejuízo da remuneração"; "findo o qual cessarão definitivamente os seus efeitos, mesmo que o processo administrativo disciplinar ainda não tenha sido concluído"); art. 206 ("3 (três) servidores estáveis, com formação superior, sendo pelo menos um com titulação em Ciências Jurídicas e Sociais"); art. 211 (três fases); art. 212 (60 dias "contados da data da publicação do ato que constituir a comissão, admitida a sua prorrogação por igual período"); art. 213 ("5 (cinco) dias úteis"); art. 232 ("dentro do prazo de 5 (cinco) dias úteis após o interrogatório"); art. 244 e §§ 1º e 2º (10 dias; "o prazo será comum e de 20 (vinte) dias"; supressão diante da "inconteste comprovação da inocência do indiciado"); art. 245 ("dentro de 10 (dez) dias"); art. 246, caput e §§ 2º a 6º (30 dias; "o prazo para julgamento final será de 20 (vinte) dias"; publicação "no prazo de 8 (oito) dias"; "o indiciado poderá reassumir, automaticamente, o exercício do seu cargo, onde aguardará o julgamento").
+- Art. 197: a cópia do IRGA mostrou só a redação original (com §§ 1º e 2º). A compilação da Assembleia "atualizada até a Lei Complementar n.º 13.925, de 17 de janeiro de 2012", em cópia hospedada pelo Conjur (https://www.conjur.com.br/wp-content/uploads/2023/09/estatuto-servidor-estadual-rs.pdf, lida 16/12/2026), traz a redação dada pela LC 11.928/2003: "A aplicação das penas referidas no artigo 187 prescreve nos seguintes prazos", 6 meses (repreensão), 12 (suspensão e multa), 18 (abandono de cargo ou faltas sem justificativa por mais de 60 dias intercalados no ano), 24 (demissão, cassação de aposentadoria e de disponibilidade); § 1º conhecimento pelo superior; § 2º abandono e inassiduidade; § 3º lei penal; § 4º "A prescrição interrompe-se pela instauração do processo administrativo-disciplinar."; § 5º suspensão (questão prejudicial; relatório de sindicância que recomenda pena; relatório do art. 245). O capítulo segue a redação de 2003.
+- Mesma cópia do Conjur: art. 189, § 2º (conversão da suspensão em multa de 50% por dia de remuneração) e art. 190 (cancelamento dos registros após 10 anos sem nova infração).
+- LC 15.450/2020, https://www.estado.rs.gov.br/upload/arquivos/lc15450.pdf, lida 16/12/2026: altera vários artigos do estatuto, mas nenhum sobre sindicância, processo disciplinar, afastamento preventivo ou prescrição.
+- Não confirmado: se alguma lei posterior a 2012 (fora a LC 15.450/2020) mudou os arts. 197 a 246. As compilações atualizadas até 2021 e 2024 (rrf.rs.gov.br e direitohd.com) não chegaram até esses artigos na leitura.
+
+### Lei estadual 13.694/2011
+- Publicação do gabinete do deputado autor do projeto, http://www.raulcarrion.com.br/publicacoes/Estatuto_ig_racial.pdf, lida 16/12/2026: art. 1º, §§ 1º a 5º (definições; "considerar-se-á negro aquele que se declare, expressamente, como negro, pardo, mestiço de ascendência africana, ou através de palavra ou expressão equivalente que o caracterize negro"; intolerância religiosa e meios de comunicação); art. 2º (medidas reparatórias "advindas do período da escravidão"; "representação equilibrada"); art. 5º, parágrafo único (quilombolas); art. 8º ("doença falciforme, as hemoglobinopatias", "a hipertensão, o diabetes e os miomas"); art. 9º ("proporcionalmente a sua parcela na composição da população do Estado"); art. 14 (capoeira); art. 17 e parágrafo único; art. 18 (quesito raça por autoclassificação); art. 19 (títulos; art. 68 do ADCT); art. 20 (publicidade, censo); art. 21; art. 24 ("Esta Lei entra em vigor 120 (cento e vinte) dias após sua publicação."); títulos dos seis capítulos.
+- Conferência cruzada: Comissão Pró-Índio de São Paulo, https://cpisp.org.br/lei-n-13-694-de-19-de-janeiro-de-2011/, lida 16/12/2026: mesma estrutura em seis capítulos, 24 artigos, nenhum órgão, conselho ou pena criada, e nenhuma alteração posterior mencionada.
+- Não confirmado no site da Assembleia: se houve alteração posterior da Lei 13.694.
