@@ -10,8 +10,8 @@ if (!atual || !nova) {
   console.error("Uso: SENHA_ATUAL='...' SENHA_NOVA='...' node apostilas/senha.mjs");
   process.exit(1);
 }
-if (nova.length < 16) {
-  console.error('Senha nova curta demais: use pelo menos 16 caracteres (ex.: cinco ou seis palavras).');
+if (nova.length < 8) {
+  console.error('Senha nova curta demais: use pelo menos 8 caracteres.');
   process.exit(1);
 }
 const chave = JSON.parse(await readFile(arq, 'utf8'));
