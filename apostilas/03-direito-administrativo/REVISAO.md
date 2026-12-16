@@ -262,3 +262,11 @@ Constituição do RS (17), legislação da PGE (18), LC 10.098 (19), Lei 8.987 (
 equidade de gênero e igualdade racial (22). Questões D121 a D208, com a posição da certa sorteada.
 Cada regra aponta para trecho em FONTES.md. **Ainda sem revisão independente às cegas**: fazer antes
 de publicar, como nos capítulos 01 a 12.
+
+## Complemento de 16/12/2026
+
+- Capítulo 19: entraram a apuração disciplinar (sindicância × inquérito, comissão, afastamento preventivo), os prazos do processo (arts. 211 a 213 e 244 a 246) e a prescrição (art. 197, redação da LC 11.928/2003), com 3 diagramas novos. Saiu o aviso de que os prazos estavam de fora.
+- Capítulo 22: a Lei 13.694/2011 agora está artigo por artigo (conceitos, quem é negro para o Estatuto, saúde, educação, trabalho, quilombos, comunicação, vigência), com 1 diagrama novo.
+- Questões D209 a D218 (7 do capítulo 19, 3 do 22), com a certa nas posições menos usadas do banco.
+- Diagramas renderizados e olhados.
+- **Pendente:** conferir no site da Assembleia (fora do ar daqui) se houve mudança nesses artigos depois de 2012, e a revisão cega dos capítulos 13 a 22.
