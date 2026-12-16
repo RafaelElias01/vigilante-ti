@@ -1,6 +1,6 @@
 # Plano do Vigilante TI
 
-Atualizado em 2026-12-15.
+Atualizado em 2026-12-16.
 
 ## Feito (esqueleto, 2026-12-09)
 
@@ -22,6 +22,8 @@ Atualizado em 2026-12-15.
 - Apostila 07 (Redes de Computadores, 12 capítulos, 120 questões), em PR (2026-12-15).
 - Apostila 09 (Sistemas Operacionais, 12 capítulos, 120 questões), em PR, publicar só com o sim do dono (2026-12-15).
 - Apostila 10 (Algoritmos e Programação, 12 capítulos, 120 questões), publicação aprovada pelo dono (2026-12-15).
+
+- Banco de questões da PGE-RS (1.627 questões por item do edital 01/2021 e dificuldade, 138 novas com esquema; filtro já caiu ou inédita), em PR, publicar só com o sim do dono (2026-12-16).
 
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)
 

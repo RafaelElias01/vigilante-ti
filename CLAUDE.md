@@ -34,6 +34,13 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
 - Apostila 06 (Banco de Dados): segue o item 7 do edital PGE-RS 01/2021 (Analista de Informática), tabela de cobertura no topo de `06-banco-de-dados/FONTES.md`. SQL rodado no PostgreSQL 16; PL/SQL do Oracle e MySQL só conferidos na documentação (sem Oracle/MySQL no ambiente). Cada capítulo abre com um "mapa do capítulo" em SVG (regra do dono: apostilas visuais). Nomes que variam: DTL = TCL; backup "diferencial" tem sentido oposto no RMAN (explicado no cap. 14).
 - Apostila 10 (Algoritmos e Programação): pseudocódigo estilo VisuAlg, Python 3, C11 e Java 17; todo código dos capítulos e das questões foi rodado. Código de questão só em C, Java ou pseudocódigo: o simulado usa `pre-line` e apaga a indentação do Python. OO aprofunda o cap. 7 da 08 sem repetir.
 
+## Banco de questões por concurso (`apostilas/banco/`)
+- `banco/montar.mjs` junta as questões das apostilas (classificadas em `banco/<id>/classificacao.json`: id da questão → [item do edital, dificuldade]) com as questões só do banco (`banco/<id>/questoes.json`, cada uma com `item`, `dificuldade`, `origem` e `esquema` SVG). Item `FORA` = fora do edital: fica só na apostila.
+- `origem`: `inedita` ou `ja-caiu`. "Já caiu" só para questão de prova real com gabarito oficial conferido, com `fonte` {banca, ano, prova}. Texto de prova de terceiro não entra em claro no repositório público.
+- Esquema de questão nova: `banco/esquema.mjs` só deixa desenho (sem script, link, imagem, `style` ou `on*`). A página mostra o SVG como `<img>` (data:), nunca em linha.
+- `gerar.mjs --publicar` grava `publicado/Banco-<id>.html` (cifrado, mesma senha) e `publicado/banco.json`; o site liga o banco no cartão do concurso e na página `preparo-<id>.html`. Questão nova ou reclassificada: mudar o JSON e deixar o workflow publicar.
+- PGE-RS (edital 01/2021): 1.489 questões das apostilas + 138 novas (16/12/2026). Pendências em `banco/pge-rs/REVISAO.md`.
+
 ## Regras do projeto
 - Educação com o site: um pedido por vez, pausa (`pausaEntrePedidosMs`) e limite
   (`maxNoticiasPorRodada`) em `config/vigia.json`. Só caminhos permitidos pelo robots.txt

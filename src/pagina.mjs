@@ -121,14 +121,32 @@ ${c.edital ? `<p class="selo ok">Conferido no edital em ${dataBr(c.edital.confer
 // O que não está em concurso nenhum fica em "Outras matérias".
 const doConcurso = (apostilas, c) => apostilas.filter((a) => c.apostilas.includes(a.numero));
 
-function blocosPorConcurso(apostilas, concursos) {
+// Banco de questões do concurso (apostilas/publicado/banco.json), quando existe.
+const bancoDe = (bancos, c) => bancos.find((b) => b.id === c.id);
+const milhar = (n) => n.toLocaleString('pt-BR');
+
+function cartaoBanco(b, nome, nivel) {
+  const de = `<span class="oculto"> de ${escapar(nome)}</span>`;
+  const caiu = b.jaCaiu ? `${milhar(b.jaCaiu)} já caíram em prova` : 'só inéditas por enquanto';
+  return `<article class="cartao">
+<p class="topo"><span class="uf">Banco de questões</span></p>
+<${nivel}>Todas as questões, por item do edital</${nivel}>
+<ul class="fatos"><li>${milhar(b.questoes)} questões comentadas (${milhar(b.novas)} novas com esquema)</li><li>Filtros por matéria, item do edital, dificuldade e já caiu ou inédita (${caiu})</li></ul>
+<p class="nota">Pede a senha das apostilas.</p>
+<div class="acoes"><a class="botao" href="apostilas/${escapar(b.arquivo)}">Abrir o banco de questões${de}</a></div>
+</article>`;
+}
+
+function blocosPorConcurso(apostilas, concursos, bancos = []) {
   const cartoes = concursos.map((c) => {
     const quantas = doConcurso(apostilas, c).length;
+    const banco = bancoDe(bancos, c);
+    const de = `<span class="oculto"> de ${escapar(c.nome)}</span>`;
     return `<article class="cartao">
 <h3>${escapar(c.nome)}</h3>
 <p class="nota">${escapar(c.nota)}</p>
-<ul class="fatos"><li>${quantas} ${quantas === 1 ? 'apostila' : 'apostilas'} com simulado</li></ul>
-<div class="acoes"><a class="botao" href="preparo-${escapar(c.id)}.html">Ver apostilas<span class="oculto"> de ${escapar(c.nome)}</span></a></div>
+<ul class="fatos"><li>${quantas} ${quantas === 1 ? 'apostila' : 'apostilas'} com simulado</li>${banco ? `<li>Banco com ${milhar(banco.questoes)} questões</li>` : ''}</ul>
+<div class="acoes"><a class="botao" href="preparo-${escapar(c.id)}.html">Ver apostilas${de}</a>${banco ? `\n<a class="secundario" href="apostilas/${escapar(banco.arquivo)}">Banco de questões${de}</a>` : ''}</div>
 </article>`;
   });
   const usadas = new Set(concursos.flatMap((c) => c.apostilas));
@@ -140,10 +158,10 @@ function blocosPorConcurso(apostilas, concursos) {
   return `<div class="grade">${cartoes.join('\n')}</div>\n${resto}`;
 }
 
-function secaoApostilas(apostilas, concursos) {
+function secaoApostilas(apostilas, concursos, bancos = []) {
   if (!apostilas.length) return '';
   const titulo = concursos.length ? 'Apostilas grátis por concurso' : 'Apostilas grátis';
-  const corpo = concursos.length ? blocosPorConcurso(apostilas, concursos) : grade(apostilas, 'h3');
+  const corpo = concursos.length ? blocosPorConcurso(apostilas, concursos, bancos) : grade(apostilas, 'h3');
   return `<section id="apostilas" aria-labelledby="t-apostilas"><h2 id="t-apostilas">${titulo} ${conta(apostilas.length, 'apostilas')}</h2>${corpo}</section>`;
 }
 
@@ -180,7 +198,7 @@ ${miolo}
 `;
 }
 
-export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = [], concursos = []) {
+export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = [], concursos = [], bancos = []) {
   const ordenados = [...abertosTI].sort(porUfEOrgao);
   const paginas = paginasDosConcursos(ordenados);
   const secoes = Object.entries(ESTADOS)
@@ -207,13 +225,13 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
     titulo: 'Vigilante TI: vagas para tecnólogo no Sul',
     hoje,
     atalhos: `${atalhos}${apostilas.length ? `<a href="#apostilas">Apostilas ${conta(apostilas.length, 'apostilas')}</a>` : ''}`,
-    miolo: `${AVISO}\n${falta}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos)}`,
+    miolo: `${AVISO}\n${falta}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos)}`,
   });
 }
 
 // Todas as páginas do site: { nome do arquivo: HTML }.
-export function gerarSite(resultado, hoje, apostilas = [], concursos = []) {
-  const site = { 'index.html': gerarPagina(resultado, hoje, apostilas, concursos) };
+export function gerarSite(resultado, hoje, apostilas = [], concursos = [], bancos = []) {
+  const site = { 'index.html': gerarPagina(resultado, hoje, apostilas, concursos, bancos) };
   const voltar = (ancora) => `<a href="index.html#${escapar(ancora)}">Voltar aos concursos</a>`;
   for (const [c, nome] of paginasDosConcursos([...resultado.abertosTI].sort(porUfEOrgao))) {
     site[nome] = moldura({
@@ -226,12 +244,13 @@ export function gerarSite(resultado, hoje, apostilas = [], concursos = []) {
   if (apostilas.length) {
     for (const c of concursos) {
       const lista = doConcurso(apostilas, c);
+      const banco = bancoDe(bancos, c);
       site[`preparo-${c.id}.html`] = moldura({
         titulo: `${escapar(c.nome)} - Vigilante TI`,
         hoje,
         atalhos: voltar('apostilas'),
         miolo: `<section aria-labelledby="t-preparo"><h2 id="t-preparo">${escapar(c.nome)} ${conta(lista.length, 'apostilas')}</h2>
-<p class="nota">${escapar(c.nota)}</p>${grade(lista, 'h3')}</section>`,
+<p class="nota">${escapar(c.nota)}</p>${banco ? `<div class="grade">${cartaoBanco(banco, c.nome, 'h3')}</div>` : ''}${grade(lista, 'h3')}</section>`,
       });
     }
   }
