@@ -138,7 +138,7 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
   chave ??= await lerChave();
   await mkdir(destino, { recursive: true });
   // Cifrar de novo muda todos os bytes e o git guardaria outra cópia: só quem mudou é regravado.
-  const anterior = await readFile(path.join(destino, 'lista.json'), 'utf8').then(JSON.parse, () => []);
+  const anterior = await readFile(path.join(destino, 'lista.json'), 'utf8').then(JSON.parse).catch(() => []);
   const marca = createHash('sha256').update(JSON.stringify(chave)).digest('hex').slice(0, 16);
   const existe = (nome) => access(path.join(destino, nome)).then(() => true, () => false);
   const lista = [];
