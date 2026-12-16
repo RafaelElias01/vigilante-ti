@@ -1,0 +1,145 @@
+<h2>Montagem, manutenção e solução de problemas de rede</h2>
+
+<p>O capítulo 3 apresentou o par trançado, os padrões T568A e T568B e os subsistemas do cabeamento estruturado. Aqui você vê a parte prática que o edital cobra: os elementos da <strong>ABNT NBR 14565</strong>, as ferramentas, a <strong>montagem e o reparo de cabos</strong>, os <strong>testes</strong> e um método para resolver problemas de rede.</p>
+
+<h3>Elementos da ABNT NBR 14565</h3>
+<svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Elementos funcionais da ABNT NBR 14565 em edifícios comerciais. Distribuidor de campus, CD: um por instalação, de onde saem os cabos do campus. Backbone de campus. Distribuidor de edifício, BD: alimenta os andares do prédio. Backbone de edifício. Distribuidor de piso, FD: alimenta as tomadas do andar. Cabeamento horizontal, com ponto de consolidação opcional. Tomada de telecomunicações, TO, com conector de oito posições.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do campus à tomada: os distribuidores da NBR 14565</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="106" height="96" rx="8" fill="#6a3d9a"/>
+<text x="53" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">CD</text>
+<text x="53" y="76" font-size="12" fill="#ffffff" text-anchor="middle">distribuidor</text>
+<text x="53" y="92" font-size="12" fill="#ffffff" text-anchor="middle">de campus</text>
+<line x1="108" y1="80" x2="124" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="128" y="32" width="106" height="96" rx="8" fill="#0b4f8f"/>
+<text x="182" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">BD</text>
+<text x="182" y="76" font-size="12" fill="#ffffff" text-anchor="middle">distribuidor</text>
+<text x="182" y="92" font-size="12" fill="#ffffff" text-anchor="middle">de edifício</text>
+<line x1="237" y1="80" x2="253" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="257" y="32" width="106" height="96" rx="8" fill="#2e7d32"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">FD</text>
+<text x="310" y="76" font-size="12" fill="#ffffff" text-anchor="middle">distribuidor</text>
+<text x="310" y="92" font-size="12" fill="#ffffff" text-anchor="middle">de piso</text>
+<line x1="365" y1="80" x2="381" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="385" y="32" width="106" height="96" rx="8" fill="#8a6d00"/>
+<text x="438" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">CP</text>
+<text x="438" y="76" font-size="12" fill="#ffffff" text-anchor="middle">ponto de</text>
+<text x="438" y="92" font-size="12" fill="#ffffff" text-anchor="middle">consolidação</text>
+<text x="438" y="108" font-size="12" fill="#ffffff" text-anchor="middle">(opcional)</text>
+<line x1="494" y1="80" x2="510" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="514" y="32" width="106" height="96" rx="8" fill="#b5562b"/>
+<text x="567" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">TO</text>
+<text x="567" y="76" font-size="12" fill="#ffffff" text-anchor="middle">tomada de</text>
+<text x="567" y="92" font-size="12" fill="#ffffff" text-anchor="middle">telecomunicações</text>
+<text x="567" y="108" font-size="12" fill="#ffffff" text-anchor="middle">(RJ-45)</text>
+</svg>
+<ul>
+<li>Três subsistemas de cabeamento: <strong>backbone de campus</strong> (CD até BD), <strong>backbone de edifício</strong> (BD até FD) e <strong>cabeamento horizontal</strong> (FD até a tomada).</li>
+<li>"O FD distribui os cabos em um único pavimento, alimentando as tomadas de telecomunicações"; "O componente opcional CP é útil em situações em que a mudança de layout é frequente".</li>
+<li>Limites: <strong>enlace permanente</strong> até 90 m; <strong>canal</strong> até 100 m, somando os cordões. CP e tomada multiusuário devem ficar a pelo menos 15 m do distribuidor de piso.</li>
+<li>Os nomes da norma brasileira seguem a ISO/IEC 11801. Na norma americana (TIA-568) aparecem "sala de equipamentos" e "sala de telecomunicações", vistos no capítulo 3.</li>
+</ul>
+
+<h3>Ferramentas do técnico de rede</h3>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ferramentas do técnico de rede. Alicate de crimpar, que prende o conector RJ-45 ao cabo. Ferramenta de inserção, punch down, para o patch panel e a tomada. Decapador para tirar a capa sem ferir os fios. Testador de cabos, que confere a sequência dos fios. Certificador, que mede desempenho e emite relatório pela norma.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Kit básico: montar, encaixar, testar, certificar</text>
+<rect x="0" y="32" width="148" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
+<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Crimpar</text>
+<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">alicate para</text>
+<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">o conector</text>
+<text x="74" y="128" font-size="12" fill="#17202a" text-anchor="middle">RJ-45</text>
+<rect x="158" y="32" width="148" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="158" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
+<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Punch down</text>
+<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">insere os fios</text>
+<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">no patch panel</text>
+<text x="231" y="128" font-size="12" fill="#17202a" text-anchor="middle">e na tomada</text>
+<rect x="315" y="32" width="148" height="110" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="315" y="32" width="148" height="32" rx="8" fill="#b5562b"/>
+<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Testador</text>
+<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">mapa de fios:</text>
+<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">aberto, curto,</text>
+<text x="389" y="128" font-size="12" fill="#17202a" text-anchor="middle">par trocado</text>
+<rect x="472" y="32" width="148" height="110" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="472" y="32" width="148" height="32" rx="8" fill="#6a3d9a"/>
+<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Certificador</text>
+<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">mede desempenho</text>
+<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">e emite laudo</text>
+<text x="546" y="128" font-size="12" fill="#17202a" text-anchor="middle">pela norma</text>
+</svg>
+
+<h3>Montar ou reparar um cabo</h3>
+<ol>
+<li>Corte o cabo no tamanho certo, com folga, e tire a capa externa (cerca de 2 a 3 cm) com o decapador, sem cortar os fios.</li>
+<li>Destrance os pares só o necessário e organize as cores no padrão escolhido (T568A ou T568B). Mantenha o mesmo padrão em toda a instalação.</li>
+<li>Corte as pontas alinhadas, deixando cerca de 1,3 cm, e empurre os fios até o fim do conector, com a capa entrando no conector.</li>
+<li>Crimpe com o alicate e teste. Cabo com defeito no conector se resolve cortando a ponta e crimpando de novo; cabo rompido no meio do lance fixo deve ser trocado, não emendado.</li>
+</ol>
+<ul>
+<li>Destrançar demais aumenta a <strong>diafonia</strong> (NEXT), a interferência de um par no outro.</li>
+<li>Respeite o raio de curvatura e não aperte o cabo com abraçadeiras: isso deforma os pares.</li>
+<li>Após a instalação, o cabeamento horizontal deve ser testado; na fibra, mede-se a <strong>atenuação</strong>.</li>
+</ul>
+
+<h3>Testar: testador × certificador</h3>
+<table>
+<thead><tr><th>Equipamento</th><th>O que verifica</th><th>Quando usar</th></tr></thead>
+<tbody>
+<tr><td>Testador de continuidade</td><td>Mapa de fios: fio aberto, curto, par invertido ou trocado</td><td>Manutenção do dia a dia</td></tr>
+<tr><td>Qualificador</td><td>Se o enlace suporta uma velocidade (por exemplo, gigabit)</td><td>Diagnóstico de desempenho</td></tr>
+<tr><td>Certificador</td><td>Comprimento, atenuação, NEXT, perda de retorno, conforme a categoria</td><td>Entrega de obra e garantia</td></tr>
+</tbody>
+</table>
+
+<h3>Método para resolver problemas de rede</h3>
+<svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Solução de problemas de rede de baixo para cima, pelas camadas. Física: cabo, porta, luz do link. Enlace: switch, VLAN, endereço MAC. Rede: IP, máscara, gateway, ping. Transporte: porta do serviço aberta, firewall. Aplicação: DNS, serviço no ar, credenciais.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">De baixo para cima: onde está o defeito?</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="32" width="120" height="33" rx="8" fill="#b3261e"/>
+<text x="60" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Física</text>
+<text x="132" y="52" font-size="12" fill="#17202a" text-anchor="start">cabo, porta, luz de link</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="73" width="120" height="33" rx="8" fill="#b5562b"/>
+<text x="60" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Enlace</text>
+<text x="132" y="94" font-size="12" fill="#17202a" text-anchor="start">switch, VLAN, MAC</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#fdf6dc" stroke="#8a6d00" stroke-width="1.5"/>
+<rect x="0" y="114" width="120" height="33" rx="8" fill="#8a6d00"/>
+<text x="60" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Rede</text>
+<text x="132" y="134" font-size="12" fill="#17202a" text-anchor="start">IP, máscara, gateway, ping</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="155" width="120" height="33" rx="8" fill="#2e7d32"/>
+<text x="60" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Transporte</text>
+<text x="132" y="176" font-size="12" fill="#17202a" text-anchor="start">porta do serviço, firewall</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="196" width="120" height="33" rx="8" fill="#0b4f8f"/>
+<text x="60" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Aplicação</text>
+<text x="132" y="216" font-size="12" fill="#17202a" text-anchor="start">DNS, serviço no ar, senha</text>
+</svg>
+<ul>
+<li>Pergunte o que mudou, quem é afetado (uma máquina, um andar, todos) e desde quando.</li>
+<li>Sintomas típicos: luz de link apagada (cabo ou porta); IP 169.254.x.x no Windows (não obteve endereço do DHCP); <strong>conflito de IP</strong> (dois equipamentos com o mesmo endereço); acessa por IP mas não por nome (DNS); rede local funciona e internet não (gateway ou link).</li>
+<li>Comandos (detalhados no capítulo 11): ipconfig ou ip addr, ping, tracert ou traceroute, nslookup, arp -a.</li>
+<li>Documente a solução e mantenha a identificação dos cabos e o mapa do rack atualizados.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>NBR 14565: CD (campus), BD (edifício), FD (piso), CP (opcional), TO (tomada).</li>
+<li>Enlace permanente até 90 m; canal até 100 m.</li>
+<li>Certificador emite laudo pela norma; testador só confere a sequência.</li>
+<li>Destrançar demais aumenta a diafonia.</li>
+<li>IP 169.254.x.x indica que a máquina não recebeu endereço do DHCP.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Distribuidores e subsistemas organizam o cabeamento do campus à tomada.</li>
+<li>Montagem: decapar, organizar no padrão, cortar, inserir, crimpar e testar.</li>
+<li>Diagnóstico pelas camadas, da física à aplicação.</li>
+</ul>
+</div>

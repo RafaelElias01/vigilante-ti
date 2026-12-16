@@ -1,0 +1,179 @@
+<h2>Servidores de rede: instalação, configuração e monitoramento</h2>
+
+<p>O capítulo 10 explicou como funcionam DNS, DHCP, HTTP e e-mail. Este capítulo trata do lado do administrador, que o edital pede nos itens de servidores: <strong>instalar, configurar, compartilhar e monitorar</strong> servidores de arquivos (com <strong>Samba</strong>), impressão, DNS, DHCP, web (com <strong>IIS</strong>), e-mail, banco de dados, <strong>proxy</strong> com <strong>filtragem de conteúdo</strong>, certificados digitais e firewall.</p>
+
+<svg viewBox="0 0 620 188" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Servidores de rede e o que o administrador faz em cada um. Arquivos: compartilhamentos e permissões, SMB e Samba, NFS. Impressão: filas, drivers, spooler, IPP. DNS e DHCP: zonas e registros, escopos e reservas. Web: sites, IIS, Apache, Nginx, certificado TLS. E-mail: SMTP, IMAP, POP3, antispam. Proxy: cache e filtragem de conteúdo.</title>
+<rect x="130" y="4" width="360" height="34" rx="22" fill="#455a64"/>
+<text x="310" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">O que o administrador cuida em cada servidor</text>
+<line x1="310" y1="38" x2="48" y2="72" stroke="#0b4f8f" stroke-width="3"/>
+<rect x="0" y="72" width="95" height="30" rx="8" fill="#0b4f8f"/>
+<text x="48" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Arquivos</text>
+<rect x="0" y="108" width="95" height="76" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="48" y="128" font-size="12" fill="#17202a" text-anchor="middle">SMB e Samba</text>
+<text x="48" y="150" font-size="12" fill="#17202a" text-anchor="middle">NFS</text>
+<text x="48" y="172" font-size="12" fill="#17202a" text-anchor="middle">permissões</text>
+<line x1="310" y1="38" x2="152" y2="72" stroke="#2e7d32" stroke-width="3"/>
+<rect x="105" y="72" width="95" height="30" rx="8" fill="#2e7d32"/>
+<text x="152" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Impressão</text>
+<rect x="105" y="108" width="95" height="76" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="152" y="128" font-size="12" fill="#17202a" text-anchor="middle">filas</text>
+<text x="152" y="150" font-size="12" fill="#17202a" text-anchor="middle">drivers</text>
+<text x="152" y="172" font-size="12" fill="#17202a" text-anchor="middle">spooler</text>
+<line x1="310" y1="38" x2="258" y2="72" stroke="#b5562b" stroke-width="3"/>
+<rect x="210" y="72" width="95" height="30" rx="8" fill="#b5562b"/>
+<text x="258" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">DNS e DHCP</text>
+<rect x="210" y="108" width="95" height="76" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="258" y="128" font-size="12" fill="#17202a" text-anchor="middle">zonas</text>
+<text x="258" y="150" font-size="12" fill="#17202a" text-anchor="middle">escopos</text>
+<text x="258" y="172" font-size="12" fill="#17202a" text-anchor="middle">reservas</text>
+<line x1="310" y1="38" x2="362" y2="72" stroke="#6a3d9a" stroke-width="3"/>
+<rect x="315" y="72" width="95" height="30" rx="8" fill="#6a3d9a"/>
+<text x="362" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Web</text>
+<rect x="315" y="108" width="95" height="76" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="362" y="128" font-size="12" fill="#17202a" text-anchor="middle">IIS, Apache</text>
+<text x="362" y="150" font-size="12" fill="#17202a" text-anchor="middle">Nginx</text>
+<text x="362" y="172" font-size="12" fill="#17202a" text-anchor="middle">certificado</text>
+<line x1="310" y1="38" x2="468" y2="72" stroke="#b3261e" stroke-width="3"/>
+<rect x="420" y="72" width="95" height="30" rx="8" fill="#b3261e"/>
+<text x="468" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">E-mail</text>
+<rect x="420" y="108" width="95" height="76" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<text x="468" y="128" font-size="12" fill="#17202a" text-anchor="middle">SMTP</text>
+<text x="468" y="150" font-size="12" fill="#17202a" text-anchor="middle">IMAP, POP3</text>
+<text x="468" y="172" font-size="12" fill="#17202a" text-anchor="middle">antispam</text>
+<line x1="310" y1="38" x2="572" y2="72" stroke="#8a6d00" stroke-width="3"/>
+<rect x="525" y="72" width="95" height="30" rx="8" fill="#8a6d00"/>
+<text x="572" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Proxy</text>
+<rect x="525" y="108" width="95" height="76" rx="8" fill="#fdf6dc" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="572" y="128" font-size="12" fill="#17202a" text-anchor="middle">cache</text>
+<text x="572" y="150" font-size="12" fill="#17202a" text-anchor="middle">filtragem</text>
+<text x="572" y="172" font-size="12" fill="#17202a" text-anchor="middle">de conteúdo</text>
+</svg>
+
+<h3>Servidor de arquivos e Samba</h3>
+<ul>
+<li>No Windows, o compartilhamento usa o protocolo <strong>SMB</strong> (a versão antiga se chamava CIFS). No Unix e no Linux, o tradicional é o <strong>NFS</strong>.</li>
+<li><strong>Samba</strong> é a implementação livre do SMB e dos protocolos do Active Directory para Linux e Unix: "provides secure, stable and fast file and print services for all clients using SMB". Ele pode atuar como <strong>controlador de domínio</strong> Active Directory ou como <strong>servidor membro</strong>.</li>
+<li>No Samba, os compartilhamentos ficam no arquivo <strong>smb.conf</strong>, em seções como [global] e uma seção por compartilhamento.</li>
+<li>No Windows há duas camadas de permissão: a do <strong>compartilhamento</strong> e a do <strong>NTFS</strong>. Quando as duas se aplicam, vale a <strong>mais restritiva</strong>.</li>
+<li>Boas práticas: dar permissão a grupos, não a pessoas; somente leitura quando bastar; cota de disco e backup do servidor.</li>
+</ul>
+
+<h3>Servidor de impressão</h3>
+<ul>
+<li>Centraliza as impressoras: os usuários enviam o trabalho ao servidor, que mantém a <strong>fila</strong> (o <strong>spooler</strong>), entrega os drivers aos clientes e controla quem pode imprimir.</li>
+<li>No Windows Server, a função de serviços de impressão e o console de gerenciamento de impressão permitem compartilhar impressoras e distribuí-las aos usuários por política de grupo.</li>
+<li>No Linux e no macOS, o sistema padrão é o <strong>CUPS</strong>, que usa o protocolo <strong>IPP</strong> (Internet Printing Protocol).</li>
+<li>Problema clássico: fila travada. Solução: limpar a fila e reiniciar o serviço de spooler.</li>
+</ul>
+
+<h3>DNS, DHCP, web e e-mail: o que configurar</h3>
+<table>
+<thead><tr><th>Serviço</th><th>O que o administrador configura</th><th>Cuidados</th></tr></thead>
+<tbody>
+<tr><td>DNS</td><td>Zonas (direta e reversa) e registros A, AAAA, CNAME, MX, PTR</td><td>Servidor secundário; não deixar resolução aberta para a internet</td></tr>
+<tr><td>DHCP</td><td>Escopo (faixa), máscara, gateway, DNS, tempo de concessão, reservas e exclusões</td><td>Evitar dois servidores entregando faixas iguais</td></tr>
+<tr><td>Web</td><td>Sites, ligações (endereço, porta, nome), certificado TLS, permissões de pasta</td><td>Atualizar, retirar páginas de exemplo, registrar acessos</td></tr>
+<tr><td>E-mail</td><td>Domínios, caixas, SMTP de envio, IMAP e POP3 de leitura, registros MX e SPF</td><td>Não permitir retransmissão aberta (open relay), filtro antispam</td></tr>
+<tr><td>Comunicação</td><td>Mensagens, telefonia IP e videoconferência</td><td>Qualidade de serviço e controle de acesso</td></tr>
+</tbody>
+</table>
+
+<h3>IIS, o servidor web da Microsoft</h3>
+<svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Como o IIS atende uma requisição. HTTP.sys, um driver do núcleo do Windows, escuta as requisições HTTP. O serviço WAS gerencia os pools de aplicativos. O pool de aplicativos isola os sites em processos separados. O processo de trabalho executa o site e devolve a resposta.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">IIS: da requisição à resposta</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="138" height="96" rx="8" fill="#0b4f8f"/>
+<text x="69" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">HTTP.sys</text>
+<text x="69" y="76" font-size="12" fill="#ffffff" text-anchor="middle">escuta as</text>
+<text x="69" y="92" font-size="12" fill="#ffffff" text-anchor="middle">requisições no</text>
+<text x="69" y="108" font-size="12" fill="#ffffff" text-anchor="middle">núcleo</text>
+<line x1="140" y1="80" x2="156" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="160" y="32" width="138" height="96" rx="8" fill="#2e7d32"/>
+<text x="230" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">WAS</text>
+<text x="230" y="76" font-size="12" fill="#ffffff" text-anchor="middle">gerencia pools e</text>
+<text x="230" y="92" font-size="12" fill="#ffffff" text-anchor="middle">processos</text>
+<line x1="301" y1="80" x2="317" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="138" height="96" rx="8" fill="#b5562b"/>
+<text x="390" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Pool</text>
+<text x="390" y="76" font-size="12" fill="#ffffff" text-anchor="middle">isola aplicações</text>
+<text x="390" y="92" font-size="12" fill="#ffffff" text-anchor="middle">em processos</text>
+<line x1="462" y1="80" x2="478" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="482" y="32" width="138" height="96" rx="8" fill="#6a3d9a"/>
+<text x="551" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Processo</text>
+<text x="551" y="76" font-size="12" fill="#ffffff" text-anchor="middle">executa o site e</text>
+<text x="551" y="92" font-size="12" fill="#ffffff" text-anchor="middle">responde</text>
+</svg>
+<ul>
+<li><strong>IIS</strong> (Internet Information Services) é o servidor web do Windows Server, instalado como função pelo Gerenciador do Servidor.</li>
+<li>"Application pools separate applications by process boundaries": um site com problema não derruba os outros.</li>
+<li>Cada site tem <strong>ligações</strong> (bindings): endereço IP, porta (80 ou 443) e nome do host. Para HTTPS, associa-se um certificado à ligação na porta 443.</li>
+<li>No Linux, os equivalentes são o <strong>Apache</strong> (sites virtuais) e o <strong>Nginx</strong>.</li>
+</ul>
+
+<h3>Proxy e filtragem de conteúdo</h3>
+<ul>
+<li><strong>Proxy</strong> é o intermediário entre os usuários e a internet. Ganhos: <strong>cache</strong> (guarda páginas já acessadas, "reducing access time as well as bandwidth consumption"), controle de acesso e registro de quem acessou o quê.</li>
+<li>O <strong>Squid</strong> é o proxy livre mais conhecido, com controles de acesso por listas (ACL) e registro completo das requisições; a porta padrão é a 3128.</li>
+<li><strong>Proxy transparente</strong>: o usuário não configura nada; o tráfego é desviado para o proxy pela rede. <strong>Proxy reverso</strong>: fica na frente dos servidores web, recebendo os acessos de fora.</li>
+<li><strong>Filtragem de conteúdo</strong>: bloquear ou liberar acessos por lista de endereços, por palavras, por categoria (jogos, redes sociais, sites maliciosos) ou por tipo de arquivo, de acordo com a política de uso do órgão. Pode ser feita no proxy, no firewall de nova geração ou no DNS.</li>
+<li>Em HTTPS, o filtro só enxerga o nome do site, a menos que faça inspeção TLS, que exige instalar o certificado do proxy nas máquinas.</li>
+</ul>
+
+<h3>Certificados digitais no servidor</h3>
+<svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Passos para colocar um certificado TLS num servidor. Gerar o par de chaves no servidor. Gerar a requisição de assinatura de certificado, CSR, com o nome do site. Enviar a CSR à autoridade certificadora, que valida e emite. Instalar o certificado e a cadeia intermediária e associar ao site. Acompanhar a data de expiração e renovar antes.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Certificado no servidor em cinco passos</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="32" width="110" height="33" rx="8" fill="#0b4f8f"/>
+<text x="55" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Chaves</text>
+<text x="122" y="52" font-size="12" fill="#17202a" text-anchor="start">par de chaves gerado no servidor</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="73" width="110" height="33" rx="8" fill="#2e7d32"/>
+<text x="55" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">CSR</text>
+<text x="122" y="94" font-size="12" fill="#17202a" text-anchor="start">pedido com o nome do site e a chave pública</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="114" width="110" height="33" rx="8" fill="#b5562b"/>
+<text x="55" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">AC</text>
+<text x="122" y="134" font-size="12" fill="#17202a" text-anchor="start">autoridade valida e emite o certificado</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="155" width="110" height="33" rx="8" fill="#6a3d9a"/>
+<text x="55" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Instalar</text>
+<text x="122" y="176" font-size="12" fill="#17202a" text-anchor="start">certificado + cadeia, ligado ao site</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="196" width="110" height="33" rx="8" fill="#b3261e"/>
+<text x="55" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Renovar</text>
+<text x="122" y="216" font-size="12" fill="#17202a" text-anchor="start">monitorar a validade e renovar antes</text>
+</svg>
+<ul>
+<li>A chave privada nunca sai do servidor; o que vai para a autoridade certificadora é a <strong>CSR</strong>, com a chave pública.</li>
+<li>Certificado vencido ou com nome diferente do site faz o navegador mostrar alerta de segurança.</li>
+</ul>
+
+<h3>Banco de dados, firewall e monitoramento</h3>
+<ul>
+<li><strong>Servidor de banco de dados</strong>: instalar o SGBD, criar usuários com o mínimo de privilégio, liberar a porta só para os servidores de aplicação (MySQL 3306, PostgreSQL 5432, Oracle 1521, SQL Server 1433) e programar backup.</li>
+<li><strong>Firewall do servidor</strong>: negar por padrão e liberar só as portas dos serviços que o servidor oferece.</li>
+<li><strong>Monitoramento</strong>: acompanhar disponibilidade, uso de processador, memória e disco, serviços no ar e validade de certificados, com alertas. Ferramentas comuns: Zabbix e Nagios, usando SNMP e agentes; registros centralizados por syslog (capítulo 11).</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Samba: SMB e AD em Linux; pode ser controlador de domínio ou membro.</li>
+<li>Permissão de compartilhamento + NTFS: vale a mais restritiva.</li>
+<li>CUPS usa IPP; no Windows, o serviço da fila é o spooler.</li>
+<li>IIS: pools de aplicativos isolam sites; HTTP.sys escuta as requisições.</li>
+<li>Squid: proxy com cache e ACL, porta 3128.</li>
+<li>Para o certificado, envia-se a CSR; a chave privada fica no servidor.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Cada servidor tem sua configuração: compartilhamentos, filas, zonas, escopos, sites, caixas.</li>
+<li>Proxy faz cache, controle e filtragem de conteúdo.</li>
+<li>Certificado: chaves, CSR, AC, instalação e renovação.</li>
+<li>Firewall nega por padrão; monitoramento avisa antes do usuário reclamar.</li>
+</ul>
+</div>
