@@ -7,10 +7,11 @@
 // Código de saída: 0 = ok; 1 = erro que impediu a rodada (ex.: lista não carregou).
 
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rename, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { aplicarEditais, validarEditais } from './editais.mjs';
+import { gerarAviso } from './aviso.mjs';
 import { ESTILO, gerarSite } from './pagina.mjs';
 import { gerarRelatorio } from './relatorio.mjs';
 import { ESTADO_VAZIO, rodar } from './vigia.mjs';
@@ -107,6 +108,14 @@ export async function principal(args = process.argv.slice(2)) {
         console.warn(`  aviso: edital conferido que não entrou em nenhuma lista (endereço errado, encerrado ou fora da lista): ${url}`);
       }
     }
+  }
+
+  // Só existem quando há vaga nova: o publicar.yml abre a issue a partir deles.
+  const aviso = gerarAviso(resultado.novosTI, resultado.abertosTI);
+  for (const [nome, texto] of [['aviso-titulo.txt', aviso?.titulo], ['aviso.md', aviso?.corpo]]) {
+    const arq = path.join(RAIZ, 'saida', sub, nome);
+    if (texto) await gravarSeguro(arq, texto);
+    else await rm(arq, { force: true });
   }
 
   // Relatório primeiro; o estado (que marca "já avisado") só depois.

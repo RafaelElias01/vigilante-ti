@@ -5,6 +5,11 @@ avisa os novos e publica um site: a página inicial resume cada concurso, e a p�
 
 Página: https://rafaelelias01.github.io/vigilante-ti/
 
+## Aviso de vaga nova
+
+Quando aparece vaga nova, a rodada diária abre uma issue neste repositório e o GitHub manda e-mail
+para quem o acompanha (botão *Watch*). Para parar de receber, mude o *Watch*.
+
 ## Como usar
 
 Precisa do Node 22 ou mais novo. `npm ci` só é necessário para o teste visual.

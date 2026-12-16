@@ -1,0 +1,28 @@
+// Texto do aviso de vaga nova. O publicar.yml abre uma issue com ele e o GitHub manda o e-mail.
+// Não acessa rede nem disco.
+
+import { paginasDosConcursos, SELOS } from './pagina.mjs';
+import { porUfEOrgao } from './relatorio.mjs';
+
+const SITE = 'https://rafaelelias01.github.io/vigilante-ti/';
+
+// O texto vem de site de terceiros: sem marcação, sem marcar pessoas (@) nem ligar issues (#).
+const limpo = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/[<>[\]`*_|\\]/g, '').replace(/([@#])/g, '$1​').trim();
+
+// null = nada novo, nenhuma issue.
+export function gerarAviso(novosTI, abertosTI) {
+  if (!novosTI.length) return null;
+  // Os mesmos nomes de arquivo que o site usa.
+  const paginas = new Map([...paginasDosConcursos([...abertosTI].sort(porUfEOrgao))].map(([c, nome]) => [c.url, nome]));
+  const blocos = [...novosTI].sort(porUfEOrgao).map((c) => {
+    const vagas = c.vagas
+      .filter((v) => v.situacao !== 'fora')
+      .map((v) => `- ${limpo(v.nome)}: ${SELOS[v.situacao][c.edital ? 1 : 2]}`);
+    const links = [];
+    if (paginas.has(c.url)) links.push(`[Ver no Vigilante TI](${SITE}${paginas.get(c.url)})`);
+    if (/^https:\/\/www\.pciconcursos\.com\.br\/[\w\-./]+$/.test(c.url)) links.push(`[Ver a notícia](${c.url})`);
+    return [`### ${limpo(c.uf)} · ${limpo(c.orgao)}`, `Inscrição até ${limpo(c.inscricaoAte) || 'ver edital'}`, '', ...vagas, '', links.join(' · ')].join('\n');
+  });
+  const titulo = novosTI.length === 1 ? `Vaga nova em TI: ${limpo(novosTI[0].orgao)}` : `${novosTI.length} concursos novos com vaga de TI`;
+  return { titulo: titulo.slice(0, 200), corpo: `${blocos.join('\n\n')}\n\nConfira o edital oficial antes de se inscrever.\n` };
+}
