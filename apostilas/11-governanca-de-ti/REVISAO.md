@@ -40,3 +40,13 @@ Revisão Opus de conteúdo e estilo: ver REVISAO-OPUS.md (15/12/2026).
 - PMBOK 5 ganhou quatro seções: fórmulas do valor agregado, exemplo resolvido, cronograma (três pontos, caminho crítico, compressão e paralelismo) e riscos, qualidade e comunicações.
 - A certa é a alternativa mais longa em 9 das 92 questões. Gabarito sem sequência (giro máximo 0,36).
 - Pendente: revisão às cegas das 11 questões novas e das seções novas de PMBOK.
+
+
+## Revisão cega das questões novas — 16/12/2026
+
+Escopo: 18 questões (G501–G511 e as do capítulo 05); contas de valor agregado, PERT e canais refeitas. Um revisor que não escreveu as questões resolveu às cegas, gravou as respostas antes de abrir o gabarito e conferiu na fonte cada divergência e cada questão de confiança baixa.
+
+Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de posição.
+
+Correções:
+- G032, comentário: "quem tem folga total" virou "atividades com folga total positiva".

@@ -148,3 +148,13 @@ Validação: `node work07/checar.mjs questoes-corrigidas.json <6 capítulos>` de
 - Questões N121 a N147, 9 por capítulo, com as alternativas embaralhadas (semente 3; certas distribuídas 6/7/4/5/5).
 - O capítulo 14 remete ao capítulo 3 para T568A e T568B, sem repetir; o capítulo 15 remete aos capítulos 10 e 11 para o funcionamento dos protocolos e os comandos.
 - **Pendente:** revisão cega dos capítulos 13 a 15 antes de publicar.
+
+
+## Revisão cega das questões novas — 16/12/2026
+
+Escopo: 27 questões dos capítulos 13 a 15 (N121–N147). Um revisor que não escreveu as questões resolveu às cegas, gravou as respostas antes de abrir o gabarito e conferiu na fonte cada divergência e cada questão de confiança baixa.
+
+Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de posição.
+
+Correções:
+- Nenhuma.

@@ -1747,7 +1747,7 @@
       "O método then devolve uma nova Promise, o que permite encadear chamadas"
     ],
     "correta": 4,
-    "comentario": "A MDN afirma que \"the then() function returns a new promise\". catch(f) equivale a then(null, f). await pausa só a função async em que está, e uma função async sempre devolve uma Promise. Estados possíveis: pendente, cumprida ou rejeitada, e uma Promise resolvida não volta a pendente."
+    "comentario": "A MDN afirma que \"the then() function returns a new promise\". catch(f) equivale a then(null, f). await pausa só a função async em que está, e uma função async sempre devolve uma Promise. Estados possíveis: pendente, cumprida ou rejeitada, e uma Promise já assentada (cumprida ou rejeitada) não volta a pendente."
   },
   {
     "id": "A126",
@@ -2209,7 +2209,7 @@
       "echo \"Olá, $nome!\";"
     ],
     "correta": 3,
-    "comentario": "Aspas simples não interpretam variáveis, então o texto sai literal, com $nome. Aspas duplas, concatenação e chaves imprimem \"Olá, Ana!\" (testado no PHP 8.3)."
+    "comentario": "Aspas simples não interpretam variáveis, então o texto sai literal, com $nome. Aspas duplas, concatenação e chaves imprimem \"Olá, Ana!\" (testado no PHP 8.3); a forma \"${nome}\" ainda funciona, mas está obsoleta desde o PHP 8.2 e gera aviso Deprecated, e a recomendada é \"{$nome}\"."
   },
   {
     "id": "A159",
@@ -2559,6 +2559,6 @@
       "só funciona com configuração XML"
     ],
     "correta": 1,
-    "comentario": "O Spring Boot cria aplicações \"stand-alone, production-grade\", com Tomcat, Jetty ou Undertow embutidos e \"no requirement for XML configuration\". Ele usa o Maven ou o Gradle para o build, não os substitui."
+    "comentario": "O Spring Boot cria aplicações \"stand-alone, production-grade\", com servidor embutido (Tomcat ou Jetty; o Undertow, citado nas versões anteriores, saiu no Spring Boot 4.0) e \"no requirement for XML configuration\". Ele usa o Maven ou o Gradle para o build, não os substitui."
   }
 ]

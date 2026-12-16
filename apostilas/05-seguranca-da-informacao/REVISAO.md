@@ -263,3 +263,13 @@ controles com palavras próprias. Nada a retirar.
 
 - Escritos para cobrir ISO/IEC 27011, fatores críticos de sucesso, seleção de controles e plano de contingência (4.1), e furto de identidade, antecipação de recursos, golpes de comércio eletrônico, boato, exploração de vulnerabilidades, códigos móveis, plug-ins, links patrocinados, P2P, compartilhamento de recursos e quadro de mecanismos de segurança (4.3). 27 questões novas (S121 a S147).
 - PENDENTE: ainda sem revisão cega independente. Atenção aos itens marcados como Doutrina no FONTES.md (lista de fatores críticos tirada de fonte secundária, sete etapas do NIST SP 800-34, P2P).
+
+
+## Revisão cega das questões novas — 16/12/2026
+
+Escopo: 27 questões dos capítulos 13 a 15 (S121–S147). Um revisor que não escreveu as questões resolveu às cegas, gravou as respostas antes de abrir o gabarito e conferiu na fonte cada divergência e cada questão de confiança baixa.
+
+Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de posição.
+
+Correções:
+- S127, comentário: o site frio tem espaço e infraestrutura (energia, comunicação e climatização), sem os equipamentos (NIST SP 800-34 Rev. 1, 3.4.3).

@@ -195,3 +195,13 @@ Os 14 SVG foram renderizados e olhados (`rev-R2/png/`). Nenhum texto cortado ou 
 - Questões O121 a O156, 9 por capítulo, com as alternativas embaralhadas (semente 18; certas distribuídas 7/9/6/8/6).
 - Os 9 diagramas novos foram renderizados e olhados; nenhum texto cortado ou sobreposto.
 - **Pendente:** revisão cega dos capítulos 13 a 16 antes de publicar.
+
+
+## Revisão cega das questões novas — 16/12/2026
+
+Escopo: 36 questões dos capítulos 13 a 16 (O121–O156). Um revisor que não escreveu as questões resolveu às cegas, gravou as respostas antes de abrir o gabarito e conferiu na fonte cada divergência e cada questão de confiança baixa.
+
+Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de posição.
+
+Correções:
+- Nenhuma.
