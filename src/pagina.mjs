@@ -111,6 +111,7 @@ function resumo(c, hoje, pagina) {
 ${topo(c, hoje)}
 <h3>${escapar(c.orgao)}</h3>
 <p>${escapar(c.titulo)}</p>
+${c.edital ? `<p class="selo ok">Conferido no edital em ${dataBr(c.edital.conferidoEm)}</p>` : ''}
 <ul class="vagas">${vagas}</ul>
 <div class="acoes"><a class="botao" href="${pagina}">Ver detalhes<span class="oculto"> de ${escapar(c.orgao)}</span></a></div>
 </article>`;
@@ -213,12 +214,12 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
 // Todas as páginas do site: { nome do arquivo: HTML }.
 export function gerarSite(resultado, hoje, apostilas = [], concursos = []) {
   const site = { 'index.html': gerarPagina(resultado, hoje, apostilas, concursos) };
-  const voltar = '<a href="index.html">Voltar aos concursos</a>';
+  const voltar = (ancora) => `<a href="index.html#${escapar(ancora)}">Voltar aos concursos</a>`;
   for (const [c, nome] of paginasDosConcursos([...resultado.abertosTI].sort(porUfEOrgao))) {
     site[nome] = moldura({
       titulo: `${escapar(c.orgao)} - Vigilante TI`,
       hoje,
-      atalhos: voltar,
+      atalhos: voltar(c.uf),
       miolo: `${AVISO}\n${cartao(c, hoje)}`,
     });
   }
@@ -228,7 +229,7 @@ export function gerarSite(resultado, hoje, apostilas = [], concursos = []) {
       site[`preparo-${c.id}.html`] = moldura({
         titulo: `${escapar(c.nome)} - Vigilante TI`,
         hoje,
-        atalhos: voltar,
+        atalhos: voltar('apostilas'),
         miolo: `<section aria-labelledby="t-preparo"><h2 id="t-preparo">${escapar(c.nome)} ${conta(lista.length, 'apostilas')}</h2>
 <p class="nota">${escapar(c.nota)}</p>${grade(lista, 'h3')}</section>`,
       });

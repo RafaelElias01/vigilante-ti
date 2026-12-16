@@ -33,6 +33,18 @@ test('a página separa por concurso e a apostila comum aparece em cada um', () =
   assert.match(blocos[2], /Outras matérias/);
 });
 
+test('cada vaga aberta tem a própria página, ligada da inicial e com volta', () => {
+  const vaga = (uf, url) => ({ uf, url, orgao: `Órgão ${uf}`, titulo: 't', vagas: [{ nome: 'Analista', situacao: 'conferir' }] });
+  const abertosTI = [vaga('SC', 'https://x.test/noticias/mesmo'), vaga('PR', 'https://x.test/outra/mesmo')];
+  const site = gerarSite({ abertosTI, talvez: [], pendentes: 0 }, '2026-12-16');
+  assert.deepEqual(Object.keys(site).sort(), ['concurso-mesmo-2.html', 'concurso-mesmo.html', 'index.html']);
+  for (const nome of ['concurso-mesmo.html', 'concurso-mesmo-2.html']) {
+    assert.ok(site['index.html'].includes(`href="${nome}"`), nome);
+  }
+  assert.ok(site['concurso-mesmo.html'].includes('href="index.html#PR"'));
+  assert.ok(site['concurso-mesmo-2.html'].includes('href="index.html#SC"'));
+});
+
 // Apostila esquecida na configuração apareceria na página como fora do edital.
 test('toda apostila está num concurso ou na lista de fora dos editais; id serve para o HTML', () => {
   const FORA = [2]; // Raciocínio Lógico não está no edital da PGE-RS
