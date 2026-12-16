@@ -1,0 +1,107 @@
+<h2>Tempos verbais e voz passiva na documentação</h2>
+
+<p>A documentação técnica usa poucos tempos verbais, e cada um tem uma função fixa. Reconhecer o tempo diz se o texto descreve o que o sistema <strong>faz sempre</strong>, o que você <strong>deve fazer agora</strong>, o que <strong>mudou</strong> ou o que <strong>vai acontecer</strong>.</p>
+
+<h3>Cada tempo, uma função</h3>
+<svg viewBox="0 0 620 274" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tempos verbais e função na documentação. Simple present: comportamento fixo. Imperativo: instrução. Present continuous: em andamento. Simple past: o que se fez numa versão. Present perfect: mudança com efeito agora. Futuro com will: o que vai acontecer.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Cada tempo verbal tem uma função</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="32" width="150" height="33" rx="8" fill="#0b4f8f"/>
+<text x="75" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Simple present</text>
+<text x="162" y="52" font-size="12" fill="#17202a" text-anchor="start">&quot;The function returns null.&quot;  descreve o que SEMPRE acontece</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="73" width="150" height="33" rx="8" fill="#2e7d32"/>
+<text x="75" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Imperative</text>
+<text x="162" y="94" font-size="12" fill="#17202a" text-anchor="start">&quot;Click Save.&quot;  manda fazer (tutorial)</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<rect x="0" y="114" width="150" height="33" rx="8" fill="#00695c"/>
+<text x="75" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Present continuous</text>
+<text x="162" y="134" font-size="12" fill="#17202a" text-anchor="start">&quot;The server is restarting.&quot;  acontecendo agora</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="155" width="150" height="33" rx="8" fill="#b5562b"/>
+<text x="75" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Simple past</text>
+<text x="162" y="176" font-size="12" fill="#17202a" text-anchor="start">&quot;We fixed the bug in May.&quot;  passado terminado</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="196" width="150" height="33" rx="8" fill="#6a3d9a"/>
+<text x="75" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Present perfect</text>
+<text x="162" y="216" font-size="12" fill="#17202a" text-anchor="start">&quot;This option has been removed.&quot;  passado com efeito hoje</text>
+<rect x="0" y="237" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="237" width="150" height="33" rx="8" fill="#b3261e"/>
+<text x="75" y="258" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Future (will)</text>
+<text x="162" y="258" font-size="12" fill="#17202a" text-anchor="start">&quot;Support will end in 2027.&quot;  o que vai acontecer</text>
+</svg>
+<table>
+<thead><tr><th>Tempo</th><th>Forma</th><th>Uso típico em TI</th></tr></thead>
+<tbody>
+<tr><td>Simple present</td><td>returns, stores, runs (3ª pessoa com -s)</td><td>comportamento fixo: "The function returns null if the key is missing."</td></tr>
+<tr><td>Imperative</td><td>verbo puro, sem sujeito: click, run, enter</td><td>instruções e tutoriais: "Run the installer and click Next."</td></tr>
+<tr><td>Present continuous</td><td>is/are + -ing</td><td>ação em andamento: "The system is updating."</td></tr>
+<tr><td>Simple past</td><td>fixed, added, removed (regulares em -ed)</td><td>notas de versão: "We fixed a bug in the login page."</td></tr>
+<tr><td>Present perfect</td><td>has/have + particípio</td><td>mudança com efeito agora: "This option has been removed."</td></tr>
+<tr><td>Future</td><td>will + verbo; be going to</td><td>o que vai acontecer: "Support will end in 2027."</td></tr>
+</tbody>
+</table>
+
+<h3>Verbos irregulares que aparecem em TI</h3>
+<ul>
+<li>run, ran, run (executar); write, wrote, written (gravar); read, read, read (ler, com pronúncia diferente).</li>
+<li>send, sent, sent; build, built, built; set, set, set; get, got, got/gotten; find, found, found.</li>
+<li>begin, began, begun; choose, chose, chosen; break, broke, broken; take, took, taken; give, gave, given.</li>
+<li>O particípio é a terceira forma, a que entra no present perfect e na voz passiva: "has been <strong>written</strong>", "was <strong>sent</strong>".</li>
+</ul>
+
+<h3>Voz passiva</h3>
+<p>A voz passiva é o tempo favorito da documentação, porque o que importa é o objeto (o arquivo, o dado), e não quem fez a ação. A forma é <strong>be + particípio</strong>; quem faz a ação, quando aparece, vem com <strong>by</strong>.</p>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Voz ativa e voz passiva. Ativa: the script deleted the file, o script apagou o arquivo, o foco em quem fez. Passiva: the file was deleted by the script, o arquivo foi apagado pelo script, o foco no objeto. Forma: be mais particípio, agente com by.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Passiva: o objeto vira sujeito</text>
+<rect x="0" y="32" width="200" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#0b4f8f"/>
+<text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Ativa</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">The script DELETED the</text>
+<text x="100" y="100" font-size="12" fill="#17202a" text-anchor="middle">file.</text>
+<text x="100" y="122" font-size="12" fill="#17202a" text-anchor="middle">foco em QUEM fez</text>
+<rect x="210" y="32" width="200" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#2e7d32"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Passiva</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">The file WAS DELETED</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">by the script.</text>
+<text x="310" y="128" font-size="12" fill="#17202a" text-anchor="middle">foco no OBJETO</text>
+<rect x="420" y="32" width="200" height="110" rx="8" fill="#fdf6dc" stroke="#8a6d00" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#8a6d00"/>
+<text x="520" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Forma</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">BE + particípio</text>
+<text x="520" y="106" font-size="12" fill="#17202a" text-anchor="middle">agente: BY ...</text>
+</svg>
+<ul>
+<li>Presente: "Passwords <strong>are stored</strong> as hashes." (são armazenadas)</li>
+<li>Passado: "The file <strong>was deleted</strong> by the cleanup script." (foi apagado pelo script)</li>
+<li>Present perfect: "Your account <strong>has been locked</strong>." (foi bloqueada, e continua)</li>
+<li>Futuro: "The data <strong>will be migrated</strong> tonight." (será migrado)</li>
+<li>Com modal: "The token <strong>must be renewed</strong> every hour." (deve ser renovado)</li>
+<li>Contínuo: "Your request <strong>is being processed</strong>." (está sendo processado)</li>
+</ul>
+
+<h3>Present perfect ou simple past?</h3>
+<ul>
+<li>Simple past fala de um momento terminado, muitas vezes com data: "Version 2.1 <strong>was released</strong> in May."</li>
+<li>Present perfect liga o passado ao agora, sem data: "Version 2.1 <strong>has been released</strong>" (já saiu e está disponível).</li>
+<li>Palavras que puxam o present perfect: already, yet, just, since, for, ever, never. "The file has not been uploaded yet" (ainda não foi enviado).</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Imperativo não tem sujeito: "Restart the service" é uma ordem, não uma descrição.</li>
+<li>"Has been + particípio" é present perfect na passiva: a ação já aconteceu e o efeito continua.</li>
+<li>"By" depois de uma passiva apresenta o agente: "blocked by the firewall" é bloqueado pelo firewall.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Simple present descreve; imperativo instrui; past conta; present perfect liga ao agora; will prevê.</li>
+<li>Passiva: be + particípio, agente com by.</li>
+<li>already, yet, just, since e for costumam vir com present perfect.</li>
+</ul>
+</div>

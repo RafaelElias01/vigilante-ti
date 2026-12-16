@@ -1,0 +1,158 @@
+<h2>Gêneros de documentação técnica</h2>
+
+<p>Cada tipo de documento tem um formato que se repete. Quem conhece o formato sabe onde procurar a resposta antes de ler: a versão mínima exigida fica em "Requirements", o que mudou fica nas "Release notes", o que um parâmetro aceita fica na referência da API. Este capítulo fecha a apostila com os gêneros mais comuns e um texto completo para treinar.</p>
+
+<h3>Mapa dos gêneros</h3>
+<svg viewBox="0 0 620 232" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa dos gêneros de documentação: README, porta de entrada; tutorial, passos no imperativo; referência de API, parâmetros e retornos; man page, comando e opções; release notes, o que mudou; especificação, MUST, SHOULD e MAY.</title>
+<rect x="130" y="4" width="360" height="34" rx="22" fill="#455a64"/>
+<text x="310" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Gêneros de documentação técnica</text>
+<line x1="310" y1="38" x2="48" y2="72" stroke="#0b4f8f" stroke-width="3"/>
+<rect x="0" y="72" width="95" height="48" rx="8" fill="#0b4f8f"/>
+<text x="48" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">README</text>
+<rect x="0" y="126" width="95" height="102" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="48" y="146" font-size="12" fill="#17202a" text-anchor="middle">description,</text>
+<text x="48" y="162" font-size="12" fill="#17202a" text-anchor="middle">requirements,</text>
+<text x="48" y="184" font-size="12" fill="#17202a" text-anchor="middle">installation,</text>
+<text x="48" y="200" font-size="12" fill="#17202a" text-anchor="middle">usage,</text>
+<text x="48" y="216" font-size="12" fill="#17202a" text-anchor="middle">license</text>
+<line x1="310" y1="38" x2="152" y2="72" stroke="#2e7d32" stroke-width="3"/>
+<rect x="105" y="72" width="95" height="48" rx="8" fill="#2e7d32"/>
+<text x="152" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Tutorial</text>
+<rect x="105" y="126" width="95" height="102" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="152" y="146" font-size="12" fill="#17202a" text-anchor="middle">passos</text>
+<text x="152" y="162" font-size="12" fill="#17202a" text-anchor="middle">numerados</text>
+<text x="152" y="184" font-size="12" fill="#17202a" text-anchor="middle">no</text>
+<text x="152" y="200" font-size="12" fill="#17202a" text-anchor="middle">imperativo</text>
+<line x1="310" y1="38" x2="258" y2="72" stroke="#b5562b" stroke-width="3"/>
+<rect x="210" y="72" width="95" height="48" rx="8" fill="#b5562b"/>
+<text x="258" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">API</text>
+<text x="258" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">reference</text>
+<rect x="210" y="126" width="95" height="102" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="258" y="146" font-size="12" fill="#17202a" text-anchor="middle">parameters,</text>
+<text x="258" y="162" font-size="12" fill="#17202a" text-anchor="middle">returns,</text>
+<text x="258" y="184" font-size="12" fill="#17202a" text-anchor="middle">raises,</text>
+<text x="258" y="200" font-size="12" fill="#17202a" text-anchor="middle">example</text>
+<line x1="310" y1="38" x2="362" y2="72" stroke="#6a3d9a" stroke-width="3"/>
+<rect x="315" y="72" width="95" height="48" rx="8" fill="#6a3d9a"/>
+<text x="362" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Man page</text>
+<rect x="315" y="126" width="95" height="102" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="362" y="146" font-size="12" fill="#17202a" text-anchor="middle">NAME,</text>
+<text x="362" y="162" font-size="12" fill="#17202a" text-anchor="middle">SYNOPSIS,</text>
+<text x="362" y="184" font-size="12" fill="#17202a" text-anchor="middle">DESCRIPTION,</text>
+<text x="362" y="200" font-size="12" fill="#17202a" text-anchor="middle">OPTIONS</text>
+<line x1="310" y1="38" x2="468" y2="72" stroke="#00695c" stroke-width="3"/>
+<rect x="420" y="72" width="95" height="48" rx="8" fill="#00695c"/>
+<text x="468" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Release</text>
+<text x="468" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">notes</text>
+<rect x="420" y="126" width="95" height="102" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<text x="468" y="146" font-size="12" fill="#17202a" text-anchor="middle">Added,</text>
+<text x="468" y="162" font-size="12" fill="#17202a" text-anchor="middle">Fixed,</text>
+<text x="468" y="184" font-size="12" fill="#17202a" text-anchor="middle">Deprecated,</text>
+<text x="468" y="200" font-size="12" fill="#17202a" text-anchor="middle">Removed</text>
+<line x1="310" y1="38" x2="572" y2="72" stroke="#b3261e" stroke-width="3"/>
+<rect x="525" y="72" width="95" height="48" rx="8" fill="#b3261e"/>
+<text x="572" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Especificação</text>
+<rect x="525" y="126" width="95" height="102" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<text x="572" y="146" font-size="12" fill="#17202a" text-anchor="middle">MUST,</text>
+<text x="572" y="162" font-size="12" fill="#17202a" text-anchor="middle">SHOULD, MAY</text>
+</svg>
+<ul>
+<li><strong>README:</strong> porta de entrada de um projeto. Seções típicas: description, requirements (ou prerequisites), installation, usage, configuration, contributing, license.</li>
+<li><strong>Tutorial / how-to / quick start:</strong> passos numerados no imperativo ("Install", "Create", "Run"), com o resultado esperado de cada passo.</li>
+<li><strong>Referência de API:</strong> para cada função ou endpoint: description, parameters (nome, tipo, required ou optional, default), returns (o que devolve), throws ou errors (exceções), example.</li>
+<li><strong>Página de manual (man page):</strong> NAME, SYNOPSIS, DESCRIPTION, OPTIONS, EXIT STATUS, FILES, EXAMPLES, SEE ALSO. A seção 1 é de comandos de usuário; a 5, de formatos de arquivo e configuração; a 8, de administração do sistema.</li>
+<li><strong>Release notes / changelog:</strong> o que mudou em cada versão. O modelo Keep a Changelog agrupa as mudanças em Added, Changed, Deprecated, Removed, Fixed e Security, com a versão mais nova primeiro.</li>
+<li><strong>FAQ e troubleshooting:</strong> perguntas frequentes e solução de problemas (symptom, cause, solution, workaround).</li>
+<li><strong>Especificação (RFC, padrão):</strong> requisitos com MUST, SHOULD e MAY (capítulo 4).</li>
+<li><strong>Licença e termos:</strong> "permission is hereby granted" (fica concedida a permissão), "without warranty" (sem garantia), "liability" (responsabilidade).</li>
+</ul>
+
+<h3>Changelog: o que cada seção quer dizer</h3>
+<svg viewBox="0 0 620 140" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>As seis seções do changelog no modelo Keep a Changelog. Added: novidades. Changed: mudanças no que existia. Deprecated: vai sair. Removed: saiu. Fixed: correções de bugs. Security: vulnerabilidades.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Keep a Changelog: seis tipos de mudança</text>
+<rect x="0" y="32" width="95" height="104" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="0" y="32" width="95" height="32" rx="8" fill="#2e7d32"/>
+<text x="48" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Added</text>
+<text x="48" y="84" font-size="12" fill="#17202a" text-anchor="middle">funcionalidades</text>
+<text x="48" y="106" font-size="12" fill="#17202a" text-anchor="middle">novas</text>
+<rect x="105" y="32" width="95" height="104" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="105" y="32" width="95" height="32" rx="8" fill="#0b4f8f"/>
+<text x="152" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Changed</text>
+<text x="152" y="84" font-size="12" fill="#17202a" text-anchor="middle">mudou o que</text>
+<text x="152" y="106" font-size="12" fill="#17202a" text-anchor="middle">já existia</text>
+<rect x="210" y="32" width="95" height="104" rx="8" fill="#fdf6dc" stroke="#8a6d00" stroke-width="2"/>
+<rect x="210" y="32" width="95" height="32" rx="8" fill="#8a6d00"/>
+<text x="258" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Deprecated</text>
+<text x="258" y="84" font-size="12" fill="#17202a" text-anchor="middle">ainda</text>
+<text x="258" y="100" font-size="12" fill="#17202a" text-anchor="middle">funciona,</text>
+<text x="258" y="122" font-size="12" fill="#17202a" text-anchor="middle">vai sair</text>
+<rect x="315" y="32" width="95" height="104" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="315" y="32" width="95" height="32" rx="8" fill="#b3261e"/>
+<text x="362" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Removed</text>
+<text x="362" y="84" font-size="12" fill="#17202a" text-anchor="middle">já saiu</text>
+<rect x="420" y="32" width="95" height="104" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<rect x="420" y="32" width="95" height="32" rx="8" fill="#00695c"/>
+<text x="468" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Fixed</text>
+<text x="468" y="84" font-size="12" fill="#17202a" text-anchor="middle">bugs</text>
+<text x="468" y="106" font-size="12" fill="#17202a" text-anchor="middle">corrigidos</text>
+<rect x="525" y="32" width="95" height="104" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="525" y="32" width="95" height="32" rx="8" fill="#6a3d9a"/>
+<text x="572" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Security</text>
+<text x="572" y="84" font-size="12" fill="#17202a" text-anchor="middle">falhas de</text>
+<text x="572" y="106" font-size="12" fill="#17202a" text-anchor="middle">segurança</text>
+</svg>
+
+<h3>Lendo uma referência de API</h3>
+<pre><code>search(query, limit=20, include_archived=False)
+
+Returns a list of documents that match the query.
+
+Parameters:
+  query (str)              Required. Text to search for.
+  limit (int)              Optional. Maximum number of results.
+                           Must be between 1 and 100. Default: 20.
+  include_archived (bool)  Optional. If True, archived documents
+                           are also searched. Default: False.
+Returns:
+  list[Document]           An empty list if nothing matches.
+Raises:
+  ValueError               If limit is outside the allowed range.</code></pre>
+<ul>
+<li>"Required" e "Optional" dizem se o parâmetro precisa ser informado; "Default: 20" é o valor usado quando você não informa.</li>
+<li>"Returns" diz o que volta; "Raises" ou "Throws" diz qual erro aparece e quando.</li>
+<li>"Must be between 1 and 100" é uma restrição: valores fora disso geram erro.</li>
+</ul>
+
+<h3>Texto completo para treinar</h3>
+<div class="exemplo">
+<p><strong>Release 5.0 (2026-03-02)</strong></p>
+<p><strong>Added:</strong> support for PostgreSQL 16; a new export to CSV.</p>
+<p><strong>Deprecated:</strong> the "timeout" parameter. Use "connect_timeout" instead; "timeout" will be removed in 6.0.</p>
+<p><strong>Removed:</strong> support for Windows Server 2012.</p>
+<p><strong>Fixed:</strong> reports no longer show duplicated rows when filters are combined.</p>
+<p><strong>Security:</strong> session cookies are now sent only over HTTPS. Upgrading is strongly recommended.</p>
+</div>
+<ul>
+<li><strong>Ideia geral (skimming):</strong> notas da versão 5.0, com novidades, uma retirada, correções e um aviso de segurança.</li>
+<li><strong>Detalhe (scanning):</strong> o suporte ao Windows Server 2012 foi removido; o parâmetro "timeout" ficou obsoleto e dá lugar a "connect_timeout".</li>
+<li><strong>Inferência:</strong> quem ainda usa "timeout" não quebra agora (deprecated), mas deve trocar antes da versão 6.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Requirements diz o que precisa existir antes de instalar; Usage diz como usar.</li>
+<li>No changelog, Deprecated ainda funciona; Removed já saiu; Security trata de vulnerabilidades.</li>
+<li>Na API, "Default" é o valor usado quando o parâmetro opcional não é informado.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>README: description, requirements, installation, usage, license.</li>
+<li>API: parameters (required, optional, default), returns, raises.</li>
+<li>Man page: NAME, SYNOPSIS, DESCRIPTION, OPTIONS; seção 1 usuário, 5 arquivos, 8 administração.</li>
+<li>Changelog: Added, Changed, Deprecated, Removed, Fixed, Security; a versão mais nova primeiro.</li>
+</ul>
+</div>
