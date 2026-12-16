@@ -1,7 +1,7 @@
 # Vigilante TI
 
 Vigia concursos públicos de **nível superior em TI para tecnólogo** no **RS, SC e PR**,
-avisa os novos e publica uma página com salário, carga horária, inscrição, taxa e prova.
+avisa os novos e publica um site: a página inicial resume cada concurso, e a página de cada um traz salário, carga horária, inscrição, taxa e prova.
 
 Página: https://rafaelelias01.github.io/vigilante-ti/
 
