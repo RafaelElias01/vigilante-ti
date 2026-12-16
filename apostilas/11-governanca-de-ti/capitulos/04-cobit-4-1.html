@@ -1,0 +1,414 @@
+<h2>COBIT 4.1</h2>
+
+<p><strong>Itens do programa que este capítulo cobre:</strong> item 1.2 (Governança e Gestão de TI), no trecho "CobiT versão 4.1".</p>
+
+<h3>Objetivo e mapa do capítulo</h3>
+<p>Ao terminar este capítulo, você deve saber dizer, sem hesitar, a qual dos quatro domínios pertence cada um dos 34 processos, listar os critérios de informação, os recursos de TI, as áreas de foco e os níveis de maturidade, e distinguir o COBIT do ITIL, da ISO e do PMBOK. É assunto de decoreba organizada: a banca troca processo de domínio, troca nome de nível de maturidade e mistura versões.</p>
+<ol>
+<li>O que é o COBIT e de onde ele vem.</li>
+<li>O cubo: critérios de informação, recursos de TI e processos.</li>
+<li>As cinco áreas de foco da governança de TI.</li>
+<li>Os quatro domínios e os 34 processos, um a um.</li>
+<li>Objetivos de controle, metas, métricas, BSC e RACI.</li>
+<li>Modelo de maturidade de 0 a 5.</li>
+<li>COBIT e outros modelos; exemplos resolvidos; o que a banca cobra.</li>
+</ol>
+
+<h3>O que é o COBIT</h3>
+<p>COBIT significa <strong>Control Objectives for Information and related Technology</strong>. É um arcabouço (framework) de governança e controle de TI publicado pelo IT Governance Institute (ITGI), criado em 1998, e mantido pela ISACA. A edição 4.1 traz o direito autoral de 2007 do ITGI e organiza a TI em 4 domínios e 34 processos.</p>
+<p>O COBIT é posicionado em <strong>alto nível</strong>: concentra-se no <strong>que</strong> deve ser alcançado, e não em <strong>como</strong> alcançar. Suas boas práticas são fortemente voltadas a <strong>controle</strong>, menos à execução. Por isso ele funciona como "integrador" e arcabouço guarda-chuva: guias mais detalhados (como a ITIL, para serviços) se encaixam sob ele.</p>
+<p>O COBIT 4.1 aponta quem o usa: a alta direção (obter valor dos investimentos em TI), a gestão do negócio (ter segurança sobre os serviços de TI), a gestão de TI (entregar serviços de forma controlada) e os auditores (fundamentar opiniões sobre controles internos). Entre os benefícios citados estão melhor alinhamento, responsabilidades claras, linguagem comum e atendimento aos requisitos do COSO para o ambiente de controle de TI. O COSO é o arcabouço de controle interno geral da empresa; o COBIT é o de TI.</p>
+
+<h3>Histórico das versões</h3>
+<table>
+<thead><tr><th>Ano</th><th>Versão</th><th>Fato</th></tr></thead>
+<tbody>
+<tr><td>1996</td><td>COBIT 1</td><td>Primeira edição, como conjunto de objetivos de controle voltado à comunidade de auditoria financeira.</td></tr>
+<tr><td>1998</td><td>COBIT 2</td><td>Ampliou o uso para além da auditoria.</td></tr>
+<tr><td>2000</td><td>COBIT 3</td><td>Acrescentou as diretrizes gerenciais (management guidelines): modelos de maturidade, fatores críticos de sucesso, KGIs e KPIs.</td></tr>
+<tr><td>2005</td><td>COBIT 4.0</td><td>O domínio M virou ME (Monitorar e Avaliar); PO passou de 11 para 10 processos e AI de 6 para 7 (entrou a aquisição, AI5).</td></tr>
+<tr><td>2007</td><td>COBIT 4.1</td><td>Atualização incremental do 4.0, é a versão do edital. KGI e KPI passaram a se chamar medidas de resultado e indicadores de desempenho.</td></tr>
+<tr><td>2012</td><td>COBIT 5</td><td>Separou governança e gestão.</td></tr>
+<tr><td>2018</td><td>COBIT 2019</td><td>Substituiu o COBIT 5.</td></tr>
+</tbody>
+</table>
+<p>O COBIT nasceu sob a ótica de controle e auditoria; só depois o ITGI incorporou a necessidade de a gestão medir a TI, o que levou às diretrizes gerenciais de 2000.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> o edital pede o COBIT 4.1, e é nele que valem as siglas PO, AI, DS e ME e os 34 processos.</li>
+<li>O COBIT 5 (publicado em 2012) separou governança, no domínio EDM (Avaliar, Dirigir e Monitorar), da gestão, nos domínios APO, BAI, DSS e MEA. O COBIT 2019 (lançado em 2018) substituiu o COBIT 5, passou de 37 para 40 processos e de 5 para 6 princípios, e introduziu fatores de projeto (design factors).</li>
+<li>Erro comum: responder com EDM, APO, BAI, DSS ou MEA numa questão que diz "COBIT 4.1". Para o 4.1, só existem PO, AI, DS e ME.</li>
+</ul>
+</div>
+
+<h3>O princípio básico e o cubo</h3>
+<p>O COBIT parte de uma ideia simples: para fornecer a informação de que a empresa precisa para atingir seus objetivos, ela deve investir em <strong>recursos de TI</strong> e geri-los por meio de um conjunto estruturado de <strong>processos</strong> que entregam os serviços necessários. Em resumo: os recursos de TI são gerenciados pelos processos de TI para atingir as metas de TI, que respondem aos requisitos do negócio.</p>
+<p>O COBIT 4.1 desenha isso como o <strong>cubo do COBIT</strong>, com três eixos:</p>
+<ul>
+<li><strong>Requisitos de negócio para a informação:</strong> os 7 critérios de informação.</li>
+<li><strong>Recursos de TI:</strong> os 4 recursos.</li>
+<li><strong>Processos de TI:</strong> domínios, processos e atividades.</li>
+</ul>
+
+<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>O cubo do COBIT 4.1 cruza três eixos: requisitos de negócio, que são os 7 critérios de informação; recursos de TI, que são 4; e processos de TI, com domínios, processos e atividades.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">O cubo do COBIT: três eixos</text>
+<rect x="0" y="32" width="200" height="88" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#0b4f8f"/>
+<text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Requisitos de negócio</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">7 critérios</text>
+<text x="100" y="106" font-size="12" fill="#17202a" text-anchor="middle">de informação</text>
+<rect x="210" y="32" width="200" height="88" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#2e7d32"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Recursos de TI</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">aplicativos, informações,</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">infraestrutura, pessoas</text>
+<rect x="420" y="32" width="200" height="88" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#b5562b"/>
+<text x="520" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Processos de TI</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">domínios → processos</text>
+<text x="520" y="106" font-size="12" fill="#17202a" text-anchor="middle">→ atividades</text>
+</svg>
+
+<h3>Os 7 critérios de informação</h3>
+<p>Para atender aos objetivos do negócio, a informação precisa obedecer a certos critérios de controle. O COBIT define sete, que se sobrepõem:</p>
+<table>
+<thead><tr><th>Critério</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td>Eficácia</td><td>Informação relevante e pertinente ao processo de negócio, entregue em tempo, de forma correta, consistente e utilizável.</td></tr>
+<tr><td>Eficiência</td><td>Informação entregue com o uso ótimo (mais produtivo e econômico) dos recursos.</td></tr>
+<tr><td>Confidencialidade</td><td>Proteção da informação sensível contra divulgação não autorizada.</td></tr>
+<tr><td>Integridade</td><td>Exatidão e completude da informação, e sua validade segundo os valores e as expectativas do negócio.</td></tr>
+<tr><td>Disponibilidade</td><td>Informação disponível quando o processo de negócio precisa dela, agora e no futuro; inclui a salvaguarda dos recursos necessários.</td></tr>
+<tr><td>Conformidade</td><td>Cumprimento de leis, regulamentos e acordos contratuais a que o processo está sujeito, além das políticas internas.</td></tr>
+<tr><td>Confiabilidade</td><td>Informação apropriada para a administração operar a entidade e exercer suas responsabilidades fiduciárias e de governança.</td></tr>
+</tbody>
+</table>
+<p>Memorize a lista pela ordem do COBIT: eficácia, eficiência, confidencialidade, integridade, disponibilidade, conformidade e confiabilidade. Três delas (confidencialidade, integridade e disponibilidade) são as conhecidas da segurança da informação. Termos como escalabilidade ou rastreabilidade não estão entre os sete.</p>
+
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os sete critérios de informação em três grupos. Qualidade: eficácia e eficiência. Segurança: confidencialidade, integridade e disponibilidade. Fiduciários: conformidade e confiabilidade.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">7 critérios de informação = 2 + 3 + 2</text>
+<rect x="0" y="32" width="200" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#0b4f8f"/>
+<text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Qualidade</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">eficácia</text>
+<text x="100" y="106" font-size="12" fill="#17202a" text-anchor="middle">eficiência</text>
+<rect x="210" y="32" width="200" height="110" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#b3261e"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Segurança</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">confidencialidade</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">integridade</text>
+<text x="310" y="128" font-size="12" fill="#17202a" text-anchor="middle">disponibilidade</text>
+<rect x="420" y="32" width="200" height="110" rx="8" fill="#fdf6dc" stroke="#8a6d00" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#8a6d00"/>
+<text x="520" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Fiduciários</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">conformidade</text>
+<text x="520" y="106" font-size="12" fill="#17202a" text-anchor="middle">confiabilidade</text>
+</svg>
+
+<h3>Os 4 recursos de TI</h3>
+<table>
+<thead><tr><th>Recurso</th><th>O que inclui</th></tr></thead>
+<tbody>
+<tr><td>Aplicativos</td><td>Sistemas automatizados de usuário e procedimentos manuais que processam a informação.</td></tr>
+<tr><td>Informações</td><td>Dados em todas as formas, de entrada, processados e de saída.</td></tr>
+<tr><td>Infraestrutura</td><td>Tecnologia e instalações (hardware, sistemas operacionais, SGBDs, redes, multimídia e o ambiente que os abriga).</td></tr>
+<tr><td>Pessoas</td><td>Pessoal necessário para planejar, organizar, adquirir, implementar, entregar, suportar, monitorar e avaliar sistemas e serviços, internos ou terceirizados.</td></tr>
+</tbody>
+</table>
+
+<h3>As 5 áreas de foco da governança de TI</h3>
+<p>As áreas de foco são os temas que a alta direção precisa tratar para governar a TI. O COBIT mapeia seus processos a elas, criando uma ponte entre o que os gerentes operacionais executam e o que os executivos querem governar.</p>
+<table>
+<thead><tr><th>Área de foco</th><th>Do que trata</th></tr></thead>
+<tbody>
+<tr><td>Alinhamento estratégico</td><td>Ligar os planos de negócio e de TI; definir e validar a proposta de valor de TI; alinhar as operações de TI às do negócio.</td></tr>
+<tr><td>Entrega de valor</td><td>Executar a proposta de valor ao longo do ciclo de entrega, garantindo os benefícios prometidos e otimizando custos.</td></tr>
+<tr><td>Gestão de recursos</td><td>Investir de forma ótima e gerir bem os recursos críticos: aplicativos, informações, infraestrutura e pessoas.</td></tr>
+<tr><td>Gestão de riscos</td><td>Consciência do risco pela alta direção, entendimento do apetite a risco e da conformidade, e responsabilidades de risco incorporadas à organização.</td></tr>
+<tr><td>Mensuração de desempenho</td><td>Acompanhar a implementação da estratégia, a conclusão de projetos, o uso de recursos, o desempenho dos processos e a entrega de serviços, por exemplo com balanced scorecards.</td></tr>
+</tbody>
+</table>
+<p>No material do ITGI, duas áreas são <strong>resultados</strong> (entrega de valor e gestão de riscos) e três são <strong>direcionadores</strong> (alinhamento estratégico, gestão de recursos e mensuração de desempenho).</p>
+
+<h3>Os 4 domínios</h3>
+<p>Os quatro domínios formam o ciclo "planejar, construir, executar e monitorar" da TI. Cada um responde a perguntas típicas de gestão.</p>
+<table>
+<thead><tr><th>Domínio</th><th>Processos</th><th>Pergunta que responde</th></tr></thead>
+<tbody>
+<tr><td>Planejar e Organizar (PO)</td><td>10 (PO1 a PO10)</td><td>TI e negócio estão alinhados? Os riscos são entendidos? Os recursos são bem usados?</td></tr>
+<tr><td>Adquirir e Implementar (AI)</td><td>7 (AI1 a AI7)</td><td>Os projetos entregam soluções que atendem ao negócio, no prazo e no orçamento, sem perturbar a operação?</td></tr>
+<tr><td>Entregar e Suportar (DS)</td><td>13 (DS1 a DS13)</td><td>Os serviços são entregues segundo as prioridades do negócio, com custos otimizados e com confidencialidade, integridade e disponibilidade?</td></tr>
+<tr><td>Monitorar e Avaliar (ME)</td><td>4 (ME1 a ME4)</td><td>O desempenho de TI é medido a tempo? Os controles internos são eficazes? Risco, controle, conformidade e desempenho são reportados?</td></tr>
+</tbody>
+</table>
+<p>Soma: 10 + 7 + 13 + 4 = <strong>34 processos</strong>. Truque de memória para as quantidades: PO é 10 (dezena), AI é 7, DS é o maior (13) e ME é o menor (4).</p>
+
+<svg viewBox="0 0 620 116" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os quatro domínios do COBIT 4.1 em ciclo: Planejar e Organizar, 10 processos; Adquirir e Implementar, 7; Entregar e Suportar, 13; Monitorar e Avaliar, 4. Total 34.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">10 + 7 + 13 + 4 = 34 processos</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="138" height="80" rx="8" fill="#0b4f8f"/>
+<text x="69" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">PO</text>
+<text x="69" y="76" font-size="12" fill="#ffffff" text-anchor="middle">Planejar e</text>
+<text x="69" y="92" font-size="12" fill="#ffffff" text-anchor="middle">Organizar: 10</text>
+<line x1="140" y1="72" x2="156" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="160" y="32" width="138" height="80" rx="8" fill="#2e7d32"/>
+<text x="230" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">AI</text>
+<text x="230" y="76" font-size="12" fill="#ffffff" text-anchor="middle">Adquirir e</text>
+<text x="230" y="92" font-size="12" fill="#ffffff" text-anchor="middle">Implementar: 7</text>
+<line x1="301" y1="72" x2="317" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="138" height="80" rx="8" fill="#b5562b"/>
+<text x="390" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">DS</text>
+<text x="390" y="76" font-size="12" fill="#ffffff" text-anchor="middle">Entregar e</text>
+<text x="390" y="92" font-size="12" fill="#ffffff" text-anchor="middle">Suportar: 13</text>
+<line x1="462" y1="72" x2="478" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="482" y="32" width="138" height="80" rx="8" fill="#6a3d9a"/>
+<text x="551" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ME</text>
+<text x="551" y="76" font-size="12" fill="#ffffff" text-anchor="middle">Monitorar e</text>
+<text x="551" y="92" font-size="12" fill="#ffffff" text-anchor="middle">Avaliar: 4</text>
+</svg>
+
+<h3>Os 34 processos, domínio a domínio</h3>
+<p>Cada processo é descrito no COBIT pelo "controle sobre o processo X, que satisfaz o requisito de negócio Y, por meio do foco Z". A tabela traz o foco de cada um.</p>
+
+<h4>PO: Planejar e Organizar (10)</h4>
+<table>
+<thead><tr><th>Código</th><th>Processo</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td>PO1</td><td>Definir um plano estratégico de TI</td><td>Envolve TI e negócio na tradução dos requisitos do negócio em serviços e em estratégias para entregá-los.</td></tr>
+<tr><td>PO2</td><td>Definir a arquitetura da informação</td><td>Cria o modelo de dados corporativo, com esquema de classificação de dados, para garantir integridade e consistência.</td></tr>
+<tr><td>PO3</td><td>Determinar a direção tecnológica</td><td>Define plano de infraestrutura, arquitetura e padrões que aproveitem as oportunidades tecnológicas.</td></tr>
+<tr><td>PO4</td><td>Definir os processos, a organização e os relacionamentos de TI</td><td>Estabelece estruturas organizacionais flexíveis e processos de TI com donos, papéis e responsabilidades.</td></tr>
+<tr><td>PO5</td><td>Gerenciar o investimento em TI</td><td>Decide investimentos e portfólio, define e acompanha os orçamentos de TI.</td></tr>
+<tr><td>PO6</td><td>Comunicar metas e direção da gerência</td><td>Divulga políticas, procedimentos e diretrizes claros e aprovados, dentro de um arcabouço de controle de TI.</td></tr>
+<tr><td>PO7</td><td>Gerenciar os recursos humanos de TI</td><td>Contrata e treina, motiva com planos de carreira, atribui papéis conforme as competências e avalia desempenho.</td></tr>
+<tr><td>PO8</td><td>Gerenciar a qualidade</td><td>Define um sistema de gestão da qualidade (QMS), monitora o desempenho e mantém melhoria contínua dos serviços.</td></tr>
+<tr><td>PO9</td><td>Avaliar e gerenciar os riscos de TI</td><td>Cria arcabouço de riscos integrado ao do negócio: avaliação, mitigação e comunicação do risco residual.</td></tr>
+<tr><td>PO10</td><td>Gerenciar projetos</td><td>Aplica abordagem definida de programas e projetos, com participação das partes interessadas e monitoramento de riscos e progresso.</td></tr>
+</tbody>
+</table>
+
+<h4>AI: Adquirir e Implementar (7)</h4>
+<table>
+<thead><tr><th>Código</th><th>Processo</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td>AI1</td><td>Identificar soluções automatizadas</td><td>Traduz requisitos funcionais e de controle em desenho de soluções tecnicamente viáveis e de custo adequado.</td></tr>
+<tr><td>AI2</td><td>Adquirir e manter software aplicativo</td><td>Garante um processo de desenvolvimento oportuno e econômico.</td></tr>
+<tr><td>AI3</td><td>Adquirir e manter infraestrutura de tecnologia</td><td>Fornece plataformas adequadas aos aplicativos, conforme a arquitetura e os padrões definidos.</td></tr>
+<tr><td>AI4</td><td>Habilitar a operação e o uso</td><td>Entrega manuais de usuário e de operação eficazes e material de treinamento.</td></tr>
+<tr><td>AI5</td><td>Adquirir recursos de TI</td><td>Obtém competências de TI e infraestrutura integrada, reduzindo o risco de aquisição.</td></tr>
+<tr><td>AI6</td><td>Gerenciar mudanças</td><td>Controla a avaliação de impacto, a autorização e a implementação de todas as mudanças.</td></tr>
+<tr><td>AI7</td><td>Instalar e homologar soluções e mudanças</td><td>Testa se aplicativos e infraestrutura servem ao uso pretendido e estão livres de erros; planeja as liberações para produção.</td></tr>
+</tbody>
+</table>
+
+<h4>DS: Entregar e Suportar (13)</h4>
+<table>
+<thead><tr><th>Código</th><th>Processo</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td>DS1</td><td>Definir e gerenciar níveis de serviço</td><td>Identifica requisitos de serviço, acorda níveis de serviço e monitora seu cumprimento.</td></tr>
+<tr><td>DS2</td><td>Gerenciar serviços de terceiros</td><td>Estabelece relações e responsabilidades com provedores qualificados e monitora a entrega para garantir o cumprimento dos acordos.</td></tr>
+<tr><td>DS3</td><td>Gerenciar desempenho e capacidade</td><td>Busca atender aos tempos de resposta dos SLAs e minimizar a indisponibilidade.</td></tr>
+<tr><td>DS4</td><td>Assegurar a continuidade dos serviços</td><td>Constrói resiliência nas soluções e desenvolve, mantém e testa planos de continuidade de TI.</td></tr>
+<tr><td>DS5</td><td>Garantir a segurança dos sistemas</td><td>Define políticas, planos e procedimentos de segurança e monitora, detecta, reporta e resolve vulnerabilidades e incidentes de segurança.</td></tr>
+<tr><td>DS6</td><td>Identificar e alocar custos</td><td>Captura de forma completa e precisa os custos de TI e os aloca por um sistema justo e acordado.</td></tr>
+<tr><td>DS7</td><td>Educar e treinar usuários</td><td>Entende as necessidades de treinamento dos usuários e executa uma estratégia de treinamento eficaz.</td></tr>
+<tr><td>DS8</td><td>Gerenciar o service desk e os incidentes</td><td>Mantém service desk profissional, com resposta rápida e procedimentos claros de escalonamento.</td></tr>
+<tr><td>DS9</td><td>Gerenciar a configuração</td><td>Mantém repositório preciso de atributos e linhas de base de configuração dos ativos e os compara com a configuração real.</td></tr>
+<tr><td>DS10</td><td>Gerenciar problemas</td><td>Registra, acompanha e resolve problemas operacionais e investiga a causa-raiz.</td></tr>
+<tr><td>DS11</td><td>Gerenciar dados</td><td>Mantém completude, exatidão, disponibilidade e proteção dos dados.</td></tr>
+<tr><td>DS12</td><td>Gerenciar o ambiente físico</td><td>Provê e mantém ambiente físico que proteja os ativos de TI contra acesso, dano e furto.</td></tr>
+<tr><td>DS13</td><td>Gerenciar as operações</td><td>Cumpre os níveis de serviço operacionais do processamento agendado, protege saídas sensíveis e mantém a infraestrutura.</td></tr>
+</tbody>
+</table>
+
+<h4>ME: Monitorar e Avaliar (4)</h4>
+<table>
+<thead><tr><th>Código</th><th>Processo</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td>ME1</td><td>Monitorar e avaliar o desempenho de TI</td><td>Monitora e reporta métricas dos processos e identifica e implementa melhorias de desempenho.</td></tr>
+<tr><td>ME2</td><td>Monitorar e avaliar os controles internos</td><td>Monitora os processos de controle interno das atividades de TI e identifica ações de melhoria.</td></tr>
+<tr><td>ME3</td><td>Assegurar a conformidade com requisitos externos</td><td>Identifica leis, regulamentos e contratos aplicáveis e o nível de conformidade, reduzindo o risco de descumprimento.</td></tr>
+<tr><td>ME4</td><td>Prover governança de TI</td><td>Prepara relatórios para o conselho sobre estratégia, desempenho e riscos de TI e responde às exigências de governança.</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> gerenciar projetos (PO10) é do domínio PO; gerenciar mudanças (AI6) e instalar e homologar (AI7) são do AI; service desk e incidentes (DS8), configuração (DS9) e problemas (DS10) são do DS.</li>
+<li>Erro comum: achar que "Entregar e Suportar" trata só de suporte ao usuário. O domínio DS inclui níveis de serviço, terceiros, capacidade, continuidade, segurança, custos, treinamento, dados, ambiente físico e operações.</li>
+<li><strong>Fato:</strong> segurança (DS5) e continuidade (DS4) são do domínio DS; riscos de TI (PO9) são do domínio PO.</li>
+<li><strong>Fato:</strong> o monitoramento e a governança de TI (ME4) formam o domínio ME.</li>
+</ul>
+</div>
+
+<h3>Como cada processo é descrito</h3>
+<p>Para cada um dos 34 processos, o COBIT apresenta quatro seções: (1) a descrição, com a ligação a critérios de informação, recursos de TI e áreas de foco; (2) os <strong>objetivos de controle</strong>; (3) entradas e saídas, a matriz RACI, as metas e as métricas; (4) o <strong>modelo de maturidade</strong> do processo.</p>
+
+<h3>Objetivos de controle e tipos de controle</h3>
+<p>Controle é o conjunto de políticas, procedimentos, práticas e estruturas organizacionais que dá segurança razoável de que os objetivos do negócio serão atingidos e de que eventos indesejados serão evitados, ou detectados e corrigidos. Os <strong>objetivos de controle</strong> são declarações de ações gerenciais, genéricas e de boas práticas mínimas, para manter cada processo sob controle. Eles são numerados dentro do processo (sigla do domínio, número do processo e número do objetivo): por exemplo, DS2.4 é o objetivo "monitoramento do desempenho do fornecedor", do processo DS2. Segundo o apêndice do próprio COBIT 4.1, a revisão reduziu os objetivos de controle de 215 para 210.</p>
+<ul>
+<li><strong>Controles gerais de TI</strong> (general controls) estão embutidos nos processos e serviços de TI: desenvolvimento de sistemas, gestão de mudanças, segurança e operação de computadores.</li>
+<li><strong>Controles de aplicação</strong> estão nos aplicativos de negócio: completude, exatidão, validade, autorização e segregação de funções.</li>
+<li>O COBIT atribui à TI o desenho e a implementação dos controles de aplicação automatizados (domínio AI); a responsabilidade operacional por eles é do dono do processo de negócio.</li>
+</ul>
+
+<h3>Metas e métricas</h3>
+<p>As metas são definidas em cascata, de cima para baixo: uma meta de negócio determina metas de TI; estas definem metas de processo; e cada meta de processo exige atividades, com suas metas de atividade. Isso é a <strong>cascata de metas</strong>. As métricas acompanham cada nível (TI, processo e atividade).</p>
+<table>
+<thead><tr><th>Termo no COBIT 4.1</th><th>Nome antigo</th><th>O que mede</th></tr></thead>
+<tbody>
+<tr><td>Medida de resultado (outcome measure)</td><td>KGI (key goal indicator)</td><td>Se a meta foi atingida; só pode ser medida depois do fato, por isso é indicador de resultado (lag indicator).</td></tr>
+<tr><td>Indicador de desempenho (performance indicator)</td><td>KPI (key performance indicator)</td><td>Se a meta provavelmente será atingida; pode ser medido antes do resultado, por isso é indicador de tendência (lead indicator).</td></tr>
+</tbody>
+</table>
+<p>Exemplo da cascata, extraído do processo DS5 (segurança): a meta de negócio "manter a reputação e a liderança da empresa" é medida pelo número de incidentes que causem constrangimento público; a meta de TI "garantir que os serviços resistam a ataques e se recuperem deles" é medida pelo número de incidentes de TI com impacto no negócio; a meta de processo "detectar e resolver acessos não autorizados" é medida pelo número de incidentes por acesso não autorizado; a meta de atividade "entender requisitos, vulnerabilidades e ameaças de segurança" é medida pela frequência de revisão dos tipos de eventos monitorados. Cada métrica é medida de resultado da sua meta e indicador de desempenho da meta do nível acima.</p>
+<p><strong>Fatores críticos de sucesso (CSF).</strong> Faziam parte das diretrizes gerenciais desde 2000, ao lado dos modelos de maturidade, dos KGIs e dos KPIs. No COBIT 4.1, os CSFs foram transformados em direcionadores de valor e de risco, publicados nos guias de práticas de controle e de asseguração de TI.</p>
+<p><strong>Balanced Scorecard (BSC).</strong> Traduz a estratégia em ação por meio de um sistema de medição que vai além da contabilidade. O material do ITGI cita as dimensões financeira, do cliente, de processos e de aprendizado. Para a TI, o ITGI propõe um BSC próprio (IT BSC), com quatro perspectivas redefinidas: contribuição corporativa, orientação ao cliente, excelência operacional e orientação ao futuro. No IT BSC, as medidas se ligam por causa e efeito: medidas de resultado (o que foi feito) e direcionadores de desempenho (performance drivers: como se está indo).</p>
+
+<h3>Matriz RACI</h3>
+<p>O COBIT traz uma matriz RACI para cada processo, ligando atividades a papéis. As letras significam:</p>
+<ul>
+<li><strong>R (Responsible):</strong> responsável, quem executa a tarefa.</li>
+<li><strong>A (Accountable):</strong> quem responde pelo resultado; "a responsabilidade final": fornece a direção e autoriza a atividade.</li>
+<li><strong>C (Consulted):</strong> consultado.</li>
+<li><strong>I (Informed):</strong> informado.</li>
+</ul>
+<p>Os papéis padrão do COBIT 4.1 são: CEO, CFO, executivos de negócio, CIO, dono do processo de negócio, chefe de operações, arquiteto-chefe, chefe de desenvolvimento, chefe de administração de TI, escritório de projetos (PMO) e as áreas de conformidade, auditoria, risco e segurança.</p>
+
+<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Matriz RACI. R, responsável: quem executa. A, quem responde pelo resultado: um só por atividade. C, consultado: dá opinião antes. I, informado: fica sabendo depois.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">RACI: quem faz, quem responde, quem opina, quem sabe</text>
+<rect x="0" y="32" width="148" height="88" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
+<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">R</text>
+<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">Responsável</text>
+<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">quem EXECUTA</text>
+<rect x="158" y="32" width="148" height="88" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="158" y="32" width="148" height="32" rx="8" fill="#b3261e"/>
+<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">A</text>
+<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">Accountable</text>
+<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">responde; UM só</text>
+<rect x="315" y="32" width="148" height="88" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="315" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
+<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">C</text>
+<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">Consultado</text>
+<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">opina ANTES</text>
+<rect x="472" y="32" width="148" height="88" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<rect x="472" y="32" width="148" height="32" rx="8" fill="#455a64"/>
+<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">I</text>
+<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">Informado</text>
+<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">sabe DEPOIS</text>
+</svg>
+
+<h3>Modelo de maturidade (0 a 5)</h3>
+<p>O modelo de maturidade permite avaliar um processo de "inexistente" (0) a "otimizado" (5), identificando a situação atual (as is) e a desejada (to be) e as lacunas entre elas. A escala deriva do modelo do SEI (CMM), mas foi adaptada aos processos de gestão de TI. Existe uma escala genérica e um modelo específico para cada um dos 34 processos.</p>
+<table>
+<thead><tr><th>Nível</th><th>Nome</th><th>Característica</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Inexistente</td><td>Ausência completa de processos reconhecíveis; a empresa nem percebeu que há um problema.</td></tr>
+<tr><td>1</td><td>Inicial/Ad hoc</td><td>A empresa reconhece o problema, mas não há processos padronizados; usa abordagens ad hoc, caso a caso.</td></tr>
+<tr><td>2</td><td>Repetível, porém intuitivo</td><td>Pessoas diferentes seguem procedimentos parecidos; não há treinamento formal e depende-se do conhecimento individual.</td></tr>
+<tr><td>3</td><td>Processo definido</td><td>Procedimentos padronizados, documentados e comunicados por treinamento; é improvável que desvios sejam detectados.</td></tr>
+<tr><td>4</td><td>Gerenciado e mensurável</td><td>A gerência monitora e mede a conformidade com os procedimentos e age quando o processo não funciona bem.</td></tr>
+<tr><td>5</td><td>Otimizado</td><td>Processos refinados ao nível de boa prática, por melhoria contínua e comparação com outras empresas; TI usada de forma integrada para automatizar o fluxo de trabalho.</td></tr>
+</tbody>
+</table>
+<p><strong>Regras do modelo:</strong> segundo o texto do COBIT 4.1, os níveis são perfis que a empresa reconhece como descrições de situações atuais e futuras, e <strong>não</strong> um modelo de limiar (threshold) em que só se sobe de nível depois de cumprir todas as condições do nível inferior. Diferente do CMM original do SEI, o COBIT não pretende medir níveis com precisão nem certificar que um nível foi atingido; uma avaliação costuma resultar num perfil em que se cumprem condições de vários níveis. A escala inclui o 0 porque pode não haver processo algum, e o nível adequado depende dos objetivos de TI e do negócio. A capacidade (quão bem o processo é gerido) não se confunde com o desempenho (o que ele de fato entrega).</p>
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> o texto oficial do COBIT 4.1 diz que os níveis de maturidade não formam um modelo de limiar e que uma avaliação pode mostrar condições de vários níveis ao mesmo tempo.</li>
+<li>Erro comum, repetido até no Student Book do ITGI (2007): tratar a escala como degraus que só se sobem depois de cumprir todas as condições do nível. Em prova que cite o COBIT 4.1, vale o texto do próprio COBIT 4.1, que nega esse uso.</li>
+</ul>
+</div>
+<p><strong>Exemplo (DS2, gerenciar serviços de terceiros).</strong> No nível 1, a gerência sabe que precisa de políticas e contratos assinados, mas a medição dos serviços é informal e reativa. No nível 2, usa-se um contrato-padrão do fornecedor e há relatórios, que não apoiam os objetivos do negócio. No nível 4, as responsabilidades pela gestão de contratos e fornecedores estão atribuídas e há critérios formais e padronizados para definir escopo, entregas e custos. Um relatório ao comitê de auditoria que mostre o DS2 no nível 2, com contratos de terceirização críticos, tende a gerar preocupação e busca de melhorias imediatas.</p>
+
+<svg viewBox="0 0 620 274" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Escala de maturidade do COBIT 4.1, de 0 a 5: inexistente, inicial ou ad hoc, repetível porém intuitivo, processo definido, gerenciado e mensurável, otimizado.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Maturidade: de 0 a 5</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<rect x="0" y="32" width="60" height="33" rx="8" fill="#455a64"/>
+<text x="30" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">0</text>
+<text x="72" y="52" font-size="12" fill="#17202a" text-anchor="start">inexistente: nem se reconhece o problema</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="73" width="60" height="33" rx="8" fill="#b3261e"/>
+<text x="30" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="72" y="94" font-size="12" fill="#17202a" text-anchor="start">inicial / ad hoc: cada um faz do seu jeito</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="114" width="60" height="33" rx="8" fill="#b5562b"/>
+<text x="30" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="72" y="134" font-size="12" fill="#17202a" text-anchor="start">repetível, porém intuitivo: segue um padrão sem documentação</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#fdf6dc" stroke="#8a6d00" stroke-width="1.5"/>
+<rect x="0" y="155" width="60" height="33" rx="8" fill="#8a6d00"/>
+<text x="30" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="72" y="176" font-size="12" fill="#17202a" text-anchor="start">processo definido: documentado e comunicado</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="196" width="60" height="33" rx="8" fill="#2e7d32"/>
+<text x="30" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="72" y="216" font-size="12" fill="#17202a" text-anchor="start">gerenciado e mensurável: medido e controlado</text>
+<rect x="0" y="237" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="237" width="60" height="33" rx="8" fill="#0b4f8f"/>
+<text x="30" y="258" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="72" y="258" font-size="12" fill="#17202a" text-anchor="start">otimizado: boas práticas e melhoria contínua</text>
+</svg>
+
+<h3>COBIT, ITIL, ISO e PMBOK</h3>
+<p>O COBIT não compete com os demais modelos: ele fica no alto, como arcabouço geral de governança e controle, e eles detalham áreas específicas. O próprio COBIT 4.1 recomenda usá-lo junto com padrões mais detalhados:</p>
+<table>
+<thead><tr><th>Modelo</th><th>Papel ao lado do COBIT</th></tr></thead>
+<tbody>
+<tr><td>ITIL</td><td>Detalha a entrega e o suporte de serviços de TI.</td></tr>
+<tr><td>ISO 17799 (hoje ISO/IEC 27002)</td><td>Detalha a segurança da informação.</td></tr>
+<tr><td>PMBOK ou PRINCE2</td><td>Detalham o gerenciamento de projetos.</td></tr>
+<tr><td>CMM</td><td>Detalha a entrega de soluções (desenvolvimento).</td></tr>
+</tbody>
+</table>
+<p>A norma ISO/IEC 17799 foi renumerada como ISO/IEC 27002 em 2007. O ITGI e a OGC (dona da ITIL) publicaram um guia de alinhamento entre COBIT 4.1, ITIL v3 e ISO 27002, que sugere usar o COBIT como arcabouço de controle geral e a ITIL e a ISO 27002 para orientação mais detalhada. Na prática: o COBIT diz o que controlar (por exemplo, "gerenciar problemas", DS10); a ITIL diz como fazer a gestão de problemas.</p>
+
+<h3>Exemplos resolvidos</h3>
+<ol>
+<li><strong>Situação:</strong> a empresa assina contrato de hospedagem e quer acompanhar se o provedor cumpre o acordado. <strong>Resposta:</strong> DS2 (gerenciar serviços de terceiros), domínio Entregar e Suportar; o acompanhamento do desempenho do fornecedor é o objetivo de controle DS2.4.</li>
+<li><strong>Situação:</strong> o gerente quer avaliar o impacto e autorizar uma alteração em produção antes de ela ser feita. <strong>Resposta:</strong> AI6 (gerenciar mudanças), domínio Adquirir e Implementar.</li>
+<li><strong>Situação:</strong> os usuários relatam a mesma lentidão toda semana, e a equipe quer descobrir a causa-raiz. <strong>Resposta:</strong> DS10 (gerenciar problemas). O atendimento da chamada de cada usuário é DS8 (service desk e incidentes).</li>
+<li><strong>Situação:</strong> a diretoria precisa de um relatório sobre estratégia, desempenho e riscos de TI. <strong>Resposta:</strong> ME4 (prover governança de TI), domínio Monitorar e Avaliar.</li>
+<li><strong>Situação:</strong> definir e acompanhar o orçamento e o portfólio de investimentos de TI. <strong>Resposta:</strong> PO5, domínio Planejar e Organizar.</li>
+<li><strong>Situação:</strong> um processo é executado por pessoas diferentes de modo parecido, sem treinamento formal e sem documentação. <strong>Resposta:</strong> nível 2 (repetível, porém intuitivo). Se estivesse documentado, padronizado e comunicado por treinamento, seria o nível 3.</li>
+<li><strong>Situação:</strong> uma métrica mede "número de incidentes por acesso não autorizado, apurado no fim do mês". <strong>Resposta:</strong> é a medida de resultado (antigo KGI) da meta de processo "detectar e resolver acessos não autorizados", porque só se conhece depois do fato. Na cascata do DS5, a mesma métrica serve de indicador de desempenho para a meta de TI acima dela.</li>
+<li><strong>Situação:</strong> a informação precisa ser protegida contra divulgação não autorizada. <strong>Resposta:</strong> critério de confidencialidade.</li>
+</ol>
+
+<h3>O que a banca cobra</h3>
+<p>O COBIT aparece pouco nas provas de TI da Fundatec, mas de forma previsível. Na prova de Analista de TI do CREMERS de 2024 (Q22), a banca pediu, citando o ITGI, os domínios do COBIT 4.1 no formato EXCETO, com "Capacitar e Otimizar (CO)" entre as alternativas (esse nome não é de domínio do 4.1). Na prova de Analista de Sistemas de Londrina de 2024 (Q37), sem citar versão, pediu "um modelo para a governança e o gerenciamento de TI em âmbito corporativo com foco no nível estratégico", entre PDCA, CMMI, ePing, ISO/IEC 27001 e COBIT; o único modelo de governança de TI da lista é o COBIT. Os formatos de cobrança mais prováveis são: domínio de um processo, quantidade de domínios e processos, lista de critérios (EXCETO), níveis de maturidade e diferença entre COBIT e ITIL.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> a lista dos quatro domínios do 4.1 é Planejar e Organizar, Adquirir e Implementar, Entregar e Suportar, Monitorar e Avaliar. Nenhum outro nome é domínio do 4.1; "Avaliar, Dirigir e Monitorar" (EDM), por exemplo, é domínio do COBIT 5.</li>
+<li><strong>Fato:</strong> o modelo de maturidade vai de 0 a 5 e tem seis níveis. O nível mais alto é o 5, "otimizado". Erro comum: tratar o nível 3 como o mais alto; ele é o de processo definido.</li>
+<li><strong>Fato:</strong> o COBIT define o que deve ser controlado, e a ITIL orienta como gerir os serviços. Erro comum: dizer que o COBIT é um guia detalhado de como executar cada atividade.</li>
+<li><strong>Fato:</strong> o COBIT 4.1 tem 7 critérios de informação, 4 recursos de TI e 5 áreas de foco. Erro comum: confundir os 7 critérios com os 4 recursos (aplicativos, informações, infraestrutura e pessoas).</li>
+<li><strong>Fato:</strong> na versão 4.1, KGI e KPI passaram a se chamar medida de resultado e indicador de desempenho; é a mesma lógica, com nomes novos.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>O COBIT é um arcabouço de governança e controle de TI do ITGI e da ISACA, de alto nível: define o que controlar, não o como.</li>
+<li>Versões: 1996, 1998 (v2), 2000 (v3, com diretrizes gerenciais), 2005 (4.0), 2007 (4.1), 2012 (COBIT 5) e 2018 (COBIT 2019).</li>
+<li>O 4.1 tem 4 domínios e 34 processos: PO (10), AI (7), DS (13) e ME (4).</li>
+<li>Domínios: Planejar e Organizar, Adquirir e Implementar, Entregar e Suportar, Monitorar e Avaliar.</li>
+<li>Os 7 critérios de informação são eficácia, eficiência, confidencialidade, integridade, disponibilidade, conformidade e confiabilidade.</li>
+<li>Os 4 recursos de TI são aplicativos, informações, infraestrutura e pessoas.</li>
+<li>As 5 áreas de foco são alinhamento estratégico, entrega de valor, gestão de recursos, gestão de riscos e mensuração de desempenho.</li>
+<li>O cubo do COBIT cruza critérios de informação, recursos de TI e processos.</li>
+<li>PO10 é projetos, AI6 é mudanças, AI7 é instalar e homologar, DS4 é continuidade, DS5 é segurança, DS8 é service desk e incidentes, DS9 é configuração, DS10 é problemas e ME4 é governança de TI.</li>
+<li>A maturidade vai de 0 (inexistente) a 5 (otimizado): 1 inicial/ad hoc, 2 repetível porém intuitivo, 3 processo definido, 4 gerenciado e mensurável.</li>
+<li>As metas descem em cascata: negócio, TI, processo e atividade.</li>
+<li>Medida de resultado (antigo KGI) indica se a meta foi atingida; indicador de desempenho (antigo KPI) indica se ela provavelmente será atingida.</li>
+<li>A matriz RACI liga atividades a papéis: Responsible, Accountable, Consulted e Informed.</li>
+<li>O COBIT 4.1 recomenda usar ITIL na entrega de serviços, ISO 17799 (atual 27002) em segurança e PMBOK ou PRINCE2 em projetos.</li>
+<li>O COBIT 5 (2012) e o COBIT 2019 substituem o 4.1, mas o edital cobra o 4.1.</li>
+</ul>
+</div>
