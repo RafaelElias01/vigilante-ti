@@ -239,7 +239,7 @@ test('UF irreconhecível (não vazia) também para a rodada', async () => {
 
 test('endereço repetido na lista é pedido uma vez só', async () => {
   const pedidos = [];
-  const lista = item('a', 'Analista de Sistemas') + item('a', 'Analista de Sistemas', '20/01/2027');
+  const lista = item('a', 'Analista de Sistemas') + item('a', 'Analista de Sistemas', '20/01/2027') + item('a', 'Analista de Sistemas', '30/01/2027', '');
   const paginas = { [LISTA]: lista, [`${N}a`]: noticia('<ul><li>Analista de Sistemas</li></ul>') };
   const r = await roda(paginas, { buscar: buscador(paginas, pedidos) });
   assert.deepEqual(pedidos, [LISTA, `${N}a`]);
