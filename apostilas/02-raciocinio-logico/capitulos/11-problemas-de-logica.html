@@ -11,6 +11,34 @@
 <li>Descarte as hipóteses que quebram a regra. A que sobra é a resposta.</li>
 </ol>
 
+<svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tentativa organizada em quatro passos: listar as hipóteses; marcar cada frase como V ou F em cada hipótese; comparar com a regra do enunciado; descartar as que quebram a regra, e a que sobra é a resposta.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Verdades e mentiras: teste hipótese por hipótese</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="138" height="96" rx="8" fill="#0b4f8f"/>
+<text x="69" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Hipóteses</text>
+<text x="69" y="76" font-size="12" fill="#ffffff" text-anchor="middle">quem é o culpado</text>
+<text x="69" y="92" font-size="12" fill="#ffffff" text-anchor="middle">ou quem fala a</text>
+<text x="69" y="108" font-size="12" fill="#ffffff" text-anchor="middle">verdade</text>
+<line x1="140" y1="80" x2="156" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="160" y="32" width="138" height="96" rx="8" fill="#2e7d32"/>
+<text x="230" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">2. V ou F</text>
+<text x="230" y="76" font-size="12" fill="#ffffff" text-anchor="middle">marque cada frase</text>
+<text x="230" y="92" font-size="12" fill="#ffffff" text-anchor="middle">em cada hipótese</text>
+<line x1="301" y1="80" x2="317" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="138" height="96" rx="8" fill="#b5562b"/>
+<text x="390" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Regra</text>
+<text x="390" y="76" font-size="12" fill="#ffffff" text-anchor="middle">compare com o</text>
+<text x="390" y="92" font-size="12" fill="#ffffff" text-anchor="middle">enunciado (&quot;só um</text>
+<text x="390" y="108" font-size="12" fill="#ffffff" text-anchor="middle">fala a verdade&quot;)</text>
+<line x1="462" y1="80" x2="478" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="482" y="32" width="138" height="96" rx="8" fill="#b3261e"/>
+<text x="551" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Descarte</text>
+<text x="551" y="76" font-size="12" fill="#ffffff" text-anchor="middle">as que quebram</text>
+<text x="551" y="92" font-size="12" fill="#ffffff" text-anchor="middle">a regra; a que</text>
+<text x="551" y="108" font-size="12" fill="#ffffff" text-anchor="middle">sobra responde</text>
+</svg>
+
 <div class="exemplo">
 <p><strong>Problema:</strong> Uma impressora foi quebrada por uma só pessoa entre Ana, Bruno e Carla. Ana diz: "Foi o Bruno." Bruno diz: "Não fui eu." Carla diz: "Não fui eu." Só um deles fala a verdade. Quem quebrou?</p>
 <table>
@@ -29,6 +57,28 @@
 
 <h4>Verazes e mentirosos</h4>
 <p>Outro formato: cada pessoa é <strong>veraz</strong> (sempre fala a verdade) ou <strong>mentirosa</strong> (sempre mente). Teste cada tipo possível e veja se a frase da pessoa combina com o tipo dela.</p>
+
+<svg viewBox="0 0 620 140" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Veraz: toda frase dele é verdadeira. Mentiroso: toda frase dele é falsa, inteira; a negação de A e B é não A ou não B. Nenhum dos dois consegue dizer eu sou mentiroso.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Teste o tipo de cada pessoa</text>
+<rect x="0" y="32" width="200" height="104" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#2e7d32"/>
+<text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Veraz</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">toda frase é V</text>
+<text x="100" y="106" font-size="12" fill="#17202a" text-anchor="middle">confira: a frase combina</text>
+<text x="100" y="122" font-size="12" fill="#17202a" text-anchor="middle">com V?</text>
+<rect x="210" y="32" width="200" height="104" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#b3261e"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Mentiroso</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">toda frase é F, inteira</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">~(A e B) = ~A ou ~B</text>
+<rect x="420" y="32" width="200" height="104" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#455a64"/>
+<text x="520" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Ninguém diz</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">&quot;eu sou mentiroso&quot;</text>
+<text x="520" y="106" font-size="12" fill="#17202a" text-anchor="middle">veraz mentiria; mentiroso</text>
+<text x="520" y="122" font-size="12" fill="#17202a" text-anchor="middle">falaria a verdade</text>
+</svg>
 
 <div class="exemplo">
 <p><strong>Problema:</strong> Marta diz: "Nós dois somos do mesmo tipo." Nilo diz: "Marta é mentirosa." Qual é o tipo de cada um?</p>
@@ -75,6 +125,36 @@
 <p><strong>Passo 3.</strong> Joana ficou só com TI. Risque TI de Mara: sobra Compras.</p>
 <p><strong>Resposta:</strong> Joana, TI; Lucas, Protocolo; Mara, Compras.</p>
 </div>
+
+<svg viewBox="0 0 620 150" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tabela de eliminação em quatro passos: aplicar as pistas diretas, riscando o que fica impossível; achar a linha com uma única opção e fixá-la; riscar essa opção das outras linhas e repetir; no fim, conferir a resposta com cada pista.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Associações: tabela &quot;ainda possível / eliminado&quot;</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="138" height="114" rx="8" fill="#0b4f8f"/>
+<text x="69" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Pistas</text>
+<text x="69" y="72" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">diretas</text>
+<text x="69" y="94" font-size="12" fill="#ffffff" text-anchor="middle">cada pista</text>
+<text x="69" y="110" font-size="12" fill="#ffffff" text-anchor="middle">negativa vira um</text>
+<text x="69" y="126" font-size="12" fill="#ffffff" text-anchor="middle">risco</text>
+<line x1="140" y1="89" x2="156" y2="89" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="160" y="32" width="138" height="114" rx="8" fill="#2e7d32"/>
+<text x="230" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Opção única</text>
+<text x="230" y="76" font-size="12" fill="#ffffff" text-anchor="middle">a linha com uma só</text>
+<text x="230" y="92" font-size="12" fill="#ffffff" text-anchor="middle">opção fica fixa</text>
+<line x1="301" y1="89" x2="317" y2="89" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="138" height="114" rx="8" fill="#b5562b"/>
+<text x="390" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Riscar das</text>
+<text x="390" y="72" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">outras</text>
+<text x="390" y="94" font-size="12" fill="#ffffff" text-anchor="middle">tire a opção</text>
+<text x="390" y="110" font-size="12" fill="#ffffff" text-anchor="middle">fixada das outras</text>
+<text x="390" y="126" font-size="12" fill="#ffffff" text-anchor="middle">linhas e repita</text>
+<line x1="462" y1="89" x2="478" y2="89" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="482" y="32" width="138" height="114" rx="8" fill="#6a3d9a"/>
+<text x="551" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Conferir</text>
+<text x="551" y="76" font-size="12" fill="#ffffff" text-anchor="middle">teste a resposta</text>
+<text x="551" y="92" font-size="12" fill="#ffffff" text-anchor="middle">com todas as</text>
+<text x="551" y="108" font-size="12" fill="#ffffff" text-anchor="middle">pistas</text>
+</svg>
 
 <h4>Quando há mais de uma característica</h4>
 <p>Se cada pessoa tem setor <strong>e</strong> cidade, por exemplo, não tente pôr tudo numa tabela larga. Faça uma tabela de eliminação para cada característica e uma lista de ligações:</p>

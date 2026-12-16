@@ -46,6 +46,26 @@
 </table>
 <p>Na coluna p, blocos de 4; na coluna q, blocos de 2; na coluna r, blocos de 1.</p>
 
+<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Regra das metades com três proposições e oito linhas. Coluna p: blocos de 4, quatro V e depois quatro F. Coluna q: blocos de 2, V V F F V V F F. Coluna r: blocos de 1, V F alternando.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">8 linhas: cada coluna corta o bloco pela metade</text>
+<rect x="0" y="32" width="200" height="88" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#0b4f8f"/>
+<text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">p: blocos de 4</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">V V V V</text>
+<text x="100" y="106" font-size="12" fill="#17202a" text-anchor="middle">F F F F</text>
+<rect x="210" y="32" width="200" height="88" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#2e7d32"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">q: blocos de 2</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">V V F F</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">V V F F</text>
+<rect x="420" y="32" width="200" height="88" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#b5562b"/>
+<text x="520" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">r: blocos de 1</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">V F V F</text>
+<text x="520" y="106" font-size="12" fill="#17202a" text-anchor="middle">V F V F</text>
+</svg>
+
 <h3>Ordem de precedência</h3>
 <p>Assim como na conta 2 + 3 × 4 a multiplicação vem antes da soma, na lógica alguns conectivos são resolvidos primeiro. A ordem mais usada é:</p>
 <ol>
@@ -57,6 +77,35 @@
 <li>Bicondicional (↔).</li>
 </ol>
 <p>Alguns livros dão o mesmo peso a ∧ e ∨; por isso as questões bem escritas usam parênteses. Quando há parênteses, eles mandam.</p>
+
+<svg viewBox="0 0 620 274" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ordem de precedência dos conectivos, do primeiro ao último resolvido: 1 parênteses, de dentro para fora; 2 negação; 3 conjunção; 4 disjunções, inclusiva e exclusiva; 5 condicional; 6 bicondicional.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do primeiro ao último a resolver</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<rect x="0" y="32" width="190" height="33" rx="8" fill="#455a64"/>
+<text x="95" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1º parênteses</text>
+<text x="202" y="52" font-size="12" fill="#17202a" text-anchor="start">de dentro para fora; quando existem, mandam</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="73" width="190" height="33" rx="8" fill="#b3261e"/>
+<text x="95" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2º negação ~</text>
+<text x="202" y="94" font-size="12" fill="#17202a" text-anchor="start">vale para o que vem logo à frente: uma letra ou um parêntese</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="114" width="190" height="33" rx="8" fill="#0b4f8f"/>
+<text x="95" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3º conjunção ∧</text>
+<text x="202" y="134" font-size="12" fill="#17202a" text-anchor="start">resolve o &quot;e&quot; antes do &quot;ou&quot;</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="155" width="190" height="33" rx="8" fill="#2e7d32"/>
+<text x="95" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4º disjunções ∨ ⊻</text>
+<text x="202" y="176" font-size="12" fill="#17202a" text-anchor="start">&quot;ou&quot; e &quot;ou... ou&quot;</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="196" width="190" height="33" rx="8" fill="#b5562b"/>
+<text x="95" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5º condicional →</text>
+<text x="202" y="216" font-size="12" fill="#17202a" text-anchor="start">&quot;se... então&quot;</text>
+<rect x="0" y="237" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="237" width="190" height="33" rx="8" fill="#6a3d9a"/>
+<text x="95" y="258" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6º bicondicional ↔</text>
+<text x="202" y="258" font-size="12" fill="#17202a" text-anchor="start">&quot;se e somente se&quot;, por último</text>
+</svg>
 
 <div class="exemplo">
 <p><strong>Leia corretamente</strong> ~p ∨ q → r.</p>
@@ -111,6 +160,26 @@
 <tr><td>Contingência</td><td>V e F misturados</td><td>p → q</td></tr>
 </tbody>
 </table>
+
+<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Classificação pela última coluna da tabela-verdade. Tautologia: só V, exemplo p ou não p. Contradição: só F, exemplo p e não p. Contingência: V e F misturados, exemplo p então q.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Olhe só a última coluna</text>
+<rect x="0" y="32" width="200" height="88" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#2e7d32"/>
+<text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Tautologia</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">última coluna: só V</text>
+<text x="100" y="106" font-size="12" fill="#17202a" text-anchor="middle">p ∨ ~p</text>
+<rect x="210" y="32" width="200" height="88" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#b3261e"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Contradição</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">última coluna: só F</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">p ∧ ~p</text>
+<rect x="420" y="32" width="200" height="88" rx="8" fill="#fdf6dc" stroke="#8a6d00" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#8a6d00"/>
+<text x="520" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Contingência</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">V e F misturados</text>
+<text x="520" y="106" font-size="12" fill="#17202a" text-anchor="middle">p → q</text>
+</svg>
 
 <div class="exemplo">
 <p><strong>Mostre que (p ∧ q) → p é tautologia.</strong></p>
