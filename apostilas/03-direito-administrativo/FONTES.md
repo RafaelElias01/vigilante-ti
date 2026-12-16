@@ -1163,3 +1163,31 @@ O site de legislação da Assembleia Legislativa (al.rs.gov.br/legis) não abre 
 - Publicação do gabinete do deputado autor do projeto, http://www.raulcarrion.com.br/publicacoes/Estatuto_ig_racial.pdf, lida 16/12/2026: art. 1º, §§ 1º a 5º (definições; "considerar-se-á negro aquele que se declare, expressamente, como negro, pardo, mestiço de ascendência africana, ou através de palavra ou expressão equivalente que o caracterize negro"; intolerância religiosa e meios de comunicação); art. 2º (medidas reparatórias "advindas do período da escravidão"; "representação equilibrada"); art. 5º, parágrafo único (quilombolas); art. 8º ("doença falciforme, as hemoglobinopatias", "a hipertensão, o diabetes e os miomas"); art. 9º ("proporcionalmente a sua parcela na composição da população do Estado"); art. 14 (capoeira); art. 17 e parágrafo único; art. 18 (quesito raça por autoclassificação); art. 19 (títulos; art. 68 do ADCT); art. 20 (publicidade, censo); art. 21; art. 24 ("Esta Lei entra em vigor 120 (cento e vinte) dias após sua publicação."); títulos dos seis capítulos.
 - Conferência cruzada: Comissão Pró-Índio de São Paulo, https://cpisp.org.br/lei-n-13-694-de-19-de-janeiro-de-2011/, lida 16/12/2026: mesma estrutura em seis capítulos, 24 artigos, nenhum órgão, conselho ou pena criada, e nenhuma alteração posterior mencionada.
 - Não confirmado no site da Assembleia: se houve alteração posterior da Lei 13.694.
+
+## Conferência em texto oficial — 16/12/2026
+
+O site de legislação da Assembleia (al.rs.gov.br, todos os endereços) continuou sem abrir daqui. A conferência usou outras fontes do Estado.
+
+### Constituição do RS
+- Texto consolidado pela própria Assembleia (Departamento de Assessoramento Legislativo), "atualizado até a EC 85/2023", em cópia hospedada pelo Migalhas (https://www.migalhas.com.br/arquivos/2025/10/CC7CB27D77DB23_CE_consolidada.pdf), lido 16/12/2026: arts. 20, §§ 1º e 2º; 22, I e II; 23, caput e § 1º; 30; 32, § 1º; 33, caput e § 7º; 35, parágrafo único; 95, §§ 3º e 4º; 114; 115, III; 116, § 1º; 117, caput e parágrafo único; 118; 119. Tudo confere com os capítulos e com as questões. Ressalva: a cópia não está em site oficial, e emendas posteriores à EC 85/2023 não foram conferidas uma a uma.
+
+### LC 11.742/2002 (Lei Orgânica da Advocacia de Estado)
+- Compilação oficial da PGE-RS, atualizada até a LC 16.181/2024 (https://admin.pge.rs.gov.br/upload/arquivos/202502/11171946-lec-n-11-742.pdf), lida 16/12/2026: art. 34 ("quatro classes": inicial, intermediária, final e superior). Confere (D166).
+
+### LC 10.098/1994 (Estatuto dos Servidores)
+- Compilação da Assembleia "atualizada até a LC 14.821, de 30/12/2015", publicada pela Polícia Civil (https://www.pc.rs.gov.br/upload/arquivos/201912/16101058-lec10-098-1994.pdf), lida 16/12/2026.
+- **Mudou (corrigido):** art. 187 tem hoje sete incisos: repreensão, suspensão, demissão, cassação de disponibilidade, cassação de aposentadoria, multa (VI, LC 11.928/2003) e destituição de cargo em comissão ou de função gratificada ou equivalente (VII, LC 14.821/2015); § 3º: a destituição por oportunidade e conveniência independe de apuração de falta.
+- **Mudou (corrigido):** art. 197, redação da LC 14.821/2015: I, 12 meses (repreensão); II, 24 meses (suspensão, multa e demissão por abandono de cargo e por ausências sucessivas); III, 5 anos (demissão, cassação de aposentadoria, cassação de disponibilidade e destituição); § 1º conhecimento do fato pelo superior; § 2º abandono e inassiduidade; § 3º lei penal; § 4º, I, interrupção pela instauração do processo e pela emissão do relatório do art. 245; § 4º, II, suspensão por questão prejudicial em outro processo, inclusive judicial, e da instauração da sindicância até a decisão final; § 5º prescrição da execução igual à punitiva. A redação de 2003 (6, 12, 18 e 24 meses), citada no complemento acima, está revogada.
+- **Confere:** arts. 189, § 2º; 190; 198; 200; 201; 204; 212 (sem notas de alteração).
+- LC 15.450/2020 (estado.rs.gov.br, lida 16/12/2026) não mexe nos arts. 172, 187, 197, 198, 201, 204 ou 212. A LC 16.181/2024 altera só a LC 11.742 (art. 47, § 1º), não o estatuto (cópia não oficial, normasbrasil).
+
+### Lei 15.612/2021
+- Diário Oficial do Estado, 07/05/2021 (diariooficial.rs.gov.br, matéria 540705), lido 16/12/2026: art. 68, caput e §§ 1º a 3º (decadência em 5 anos, "salvo comprovada má-fé"; "insuscetível de suspensão ou de interrupção"; efeitos patrimoniais contínuos; interrupção a partir da cientificação). Confere (D197), no texto original.
+
+### Lei 13.694/2011
+- Diário Oficial do Estado, 20/01/2011, nº 015, pp. 1 e 2, lido 16/12/2026: art. 1º, caput e § 5º; art. 24 ("entra em vigor 120 (cento e vinte) dias após sua publicação"). Confere (D218), no texto original.
+
+### Ficou sem conferência em fonte oficial
+- Constituição do RS: emendas depois da EC 85/2023 (lida em cópia não oficial do texto da Assembleia).
+- LC 10.098: arts. 244 a 246 na redação atual (a cópia da Polícia Civil foi lida só até o art. 221); leis posteriores a 2015 além da LC 15.450/2020 e da LC 16.181/2024 não foram procuradas uma a uma.
+- Leis 15.612/2021 e 13.694/2011: alterações posteriores à publicação original.
