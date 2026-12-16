@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M9SAPrhvTUTxCukZGtd3mFxxcdGytztlmcfdkitT8YU='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1BFN5+BGcz6bhYMPkmPc9STALbv1C5IDk4dEElxCOyM='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apostilas: entrar e baixar</title>
@@ -127,7 +127,13 @@ for (const a of LISTA) {
 }
 const pedida = location.hash.slice(1);
 if (LISTA.some((a) => String(a.numero) === pedida)) escolha.value = pedida;
-campo.value = sessionStorage.getItem('vigilante-senha') || '';
+// Com o armazenamento bloqueado no navegador, o acesso dá erro: segue sem lembrar a senha.
+const memoria = {
+  ler() { try { return sessionStorage.getItem('vigilante-senha') || ''; } catch { return ''; } },
+  gravar(senha) { try { sessionStorage.setItem('vigilante-senha', senha); } catch {} },
+  apagar() { try { sessionStorage.removeItem('vigilante-senha'); } catch {} },
+};
+campo.value = memoria.ler();
 function avisar(texto, erro = false) {
   aviso.textContent = texto;
   aviso.className = erro ? 'erro' : '';
@@ -139,10 +145,10 @@ async function baixar() {
   try {
     privada = await abrirPrivada(COFRE, campo.value);
   } catch {
-    sessionStorage.removeItem('vigilante-senha');
+    memoria.apagar();
     return avisar('Senha errada. Confira e tente de novo.', true);
   }
-  sessionStorage.setItem('vigilante-senha', campo.value);
+  memoria.gravar(campo.value);
   avisar('Baixando...');
   const resposta = await fetch(a.cifrado);
   if (!resposta.ok) return avisar('Não deu para baixar agora. Tente de novo em alguns minutos.', true);
