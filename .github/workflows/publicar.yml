@@ -13,6 +13,7 @@ on:
 permissions:
   contents: read
   pages: write
+  issues: write
   id-token: write
 
 concurrency:
@@ -44,3 +45,12 @@ jobs:
           path: saida/site
       - id: pages
         uses: actions/deploy-pages@v4
+      # Vaga nova: abre uma issue e o GitHub avisa por e-mail quem acompanha o repositório.
+      # Se falhar, a rodada falha, o estado não é guardado e o aviso sai na próxima.
+      - name: avisa vaga nova
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f saida/aviso.md ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat saida/aviso-titulo.txt)" --body-file saida/aviso.md
+          fi

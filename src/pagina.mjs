@@ -26,7 +26,7 @@ export const DO_EDITAL = [['numero', 'Edital'], ['banca', 'Banca'], ['inscricao'
 const linhas = (campos, dados) =>
   campos.map(([chave, rotulo]) => `<dt>${rotulo}</dt><dd>${dados[chave] ? escapar(dados[chave]) : '<span class="vazio">Não confirmado. Ver edital.</span>'}</dd>`).join('');
 
-const SELOS = {
+export const SELOS = {
   tecnologo: ['ok', 'Aceita tecnólogo', 'Cita tecnólogo'],
   conferir: ['ver', 'Edital não cita tecnólogo: confirmar', 'Conferir diploma no edital'],
 };
