@@ -51,7 +51,13 @@ for (const a of LISTA) {
 }
 const pedida = location.hash.slice(1);
 if (LISTA.some((a) => String(a.numero) === pedida)) escolha.value = pedida;
-campo.value = sessionStorage.getItem('vigilante-senha') || '';
+// Com o armazenamento bloqueado no navegador, o acesso dá erro: segue sem lembrar a senha.
+const memoria = {
+  ler() { try { return sessionStorage.getItem('vigilante-senha') || ''; } catch { return ''; } },
+  gravar(senha) { try { sessionStorage.setItem('vigilante-senha', senha); } catch {} },
+  apagar() { try { sessionStorage.removeItem('vigilante-senha'); } catch {} },
+};
+campo.value = memoria.ler();
 function avisar(texto, erro = false) {
   aviso.textContent = texto;
   aviso.className = erro ? 'erro' : '';
@@ -63,10 +69,10 @@ async function baixar() {
   try {
     privada = await abrirPrivada(COFRE, campo.value);
   } catch {
-    sessionStorage.removeItem('vigilante-senha');
+    memoria.apagar();
     return avisar('Senha errada. Confira e tente de novo.', true);
   }
-  sessionStorage.setItem('vigilante-senha', campo.value);
+  memoria.gravar(campo.value);
   avisar('Baixando...');
   const resposta = await fetch(a.cifrado);
   if (!resposta.ok) return avisar('Não deu para baixar agora. Tente de novo em alguns minutos.', true);

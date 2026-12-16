@@ -216,3 +216,17 @@ test('lista com período usa a data final, e a data do edital vale mais que a da
   const c = await roda(prorrogado, { prazos: { [`${N}g`]: '14/12/2026' } });
   assert.equal(c.abertosTI[0]?.inscricaoAte, '30/12/2026');
 });
+
+test('o PCI muda os cargos: relê a notícia já lida', async () => {
+  const antes = await roda({ [LISTA]: item('a', 'Motorista') });
+  assert.equal(antes.estado.concursos[`${N}a`].situacao, 'sem-ti');
+  const depois = await roda(
+    { [LISTA]: item('a', 'Analista de Sistemas'), [`${N}a`]: noticia('<ul><li>Analista de Sistemas</li></ul>') },
+    { estado: antes.estado },
+  );
+  assert.equal(depois.novosTI.length, 1);
+});
+
+test('UF sumida da lista para a rodada com erro', async () => {
+  await assert.rejects(roda({ [LISTA]: item('a', 'Motorista', '10/01/2027', '') }), /UF não reconhecida/);
+});
