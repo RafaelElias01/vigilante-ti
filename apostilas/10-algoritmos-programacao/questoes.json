@@ -1686,7 +1686,7 @@
     "alternativas": [
       "let e const têm escopo de bloco, enquanto var tem escopo de função ou global",
       "as três declarações são equivalentes desde o ES6",
-      "const impede qualquer alteração interna de um objeto atribuído a ela",
+      "const impede qualquer alteração interna de um objeto atribuído a ela, inclusive push em arrays",
       "let e const sofrem hoisting com valor inicial undefined, como var",
       "var tem escopo de bloco, enquanto let tem escopo de função"
     ],
@@ -1715,7 +1715,7 @@
       "o fechamento automático de conexões assíncronas pelo event loop",
       "a combinação de uma função com referências ao estado ao seu redor, o ambiente léxico",
       "uma função que só pode ser chamada uma vez",
-      "um bloco try/catch que encerra a execução de uma função com erro",
+      "um bloco try/catch que encerra a execução de uma função quando ocorre um erro não tratado",
       "uma classe que não pode ser estendida"
     ],
     "correta": 1,
@@ -1742,7 +1742,7 @@
     "alternativas": [
       "await bloqueia todo o programa até a Promise resolver",
       "catch só pode ser usado com async/await",
-      "Uma função async devolve sempre o valor bruto, nunca uma Promise",
+      "Uma função async devolve sempre o valor bruto, nunca uma Promise, por isso não aceita then",
       "Uma Promise rejeitada volta automaticamente ao estado pendente",
       "O método then devolve uma nova Promise, o que permite encadear chamadas"
     ],
@@ -1772,7 +1772,7 @@
       "o Observable é síncrono e o Iterable é assíncrono",
       "o Observable é o dual assíncrono baseado em push do Iterable, que é síncrono e baseado em pull",
       "o Observable não permite sinalizar erro nem fim da sequência",
-      "o Iterable avisa o fim com onCompleted e o Observable com hasNext falso"
+      "o Iterable avisa o fim da sequência com onCompleted, e o Observable avisa com hasNext falso, sempre de forma síncrona"
     ],
     "correta": 2,
     "comentario": "Pelo ReactiveX, \"An Observable is the asynchronous/push dual to the synchronous/pull Iterable\". No Observable, a fonte chama onNext, onError e onCompleted. No Iterable, o consumidor chama next, recebe exceção e verifica hasNext."
@@ -1812,7 +1812,7 @@
     "alternativas": [
       "pode aparecer quantas vezes for preciso, uma por seção",
       "é obsoleto desde o HTML5",
-      "deve envolver o cabeçalho e o rodapé de todas as páginas",
+      "deve envolver o cabeçalho, a navegação e o rodapé, repetidos em todas as páginas do site",
       "substitui o elemento body",
       "é para o conteúdo exclusivo daquela página e deve ser usado uma única vez por página"
     ],
@@ -1880,7 +1880,7 @@
     "capitulo": "14-html5-css3-e-bootstrap",
     "enunciado": "Sobre flexbox no CSS, assinale a alternativa correta.",
     "alternativas": [
-      "align-items controla o eixo principal e justify-content o eixo cruzado",
+      "É um método de layout em duas dimensões, e align-items controla o eixo principal enquanto justify-content controla o cruzado",
       "É um método de layout de duas dimensões que substitui as tabelas",
       "É um método de layout de uma dimensão, e justify-content posiciona os itens no eixo principal",
       "Só funciona com display: grid",
@@ -1909,7 +1909,7 @@
     "enunciado": "O Bootstrap descreve o seu grid como mobile-first. Na prática, isso significa que:",
     "alternativas": [
       "as classes valem da faixa indicada para cima, e o layout parte das telas pequenas",
-      "as classes valem da faixa indicada para baixo",
+      "as classes valem da faixa indicada para baixo, e o layout parte dos monitores grandes",
       "o site só funciona em celulares",
       "o grid ignora media queries",
       "é preciso escrever um CSS separado para cada aparelho"
@@ -1923,10 +1923,10 @@
     "enunciado": "Para vencer um estilo definido no atributo style de um elemento, a documentação da MDN indica que:",
     "alternativas": [
       "basta um seletor de classe",
-      "não há nenhuma forma de vencer o estilo inline",
+      "não há nenhuma forma de vencer o estilo inline, nem mesmo com !important ou com seletores mais específicos",
       "só uma declaração com !important consegue, o que é má prática quando usado para vencer especificidade",
       "basta repetir o seletor de tipo duas vezes",
-      "um seletor de ID sempre vence o estilo inline"
+      "um seletor de ID sempre vence o estilo inline, porque a especificidade do ID é a maior de todas no CSS"
     ],
     "correta": 2,
     "comentario": "A MDN diz que estilos inline têm peso 1-0-0-0 e \"the only way to override inline styles is by using !important\"; usar !important para isso \"is considered a bad practice\"."
@@ -1964,7 +1964,7 @@
     "capitulo": "15-xml-xml-schema-e-json",
     "enunciado": "Sobre documentos XML bem formados e válidos, é correto afirmar:",
     "alternativas": [
-      "todo documento bem formado é válido",
+      "todo documento bem formado é válido, porque a validade depende só das regras de sintaxe do XML",
       "validade dispensa as regras de sintaxe",
       "um documento é válido apenas se não tiver atributos",
       "todo documento válido é bem formado, mas um documento bem formado pode não ser válido",
@@ -2021,7 +2021,7 @@
     "enunciado": "Segundo a RFC 8259, os tipos de dados do JSON são:",
     "alternativas": [
       "apenas string e objeto",
-      "string, number, boolean, undefined e function",
+      "string, number, boolean, undefined e function como primitivos; date e regex como estruturados",
       "texto, número, data e binário",
       "string, integer, float, date e array",
       "string, number, boolean e null como primitivos; objeto e array como estruturados"
@@ -2048,7 +2048,7 @@
     "capitulo": "15-xml-xml-schema-e-json",
     "enunciado": "Na leitura de XML, a diferença entre DOM e SAX é que:",
     "alternativas": [
-      "o SAX monta a árvore inteira e o DOM lê por eventos",
+      "o SAX monta a árvore inteira na memória, e o DOM lê o texto em sequência disparando eventos",
       "o DOM monta a árvore inteira na memória, e o SAX lê em sequência disparando eventos",
       "os dois só funcionam com JSON",
       "o DOM é usado apenas para validar com DTD",
@@ -2065,7 +2065,7 @@
       "um objeto JSON com os campos data e errors",
       "um Envelope obrigatório, com Header opcional e Body obrigatório",
       "um Header obrigatório e um Body opcional",
-      "um Envelope com Header e Body, ambos obrigatórios",
+      "um Envelope obrigatório, com Header obrigatório e Body opcional quando não há resposta",
       "um Envelope opcional e um Body opcional"
     ],
     "correta": 1,
@@ -2119,10 +2119,10 @@
     "enunciado": "Sobre o REST, assinale a alternativa correta.",
     "alternativas": [
       "Só aceita JSON como representação",
-      "Usa sempre um único endpoint para todas as operações",
+      "Usa sempre um único endpoint para todas as operações, e o tipo de ação vai num campo do corpo da mensagem, nunca no método HTTP",
       "É um estilo arquitetural em que cada requisição deve trazer tudo o que o servidor precisa, sem estado guardado entre chamadas",
       "Exige um registro UDDI para descobrir os recursos",
-      "É um protocolo que exige mensagens em XML com Envelope e Body"
+      "É um protocolo padronizado pelo W3C que exige mensagens em XML com Envelope, Header e Body em todas as chamadas"
     ],
     "correta": 2,
     "comentario": "REST é um estilo arquitetural (tese de Roy Fielding, 2000) com a restrição stateless. Aceita qualquer representação, embora JSON seja a mais comum. Envelope e Body são do SOAP, e um endpoint único é típico do GraphQL."
@@ -2177,7 +2177,7 @@
       "o cliente pedir exatamente os campos de que precisa, evitando receber dados a mais",
       "não permitir alterações de dados",
       "dispensar qualquer tipo de schema",
-      "exigir uma URL diferente para cada campo",
+      "exigir uma URL diferente para cada campo consultado, o que deixa as telas mais simples de montar",
       "trabalhar apenas com XML"
     ],
     "correta": 0,
@@ -2248,7 +2248,7 @@
       "O PHP lança erro fatal",
       "O valor não estará disponível em $_COOKIE nessa execução, só na próxima requisição",
       "O navegador executa o cookie como JavaScript",
-      "O valor estará disponível imediatamente"
+      "O valor estará disponível imediatamente em $_COOKIE, porque setcookie grava direto na superglobal"
     ],
     "correta": 2,
     "comentario": "O cookie vai para o navegador no cabeçalho Set-Cookie e só volta ao servidor na próxima requisição. Por isso $_COOKIE só o terá na próxima carga da página."
@@ -2275,7 +2275,7 @@
       "session_destroy cria uma nova sessão para o usuário",
       "session_start pode ser chamada depois de qualquer saída HTML sem problemas",
       "Os dados da sessão ficam no servidor, e o navegador guarda apenas o identificador, por padrão no cookie PHPSESSID",
-      "Os dados da sessão ficam no navegador, criptografados em $_COOKIE",
+      "Os dados da sessão ficam no navegador, criptografados em $_COOKIE, e o servidor guarda só uma cópia do identificador",
       "A sessão só funciona com banco de dados"
     ],
     "correta": 2,
@@ -2318,7 +2318,7 @@
       "um ambiente de execução JavaScript assíncrono e orientado a eventos, pensado para aplicações de rede escaláveis",
       "um banco de dados NoSQL",
       "um servidor de aplicação Java",
-      "uma linguagem de programação diferente do JavaScript"
+      "uma linguagem de programação própria, derivada do JavaScript, compilada para bytecode e executada numa máquina virtual Java"
     ],
     "correta": 1,
     "comentario": "O site define o Node.js como \"an asynchronous event-driven JavaScript runtime\", \"designed to build scalable network applications\". Ele executa JavaScript (motor V8) fora do navegador."
@@ -2328,7 +2328,7 @@
     "capitulo": "18-nodejs-vuejs-e-emberjs",
     "enunciado": "O modelo de execução do Node.js caracteriza-se por:",
     "alternativas": [
-      "uma thread nova para cada conexão, com travas para proteger a memória",
+      "uma thread nova para cada conexão, com travas (locks) para proteger a memória compartilhada entre as requisições",
       "processamento exclusivo em lote, sem conexões simultâneas",
       "execução síncrona obrigatória de todas as operações de rede",
       "uma única thread com event loop, em que as operações de entrada e saída não bloqueiam o processo",
@@ -2374,7 +2374,7 @@
       "pode ser adotado aos poucos, desde um trecho de página até uma aplicação completa",
       "é executado apenas no servidor",
       "dispensa HTML e CSS",
-      "exige reescrever todo o sistema de uma vez"
+      "exige reescrever todo o sistema de uma vez, porque não convive com outras bibliotecas na mesma página"
     ],
     "correta": 1,
     "comentario": "O Vue pode ser usado só num pedaço da página ou crescer até uma aplicação inteira, por isso \"progressivo\". Ele roda no navegador e é construído sobre HTML, CSS e JavaScript."
@@ -2440,7 +2440,7 @@
     "capitulo": "19-spring-e-maven",
     "enunciado": "Segundo a documentação do Maven, o POM é:",
     "alternativas": [
-      "um arquivo JSON com as dependências do npm",
+      "um arquivo JSON, gerado pelo npm na raiz do projeto, que lista as dependências, as versões e os scripts de um projeto JavaScript",
       "um servidor de aplicação Java",
       "um plugin que executa testes",
       "um repositório remoto de bibliotecas",
@@ -2483,7 +2483,7 @@
     "enunciado": "Ao executar mvn package num projeto Maven, ocorre:",
     "alternativas": [
       "apenas a geração da documentação do site",
-      "apenas a compilação, sem rodar testes",
+      "apenas a compilação do código-fonte em src/main/java, sem rodar os testes nem gerar o pacote em target",
       "a cópia do JAR para o repositório remoto",
       "a execução das fases que vêm antes, como compile e test, e a geração do pacote, como o JAR, em target",
       "a limpeza da pasta target, sem gerar nada"
@@ -2554,7 +2554,7 @@
     "alternativas": [
       "não permite criar APIs REST",
       "permite criar aplicações independentes com servidor embutido, executadas com java -jar, sem exigir configuração em XML",
-      "obriga gerar um arquivo WAR para implantar num servidor externo",
+      "obriga gerar um arquivo WAR e implantá-lo num servidor de aplicação externo, configurado à parte por meio de arquivos XML",
       "é um gerenciador de pacotes substituto do Maven",
       "só funciona com configuração XML"
     ],
