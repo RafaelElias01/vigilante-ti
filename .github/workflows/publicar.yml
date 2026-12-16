@@ -52,5 +52,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f saida/aviso.md ]; then
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat saida/aviso-titulo.txt)" --body-file saida/aviso.md
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat saida/aviso-titulo.txt)" --body-file saida/aviso.md --assignee "$GITHUB_REPOSITORY_OWNER"
           fi
