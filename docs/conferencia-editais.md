@@ -134,9 +134,24 @@ Assistente de Tecnologia da Informação ficou de fora (nível médio/técnico).
 
 Divergência: nenhuma. (O vigia mostrava 14/12/2026, data de abertura, como prazo; corrigido em `src/fontes/pci.mjs`.)
 
+## 8. Jacinto Machado-SC (banca Legalle) - conferido em 2026-12-16
+
+- Página oficial: https://portal.editais.legalleconcursos.com.br/edital/ver/2584
+- Edital: https://editais.legalleconcursos.com.br/arquivo.php?file=edital/1/2584/74baa80277e141a491e6ef0559e1ac17.pdf (Processo Seletivo 03/2026, 63 páginas; sem retificação na página nesta data)
+
+| Valor | Onde | Trecho literal |
+|---|---|---|
+| Requisito | item 4.1, Tabela 1, p. 3 | "Portador de Diploma de Nível Superior de Graduação na área de Tecnologia da Informação." |
+| Vagas, carga, vencimento | idem | "Agente de TI 1 + CR - 40h R$ 4.346,11" |
+| Taxa | item 6 | "Para os cargos de nível superior - R$ 100,00" (lista inclui Agente de TI) |
+| Inscrição e pagamento | Anexo I, p. 20 | 14/12/2026 a 27/12/2026 (até as 18h); pagamento até 28/12/2026 |
+| Prova | Anexo I, p. 20 | "Aplicação da Prova Teórico-Objetiva 09/01/2027" |
+
+Observações: a tabela foi lida pelo texto do PDF (o trecho de vagas, carga e vencimento é o do modo `-raw` do `pdftotext`; no `-layout` as linhas saem desalinhadas; `-table` confirma o `-raw`); a imagem da página não foi conferida (sem renderizador neste PC). A regra automática tinha escondido o cargo por começar com "Agente".
+
 ## Resumo
 
-- Os 7 concursos foram conferidos no edital oficial.
+- Os 8 concursos foram conferidos no edital oficial.
 - Aceita tecnólogo (o requisito cita curso de tecnologia): IFFar.
 - Não aceita: Palmital ("Bacharel em Tecnologia da Informação").
-- Conferir (o requisito não cita tecnólogo): IMA-SC, Pedras Grandes (apesar do nome "Tecnólogo em Informática"), Paranaguá, Lages (2 cargos), SCGÁS.
+- Conferir (o requisito não cita tecnólogo): IMA-SC, Pedras Grandes (apesar do nome "Tecnólogo em Informática"), Paranaguá, Lages (2 cargos), SCGÁS, Jacinto Machado.
