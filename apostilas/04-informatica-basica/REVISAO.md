@@ -294,3 +294,8 @@ Observação: as correções foram feitas só em `rev-R2/gabarito-e-comentarios.
 - Os capítulos têm de 141 a 184 linhas, acima da faixa de "~90 a 140" do GUIA (o validador não cobra).
 - As figuras foram renderizadas com LibreOffice e fonte DejaVu Sans, não no navegador com o `estilo.css`.
 
+
+### Capítulos 13 a 15 (edital PGE-RS 2021, itens 8.1 a 8.3) — 15/12/2026
+
+- Escritos para cobrir CISC × RISC, ciclo de instrução e E/S (8.1), instalação, upgrade, manutenção e diagnóstico de desktop, notebook, tablet, smartphone e servidor (8.2) e impressoras, FireWire, Bluetooth e placa de som (8.3). 27 questões novas (I121 a I147).
+- PENDENTE: ainda sem revisão cega independente. Fazer antes de publicar, com atenção aos itens marcados como Doutrina no FONTES.md (piconet com sete ativos, etapas da laser, cores P2).

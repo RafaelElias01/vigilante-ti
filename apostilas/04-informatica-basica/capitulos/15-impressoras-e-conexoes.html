@@ -1,0 +1,189 @@
+<h2>Impressoras, FireWire, Bluetooth e placa de som</h2>
+
+<p>Este capítulo completa o item de montagem e diagnóstico do edital: tipos de impressora, as conexões FireWire e Bluetooth e a placa de som. Questões costumam comparar tecnologias ("qual imprime cópias carbonadas?") e pedir a causa de um defeito.</p>
+
+<h3>Impressoras: impacto ou não impacto</h3>
+<p>"Existem impressoras de impacto e impressoras sem impacto, estas deixam marcas sem tocar no papel." A matricial é de impacto; jato de tinta, laser e térmica são sem impacto.</p>
+<svg viewBox="0 0 620 168" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três tipos de impressora. Matricial: impacto, agulhas batem numa fita com tinta; imprime formulário contínuo e várias vias; barulhenta e barata por página. Jato de tinta: sem impacto, gotas de tinta saem da cabeça de impressão, por calor ou por cristal piezoelétrico; boa para fotos coloridas, cartucho caro. Laser: sem impacto, tambor fotossensível, toner em pó e fusor que derrete o toner no papel; rápida e econômica em grande volume.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Como cada impressora põe a tinta no papel</text>
+<rect x="0" y="32" width="200" height="132" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#b5562b"/>
+<text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Matricial</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">impacto: agulhas</text>
+<text x="100" y="106" font-size="12" fill="#17202a" text-anchor="middle">batem na fita</text>
+<text x="100" y="128" font-size="12" fill="#17202a" text-anchor="middle">várias vias (carbono)</text>
+<text x="100" y="150" font-size="12" fill="#17202a" text-anchor="middle">barulhenta</text>
+<rect x="210" y="32" width="200" height="132" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#0b4f8f"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Jato de tinta</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">gotas pela cabeça</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">térmica ou</text>
+<text x="310" y="128" font-size="12" fill="#17202a" text-anchor="middle">piezoelétrica</text>
+<text x="310" y="150" font-size="12" fill="#17202a" text-anchor="middle">boa para fotos</text>
+<rect x="420" y="32" width="200" height="132" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#6a3d9a"/>
+<text x="520" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Laser</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">tambor + laser</text>
+<text x="520" y="106" font-size="12" fill="#17202a" text-anchor="middle">toner em pó</text>
+<text x="520" y="128" font-size="12" fill="#17202a" text-anchor="middle">fusor (calor)</text>
+<text x="520" y="150" font-size="12" fill="#17202a" text-anchor="middle">rápida, volume</text>
+</svg>
+
+<h4>Matricial</h4>
+<ul>
+<li>Imprime "usando uma matriz retangular de agulhas finas" que batem numa fita com tinta contra o papel. Cabeças comuns têm 9 ou 24 agulhas.</li>
+<li>Por ser de impacto, imprime <strong>formulários de várias vias</strong> (original e cópias carbonadas) e usa <strong>papel contínuo</strong>. Por isso ainda aparece em notas fiscais, bancos e logística.</li>
+<li>Defeitos típicos: impressão fraca (fita gasta), linha faltando em todos os caracteres (agulha quebrada), papel enroscando no trator.</li>
+</ul>
+
+<h4>Jato de tinta</h4>
+<ul>
+<li>A cabeça lança gotas minúsculas de tinta. Na tecnologia <strong>térmica</strong> (bolha), um resistor aquece a tinta e a bolha empurra a gota; na <strong>piezoelétrica</strong>, um cristal se deforma com a eletricidade e expulsa a gota.</li>
+<li>Barata para comprar, ótima para fotos coloridas; o custo por página sobe com o cartucho. Há modelos com tanque de tinta, que baixam esse custo.</li>
+<li>Defeitos típicos: falhas ou listras (bico entupido, resolvido com a limpeza de cabeça pelo utilitário), cor errada (cartucho vazio).</li>
+</ul>
+
+<h4>Laser</h4>
+<svg viewBox="0 0 620 148" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Etapas da impressora laser. Carga: o tambor fotossensível recebe carga elétrica. Exposição: o laser descarrega os pontos que formam a imagem. Revelação: o toner em pó gruda nesses pontos. Transferência: o papel, com carga mais forte, puxa o toner do tambor. Fusão: o fusor aquece e pressiona o toner, que derrete no papel. Limpeza: o tambor é descarregado e limpo para a próxima página.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Laser: do tambor ao papel, em seis etapas</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="85" height="112" rx="8" fill="#0b4f8f"/>
+<text x="42" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Carga</text>
+<text x="42" y="76" font-size="12" fill="#ffffff" text-anchor="middle">tambor</text>
+<text x="42" y="92" font-size="12" fill="#ffffff" text-anchor="middle">fotossensível</text>
+<text x="42" y="108" font-size="12" fill="#ffffff" text-anchor="middle">carregado</text>
+<line x1="87" y1="88" x2="103" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="107" y="32" width="85" height="112" rx="8" fill="#2e7d32"/>
+<text x="150" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Laser</text>
+<text x="150" y="76" font-size="12" fill="#ffffff" text-anchor="middle">desenha a</text>
+<text x="150" y="92" font-size="12" fill="#ffffff" text-anchor="middle">imagem</text>
+<text x="150" y="108" font-size="12" fill="#ffffff" text-anchor="middle">descarregando</text>
+<text x="150" y="124" font-size="12" fill="#ffffff" text-anchor="middle">pontos</text>
+<line x1="194" y1="88" x2="210" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="214" y="32" width="85" height="112" rx="8" fill="#b5562b"/>
+<text x="256" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Toner</text>
+<text x="256" y="76" font-size="12" fill="#ffffff" text-anchor="middle">pó gruda</text>
+<text x="256" y="92" font-size="12" fill="#ffffff" text-anchor="middle">na imagem</text>
+<line x1="301" y1="88" x2="317" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="85" height="112" rx="8" fill="#6a3d9a"/>
+<text x="364" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Transferência</text>
+<text x="364" y="76" font-size="12" fill="#ffffff" text-anchor="middle">papel puxa</text>
+<text x="364" y="92" font-size="12" fill="#ffffff" text-anchor="middle">o toner</text>
+<line x1="408" y1="88" x2="424" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="428" y="32" width="85" height="112" rx="8" fill="#b3261e"/>
+<text x="470" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Fusor</text>
+<text x="470" y="76" font-size="12" fill="#ffffff" text-anchor="middle">calor e</text>
+<text x="470" y="92" font-size="12" fill="#ffffff" text-anchor="middle">pressão</text>
+<text x="470" y="108" font-size="12" fill="#ffffff" text-anchor="middle">fixam o</text>
+<text x="470" y="124" font-size="12" fill="#ffffff" text-anchor="middle">toner</text>
+<line x1="515" y1="88" x2="531" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="535" y="32" width="85" height="112" rx="8" fill="#455a64"/>
+<text x="578" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Limpeza</text>
+<text x="578" y="76" font-size="12" fill="#ffffff" text-anchor="middle">tambor</text>
+<text x="578" y="92" font-size="12" fill="#ffffff" text-anchor="middle">pronto</text>
+<text x="578" y="108" font-size="12" fill="#ffffff" text-anchor="middle">para a</text>
+<text x="578" y="124" font-size="12" fill="#ffffff" text-anchor="middle">próxima</text>
+</svg>
+<ul>
+<li>O tambor é "revestido por um material que permite a aplicação de uma carga eletrostática"; o fusor é "um mecanismo formado por dois cilindros" que aplica calor e pressão.</li>
+<li>Defeitos típicos: toner que sai ao passar o dedo (fusor com defeito); marca repetida em intervalos iguais ao longo da folha (risco no tambor); impressão clara (toner acabando).</li>
+<li>Rápida e econômica em grande volume; laser colorida usa quatro toners (ciano, magenta, amarelo e preto, o CMYK).</li>
+</ul>
+<p>A impressora <strong>térmica</strong> (de cupons e etiquetas) usa papel sensível ao calor e não tem tinta.</p>
+
+<h3>FireWire (IEEE 1394)</h3>
+<ul>
+<li>Barramento serial de alta velocidade criado pela Apple com a Texas Instruments e padronizado como <strong>IEEE 1394</strong>. A Sony o chamava de i.LINK.</li>
+<li>Velocidades de 100, 200 e 400 Mbps no padrão original (FireWire 400) e 800 Mbps no IEEE 1394b (FireWire 800).</li>
+<li>Até <strong>63 dispositivos</strong>, troca a quente e Plug and Play, ligação em cadeia de um aparelho a outro e comunicação direta entre dispositivos, sem precisar do computador no meio.</li>
+<li>Transferência <strong>isócrona</strong>: garante uma taxa constante, ideal para vídeo de câmeras. Por isso foi muito usado em câmeras de vídeo digital e áudio profissional, até ser substituído por USB e Thunderbolt.</li>
+</ul>
+
+<h3>Bluetooth</h3>
+<svg viewBox="0 0 620 192" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Bluetooth comparado. Faixa: 2,4 GHz, banda ISM sem licença. Técnica: salto de frequência, FHSS. Bluetooth clássico BR/EDR: 79 canais, áudio contínuo, fones e caixas de som, ligação ponto a ponto em piconet. Bluetooth Low Energy: 40 canais, consumo muito baixo, sensores e relógios, ponto a ponto, difusão e malha.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Bluetooth em quatro linhas</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="32" width="120" height="33" rx="8" fill="#0b4f8f"/>
+<text x="60" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Faixa</text>
+<text x="132" y="52" font-size="12" fill="#17202a" text-anchor="start">2,4 GHz, banda ISM sem licença</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="73" width="120" height="33" rx="8" fill="#2e7d32"/>
+<text x="60" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Técnica</text>
+<text x="132" y="94" font-size="12" fill="#17202a" text-anchor="start">salto de frequência (FHSS)</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="114" width="120" height="33" rx="8" fill="#b5562b"/>
+<text x="60" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Clássico</text>
+<text x="132" y="134" font-size="12" fill="#17202a" text-anchor="start">BR/EDR: 79 canais, áudio, piconet</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="155" width="120" height="33" rx="8" fill="#6a3d9a"/>
+<text x="60" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Low Energy</text>
+<text x="132" y="176" font-size="12" fill="#17202a" text-anchor="start">40 canais, consumo baixíssimo, malha</text>
+</svg>
+<ul>
+<li>Rede pessoal sem fio (PAN) de curto alcance. O clássico "streams data over 79 channels in the 2.4GHz" e "is mainly used to enable wireless audio streaming".</li>
+<li><strong>Piconet</strong>: um dispositivo central e até sete ativos ligados a ele no Bluetooth clássico. Várias piconets interligadas formam uma <strong>scatternet</strong>.</li>
+<li><strong>Pareamento</strong>: os aparelhos trocam uma chave na primeira conexão, às vezes com código de confirmação. Não confunda com Wi-Fi, que também usa 2,4 GHz, mas forma redes locais (WLAN).</li>
+<li>Problemas típicos: aparelho fora do alcance, não pareado, interferência na faixa de 2,4 GHz, driver desatualizado.</li>
+</ul>
+
+<h3>Placa de som</h3>
+<svg viewBox="0 0 620 222" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Placa de som. Converte o som analógico do microfone em digital, pelo conversor analógico-digital, ADC. Converte o digital em analógico para fones e caixas, pelo conversor digital-analógico, DAC. Qualidade depende da taxa de amostragem, como 44,1 kHz no CD, e da resolução em bits, como 16 bits. Conectores P2 por cor: verde para saída, rosa para microfone, azul para entrada de linha.</title>
+<rect x="130" y="4" width="360" height="52" rx="22" fill="#455a64"/>
+<text x="310" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Placa de som: a ponte entre o analógico e o</text>
+<text x="310" y="44" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">digital</text>
+<line x1="310" y1="56" x2="74" y2="90" stroke="#0b4f8f" stroke-width="3"/>
+<rect x="0" y="90" width="148" height="30" rx="8" fill="#0b4f8f"/>
+<text x="74" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ADC</text>
+<rect x="0" y="126" width="148" height="92" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="74" y="146" font-size="12" fill="#17202a" text-anchor="middle">microfone</text>
+<text x="74" y="168" font-size="12" fill="#17202a" text-anchor="middle">analógico → digital</text>
+<line x1="310" y1="56" x2="231" y2="90" stroke="#2e7d32" stroke-width="3"/>
+<rect x="158" y="90" width="148" height="30" rx="8" fill="#2e7d32"/>
+<text x="231" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">DAC</text>
+<rect x="158" y="126" width="148" height="92" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="231" y="146" font-size="12" fill="#17202a" text-anchor="middle">fones e caixas</text>
+<text x="231" y="168" font-size="12" fill="#17202a" text-anchor="middle">digital → analógico</text>
+<line x1="310" y1="56" x2="389" y2="90" stroke="#b5562b" stroke-width="3"/>
+<rect x="315" y="90" width="148" height="30" rx="8" fill="#b5562b"/>
+<text x="389" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Qualidade</text>
+<rect x="315" y="126" width="148" height="92" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="389" y="146" font-size="12" fill="#17202a" text-anchor="middle">taxa de amostragem</text>
+<text x="389" y="168" font-size="12" fill="#17202a" text-anchor="middle">resolução em bits</text>
+<line x1="310" y1="56" x2="546" y2="90" stroke="#6a3d9a" stroke-width="3"/>
+<rect x="472" y="90" width="148" height="30" rx="8" fill="#6a3d9a"/>
+<text x="546" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Conectores P2</text>
+<rect x="472" y="126" width="148" height="92" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="546" y="146" font-size="12" fill="#17202a" text-anchor="middle">verde: saída</text>
+<text x="546" y="168" font-size="12" fill="#17202a" text-anchor="middle">rosa: microfone</text>
+<text x="546" y="190" font-size="12" fill="#17202a" text-anchor="middle">azul: entrada de</text>
+<text x="546" y="206" font-size="12" fill="#17202a" text-anchor="middle">linha</text>
+</svg>
+<ul>
+<li>A maioria dos computadores tem o som integrado à placa-mãe (codec onboard); placas dedicadas (PCI Express ou USB) servem para produção musical, menos ruído e mais canais.</li>
+<li><strong>Taxa de amostragem</strong>: quantas amostras por segundo (o CD usa 44,1 kHz). <strong>Resolução</strong>: quantos bits por amostra (o CD usa 16 bits). Mais bits, mais níveis de volume representáveis: 8 bits dão 256 níveis; 16 bits, 65.536.</li>
+<li>Sem som: conferir volume e mudo, o dispositivo de saída escolhido no sistema, o conector certo e o driver.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Matricial é a única de impacto: imprime várias vias e papel contínuo.</li>
+<li>Laser: toner em pó, tambor fotossensível e fusor; toner saindo no dedo é fusor.</li>
+<li>Jato de tinta: térmica (bolha) ou piezoelétrica.</li>
+<li>FireWire = IEEE 1394: até 63 dispositivos, isócrono, 400 e 800 Mbps.</li>
+<li>Bluetooth: 2,4 GHz, salto de frequência, piconet com até 7 ativos.</li>
+<li>Placa de som: ADC para gravar, DAC para tocar.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Impressoras: impacto (matricial) e sem impacto (jato de tinta, laser, térmica).</li>
+<li>FireWire: barramento serial IEEE 1394, bom para vídeo.</li>
+<li>Bluetooth: rede pessoal sem fio; clássico para áudio, LE para baixo consumo.</li>
+<li>Placa de som: conversão analógico-digital e digital-analógico.</li>
+</ul>
+</div>
