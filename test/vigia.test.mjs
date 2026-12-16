@@ -1,3 +1,4 @@
+import { ESTADOS } from '../src/pagina.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -229,4 +230,21 @@ test('o PCI muda os cargos: relê a notícia já lida', async () => {
 
 test('UF sumida da lista para a rodada com erro', async () => {
   await assert.rejects(roda({ [LISTA]: item('a', 'Motorista', '10/01/2027', '') }), /UF não reconhecida/);
+});
+
+test('UF irreconhecível (não vazia) também para a rodada', async () => {
+  const lista = item('a', 'Motorista') + item('b', 'Motorista', '10/01/2027', 'Santa Catarina') + item('c', 'Motorista', '10/01/2027', 'XX');
+  await assert.rejects(roda({ [LISTA]: lista }), /UF não reconhecida/);
+});
+
+test('endereço repetido na lista é pedido uma vez só', async () => {
+  const pedidos = [];
+  const paginas = { [LISTA]: item('a', 'Analista de Sistemas').repeat(2), [`${N}a`]: noticia('<ul><li>Analista de Sistemas</li></ul>') };
+  const r = await roda(paginas, { buscar: buscador(paginas, pedidos) });
+  assert.deepEqual(pedidos, [LISTA, `${N}a`]);
+  assert.equal(r.abertosTI.length, 1);
+});
+
+test('toda UF vigiada tem seção na página', () => {
+  assert.deepEqual(Object.keys(ESTADOS).sort(), [...config.ufs].sort());
 });
