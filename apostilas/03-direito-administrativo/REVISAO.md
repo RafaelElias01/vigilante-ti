@@ -284,3 +284,13 @@ Correções:
 - D197, comentário: ressalva do § 3º do art. 68 da Lei 15.612/2021 (interrupção a partir da cientificação do interessado).
 
 Em dúvida: Não conferidos na fonte oficial (site da Assembleia não abriu daqui): Constituição do RS depois da EC 78/2020; LC 11.742 (D166); arts. 197, 201 e 204 da LC 10.098 (D209, D210, D214); art. 24 da Lei 13.694/2011 (D218); Lei 15.612/2021 lida em cópias não oficiais.
+
+## Conferência em texto oficial — 16/12/2026
+
+Detalhes e endereços em FONTES.md, seção de mesmo nome.
+
+- Capítulo 19: a LC 14.821/2015 mudou a prescrição (art. 197) e criou a pena de destituição de cargo em comissão ou de função gratificada (art. 187, VII). Diagrama das penas refeito com 6 faixas (multa e destituição entraram); diagrama da prescrição refeito (12 meses, 24 meses, 5 anos); interrupção e suspensão reescritas; resumo atualizado.
+- D214: enunciado, alternativas e comentário refeitos para a redação atual (demissão prescreve em 5 anos). A certa continua na posição 3 (índice 2).
+- D178 e D215: comentários atualizados (destituição; relatório também interrompe a prescrição).
+- Conferidos sem mudança: Constituição do RS até a EC 85/2023 (D126, D156 a D164), LC 11.742 art. 34 (D166), Lei 15.612 art. 68 (D197), Lei 13.694 arts. 1º e 24 (D218), LC 10.098 arts. 198, 200, 201, 204 e 212 (D209 a D213).
+- **Sem conferência oficial:** emendas à Constituição do RS depois da EC 85/2023; arts. 244 a 246 da LC 10.098 na redação atual; alterações posteriores das Leis 15.612 e 13.694.
