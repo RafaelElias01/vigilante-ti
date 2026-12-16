@@ -1,0 +1,115 @@
+<h2>Telas, mensagens de erro e linha de comando</h2>
+
+<p>O edital cita expressamente <strong>telas de sistemas</strong>. Na prova, isso quer dizer uma janela de aviso, uma mensagem de erro, um trecho de log ou a ajuda de um comando, e a pergunta é o que aquilo significa ou o que fazer. São textos curtos, com vocabulário bem fixo.</p>
+
+<h3>Botões e caixas de diálogo</h3>
+<svg viewBox="0 0 620 162" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Botões de caixa de diálogo em três grupos. Confirmar: OK, Apply, Proceed. Desistir: Cancel, Discard, Abort. Arquivos: Overwrite, Keep both, Browse.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">O que cada botão faz</text>
+<rect x="0" y="32" width="200" height="126" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#2e7d32"/>
+<text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Confirmar</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">OK = confirma e fecha</text>
+<text x="100" y="106" font-size="12" fill="#17202a" text-anchor="middle">Apply = aplica, não fecha</text>
+<text x="100" y="128" font-size="12" fill="#17202a" text-anchor="middle">Proceed = prossegue</text>
+<rect x="210" y="32" width="200" height="126" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#b3261e"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Desistir</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">Cancel = desiste</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">Discard = descarta</text>
+<text x="310" y="122" font-size="12" fill="#17202a" text-anchor="middle">mudanças</text>
+<text x="310" y="144" font-size="12" fill="#17202a" text-anchor="middle">Abort = interrompe</text>
+<rect x="420" y="32" width="200" height="126" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#0b4f8f"/>
+<text x="520" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Arquivos</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">Overwrite = grava por cima</text>
+<text x="520" y="106" font-size="12" fill="#17202a" text-anchor="middle">Keep both = mantém os dois</text>
+<text x="520" y="128" font-size="12" fill="#17202a" text-anchor="middle">Browse = procura arquivo</text>
+</svg>
+<ul>
+<li><strong>OK / Cancel:</strong> confirmar / desistir sem aplicar. <strong>Apply:</strong> aplicar sem fechar a janela.</li>
+<li><strong>Retry / Abort / Ignore:</strong> tentar de novo / interromper a operação / seguir adiante apesar do erro.</li>
+<li><strong>Discard / Don't save:</strong> descartar as alterações. <strong>Overwrite / Replace:</strong> gravar por cima do que existe. <strong>Keep both:</strong> manter os dois.</li>
+<li><strong>Dismiss / Close:</strong> fechar o aviso. <strong>Undo / Redo:</strong> desfazer / refazer. <strong>Browse:</strong> procurar um arquivo. <strong>Skip:</strong> pular esta etapa.</li>
+<li><strong>Proceed / Continue:</strong> prosseguir. Em avisos de segurança, "Proceed anyway" (prosseguir mesmo assim) assume o risco.</li>
+</ul>
+<div class="exemplo">
+<p><strong>Unsaved changes</strong></p>
+<p>"Do you want to save the changes you made to report.docx? Your changes will be lost if you don't save them."</p>
+<p>Botões: <strong>Save</strong> (salva), <strong>Don't Save</strong> (fecha e perde as alterações), <strong>Cancel</strong> (volta ao documento sem fechar).</p>
+</div>
+
+<h3>Mensagens de erro comuns</h3>
+<table>
+<thead><tr><th>Mensagem</th><th>Significado</th><th>O que costuma resolver</th></tr></thead>
+<tbody>
+<tr><td>Access denied / Permission denied</td><td>falta de permissão</td><td>pedir acesso, usar outra conta ou ajustar permissões</td></tr>
+<tr><td>File not found / No such file or directory</td><td>caminho ou nome errado</td><td>conferir o caminho e o nome</td></tr>
+<tr><td>Connection refused</td><td>o destino recusou: serviço parado ou porta errada</td><td>verificar se o serviço está rodando e a porta</td></tr>
+<tr><td>Connection timed out</td><td>sem resposta no tempo limite</td><td>rede, firewall ou servidor sobrecarregado</td></tr>
+<tr><td>Out of memory / Disk full / No space left on device</td><td>recurso esgotado</td><td>liberar memória ou espaço</td></tr>
+<tr><td>Invalid credentials / Authentication failed</td><td>usuário ou senha errados</td><td>conferir os dados de acesso</td></tr>
+<tr><td>Unexpected token / Syntax error</td><td>erro de sintaxe no código ou no arquivo</td><td>corrigir a linha indicada</td></tr>
+<tr><td>Session expired</td><td>a sessão acabou por tempo</td><td>entrar de novo</td></tr>
+</tbody>
+</table>
+<p>Na web, a mensagem vem com o código HTTP: <strong>400 Bad Request</strong> (pedido malformado), <strong>401 Unauthorized</strong> (falta autenticar), <strong>403 Forbidden</strong> (autenticado, mas sem permissão), <strong>404 Not Found</strong>, <strong>500 Internal Server Error</strong> e <strong>503 Service Unavailable</strong> (fora do ar ou sobrecarregado).</p>
+
+<h3>Níveis de log</h3>
+<svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Níveis de log do menos ao mais grave: DEBUG, detalhe técnico; INFO, evento normal; WARN, alerta mas segue; ERROR, operação falhou; FATAL, sistema não consegue continuar.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Gravidade cresce para baixo</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<rect x="0" y="32" width="90" height="33" rx="8" fill="#455a64"/>
+<text x="45" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DEBUG</text>
+<text x="102" y="52" font-size="12" fill="#17202a" text-anchor="start">detalhe para quem desenvolve</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="73" width="90" height="33" rx="8" fill="#0b4f8f"/>
+<text x="45" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">INFO</text>
+<text x="102" y="94" font-size="12" fill="#17202a" text-anchor="start">evento normal (&quot;Server started&quot;)</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#fdf6dc" stroke="#8a6d00" stroke-width="1.5"/>
+<rect x="0" y="114" width="90" height="33" rx="8" fill="#8a6d00"/>
+<text x="45" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">WARN</text>
+<text x="102" y="134" font-size="12" fill="#17202a" text-anchor="start">estranho, mas segue (&quot;Disk 85% full&quot;)</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="155" width="90" height="33" rx="8" fill="#b5562b"/>
+<text x="45" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">ERROR</text>
+<text x="102" y="176" font-size="12" fill="#17202a" text-anchor="start">uma operação falhou (&quot;Could not send e-mail&quot;)</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="196" width="90" height="33" rx="8" fill="#b3261e"/>
+<text x="45" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">FATAL</text>
+<text x="102" y="216" font-size="12" fill="#17202a" text-anchor="start">não dá para continuar (&quot;Database unreachable, shutting down&quot;)</text>
+</svg>
+<ul>
+<li><strong>DEBUG:</strong> detalhe para desenvolvedor. <strong>INFO:</strong> evento normal. <strong>WARN/WARNING:</strong> algo estranho, mas o sistema segue.</li>
+<li><strong>ERROR:</strong> uma operação falhou. <strong>FATAL/CRITICAL:</strong> falha grave, o sistema não consegue continuar.</li>
+</ul>
+
+<h3>Ajuda de comando (usage)</h3>
+<pre><code>Usage: backup [-v] [-o &lt;file&gt;] &lt;source&gt;... 
+Options:
+  -v, --verbose      show each file as it is copied
+  -o, --output FILE  write the archive to FILE (default: backup.tar)
+  -h, --help         display this help and exit</code></pre>
+<ul>
+<li><strong>Usage</strong> mostra a forma de chamar. O que está entre <strong>[ ]</strong> é opcional; entre <strong>&lt; &gt;</strong>, em geral, é um valor que você precisa trocar; <strong>|</strong> separa escolhas; <strong>...</strong> indica que pode repetir.</li>
+<li><strong>Options / flags:</strong> opções curtas com um hífen (-v) e longas com dois (--verbose).</li>
+<li><strong>Exit status / exit code:</strong> 0 costuma significar sucesso; diferente de 0, erro.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>401 Unauthorized pede autenticação; 403 Forbidden nega mesmo autenticado.</li>
+<li>Connection refused: o destino respondeu "não"; timed out: ninguém respondeu a tempo.</li>
+<li>Em usage, colchetes [ ] marcam o que é opcional.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Botões: Apply aplica sem fechar; Discard descarta; Overwrite grava por cima; Retry tenta de novo; Abort interrompe.</li>
+<li>Erros: denied (permissão), not found (caminho), refused (serviço), timed out (sem resposta), out of (esgotado).</li>
+<li>Log: DEBUG &lt; INFO &lt; WARN &lt; ERROR &lt; FATAL.</li>
+<li>Usage: [ ] opcional, &lt; &gt; valor a trocar, | escolha, ... repetição.</li>
+</ul>
+</div>

@@ -1,0 +1,98 @@
+<h2>Verbos modais e linguagem de especificação</h2>
+
+<p>Especificação é contrato: diz o que é obrigatório, o que é proibido e o que é opcional. Em inglês, quem carrega essa diferença são os <strong>verbos modais</strong> (must, should, may, can...). Trocar "must" por "may" muda a resposta da questão, e é exatamente isso que a banca faz.</p>
+
+<h3>Os modais e o grau de força</h3>
+<svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Escala de força dos modais. Must: obrigatório. Should: recomendado. May: permitido, opcional. Must not: proibido. Don&#x27;t have to: não é preciso.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quanto o modal obriga?</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="32" width="150" height="33" rx="8" fill="#b3261e"/>
+<text x="75" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">MUST</text>
+<text x="162" y="52" font-size="12" fill="#17202a" text-anchor="start">obrigatório: não há escolha</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="73" width="150" height="33" rx="8" fill="#b5562b"/>
+<text x="75" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">SHOULD</text>
+<text x="162" y="94" font-size="12" fill="#17202a" text-anchor="start">recomendado: há exceções, mas pese as consequências</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="114" width="150" height="33" rx="8" fill="#2e7d32"/>
+<text x="75" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">MAY</text>
+<text x="162" y="134" font-size="12" fill="#17202a" text-anchor="start">permitido, opcional: tanto faz</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="155" width="150" height="33" rx="8" fill="#6a3d9a"/>
+<text x="75" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">MUST NOT</text>
+<text x="162" y="176" font-size="12" fill="#17202a" text-anchor="start">proibido</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<rect x="0" y="196" width="150" height="33" rx="8" fill="#455a64"/>
+<text x="75" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DON&#x27;T HAVE TO</text>
+<text x="162" y="216" font-size="12" fill="#17202a" text-anchor="start">não é preciso, mas pode fazer</text>
+</svg>
+<table>
+<thead><tr><th>Modal</th><th>Ideia</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>must / have to</td><td>obrigação</td><td>"The password must contain at least 12 characters."</td></tr>
+<tr><td>must not (mustn't)</td><td>proibição</td><td>"You must not share your token."</td></tr>
+<tr><td>don't have to / need not</td><td>não é preciso (mas pode)</td><td>"You don't have to restart the server."</td></tr>
+<tr><td>should / ought to</td><td>recomendação</td><td>"You should back up your data before upgrading."</td></tr>
+<tr><td>may / might</td><td>permissão ou possibilidade</td><td>"The operation may take several minutes."</td></tr>
+<tr><td>can / could</td><td>capacidade ou permissão</td><td>"Users can export reports as PDF."</td></tr>
+<tr><td>will / would</td><td>futuro, certeza; hipótese</td><td>"The job will fail if the disk is full."</td></tr>
+</tbody>
+</table>
+<ul>
+<li>A pegadinha clássica: <strong>must not</strong> é proibido; <strong>don't have to</strong> é desnecessário. "You must not delete the log" e "You don't have to delete the log" dizem coisas muito diferentes.</li>
+<li>O modal não leva -s nem "to" depois: "it must be", "she can run", nunca "it musts" ou "can to run".</li>
+</ul>
+
+<h3>RFC 2119: as palavras-chave das especificações</h3>
+<p>As especificações da internet (RFCs) e muitas outras usam palavras em maiúsculas com sentido fixo, definido na RFC 2119.</p>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Palavras-chave da RFC 2119 em três grupos. Exigência: MUST, REQUIRED, SHALL; proibição: MUST NOT, SHALL NOT. Recomendação: SHOULD, RECOMMENDED, SHOULD NOT. Opção: MAY, OPTIONAL.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">RFC 2119: sinônimos que caem em prova</text>
+<rect x="0" y="32" width="200" height="110" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#b3261e"/>
+<text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Exigência absoluta</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">MUST = REQUIRED = SHALL</text>
+<text x="100" y="106" font-size="12" fill="#17202a" text-anchor="middle">MUST NOT = SHALL NOT</text>
+<rect x="210" y="32" width="200" height="110" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#b5562b"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Recomendação</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">SHOULD = RECOMMENDED</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">SHOULD NOT</text>
+<text x="310" y="128" font-size="12" fill="#17202a" text-anchor="middle">pese as consequências</text>
+<rect x="420" y="32" width="200" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#2e7d32"/>
+<text x="520" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Opcional</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">MAY = OPTIONAL</text>
+</svg>
+<ul>
+<li><strong>MUST, REQUIRED, SHALL:</strong> exigência absoluta da especificação.</li>
+<li><strong>MUST NOT, SHALL NOT:</strong> proibição absoluta.</li>
+<li><strong>SHOULD, RECOMMENDED:</strong> pode haver razões válidas para não seguir, mas as consequências precisam ser entendidas e pesadas antes.</li>
+<li><strong>SHOULD NOT, NOT RECOMMENDED:</strong> pode haver casos em que o comportamento é aceitável, pesando as consequências.</li>
+<li><strong>MAY, OPTIONAL:</strong> o item é realmente opcional.</li>
+</ul>
+
+<h3>Outras palavras de requisito</h3>
+<ul>
+<li><strong>required / mandatory</strong> (obrigatório) contra <strong>optional</strong> (opcional); <strong>default</strong> é o valor padrão, usado quando você não informa outro.</li>
+<li><strong>deprecated</strong>: obsoleto, ainda funciona mas vai ser removido; evite usar. <strong>removed</strong>: já saiu.</li>
+<li><strong>supported / unsupported</strong>: aceito ou não aceito oficialmente; <strong>experimental</strong>: pode mudar sem aviso.</li>
+<li><strong>backward compatible</strong>: a versão nova continua aceitando o que funcionava na antiga; <strong>breaking change</strong>: mudança que quebra quem usava a versão anterior.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>MUST e SHALL são sinônimos na RFC 2119; SHOULD é recomendação, não obrigação.</li>
+<li>Must not = proibido; don't have to = não precisa. A banca adora trocar um pelo outro.</li>
+<li>Deprecated não é "removido": ainda funciona, mas está marcado para sair.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>must (obriga) &gt; should (recomenda) &gt; may (permite) ; must not proíbe.</li>
+<li>RFC 2119: MUST = REQUIRED = SHALL; SHOULD = RECOMMENDED; MAY = OPTIONAL.</li>
+<li>required, optional, default, deprecated, breaking change, backward compatible.</li>
+</ul>
+</div>
