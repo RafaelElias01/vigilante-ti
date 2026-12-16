@@ -107,13 +107,18 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
     }
     totalLista += itens.length;
 
-    for (const lido of itens) {
+    // Endereço repetido na lista: uma vez só, com o prazo mais distante.
+    const unicos = new Map();
+    for (const i of itens) {
+      const outro = unicos.get(i.url);
+      if (!outro || dataIso(i.inscricaoAte) > dataIso(outro.inscricaoAte)) unicos.set(i.url, i);
+    }
+
+    for (const lido of unicos.values()) {
       // Vale a data mais distante entre a do edital e a da lista (que pode ter prorrogado).
       const doEdital = Object.hasOwn(prazos, lido.url) ? prazos[lido.url] : '';
       const item = dataIso(doEdital) > dataIso(lido.inscricaoAte) ? { ...lido, inscricaoAte: doEdital } : lido;
       if (!ufs.has(item.uf) || encerradoHaMuito(item.inscricaoAte)) continue;
-      // Endereço repetido na lista: vale a primeira vez, para não pedir a notícia duas vezes.
-      if (vistosAgora.has(item.url)) continue;
       vistosAgora.add(item.url);
       const antigo = concursos[item.url];
       // O PCI retifica cargos e título depois de publicar: mudou, relê.
