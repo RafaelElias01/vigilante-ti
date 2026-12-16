@@ -31,3 +31,11 @@ test('a página separa por concurso e a apostila comum aparece em cada um', () =
   assert.deepEqual(blocos.map((b) => vezes(b, 2)), [0, 0, 1]);
   assert.match(blocos[2], /Outras matérias/);
 });
+
+// Apostila esquecida na configuração apareceria na página como fora do edital.
+test('toda apostila está num concurso ou na lista de fora dos editais; id serve para o HTML', () => {
+  const FORA = [2]; // Raciocínio Lógico não está no edital da PGE-RS
+  const usadas = new Set(concursos.flatMap((c) => c.apostilas));
+  assert.deepEqual(apostilas.map((a) => a.numero).filter((n) => !usadas.has(n)), FORA);
+  for (const c of concursos) assert.ok(/^[a-z0-9-]+$/.test(c.id) && c.id !== 'outras', c.id);
+});
