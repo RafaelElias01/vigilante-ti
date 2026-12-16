@@ -188,3 +188,10 @@ Os 14 SVG foram renderizados e olhados (`rev-R2/png/`). Nenhum texto cortado ou 
 - Sigla HKCC: a página da Microsoft dá HKCU, HKU, HKLM e HKCR, mas não HKCC (o capítulo usa a sigla como abreviação usual; a escritora já tinha anotado).
 - Nomes dos consoles `services.msc` e `diskmgmt.msc`: sem trecho literal da Microsoft (já anotado em fontes-D; não procurei de novo).
 - Classificação do KVM: as fontes divergem (Red Hat: tipo 1; Maziero: tipo II); o capítulo ensina as duas e nenhuma questão depende disso.
+
+## Capítulos 13 a 16 (16/12/2026)
+
+- Criados para cobrir os itens do edital PGE-RS 2021 que faltavam: sistemas operacionais de rede; Windows Server (funções, edições, Server Core, administração remota); discos básicos e dinâmicos, MBR e GPT; ferramentas de diagnóstico no Windows e no Linux; shell scripts (parâmetros, testes, estruturas de controle, funções); Android (camadas, componentes, intents, manifesto, ciclo de vida, permissões).
+- Questões O121 a O156, 9 por capítulo, com as alternativas embaralhadas (semente 18; certas distribuídas 7/9/6/8/6).
+- Os 9 diagramas novos foram renderizados e olhados; nenhum texto cortado ou sobreposto.
+- **Pendente:** revisão cega dos capítulos 13 a 16 antes de publicar.

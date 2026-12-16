@@ -1,0 +1,111 @@
+<h2>Sistemas operacionais de rede e Windows Server</h2>
+
+<p>O edital pede <strong>sistemas operacionais de rede</strong> e a administração do <strong>Windows Server</strong>. O capítulo 11 tratou do Windows em geral (NTFS, contas, registro, PowerShell, Active Directory). Aqui você vê o que muda no servidor: o conceito de SO de rede, as <strong>funções</strong>, as <strong>edições</strong>, a instalação <strong>Server Core</strong> e as ferramentas de gerenciamento.</p>
+
+<h3>SO de rede × SO distribuído</h3>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Sistema operacional de rede contra sistema operacional distribuído. SO de rede: cada computador roda o seu próprio sistema operacional, fracamente acoplados, e oferecem serviços uns aos outros; o usuário percebe as máquinas. SO distribuído: tenta dar uma visão única e global dos recursos, fortemente acoplado, transparente para o usuário.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Rede ou distribuído?</text>
+<rect x="0" y="32" width="148" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
+<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SO de rede</text>
+<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">cada máquina com</text>
+<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">o seu SO;</text>
+<text x="74" y="128" font-size="12" fill="#17202a" text-anchor="middle">fraco acoplamento</text>
+<rect x="158" y="32" width="148" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="158" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
+<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Serviços</text>
+<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">arquivos,</text>
+<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">impressão,</text>
+<text x="231" y="128" font-size="12" fill="#17202a" text-anchor="middle">login, diretório</text>
+<rect x="315" y="32" width="148" height="110" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="315" y="32" width="148" height="32" rx="8" fill="#6a3d9a"/>
+<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SO distribuído</text>
+<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">visão única dos</text>
+<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">recursos; forte</text>
+<text x="389" y="128" font-size="12" fill="#17202a" text-anchor="middle">acoplamento</text>
+<rect x="472" y="32" width="148" height="110" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="472" y="32" width="148" height="32" rx="8" fill="#b5562b"/>
+<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Transparência</text>
+<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">o distribuído</text>
+<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">esconde as</text>
+<text x="546" y="128" font-size="12" fill="#17202a" text-anchor="middle">máquinas</text>
+</svg>
+<ul>
+<li><strong>Sistema operacional de rede</strong> (SOR ou NOS): "coleção de computadores, cada um executando seu próprio sistema operacional", que "trabalham juntos para tornar os serviços e recursos de uns disponíveis aos outros". O usuário sabe em que máquina está o recurso (por exemplo, \\servidor\pasta).</li>
+<li><strong>Sistema operacional distribuído</strong>: "tentam manter visão única e global dos recursos gerenciados"; para o usuário, parece um único computador (transparência).</li>
+<li>Serviços típicos de um SO de rede: compartilhamento de arquivos e impressoras, autenticação centralizada (diretório), DNS, DHCP, acesso remoto e backup. Exemplos: Windows Server, Linux com Samba, e historicamente o Novell NetWare.</li>
+<li>Modelos de rede: <strong>grupo de trabalho</strong> (ponto a ponto, cada máquina tem suas contas) e <strong>domínio</strong> (cliente-servidor, contas centralizadas no controlador de domínio).</li>
+</ul>
+
+<h3>Funções e recursos do Windows Server</h3>
+<table>
+<thead><tr><th>Função (role)</th><th>Para que serve</th><th>Capítulo relacionado</th></tr></thead>
+<tbody>
+<tr><td>AD DS (Serviços de Domínio do Active Directory)</td><td>Controlador de domínio: contas, grupos, GPO</td><td>Cap. 11</td></tr>
+<tr><td>DNS e DHCP</td><td>Resolução de nomes e endereçamento automático</td><td>Apostila 07, caps. 10 e 15</td></tr>
+<tr><td>Serviços de Arquivo e Armazenamento</td><td>Compartilhamentos, cotas, DFS, desduplicação</td><td>Cap. 14</td></tr>
+<tr><td>Serviços de Impressão e Documentos</td><td>Servidor de impressão</td><td>Apostila 07, cap. 15</td></tr>
+<tr><td>Servidor Web (IIS)</td><td>Hospedar sites e aplicações</td><td>Apostila 07, cap. 15</td></tr>
+<tr><td>Hyper-V</td><td>Hipervisor para máquinas virtuais</td><td>Cap. 12</td></tr>
+<tr><td>Serviços de Área de Trabalho Remota (RDS)</td><td>Sessões e aplicativos remotos</td><td>Este capítulo</td></tr>
+<tr><td>WSUS</td><td>Distribuir atualizações na rede</td><td>Cap. 11</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Função</strong> (role) é o papel principal do servidor; <strong>serviço de função</strong> é uma parte dela; <strong>recurso</strong> (feature) é um complemento, como o BitLocker, o .NET ou o Backup do Windows Server.</li>
+<li>Instalação: pelo <strong>Gerenciador do Servidor</strong> (Adicionar Funções e Recursos) ou pelo PowerShell, com Install-WindowsFeature (por exemplo, Install-WindowsFeature DHCP -IncludeManagementTools).</li>
+</ul>
+
+<h3>Edições e opções de instalação</h3>
+<svg viewBox="0 0 620 192" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Edições e instalação do Windows Server. Standard: servidores físicos ou pouco virtualizados, com direito a duas máquinas virtuais por licença. Datacenter: data centers muito virtualizados, máquinas virtuais ilimitadas e recursos extras. Server Core: instalação mínima, sem área de trabalho, menor superfície de ataque. Experiência Desktop: com interface gráfica completa.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Qual Windows Server instalar?</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="32" width="120" height="33" rx="8" fill="#0b4f8f"/>
+<text x="60" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Standard</text>
+<text x="132" y="52" font-size="12" fill="#17202a" text-anchor="start">até 2 VMs por licença; uso geral</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="73" width="120" height="33" rx="8" fill="#6a3d9a"/>
+<text x="60" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Datacenter</text>
+<text x="132" y="94" font-size="12" fill="#17202a" text-anchor="start">VMs ilimitadas; recursos avançados</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="114" width="120" height="33" rx="8" fill="#2e7d32"/>
+<text x="60" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Server Core</text>
+<text x="132" y="134" font-size="12" fill="#17202a" text-anchor="start">sem área de trabalho; menor ataque</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="155" width="120" height="33" rx="8" fill="#b5562b"/>
+<text x="60" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Desktop</text>
+<text x="132" y="176" font-size="12" fill="#17202a" text-anchor="start">Experiência Desktop: interface completa</text>
+</svg>
+<ul>
+<li>"The Server Core option is a minimal installation option that's available when you deploy the Standard or Datacenter edition of Windows Server."</li>
+<li>"Server Core has a smaller disk footprint, and therefore a smaller attack surface due to a smaller code base." Não tem área de trabalho: "there's no desktop in Server Core, by design".</li>
+<li>Gerenciamento do Server Core: "remotely through the command line, PowerShell, a GUI tool like RSAT or Windows Admin Center"; localmente, pelo menu de texto <strong>sconfig</strong>. O Gerenciador do Servidor não roda no Server Core, mas pode administrá-lo de outra máquina.</li>
+<li>Ferramentas: <strong>Gerenciador do Servidor</strong> (painel e funções), <strong>Windows Admin Center</strong> (administração pelo navegador), <strong>RSAT</strong> (ferramentas de administração remota instaladas no Windows cliente) e <strong>PowerShell</strong> remoto.</li>
+</ul>
+
+<h3>Acesso remoto ao servidor</h3>
+<ul>
+<li><strong>Área de Trabalho Remota</strong> (RDP, porta TCP 3389): para administração, o Windows Server permite duas conexões simultâneas sem licença extra; para usuários, é preciso o RDS com licenças de acesso (CAL).</li>
+<li><strong>PowerShell remoto</strong> (WinRM): Enter-PSSession servidor para uma sessão interativa; Invoke-Command para rodar em várias máquinas.</li>
+<li>No Linux, o equivalente é o <strong>SSH</strong> (porta 22).</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>SO de rede: cada máquina com seu SO; SO distribuído: visão única e transparente.</li>
+<li>Função é o papel do servidor; recurso é um complemento.</li>
+<li>Server Core: sem área de trabalho, menor superfície de ataque, gerenciado por sconfig, PowerShell, RSAT ou Windows Admin Center.</li>
+<li>Standard: 2 VMs por licença; Datacenter: VMs ilimitadas.</li>
+<li>RDP usa TCP 3389; administração permite 2 conexões sem RDS.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>SO de rede compartilha recursos entre máquinas independentes.</li>
+<li>Windows Server se monta por funções: AD DS, DNS, DHCP, arquivos, impressão, IIS, Hyper-V, RDS.</li>
+<li>Server Core é a instalação mínima recomendada para servidores de infraestrutura.</li>
+</ul>
+</div>

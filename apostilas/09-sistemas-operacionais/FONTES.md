@@ -648,3 +648,29 @@ Precisam de root ou alterariam o sistema, então NÃO foram rodados (conferidos 
 - tail -f: `tail --help` local mostra "-f, --follow[={name|descriptor}]" e "output appended data as the file grows".
 - extrair_svg.py: extrai os SVG para png-D/ (renderizados com soffice e olhados).
 - gerar_q.py: gera q-D.json e confere posições da certa e alternativa mais longa.
+
+## Capítulos 13 a 16 (completar pelo edital PGE-RS 2021, Fundatec, Analista de Informática)
+
+Consultas em 16/12/2026. "Doutrina" marca o que está no texto como conhecimento comum da área, sem trecho literal aberto nesta sessão.
+
+### Capítulo 13: sistemas operacionais de rede e Windows Server
+- SO de rede × SO distribuído — UFPE, https://www.cin.ufpe.br/~fjclf/if677/aulas/09_SistemasDistribuidos.pdf — "Coleção de computadores, cada um executando seu próprio sistema operacional" / "Trabalham juntos para tornar os serviços e recursos de uns disponíveis aos outros" / "Tentam manter visão única e global dos recursos gerenciados".
+- Server Core — https://learn.microsoft.com/en-us/windows-server/administration/server-core/what-is-server-core — "minimal installation option" disponível nas edições "Standard or Datacenter" / "smaller disk footprint, and therefore a smaller attack surface" / "no desktop in Server Core, by design" / gerenciado "remotely through the command line, PowerShell, a GUI tool like RSAT or Windows Admin Center" / o Server Manager não roda no Server Core.
+- Doutrina: grupo de trabalho × domínio; tabela de funções (AD DS, DNS, DHCP, arquivos, IIS, Hyper-V, impressão, WSUS); função × recurso; Install-WindowsFeature; Standard com 2 VMs por licença e Datacenter sem limite; sconfig; RDP na porta 3389 com 2 sessões de administração; PowerShell remoto; NetWare como exemplo histórico.
+
+### Capítulo 14: discos no Windows e diagnóstico
+- Discos básicos e dinâmicos — https://learn.microsoft.com/en-us/windows/win32/fileio/basic-and-dynamic-disks — definição de disco básico (partições primárias, estendidas e unidades lógicas) e de disco dinâmico (volumes simples, distribuídos, espelhados, faixas e RAID-5); MBR com até quatro partições primárias (ou três e uma estendida); GPT com até 128 partições; discos dinâmicos marcados como obsoletos, com indicação de Storage Spaces.
+- sfc — https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc — "Scans and verifies the integrity of all protected system files and replaces incorrect versions with correct versions" e a opção /scannow.
+- Doutrina: limite de cerca de 2 TB do MBR e GPT com UEFI; regras de conversão básico/dinâmico; comandos do diskpart; opções do chkdsk (/f, /r); desfragmentação e TRIM em SSD; NTFS, ReFS e BitLocker; logs do eventvwr; taskmgr, resmon e perfmon; DISM; ipconfig, ping, tracert, nslookup, netstat -ano e Test-NetConnection; modo de segurança e msconfig; comandos de diagnóstico do Linux; roteiro de diagnóstico.
+
+### Capítulo 15: shell scripts
+- Bash 5.2.21, saída local de `help test`: -d, -e, -f, -r, -w, -x, -z, -n e os comparadores -eq, -ne, -lt, -le, -gt, -ge.
+- Bash 5.2.21, saída local de `help for`, `help case`, `help if` e `help while`: linhas de sintaxe usadas nas tabelas e no diagrama.
+- Testes no terminal (16/12/2026): $0, $#, $@, $? e $$; o script backup.sh do capítulo (ramo de uso com saída 1 sem argumento) e a saída dos exemplos de for, while e case.
+- Doutrina: shebang; chmod +x; aspas; funções; cron (já conferido no capítulo 10 desta apostila); arquivos .bat e .ps1.
+- A página do manual do bash no gnu.org não abriu nesta sessão; por isso a conferência foi feita com o `help` do próprio bash.
+
+### Capítulo 16: Android
+- Arquitetura — https://developer.android.com/guide/platform — "The foundation of the Android platform is the Linux kernel." / a HAL "provides standard interfaces that expose device hardware capabilities to the higher-level Java API framework." / "each app runs in its own process and with its own instance of the Android Runtime (ART)" / DEX "a bytecode format designed specifically for Android" / bibliotecas nativas em C e C++ / Java API framework / apps do sistema.
+- Componentes e segurança — https://developer.android.com/guide/components/fundamentals — activity "the entry point for interacting with the user. It represents a single screen with a user interface." / service "a general-purpose entry point for keeping an app running in the background" / broadcast receiver e "system-wide broadcast announcements" / content provider "manages a shared set of app data" / "An asynchronous message called an intent activates three of the four component types: activities, services, and broadcast receivers." / papel do manifesto / "multi-user Linux system in which each app is a different user" / ID de usuário Linux único por app / "Each process has its own virtual machine (VM)" / "principle of least privilege".
+- Doutrina: Kotlin e Java; APK e AAB; ciclo de vida da Activity (onCreate a onDestroy); permissões normais e perigosas pedidas em tempo de execução desde o Android 6.0; Dalvik substituída pela ART no Android 5.0; adb.

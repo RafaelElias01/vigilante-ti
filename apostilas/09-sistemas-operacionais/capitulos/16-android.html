@@ -1,0 +1,135 @@
+<h2>Android: arquitetura, componentes e segurança</h2>
+
+<p>O edital inclui o <strong>Android</strong> entre os sistemas operacionais. O Android é um sistema baseado no <strong>núcleo Linux</strong>, mantido pelo Google em código aberto (AOSP), e é o sistema dos celulares e tablets da maioria dos usuários. Prova cobra a pilha de camadas, os quatro componentes de um aplicativo e o modelo de segurança.</p>
+
+<h3>A pilha de camadas</h3>
+<svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Arquitetura do Android, de cima para baixo. Aplicativos do sistema: e-mail, SMS, contatos, navegador. Framework de API Java: as APIs que os aplicativos usam. Bibliotecas nativas em C e C mais mais, e o Android Runtime, ART, que executa o bytecode DEX. Camada de abstração de hardware, HAL: interfaces padrão para câmera, Bluetooth e sensores. Núcleo Linux: base da plataforma, drivers, memória, processos e segurança.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Android em camadas</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="32" width="130" height="33" rx="8" fill="#2e7d32"/>
+<text x="65" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Apps</text>
+<text x="142" y="52" font-size="12" fill="#17202a" text-anchor="start">aplicativos do sistema e do usuário</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="73" width="130" height="33" rx="8" fill="#0b4f8f"/>
+<text x="65" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Framework</text>
+<text x="142" y="94" font-size="12" fill="#17202a" text-anchor="start">APIs em Java: Activity Manager, notificações</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="114" width="130" height="33" rx="8" fill="#6a3d9a"/>
+<text x="65" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">ART e libs</text>
+<text x="142" y="134" font-size="12" fill="#17202a" text-anchor="start">ART executa DEX; bibliotecas em C/C++</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="155" width="130" height="33" rx="8" fill="#b5562b"/>
+<text x="65" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">HAL</text>
+<text x="142" y="176" font-size="12" fill="#17202a" text-anchor="start">interfaces padrão para o hardware</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="196" width="130" height="33" rx="8" fill="#b3261e"/>
+<text x="65" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Núcleo Linux</text>
+<text x="142" y="216" font-size="12" fill="#17202a" text-anchor="start">drivers, memória, processos, segurança</text>
+</svg>
+<ul>
+<li>"The foundation of the Android platform is the Linux kernel": threads, gerência de memória e drivers vêm do Linux.</li>
+<li><strong>HAL</strong>: "provides standard interfaces that expose device hardware capabilities to the higher-level Java API framework".</li>
+<li><strong>ART</strong> (Android Runtime): "each app runs in its own process and with its own instance of the Android Runtime (ART)", executando arquivos <strong>DEX</strong> (Dalvik Executable), um bytecode otimizado para pouca memória. O ART substituiu a antiga máquina virtual <strong>Dalvik</strong> a partir do Android 5.0.</li>
+<li>Os aplicativos são escritos em <strong>Kotlin</strong> (linguagem preferida pelo Google) ou <strong>Java</strong>, no <strong>Android Studio</strong>, e distribuídos como <strong>APK</strong> (instalável) ou <strong>AAB</strong> (pacote enviado à Play Store).</li>
+</ul>
+
+<h3>Os quatro componentes de um aplicativo</h3>
+<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os quatro componentes de um aplicativo Android. Activity: uma tela com interface. Service: trabalho em segundo plano, sem interface. Broadcast receiver: recebe avisos do sistema, como bateria fraca. Content provider: compartilha dados com outros aplicativos, como os contatos. Intents ativam activities, services e broadcast receivers.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Activity, Service, Broadcast receiver, Content provider</text>
+<rect x="0" y="32" width="148" height="88" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
+<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Activity</text>
+<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">uma tela</text>
+<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">com interface</text>
+<rect x="158" y="32" width="148" height="88" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="158" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
+<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Service</text>
+<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">segundo plano,</text>
+<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">sem interface</text>
+<rect x="315" y="32" width="148" height="88" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="315" y="32" width="148" height="32" rx="8" fill="#b5562b"/>
+<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Broadcast</text>
+<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">receiver: avisos</text>
+<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">do sistema</text>
+<rect x="472" y="32" width="148" height="88" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="472" y="32" width="148" height="32" rx="8" fill="#6a3d9a"/>
+<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Content</text>
+<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">provider: dados</text>
+<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">compartilhados</text>
+</svg>
+<ul>
+<li><strong>Activity</strong>: "the entry point for interacting with the user. It represents a single screen with a user interface."</li>
+<li><strong>Service</strong>: "a general-purpose entry point for keeping an app running in the background", como tocar música ou sincronizar dados.</li>
+<li><strong>Broadcast receiver</strong>: permite ao app responder a "system-wide broadcast announcements", como bateria fraca ou rede conectada.</li>
+<li><strong>Content provider</strong>: "manages a shared set of app data", que pode estar em arquivos, em <strong>SQLite</strong> ou na web; é assim que um app lê os contatos do celular.</li>
+<li><strong>Intent</strong>: "An asynchronous message called an intent activates three of the four component types: activities, services, and broadcast receivers." O content provider é acessado por um ContentResolver, não por intent. Intent <strong>explícita</strong> nomeia o componente; <strong>implícita</strong> descreve a ação (abrir um link) e o sistema escolhe o app.</li>
+<li><strong>AndroidManifest.xml</strong>: o sistema precisa "know that the component exists by reading the app's manifest file". Nele ficam os componentes, as permissões pedidas e a versão mínima do Android.</li>
+</ul>
+
+<h3>Ciclo de vida da Activity</h3>
+<svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ciclo de vida da Activity. onCreate: cria a tela. onStart: fica visível. onResume: em primeiro plano, interagindo. onPause: perde o foco. onStop: deixa de ser visível. onDestroy: é destruída.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Activity: do nascimento ao fim</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="85" height="96" rx="8" fill="#0b4f8f"/>
+<text x="42" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">onCreate</text>
+<text x="42" y="76" font-size="12" fill="#ffffff" text-anchor="middle">cria a</text>
+<text x="42" y="92" font-size="12" fill="#ffffff" text-anchor="middle">tela</text>
+<line x1="87" y1="80" x2="103" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="107" y="32" width="85" height="96" rx="8" fill="#2e7d32"/>
+<text x="150" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">onStart</text>
+<text x="150" y="76" font-size="12" fill="#ffffff" text-anchor="middle">fica</text>
+<text x="150" y="92" font-size="12" fill="#ffffff" text-anchor="middle">visível</text>
+<line x1="194" y1="80" x2="210" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="214" y="32" width="85" height="96" rx="8" fill="#00695c"/>
+<text x="256" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">onResume</text>
+<text x="256" y="76" font-size="12" fill="#ffffff" text-anchor="middle">em</text>
+<text x="256" y="92" font-size="12" fill="#ffffff" text-anchor="middle">primeiro</text>
+<text x="256" y="108" font-size="12" fill="#ffffff" text-anchor="middle">plano</text>
+<line x1="301" y1="80" x2="317" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="85" height="96" rx="8" fill="#8a6d00"/>
+<text x="364" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">onPause</text>
+<text x="364" y="76" font-size="12" fill="#ffffff" text-anchor="middle">perde o</text>
+<text x="364" y="92" font-size="12" fill="#ffffff" text-anchor="middle">foco</text>
+<line x1="408" y1="80" x2="424" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="428" y="32" width="85" height="96" rx="8" fill="#b5562b"/>
+<text x="470" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">onStop</text>
+<text x="470" y="76" font-size="12" fill="#ffffff" text-anchor="middle">invisível</text>
+<line x1="515" y1="80" x2="531" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="535" y="32" width="85" height="96" rx="8" fill="#b3261e"/>
+<text x="578" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">onDestroy</text>
+<text x="578" y="76" font-size="12" fill="#ffffff" text-anchor="middle">destruída</text>
+</svg>
+<ul>
+<li>Ao girar a tela, por padrão a activity é destruída e recriada; por isso o estado precisa ser salvo.</li>
+</ul>
+
+<h3>Segurança: sandbox e permissões</h3>
+<ul>
+<li>"The Android operating system is a multi-user Linux system in which each app is a different user." Cada app recebe um <strong>ID de usuário Linux</strong> próprio e roda no próprio processo: é a <strong>sandbox</strong> (caixa de areia).</li>
+<li>"The Android system implements the principle of least privilege": por padrão, o app só acessa o que precisa.</li>
+<li><strong>Permissões</strong>: declaradas no manifesto. As <strong>normais</strong> (internet, por exemplo) são concedidas na instalação; as <strong>perigosas</strong> ou de tempo de execução (câmera, localização, contatos, microfone) são pedidas ao usuário quando o app vai usá-las, desde o Android 6.0.</li>
+<li>Outras proteções: apps assinados digitalmente pelo desenvolvedor, Google Play Protect, criptografia do armazenamento e atualizações de segurança mensais. Instalar APK de fonte desconhecida (sideload) é o caminho comum de malware.</li>
+<li>Ferramenta de linha de comando: <strong>adb</strong> (Android Debug Bridge), para instalar apps, ver logs (adb logcat) e abrir um shell no aparelho.</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Base do Android: núcleo Linux. ART executa bytecode DEX; substituiu a Dalvik.</li>
+<li>HAL fica entre o hardware e o framework.</li>
+<li>Quatro componentes: Activity (tela), Service (segundo plano), Broadcast receiver (avisos), Content provider (dados).</li>
+<li>Intent ativa Activity, Service e Broadcast receiver, mas não Content provider.</li>
+<li>AndroidManifest.xml declara componentes e permissões.</li>
+<li>Cada app é um usuário Linux diferente: sandbox e menor privilégio.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Camadas: apps, framework, ART e bibliotecas, HAL, núcleo Linux.</li>
+<li>Componentes se comunicam por intents e são declarados no manifesto.</li>
+<li>Segurança por sandbox, permissões e assinatura dos apps.</li>
+</ul>
+</div>
