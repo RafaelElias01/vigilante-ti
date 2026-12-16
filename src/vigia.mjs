@@ -19,6 +19,8 @@ const LEITORES = {
   'pci-lista': { lista: lerListaPci, noticia: lerNoticiaPci },
 };
 
+const UFS_DO_BRASIL = new Set('AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' '));
+
 // <li> que é matéria de prova, não cargo.
 const MATERIA = /\b(nocoes|conhecimentos?)\b|^informatica( basica)?$|^(lingua|matematica|raciocinio)\b/;
 // Frase que, sozinha, já mostra que a menção a TI não serve.
@@ -99,7 +101,7 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
     }
     // UF sumida na maioria, ou nenhum concurso das nossas: o HTML mudou. Melhor parar
     // (a página antiga fica no ar) do que publicar "nenhuma vaga".
-    const semUf = itens.filter((i) => !i.uf).length;
+    const semUf = itens.filter((i) => !UFS_DO_BRASIL.has(i.uf)).length;
     if (semUf * 2 > itens.length || !itens.some((i) => ufs.has(i.uf))) {
       throw new Error(`fonte ${fonte.id}: UF não reconhecida (o HTML do site mudou?) ${fonte.url}`);
     }
@@ -110,6 +112,8 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       const doEdital = Object.hasOwn(prazos, lido.url) ? prazos[lido.url] : '';
       const item = dataIso(doEdital) > dataIso(lido.inscricaoAte) ? { ...lido, inscricaoAte: doEdital } : lido;
       if (!ufs.has(item.uf) || encerradoHaMuito(item.inscricaoAte)) continue;
+      // Endereço repetido na lista: vale a primeira vez, para não pedir a notícia duas vezes.
+      if (vistosAgora.has(item.url)) continue;
       vistosAgora.add(item.url);
       const antigo = concursos[item.url];
       // O PCI retifica cargos e título depois de publicar: mudou, relê.

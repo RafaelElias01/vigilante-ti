@@ -4,7 +4,7 @@
 import { ROTULOS } from './detalhes.mjs';
 import { porUfEOrgao } from './relatorio.mjs';
 
-const ESTADOS = { RS: 'Rio Grande do Sul', SC: 'Santa Catarina', PR: 'Paraná' };
+export const ESTADOS = { RS: 'Rio Grande do Sul', SC: 'Santa Catarina', PR: 'Paraná' };
 
 export function escapar(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
