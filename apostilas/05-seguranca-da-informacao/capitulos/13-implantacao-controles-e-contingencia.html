@@ -1,0 +1,183 @@
+<h2>Implantação da segurança: fatores de sucesso, seleção de controles, contingência e ISO 27011</h2>
+
+<p>O edital pede, no item 4.1, além das normas 27001 e 27002 (capítulo 10), quatro temas que costumam aparecer juntos: os <strong>fatores críticos de sucesso</strong> para implantar a segurança, a <strong>seleção de controles</strong>, o <strong>plano de contingência</strong> e a norma <strong>ISO/IEC 27011</strong>, voltada às empresas de telecomunicações.</p>
+
+<h3>Fatores críticos de sucesso</h3>
+<p>Fator crítico de sucesso é aquilo sem o qual o programa de segurança tende a fracassar, por melhor que seja a técnica. A versão antiga da ISO/IEC 27002 (a de 2005, que muitas bancas ainda usam) trazia uma lista desses fatores na introdução. Em resumo:</p>
+<svg viewBox="0 0 620 188" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fatores críticos de sucesso da segurança da informação. Política e objetivos alinhados ao negócio. Apoio visível da direção. Entender requisitos e riscos. Conscientização e treinamento. Recursos financeiros. Gestão de incidentes eficiente. Medição do desempenho e sugestões de melhoria.</title>
+<rect x="130" y="4" width="360" height="34" rx="22" fill="#455a64"/>
+<text x="310" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">O que faz a segurança dar certo</text>
+<line x1="310" y1="38" x2="48" y2="72" stroke="#0b4f8f" stroke-width="3"/>
+<rect x="0" y="72" width="95" height="30" rx="8" fill="#0b4f8f"/>
+<text x="48" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Política</text>
+<rect x="0" y="108" width="95" height="76" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="48" y="128" font-size="12" fill="#17202a" text-anchor="middle">alinhada ao</text>
+<text x="48" y="150" font-size="12" fill="#17202a" text-anchor="middle">negócio e</text>
+<text x="48" y="172" font-size="12" fill="#17202a" text-anchor="middle">à cultura</text>
+<line x1="310" y1="38" x2="152" y2="72" stroke="#b3261e" stroke-width="3"/>
+<rect x="105" y="72" width="95" height="30" rx="8" fill="#b3261e"/>
+<text x="152" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Direção</text>
+<rect x="105" y="108" width="95" height="76" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<text x="152" y="128" font-size="12" fill="#17202a" text-anchor="middle">apoio e</text>
+<text x="152" y="150" font-size="12" fill="#17202a" text-anchor="middle">compromisso</text>
+<text x="152" y="172" font-size="12" fill="#17202a" text-anchor="middle">visíveis</text>
+<line x1="310" y1="38" x2="258" y2="72" stroke="#b5562b" stroke-width="3"/>
+<rect x="210" y="72" width="95" height="30" rx="8" fill="#b5562b"/>
+<text x="258" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Riscos</text>
+<rect x="210" y="108" width="95" height="76" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="258" y="128" font-size="12" fill="#17202a" text-anchor="middle">requisitos</text>
+<text x="258" y="150" font-size="12" fill="#17202a" text-anchor="middle">análise e</text>
+<text x="258" y="172" font-size="12" fill="#17202a" text-anchor="middle">gestão</text>
+<line x1="310" y1="38" x2="362" y2="72" stroke="#2e7d32" stroke-width="3"/>
+<rect x="315" y="72" width="95" height="30" rx="8" fill="#2e7d32"/>
+<text x="362" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Pessoas</text>
+<rect x="315" y="108" width="95" height="76" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="362" y="128" font-size="12" fill="#17202a" text-anchor="middle">divulgação</text>
+<text x="362" y="150" font-size="12" fill="#17202a" text-anchor="middle">consciência</text>
+<text x="362" y="172" font-size="12" fill="#17202a" text-anchor="middle">treinamento</text>
+<line x1="310" y1="38" x2="468" y2="72" stroke="#8a6d00" stroke-width="3"/>
+<rect x="420" y="72" width="95" height="30" rx="8" fill="#8a6d00"/>
+<text x="468" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Recursos</text>
+<rect x="420" y="108" width="95" height="76" rx="8" fill="#fdf6dc" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="468" y="128" font-size="12" fill="#17202a" text-anchor="middle">orçamento</text>
+<text x="468" y="150" font-size="12" fill="#17202a" text-anchor="middle">para as</text>
+<text x="468" y="172" font-size="12" fill="#17202a" text-anchor="middle">atividades</text>
+<line x1="310" y1="38" x2="572" y2="72" stroke="#6a3d9a" stroke-width="3"/>
+<rect x="525" y="72" width="95" height="30" rx="8" fill="#6a3d9a"/>
+<text x="572" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Medição</text>
+<rect x="525" y="108" width="95" height="76" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="572" y="128" font-size="12" fill="#17202a" text-anchor="middle">indicadores</text>
+<text x="572" y="150" font-size="12" fill="#17202a" text-anchor="middle">incidentes</text>
+<text x="572" y="172" font-size="12" fill="#17202a" text-anchor="middle">melhoria</text>
+</svg>
+<ul>
+<li>O fator que mais cai é o <strong>comprometimento visível da alta direção</strong>: sem ele, a política vira papel.</li>
+<li>A segurança precisa ser <strong>compatível com a cultura</strong> da organização; regra que ninguém consegue seguir é contornada.</li>
+<li>Um <strong>sistema de medição</strong> permite avaliar o desempenho e colher sugestões de melhoria, o que conversa com o ciclo PDCA.</li>
+</ul>
+
+<h3>Seleção de controles</h3>
+<svg viewBox="0 0 620 148" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Como selecionar controles de segurança. Identificar os requisitos: riscos avaliados, leis e contratos, regras do próprio negócio. Avaliar e tratar os riscos. Escolher os controles, de qualquer fonte, conferindo com o Anexo A da 27001. Registrar na Declaração de Aplicabilidade, justificando inclusões e exclusões. Implantar e monitorar.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do requisito ao controle escolhido</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="85" height="112" rx="8" fill="#0b4f8f"/>
+<text x="42" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Requisitos</text>
+<text x="42" y="76" font-size="12" fill="#ffffff" text-anchor="middle">riscos,</text>
+<text x="42" y="92" font-size="12" fill="#ffffff" text-anchor="middle">leis,</text>
+<text x="42" y="108" font-size="12" fill="#ffffff" text-anchor="middle">contratos,</text>
+<text x="42" y="124" font-size="12" fill="#ffffff" text-anchor="middle">negócio</text>
+<line x1="87" y1="88" x2="103" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="107" y="32" width="85" height="112" rx="8" fill="#b5562b"/>
+<text x="150" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Riscos</text>
+<text x="150" y="76" font-size="12" fill="#ffffff" text-anchor="middle">avaliar e</text>
+<text x="150" y="92" font-size="12" fill="#ffffff" text-anchor="middle">decidir o</text>
+<text x="150" y="108" font-size="12" fill="#ffffff" text-anchor="middle">tratamento</text>
+<line x1="194" y1="88" x2="210" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="214" y="32" width="85" height="112" rx="8" fill="#2e7d32"/>
+<text x="256" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Escolher</text>
+<text x="256" y="76" font-size="12" fill="#ffffff" text-anchor="middle">controles</text>
+<text x="256" y="92" font-size="12" fill="#ffffff" text-anchor="middle">de</text>
+<text x="256" y="108" font-size="12" fill="#ffffff" text-anchor="middle">qualquer</text>
+<text x="256" y="124" font-size="12" fill="#ffffff" text-anchor="middle">fonte</text>
+<line x1="301" y1="88" x2="317" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="85" height="112" rx="8" fill="#6a3d9a"/>
+<text x="364" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Conferir</text>
+<text x="364" y="76" font-size="12" fill="#ffffff" text-anchor="middle">com o</text>
+<text x="364" y="92" font-size="12" fill="#ffffff" text-anchor="middle">Anexo A da</text>
+<text x="364" y="108" font-size="12" fill="#ffffff" text-anchor="middle">27001</text>
+<line x1="408" y1="88" x2="424" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="428" y="32" width="85" height="112" rx="8" fill="#00695c"/>
+<text x="470" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Declarar</text>
+<text x="470" y="76" font-size="12" fill="#ffffff" text-anchor="middle">Declaração</text>
+<text x="470" y="92" font-size="12" fill="#ffffff" text-anchor="middle">de</text>
+<text x="470" y="108" font-size="12" fill="#ffffff" text-anchor="middle">Aplicabilidade</text>
+<line x1="515" y1="88" x2="531" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="535" y="32" width="85" height="112" rx="8" fill="#455a64"/>
+<text x="578" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Monitorar</text>
+<text x="578" y="76" font-size="12" fill="#ffffff" text-anchor="middle">medir e</text>
+<text x="578" y="92" font-size="12" fill="#ffffff" text-anchor="middle">ajustar</text>
+</svg>
+<ul>
+<li>Os controles nascem de três fontes de requisitos: a <strong>avaliação de riscos</strong>, os requisitos <strong>legais, regulatórios e contratuais</strong> e os <strong>princípios e objetivos do negócio</strong>.</li>
+<li>A escolha leva em conta o <strong>custo do controle</strong> comparado ao dano que ele evita: não faz sentido gastar mais que o valor protegido.</li>
+<li>O Anexo A da 27001 não é obrigatório item por item; ele serve para <strong>conferir</strong> se nenhum controle necessário ficou de fora. Os escolhidos e os excluídos, com a justificativa, vão para a <strong>Declaração de Aplicabilidade</strong> (SoA).</li>
+<li>Controles podem vir de outras normas ou ser criados pela própria organização.</li>
+</ul>
+
+<h3>Plano de contingência</h3>
+<p>Contingência é o que fazer quando algo dá errado: um servidor queima, a sala alaga, a internet cai. O <strong>plano de contingência</strong> diz como manter ou restabelecer o serviço de TI durante a falha. Ele é uma peça da continuidade de negócios, vista no capítulo 9.</p>
+<table>
+<thead><tr><th>Plano</th><th>Pergunta que responde</th><th>Foco</th></tr></thead>
+<tbody>
+<tr><td>Plano de continuidade de negócios (PCN)</td><td>Como o órgão continua funcionando?</td><td>Processos de negócio como um todo</td></tr>
+<tr><td>Plano de contingência (de TI)</td><td>Como o sistema volta ou segue em modo alternativo?</td><td>Um sistema ou serviço de TI</td></tr>
+<tr><td>Plano de recuperação de desastres (PRD)</td><td>Como reconstruir no local alternativo após um desastre?</td><td>Instalações e infraestrutura</td></tr>
+<tr><td>Plano de resposta a incidentes</td><td>O que fazer diante de um ataque?</td><td>Detectar, conter, erradicar e recuperar</td></tr>
+</tbody>
+</table>
+<svg viewBox="0 0 620 315" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Etapas do planejamento de contingência segundo o guia NIST SP 800-34. Política de contingência. Análise de impacto no negócio, BIA. Controles preventivos. Estratégias de recuperação. Escrever o plano. Testes, treinamentos e exercícios. Manutenção do plano.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Contingência em sete passos (NIST SP 800-34)</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="32" width="130" height="33" rx="8" fill="#0b4f8f"/>
+<text x="65" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1 Política</text>
+<text x="142" y="52" font-size="12" fill="#17202a" text-anchor="start">define responsabilidades e escopo</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="73" width="130" height="33" rx="8" fill="#b3261e"/>
+<text x="65" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2 BIA</text>
+<text x="142" y="94" font-size="12" fill="#17202a" text-anchor="start">o que é crítico e por quanto tempo pode parar</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="114" width="130" height="33" rx="8" fill="#2e7d32"/>
+<text x="65" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3 Prevenção</text>
+<text x="142" y="134" font-size="12" fill="#17202a" text-anchor="start">controles que reduzem a chance de falha</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="155" width="130" height="33" rx="8" fill="#b5562b"/>
+<text x="65" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4 Estratégias</text>
+<text x="142" y="176" font-size="12" fill="#17202a" text-anchor="start">backup, site alternativo, redundância</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="196" width="130" height="33" rx="8" fill="#6a3d9a"/>
+<text x="65" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5 Plano</text>
+<text x="142" y="216" font-size="12" fill="#17202a" text-anchor="start">escrever os procedimentos</text>
+<rect x="0" y="237" width="620" height="33" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<rect x="0" y="237" width="130" height="33" rx="8" fill="#00695c"/>
+<text x="65" y="258" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6 Testes</text>
+<text x="142" y="258" font-size="12" fill="#17202a" text-anchor="start">exercícios e treinamento da equipe</text>
+<rect x="0" y="278" width="620" height="33" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<rect x="0" y="278" width="130" height="33" rx="8" fill="#455a64"/>
+<text x="65" y="299" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7 Manutenção</text>
+<text x="142" y="298" font-size="12" fill="#17202a" text-anchor="start">revisar quando algo mudar</text>
+</svg>
+<ul>
+<li>O plano precisa dizer <strong>quem aciona</strong>, <strong>quem faz o quê</strong>, a ordem de recuperação dos sistemas e como avisar os usuários.</li>
+<li>Plano que nunca foi testado é só uma hipótese. Por isso testes e exercícios são parte do plano.</li>
+<li>Site alternativo: <strong>quente</strong> (pronto para assumir em minutos), <strong>morno</strong> (equipamentos instalados, falta dado atualizado) e <strong>frio</strong> (só o espaço e a energia).</li>
+</ul>
+
+<h3>ISO/IEC 27011</h3>
+<ul>
+<li>É o código de prática de controles de segurança <strong>baseados na ISO/IEC 27002</strong> para <strong>organizações de telecomunicações</strong>. Publicada em conjunto com a UIT, onde se chama <strong>ITU-T X.1051</strong>.</li>
+<li>Ela não cria um sistema de gestão novo: parte dos controles da 27002 e acrescenta orientação de implantação própria do setor, como proteção de instalações de telecom, de redes e de serviços prestados a terceiros.</li>
+<li>Outras normas setoriais da família 27000 seguem a mesma lógica: 27017 (nuvem), 27018 (dados pessoais em nuvem pública), 27019 (setor de energia), 27799 (saúde).</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>Fator crítico de sucesso mais cobrado: apoio visível da alta direção.</li>
+<li>Controles vêm de riscos, leis e contratos, e objetivos do negócio.</li>
+<li>Anexo A serve para conferir; a escolha é registrada na Declaração de Aplicabilidade.</li>
+<li>Contingência é parte da continuidade; o foco é o serviço de TI.</li>
+<li>Plano de contingência começa pela BIA e só vale se for testado.</li>
+<li>ISO/IEC 27011 = 27002 aplicada a telecomunicações (ITU-T X.1051).</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Sucesso depende de política alinhada, direção engajada, pessoas treinadas, recursos e medição.</li>
+<li>Seleção de controles: requisitos, riscos, escolha, conferência e SoA.</li>
+<li>Contingência: política, BIA, prevenção, estratégias, plano, testes e manutenção.</li>
+<li>Normas setoriais adaptam a 27002 a um ramo, como a 27011 em telecom.</li>
+</ul>
+</div>

@@ -935,3 +935,38 @@ Política Nacional de Segurança da Informação
 - Nome do CTIR Gov em português — https://www.gov.br/ctir/pt-br/assuntos/rfc-2350/rfc2350-ctirgov.txt
   - "CTIR Gov - Centro de Prevenção, Tratamento e Resposta a Incidentes Cibernéticos de Governo"
 - Contagem 37/8/14/34: procurei fonte oficial ou pública de órgão (gov.br, TCU) e não achei; continua com as fontes secundárias DQS e SGS (certificadoras). A norma é paga.
+
+## 13 — Implantação: fatores de sucesso, seleção de controles, contingência e ISO 27011 (edital 4.1)
+
+Conferido em 15/12/2026.
+
+- ISO/IEC 27011 = ITU-T X.1051, baseada na 27002, para organizações de telecomunicações — página da recomendação na UIT — https://www.itu.int/ITU-T/recommendations/rec.aspx?lang=en&rec=12845 — "Code of practice for Information security controls based on ISO/IEC 27002 for telecommunications organizations"; "provides an implementation baseline of information security controls within telecommunications organizations"; equivalente "ISO/IEC 27011:2016 (Common)"; edição de 06/2023 "In force".
+- Fatores críticos de sucesso (lista da ISO 17799/27002:2005) — Foster, Lazarenko, Hawking e Stein, ICEIS 2007 — https://www.scitepress.org/PublishedPapers/2007/23800/23800.pdf — "establishing information security policies and clear objectives"; "a good understanding of the information security requirements, risk assessment, and risk management"; "providing appropriate awareness, training, and education for staff"; "provision to adequately fund information security management activities"; "implementation of a measurement system". Fonte secundária: a norma é paga. O comprometimento visível da direção e a compatibilidade com a cultura vêm do mesmo trecho da norma, que não li na íntegra (Doutrina).
+- Seleção de controles: três fontes de requisitos (riscos; legais, regulatórios e contratuais; princípios e objetivos do negócio), Anexo A como conferência e Declaração de Aplicabilidade — Doutrina, com base na estrutura da ISO/IEC 27001 já descrita no capítulo 10 (cláusula 6.1.3). Sem trecho literal novo.
+- Plano de contingência, NIST SP 800-34 Rev. 1 — https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final — "This publication assists organizations in understanding the purpose, process, and format of information system" (contingency plans). As sete etapas e os tipos de site (quente, morno, frio) são Doutrina: o resumo do NIST não lista as etapas, e o texto integral não foi lido nesta sessão.
+- Glossário do GSI (URL em "Fontes usadas em mais de um capítulo") — "PLANO DE CONTINUIDADE DE NEGÓCIOS EM SEGURANÇA DA INFORMAÇÃO"; "PLANO DE GESTÃO DE INCIDENTES": "plano de ação claramente definido e documentado, para ser usado em caso de incidente". Não há verbete "plano de contingência".
+
+## 14 — Golpes na internet (edital 4.3)
+
+- Cartilha de Segurança para Internet, livro, cap. 2 e 3 (URL em "Fontes usadas em mais de um capítulo"):
+  - Furto de identidade (p. 6) — "O furto de identidade, ou identity theft, é o ato pelo qual uma pessoa tenta se passar por outra,"; "A melhor forma de impedir que sua identidade seja furtada é evitar que o impostor tenha acesso aos seus dados"
+  - Antecipação de recursos (p. 7) — "é aquela na qual um golpista procura induzir uma pessoa a fornecer informações confidenciais ou a realizar um pagamento adiantado,"; "O Golpe da Nigéria (Nigerian 4-1-9 Scam) é um dos tipos de fraude de antecipação de recursos mais conhecidos"
+  - Comércio eletrônico (p. 12 a 14) — "Golpes de comércio eletrônico são aqueles nos quais golpistas, com o objetivo de obter vantagens financeiras,"; "o golpista cria um site fraudulento, com o objetivo específico de enganar os possíveis clientes"; "Golpistas criam sites fraudulentos e os utilizam para anunciar produtos nos sites de compras coletivas"; "um comprador ou vendedor age de má-fé"
+  - Boato (p. 15) — "Um boato, ou hoax, é uma mensagem que possui conteúdo alarmante ou falso"; danos: "comprometer a credibilidade e a reputação de pessoas ou entidades referenciadas na mensagem;"; "conter códigos maliciosos;"
+  - Exploração de vulnerabilidades (p. 18) — "Um ataque de exploração de vulnerabilidades ocorre quando um atacante, utilizando-se de uma vulnerabilidade,"
+- Definição de vulnerabilidade — fascículo Computadores — https://cartilha.cert.br/guardiao/fasciculo-computadores-egc.pdf — "Vulnerabilidade é uma falha no projeto, na implementação ou na configuração de programas, serviços ou dispositivos."; "Configure atualizações automáticas"
+- Exploit e dia zero — Glossário do GSI — "técnicas, programas ou parte de programas maliciosos, projetados para explorar uma vulnerabilidade"; "EXPLORAÇÃO DE DIA ZERO"
+- Doutrina, sem trecho literal: sinais de furto de identidade, variações da antecipação de recursos (loteria, herança, emprego), coluna "como se proteger" da tabela de comércio eletrônico, outros danos do boato (sobrecarga e descrédito de avisos verdadeiros).
+
+## 15 — Outros riscos e mecanismos de segurança (edital 4.3)
+
+- Cartilha, livro, cap. 6 "Outros riscos":
+  - Códigos móveis (6.2) — "Códigos móveis são utilizados por desenvolvedores para incorporar maior funcionalidade"; Java: "podem conter falhas de implementação e permitir que um programa Java hostil viole a segurança do computador."; JavaScript: "assim como outros scripts Web, podem ser usados para causar violações de segurança em computadores."; ActiveX: "Ao aceitar o certificado, o componente é executado e pode efetuar qualquer tipo de ação"
+  - Pop-up (6.3) — "Janelas de pop-up são aquelas que aparecem automaticamente e sem permissão"
+  - Plug-ins (6.4) — "Plug-ins, complementos e extensões são programas geralmente desenvolvidos por terceiros"
+  - Links patrocinados (6.5) — "Um anunciante que queira fazer propaganda de um produto ou site paga para o site de busca"
+  - Banners (6.6) — "podem obter rendimentos extras alugando espaço em suas páginas para serviços de publicidade"; malvertising
+  - Compartilhamento de recursos — "o compartilhamento de recursos também pode representar riscos e necessitar de alguns cuidados especiais"
+- Compartilhamento, firewall, antimalware — fascículo Computadores (URL acima) — "Desabilite opções de compartilhamento, caso não as use"; "compartilhe pelo tempo mínimo necessário"; "não aceite pedidos de compartilhamento ou conexões de estranhos"; "O firewall protege seu computador contra ataques vindos pela rede."; "Ferramentas antivírus (antimalware) podem ajudar a detectar uma infecção, preveni-la e/ou remover malware do computador."
+- Mecanismos de segurança: os nomes das seções do cap. 7 da Cartilha (política de segurança, notificação de incidentes e abusos, contas e senhas, criptografia, cópias de segurança, registro de eventos, ferramentas antimalware, firewall pessoal, filtro antispam) vieram do sumário do livro; o corpo do capítulo 7 não veio no texto extraído.
+- NÃO conferido em trecho literal: a seção 6.7 (P2P) não veio no texto extraído; a descrição dos riscos do P2P e a explicação de logs e filtro antispam são Doutrina, escritas com palavras próprias.
