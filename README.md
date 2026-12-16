@@ -7,8 +7,8 @@ Página: https://rafaelelias01.github.io/vigilante-ti/
 
 ## Aviso de vaga nova
 
-Quando aparece vaga nova, a rodada diária abre uma issue neste repositório e o GitHub manda e-mail
-para quem o acompanha (botão *Watch*). Para parar de receber, mude o *Watch*.
+Quando aparece vaga nova, a rodada diária abre uma issue neste repositório, atribuída ao dono, e o GitHub o avisa
+por e-mail (conforme *Settings → Notifications* da conta). Quem acompanha pelo *Watch* também recebe.
 
 ## Como usar
 
