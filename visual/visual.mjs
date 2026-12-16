@@ -17,7 +17,7 @@ const concurso = (uf, i) => ({
   uf,
   orgao: i ? longo : 'Câmara de Exemplo',
   titulo: 'Exemplo de concurso com um título bem comprido para testar a quebra de linha no celular',
-  url: 'https://www.pciconcursos.com.br/noticias/exemplo',
+  url: `https://www.pciconcursos.com.br/noticias/exemplo-${uf}-${i}`,
   inscricaoAte: '06/01/2027',
   avisadoEm: '2026-12-09',
   vagas: [
@@ -38,8 +38,8 @@ const site = gerarSite(dados, '2026-12-09',
   [1, 2].map((numero) => ({ numero, titulo: longo, simulado: 's.html', paginas: 74, questoes: 123 })),
   [{ id: 'exemplo', nome: `Concurso de exemplo ${longo}`, nota: `Baseado no edital ${longo}.`, apostilas: [1] }]);
 for (const [nome, html] of Object.entries(site)) await writeFile(path.join(PASTA, nome), html);
-// A inicial, uma página de concurso e uma de preparação.
-const paginas = ['index.html', Object.keys(site).find((n) => n.startsWith('concurso-')), 'preparo-exemplo.html'];
+// Todas as páginas: a inicial, a de cada concurso (com e sem edital) e a de preparação.
+const paginas = Object.keys(site);
 await writeFile(path.join(PASTA, 'estilo.css'), ESTILO);
 
 const navegador = await chromium.launch();
@@ -56,7 +56,7 @@ try {
         const achados = [];
         const largura = document.documentElement.clientWidth;
         if (document.documentElement.scrollWidth > largura) achados.push('rolagem horizontal');
-        if (getComputedStyle(document.querySelector('.grade')).display !== 'grid') achados.push('CSS não carregou');
+        if (getComputedStyle(document.querySelector('.cabecalho .faixa')).display !== 'grid') achados.push('CSS não carregou');
         for (const el of document.querySelectorAll('body *:not(.oculto)')) {
           const caixa = el.getBoundingClientRect();
           const nome = `${el.tagName.toLowerCase()}.${el.className}`;
@@ -72,7 +72,7 @@ try {
       falhas.push(...problemas.map((p) => `${rotulo}: ${p}`));
       const axe = await new AxeBuilder({ page: pagina }).analyze();
       falhas.push(...axe.violations.map((v) => `${rotulo}: axe ${v.id} (${v.nodes.length}) ${v.help}`));
-      await pagina.screenshot({ path: path.join(PASTA, `${arquivo.split(/[-.]/)[0]}-${largura}-${tema}.png`), fullPage: true });
+      await pagina.screenshot({ path: path.join(PASTA, `${arquivo.replace('.html', '')}-${largura}-${tema}.png`), fullPage: true });
       }
       // Ação: o atalho de estado leva até a seção.
       await pagina.goto(pathToFileURL(path.join(PASTA, 'index.html')).href);

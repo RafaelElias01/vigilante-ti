@@ -16,10 +16,11 @@ test('todo link de apostila da página existe no site montado', async () => {
   const links = [...pagina.matchAll(/href="(apostilas\/[^"#]+)/g)].map((m) => m[1]);
   // Cada página interna apontada pela inicial existe, e os links dela também.
   const internas = [...pagina.matchAll(/href="((?:concurso|preparo)-[^"#]+\.html)"/g)].map((m) => m[1]);
-  assert.ok(internas.some((n) => n.startsWith('concurso-')) && internas.some((n) => n.startsWith('preparo-')));
+  // O ensaio usa a data de hoje: o concurso do exemplo um dia encerra, então só o preparo é garantido.
+  assert.ok(internas.some((n) => n.startsWith('preparo-')));
   for (const nome of new Set(internas)) {
     const interna = await readFile(path.join(site, nome), 'utf8');
-    assert.ok(interna.includes('href="index.html"'), nome);
+    assert.ok(interna.includes('href="index.html#'), nome);
     links.push(...[...interna.matchAll(/href="(apostilas\/[^"#]+)/g)].map((m) => m[1]));
   }
   assert.ok(links.includes('apostilas/baixar.html'));
