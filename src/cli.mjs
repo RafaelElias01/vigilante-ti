@@ -11,7 +11,7 @@ import { copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { aplicarEditais, validarEditais } from './editais.mjs';
-import { ESTILO, gerarPagina } from './pagina.mjs';
+import { ESTILO, gerarSite } from './pagina.mjs';
 import { gerarRelatorio } from './relatorio.mjs';
 import { ESTADO_VAZIO, rodar } from './vigia.mjs';
 
@@ -121,7 +121,9 @@ export async function principal(args = process.argv.slice(2)) {
   }
   // Os botões "Baixar PDF" apontam para esta página.
   await copyFile(path.join(publicado, 'baixar.html'), path.join(pastaSite, 'apostilas', 'baixar.html'));
-  await gravarSeguro(path.join(pastaSite, 'index.html'), gerarPagina(resultado, hoje, apostilas, concursos));
+  for (const [nome, html] of Object.entries(gerarSite(resultado, hoje, apostilas, concursos))) {
+    await gravarSeguro(path.join(pastaSite, nome), html);
+  }
   await gravarSeguro(path.join(pastaSite, 'estilo.css'), ESTILO);
   await gravarSeguro(arqEstado, `${JSON.stringify(resultado.estado, null, 2)}\n`);
 

@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { aplicarEditais, validarEditais } from '../src/editais.mjs';
-import { gerarPagina } from '../src/pagina.mjs';
+import { gerarSite } from '../src/pagina.mjs';
 import { gerarRelatorio } from '../src/relatorio.mjs';
 
+const gerarPagina = (...a) => Object.values(gerarSite(...a)).join('\n');
 const URL_A = 'https://www.pciconcursos.com.br/noticias/a';
 const HOJE = '2026-12-09';
 const concurso = {

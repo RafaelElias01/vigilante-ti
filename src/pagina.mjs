@@ -31,13 +31,19 @@ const SELOS = {
   conferir: ['ver', 'Edital não cita tecnólogo: confirmar', 'Conferir diploma no edital'],
 };
 
+const topo = (c, hoje) => `<p class="topo"><span class="uf">${escapar(c.uf)}</span> <span class="prazo">Inscrição até <strong>${escapar(c.inscricaoAte || 'ver edital')}</strong></span>${c.avisadoEm === hoje ? ' <span class="selo novo">Novo</span>' : ''}</p>`;
+
+function vagaComSelo(c, v) {
+  const [classe, noEdital, naNoticia] = SELOS[v.situacao];
+  return `<span class="vaga">${escapar(v.nome)}</span> <span class="selo ${classe}">${c.edital ? noEdital : naNoticia}</span>`;
+}
+
 function cartao(c, hoje) {
   const vagas = c.vagas
     .filter((v) => v.situacao !== 'fora')
     .map((v) => {
-      const [classe, noEdital, naNoticia] = SELOS[v.situacao];
       const dados = c.edital ? `<dl class="dados">${linhas(DO_CARGO, v.dados)}</dl>` : '';
-      return `<li><span class="vaga">${escapar(v.nome)}</span> <span class="selo ${classe}">${c.edital ? noEdital : naNoticia}</span>${dados}</li>`;
+      return `<li>${vagaComSelo(c, v)}${dados}</li>`;
     })
     .join('');
   const daNoticia = ROTULOS.map(([chave, rotulo]) => {
@@ -55,8 +61,8 @@ function cartao(c, hoje) {
 <a class="secundario" href="${escapar(link)}" rel="noopener noreferrer">Ver notícia${fora}</a>`
     : `<a class="botao" href="${escapar(link)}" rel="noopener noreferrer">Ver notícia e edital${fora}</a>`;
   return `<article class="cartao">
-<p class="topo"><span class="uf">${escapar(c.uf)}</span> <span class="prazo">Inscrição até <strong>${escapar(c.inscricaoAte || 'ver edital')}</strong></span>${c.avisadoEm === hoje ? ' <span class="selo novo">Novo</span>' : ''}</p>
-<h3>${escapar(c.orgao)}</h3>
+${topo(c, hoje)}
+<h2>${escapar(c.orgao)}</h2>
 <p>${escapar(c.titulo)}</p>
 ${origem}
 <ul class="vagas">${vagas}</ul>
@@ -80,18 +86,57 @@ function cartaoApostila(a, nivel) {
 
 const grade = (apostilas, nivel) => `<div class="grade">${apostilas.map((a) => cartaoApostila(a, nivel)).join('\n')}</div>`;
 
-// Um bloco por concurso (config/concursos.json); a mesma apostila pode entrar em vários.
+// Nome do arquivo da página de cada vaga: o fim do endereço da notícia.
+export function paginasDosConcursos(lista) {
+  const nomes = new Map();
+  const usados = new Set();
+  for (const c of lista) {
+    const fim = String(c.url).split('/').filter(Boolean).pop() || '';
+    const base = `concurso-${fim.toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 80)}`;
+    let nome = `${base}.html`;
+    for (let n = 2; usados.has(nome); n++) nome = `${base}-${n}.html`;
+    usados.add(nome);
+    nomes.set(c, nome);
+  }
+  return nomes;
+}
+
+// Cartão curto da página inicial: o resto fica na página do concurso.
+function resumo(c, hoje, pagina) {
+  const vagas = c.vagas
+    .filter((v) => v.situacao !== 'fora')
+    .map((v) => `<li>${vagaComSelo(c, v)}</li>`)
+    .join('');
+  return `<article class="cartao">
+${topo(c, hoje)}
+<h3>${escapar(c.orgao)}</h3>
+<p>${escapar(c.titulo)}</p>
+<ul class="vagas">${vagas}</ul>
+<div class="acoes"><a class="botao" href="${pagina}">Ver detalhes<span class="oculto"> de ${escapar(c.orgao)}</span></a></div>
+</article>`;
+}
+
+// Um cartão por concurso de preparação (config/concursos.json), com página própria.
 // O que não está em concurso nenhum fica em "Outras matérias".
+const doConcurso = (apostilas, c) => apostilas.filter((a) => c.apostilas.includes(a.numero));
+
 function blocosPorConcurso(apostilas, concursos) {
-  const bloco = (id, nome, nota, lista) =>
-    `<section aria-labelledby="c-${id}"><h3 class="concurso" id="c-${id}">${escapar(nome)} ${conta(lista.length, 'apostilas')}</h3>
-<p class="nota">${escapar(nota)}</p>${grade(lista, 'h4')}</section>`;
+  const cartoes = concursos.map((c) => {
+    const quantas = doConcurso(apostilas, c).length;
+    return `<article class="cartao">
+<h3>${escapar(c.nome)}</h3>
+<p class="nota">${escapar(c.nota)}</p>
+<ul class="fatos"><li>${quantas} ${quantas === 1 ? 'apostila' : 'apostilas'} com simulado</li></ul>
+<div class="acoes"><a class="botao" href="preparo-${escapar(c.id)}.html">Ver apostilas<span class="oculto"> de ${escapar(c.nome)}</span></a></div>
+</article>`;
+  });
   const usadas = new Set(concursos.flatMap((c) => c.apostilas));
   const outras = apostilas.filter((a) => !usadas.has(a.numero));
-  return [
-    ...concursos.map((c) => bloco(escapar(c.id), c.nome, c.nota, apostilas.filter((a) => c.apostilas.includes(a.numero)))),
-    ...(outras.length ? [bloco('outras', 'Outras matérias', 'Não fazem parte do edital acima.', outras)] : []),
-  ].join('\n');
+  const resto = outras.length
+    ? `<section aria-labelledby="c-outras"><h3 class="concurso" id="c-outras">Outras matérias ${conta(outras.length, 'apostilas')}</h3>
+<p class="nota">Não fazem parte do edital acima.</p>${grade(outras, 'h4')}</section>`
+    : '';
+  return `<div class="grade">${cartoes.join('\n')}</div>\n${resto}`;
 }
 
 function secaoApostilas(apostilas, concursos) {
@@ -101,13 +146,47 @@ function secaoApostilas(apostilas, concursos) {
   return `<section id="apostilas" aria-labelledby="t-apostilas"><h2 id="t-apostilas">${titulo} ${conta(apostilas.length, 'apostilas')}</h2>${corpo}</section>`;
 }
 
+const AVISO = `<div class="aviso">${ICONE_AVISO}<p><strong>Confira sempre o edital.</strong> Cartão marcado como conferido traz os dados do cargo de TI lidos no edital oficial; os demais trazem textos copiados de notícias do PCI Concursos. O edital pode ser retificado depois da conferência. Vaga que exige bacharelado, nível médio ou de professor fica de fora quando a notícia deixa isso claro.</p></div>`;
+
+// Moldura comum a todas as páginas.
+function moldura({ titulo, hoje, atalhos, miolo }) {
+  return `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>${titulo}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="cabecalho">
+<div class="faixa">
+<div class="marca">${ICONE_MARCA}<div><h1>Vigilante TI</h1>
+<p class="lema">Concursos de nível superior em TI para tecnólogo no RS, SC e PR.</p></div></div>
+<p class="atualizado">Atualizado em <time datetime="${escapar(hoje)}">${dataBr(hoje)}</time></p>
+<nav aria-label="Atalhos">${atalhos}</nav>
+</div>
+</header>
+<main>
+${miolo}
+</main>
+<footer><div class="faixa"><p>Fonte: <a href="https://www.pciconcursos.com.br/concursos/sul/" rel="noopener noreferrer">PCI Concursos</a>. Página sem vínculo com bancas ou órgãos.</p><p>A atualização é diária. Se a data no topo tiver mais de 3 dias, ela parou.</p></div></footer>
+</body>
+</html>
+`;
+}
+
 export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = [], concursos = []) {
   const ordenados = [...abertosTI].sort(porUfEOrgao);
+  const paginas = paginasDosConcursos(ordenados);
   const secoes = Object.entries(ESTADOS)
     .map(([uf, nome]) => {
       const itens = ordenados.filter((c) => c.uf === uf);
       const corpo = itens.length
-        ? `<div class="grade">${itens.map((c) => cartao(c, hoje)).join('\n')}</div>`
+        ? `<div class="grade">${itens.map((c) => resumo(c, hoje, paginas.get(c))).join('\n')}</div>`
         : '<p class="vazio caixa-vazia">Nenhuma vaga aberta que sirva hoje.</p>';
       return `<section id="${uf}" aria-labelledby="t-${uf}"><h2 id="t-${uf}">${nome} ${conta(itens.length, 'concursos')}</h2>${corpo}</section>`;
     })
@@ -123,37 +202,39 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
     : '';
   const falta = pendentes ? `<p class="aviso discreto">Ainda faltam ${pendentes} concursos para ler; entram na próxima atualização.</p>` : '';
 
-  return `<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Vigilante TI: vagas para tecnólogo no Sul</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="estilo.css">
-</head>
-<body>
-<header class="cabecalho">
-<div class="faixa">
-<div class="marca">${ICONE_MARCA}<div><h1>Vigilante TI</h1>
-<p class="lema">Concursos de nível superior em TI para tecnólogo no RS, SC e PR.</p></div></div>
-<p class="atualizado">Atualizado em <time datetime="${escapar(hoje)}">${dataBr(hoje)}</time></p>
-<nav aria-label="Atalhos">${atalhos}${apostilas.length ? `<a href="#apostilas">Apostilas ${conta(apostilas.length, 'apostilas')}</a>` : ''}</nav>
-</div>
-</header>
-<main>
-<div class="aviso">${ICONE_AVISO}<p><strong>Confira sempre o edital.</strong> Cartão marcado como conferido traz os dados do cargo de TI lidos no edital oficial; os demais trazem textos copiados de notícias do PCI Concursos. O edital pode ser retificado depois da conferência. Vaga que exige bacharelado, nível médio ou de professor fica de fora quando a notícia deixa isso claro.</p></div>
-${falta}
-${secoes}
-${outros}
-${secaoApostilas(apostilas, concursos)}
-</main>
-<footer><div class="faixa"><p>Fonte: <a href="https://www.pciconcursos.com.br/concursos/sul/" rel="noopener noreferrer">PCI Concursos</a>. Página sem vínculo com bancas ou órgãos.</p><p>A atualização é diária. Se a data no topo tiver mais de 3 dias, ela parou.</p></div></footer>
-</body>
-</html>
-`;
+  return moldura({
+    titulo: 'Vigilante TI: vagas para tecnólogo no Sul',
+    hoje,
+    atalhos: `${atalhos}${apostilas.length ? `<a href="#apostilas">Apostilas ${conta(apostilas.length, 'apostilas')}</a>` : ''}`,
+    miolo: `${AVISO}\n${falta}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos)}`,
+  });
+}
+
+// Todas as páginas do site: { nome do arquivo: HTML }.
+export function gerarSite(resultado, hoje, apostilas = [], concursos = []) {
+  const site = { 'index.html': gerarPagina(resultado, hoje, apostilas, concursos) };
+  const voltar = '<a href="index.html">Voltar aos concursos</a>';
+  for (const [c, nome] of paginasDosConcursos([...resultado.abertosTI].sort(porUfEOrgao))) {
+    site[nome] = moldura({
+      titulo: `${escapar(c.orgao)} - Vigilante TI`,
+      hoje,
+      atalhos: voltar,
+      miolo: `${AVISO}\n${cartao(c, hoje)}`,
+    });
+  }
+  if (apostilas.length) {
+    for (const c of concursos) {
+      const lista = doConcurso(apostilas, c);
+      site[`preparo-${c.id}.html`] = moldura({
+        titulo: `${escapar(c.nome)} - Vigilante TI`,
+        hoje,
+        atalhos: voltar,
+        miolo: `<section aria-labelledby="t-preparo"><h2 id="t-preparo">${escapar(c.nome)} ${conta(lista.length, 'apostilas')}</h2>
+<p class="nota">${escapar(c.nota)}</p>${grade(lista, 'h3')}</section>`,
+      });
+    }
+  }
+  return site;
 }
 
 export const ESTILO = `/* Vigilante TI: visual 2026-12 (cores conferidas para contraste AA nos dois temas) */
@@ -209,6 +290,7 @@ nav .conta{background:#26407a;color:#fff}
 .cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:1rem;padding:1.15rem;display:flex;flex-direction:column;min-width:0;box-shadow:var(--sombra);transition:box-shadow .2s,transform .2s,border-color .2s}
 .cartao:hover{box-shadow:var(--sombra-alta);border-color:var(--borda-forte);transform:translateY(-2px)}
 .cartao>p{margin:.35rem 0}
+.cartao>h2{display:block;font-size:1.4rem;margin:.4rem 0 .25rem}
 .topo{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0;color:var(--suave)}
 .cartao>.topo{margin:0 0 .25rem}
 .uf{display:inline-flex;align-items:center;padding:0 .65rem;border-radius:.5rem;background:var(--acento-fundo);color:var(--acento);font-weight:800;letter-spacing:.02em}

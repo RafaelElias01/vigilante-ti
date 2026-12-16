@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
-import { ESTILO, gerarPagina } from '../src/pagina.mjs';
+import { ESTILO, gerarSite } from '../src/pagina.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PASTA = path.join(RAIZ, 'saida', 'prints');
@@ -34,9 +34,12 @@ conferido.vagas = conferido.vagas.map((v) => ({ ...v, dados: { remuneracao: 'R$ 
 const dados = { abertosTI: [conferido, concurso('RS', 0), concurso('RS', 1), concurso('PR', 0)], talvez: [concurso('SC', 1)], pendentes: 3 };
 
 await mkdir(PASTA, { recursive: true });
-await writeFile(path.join(PASTA, 'index.html'), gerarPagina(dados, '2026-12-09',
+const site = gerarSite(dados, '2026-12-09',
   [1, 2].map((numero) => ({ numero, titulo: longo, simulado: 's.html', paginas: 74, questoes: 123 })),
-  [{ id: 'exemplo', nome: `Concurso de exemplo ${longo}`, nota: `Baseado no edital ${longo}.`, apostilas: [1] }]));
+  [{ id: 'exemplo', nome: `Concurso de exemplo ${longo}`, nota: `Baseado no edital ${longo}.`, apostilas: [1] }]);
+for (const [nome, html] of Object.entries(site)) await writeFile(path.join(PASTA, nome), html);
+// A inicial, uma página de concurso e uma de preparação.
+const paginas = ['index.html', Object.keys(site).find((n) => n.startsWith('concurso-')), 'preparo-exemplo.html'];
 await writeFile(path.join(PASTA, 'estilo.css'), ESTILO);
 
 const navegador = await chromium.launch();
@@ -46,8 +49,9 @@ try {
     for (const largura of [360, 390, 480, 600, 768, 1024]) {
       const contexto = await navegador.newContext({ viewport: { width: largura, height: 800 }, colorScheme: tema });
       const pagina = await contexto.newPage();
-      await pagina.goto(pathToFileURL(path.join(PASTA, 'index.html')).href);
-      const rotulo = `${largura}px ${tema}`;
+      for (const arquivo of paginas) {
+      await pagina.goto(pathToFileURL(path.join(PASTA, arquivo)).href);
+      const rotulo = `${arquivo} ${largura}px ${tema}`;
       const problemas = await pagina.evaluate(() => {
         const achados = [];
         const largura = document.documentElement.clientWidth;
@@ -68,8 +72,11 @@ try {
       falhas.push(...problemas.map((p) => `${rotulo}: ${p}`));
       const axe = await new AxeBuilder({ page: pagina }).analyze();
       falhas.push(...axe.violations.map((v) => `${rotulo}: axe ${v.id} (${v.nodes.length}) ${v.help}`));
-      await pagina.screenshot({ path: path.join(PASTA, `${largura}-${tema}.png`), fullPage: true });
+      await pagina.screenshot({ path: path.join(PASTA, `${arquivo.split(/[-.]/)[0]}-${largura}-${tema}.png`), fullPage: true });
+      }
       // Ação: o atalho de estado leva até a seção.
+      await pagina.goto(pathToFileURL(path.join(PASTA, 'index.html')).href);
+      const rotulo = `${largura}px ${tema}`;
       await pagina.click('nav a[href="#PR"]');
       if (!pagina.url().endsWith('#PR')) falhas.push(`${rotulo}: atalho PR não funcionou`);
       await contexto.close();
