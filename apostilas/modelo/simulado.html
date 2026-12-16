@@ -138,10 +138,16 @@ window.addEventListener('afterprint', () => marcadas.forEach((m) => (m.checked =
 document.getElementById('corrigir').addEventListener('click', corrigir);
 document.getElementById('imprimir').addEventListener('click', () => window.print());
 // Versão da página: o banco vem cifrado e só abre com a senha (guardada só nesta aba).
+// Com o armazenamento bloqueado no navegador, o acesso dá erro: segue sem lembrar a senha.
+const memoria = {
+  ler() { try { return sessionStorage.getItem('vigilante-senha') || ''; } catch { return ''; } },
+  gravar(senha) { try { sessionStorage.setItem('vigilante-senha', senha); } catch {} },
+  apagar() { try { sessionStorage.removeItem('vigilante-senha'); } catch {} },
+};
 async function destrancar(senha) {
   const privada = await abrirPrivada(CIFRADO.chave, senha);
   BANCO = JSON.parse(new TextDecoder().decode(await abrir(deB64(CIFRADO.dados), privada)));
-  sessionStorage.setItem('vigilante-senha', senha);
+  memoria.gravar(senha);
   document.getElementById('entrar').hidden = true;
   document.getElementById('conteudo').hidden = false;
   novo();
@@ -159,8 +165,8 @@ else {
       () => (aviso.textContent = 'Senha errada. Confira e tente de novo.'),
     );
   });
-  const guardada = sessionStorage.getItem('vigilante-senha');
-  if (guardada) destrancar(guardada).catch(() => sessionStorage.removeItem('vigilante-senha'));
+  const guardada = memoria.ler();
+  if (guardada) destrancar(guardada).catch(() => memoria.apagar());
 }
 </script>
 </body>

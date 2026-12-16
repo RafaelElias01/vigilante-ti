@@ -97,6 +97,12 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       // Página veio mas nada foi lido: o site provavelmente mudou o HTML.
       throw new Error(`fonte ${fonte.id}: lista vazia (o HTML do site mudou?) ${fonte.url}`);
     }
+    // UF sumida na maioria, ou nenhum concurso das nossas: o HTML mudou. Melhor parar
+    // (a página antiga fica no ar) do que publicar "nenhuma vaga".
+    const semUf = itens.filter((i) => !i.uf).length;
+    if (semUf * 2 > itens.length || !itens.some((i) => ufs.has(i.uf))) {
+      throw new Error(`fonte ${fonte.id}: UF não reconhecida (o HTML do site mudou?) ${fonte.url}`);
+    }
     totalLista += itens.length;
 
     for (const lido of itens) {
@@ -106,7 +112,9 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       if (!ufs.has(item.uf) || encerradoHaMuito(item.inscricaoAte)) continue;
       vistosAgora.add(item.url);
       const antigo = concursos[item.url];
-      if (antigo && antigo.situacao !== 'pendente' && antigo.regra === regra) {
+      // O PCI retifica cargos e título depois de publicar: mudou, relê.
+      const mudou = antigo && (antigo.titulo !== item.titulo || antigo.resumo !== item.resumo);
+      if (antigo && antigo.situacao !== 'pendente' && antigo.regra === regra && !mudou) {
         antigo.inscricaoAte = item.inscricaoAte || antigo.inscricaoAte;
         antigo.ultimoVisto = hoje;
         continue;
@@ -120,6 +128,7 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
         avisadoEm: null,
         regra: '',
         ...antigo,
+        ...(mudou && { regra: '' }), // se a releitura falhar, tenta de novo na próxima rodada
         fonte: fonte.id,
         url: item.url,
         orgao: item.orgao,
