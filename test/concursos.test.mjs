@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { gerarPagina } from '../src/pagina.mjs';
+import { gerarSite } from '../src/pagina.mjs';
 
 const ler = async (caminho) => JSON.parse(await readFile(new URL(caminho, import.meta.url), 'utf8'));
 const concursos = await ler('../config/concursos.json');
@@ -23,9 +23,10 @@ test('a página separa por concurso e a apostila comum aparece em cada um', () =
     { id: 'a', nome: 'Concurso A', nota: 'n', apostilas: [1, 3] },
     { id: 'b', nome: 'Concurso B', nota: 'n', apostilas: [1] },
   ];
-  const pagina = gerarPagina(vazio, '2026-12-16', apostilas, dois);
-  const blocos = pagina.split('<h3 class="concurso"').slice(1);
-  assert.equal(blocos.length, 3);
+  const site = gerarSite(vazio, '2026-12-16', apostilas, dois);
+  const inicio = site['index.html'];
+  assert.ok(inicio.includes('href="preparo-a.html"') && inicio.includes('href="preparo-b.html"'));
+  const blocos = [site['preparo-a.html'], site['preparo-b.html'], inicio.split('<h3 class="concurso"')[1]];
   const vezes = (texto, numero) => texto.split(`href="apostilas/baixar.html#${numero}"`).length - 1;
   assert.deepEqual(blocos.map((b) => vezes(b, 1)), [1, 1, 0]);
   assert.deepEqual(blocos.map((b) => vezes(b, 2)), [0, 0, 1]);

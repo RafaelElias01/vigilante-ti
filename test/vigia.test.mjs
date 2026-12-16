@@ -2,7 +2,7 @@ import { ESTADOS } from '../src/pagina.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { gerarPagina } from '../src/pagina.mjs';
+import { gerarSite } from '../src/pagina.mjs';
 import { gerarRelatorio } from '../src/relatorio.mjs';
 import { dataIso, ESTADO_VAZIO, rodar } from '../src/vigia.mjs';
 
@@ -121,7 +121,7 @@ test('relatório e página mostram só vaga que serve; página escapa HTML', asy
   assert.doesNotMatch(md, /Vaga: Técnico em Informática/);
   r.abertosTI[0].orgao = '<img src=x onerror=alert(1)>';
   r.abertosTI[0].url = 'javascript:alert(1)';
-  const html = gerarPagina(r, '2026-12-09');
+  const html = Object.values(gerarSite(r, '2026-12-09')).join('\n');
   assert.doesNotMatch(html, /<img|href="javascript/);
   assert.match(html, /Carga horária/);
   assert.match(html, /name="viewport"/);

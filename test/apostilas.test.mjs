@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { origem } from '../apostilas/modelo/origem.mjs';
-import { gerarPagina } from '../src/pagina.mjs';
+import { gerarPagina, gerarSite } from '../src/pagina.mjs';
 
 const ler = (nome) => readFile(new URL(`../apostilas/publicado/${nome}`, import.meta.url));
 const lista = JSON.parse(await ler('lista.json'));
@@ -24,7 +24,7 @@ test('o que está publicado corresponde ao conteúdo atual', async () => {
 });
 
 test('a página leva às apostilas e o simulado só roda o próprio script', async () => {
-  const pagina = gerarPagina(vazio, '2026-12-12', lista);
+  const pagina = gerarSite(vazio, '2026-12-12', lista)['index.html'];
   for (const a of lista) {
     assert.ok(pagina.includes(`href="apostilas/baixar.html#${a.numero}"`));
     assert.ok(pagina.includes(`href="apostilas/${a.simulado}"`));

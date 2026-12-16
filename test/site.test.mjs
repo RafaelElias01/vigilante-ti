@@ -14,6 +14,14 @@ test('todo link de apostila da página existe no site montado', async () => {
   execFileSync(process.execPath, ['src/cli.mjs', '--offline'], { cwd: RAIZ, stdio: 'pipe' });
   const pagina = await readFile(path.join(site, 'index.html'), 'utf8');
   const links = [...pagina.matchAll(/href="(apostilas\/[^"#]+)/g)].map((m) => m[1]);
+  // Cada página interna apontada pela inicial existe, e os links dela também.
+  const internas = [...pagina.matchAll(/href="((?:concurso|preparo)-[^"#]+\.html)"/g)].map((m) => m[1]);
+  assert.ok(internas.some((n) => n.startsWith('concurso-')) && internas.some((n) => n.startsWith('preparo-')));
+  for (const nome of new Set(internas)) {
+    const interna = await readFile(path.join(site, nome), 'utf8');
+    assert.ok(interna.includes('href="index.html"'), nome);
+    links.push(...[...interna.matchAll(/href="(apostilas\/[^"#]+)/g)].map((m) => m[1]));
+  }
   assert.ok(links.includes('apostilas/baixar.html'));
   for (const link of new Set(links)) await access(path.join(site, link));
 });
