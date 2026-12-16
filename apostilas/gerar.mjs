@@ -4,7 +4,7 @@
 // PDF e simulado abrem no navegador com a senha (ver modelo/cofre.mjs e chave.json).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
@@ -137,16 +137,26 @@ export const lerChave = async () => JSON.parse(await readFile(path.join(RAIZ, 'c
 export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'), chave } = {}) {
   chave ??= await lerChave();
   await mkdir(destino, { recursive: true });
+  // Cifrar de novo muda todos os bytes e o git guardaria outra cópia: só quem mudou é regravado.
+  const anterior = await readFile(path.join(destino, 'lista.json'), 'utf8').then(JSON.parse, () => []);
+  const marca = createHash('sha256').update(JSON.stringify(chave)).digest('hex').slice(0, 16);
+  const existe = (nome) => access(path.join(destino, nome)).then(() => true, () => false);
   const lista = [];
   const escritos = new Set(['lista.json', 'baixar.html']);
   for (const f of feitos) {
     const nome = path.basename(f.arqPdf);
     const cifrado = `${nome}.cifrado`;
     const simulado = path.basename(f.arqSimulado);
+    escritos.add(cifrado).add(simulado);
+    const impressao = await origem(f.apostila.pasta);
+    const antiga = anterior.find((a) => a.nome === nome && a.origem === impressao && a.chave === marca);
+    if (antiga && (await existe(cifrado)) && (await existe(simulado))) {
+      lista.push(antiga);
+      continue;
+    }
     await writeFile(path.join(destino, cifrado), await cifrar(await readFile(f.arqPdf), chave));
     const dados = paraB64(await cifrar(new TextEncoder().encode(JSON.stringify(f.banco)), chave));
     await writeFile(path.join(destino, simulado), paraPublicar(await montarSimulado(f.apostila.titulo, { cifrado: { chave, dados } })), 'utf8');
-    escritos.add(cifrado).add(simulado);
     lista.push({
       numero: f.apostila.numero,
       titulo: f.apostila.titulo,
@@ -156,7 +166,8 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
       paginas: paginasDoPdf(f.arqPdf).length,
       questoes: f.questoes,
       pasta: f.apostila.pasta,
-      origem: await origem(f.apostila.pasta),
+      origem: impressao,
+      chave: marca,
     });
   }
   const paraBaixar = lista.map(({ numero, titulo, nome, cifrado }) => ({ numero, titulo, nome, cifrado }));

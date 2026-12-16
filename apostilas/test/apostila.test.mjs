@@ -1,5 +1,5 @@
 // Portão das apostilas: gera de verdade e confere numeração, sumário e simulado no celular.
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm } from 'node:fs/promises';
 import http from 'node:http';
 import os from 'node:os';
 import assert from 'node:assert/strict';
@@ -130,6 +130,14 @@ test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, as
   const [a] = JSON.parse(await readFile(path.join(pasta, 'lista.json'), 'utf8'));
   const original = await readFile(feitos[0].arqPdf);
   const cifrado = await readFile(path.join(pasta, a.cifrado));
+  // Sem mudança, publicar de novo não regrava; chave diferente regrava.
+  await publicar(feitos.slice(0, 1), { destino: pasta, chave });
+  assert.deepEqual(await readFile(path.join(pasta, a.cifrado)), cifrado, 'cifrou de novo sem precisar');
+  const copia = await mkdtemp(path.join(os.tmpdir(), 'publicado-'));
+  await cp(pasta, copia, { recursive: true });
+  await publicar(feitos.slice(0, 1), { destino: copia, chave: await criarChave('outra-chave', 1000) });
+  assert.notDeepEqual(await readFile(path.join(copia, a.cifrado)), cifrado, 'chave nova e arquivo antigo');
+  await rm(copia, { recursive: true, force: true });
   assert.equal(cifrado.subarray(0, 4).toString(), 'VTI1');
   assert.ok(!cifrado.includes('%PDF'));
   assert.deepEqual(Buffer.from(await abrir(cifrado, await abrirPrivada(chave, senha))), original);
