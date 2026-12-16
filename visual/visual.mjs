@@ -34,7 +34,9 @@ conferido.vagas = conferido.vagas.map((v) => ({ ...v, dados: { remuneracao: 'R$ 
 const dados = { abertosTI: [conferido, concurso('RS', 0), concurso('RS', 1), concurso('PR', 0)], talvez: [concurso('SC', 1)], pendentes: 3 };
 
 await mkdir(PASTA, { recursive: true });
-await writeFile(path.join(PASTA, 'index.html'), gerarPagina(dados, '2026-12-09', [{ numero: 1, titulo: longo, pdf: 'a.pdf', simulado: 's.html', paginas: 74, questoes: 123 }]));
+await writeFile(path.join(PASTA, 'index.html'), gerarPagina(dados, '2026-12-09',
+  [1, 2].map((numero) => ({ numero, titulo: longo, simulado: 's.html', paginas: 74, questoes: 123 })),
+  [{ id: 'exemplo', nome: `Concurso de exemplo ${longo}`, nota: `Baseado no edital ${longo}.`, apostilas: [1] }]));
 await writeFile(path.join(PASTA, 'estilo.css'), ESTILO);
 
 const navegador = await chromium.launch();

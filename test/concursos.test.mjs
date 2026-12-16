@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { gerarPagina } from '../src/pagina.mjs';
+
+const ler = async (caminho) => JSON.parse(await readFile(new URL(caminho, import.meta.url), 'utf8'));
+const concursos = await ler('../config/concursos.json');
+const apostilas = await ler('../apostilas/publicado/lista.json');
+const vazio = { abertosTI: [], talvez: [], pendentes: 0 };
+
+test('concurso só cita apostila que existe, sem repetir', () => {
+  const existem = new Set(apostilas.map((a) => a.numero));
+  for (const c of concursos) {
+    assert.ok(c.id && c.nome && c.nota, c.id);
+    assert.equal(new Set(c.apostilas).size, c.apostilas.length, c.id);
+    for (const numero of c.apostilas) assert.ok(existem.has(numero), `${c.id}: apostila ${numero}`);
+  }
+  assert.equal(new Set(concursos.map((c) => c.id)).size, concursos.length);
+});
+
+test('a página separa por concurso e a apostila comum aparece em cada um', () => {
+  const dois = [
+    { id: 'a', nome: 'Concurso A', nota: 'n', apostilas: [1, 3] },
+    { id: 'b', nome: 'Concurso B', nota: 'n', apostilas: [1] },
+  ];
+  const pagina = gerarPagina(vazio, '2026-12-16', apostilas, dois);
+  const blocos = pagina.split('<h3 class="concurso"').slice(1);
+  assert.equal(blocos.length, 3);
+  const vezes = (texto, numero) => texto.split(`href="apostilas/baixar.html#${numero}"`).length - 1;
+  assert.deepEqual(blocos.map((b) => vezes(b, 1)), [1, 1, 0]);
+  assert.deepEqual(blocos.map((b) => vezes(b, 2)), [0, 0, 1]);
+  assert.match(blocos[2], /Outras matérias/);
+});

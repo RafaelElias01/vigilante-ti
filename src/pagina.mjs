@@ -65,26 +65,43 @@ ${origem}
 </article>`;
 }
 
-function secaoApostilas(apostilas) {
-  if (!apostilas.length) return '';
-  const itens = apostilas
-    .map((a) => {
-      const numero = String(a.numero).padStart(2, '0');
-      const de = `<span class="oculto"> da apostila de ${escapar(a.titulo)}</span>`;
-      return `<article class="cartao">
+function cartaoApostila(a, nivel) {
+  const numero = String(a.numero).padStart(2, '0');
+  const de = `<span class="oculto"> da apostila de ${escapar(a.titulo)}</span>`;
+  return `<article class="cartao">
 <p class="topo"><span class="uf">Apostila ${numero}</span></p>
-<h3>${escapar(a.titulo)}</h3>
+<${nivel}>${escapar(a.titulo)}</${nivel}>
 <ul class="fatos"><li>${a.paginas} páginas</li><li>Simulado com ${a.questoes} questões comentadas</li></ul>
-<p class="nota">Conteúdo geral, para qualquer concurso. Pede a senha das apostilas.</p>
+<p class="nota">Pede a senha das apostilas.</p>
 <div class="acoes"><a class="botao" href="apostilas/baixar.html#${a.numero}">Baixar PDF${de}</a>
 <a class="secundario" href="apostilas/${escapar(a.simulado)}">Fazer o simulado${de}</a></div>
 </article>`;
-    })
-    .join('\n');
-  return `<section id="apostilas" aria-labelledby="t-apostilas"><h2 id="t-apostilas">Apostilas grátis ${conta(apostilas.length, 'apostilas')}</h2><div class="grade">${itens}</div></section>`;
 }
 
-export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = []) {
+const grade = (apostilas, nivel) => `<div class="grade">${apostilas.map((a) => cartaoApostila(a, nivel)).join('\n')}</div>`;
+
+// Um bloco por concurso (config/concursos.json); a mesma apostila pode entrar em vários.
+// O que não está em concurso nenhum fica em "Outras matérias".
+function blocosPorConcurso(apostilas, concursos) {
+  const bloco = (id, nome, nota, lista) =>
+    `<section aria-labelledby="c-${id}"><h3 class="concurso" id="c-${id}">${escapar(nome)} ${conta(lista.length, 'apostilas')}</h3>
+<p class="nota">${escapar(nota)}</p>${grade(lista, 'h4')}</section>`;
+  const usadas = new Set(concursos.flatMap((c) => c.apostilas));
+  const outras = apostilas.filter((a) => !usadas.has(a.numero));
+  return [
+    ...concursos.map((c) => bloco(escapar(c.id), c.nome, c.nota, apostilas.filter((a) => c.apostilas.includes(a.numero)))),
+    ...(outras.length ? [bloco('outras', 'Outras matérias', 'Não fazem parte do edital acima.', outras)] : []),
+  ].join('\n');
+}
+
+function secaoApostilas(apostilas, concursos) {
+  if (!apostilas.length) return '';
+  const titulo = concursos.length ? 'Apostilas grátis por concurso' : 'Apostilas grátis';
+  const corpo = concursos.length ? blocosPorConcurso(apostilas, concursos) : grade(apostilas, 'h3');
+  return `<section id="apostilas" aria-labelledby="t-apostilas"><h2 id="t-apostilas">${titulo} ${conta(apostilas.length, 'apostilas')}</h2>${corpo}</section>`;
+}
+
+export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = [], concursos = []) {
   const ordenados = [...abertosTI].sort(porUfEOrgao);
   const secoes = Object.entries(ESTADOS)
     .map(([uf, nome]) => {
@@ -131,7 +148,7 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
 ${falta}
 ${secoes}
 ${outros}
-${secaoApostilas(apostilas)}
+${secaoApostilas(apostilas, concursos)}
 </main>
 <footer><div class="faixa"><p>Fonte: <a href="https://www.pciconcursos.com.br/concursos/sul/" rel="noopener noreferrer">PCI Concursos</a>. Página sem vínculo com bancas ou órgãos.</p><p>A atualização é diária. Se a data no topo tiver mais de 3 dias, ela parou.</p></div></footer>
 </body>
@@ -163,7 +180,8 @@ a{color:var(--acento);text-underline-offset:.15em}
 h1,h2,h3{line-height:1.25;letter-spacing:-.015em}
 h1{margin:0;font-size:clamp(1.75rem,1.2rem + 2.4vw,2.5rem);font-weight:800}
 h2{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;font-size:1.4rem;margin:2.5rem 0 1rem}
-h3{font-size:1.15rem;margin:.4rem 0 .25rem}
+h3,h4{font-size:1.15rem;margin:.4rem 0 .25rem;line-height:1.25}
+h3.concurso{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;font-size:1.25rem;margin:2rem 0 .25rem}
 section{scroll-margin-top:1rem}
 .conta{display:inline-flex;align-items:center;justify-content:center;min-width:1.9em;padding:0 .55em;border-radius:999px;background:var(--acento-fundo);color:var(--acento);font-size:1rem;font-weight:700;line-height:1.6;letter-spacing:0}
 /* Cabeçalho */

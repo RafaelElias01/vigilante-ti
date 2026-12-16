@@ -114,13 +114,14 @@ export async function principal(args = process.argv.slice(2)) {
   const pastaSite = path.join(RAIZ, 'saida', sub, 'site');
   const publicado = path.join(RAIZ, 'apostilas', 'publicado');
   const apostilas = JSON.parse(await readFile(path.join(publicado, 'lista.json'), 'utf8'));
+  const concursos = JSON.parse(await readFile(path.join(RAIZ, 'config', 'concursos.json'), 'utf8'));
   await mkdir(path.join(pastaSite, 'apostilas'), { recursive: true });
   for (const a of apostilas) {
     for (const nome of [a.cifrado, a.simulado]) await copyFile(path.join(publicado, nome), path.join(pastaSite, 'apostilas', nome));
   }
   // Os botões "Baixar PDF" apontam para esta página.
   await copyFile(path.join(publicado, 'baixar.html'), path.join(pastaSite, 'apostilas', 'baixar.html'));
-  await gravarSeguro(path.join(pastaSite, 'index.html'), gerarPagina(resultado, hoje, apostilas));
+  await gravarSeguro(path.join(pastaSite, 'index.html'), gerarPagina(resultado, hoje, apostilas, concursos));
   await gravarSeguro(path.join(pastaSite, 'estilo.css'), ESTILO);
   await gravarSeguro(arqEstado, `${JSON.stringify(resultado.estado, null, 2)}\n`);
 
