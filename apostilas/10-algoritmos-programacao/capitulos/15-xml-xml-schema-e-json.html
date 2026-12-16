@@ -1,0 +1,194 @@
+<h2>XML, XML Schema e JSON</h2>
+
+<p>Sistemas trocam dados o tempo todo. Os dois formatos de texto mais cobrados são o <strong>XML</strong>, com tags e validação por <strong>XML Schema</strong>, e o <strong>JSON</strong>, mais enxuto e nativo do JavaScript. Os web services do capítulo 16 usam os dois.</p>
+
+<h3>XML: bem formado</h3>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;turma&gt;
+  &lt;aluno matricula="101"&gt;
+    &lt;nome&gt;Ana &amp;amp; Bia&lt;/nome&gt;
+    &lt;nota&gt;8.5&lt;/nota&gt;
+  &lt;/aluno&gt;
+  &lt;aluno matricula="102"&gt;
+    &lt;nome&gt;Caio&lt;/nome&gt;
+    &lt;nota&gt;7&lt;/nota&gt;
+    &lt;email&gt;caio@exemplo.com&lt;/email&gt;
+  &lt;/aluno&gt;
+&lt;/turma&gt;</code></pre>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Regras de um XML bem formado. Uma raiz só. Toda tag aberta é fechada. Aninhamento correto, sem cruzar. Maiúsculas e minúsculas diferem. Atributos entre aspas. Caracteres especiais por entidades: amp, lt, gt, apos e quot.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">XML bem formado: seis regras</text>
+<rect x="0" y="32" width="95" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="95" height="32" rx="8" fill="#0b4f8f"/>
+<text x="48" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Uma raiz</text>
+<text x="48" y="84" font-size="12" fill="#17202a" text-anchor="middle">um elemento</text>
+<text x="48" y="106" font-size="12" fill="#17202a" text-anchor="middle">envolve</text>
+<text x="48" y="122" font-size="12" fill="#17202a" text-anchor="middle">tudo</text>
+<rect x="105" y="32" width="95" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="105" y="32" width="95" height="32" rx="8" fill="#2e7d32"/>
+<text x="152" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Fechar</text>
+<text x="152" y="84" font-size="12" fill="#17202a" text-anchor="middle">toda tag</text>
+<text x="152" y="106" font-size="12" fill="#17202a" text-anchor="middle">aberta</text>
+<text x="152" y="122" font-size="12" fill="#17202a" text-anchor="middle">fecha</text>
+<rect x="210" y="32" width="95" height="110" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="210" y="32" width="95" height="32" rx="8" fill="#b5562b"/>
+<text x="258" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Aninhar</text>
+<text x="258" y="84" font-size="12" fill="#17202a" text-anchor="middle">sem cruzar</text>
+<text x="258" y="106" font-size="12" fill="#17202a" text-anchor="middle">tags</text>
+<rect x="315" y="32" width="95" height="110" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="315" y="32" width="95" height="32" rx="8" fill="#6a3d9a"/>
+<text x="362" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Caixa</text>
+<text x="362" y="84" font-size="12" fill="#17202a" text-anchor="middle">Nome é</text>
+<text x="362" y="106" font-size="12" fill="#17202a" text-anchor="middle">diferente</text>
+<text x="362" y="128" font-size="12" fill="#17202a" text-anchor="middle">de nome</text>
+<rect x="420" y="32" width="95" height="110" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<rect x="420" y="32" width="95" height="32" rx="8" fill="#00695c"/>
+<text x="468" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Aspas</text>
+<text x="468" y="84" font-size="12" fill="#17202a" text-anchor="middle">atributo</text>
+<text x="468" y="106" font-size="12" fill="#17202a" text-anchor="middle">sempre com</text>
+<text x="468" y="128" font-size="12" fill="#17202a" text-anchor="middle">aspas</text>
+<rect x="525" y="32" width="95" height="110" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="525" y="32" width="95" height="32" rx="8" fill="#b3261e"/>
+<text x="572" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Entidades</text>
+<text x="572" y="84" font-size="12" fill="#17202a" text-anchor="middle">&amp;amp; &amp;lt;</text>
+<text x="572" y="106" font-size="12" fill="#17202a" text-anchor="middle">&amp;gt; &amp;apos;</text>
+<text x="572" y="128" font-size="12" fill="#17202a" text-anchor="middle">&amp;quot;</text>
+</svg>
+<ul>
+<li>XML (eXtensible Markup Language) é extensível: você cria as próprias tags. Ele descreve dados, ao contrário do HTML, que descreve apresentação.</li>
+<li>A especificação W3C pede "exactly one element, called the root, or document element".</li>
+<li>Regras de documento <strong>bem formado</strong>: uma raiz; toda tag aberta é fechada (ou é vazia, como &lt;br/&gt;); aninhamento correto, sem cruzar tags; maiúsculas e minúsculas diferem (&lt;Nome&gt; não fecha com &lt;/nome&gt;); valores de atributo entre aspas; atributo sem repetição no mesmo elemento.</li>
+<li>Entidades que não precisam ser declaradas: "amp, lt, gt, apos, quot" (&amp;amp; &amp;lt; &amp;gt; &amp;apos; &amp;quot;). No exemplo, Ana &amp;amp; Bia vira "Ana &amp; Bia".</li>
+<li>A primeira linha (prólogo) &lt;?xml version="1.0" encoding="UTF-8"?&gt; é opcional, mas recomendada. Comentários: &lt;!-- ... --&gt;. Trecho literal: &lt;![CDATA[ ... ]]&gt;.</li>
+<li>Teste com xmllint: &lt;a&gt;&lt;b&gt;&lt;/a&gt;&lt;/b&gt; dá "Opening and ending tag mismatch". Documento malformado não é XML: o parser para no primeiro erro.</li>
+</ul>
+
+<h3>Válido: DTD e XML Schema</h3>
+<ul>
+<li>"An XML document is valid if it has an associated document type declaration" e "complies with the constraints expressed in it". Todo documento válido é bem formado; o contrário não vale.</li>
+<li>A <strong>DTD</strong> é o jeito antigo: sintaxe própria, quase sem tipos de dados.</li>
+<li>O <strong>XML Schema</strong> (XSD) "offers facilities for describing the structure" e restringe o conteúdo de documentos XML. É escrito em XML, tem tipos (xs:string, xs:decimal, xs:integer, xs:boolean, xs:date, xs:time) e entende namespaces.</li>
+</ul>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;xs:element name="turma"&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:sequence&gt;
+        &lt;xs:element name="aluno" maxOccurs="unbounded"&gt;
+          &lt;xs:complexType&gt;
+            &lt;xs:sequence&gt;
+              &lt;xs:element name="nome" type="xs:string"/&gt;
+              &lt;xs:element name="nota" type="xs:decimal"/&gt;
+              &lt;xs:element name="email" type="xs:string" minOccurs="0"/&gt;
+            &lt;/xs:sequence&gt;
+            &lt;xs:attribute name="matricula" type="xs:integer" use="required"/&gt;
+          &lt;/xs:complexType&gt;
+        &lt;/xs:element&gt;
+      &lt;/xs:sequence&gt;
+    &lt;/xs:complexType&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;</code></pre>
+<ul>
+<li>xs:complexType descreve elemento com filhos ou atributos; elemento simples "can contain only text". xs:sequence exige os filhos naquela ordem; xs:choice pede um entre vários; xs:all aceita qualquer ordem.</li>
+<li>minOccurs e maxOccurs dizem quantas vezes o elemento aparece; o padrão é 1 e 1. maxOccurs="unbounded" libera repetição; minOccurs="0" torna opcional (o email no exemplo).</li>
+<li>Atributos: use="required" obriga; default dá valor quando nenhum é informado; fixed impõe um valor que não pode ser outro.</li>
+<li>Teste com xmllint: o turma.xml passou ("validates"); trocando a nota para "sete", deu "'sete' is not a valid value of the atomic type 'xs:decimal'".</li>
+<li><strong>Namespace</strong> evita conflito de nomes: xmlns:xs liga o prefixo xs ao endereço do XML Schema.</li>
+</ul>
+
+<h3>Ler e transformar XML</h3>
+<ul>
+<li><strong>DOM</strong>: carrega o documento inteiro como árvore na memória; permite navegar e alterar. <strong>SAX</strong>: lê em sequência e dispara eventos (início e fim de tag); gasta pouca memória, mas não volta atrás.</li>
+<li><strong>XPath</strong> seleciona partes do documento (/turma/aluno[nota&gt;8]/nome). <strong>XSLT</strong> transforma XML em outro XML, HTML ou texto.</li>
+</ul>
+
+<h3>JSON</h3>
+<p>"JavaScript Object Notation (JSON) is a lightweight, text-based, language-independent data interchange format." Tem quatro tipos primitivos, "strings, numbers, booleans, and null", e dois estruturados, "objects and arrays".</p>
+<pre><code>{
+  "nome": "Ana",
+  "idade": 30,
+  "ativo": true,
+  "tags": ["a", "b"],
+  "chefe": null,
+  "endereco": { "cidade": "Porto Alegre", "uf": "RS" }
+}</code></pre>
+<svg viewBox="0 0 620 182" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tipos do JSON. Primitivos: string entre aspas duplas, number, boolean true ou false, e null. Estruturados: objeto, coleção não ordenada de pares nome e valor entre chaves; e array, sequência ordenada de valores entre colchetes.</title>
+<rect x="130" y="4" width="360" height="34" rx="22" fill="#455a64"/>
+<text x="310" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">JSON</text>
+<line x1="310" y1="38" x2="48" y2="72" stroke="#0b4f8f" stroke-width="3"/>
+<rect x="0" y="72" width="95" height="30" rx="8" fill="#0b4f8f"/>
+<text x="48" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">string</text>
+<rect x="0" y="108" width="95" height="70" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="48" y="128" font-size="12" fill="#17202a" text-anchor="middle">&quot;texto&quot;</text>
+<text x="48" y="150" font-size="12" fill="#17202a" text-anchor="middle">aspas</text>
+<text x="48" y="166" font-size="12" fill="#17202a" text-anchor="middle">duplas</text>
+<line x1="310" y1="38" x2="152" y2="72" stroke="#2e7d32" stroke-width="3"/>
+<rect x="105" y="72" width="95" height="30" rx="8" fill="#2e7d32"/>
+<text x="152" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">number</text>
+<rect x="105" y="108" width="95" height="70" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="152" y="128" font-size="12" fill="#17202a" text-anchor="middle">30, 8.5</text>
+<text x="152" y="150" font-size="12" fill="#17202a" text-anchor="middle">sem aspas</text>
+<line x1="310" y1="38" x2="258" y2="72" stroke="#b5562b" stroke-width="3"/>
+<rect x="210" y="72" width="95" height="30" rx="8" fill="#b5562b"/>
+<text x="258" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">boolean</text>
+<rect x="210" y="108" width="95" height="70" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="258" y="128" font-size="12" fill="#17202a" text-anchor="middle">true</text>
+<text x="258" y="150" font-size="12" fill="#17202a" text-anchor="middle">false</text>
+<line x1="310" y1="38" x2="362" y2="72" stroke="#455a64" stroke-width="3"/>
+<rect x="315" y="72" width="95" height="30" rx="8" fill="#455a64"/>
+<text x="362" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">null</text>
+<rect x="315" y="108" width="95" height="70" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<text x="362" y="128" font-size="12" fill="#17202a" text-anchor="middle">ausência</text>
+<text x="362" y="150" font-size="12" fill="#17202a" text-anchor="middle">de valor</text>
+<line x1="310" y1="38" x2="468" y2="72" stroke="#6a3d9a" stroke-width="3"/>
+<rect x="420" y="72" width="95" height="30" rx="8" fill="#6a3d9a"/>
+<text x="468" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">objeto</text>
+<rect x="420" y="108" width="95" height="70" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="468" y="128" font-size="12" fill="#17202a" text-anchor="middle">{ &quot;n&quot;: v }</text>
+<text x="468" y="150" font-size="12" fill="#17202a" text-anchor="middle">pares</text>
+<line x1="310" y1="38" x2="572" y2="72" stroke="#b3261e" stroke-width="3"/>
+<rect x="525" y="72" width="95" height="30" rx="8" fill="#b3261e"/>
+<text x="572" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">array</text>
+<rect x="525" y="108" width="95" height="70" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<text x="572" y="128" font-size="12" fill="#17202a" text-anchor="middle">[ 1, 2 ]</text>
+<text x="572" y="150" font-size="12" fill="#17202a" text-anchor="middle">ordenado</text>
+</svg>
+<ul>
+<li>Objeto: "an unordered collection of zero or more name/value pairs", entre chaves. Array: "an ordered sequence of zero or more values", entre colchetes.</li>
+<li>Os nomes "SHOULD be unique", e os literais "MUST be lowercase": true, false e null.</li>
+<li>Em JSON, nome e texto usam <strong>aspas duplas</strong>. Não há comentários, vírgula sobrando no fim, undefined nem datas como tipo (data vira texto).</li>
+<li>Teste no Node 22: JSON.parse("{'nome':'Ana'}") lança SyntaxError por causa das aspas simples. JSON.stringify converte objeto em texto.</li>
+</ul>
+
+<h3>XML × JSON</h3>
+<table>
+<thead><tr><th>Ponto</th><th>XML</th><th>JSON</th></tr></thead>
+<tbody>
+<tr><td>Estrutura</td><td>Tags, atributos, uma raiz</td><td>Objetos e arrays</td></tr>
+<tr><td>Tipos</td><td>Tudo é texto; tipos vêm do schema</td><td>string, number, boolean, null</td></tr>
+<tr><td>Validação</td><td>DTD ou XML Schema</td><td>JSON Schema (opcional)</td></tr>
+<tr><td>Tamanho</td><td>Mais verboso (abre e fecha tag)</td><td>Mais enxuto</td></tr>
+<tr><td>Uso típico</td><td>SOAP, documentos, configuração</td><td>APIs REST e GraphQL, navegador</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>Bem formado: regras de sintaxe. Válido: segue DTD ou schema.</li>
+<li>Todo válido é bem formado; nem todo bem formado é válido.</li>
+<li>XML diferencia maiúsculas de minúsculas.</li>
+<li>minOccurs e maxOccurs valem 1 por padrão.</li>
+<li>JSON: aspas duplas, sem comentários; true, false e null minúsculos.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>XML: uma raiz, tags fechadas e bem aninhadas, atributos com aspas.</li>
+<li>Cinco entidades: amp, lt, gt, apos, quot.</li>
+<li>XSD: complexType, sequence, tipos xs:, minOccurs e maxOccurs.</li>
+<li>DOM carrega a árvore; SAX lê por eventos.</li>
+<li>JSON: quatro primitivos e dois estruturados.</li>
+</ul>
+</div>

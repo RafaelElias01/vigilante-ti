@@ -1,0 +1,167 @@
+<h2>PHP, sessões e cookies</h2>
+
+<p>O <strong>PHP</strong> é uma linguagem de script de uso geral muito usada no desenvolvimento web. A documentação explica a diferença para o JavaScript do navegador: no PHP, "the code is executed on the server, generating HTML which is then sent to the client". Quem visita a página recebe só o resultado, nunca o código.</p>
+
+<svg viewBox="0 0 620 116" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Como uma página PHP chega ao navegador. O navegador pede a página. O servidor web passa o arquivo para o PHP. O PHP executa o código, consulta o banco se precisar e gera HTML. O navegador recebe só o HTML, sem o código.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">PHP roda no servidor</text>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="0" y="32" width="138" height="80" rx="8" fill="#0b4f8f"/>
+<text x="69" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Pedido</text>
+<text x="69" y="76" font-size="12" fill="#ffffff" text-anchor="middle">navegador pede</text>
+<text x="69" y="92" font-size="12" fill="#ffffff" text-anchor="middle">pagina.php</text>
+<line x1="140" y1="72" x2="156" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="160" y="32" width="138" height="80" rx="8" fill="#455a64"/>
+<text x="230" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Servidor</text>
+<text x="230" y="76" font-size="12" fill="#ffffff" text-anchor="middle">repassa ao</text>
+<text x="230" y="92" font-size="12" fill="#ffffff" text-anchor="middle">interpretador PHP</text>
+<line x1="301" y1="72" x2="317" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="321" y="32" width="138" height="80" rx="8" fill="#6a3d9a"/>
+<text x="390" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Execução</text>
+<text x="390" y="76" font-size="12" fill="#ffffff" text-anchor="middle">roda o código;</text>
+<text x="390" y="92" font-size="12" fill="#ffffff" text-anchor="middle">gera HTML</text>
+<line x1="462" y1="72" x2="478" y2="72" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
+<rect x="482" y="32" width="138" height="80" rx="8" fill="#2e7d32"/>
+<text x="551" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Resposta</text>
+<text x="551" y="76" font-size="12" fill="#ffffff" text-anchor="middle">cliente recebe só</text>
+<text x="551" y="92" font-size="12" fill="#ffffff" text-anchor="middle">o HTML</text>
+</svg>
+
+<h3>Sintaxe essencial</h3>
+<pre><code>&lt;?php
+$nome = "Ana";
+echo "Olá, $nome!\n";          // aspas duplas interpretam
+echo 'Olá, $nome!' . "\n";     // aspas simples, não
+function dobro(int $n): int { return $n * 2; }
+echo dobro(21), "\n";
+var_dump(0 == "0", 0 === "0", "10" == "1e1");
+$aluno = ["nome" =&gt; "Ana", "nota" =&gt; 8.5];
+foreach ($aluno as $campo =&gt; $valor) echo "$campo=$valor ";</code></pre>
+<p>Saída (PHP 8.3):</p>
+<pre><code>Olá, Ana!
+Olá, $nome!
+42
+bool(true)
+bool(false)
+bool(true)
+nome=Ana nota=8.5</code></pre>
+<ul>
+<li>O código fica entre &lt;?php e ?&gt;; cada instrução termina com ponto e vírgula. Variáveis começam com $ e diferenciam maiúsculas e minúsculas ($nome e $Nome são duas).</li>
+<li>Tipagem dinâmica, com declaração de tipos opcional nos parâmetros e no retorno (int $n): int).</li>
+<li>O ponto concatena textos. Aspas duplas interpretam variáveis dentro do texto; aspas simples não interpretam.</li>
+<li>Arrays são mapas ordenados: índice numérico ou chave em texto (["nome" =&gt; "Ana"]). foreach percorre.</li>
+<li>== compara convertendo tipos; === compara valor e tipo. No PHP 8, "10" == "1e1" dá true, porque os dois textos são numéricos.</li>
+<li>echo e print escrevem na saída; include e require trazem outro arquivo (require para o script se o arquivo faltar).</li>
+</ul>
+
+<h3>Formulários e superglobais</h3>
+<pre><code>&lt;form method="post" action="salvar.php"&gt;
+  &lt;input name="comentario"&gt;
+  &lt;button&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php // salvar.php
+$texto = $_POST['comentario'] ?? '';
+echo htmlspecialchars($texto);   // &lt;script&gt; vira &amp;lt;script&amp;gt;</code></pre>
+<ul>
+<li><strong>Superglobais</strong> são variáveis disponíveis em qualquer escopo: $GLOBALS, $_SERVER, $_GET, $_POST, $_FILES, $_COOKIE, $_SESSION, $_REQUEST e $_ENV.</li>
+<li>$_GET traz os dados da URL (?id=7); $_POST, os do corpo do formulário enviado por POST; $_FILES, os arquivos enviados; $_REQUEST junta GET, POST e cookies.</li>
+<li>Nunca confie no dado do usuário: htmlspecialchars converte &lt; em &amp;lt; e impede XSS; no banco, use consultas preparadas (PDO com parâmetros) contra SQL injection.</li>
+</ul>
+
+<h3>Cookies</h3>
+<ul>
+<li>Cookie é um dado pequeno que o servidor manda com o cabeçalho Set-Cookie e que o navegador devolve nas próximas requisições ao mesmo site.</li>
+<li>Cookie <strong>de sessão</strong> não tem Expires nem Max-Age e some ao fechar o navegador; cookie <strong>permanente</strong> tem data de validade.</li>
+<li>Atributos de segurança: <strong>HttpOnly</strong> (o JavaScript não lê, o que protege contra roubo por XSS), <strong>Secure</strong> (só vai por HTTPS) e <strong>SameSite</strong> (Strict, Lax ou None; None exige Secure), que ajuda contra CSRF.</li>
+<li>No PHP, setcookie() envia o cookie. Ele vai num cabeçalho, então precisa ser chamado antes de qualquer saída (até um espaço antes de &lt;?php atrapalha).</li>
+<li>O cookie só aparece em $_COOKIE na próxima carga da página, porque é o navegador quem o devolve.</li>
+</ul>
+<pre><code>&lt;?php
+setcookie('tema', 'escuro', [
+    'expires'  =&gt; time() + 30 * 24 * 3600,   // permanente: 30 dias
+    'path'     =&gt; '/',
+    'secure'   =&gt; true,
+    'httponly' =&gt; true,
+    'samesite' =&gt; 'Lax',
+]);
+// só na PRÓXIMA requisição: $_COOKIE['tema'] === 'escuro'
+// resposta HTTP enviada: Set-Cookie: tema=escuro; expires=...; secure; HttpOnly; SameSite=Lax</code></pre>
+
+<h3>Sessões</h3>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Sessão no PHP. session_start cria ou retoma a sessão, antes de qualquer saída. O navegador guarda só o identificador no cookie PHPSESSID. Os dados ficam no servidor, em $_SESSION. session_destroy encerra no logout.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Sessão: o dado fica no servidor</text>
+<rect x="0" y="32" width="148" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
+<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Início</text>
+<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">session_start</text>
+<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">antes de</text>
+<text x="74" y="128" font-size="12" fill="#17202a" text-anchor="middle">qualquer saída</text>
+<rect x="158" y="32" width="148" height="110" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="158" y="32" width="148" height="32" rx="8" fill="#b5562b"/>
+<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Navegador</text>
+<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">só o ID</text>
+<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">PHPSESSID</text>
+<rect x="315" y="32" width="148" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="315" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
+<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Servidor</text>
+<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">dados em</text>
+<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">$_SESSION</text>
+<rect x="472" y="32" width="148" height="110" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="472" y="32" width="148" height="32" rx="8" fill="#b3261e"/>
+<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Fim</text>
+<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">$_SESSION=[]</text>
+<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">session_</text>
+<text x="546" y="128" font-size="12" fill="#17202a" text-anchor="middle">destroy</text>
+</svg>
+<ul>
+<li>A sessão guarda dados <strong>no servidor</strong>, ligados a um visitante. O navegador recebe só um identificador, por padrão no cookie PHPSESSID (conferido em session.name no PHP 8.3).</li>
+<li>session_start() cria ou retoma a sessão e precisa vir antes de qualquer saída, como setcookie. Depois, é só ler e gravar em $_SESSION.</li>
+<li>Por padrão os dados ficam em arquivos no servidor (save handler files); dá para usar banco de dados ou Redis.</li>
+<li>Para sair: session_unset() ou $_SESSION = [] limpa os dados; session_destroy() apaga a sessão no servidor.</li>
+<li>Ao fazer login, chame session_regenerate_id(true): troca o identificador e evita a fixação de sessão (session fixation).</li>
+</ul>
+<pre><code>&lt;?php
+session_start();
+if (login_valido($_POST['usuario'], $_POST['senha'])) {
+    session_regenerate_id(true);
+    $_SESSION['usuario'] = $_POST['usuario'];
+}
+echo $_SESSION['usuario'] ?? 'visitante';
+
+// logout.php
+session_start();
+$_SESSION = [];
+session_destroy();</code></pre>
+
+<table>
+<thead><tr><th>Ponto</th><th>Cookie</th><th>Sessão</th></tr></thead>
+<tbody>
+<tr><td>Onde fica o dado</td><td>No navegador</td><td>No servidor</td></tr>
+<tr><td>O que viaja</td><td>O próprio valor</td><td>Só o identificador (PHPSESSID)</td></tr>
+<tr><td>No PHP</td><td>setcookie e $_COOKIE</td><td>session_start e $_SESSION</td></tr>
+<tr><td>Segurança</td><td>O usuário pode ver e alterar</td><td>Usuário não vê o conteúdo</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>PHP roda no servidor; o cliente recebe só o HTML.</li>
+<li>Aspas simples não interpretam variáveis.</li>
+<li>setcookie e session_start antes de qualquer saída.</li>
+<li>Cookie novo só aparece em $_COOKIE na próxima página.</li>
+<li>Sessão: dado no servidor; no navegador, só o ID.</li>
+<li>HttpOnly: JavaScript não lê o cookie.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Superglobais: $_GET, $_POST, $_COOKIE, $_SESSION, $_SERVER, $_FILES.</li>
+<li>htmlspecialchars contra XSS; PDO preparado contra SQL injection.</li>
+<li>Cookie de sessão some ao fechar; permanente tem validade.</li>
+<li>Logout: limpar $_SESSION e session_destroy.</li>
+<li>Login: session_regenerate_id contra fixação.</li>
+</ul>
+</div>

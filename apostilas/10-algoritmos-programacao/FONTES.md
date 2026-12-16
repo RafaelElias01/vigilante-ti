@@ -442,3 +442,47 @@ Páginas abertas com WebFetch nesta sessão (15/12/2026). Os endereços www.ime.
 - Questões A112, A116, A120: conferidas rodando code-D/12/qA112, qA116, qA120; A114 com code-D/12/qA114.py; A113 (ordem de catch) com code-D/12/ordem; A115 e A118 com tipagem.py, tipagem.c e colecoes.py.
 - NÃO CONFERIDO com fonte: definição de "estruturado" como imperativo sem goto; "OO costuma ser imperativo dentro dos métodos"; classificação forte × fraca (não há definição oficial única; o capítulo e a A115 usam a classificação comum e mostram o comportamento rodando); "Python não tem exceção verificada" (conferido só rodando: raise sem declaração).
 
+
+## Complemento de 16/12/2026 (capítulos 13 a 19, questões A121–A183)
+
+Itens do edital PGE-RS 2021 que faltavam: JavaScript e os paradigmas declarativo e reativo; HTML5, CSS3 e Bootstrap; XML, XML Schema e JSON; web services (SOAP, WSDL, UDDI, REST e GraphQL); PHP, sessões e cookies; Node.js, Vue.js e Ember.js; Spring e Maven. Páginas lidas em 16/12/2026.
+
+- **Cap. 13 (JavaScript):**
+  - Promise, then, catch, async/await — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises — "A Promise is an object representing the eventual completion or failure of an asynchronous operation." / "The then() function returns a new promise" / "catch(failureCallback) is short for then(null, failureCallback)" / "async/await builds on promises"
+  - Closures, var × let/const — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures — "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)."
+  - == × === — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality e .../Strict_equality
+  - ReactiveX — https://reactivex.io/intro.html — "ReactiveX is a library for composing asynchronous and event-based programs by using observable sequences." / "An Observable is the asynchronous/push dual to the synchronous/pull Iterable."
+  - Manifesto Reativo — https://www.reactivemanifesto.org/ — Responsive, Resilient, Elastic, Message Driven, com as frases citadas.
+- **Cap. 14 (HTML5, CSS3, Bootstrap):**
+  - Elementos semânticos — https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents
+  - h1–h6, required, placeholder — páginas de referência dos elementos e atributos na MDN.
+  - Especificidade — https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity — colunas ID-CLASS-TYPE; inline; "the only way to override inline styles is by using !important"
+  - Modelo de caixa — https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model — exemplo "350 + 25 + 25 + 5 + 5" = 410px; border-box.
+  - Flexbox — https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox — "one-dimensional layout method"; justify-content no eixo principal.
+  - Grid do Bootstrap 5.3 — https://getbootstrap.com/docs/5.3/layout/grid/ e https://getbootstrap.com/docs/5.3/layout/breakpoints/ — 12 colunas, seis faixas, min-width; xs <576, sm 576, md 768, lg 992, xl 1200, xxl 1400.
+- **Cap. 15 (XML e JSON):**
+  - XML 1.0 — https://www.w3.org/TR/xml/ — "exactly one element, called the root"; documento válido; entidades amp, lt, gt, apos, quot.
+  - XML Schema 1.1 — https://www.w3.org/TR/xmlschema11-1/ (resumo) e https://www.w3schools.com/xml/schema_simple.asp (tipos comuns, default, fixed).
+  - JSON — https://www.rfc-editor.org/rfc/rfc8259 — "lightweight, text-based, language-independent data interchange format"; quatro primitivos e dois estruturados; nomes SHOULD be unique; literais MUST be lowercase.
+- **Cap. 16 (web services):**
+  - SOAP 1.2 — https://www.w3.org/TR/soap12-part1/ — "lightweight protocol intended for exchanging structured information"; Envelope, Header opcional, Body obrigatório; Fault com Code e Reason.
+  - WSDL 2.0 — https://www.w3.org/TR/wsdl20/ — "an XML language for describing Web services"; interface, binding, service, endpoint.
+  - UDDI — ajuda do Eclipse sobre UDDI (help.eclipse.org, Web Tools Platform) — páginas brancas, amarelas (NAICS, ISO 3166, UNSPSC) e verdes.
+  - GraphQL — https://graphql.org/learn/ e https://graphql.org/learn/schema/ — "a query language for APIs and a runtime for fulfilling those queries with your existing data"; Query, Mutation, Subscription; Int, Float, String, Boolean, ID.
+- **Cap. 17 (PHP):**
+  - O que é PHP — https://www.php.net/manual/en/intro-whatis.php — "the code is executed on the server, generating HTML which is then sent to the client"
+  - Sessões — https://www.php.net/manual/en/session.examples.basic.php e https://www.php.net/manual/en/intro.session.php
+  - setcookie — https://www.php.net/manual/en/function.setcookie.php — antes de qualquer saída; $_COOKIE só na próxima carga.
+  - Superglobais — https://www.php.net/manual/en/language.variables.superglobals.php
+  - Cookies HTTP — https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies — sessão × permanente; HttpOnly, Secure, SameSite.
+- **Cap. 18 (Node.js, Vue.js, Ember.js):**
+  - Node.js — https://nodejs.org/en/about — "asynchronous event-driven JavaScript runtime"; "the process never blocks except when the I/O is performed using synchronous methods"
+  - Vue — https://vuejs.org/guide/introduction.html — declarative rendering, reactivity, "The Progressive Framework", SFC, Options e Composition API.
+  - Ember.js — https://en.wikipedia.org/wiki/Ember.js — component-service pattern, CoC e DRY, Ember CLI, Ember Data, Yehuda Katz, 2011.
+- **Cap. 19 (Maven e Spring):**
+  - POM — https://maven.apache.org/guides/introduction/introduction-to-the-pom.html
+  - Ciclo de vida — https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html — default, clean, site; validate, compile, test, package, verify, install, deploy.
+  - IoC e DI — https://docs.spring.io/spring-framework/reference/core/beans/introduction.html — DI "is a specialized form of IoC"; BeanFactory e ApplicationContext.
+  - Spring Boot — https://spring.io/projects/spring-boot — "stand-alone, production-grade"; servidores embutidos; "no requirement for XML configuration".
+- **Saídas conferidas rodando:** Node 22 (closure 1 2 3; var 3 3 3 e let 0 1 2; 0=='0' true e 0==='0' false; filter/map/reduce [8,10,11] e 29; ordem A, B, C; JSON.parse com aspas simples dá SyntaxError; servidor http na porta 3000 devolvendo {"ok":true,"rota":"/teste"}); PHP 8.3 (interpolação, dobro(21)=42, comparações, htmlspecialchars, session.name = PHPSESSID); xmllint (turma.xml valida contra o XSD; "sete" falha como xs:decimal; tags cruzadas dão "Opening and ending tag mismatch").
+- NÃO CONFERIDO com fonte: lista das seis restrições do REST e definição de métodos seguros e idempotentes (resumo comum da tese de Fielding e da RFC 9110, não reabertos hoje); nomes do WSDL 1.1 (message, portType, port); detalhes do motor de templates do Ember (HTMLBars, Glimmer); exemplos de Spring e Vue não foram executados (sem Java Spring nem Vue instalados aqui).

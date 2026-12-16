@@ -1,0 +1,223 @@
+<h2>HTML5, CSS3 e Bootstrap</h2>
+
+<p>Toda página web tem três camadas: <strong>HTML</strong> dá a estrutura e o significado, <strong>CSS</strong> dá a aparência e <strong>JavaScript</strong> dá o comportamento. O edital pede HTML5, CSS3 e o framework <strong>Bootstrap</strong>, que junta CSS e JavaScript prontos para montar telas responsivas.</p>
+
+<h3>HTML5: estrutura e semântica</h3>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Notícias&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Portal&lt;/h1&gt;&lt;nav&gt;&lt;a href="/"&gt;Início&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Edital publicado&lt;/h2&gt;
+      &lt;section&gt;&lt;h3&gt;Datas&lt;/h3&gt;&lt;p&gt;Inscrições abertas.&lt;/p&gt;&lt;/section&gt;
+    &lt;/article&gt;
+    &lt;aside&gt;Links relacionados&lt;/aside&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;Contato&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<svg viewBox="0 0 620 140" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Elementos semânticos do HTML5. header: cabeçalho, conteúdo introdutório. nav: navegação principal. main: conteúdo único da página, uma vez só. article: bloco que faz sentido sozinho, como um post. section: parte temática, de preferência com título. aside e footer: conteúdo lateral relacionado e rodapé.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">HTML5 semântico: cada bloco diz o que é</text>
+<rect x="0" y="32" width="95" height="104" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="95" height="32" rx="8" fill="#0b4f8f"/>
+<text x="48" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">header</text>
+<text x="48" y="84" font-size="12" fill="#17202a" text-anchor="middle">introdução</text>
+<text x="48" y="106" font-size="12" fill="#17202a" text-anchor="middle">e cabeçalho</text>
+<rect x="105" y="32" width="95" height="104" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<rect x="105" y="32" width="95" height="32" rx="8" fill="#00695c"/>
+<text x="152" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">nav</text>
+<text x="152" y="84" font-size="12" fill="#17202a" text-anchor="middle">navegação</text>
+<text x="152" y="106" font-size="12" fill="#17202a" text-anchor="middle">principal</text>
+<rect x="210" y="32" width="95" height="104" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="210" y="32" width="95" height="32" rx="8" fill="#6a3d9a"/>
+<text x="258" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">main</text>
+<text x="258" y="84" font-size="12" fill="#17202a" text-anchor="middle">conteúdo</text>
+<text x="258" y="100" font-size="12" fill="#17202a" text-anchor="middle">único;</text>
+<text x="258" y="122" font-size="12" fill="#17202a" text-anchor="middle">uma vez só</text>
+<rect x="315" y="32" width="95" height="104" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="315" y="32" width="95" height="32" rx="8" fill="#2e7d32"/>
+<text x="362" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">article</text>
+<text x="362" y="84" font-size="12" fill="#17202a" text-anchor="middle">faz sentido</text>
+<text x="362" y="106" font-size="12" fill="#17202a" text-anchor="middle">sozinho</text>
+<rect x="420" y="32" width="95" height="104" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="95" height="32" rx="8" fill="#b5562b"/>
+<text x="468" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">section</text>
+<text x="468" y="84" font-size="12" fill="#17202a" text-anchor="middle">parte de um</text>
+<text x="468" y="106" font-size="12" fill="#17202a" text-anchor="middle">tema;</text>
+<text x="468" y="122" font-size="12" fill="#17202a" text-anchor="middle">título</text>
+<rect x="525" y="32" width="95" height="104" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<rect x="525" y="32" width="95" height="32" rx="8" fill="#455a64"/>
+<text x="572" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">aside/footer</text>
+<text x="572" y="84" font-size="12" fill="#17202a" text-anchor="middle">lateral e</text>
+<text x="572" y="106" font-size="12" fill="#17202a" text-anchor="middle">rodapé</text>
+</svg>
+<ul>
+<li>O HTML5 começa com o doctype curto &lt;!DOCTYPE html&gt; e trouxe elementos <strong>semânticos</strong>, que dizem o que o bloco é, e não só como ele aparece.</li>
+<li>&lt;header&gt; "represents a group of introductory content"; &lt;nav&gt; "contains the main navigation functionality for the page".</li>
+<li>&lt;main&gt; "is for content unique to this page. Use &lt;main&gt; only once per page".</li>
+<li>&lt;article&gt; "encloses a block of related content that makes sense on its own without the rest of the page (for example, a single blog post)".</li>
+<li>&lt;section&gt; agrupa "a single part of the page that constitutes one single piece of functionality", e o ideal é começar com um título.</li>
+<li>&lt;aside&gt; traz conteúdo "not directly related to the main content"; &lt;footer&gt; "represents a group of end content for a page".</li>
+<li>Títulos: "The &lt;h1&gt; to &lt;h6&gt; HTML elements represent six levels of section headings."</li>
+<li>Semântica ajuda leitores de tela (acessibilidade) e buscadores. &lt;div&gt; e &lt;span&gt; não têm significado: servem só para agrupar.</li>
+</ul>
+
+<h3>Formulários e mídia no HTML5</h3>
+<ul>
+<li>Tipos de input da era HTML5: email, url, tel, number, range, date, time, datetime-local, month, week, color e search. O navegador valida e mostra teclados próprios no celular.</li>
+<li>"required is a Boolean attribute which, if present, indicates that the user must specify a value for the input before the owning form can be submitted."</li>
+<li>placeholder "provides a brief hint to the user", mas não substitui o &lt;label&gt;: some quando a pessoa digita e não é bem lido por leitores de tela.</li>
+<li>Mídia sem plugin: &lt;audio&gt;, &lt;video&gt;, &lt;canvas&gt; (desenho por script) e &lt;svg&gt; (vetor). APIs comuns: localStorage e sessionStorage (dados no navegador), geolocalização e arrastar e soltar.</li>
+</ul>
+
+<h3>CSS3: regras, cascata e especificidade</h3>
+<pre><code>p { color: gray; }              /* 0-0-1 */
+.destaque { color: blue; }     /* 0-1-0 */
+#aviso { color: red; }         /* 1-0-0 */
+nav a:hover { color: green; }  /* 0-1-2: pseudoclasse + 2 tipos */
+
+&lt;p id="aviso" class="destaque"&gt;Que cor?&lt;/p&gt;   &lt;!-- vermelho: o ID pesa mais --&gt;</code></pre>
+<ul>
+<li>Três formas de aplicar CSS: atributo style (inline), bloco &lt;style&gt; na página (interno) e arquivo externo com &lt;link rel="stylesheet"&gt;. O externo é o preferido: um arquivo serve o site inteiro.</li>
+<li><strong>Especificidade</strong> "is the weight that browsers use in the cascade algorithm to determine the CSS declaration that is the most relevant to an element".</li>
+<li>Peso em três colunas, ID-CLASSE-TIPO: cada #id soma 1-0-0; cada classe, atributo ou pseudoclasse (:hover) soma 0-1-0; cada tipo (p, h1) ou pseudoelemento (::before) soma 0-0-1.</li>
+<li>Estilo inline vale como 1-0-0-0, e "the only way to override inline styles is by using !important". Usar !important para vencer especificidade "is considered a bad practice".</li>
+<li>Empate de especificidade: vence a regra que vem por último.</li>
+</ul>
+<svg viewBox="0 0 620 192" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Especificidade do CSS, da mais forte para a mais fraca. Estilo inline: peso 1-0-0-0, só perde para important. ID: 1-0-0. Classe, atributo e pseudoclasse: 0-1-0. Tipo e pseudoelemento: 0-0-1. Empate: vence a última regra.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quem ganha no CSS?</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="32" width="110" height="33" rx="8" fill="#b3261e"/>
+<text x="55" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">inline</text>
+<text x="122" y="52" font-size="12" fill="#17202a" text-anchor="start">1-0-0-0; só !important vence</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="73" width="110" height="33" rx="8" fill="#b5562b"/>
+<text x="55" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">#id</text>
+<text x="122" y="94" font-size="12" fill="#17202a" text-anchor="start">1-0-0</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="114" width="110" height="33" rx="8" fill="#0b4f8f"/>
+<text x="55" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">.classe</text>
+<text x="122" y="134" font-size="12" fill="#17202a" text-anchor="start">0-1-0 (também [atributo] e :hover)</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="155" width="110" height="33" rx="8" fill="#2e7d32"/>
+<text x="55" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">tipo</text>
+<text x="122" y="176" font-size="12" fill="#17202a" text-anchor="start">0-0-1 (p, h1, ::before)</text>
+</svg>
+
+<h3>Modelo de caixa</h3>
+<svg viewBox="0 0 620 192" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Modelo de caixa do CSS, de dentro para fora. Conteúdo: medido por width e height no modelo padrão. Padding: espaço interno. Borda: contorno. Margem: espaço externo entre caixas. Com box-sizing border-box, padding e borda entram dentro do width.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Modelo de caixa: de dentro para fora</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="32" width="120" height="33" rx="8" fill="#0b4f8f"/>
+<text x="60" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Conteúdo</text>
+<text x="132" y="52" font-size="12" fill="#17202a" text-anchor="start">width e height (modelo padrão)</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="73" width="120" height="33" rx="8" fill="#2e7d32"/>
+<text x="60" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Padding</text>
+<text x="132" y="94" font-size="12" fill="#17202a" text-anchor="start">espaço interno</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="114" width="120" height="33" rx="8" fill="#b5562b"/>
+<text x="60" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Borda</text>
+<text x="132" y="134" font-size="12" fill="#17202a" text-anchor="start">contorno da caixa</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<rect x="0" y="155" width="120" height="33" rx="8" fill="#455a64"/>
+<text x="60" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Margem</text>
+<text x="132" y="176" font-size="12" fill="#17202a" text-anchor="start">espaço externo, entre caixas</text>
+</svg>
+<ul>
+<li>Toda caixa tem, de dentro para fora: <strong>conteúdo</strong> (width, height), <strong>padding</strong> (espaço interno), <strong>borda</strong> e <strong>margem</strong> (espaço externo, entre caixas).</li>
+<li>No modelo padrão, width e height valem só para o conteúdo; padding e borda somam por fora. Exemplo da MDN: width 350px, padding 25px e borda 5px ocupam "410px wide (350 + 25 + 25 + 5 + 5)".</li>
+<li>Com box-sizing: border-box, "any width is the width of the visible box on the page": padding e borda entram dentro do width.</li>
+</ul>
+
+<h3>Layout: flexbox, grid e responsividade</h3>
+<ul>
+<li>Flexbox "is a one-dimensional layout method for arranging items in rows or columns". O eixo principal (main axis) segue a direção dos itens; o eixo cruzado (cross axis) é perpendicular.</li>
+<li>justify-content "controls where the flex items sit on the main axis"; align-items controla o eixo cruzado.</li>
+<li>CSS Grid organiza em duas dimensões (linhas e colunas ao mesmo tempo), com grid-template-columns.</li>
+<li>Media queries aplicam regras conforme a tela: @media (min-width: 768px) { ... }. Junto com a meta viewport, é a base do design responsivo.</li>
+<li>Recursos do CSS3: border-radius, sombras (box-shadow), gradientes, transições, animações (@keyframes), fontes externas (@font-face) e variáveis (--cor).</li>
+</ul>
+
+<h3>Bootstrap</h3>
+<p>O Bootstrap é um framework de componentes prontos. A página do grid fala em "mobile-first flexbox grid", com "a twelve column system, six default responsive tiers".</p>
+<pre><code>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;&lt;div class="card"&gt;A&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;&lt;div class="card"&gt;B&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;&lt;div class="card"&gt;C&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class="btn btn-primary mt-3"&gt;Enviar&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Faixas do grid do Bootstrap 5, por largura mínima. xs: abaixo de 576 pixels, classe col. sm: a partir de 576. md: a partir de 768. lg: a partir de 992. xl: a partir de 1200. xxl: a partir de 1400. Cada linha tem doze colunas.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Bootstrap: 12 colunas e seis faixas</text>
+<rect x="0" y="32" width="95" height="110" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<rect x="0" y="32" width="95" height="32" rx="8" fill="#455a64"/>
+<text x="48" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">xs</text>
+<text x="48" y="84" font-size="12" fill="#17202a" text-anchor="middle">menos de</text>
+<text x="48" y="106" font-size="12" fill="#17202a" text-anchor="middle">576 px</text>
+<text x="48" y="128" font-size="12" fill="#17202a" text-anchor="middle">col-</text>
+<rect x="105" y="32" width="95" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="105" y="32" width="95" height="32" rx="8" fill="#0b4f8f"/>
+<text x="152" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">sm</text>
+<text x="152" y="84" font-size="12" fill="#17202a" text-anchor="middle">576 px</text>
+<text x="152" y="106" font-size="12" fill="#17202a" text-anchor="middle">col-sm-</text>
+<rect x="210" y="32" width="95" height="110" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="95" height="32" rx="8" fill="#2e7d32"/>
+<text x="258" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">md</text>
+<text x="258" y="84" font-size="12" fill="#17202a" text-anchor="middle">768 px</text>
+<text x="258" y="106" font-size="12" fill="#17202a" text-anchor="middle">col-md-</text>
+<rect x="315" y="32" width="95" height="110" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="315" y="32" width="95" height="32" rx="8" fill="#b5562b"/>
+<text x="362" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">lg</text>
+<text x="362" y="84" font-size="12" fill="#17202a" text-anchor="middle">992 px</text>
+<text x="362" y="106" font-size="12" fill="#17202a" text-anchor="middle">col-lg-</text>
+<rect x="420" y="32" width="95" height="110" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="420" y="32" width="95" height="32" rx="8" fill="#6a3d9a"/>
+<text x="468" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">xl</text>
+<text x="468" y="84" font-size="12" fill="#17202a" text-anchor="middle">1200 px</text>
+<text x="468" y="106" font-size="12" fill="#17202a" text-anchor="middle">col-xl-</text>
+<rect x="525" y="32" width="95" height="110" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="525" y="32" width="95" height="32" rx="8" fill="#b3261e"/>
+<text x="572" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">xxl</text>
+<text x="572" y="84" font-size="12" fill="#17202a" text-anchor="middle">1400 px</text>
+<text x="572" y="106" font-size="12" fill="#17202a" text-anchor="middle">col-xxl-</text>
+</svg>
+<ul>
+<li>"Containers center and horizontally pad your content": .container tem largura fixa por faixa, .container-fluid ocupa 100%.</li>
+<li>"Rows are wrappers for columns." Há "12 template columns available per row"; col-4 ocupa quatro das doze.</li>
+<li>Faixas por largura mínima (min-width): sem infixo abaixo de 576px, sm a partir de 576px, md 768px, lg 992px, xl 1200px e xxl 1400px. Uma classe como col-sm-4 vale do sm para cima.</li>
+<li>No exemplo, cada card ocupa a linha inteira no celular (col-12), metade a partir do md (col-md-6) e um terço a partir do lg (col-lg-4).</li>
+<li>Componentes: navbar, card, modal, alert, botões (btn btn-primary), formulários e utilitários de espaçamento (mt-3, p-2) e cor (text-danger, bg-light).</li>
+</ul>
+
+<div class="atencao">
+<ul>
+<li>&lt;main&gt; só uma vez por página.</li>
+<li>article faz sentido sozinho; section agrupa um tema.</li>
+<li>Especificidade: ID 1-0-0, classe 0-1-0, tipo 0-0-1.</li>
+<li>Inline 1-0-0-0; só !important o vence.</li>
+<li>Modelo padrão: width é só o conteúdo.</li>
+<li>Bootstrap: 12 colunas, mobile-first, min-width.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>HTML estrutura, CSS apresenta, JavaScript dá comportamento.</li>
+<li>Semânticos: header, nav, main, article, section, aside, footer.</li>
+<li>Caixa: conteúdo, padding, borda, margem.</li>
+<li>Flexbox: uma dimensão; Grid: duas.</li>
+<li>Bootstrap: container, row, col; xs, sm, md, lg, xl, xxl.</li>
+</ul>
+</div>
