@@ -8,8 +8,8 @@ Método: busca de termos nos capítulos de `apostilas/*/capitulos/` e na prévia
 
 | Item do edital | Cargo | Situação |
 |---|---|---|
-| NPS (Network Policy Server) | Analista e Técnico | Nenhum capítulo. RADIUS aparece em Redes 05 e Segurança 08 |
-| XCP-NG | Analista | Nenhum capítulo. VirtualBox e VMware estão em Sistemas Operacionais 12 |
+| NPS (Network Policy Server) | Analista e Técnico | Rascunho na prévia 15 (cap. 1, 12 questões). RADIUS aparece em Redes 05 e Segurança 08 |
+| XCP-NG | Analista | Rascunho na prévia 15 (cap. 2, 12 questões). VirtualBox e VMware estão em Sistemas Operacionais 12 |
 
 ## Cobertura fraca (só citação)
 
@@ -49,6 +49,6 @@ Os demais itens (Windows e Linux, TCP/IP, redes, UML, ER, Scrum, XP, arquitetura
 
 ## Sugestão de ordem
 
-1. NPS e XCP-NG: únicos sem nada.
+1. NPS e XCP-NG: rascunho em `apostila-15-previa/`; falta aprovação, revisão com Opus e publicação.
 2. LDAP, Apache e Nginx: caem para os dois cargos e têm pouco texto.
 3. TELNET e CVS: um quadro curto em capítulo existente resolve.
