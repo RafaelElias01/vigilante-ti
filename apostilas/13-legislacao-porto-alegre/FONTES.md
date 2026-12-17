@@ -27,6 +27,44 @@ O **Regimento Interno da Câmara Municipal de Porto Alegre (Resolução nº 1.17
 
 ---
 
+## Cap. 06: Regimento Interno da Câmara
+
+### Fonte pendente
+
+O portal `legislacao.camarapoa.rs.gov.br` respondeu 403 em 17/12/2026. O projeto não usa cópia privada de domínio `leismunicipais.com.br`.
+
+Este capítulo fica em rascunho estrutural. A regra interna não é afirmada com artigo ou prazo sem texto oficial disponível. O programa do edital antigo exige o Regimento da Câmara, mas a ausência da fonte não autoriza inventar seu conteúdo.
+
+---
+
+## Cap. 07: LC 611/2009 e LC 133/1985
+
+### Fontes usadas
+
+| Sigla | Documento | Endereço | Acesso |
+|---|---|---|---|
+| LC611 | Lei Complementar Municipal nº 611/2009 | https://legislacao.portoalegre.rs.gov.br/norma/35980?display | 17/12/2026 |
+| LC133 | Lei Complementar Municipal nº 133/1985 | https://legislacao.portoalegre.rs.gov.br/norma/pesquisar?format=json&tipo=6&numero=133&ano=1985 | 17/12/2026 |
+
+### Regras e trechos
+
+- LC 611/2009, art. 1º, texto oficial baixado em `concursos/camara-porto-alegre-2026/fontes/LC-611.txt`, acesso 17/12/2026: "A elaboração, a redação, a alteração e a consolidação das leis obedecerão ao disposto nesta Lei Complementar."
+- LC 611/2009, art. 2º: "A lei será estruturada em 3 (três) partes básicas: I - parte preliminar; II - parte normativa; III - parte final."
+- LC 611/2009, art. 4º: "A ementa de lei explicitará, de modo objetivo, claro e conciso, o objeto da lei."
+- LC 611/2009, art. 7º, I e IV: "cada lei tratará de um único objeto"; "o mesmo assunto não poderá ser disciplinado por mais de uma lei."
+- LC 611/2009, art. 11: "O artigo é a unidade básica de estruturação do texto legal."
+- LC 611/2009, art. 14: "São atributos da lei a concisão, a simplicidade, a uniformidade, a imperatividade e a precisão."
+- LC 611/2009, art. 15: "A alteração de lei poderá ser feita mediante nova redação, acréscimo ou revogação de dispositivos."
+- LC 611/2009, art. 19: a coletânea reúne leis ou trechos em ordem cronológica; a compilação reúne leis e alterações sem substituição nem inovação; a consolidação reúne toda a matéria em único diploma, com revogação formal.
+- LC 133/1985, art. 1º, texto oficial em `concursos/camara-porto-alegre-2026/fontes/LC-133.txt`, acesso 17/12/2026: "Este Estatuto regula o regime jurídico entre o Município e seus funcionários."
+- LC 133/1985, art. 2º: "Funcionário, para os efeitos deste Estatuto, é a pessoa legalmente investida em cargo público municipal."
+- LC 133/1985, art. 4º: "Os cargos públicos municipais são de provimento efetivo ou em comissão."
+- LC 133/1985, art. 7º: "A primeira investidura em cargo público municipal será precedida de concurso público, de provas ou de provas e títulos, salvo quanto aos cargos em comissão, de livre nomeação e exoneração."
+- LC 133/1985, art. 191: "É vedada a acumulação remunerada de cargos, funções ou empregos do Município, ou deste com os de outras entidades de administração direta ou indireta, federal, estadual ou municipal."
+- LC 133/1985, arts. 198 a 202: exercício irregular gera responsabilidade civil, penal e administrativa; as cominações podem cumular e as instâncias são independentes.
+
+---
+
 ## Cap. 05: ética, probidade e improbidade
 
 ### Fontes usadas
