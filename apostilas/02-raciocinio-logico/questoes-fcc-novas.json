@@ -83,17 +83,18 @@
     "id": "R116",
     "capitulo": "08-razao-proporcao-e-porcentagem",
     "item": 1,
-    "dificuldade": "facil",
-    "enunciado": "Um elevador de serviço estava no 3º andar. Ele desceu 5 andares, subiu 12, desceu 8 e, por fim, desceu 4. Considerando o térreo como andar zero e os subsolos como números negativos, o elevador parou no",
+    "dificuldade": "media",
+    "enunciado": "Em uma prova de 40 questões, cada acerto vale 5 pontos, cada erro retira 2 pontos e cada questão em branco retira 1 ponto. Um candidato deixou 4 questões em branco e obteve 113 pontos. O número de questões que ele acertou é",
     "alternativas": [
-      "2º subsolo",
-      "térreo",
-      "1º subsolo",
-      "5º subsolo",
-      "2º andar"
+      "27",
+      "25",
+      "23",
+      "9",
+      "29"
     ],
     "correta": 0,
-    "comentario": "Certa: 2º subsolo. Sobe é positivo, desce é negativo. 3 − 5 + 12 − 8 − 4 = −2. −2 é o 2º subsolo. Sobre as demais opções: Em 2º andar, o saldo dos deslocamentos a partir do 3º andar é −2, número negativo, que indica subsolo. Em 1º subsolo, a soma 3 − 5 + 12 − 8 − 4 é igual a −2, e não a −1. Em térreo, o térreo corresponde a zero, e o saldo obtido é −2. Em 5º subsolo, o valor −5 aparece quando se esquece que o elevador partiu do 3º andar; o correto é −2."
+    "comentario": "27. Restam 36 questões respondidas: acertos a e erros 36 − a. Então 5a − 2(36 − a) − 4 = 113, ou seja, 7a = 189 e a = 27. Sobre as demais opções: Com 25 acertos haveria 11 erros e 99 pontos. Com 23 acertos haveria 13 erros e 85 pontos. 9 é o número de erros, não o de acertos. Com 29 acertos haveria 7 erros e 127 pontos.",
+    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 264\" role=\"img\"><title>Acertos, erros e brancos</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"262\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Acertos, erros e brancos</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Respondidas: 40 − 4 = 36</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">5a − 2 × (36 − a) − 4 = 113</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">7a = 189</text><path d=\"M300,181 L300,189\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,188 307,188 300,197\" fill=\"#334155\"/><rect x=\"20\" y=\"198\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"220\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">a = 27 acertos</text></svg>"
   },
   {
     "id": "R117",
@@ -292,17 +293,18 @@
     "id": "R129",
     "capitulo": "08-razao-proporcao-e-porcentagem",
     "item": 3,
-    "dificuldade": "facil",
-    "enunciado": "Em um mapa na escala 1 : 25 000, a distância em linha reta entre a sede de um órgão e um anexo é de 14 cm. A distância real, em quilômetros, é",
+    "dificuldade": "media",
+    "enunciado": "Na planta de um prédio, desenhada na escala 1 : 200, uma sala aparece como um retângulo de 6 cm por 4,5 cm. A área real dessa sala é de",
     "alternativas": [
-      "0,35",
-      "5,6",
-      "3,5",
-      "35",
-      "1,75"
+      "54 m²",
+      "27 m²",
+      "108 m²",
+      "540 m²",
+      "1.080 m²"
     ],
     "correta": 2,
-    "comentario": "Certa: 3,5. Real = 14 cm × 25 000 = 350 000 cm. 350 000 cm = 3 500 m. Em quilômetros: 3,5. Sobre as demais opções: Em 35, são 350 000 cm, que correspondem a 3 500 m, ou 3,5 km. Em 0,35, um quilômetro tem 100 000 cm, e não 1 000 000 cm. Em 1,75, cada centímetro do mapa vale 250 m; 14 cm valem 3 500 m. Em 5,6, a distância real é o comprimento no mapa multiplicado pela escala, e não 14 ÷ 2,5."
+    "comentario": "108 m². Cada 1 cm da planta vale 200 cm = 2 m. As dimensões reais são 12 m e 9 m, e 12 × 9 = 108 m². Sobre as demais opções: 54 m² multiplica a área da planta (27) por 2; a escala vale para cada dimensão, logo a área é multiplicada por 4 quando se converte para metros. 27 é a área na planta, em cm². 540 m² usa fator 20 em vez de 4. 1.080 m² erra a conversão de centímetros para metros.",
+    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 212\" role=\"img\"><title>Escala em áreas</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"210\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Escala em áreas</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">1 cm na planta = 200 cm = 2 m</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">6 cm = 12 m e 4,5 cm = 9 m</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Área = 12 × 9 = 108 m²</text></svg>"
   },
   {
     "id": "R130",
@@ -404,17 +406,18 @@
     "id": "R136",
     "capitulo": "08-razao-proporcao-e-porcentagem",
     "item": 3,
-    "dificuldade": "facil",
-    "enunciado": "Um arquivo é transferido em 12 minutos a uma taxa constante de 40 Mbps. À taxa constante de 60 Mbps, o mesmo arquivo seria transferido em",
+    "dificuldade": "dificil",
+    "enunciado": "Um arquivo de 4,5 GB (considere 1 GB = 1.000 MB e 1 byte = 8 bits) começa a ser transferido a 100 Mbps. Após 2 minutos, a taxa cai para 60 Mbps e assim permanece até o fim. O tempo total da transferência é de",
     "alternativas": [
-      "9 minutos",
-      "8 minutos",
       "6 minutos",
+      "8 minutos e 40 segundos",
       "10 minutos",
-      "18 minutos"
+      "7 minutos e 30 segundos",
+      "6 minutos e 40 segundos"
     ],
     "correta": 1,
-    "comentario": "Certa: 8 minutos. O volume é fixo: 40 × 12 = 480 (unidades de Mbps × min). A 60 Mbps: 480 ÷ 60. Tempo: 8 minutos. Sobre as demais opções: Em 18 minutos, velocidade e tempo são inversamente proporcionais: taxa maior exige menos tempo. Em 10 minutos, com taxa 1,5 vez maior, o tempo é dividido por 1,5, e não reduzido em 2 minutos. Em 6 minutos, metade do tempo exigiria o dobro da taxa, ou seja, 80 Mbps. Em 9 minutos, uma redução de 25% corresponderia a cerca de 53 Mbps; a 60 Mbps o tempo cai para 2/3."
+    "comentario": "8 minutos e 40 segundos. O arquivo tem 4.500 × 8 = 36.000 megabits. Em 120 s passam 12.000; restam 24.000, que a 60 Mbps levam 400 s. Total: 520 s. Sobre as demais opções: 6 minutos seria o tempo com 100 Mbps do começo ao fim. 10 minutos seria o tempo com 60 Mbps do começo ao fim. 7 minutos e 30 segundos usa a média simples de 80 Mbps, embora as taxas durem tempos diferentes. 6 minutos e 40 segundos é só o segundo trecho, sem os 2 minutos iniciais.",
+    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 264\" role=\"img\"><title>Transferência em dois trechos</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"262\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Transferência em dois trechos</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">4,5 GB = 36.000 megabits</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">1º trecho: 120 s × 100 = 12.000 megabits</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">2º trecho: 24.000 ÷ 60 = 400 s</text><path d=\"M300,181 L300,189\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,188 307,188 300,197\" fill=\"#334155\"/><rect x=\"20\" y=\"198\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"220\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Total: 520 s = 8 min 40 s</text></svg>"
   },
   {
     "id": "R137",
@@ -468,35 +471,35 @@
     "id": "R140",
     "capitulo": "08-razao-proporcao-e-porcentagem",
     "item": 4,
-    "dificuldade": "facil",
-    "enunciado": "Uma janela de manutenção programada começou às 22h35min de sábado e terminou às 3h20min da madrugada de domingo. A duração total dessa manutenção foi de",
+    "dificuldade": "media",
+    "enunciado": "Uma rotina é iniciada em intervalos regulares de 2 horas e 35 minutos. A primeira execução do ciclo começou às 22h50min de segunda-feira. A quinta execução começará às",
     "alternativas": [
-      "4h15min",
-      "3h45min",
-      "5h45min",
-      "5h15min",
-      "4h45min"
+      "11h45min de terça-feira",
+      "8h50min de terça-feira",
+      "10h10min de terça-feira",
+      "6h35min de terça-feira",
+      "9h10min de terça-feira"
     ],
     "correta": 4,
-    "comentario": "Certa: 4h45min. Até 0h00min: 24h00min − 22h35min = 1h25min. Da meia-noite até 3h20min: 3h20min. Total: 1h25min + 3h20min = 4h45min. Sobre as demais opções: Em 5h15min, de 22h35min até 0h00min há 1h25min, que somadas a 3h20min resultam em 4h45min, e não 5h15min. Em 4h15min, a diferença entre 3h20min e 22h35min exige completar 60 minutos na hora cheia: são 25 minutos até 23h, mais 1h até 0h, totalizando 4h45min. Em 5h45min, entre 22h35min e 3h20min passam-se 4 horas completas e 45 minutos, pois o intervalo de 23h às 3h tem 4 horas, e não 5. Em 3h45min, somando 1h25min (até a meia-noite) com 3h20min obtém-se 4h45min; o valor 3h45min desconta uma hora.",
-    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 246\" role=\"img\"><title>Cálculo de intervalo na virada do dia</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"244\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Cálculo de intervalo na virada do dia</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Até 0h00min: 24h00min − 22h35min = 1h25min.</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Da meia-noite até 3h20min: 3h20min.</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Total: 1h25min + 3h20min = 4h45min.</text><path d=\"M300,181 L300,189\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,188 307,188 300,197\" fill=\"#334155\"/><rect x=\"20\" y=\"198\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"220\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Resposta: 4h45min</text></svg>"
+    "comentario": "9h10min de terça-feira. Da 1ª à 5ª execução há 4 intervalos: 4 × 2h35min = 10h20min. 22h50min + 10h20min = 9h10min do dia seguinte. Sobre as demais opções: 11h45min conta 5 intervalos. 8h50min arredonda o intervalo para 2h30min. 10h10min erra em uma hora o transporte dos minutos. 6h35min conta apenas 3 intervalos.",
+    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 264\" role=\"img\"><title>Quinta execução: quatro intervalos</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"262\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Quinta execução: quatro intervalos</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">4 × 2h35min = 10h20min</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">22h50min + 1h10min = 0h00min</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Sobram 9h10min</text><path d=\"M300,181 L300,189\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,188 307,188 300,197\" fill=\"#334155\"/><rect x=\"20\" y=\"198\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"220\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Terça-feira, 9h10min</text></svg>"
   },
   {
     "id": "R141",
     "capitulo": "08-razao-proporcao-e-porcentagem",
     "item": 4,
     "dificuldade": "media",
-    "enunciado": "Para interligar dois prédios da Câmara Municipal, foram lançados 1,35 km de cabo de fibra óptica em lances iguais de 45 m cada um, sem sobras. O número de lances utilizados foi",
+    "enunciado": "O piso de uma sala de 6 m por 4,8 m será coberto com placas quadradas de 60 cm de lado. Para perdas, serão compradas 10% de placas a mais que o necessário. Se as placas são vendidas apenas em caixas fechadas com 12 unidades, o menor número de caixas a comprar é",
     "alternativas": [
-      "30",
-      "27",
-      "45",
-      "3",
-      "300"
+      "8",
+      "7",
+      "80",
+      "88",
+      "9"
     ],
     "correta": 0,
-    "comentario": "Certa: 30. Converter quilômetros para metros: 1,35 × 1 000 = 1 350 m. Dividir pelo comprimento de cada lance: 1 350 ÷ 45 = 30. Sobre as demais opções: Em 3, um quilômetro equivale a 1 000 metros, logo 1,35 km são 1 350 m, e não 135 m. Em 300, a divisão de 1 350 m por 45 m dá 30 lances; 300 ocorreria se 1,35 km fossem 13 500 m. Em 45, o comprimento de cada lance é 45 m; dividindo 1 350 m por 45 m obtém-se 30 lances. Em 27, dividindo 1 350 por 45 obtém-se exatamente 30, pois 30 × 45 = 1 350.",
-    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 194\" role=\"img\"><title>Conversão de km para m</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"192\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Conversão de km para m</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Converter quilômetros para metros: 1,35 × 1 000 = 1 350 m.</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Dividir pelo comprimento de cada lance: 1 350 ÷ 45 = 30.</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Resposta: 30</text></svg>"
+    "comentario": "8. Área 28,8 m²; cada placa tem 0,36 m²; são necessárias 80 placas e, com 10%, 88. Como 88 ÷ 12 = 7,33..., compram-se 8 caixas. Sobre as demais opções: 7 caixas têm só 84 placas, menos que 88. 80 é o número de placas sem a reserva. 88 é o número de placas, não de caixas. 9 caixas sobram: 8 já têm 96 placas.",
+    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 264\" role=\"img\"><title>Placas, reserva e caixas</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"262\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Placas, reserva e caixas</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">6 × 4,8 = 28,8 m²</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">28,8 ÷ 0,36 = 80 placas</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">80 + 10% = 88 placas</text><path d=\"M300,181 L300,189\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,188 307,188 300,197\" fill=\"#334155\"/><rect x=\"20\" y=\"198\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"220\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">88 ÷ 12 = 7,33, logo 8 caixas</text></svg>"
   },
   {
     "id": "R142",
@@ -519,35 +522,35 @@
     "id": "R143",
     "capitulo": "08-razao-proporcao-e-porcentagem",
     "item": 4,
-    "dificuldade": "facil",
-    "enunciado": "Na compra de três suprimentos para impressora que custam R$ 148,50 cada um, o setor de compras obteve um desconto total de R$ 25,50 e pagou com cinco cédulas de R$ 100,00. O troco recebido foi de",
+    "dificuldade": "media",
+    "enunciado": "Um fornecedor vende toner a R$ 148,50 a unidade ou em pacote com 4 unidades por R$ 540,00. Um setor comprou exatamente 14 unidades pelo menor custo possível e pagou com R$ 2.000,00. O troco recebido foi de",
     "alternativas": [
-      "R$ 74,50",
-      "R$ 105,50",
-      "R$ 80,00",
-      "R$ 54,50",
-      "R$ 377,00"
+      "R$ 27,00",
+      "R$ 110,00",
+      "R$ 83,00",
+      "R$ 380,00",
+      "R$ 297,00"
     ],
     "correta": 2,
-    "comentario": "Certa: R$ 80,00. Valor bruto: 3 × R$ 148,50 = R$ 445,50. Valor com desconto: 445,50 − 25,50 = R$ 420,00. Troco de R$ 500,00: 500,00 − 420,00 = R$ 80,00. Sobre as demais opções: Em R$ 54,50, o desconto de R$ 25,50 reduz o valor a pagar de R$ 445,50 para R$ 420,00, aumentando o troco para R$ 80,00. Em R$ 105,50, o desconto é abatido da conta (R$ 445,50 − R$ 25,50 = R$ 420,00), e não somado ao troco de R$ 80,00. Em R$ 377,00, o troco considera os três itens (3 × 148,50 = 445,50), e não apenas um item com desconto. Em R$ 74,50, com desconto de R$ 25,50, o valor líquido é R$ 420,00, e 500 − 420 = R$ 80,00.",
-    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 246\" role=\"img\"><title>Sistema monetário brasileiro</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"244\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Sistema monetário brasileiro</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Valor bruto: 3 × R$ 148,50 = R$ 445,50.</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Valor com desconto: 445,50 − 25,50 = R$ 420,00.</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Troco de R$ 500,00: 500,00 − 420,00 = R$ 80,00.</text><path d=\"M300,181 L300,189\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,188 307,188 300,197\" fill=\"#334155\"/><rect x=\"20\" y=\"198\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"220\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Resposta: R$ 80,00</text></svg>"
+    "comentario": "R$ 83,00. No pacote, cada toner sai por R$ 135,00. O menor custo é 3 pacotes (R$ 1.620,00) mais 2 unidades (R$ 297,00): R$ 1.917,00. Troco: R$ 83,00. Sobre as demais opções: R$ 27,00 é a diferença entre 2 unidades avulsas (297) e 2 toners a preço de pacote (270). R$ 110,00 supõe os 14 toners ao preço de pacote (1.890), o que não é possível. R$ 380,00 compra só os 3 pacotes, isto é, 12 toners. R$ 297,00 é o valor das 2 unidades avulsas, não o troco.",
+    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 264\" role=\"img\"><title>Menor custo para 14 unidades</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"262\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Menor custo para 14 unidades</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">3 pacotes = 12 unidades = R$ 1.620,00</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">2 avulsas = R$ 297,00</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Total: R$ 1.917,00</text><path d=\"M300,181 L300,189\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,188 307,188 300,197\" fill=\"#334155\"/><rect x=\"20\" y=\"198\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"220\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Troco: 2.000 − 1.917 = R$ 83,00</text></svg>"
   },
   {
     "id": "R144",
     "capitulo": "08-razao-proporcao-e-porcentagem",
     "item": 4,
     "dificuldade": "dificil",
-    "enunciado": "Um sistema de refrigeração enche um reservatório de 1,8 m³ com água a uma vazão constante de 15 litros por minuto. O tempo necessário para encher completamente esse reservatório é",
+    "enunciado": "Um reservatório em forma de paralelepípedo, com 1,5 m de comprimento, 1,2 m de largura e 1 m de altura, está com 1/4 de sua capacidade. A partir desse instante, entram 15 litros de água por minuto e, ao mesmo tempo, saem 3 litros por minuto. O reservatório ficará cheio em",
     "alternativas": [
-      "1h40min",
-      "20 horas",
-      "1h20min",
-      "12 minutos",
-      "2 horas"
+      "1h30min",
+      "1h15min",
+      "2h",
+      "2h30min",
+      "1h52min30s"
     ],
     "correta": 4,
-    "comentario": "Certa: 2 horas. Converter volume: 1,8 m³ = 1,8 × 1 000 = 1 800 litros. Tempo em minutos: 1 800 ÷ 15 = 120 minutos. Em horas: 120 ÷ 60 = 2 horas. Sobre as demais opções: Em 1h20min, um metro cúbico equivale a 1 000 litros, logo 1,8 m³ são 1 800 litros, que a 15 L/min levam 120 minutos. Em 12 minutos, a capacidade de 1,8 m³ corresponde a 1 800 litros, e não a 180 litros. Em 20 horas, dividindo 1 800 L por 15 L/min obtêm-se 120 minutos, que equivalem a 2 horas, e não 20. Em 1h40min, o tempo total é de 120 minutos, ou 2 horas exatas, pois 1 800 ÷ 15 = 120.",
-    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 246\" role=\"img\"><title>Conversão m³ para litros e tempo</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"244\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Conversão m³ para litros e tempo</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Converter volume: 1,8 m³ = 1,8 × 1 000 = 1 800 litros.</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Tempo em minutos: 1 800 ÷ 15 = 120 minutos.</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Em horas: 120 ÷ 60 = 2 horas.</text><path d=\"M300,181 L300,189\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,188 307,188 300,197\" fill=\"#334155\"/><rect x=\"20\" y=\"198\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"220\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Resposta: 2 horas</text></svg>"
+    "comentario": "1h52min30s. Volume: 1,5 × 1,2 × 1 = 1,8 m³ = 1.800 L. Faltam 3/4, ou 1.350 L. A vazão líquida é 15 − 3 = 12 L/min, e 1.350 ÷ 12 = 112,5 minutos. Sobre as demais opções: 1h30min divide 1.350 por 15 e ignora a saída. 1h15min soma as vazões (18 L/min). 2h é o tempo para encher os 1.800 L só com a entrada. 2h30min divide os 1.800 L pela vazão líquida, esquecendo o que já havia.",
+    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 264\" role=\"img\"><title>Volume que falta e vazão líquida</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"262\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Volume que falta e vazão líquida</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">1,5 × 1,2 × 1 = 1,8 m³ = 1.800 L</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Faltam 3/4: 1.350 L</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Vazão líquida: 15 − 3 = 12 L/min</text><path d=\"M300,181 L300,189\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,188 307,188 300,197\" fill=\"#334155\"/><rect x=\"20\" y=\"198\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"220\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">1.350 ÷ 12 = 112,5 min = 1h52min30s</text></svg>"
   },
   {
     "id": "R145",
@@ -656,17 +659,17 @@
     "capitulo": "11-problemas-de-logica",
     "item": 5,
     "dificuldade": "media",
-    "enunciado": "Em um órgão público, o backup completo ocorre sempre às sextas-feiras. Em um mês de 30 dias, o primeiro dia do mês caiu em uma quarta-feira. O total de backups completos realizados nesse mês foi",
+    "enunciado": "Um mês de 31 dias teve exatamente 5 sextas-feiras, 5 sábados e 5 domingos. Nesse mês, o dia 23 caiu em um(a)",
     "alternativas": [
-      "5",
-      "6",
-      "2",
-      "4",
-      "3"
+      "quinta-feira",
+      "sexta-feira",
+      "domingo",
+      "sábado",
+      "segunda-feira"
     ],
     "correta": 3,
-    "comentario": "Certa: 4. Dia 1 = quarta, dia 2 = quinta, dia 3 = primeira sexta-feira. As sextas-feiras são: 3, 10, 17 e 24. 24 + 7 = 31 (já no mês seguinte), logo são 4 backups. Sobre as demais opções: Em 5, as sextas-feiras desse mês caem nos dias 3, 10, 17 e 24; o próximo múltiplo seria dia 31, que não existe em um mês de 30 dias. Em 3, em um mês de 30 dias há sempre ao menos 4 ocorrências de cada dia da semana. Em 6, um mês de 30 dias tem 4 semanas e 2 dias, portanto nenhum dia da semana ocorre mais de 5 vezes. Em 2, cada semana tem uma sexta-feira, totalizando 4 sextas-feiras entre os dias 1 e 30.",
-    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 346\" role=\"img\"><title>Sextas-feiras no mês de 30 dias</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"344\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Sextas-feiras no mês de 30 dias</text><rect x=\"132\" y=\"42\" width=\"78\" height=\"38\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"171\" y=\"66\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\" font-weight=\"bold\">Dia 3</text><rect x=\"218\" y=\"42\" width=\"78\" height=\"38\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"257\" y=\"66\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\" font-weight=\"bold\">Dia 10</text><rect x=\"304\" y=\"42\" width=\"78\" height=\"38\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"343\" y=\"66\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\" font-weight=\"bold\">Dia 17</text><rect x=\"390\" y=\"42\" width=\"78\" height=\"38\" rx=\"8\" fill=\"#12603a\"/><text x=\"429\" y=\"66\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\" font-weight=\"bold\">Dia 24</text><rect x=\"20\" y=\"90\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#334155\"/><text x=\"300\" y=\"112\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Dia 1 = quarta → sexta = dia 3 (+7 dias)</text><path d=\"M300,125 L300,133\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,132 307,132 300,141\" fill=\"#334155\"/><rect x=\"20\" y=\"142\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"164\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Dia 1 = quarta, dia 2 = quinta, dia 3 = primeira sexta-feira.</text><path d=\"M300,177 L300,185\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,184 307,184 300,193\" fill=\"#334155\"/><rect x=\"20\" y=\"194\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"216\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">As sextas-feiras são: 3, 10, 17 e 24.</text><path d=\"M300,229 L300,237\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,236 307,236 300,245\" fill=\"#334155\"/><rect x=\"20\" y=\"246\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"268\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">24 + 7 = 31 (já no mês seguinte), logo são 4 backups.</text><path d=\"M300,281 L300,289\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,288 307,288 300,297\" fill=\"#334155\"/><rect x=\"20\" y=\"298\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"320\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Resposta: 4</text></svg>"
+    "comentario": "sábado. Em 31 dias há 4 semanas e 3 dias, e só os três primeiros dias da semana inicial aparecem 5 vezes: o dia 1 foi sexta-feira. O dia 23 vem 22 dias depois (3 semanas e 1 dia): sábado. Sobre as demais opções: Quinta-feira viria antes do dia 1 na contagem das semanas. Sexta-feira é o dia 22. Domingo é o dia 24. Segunda-feira é o dia 25.",
+    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 264\" role=\"img\"><title>Semanas completas e dias que sobram</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"262\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Semanas completas e dias que sobram</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">31 dias = 4 semanas + 3 dias</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Aparecem 5 vezes os dias 1, 2 e 3: sex., sáb. e dom.</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Dia 22 = dia 1 + 3 semanas = sexta-feira</text><path d=\"M300,181 L300,189\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,188 307,188 300,197\" fill=\"#334155\"/><rect x=\"20\" y=\"198\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"220\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Dia 23 = sábado</text></svg>"
   },
   {
     "id": "R152",
@@ -928,17 +931,17 @@
     "capitulo": "04-quantificadores-e-diagramas",
     "item": 7,
     "dificuldade": "media",
-    "enunciado": "Sabe-se que são verdadeiras as afirmações: \"Todo analista da divisão domina SQL\" e \"Algum servidor que domina SQL trabalha no turno da noite\". A partir apenas dessas duas premissas, conclui-se necessariamente que:",
+    "enunciado": "Sabe-se que são verdadeiras as afirmações: \"Todo analista da divisão domina SQL\" e \"Algum analista da divisão trabalha no turno da noite\". A partir apenas dessas duas premissas, conclui-se necessariamente que:",
     "alternativas": [
       "Existe pelo menos um servidor que domina SQL e trabalha no turno da noite.",
-      "Algum analista da divisão trabalha no turno da noite.",
-      "Quem domina SQL é necessariamente analista da divisão.",
-      "Nenhum analista da divisão trabalha no turno da noite.",
-      "Todo analista da divisão trabalha no turno da noite."
+      "Todo servidor que domina SQL é analista da divisão.",
+      "Todo analista da divisão trabalha no turno da noite.",
+      "Todo servidor que trabalha no turno da noite domina SQL.",
+      "Algum analista da divisão não trabalha no turno da noite."
     ],
     "correta": 0,
-    "comentario": "Certa: Existe pelo menos um servidor que domina SQL e trabalha no turno da noite.. Analistas ⊂ Dominam SQL. Há interseção não vazia entre \"Dominam SQL\" e \"Turno da noite\", mas ela não precisa atingir \"Analistas\". Logo, só é garantido que existe alguém que domina SQL e trabalha à noite. Sobre as demais opções: Em Todo analista da divisão trabalha no turno da noite., o conjunto dos analistas está contido no dos que dominam SQL, mas quem trabalha à noite pode estar fora do subconjunto de analistas. Em Algum analista da divisão trabalha no turno da noite., a interseção entre \"domina SQL\" e \"turno da noite\" pode ocorrer apenas fora do conjunto dos analistas. Em Nenhum analista da divisão trabalha no turno da noite., as premissas permitem, mas não obrigam, que analistas trabalhem à noite. Em Quem domina SQL é necessariamente analista da divisão., dizer que todo analista domina SQL não impede que outros servidores também dominem SQL.",
-    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 470\" role=\"img\"><title>Quantificadores: Analistas ⊂ SQL</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"468\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Quantificadores: Analistas ⊂ SQL</text><circle cx=\"235\" cy=\"122\" r=\"78\" fill=\"#0b5cad\" fill-opacity=\"0.25\" stroke=\"#0b5cad\" stroke-width=\"3\"/><circle cx=\"365\" cy=\"122\" r=\"78\" fill=\"#9a3412\" fill-opacity=\"0.25\" stroke=\"#9a3412\" stroke-width=\"3\"/><text x=\"95\" y=\"62\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0b5cad\" font-family=\"sans-serif\" font-weight=\"bold\">Domina SQL</text><text x=\"505\" y=\"62\" font-size=\"14\" text-anchor=\"middle\" fill=\"#9a3412\" font-family=\"sans-serif\" font-weight=\"bold\">Turno Noite</text><text x=\"198\" y=\"127\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Analistas</text><text x=\"300\" y=\"127\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">≥ 1</text><text x=\"402\" y=\"127\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">...</text><rect x=\"20\" y=\"212\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"234\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Analistas ⊂ Dominam SQL.</text><path d=\"M300,247 L300,255\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,254 307,254 300,263\" fill=\"#334155\"/><rect x=\"20\" y=\"264\" width=\"560\" height=\"52\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"286\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Há interseção não vazia entre &quot;Dominam SQL&quot; e &quot;Turno da</text><text x=\"300\" y=\"304\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">noite&quot;, mas ela não precisa atingir &quot;Analistas&quot;.</text><path d=\"M300,317 L300,325\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,324 307,324 300,333\" fill=\"#334155\"/><rect x=\"20\" y=\"334\" width=\"560\" height=\"52\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"356\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Logo, só é garantido que existe alguém que domina SQL e</text><text x=\"300\" y=\"374\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">trabalha à noite.</text><path d=\"M300,387 L300,395\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,394 307,394 300,403\" fill=\"#334155\"/><rect x=\"20\" y=\"404\" width=\"560\" height=\"52\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"426\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Resposta: Existe pelo menos um servidor que domina SQL e</text><text x=\"300\" y=\"444\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">trabalha no turno da noite.</text></svg>"
+    "comentario": "O analista que trabalha à noite, garantido pela 2ª premissa, também domina SQL, pela 1ª. Sobre as demais opções: A 1ª premissa não vale no sentido inverso: pode haver quem domine SQL sem ser analista. \"Algum\" não permite concluir \"todo\". Pode haver quem trabalhe à noite, não seja analista e não domine SQL. \"Algum trabalha à noite\" não garante que exista algum que não trabalhe.",
+    "esquema": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 264\" role=\"img\"><title>Quantificadores: todo e algum</title><rect x=\"1\" y=\"1\" width=\"598\" height=\"262\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"300\" y=\"27\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\" font-family=\"sans-serif\" font-weight=\"bold\">Quantificadores: todo e algum</text><rect x=\"20\" y=\"42\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#0b5cad\"/><text x=\"300\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Todo analista domina SQL</text><path d=\"M300,77 L300,85\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,84 307,84 300,93\" fill=\"#334155\"/><rect x=\"20\" y=\"94\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#6b21a8\"/><text x=\"300\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Algum analista trabalha à noite</text><path d=\"M300,129 L300,137\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,136 307,136 300,145\" fill=\"#334155\"/><rect x=\"20\" y=\"146\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#9a3412\"/><text x=\"300\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Esse analista domina SQL e trabalha à noite</text><path d=\"M300,181 L300,189\" stroke=\"#334155\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"293,188 307,188 300,197\" fill=\"#334155\"/><rect x=\"20\" y=\"198\" width=\"560\" height=\"34\" rx=\"8\" fill=\"#12603a\"/><text x=\"300\" y=\"220\" font-size=\"14\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"sans-serif\">Logo: alguém domina SQL e trabalha à noite</text></svg>"
   },
   {
     "id": "R168",
