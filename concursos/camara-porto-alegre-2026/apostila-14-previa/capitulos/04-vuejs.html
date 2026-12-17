@@ -1,0 +1,171 @@
+<h2>VueJS: templates, diretivas, componentes e reatividade</h2>
+
+<p>Vue é um <strong>framework JavaScript</strong> para construir interfaces. A ideia central é a programação <strong>declarativa</strong>: você diz como a tela depende dos dados, e o Vue a atualiza quando os dados mudam. As questões giram em torno das <strong>diretivas</strong> e da <strong>reatividade</strong>.</p>
+
+<h3>Imperativo × declarativo</h3>
+<pre><code>// imperativo: você manda atualizar a tela
+contador++;
+document.querySelector('#valor').textContent = contador;
+
+// declarativo (Vue): você só muda o dado
+contador.value++;   // o template se atualiza</code></pre>
+
+<svg viewBox="0 0 620 155" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo reativo no Vue: uma interação altera um ref, o sistema acompanha a dependência e atualiza o DOM conforme o template declarativo.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do evento à atualização da tela</text>
+<rect x="0" y="42" width="140" height="90" rx="8" fill="#0b4f8f"/>
+<text x="70" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Evento</text>
+<text x="70" y="96" font-size="11.5" fill="#e3eef9" text-anchor="middle">clique ou entrada</text>
+<text x="148" y="92" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="160" y="42" width="140" height="90" rx="8" fill="#12603a"/>
+<text x="230" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Estado</text>
+<text x="230" y="96" font-size="11.5" fill="#e4f4ea" text-anchor="middle">ref atualizado</text>
+<text x="308" y="92" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="320" y="42" width="140" height="90" rx="8" fill="#7a4b00"/>
+<text x="390" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Reatividade</text>
+<text x="390" y="96" font-size="11.5" fill="#fdf1d3" text-anchor="middle">rastreia dependência</text>
+<text x="468" y="92" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="480" y="42" width="140" height="90" rx="8" fill="#8b3158"/>
+<text x="550" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DOM</text>
+<text x="550" y="96" font-size="11.5" fill="#fbe8f0" text-anchor="middle">tela refletindo estado</text>
+</svg>
+
+<h3>O componente de arquivo único</h3>
+<p>Em projetos com etapa de build, cada componente fica num arquivo <code>.vue</code> com três blocos: <code>script</code> (lógica), <code>template</code> (marcação) e <code>style</code> (aparência). Com <code>&lt;style scoped&gt;</code>, o estilo vale só para aquele componente.</p>
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+const cliques = ref(0)
+function incrementar() { cliques.value++ }
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="incrementar"&gt;Cliques: {{ cliques }}&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+
+<h3>ref e reactive</h3>
+<p><code>ref()</code> embrulha qualquer valor; no <strong>script</strong>, ele é lido e gravado em <code>.value</code>; no <strong>template</strong>, um ref do nível principal dispensa o <code>.value</code>. <code>reactive()</code> serve para objetos e é usado sem <code>.value</code>.</p>
+<pre><code>const total = ref(2)
+const form = reactive({ nome: '', ativo: true })
+total.value++        // 3
+form.nome = 'Ana'</code></pre>
+
+<h3>Diretivas</h3>
+<p>Diretivas são atributos especiais que começam com <code>v-</code>.</p>
+<table>
+<thead><tr><th>Diretiva</th><th>Faz</th><th>Atalho</th></tr></thead>
+<tbody>
+<tr><td><code>v-bind:href</code></td><td>liga um atributo a um dado</td><td><code>:href</code></td></tr>
+<tr><td><code>v-on:click</code></td><td>trata um evento</td><td><code>@click</code></td></tr>
+<tr><td><code>v-model</code></td><td>ligação nos dois sentidos com um campo</td><td>—</td></tr>
+<tr><td><code>v-if / v-else</code></td><td>cria ou remove o elemento</td><td>—</td></tr>
+<tr><td><code>v-show</code></td><td>esconde ou mostra por CSS</td><td>—</td></tr>
+<tr><td><code>v-for</code></td><td>repete o elemento para cada item</td><td>—</td></tr>
+<tr><td><code>v-html</code></td><td>insere HTML (risco de XSS)</td><td>—</td></tr>
+</tbody>
+</table>
+<p>A interpolação <code>{{ }}</code> mostra <strong>texto</strong>: tags no valor aparecem escritas, sem serem interpretadas.</p>
+<pre><code>&lt;input v-model.trim="busca"&gt;
+&lt;p v-if="carregando"&gt;Carregando...&lt;/p&gt;
+&lt;ul v-else&gt;
+  &lt;li v-for="item in itens" :key="item.id"&gt;{{ item.nome }}&lt;/li&gt;
+&lt;/ul&gt;
+&lt;form @submit.prevent="salvar"&gt;...&lt;/form&gt;</code></pre>
+<p>Os <strong>modificadores</strong> ajustam o comportamento: <code>.prevent</code> cancela a ação padrão do navegador, <code>.stop</code> interrompe a propagação, <code>.trim</code> tira espaços e <code>.number</code> converte para número.</p>
+
+<svg viewBox="0 0 620 160" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>v-if remove o elemento do DOM quando a condição é falsa. v-show mantém o elemento no DOM e o esconde com CSS.</title>
+<rect x="0" y="10" width="300" height="140" rx="8" fill="#0b4f8f"/>
+<text x="150" y="42" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">v-if = false</text>
+<text x="150" y="78" font-size="12.5" fill="#ffffff" text-anchor="middle">o elemento NÃO existe no DOM</text>
+<text x="150" y="108" font-size="12" fill="#e3eef9" text-anchor="middle">melhor quando muda pouco</text>
+<rect x="320" y="10" width="300" height="140" rx="8" fill="#12603a"/>
+<text x="470" y="42" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">v-show = false</text>
+<text x="470" y="78" font-size="12.5" fill="#ffffff" text-anchor="middle">existe, com display: none</text>
+<text x="470" y="108" font-size="12" fill="#e4f4ea" text-anchor="middle">melhor quando alterna muito</text>
+</svg>
+
+<h3>computed e watch</h3>
+<p><code>computed</code> produz um valor <strong>derivado</strong>, com <strong>cache</strong>: só recalcula quando uma dependência reativa muda. Um método comum roda de novo a cada renderização. <code>watch</code> serve para <strong>efeitos</strong>, como buscar dados quando um valor muda.</p>
+<pre><code>const preco = ref(10)
+const qtd = ref(3)
+const total = computed(() =&gt; preco.value * qtd.value)
+
+watch(qtd, (nova, antiga) =&gt; console.log(antiga, '-&gt;', nova))
+qtd.value = 5     // total vale 50; o watch imprime 3 -&gt; 5</code></pre>
+
+<div class="exemplo">
+<p>Uma lista filtrada pela busca deve usar <code>computed</code> ou <code>watch</code>?</p>
+<ol>
+<li>A lista filtrada é calculada a partir de dados que já existem.</li>
+<li>Não há efeito externo: nada é gravado nem buscado.</li>
+<li>Resposta: <strong>computed</strong>.</li>
+</ol>
+</div>
+
+<h3>Componentes: props descem, eventos sobem</h3>
+<pre><code>&lt;!-- filho: Contador.vue --&gt;
+&lt;script setup&gt;
+const props = defineProps({ rotulo: String })
+const emit = defineEmits(['somar'])
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;button @click="emit('somar', 1)"&gt;{{ rotulo }}&lt;/button&gt;
+&lt;/template&gt;
+
+&lt;!-- no pai --&gt;
+&lt;Contador rotulo="Mais um" @somar="total += $event" /&gt;</code></pre>
+<p>A prop é <strong>somente leitura</strong> no filho. Para colocar conteúdo do pai dentro do filho, usa-se <code>&lt;slot&gt;</code>.</p>
+
+<svg viewBox="0 0 620 160" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>O componente pai envia dados ao filho por props. O filho avisa o pai emitindo eventos.</title>
+<rect x="220" y="5" width="180" height="45" rx="8" fill="#0b4f8f"/>
+<text x="310" y="33" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Pai</text>
+<rect x="220" y="110" width="180" height="45" rx="8" fill="#12603a"/>
+<text x="310" y="138" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Filho</text>
+<line x1="260" y1="50" x2="260" y2="108" stroke="#7a4b00" stroke-width="4"/>
+<line x1="360" y1="50" x2="360" y2="108" stroke="#8b3158" stroke-width="4"/>
+<text x="245" y="85" font-size="13" font-weight="bold" fill="#7a4b00" text-anchor="end">props ↓</text>
+<text x="375" y="85" font-size="13" font-weight="bold" fill="#8b3158">↑ emit (eventos)</text>
+</svg>
+
+<h3>Ciclo de vida</h3>
+<p>Os ganchos permitem agir em momentos do componente: <code>onMounted</code> (já está na página), <code>onUpdated</code> (atualizou o DOM) e <code>onUnmounted</code> (saiu; hora de limpar temporizadores).</p>
+
+<h3>Aprofundamento: como a reatividade funciona</h3>
+<p>No Vue 3, a reatividade de objetos usa o <code>Proxy</code> do JavaScript: a leitura registra quem depende do dado e a escrita avisa os interessados. O Vue mantém um <strong>DOM virtual</strong> e aplica na página só o que mudou. A atualização do DOM é <strong>assíncrona</strong>: <code>nextTick</code> espera ela terminar.</p>
+<pre><code>const estado = reactive({ n: 0 })
+let { n } = estado      // copia o número: perde a reatividade
+const r = toRef(estado, 'n')   // continua ligado a estado.n</code></pre>
+<p><code>watch</code> observa uma fonte indicada e recebe o valor novo e o antigo. <code>watchEffect</code> roda de imediato e descobre sozinho as dependências lidas.</p>
+<div class="exemplo">
+<p>Quantas vezes o console é escrito antes de qualquer alteração?</p>
+<pre><code>const x = ref(1)
+watch(x, () =&gt; console.log('watch'))
+watchEffect(() =&gt; console.log('effect', x.value))</code></pre>
+<ol>
+<li><code>watch</code> é preguiçoso: só age quando <code>x</code> muda.</li>
+<li><code>watchEffect</code> roda já na criação.</li>
+<li>Resposta: <strong>uma vez</strong> (<code>effect 1</code>).</li>
+</ol>
+</div>
+<h3>Além do componente: rotas e estado compartilhado</h3>
+<p><strong>Vue Router</strong> troca componentes conforme o endereço, sem recarregar a página (SPA). <strong>Pinia</strong> é a biblioteca de estado compartilhado recomendada. <code>provide</code> e <code>inject</code> entregam um valor a descendentes distantes sem repassar props em cada nível.</p>
+
+<div class="atencao">
+<ul>
+<li>No script, o valor de um <code>ref</code> está em <code>.value</code>; no template, o ref principal dispensa.</li>
+<li><code>v-show</code> mantém o elemento no DOM; <code>v-if</code> o remove.</li>
+<li><code>computed</code> tem cache; método não tem.</li>
+<li>O filho não altera a prop: emite um evento e o pai decide.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Vue: framework declarativo e reativo.</li>
+<li><code>:</code> é <code>v-bind</code>; <code>@</code> é <code>v-on</code>; <code>v-model</code> liga nos dois sentidos.</li>
+<li><code>computed</code> deriva valores; <code>watch</code> faz efeitos.</li>
+<li>Props descem; eventos sobem.</li>
+<li><code>:key</code> estável em toda lista com <code>v-for</code>.</li>
+</ul>
+</div>

@@ -1,0 +1,145 @@
+<h2>XML-RPC: chamadas remotas com XML e HTTP</h2>
+
+<p><strong>RPC</strong> significa chamada de procedimento remoto: o programa chama uma função que, na verdade, roda em <strong>outra máquina</strong>. O <strong>XML-RPC</strong> é a versão mais simples dessa ideia: a chamada é escrita em <strong>XML</strong> e viaja por <strong>HTTP POST</strong>. O que se cobra são os <strong>nomes dos elementos</strong>, os <strong>tipos</strong> e a diferença para SOAP e REST.</p>
+
+<svg viewBox="0 0 620 160" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo XML-RPC: cliente envia methodCall em XML por HTTP POST, servidor executa o método e retorna methodResponse com params ou fault.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Uma chamada XML-RPC</text>
+<rect x="0" y="44" width="160" height="90" rx="8" fill="#0b4f8f"/>
+<text x="80" y="71" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Cliente</text>
+<text x="80" y="96" font-size="11.5" fill="#e3eef9" text-anchor="middle">methodCall em XML</text>
+<text x="168" y="94" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="180" y="44" width="160" height="90" rx="8" fill="#12603a"/>
+<text x="260" y="71" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">HTTP POST</text>
+<text x="260" y="96" font-size="11.5" fill="#e4f4ea" text-anchor="middle">transporte da mensagem</text>
+<text x="348" y="94" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="360" y="44" width="120" height="90" rx="8" fill="#7a4b00"/>
+<text x="420" y="71" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Servidor</text>
+<text x="420" y="96" font-size="11.5" fill="#fdf1d3" text-anchor="middle">executa método</text>
+<text x="488" y="94" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="500" y="44" width="120" height="90" rx="8" fill="#8b3158"/>
+<text x="560" y="71" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Resposta</text>
+<text x="560" y="96" font-size="11.5" fill="#fbe8f0" text-anchor="middle">params ou fault</text>
+</svg>
+
+<h3>Como a chamada acontece</h3>
+<ol>
+<li>O cliente monta um documento <code>methodCall</code> com o nome do método e os parâmetros.</li>
+<li>Envia esse XML no corpo de um <strong>POST</strong>, com <code>Content-Type: text/xml</code>.</li>
+<li>O servidor lê o XML, executa o método e monta um <code>methodResponse</code>.</li>
+<li>O cliente lê o resultado, ou a falha.</li>
+</ol>
+
+<h3>A requisição</h3>
+<pre><code>&lt;?xml version="1.0"?&gt;
+&lt;methodCall&gt;
+  &lt;methodName&gt;calcular.somar&lt;/methodName&gt;
+  &lt;params&gt;
+    &lt;param&gt;&lt;value&gt;&lt;int&gt;3&lt;/int&gt;&lt;/value&gt;&lt;/param&gt;
+    &lt;param&gt;&lt;value&gt;&lt;int&gt;4&lt;/int&gt;&lt;/value&gt;&lt;/param&gt;
+  &lt;/params&gt;
+&lt;/methodCall&gt;</code></pre>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Árvore de uma chamada XML-RPC: methodCall contém methodName e params; cada param contém um value, que contém o tipo e o dado.</title>
+<rect x="230" y="5" width="160" height="38" rx="6" fill="#0b4f8f"/>
+<text x="310" y="29" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">methodCall</text>
+<line x1="310" y1="43" x2="160" y2="70" stroke="#17202a" stroke-width="2"/>
+<line x1="310" y1="43" x2="460" y2="70" stroke="#17202a" stroke-width="2"/>
+<rect x="80" y="70" width="160" height="38" rx="6" fill="#7a4b00"/>
+<text x="160" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">methodName</text>
+<rect x="380" y="70" width="160" height="38" rx="6" fill="#12603a"/>
+<text x="460" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">params</text>
+<line x1="460" y1="108" x2="460" y2="130" stroke="#17202a" stroke-width="2"/>
+<rect x="380" y="130" width="160" height="30" rx="6" fill="#12603a"/>
+<text x="460" y="150" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">param → value</text>
+<text x="460" y="185" font-size="12" fill="#17202a" text-anchor="middle">tipo + dado: int 3</text>
+<text x="160" y="135" font-size="12" fill="#17202a" text-anchor="middle">qual método executar</text>
+</svg>
+
+<h3>Os tipos de dados</h3>
+<table>
+<thead><tr><th>Elemento</th><th>Conteúdo</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td><code>int</code> ou <code>i4</code></td><td>inteiro de 4 bytes com sinal</td><td><code>&lt;i4&gt;-12&lt;/i4&gt;</code></td></tr>
+<tr><td><code>boolean</code></td><td>0 ou 1</td><td><code>&lt;boolean&gt;1&lt;/boolean&gt;</code></td></tr>
+<tr><td><code>string</code></td><td>texto (é o padrão)</td><td><code>&lt;string&gt;Ana&lt;/string&gt;</code></td></tr>
+<tr><td><code>double</code></td><td>ponto flutuante</td><td><code>&lt;double&gt;2.5&lt;/double&gt;</code></td></tr>
+<tr><td><code>dateTime.iso8601</code></td><td>data e hora</td><td><code>19980717T14:08:55</code></td></tr>
+<tr><td><code>base64</code></td><td>dados binários</td><td><code>&lt;base64&gt;b2k=&lt;/base64&gt;</code></td></tr>
+<tr><td><code>array</code></td><td>sequência de valores, sem nomes</td><td><code>array → data → value</code></td></tr>
+<tr><td><code>struct</code></td><td>membros com nome e valor</td><td><code>member → name + value</code></td></tr>
+</tbody>
+</table>
+<pre><code>&lt;value&gt;&lt;array&gt;&lt;data&gt;
+  &lt;value&gt;&lt;int&gt;7&lt;/int&gt;&lt;/value&gt;
+  &lt;value&gt;&lt;string&gt;sete&lt;/string&gt;&lt;/value&gt;
+&lt;/data&gt;&lt;/array&gt;&lt;/value&gt;
+
+&lt;value&gt;&lt;struct&gt;
+  &lt;member&gt;
+    &lt;name&gt;matricula&lt;/name&gt;
+    &lt;value&gt;&lt;int&gt;42&lt;/int&gt;&lt;/value&gt;
+  &lt;/member&gt;
+&lt;/struct&gt;&lt;/value&gt;</code></pre>
+<p>Array pode misturar tipos, e arrays e structs podem ser <strong>aninhados</strong>.</p>
+
+<h3>A resposta: sucesso ou falha</h3>
+<p>A resposta é um <code>methodResponse</code> que traz <code>params</code> (sucesso, com <strong>um</strong> valor) <strong>ou</strong> <code>fault</code> (falha), nunca os dois. A falha é um struct com <code>faultCode</code> (inteiro) e <code>faultString</code> (texto).</p>
+<pre><code>&lt;methodResponse&gt;
+  &lt;fault&gt;&lt;value&gt;&lt;struct&gt;
+    &lt;member&gt;&lt;name&gt;faultCode&lt;/name&gt;
+      &lt;value&gt;&lt;int&gt;4&lt;/int&gt;&lt;/value&gt;&lt;/member&gt;
+    &lt;member&gt;&lt;name&gt;faultString&lt;/name&gt;
+      &lt;value&gt;&lt;string&gt;Parâmetros demais&lt;/string&gt;&lt;/value&gt;&lt;/member&gt;
+  &lt;/struct&gt;&lt;/value&gt;&lt;/fault&gt;
+&lt;/methodResponse&gt;</code></pre>
+<div class="exemplo">
+<p>O método falhou, mas o HTTP funcionou. Que status chega?</p>
+<ol>
+<li>A requisição chegou e foi processada: não há erro de HTTP.</li>
+<li>A especificação manda responder <strong>200 OK</strong>.</li>
+<li>A falha é informada dentro do XML, no elemento <code>fault</code>.</li>
+</ol>
+</div>
+
+<h3>XML-RPC, SOAP e REST</h3>
+<table>
+<thead><tr><th>Tecnologia</th><th>Ideia central</th><th>Mensagem</th></tr></thead>
+<tbody>
+<tr><td>XML-RPC</td><td>chamar um <strong>método</strong> remoto</td><td>XML simples sobre HTTP POST</td></tr>
+<tr><td>SOAP</td><td><strong>protocolo</strong> de mensagens, descrito por WSDL</td><td>XML com envelope, cabeçalho e corpo</td></tr>
+<tr><td>REST</td><td><strong>estilo arquitetural</strong> sobre recursos</td><td>métodos HTTP; JSON é comum</td></tr>
+</tbody>
+</table>
+
+<h3>Aprofundamento: limites, segurança e parentes</h3>
+<p>O XML-RPC é propositalmente pequeno: não traz descrição formal de serviço (como o WSDL do SOAP), nem segurança própria. A proteção vem do transporte (<strong>HTTPS</strong>) e da autenticação da aplicação. Como todo leitor de XML, o servidor deve recusar <strong>entidades externas</strong> (ataque XXE) e limitar o tamanho da entrada. A especificação não prevê um valor nulo.</p>
+<p>A <strong>introspecção</strong> (métodos como <code>system.listMethods</code>) é uma extensão oferecida por várias implementações, fora da especificação original.</p>
+<table>
+<thead><tr><th>Característica</th><th>XML-RPC</th><th>JSON-RPC 2.0</th></tr></thead>
+<tbody>
+<tr><td>Formato</td><td>XML</td><td>JSON</td></tr>
+<tr><td>Método</td><td><code>methodName</code></td><td>membro <code>method</code></td></tr>
+<tr><td>Erro</td><td><code>fault</code></td><td>membro <code>error</code></td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li>XML-RPC usa XML, mas não usa o envelope SOAP.</li>
+<li>Valor sem elemento de tipo é <code>string</code>.</li>
+<li>Booleano é 1 ou 0.</li>
+<li>Falha do método vem no <code>fault</code>, com HTTP 200.</li>
+<li>A especificação é de Dave Winer (1999), não do W3C.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Chamada: <code>methodCall</code> → <code>methodName</code> e <code>params</code>.</li>
+<li>Resposta: <code>methodResponse</code> → <code>params</code> ou <code>fault</code>.</li>
+<li>Compostos: <code>array</code> (sem nomes) e <code>struct</code> (com nomes).</li>
+<li>XML-RPC chama métodos; REST manipula recursos.</li>
+</ul>
+</div>

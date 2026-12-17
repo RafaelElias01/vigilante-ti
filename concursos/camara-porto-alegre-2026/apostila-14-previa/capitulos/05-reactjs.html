@@ -1,0 +1,174 @@
+<h2>ReactJS: JSX, props, estado e Hooks</h2>
+
+<p>React é uma <strong>biblioteca</strong> JavaScript para interfaces (roteamento e outras peças vêm de fora). Tudo gira em torno de uma frase: <strong>a tela é o resultado do estado</strong>. Mudou o estado, o componente é renderizado de novo.</p>
+
+<h3>Componentes e JSX</h3>
+<p>Um componente é uma <strong>função</strong> com nome em <strong>maiúscula</strong> que devolve JSX. JSX parece HTML, mas é sintaxe JavaScript, convertida no build.</p>
+<pre><code>function Saudacao({ nome }) {
+  return (
+    &lt;&gt;
+      &lt;h2 className="titulo"&gt;Olá, {nome}!&lt;/h2&gt;
+      &lt;label htmlFor="cargo"&gt;Cargo&lt;/label&gt;
+      &lt;input id="cargo" /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+<table>
+<thead><tr><th>Em HTML</th><th>Em JSX</th><th>Regra</th></tr></thead>
+<tbody>
+<tr><td><code>class</code></td><td><code>className</code></td><td>nome de propriedade</td></tr>
+<tr><td><code>for</code></td><td><code>htmlFor</code></td><td>nome de propriedade</td></tr>
+<tr><td><code>onclick="f()"</code></td><td><code>onClick={f}</code></td><td>recebe a função</td></tr>
+<tr><td><code>&lt;br&gt;</code></td><td><code>&lt;br /&gt;</code></td><td>toda tag é fechada</td></tr>
+</tbody>
+</table>
+<p>Entre chaves vai qualquer <strong>expressão</strong> JavaScript. O componente devolve um único elemento; o <strong>fragmento</strong> <code>&lt;&gt;...&lt;/&gt;</code> agrupa sem criar nada no DOM.</p>
+
+<svg viewBox="0 0 620 160" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Modelo React: componentes recebem props do pai, mantêm estado local e retornam JSX; evento atualiza estado e provoca nova renderização da interface.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Dados e interação em React</text>
+<rect x="0" y="44" width="145" height="90" rx="8" fill="#0b4f8f"/>
+<text x="72" y="72" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Pai</text>
+<text x="72" y="98" font-size="11.5" fill="#e3eef9" text-anchor="middle">passa props</text>
+<text x="153" y="94" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="165" y="44" width="145" height="90" rx="8" fill="#12603a"/>
+<text x="237" y="72" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Componente</text>
+<text x="237" y="98" font-size="11.5" fill="#e4f4ea" text-anchor="middle">função + estado</text>
+<text x="318" y="94" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="330" y="44" width="130" height="90" rx="8" fill="#7a4b00"/>
+<text x="395" y="72" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">JSX</text>
+<text x="395" y="98" font-size="11.5" fill="#fdf1d3" text-anchor="middle">descreve a UI</text>
+<text x="468" y="94" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="480" y="44" width="140" height="90" rx="8" fill="#8b3158"/>
+<text x="550" y="72" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Tela</text>
+<text x="550" y="98" font-size="11.5" fill="#fbe8f0" text-anchor="middle">renderizada</text>
+<text x="310" y="153" font-size="11" fill="#17202a" text-anchor="middle">Evento → atualizador de estado → nova renderização</text>
+</svg>
+
+<h3>Props e estado</h3>
+<table>
+<thead><tr><th>Pergunta</th><th>Props</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>De onde vem?</td><td>do componente pai</td><td>do próprio componente</td></tr>
+<tr><td>Quem muda?</td><td>o pai</td><td>a função atualizadora</td></tr>
+<tr><td>O filho altera?</td><td>não, é somente leitura</td><td>sim, pedindo atualização</td></tr>
+</tbody>
+</table>
+<pre><code>import { useState } from 'react';
+
+function Contador() {
+  const [cliques, setCliques] = useState(0);
+  return (
+    &lt;button onClick={() =&gt; setCliques(cliques + 1)}&gt;
+      Cliques: {cliques}
+    &lt;/button&gt;
+  );
+}</code></pre>
+<p>Atribuir direto (<code>cliques = 1</code>) não renderiza nada. Objetos e arrays também não devem ser modificados no lugar: cria-se uma <strong>cópia</strong>.</p>
+<pre><code>setItens([...itens, novo]);
+setPessoa({ ...pessoa, nome: 'Ana' });</code></pre>
+
+<h3>Estado é uma fotografia</h3>
+<p>Dentro de um clique, a variável mantém o valor daquela renderização. Para somar em sequência, passa-se uma <strong>função</strong> ao atualizador.</p>
+
+<svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Partindo de zero: duas chamadas setCliques de cliques mais um resultam em 1; duas chamadas com função c seta c mais um resultam em 2.</title>
+<rect x="0" y="10" width="300" height="150" rx="8" fill="#8b1e18"/>
+<text x="150" y="40" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">setCliques(cliques + 1) × 2</text>
+<text x="150" y="75" font-size="12.5" fill="#ffffff" text-anchor="middle">as duas leem cliques = 0</text>
+<text x="150" y="102" font-size="12.5" fill="#ffffff" text-anchor="middle">as duas pedem 1</text>
+<text x="150" y="140" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">resultado: 1</text>
+<rect x="320" y="10" width="300" height="150" rx="8" fill="#12603a"/>
+<text x="470" y="40" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">setCliques(c =&gt; c + 1) × 2</text>
+<text x="470" y="75" font-size="12.5" fill="#ffffff" text-anchor="middle">a 1ª recebe 0 e devolve 1</text>
+<text x="470" y="102" font-size="12.5" fill="#ffffff" text-anchor="middle">a 2ª recebe 1 e devolve 2</text>
+<text x="470" y="140" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">resultado: 2</text>
+</svg>
+
+<h3>Eventos, condições e listas</h3>
+<div class="exemplo">
+<p>Qual a diferença entre as três formas?</p>
+<ol>
+<li><code>onClick={salvar}</code> — passa a função; roda no clique.</li>
+<li><code>onClick={() =&gt; excluir(7)}</code> — roda no clique, com argumento.</li>
+<li><code>onClick={salvar()}</code> — chama durante a renderização: é o erro.</li>
+</ol>
+</div>
+<pre><code>{carregando ? &lt;p&gt;Carregando...&lt;/p&gt; : &lt;Lista itens={itens} /&gt;}
+{erro &amp;&amp; &lt;p&gt;{erro}&lt;/p&gt;}
+{itens.length &gt; 0 &amp;&amp; &lt;Total n={itens.length} /&gt;}
+
+&lt;ul&gt;
+  {itens.map(item =&gt; &lt;li key={item.id}&gt;{item.nome}&lt;/li&gt;)}
+&lt;/ul&gt;</code></pre>
+<p>Cuidado com <code>itens.length &amp;&amp; ...</code>: com a lista vazia, a tela mostra <code>0</code>. A <code>key</code> deve ser <strong>estável</strong>; o índice serve mal quando a lista muda de ordem.</p>
+
+<h3>Componentes controlados</h3>
+<p>Um campo é <strong>controlado</strong> quando seu valor vem do estado e cada digitação o atualiza.</p>
+<pre><code>&lt;input value={nome} onChange={e =&gt; setNome(e.target.value)} /&gt;</code></pre>
+
+<h3>Regras dos Hooks</h3>
+<ul>
+<li>Chamar no <strong>nível principal</strong>: nunca dentro de <code>if</code>, laço ou função aninhada.</li>
+<li>Chamar só em <strong>componentes</strong> ou em outros Hooks (nomes que começam com <code>use</code>).</li>
+<li>O motivo: o React reconhece cada Hook pela <strong>ordem</strong> das chamadas.</li>
+</ul>
+
+<h3>useEffect</h3>
+<p>Serve para <strong>sincronizar com algo de fora</strong> do React: rede, temporizador, evento do navegador. Roda depois da renderização.</p>
+<pre><code>useEffect(() =&gt; {
+  const id = setInterval(atualizar, 1000);
+  return () =&gt; clearInterval(id);      // limpeza
+}, [atualizar]);                       // dependências</code></pre>
+<table>
+<thead><tr><th>Segundo argumento</th><th>Quando roda</th><th>Uso típico</th></tr></thead>
+<tbody>
+<tr><td>omitido</td><td>após toda renderização</td><td>raro</td></tr>
+<tr><td><code>[]</code></td><td>na montagem</td><td>carga inicial</td></tr>
+<tr><td><code>[id]</code></td><td>na montagem e quando <code>id</code> muda</td><td>buscar o registro</td></tr>
+</tbody>
+</table>
+<p>A função devolvida é a <strong>limpeza</strong>: roda antes de repetir o efeito e na desmontagem. No modo estrito, em desenvolvimento, o React monta, desmonta e monta de novo para revelar limpezas esquecidas.</p>
+
+<h3>Aprofundamento: DOM virtual, refs, memorização e contexto</h3>
+<p>Ao mudar o estado, o React calcula a nova árvore, <strong>compara</strong> com a anterior (reconciliação) e altera no DOM só o necessário. Quando o pai renderiza, os filhos também renderizam, salvo memorização.</p>
+<table>
+<thead><tr><th>Recurso</th><th>Guarda</th><th>Renderiza ao mudar?</th></tr></thead>
+<tbody>
+<tr><td><code>useState</code></td><td>valor mostrado na tela</td><td>sim</td></tr>
+<tr><td><code>useRef</code></td><td>valor em <code>.current</code> ou elemento do DOM</td><td>não</td></tr>
+<tr><td><code>useMemo</code></td><td>resultado de um cálculo</td><td>recalcula se a dependência mudar</td></tr>
+<tr><td><code>useCallback</code></td><td>a própria função</td><td>recria se a dependência mudar</td></tr>
+<tr><td><code>useContext</code></td><td>valor do provedor mais próximo</td><td>sim, quando o valor muda</td></tr>
+</tbody>
+</table>
+<p>Quando dois irmãos precisam do mesmo dado, <strong>eleva-se o estado</strong> ao pai comum, que o entrega por props junto com a função que o altera.</p>
+<div class="exemplo">
+<p>O estado é <code>const [lista, setLista] = useState(['a'])</code>. A tela muda?</p>
+<pre><code>lista.push('b');
+setLista(lista);</code></pre>
+<ol>
+<li><code>push</code> modifica o mesmo Array.</li>
+<li>O React compara a referência nova com a antiga: são iguais.</li>
+<li>Sem mudança percebida, a tela não é atualizada. O certo é <code>setLista([...lista, 'b'])</code>.</li>
+</ol>
+</div>
+
+<div class="atencao">
+<ul>
+<li>Passe a função ao evento; com parênteses ela roda na renderização.</li>
+<li>O estado só muda na tela pela função atualizadora.</li>
+<li>Duas chamadas com o mesmo valor não somam duas vezes.</li>
+<li>Hook não entra em <code>if</code> nem em laço.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Componente: função em maiúscula que devolve JSX.</li>
+<li><code>className</code>, <code>htmlFor</code>, <code>onClick</code>.</li>
+<li>Props são somente leitura; estado é a memória do componente.</li>
+<li>Listas com <code>map</code> e <code>key</code> estável.</li>
+<li><code>useEffect</code>: efeito, dependências e limpeza.</li>
+</ul>
+</div>
