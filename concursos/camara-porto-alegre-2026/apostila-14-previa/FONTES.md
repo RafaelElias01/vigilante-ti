@@ -34,3 +34,16 @@ As páginas abaixo foram consultadas na fase de rascunho (acesso registrado em 1
 | Especificação XML-RPC | https://xmlrpc.com/spec.html | Transporte HTTP POST, elementos XML, tipos básicos, resposta e falha | 17/12/2026 |
 
 
+
+## Conferência em 17/12/2026
+
+Releitos para os acréscimos da revisão (só os pontos citados, não as páginas inteiras):
+
+- Especificação XML-RPC (https://xmlrpc.com/spec.md): tipos, string como padrão, fault, resposta 200 OK.
+- Proc e lambda (https://docs.ruby-lang.org/en/master/Proc.html): argumentos e return.
+- Rails (getting_started, routing, active_record_migrations, association_basics): versão 8.1, ordem das rotas, dependent: :destroy.
+- Status 422 (https://github.com/rack/rack, lib/rack/utils.rb): :unprocessable_entity obsoleto, usar :unprocessable_content.
+- Vue (guide/essentials, reactivity-fundamentals e watchers): nextTick, watch preguiçoso.
+- React (reference/react/useEffect): comparação com Object.is e ciclo extra no modo estrito.
+
+O restante continua sem releitura na fonte, e o código Ruby/Rails continua sem execução.

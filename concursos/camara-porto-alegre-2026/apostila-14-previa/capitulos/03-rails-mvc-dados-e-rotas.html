@@ -79,7 +79,7 @@ end</code></pre>
     if @concurso.save
       redirect_to @concurso
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content   # 422
     end
   end
 
@@ -89,6 +89,7 @@ end</code></pre>
     params.require(:concurso).permit(:nome, :banca)
   end
 end</code></pre>
+<p>O status 422 tem hoje o símbolo <code>:unprocessable_content</code>. Em código mais antigo aparece <code>:unprocessable_entity</code>, que é o mesmo número e está marcado como obsoleto no Rack.</p>
 
 <h3>Active Record: o ORM do Rails</h3>
 <p><strong>ORM</strong> é o mapeamento objeto-relacional: a <strong>classe</strong> corresponde à <strong>tabela</strong>, o <strong>objeto</strong> à <strong>linha</strong> e o <strong>atributo</strong> à <strong>coluna</strong>.</p>
