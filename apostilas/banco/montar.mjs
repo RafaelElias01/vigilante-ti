@@ -104,6 +104,7 @@ export function arquivosDoBanco(id, classificacao) {
     ...Object.keys(classificacao).map((p) => `${p}/questoes.json`),
     'banco/montar.mjs',
     'banco/esquema.mjs',
+    'gerar.mjs', // traz a lista APOSTILAS (número e título) e a CSP da página
     'modelo/banco.html',
     'modelo/cofre.mjs',
     'modelo/sorteio.mjs',

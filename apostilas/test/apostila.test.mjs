@@ -194,9 +194,11 @@ test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, as
     await pagina.selectOption('#f-fonte', 'banco');
     assert.match(await pagina.textContent('#resumo'), new RegExp(`^${b.novas} questões`));
     const primeira = pagina.locator('#lista fieldset').first();
+    assert.ok(await primeira.locator('button').isDisabled(), 'responder sem marcar alternativa');
     await primeira.locator('input').first().check();
     await primeira.locator('button').click();
     await primeira.locator('.comentario').waitFor();
+    assert.ok(await primeira.locator('input').first().isDisabled(), 'vale só a primeira resposta');
     const esquema = primeira.locator('img.esquema');
     await esquema.waitFor();
     assert.ok(await esquema.evaluate((img) => img.complete && img.naturalWidth > 0), 'esquema não carregou');
