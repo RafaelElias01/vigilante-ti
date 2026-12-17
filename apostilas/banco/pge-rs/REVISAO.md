@@ -5,8 +5,9 @@
 - 138 questões novas, inéditas, com esquema colorido: 22 de Português, 24 de Direito e Legislação, 22 de Governança e Engenharia de Software, 18 de Desenvolvimento, 14 de Segurança e Redes, 16 de Redes e SO, 22 de Sistemas, Bancos de Dados e Inglês. Formato, posição da certa e tamanho conferidos pelo `checar` e pelos testes.
 - Nenhuma questão "já caiu" ainda: as provas reais da Fundatec não estão no repositório e o gabarito oficial não pôde ser lido daqui.
 
+- Revisão às cegas das 138 novas (17/12/2026), três revisores sem ver o gabarito: 137 respostas iguais ao gabarito; na XR014 o revisor errou a conta (refeita: diretório 3, tabela 2, deslocamento 0xA10, como no gabarito). Ajustes feitos: XD002 (classificação do art. 37, VII atribuída ao STF, porque José Afonso da Silva a via como contida), XG003 (fonte da conta do MTBSI) e XB016 ("pode até caber", porque a chave B/M pode impedir o encaixe). XD013 mantida: o § 4º do art. 6º da Lei 8.987 também veda começar "em feriado".
+
 ## Falta
-- Revisão às cegas das 138 novas (revisor sem ver o gabarito).
 - "Já caiu": entrar com a prova PGE-RS 2021 e outras da Fundatec, cada uma com gabarito oficial; texto da prova só cifrado.
 - Esquemas das novas: só o checador de segurança e de tamanho passou; nem todos foram olhados renderizados.
 
