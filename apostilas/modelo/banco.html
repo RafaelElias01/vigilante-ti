@@ -101,7 +101,7 @@ const CHAVE_HISTORICO = 'vigilante-banco-__ID__';
 const historico = {
   dados: {},
   carregar() { try { this.dados = JSON.parse(localStorage.getItem(CHAVE_HISTORICO) || '{}') || {}; } catch { this.dados = {}; } },
-  gravar(id, acertou) { this.dados[id] = acertou ? 1 : 0; try { localStorage.setItem(CHAVE_HISTORICO, JSON.stringify(this.dados)); } catch {} },
+  gravar(id, acertou) { if (this.dados[id] !== undefined) return; this.dados[id] = acertou ? 1 : 0; try { localStorage.setItem(CHAVE_HISTORICO, JSON.stringify(this.dados)); } catch {} },
   zerar() { this.dados = {}; try { localStorage.removeItem(CHAVE_HISTORICO); } catch {} },
 };
 function opcoes(select, lista) {
@@ -183,33 +183,43 @@ function cartao(q, n) {
   });
   const botao = el('button', 'Responder');
   botao.type = 'button';
+  botao.disabled = true; // só responde quem marcou uma alternativa
+  caixa.addEventListener('change', () => { botao.disabled = false; });
+  if (historico.dados[q.id] !== undefined) {
+    // Já respondida: vale só a 1ª resposta (use "Zerar histórico" para refazer).
+    caixa.querySelectorAll('input').forEach((i) => (i.disabled = true));
+    botao.textContent = historico.dados[q.id] === 1 ? 'Você já acertou esta' : 'Você já errou esta';  }
   const linha = el('div', undefined, 'linha');
   linha.append(botao);
   caixa.append(linha);
   botao.addEventListener('click', () => {
     const marcada = caixa.querySelector('input:checked');
+    if (!marcada) return;
+    // Vale só a 1ª resposta: depois de ver o gabarito, trava as alternativas e o botão.
+    caixa.querySelectorAll('input').forEach((i) => (i.disabled = true));
+    botao.disabled = true;
     const certa = alternativas.findIndex((a) => a.certa);
     rotulos.forEach((r) => (r.className = 'alt'));
     rotulos[certa].className = 'alt certa';
-    let texto = `Resposta certa: ${LETRAS[certa]}.`;
-    if (marcada) {
-      const acertou = Number(marcada.value) === certa;
-      if (!acertou) rotulos[Number(marcada.value)].className = 'alt errada';
-      historico.gravar(q.id, acertou);
-      texto = acertou ? 'Você acertou.' : `Você marcou ${LETRAS[Number(marcada.value)]}. ${texto}`;
-      resumo();
-    }
-    caixa.querySelector('.resposta')?.remove();
+    const acertou = Number(marcada.value) === certa;
+    if (!acertou) rotulos[Number(marcada.value)].className = 'alt errada';
+    historico.gravar(q.id, acertou);
+    const texto = acertou ? 'Você acertou.' : `Você marcou ${LETRAS[Number(marcada.value)]}. Resposta certa: ${LETRAS[certa]}.`;
+    resumo();
     const resposta = el('div', undefined, 'resposta');
     resposta.append(el('p', `${texto}\n${q.comentario}`, 'comentario'));
     if (q.esquema) {
       const imagem = el('img', undefined, 'esquema');
-      imagem.alt = (/<title>([^<]*)<\/title>/.exec(q.esquema) || [])[1] || 'Esquema da resposta';
+      const titulo = (/<title>([^<]*)<\/title>/.exec(q.esquema) || [])[1] || 'Esquema da resposta';
+      const ponto = (n) => (n <= 0x10ffff ? String.fromCodePoint(n) : '');
+      imagem.alt = titulo
+        .replace(/&#x([0-9a-f]+);/gi, (_, h) => ponto(parseInt(h, 16)))
+        .replace(/&#(\d+);/g, (_, d) => ponto(Number(d)))
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
       imagem.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(q.esquema)}`;
       resposta.append(imagem);
     }
     caixa.append(resposta);
-    botao.textContent = 'Ver de novo';
   });
   return caixa;
 }

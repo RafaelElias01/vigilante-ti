@@ -50,6 +50,6 @@ export function conferirEsquema(svg) {
   }
   if (texto.slice(fim).trim()) erros.push('marcação inválida no fim do esquema');
   if (pilha.length) erros.push('esquema com elemento sem fechar');
-  for (const tamanho of texto.matchAll(/font-size="(\d+(?:\.\d+)?)/g)) if (Number(tamanho[1]) < 11) erros.push('fonte menor que 11 no esquema');
+  for (const tamanho of texto.matchAll(/font-size\s*=\s*["']?(\d+(?:\.\d+)?)/g)) if (Number(tamanho[1]) < 11) erros.push('fonte menor que 11 no esquema');
   return [...new Set(erros)];
 }

@@ -131,8 +131,11 @@ export async function principal(args = process.argv.slice(2)) {
   // Os botões "Baixar PDF" apontam para esta página.
   await copyFile(path.join(publicado, 'baixar.html'), path.join(pastaSite, 'apostilas', 'baixar.html'));
   // Banco de questões por concurso (cifrado, como o simulado).
-  const bancos = JSON.parse(await readFile(path.join(publicado, 'banco.json'), 'utf8').catch(() => '[]'));
-  for (const b of bancos) await copyFile(path.join(publicado, b.arquivo), path.join(pastaSite, 'apostilas', b.arquivo));
+  const bancos = JSON.parse(await readFile(path.join(publicado, 'banco.json'), 'utf8').catch((e) => { if (e.code === 'ENOENT') return '[]'; throw e; }));
+  for (const b of bancos) {
+    if (!/^Banco-[\w-]+\.html$/.test(b.arquivo)) throw new Error(`banco.json: nome de arquivo inválido: ${b.arquivo}`);
+    await copyFile(path.join(publicado, b.arquivo), path.join(pastaSite, 'apostilas', b.arquivo));
+  }
   for (const [nome, html] of Object.entries(gerarSite(resultado, hoje, apostilas, concursos, bancos))) {
     await gravarSeguro(path.join(pastaSite, nome), html);
   }

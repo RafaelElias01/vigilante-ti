@@ -124,21 +124,25 @@ const emScript = (valor) => JSON.stringify(valor).replace(/</g, '\\u003c');
 
 // Simulado: com banco em claro (para conferir) ou cifrado (o que vai para a página).
 export async function montarSimulado(titulo, { banco = null, cifrado = null }) {
+  const sorteio = semExport(await modelo('sorteio.mjs'));
+  const cofre = semExport(await modelo('cofre.mjs'));
   return (await modelo('simulado.html'))
     .replaceAll('__TITULO__', titulo)
-    .replace('__SORTEIO__', semExport(await modelo('sorteio.mjs')))
-    .replace('__COFRE__', semExport(await modelo('cofre.mjs')))
+    .replace('__SORTEIO__', () => sorteio)
+    .replace('__COFRE__', () => cofre)
     .replace('__BANCO__', () => emScript(banco))
     .replace('__CIFRADO__', () => emScript(cifrado));
 }
 
 // Banco de questões do concurso: mesma trava do simulado (banco cifrado, abre com a senha).
 export async function montarPaginaBanco(dados, { banco = null, cifrado = null }) {
+  const sorteio = semExport(await modelo('sorteio.mjs'));
+  const cofre = semExport(await modelo('cofre.mjs'));
   return (await modelo('banco.html'))
     .replaceAll('__TITULO__', dados.titulo)
     .replaceAll('__ID__', dados.id)
-    .replace('__SORTEIO__', semExport(await modelo('sorteio.mjs')))
-    .replace('__COFRE__', semExport(await modelo('cofre.mjs')))
+    .replace('__SORTEIO__', () => sorteio)
+    .replace('__COFRE__', () => cofre)
     .replace('__BANCO__', () => emScript(banco))
     .replace('__CIFRADO__', () => emScript(cifrado));
 }
