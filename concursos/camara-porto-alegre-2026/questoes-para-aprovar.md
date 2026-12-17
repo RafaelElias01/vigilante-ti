@@ -47,11 +47,11 @@ Sobre a pontuação empregada, é correto afirmar:
 
 - A) A retirada das vírgulas que isolam "que conhecia o sistema" manteria o sentido original.
 - **B) A vírgula depois de "os demais" assinala a elipse de uma forma verbal já expressa.**
-- C) O ponto e vírgula poderia ser substituído por uma vírgula sem prejuízo da clareza.
+- C) O ponto e vírgula poderia ser suprimido, sem substituição, mantendo-se a correção da frase.
 - D) As vírgulas que isolam "que conhecia o sistema" separam indevidamente o sujeito do verbo.
 - E) A vírgula depois de "os demais" separa indevidamente o sujeito do advérbio de negação.
 
-Certa: em "os demais, não", a vírgula marca a omissão de "perceberam a falha". Erradas: "A retirada das vírgulas que isolam "que conhecia o sistema" manteria o sentido original." — Sem as vírgulas a oração passa de explicativa a restritiva, e o sentido muda.; "O ponto e vírgula poderia ser substituído por uma vírgula sem prejuízo da clareza." — Já há vírgulas dentro das orações; o ponto e vírgula separa com clareza os dois blocos.; "As vírgulas que isolam "que conhecia o sistema" separam indevidamente o sujeito do verbo." — As duas vírgulas intercalam uma oração explicativa, o que é correto.; "A vírgula depois de "os demais" separa indevidamente o sujeito do advérbio de negação." — A vírgula indica o verbo omitido; não há separação indevida.
+Certa: em "os demais, não", a vírgula marca a omissão de "perceberam a falha". Erradas: "A retirada das vírgulas que isolam "que conhecia o sistema" manteria o sentido original." — Sem as vírgulas a oração passa de explicativa a restritiva, e o sentido muda.; "O ponto e vírgula poderia ser suprimido, sem substituição, mantendo-se a correção da frase." — Sem sinal algum, as duas orações ficariam justapostas, o que a norma-padrão não admite.; "As vírgulas que isolam "que conhecia o sistema" separam indevidamente o sujeito do verbo." — As duas vírgulas intercalam uma oração explicativa, o que é correto.; "A vírgula depois de "os demais" separa indevidamente o sujeito do advérbio de negação." — A vírgula indica o verbo omitido; não há separação indevida.
 
 ## P186
 
@@ -225,7 +225,7 @@ Um reservatório em forma de paralelepípedo, com 1,5 m de comprimento, 1,2 m de
 
 ## R167
 
-Sabe-se que são verdadeiras as afirmações: "Todo analista da divisão domina SQL" e "Algum analista da divisão trabalha no turno da noite". A partir apenas dessas duas premissas, conclui-se necessariamente que:
+Sabe-se que são verdadeiras as afirmações: "Todo analista da divisão é um servidor que domina SQL" e "Algum analista da divisão trabalha no turno da noite". A partir apenas dessas duas premissas, conclui-se necessariamente que:
 
 - **A) Existe pelo menos um servidor que domina SQL e trabalha no turno da noite.**
 - B) Todo servidor que domina SQL é analista da divisão.
