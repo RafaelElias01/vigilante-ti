@@ -94,7 +94,7 @@
 </svg>
 <div class="exemplo">
 <p><strong>Com HA ligado, o administrador desliga uma VM protegida por dentro do sistema convidado. O que o XCP-ng faz?</strong></p>
-<p>Como o desligamento não passou pelo gerenciamento, ele é visto como anomalia e a VM é <strong>ligada de novo</strong>.</p>
+<p>Como o desligamento não passou pelo gerenciamento, ele é visto como anomalia e, na configuração padrão, a VM é <strong>ligada de novo</strong>. A partir do XAPI 25.16.0, o parâmetro de pool <code>ha-reboot-vm-on-internal-shutdown=false</code> muda esse comportamento, e a VM fica desligada.</p>
 <p>Para manutenção, o host deve ser posto antes em <strong>modo de manutenção</strong>.</p>
 </div>
 
