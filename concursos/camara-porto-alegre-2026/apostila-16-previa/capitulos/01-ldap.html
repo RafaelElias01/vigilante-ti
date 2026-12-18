@@ -1,0 +1,124 @@
+<h2>LDAP: o serviço de diretório</h2>
+
+<p>Uma empresa precisa guardar, em um só lugar, quem são as pessoas, a que grupos pertencem e quais equipamentos existem, para que vários sistemas consultem a mesma informação. Esse lugar é um <strong>diretório</strong>: uma base organizada em <strong>árvore</strong> e otimizada para <strong>muita leitura e pouca escrita</strong>. O <strong>LDAP</strong> (Lightweight Directory Access Protocol) é o <strong>protocolo</strong> para consultar e alterar esse diretório. Active Directory e OpenLDAP são servidores que falam LDAP.</p>
+<p>O LDAP nasceu como forma mais leve de acessar diretórios no modelo <strong>X.500</strong>: roda direto sobre <strong>TCP/IP</strong>. A versão atual é a <strong>3</strong>, descrita na série da <strong>RFC 4510</strong>.</p>
+<p>Erro comum: dizer que LDAP é um banco de dados ou um produto da Microsoft. LDAP é um <strong>protocolo aberto</strong>; quem armazena é o servidor de diretório.</p>
+
+<h3>A árvore e os nomes</h3>
+<p>A árvore se chama <strong>DIT</strong> (Directory Information Tree). Cada nó é uma <strong>entrada</strong>, formada por <strong>atributos</strong>, e um atributo pode ter <strong>vários valores</strong>.</p>
+<svg viewBox="0 0 620 176" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Árvore de diretório: a raiz dc=camara,dc=rs, abaixo a unidade ou=pessoas e, nela, a entrada uid=ana.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do topo para a folha</text>
+<rect x="10" y="34" width="600" height="38" rx="8" fill="#0b4f8f"/>
+<text x="310" y="58" font-size="12.5" fill="#ffffff" text-anchor="middle">dc=camara,dc=rs (base do diretório)</text>
+<rect x="10" y="80" width="600" height="38" rx="8" fill="#12603a"/>
+<text x="310" y="104" font-size="12.5" fill="#ffffff" text-anchor="middle">ou=pessoas (unidade organizacional)</text>
+<rect x="10" y="126" width="600" height="38" rx="8" fill="#7a4b00"/>
+<text x="310" y="150" font-size="12.5" fill="#ffffff" text-anchor="middle">uid=ana (entrada de uma pessoa)</text>
+</svg>
+<p>O <strong>DN</strong> (Distinguished Name) identifica a entrada na árvore inteira; o <strong>RDN</strong> (Relative Distinguished Name) identifica a entrada entre as irmãs, abaixo do mesmo pai. O DN é a sequência de RDNs <strong>da folha até a raiz</strong>:</p>
+<pre><code>uid=ana,ou=pessoas,dc=camara,dc=rs</code></pre>
+<p>Aqui o RDN é <code>uid=ana</code>. Caracteres com significado especial dentro de um valor, como a vírgula, precisam de <strong>escape</strong> com barra invertida: <code>cn=Silva\, Ana</code>.</p>
+<table>
+<tr><th>Sigla</th><th>Nome</th><th>Uso</th></tr>
+<tr><td>dc</td><td>domain component</td><td>partes do domínio: camara, rs</td></tr>
+<tr><td>o</td><td>organization</td><td>a organização</td></tr>
+<tr><td>ou</td><td>organizational unit</td><td>setor ou agrupamento</td></tr>
+<tr><td>cn</td><td>common name</td><td>nome comum</td></tr>
+<tr><td>sn</td><td>surname</td><td>sobrenome</td></tr>
+<tr><td>uid</td><td>user id</td><td>identificador de login</td></tr>
+</table>
+
+<h3>Esquema: o que uma entrada pode ter</h3>
+<p>O <strong>esquema</strong> (schema) define os atributos e as <strong>classes de objeto</strong>. Toda entrada tem o atributo <code>objectClass</code>. Cada classe lista atributos obrigatórios (<strong>MUST</strong>) e permitidos (<strong>MAY</strong>).</p>
+<table>
+<tr><th>Tipo de classe</th><th>Papel</th><th>Regra</th></tr>
+<tr><td>Estrutural</td><td>diz o que a entrada é (person)</td><td>toda entrada tem uma cadeia estrutural</td></tr>
+<tr><td>Auxiliar</td><td>acrescenta atributos</td><td>soma-se à estrutural</td></tr>
+<tr><td>Abstrata</td><td>serve de base (top)</td><td>não é usada sozinha</td></tr>
+</table>
+
+<h3>As operações</h3>
+<table>
+<tr><th>Operação</th><th>O que faz</th><th>Observação</th></tr>
+<tr><td>Bind</td><td>autentica a sessão</td><td>define quem é o cliente</td></tr>
+<tr><td>Unbind</td><td>encerra a sessão</td><td>não "desfaz" nada</td></tr>
+<tr><td>Search</td><td>consulta entradas</td><td>base, escopo e filtro</td></tr>
+<tr><td>Compare</td><td>testa um valor</td><td>responde verdadeiro ou falso</td></tr>
+<tr><td>Add, Delete</td><td>cria e apaga</td><td>Delete apaga entrada sem filhos</td></tr>
+<tr><td>Modify</td><td>altera atributos</td><td>adicionar, apagar, substituir</td></tr>
+<tr><td>Modify DN</td><td>renomeia ou move</td><td>muda RDN ou pai</td></tr>
+<tr><td>Extended</td><td>operações extras</td><td>StartTLS é uma delas</td></tr>
+</table>
+<p>Não existe operação "Read": ler uma entrada é um <strong>Search</strong> com escopo de base.</p>
+
+<h3>Autenticação e segurança</h3>
+<p>O Bind pode ser <strong>simples</strong> ou <strong>SASL</strong>. No Bind simples há três situações: <strong>anônima</strong> (nome e senha vazios), <strong>não autenticada</strong> (nome preenchido e senha vazia, que <strong>não comprova identidade</strong>) e <strong>nome e senha</strong>. No Bind simples a senha vai <strong>em texto claro</strong>, por isso precisa de um canal protegido.</p>
+<p>A RFC 4511 define a proteção por <strong>StartTLS</strong>, que sobe o TLS na própria conexão da porta <strong>389</strong>. Também se usa o <strong>LDAPS</strong>, com TLS desde o início, na porta <strong>636</strong>.</p>
+<svg viewBox="0 0 620 112" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Sessão LDAP: conectar, proteger com TLS, autenticar com Bind, pesquisar e encerrar com Unbind.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Uma sessão típica</text>
+<rect x="0" y="36" width="137" height="66" rx="8" fill="#0b4f8f"/>
+<text x="68.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. TCP</text>
+<text x="68.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">porta 389</text>
+<text x="149" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="161" y="36" width="137" height="66" rx="8" fill="#12603a"/>
+<text x="229.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. StartTLS</text>
+<text x="229.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">cifra</text>
+<text x="310" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="322" y="36" width="137" height="66" rx="8" fill="#7a4b00"/>
+<text x="390.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Bind</text>
+<text x="390.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">autentica</text>
+<text x="471" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="483" y="36" width="137" height="66" rx="8" fill="#8b3158"/>
+<text x="551.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Search</text>
+<text x="551.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">consulta</text>
+</svg>
+<div class="exemplo">
+<p><strong>Um sistema web valida o login no diretório e aceita qualquer usuário existente quando a senha é deixada em branco. Por quê?</strong></p>
+<p>Porque enviou um Bind com nome e <strong>senha vazia</strong>: é o mecanismo <strong>não autenticado</strong>, que o servidor pode aceitar. A aplicação deve recusar senha vazia antes de enviar o Bind, e o servidor deve rejeitar esse tipo de Bind.</p>
+</div>
+
+<h3>Pesquisa: base, escopo e filtro</h3>
+<table>
+<tr><th>Escopo</th><th>Alcança</th><th>Nome no protocolo</th></tr>
+<tr><td>base</td><td>só a entrada base</td><td>baseObject</td></tr>
+<tr><td>um nível</td><td>só os filhos diretos</td><td>singleLevel</td></tr>
+<tr><td>subárvore</td><td>a base e todos os descendentes</td><td>wholeSubtree</td></tr>
+</table>
+<p>No escopo de um nível a própria base <strong>não</strong> entra. Os filtros usam notação <strong>prefixada</strong>: o operador vem antes, dentro dos parênteses.</p>
+<pre><code>(uid=ana)                          igualdade
+(cn=An*)                           começa com "An"
+(mail=*)                           tem o atributo mail
+(&amp;(objectClass=person)(sn=Silva))   E
+(|(ou=ti)(ou=rh))                  OU
+(!(ou=ti))                         NÃO
+(uidNumber&gt;=1000)                  maior ou igual</code></pre>
+<p>Só existem <code>&gt;=</code> e <code>&lt;=</code>: não há operador "maior que" estrito. Para isso, combina-se com a negação.</p>
+<p>Texto digitado pelo usuário e colado no filtro permite <strong>injeção LDAP</strong>; os caracteres <code>* ( ) \</code> devem ser escapados.</p>
+
+<h3>LDIF: o diretório em texto</h3>
+<p>O <strong>LDIF</strong> (RFC 2849) representa entradas e alterações em texto, para importar e exportar.</p>
+<pre><code>dn: uid=ana,ou=pessoas,dc=camara,dc=rs
+objectClass: inetOrgPerson
+cn: Ana Silva
+sn: Silva
+uid: ana</code></pre>
+<p>Uma entrada vem separada da seguinte por linha em branco. Para alterar, usa-se <code>changetype</code> (add, delete, modify, modrdn). Dois pontos duplos (<code>::</code>) indicam valor em <strong>base64</strong>, que é codificação e <strong>não</strong> cifra.</p>
+
+<div class="atencao">
+<ul>
+<li>LDAP é protocolo, não banco de dados.</li>
+<li>DN se lê da folha para a raiz.</li>
+<li>Senha vazia com nome preenchido não autentica ninguém.</li>
+<li>Base64 no LDIF não protege o dado.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>Árvore DIT; entradas com atributos; objectClass define MUST e MAY.</li>
+<li>Bind autentica, Search consulta, Modify altera.</li>
+<li>Escopos: base, um nível, subárvore.</li>
+<li>389 com StartTLS; 636 LDAPS.</li>
+</ul>
+</div>

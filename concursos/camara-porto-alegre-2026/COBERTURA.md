@@ -15,10 +15,10 @@ Método: busca de termos nos capítulos de `apostilas/*/capitulos/` e na prévia
 
 | Item do edital | Cargo | Onde aparece |
 |---|---|---|
-| TELNET | Analista e Técnico | Comparação com SSH (Segurança 08, Redes 10) |
-| CVS | Analista e Técnico | Uma linha em Engenharia de Software 12, junto do controle de versão centralizado |
-| LDAP | Analista e Técnico | Poucas linhas (Redes 10, Segurança 03) |
-| Apache e Nginx | Analista e Técnico | Poucas linhas em Redes 15 |
+| TELNET | Analista e Técnico | Comparação com SSH (Segurança 08, Redes 10). Rascunho na prévia 16 (cap. 3) |
+| CVS | Analista e Técnico | Uma linha em Engenharia de Software 12, junto do controle de versão centralizado. Rascunho na prévia 16 (cap. 3) |
+| LDAP | Analista e Técnico | Poucas linhas (Redes 10, Segurança 03). Rascunho na prévia 16 (cap. 1) |
+| Apache e Nginx | Analista e Técnico | Poucas linhas em Redes 15. Rascunho na prévia 16 (cap. 2) |
 
 ## Coberto pela prévia da apostila 14 (ainda não publicada)
 
@@ -50,5 +50,4 @@ Os demais itens (Windows e Linux, TCP/IP, redes, UML, ER, Scrum, XP, arquitetura
 ## Sugestão de ordem
 
 1. NPS e XCP-NG: rascunho em `apostila-15-previa/`; falta aprovação, revisão com Opus e publicação.
-2. LDAP, Apache e Nginx: caem para os dois cargos e têm pouco texto.
-3. TELNET e CVS: um quadro curto em capítulo existente resolve.
+2. LDAP, Apache, Nginx, TELNET e CVS: rascunho em `apostila-16-previa/`; falta aprovação, revisão com Opus e publicação.
