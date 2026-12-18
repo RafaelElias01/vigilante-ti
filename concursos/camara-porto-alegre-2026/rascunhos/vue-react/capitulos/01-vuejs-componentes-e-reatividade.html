@@ -1,0 +1,85 @@
+<h2>VueJS: componentes, templates e reatividade</h2>
+
+<p>Vue é um framework JavaScript para construir interfaces. No modelo declarativo, o desenvolvedor descreve como a tela depende dos dados; quando o estado reativo muda, Vue atualiza as partes necessárias da interface.</p>
+
+<h3>Componentes e arquivo de componente único</h3>
+<p>Uma aplicação pode ser dividida em componentes reutilizáveis. Em projetos com etapa de build, um arquivo <code>.vue</code> (Single-File Component, ou SFC) pode reunir script, template e estilos de um componente.</p>
+
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+
+const cliques = ref(0)
+function incrementar() {
+  cliques.value++
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="incrementar"&gt;
+    Cliques: {{ cliques }}
+  &lt;/button&gt;
+&lt;/template&gt;</code></pre>
+
+<p>No JavaScript, o valor de um <code>ref</code> é acessado por <code>.value</code>. Em templates, refs usados diretamente são desembrulhados automaticamente, então a interpolação mostra o valor.</p>
+
+<svg viewBox="0 0 620 155" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo reativo no Vue: uma interação altera um ref, o sistema acompanha a dependência e atualiza o DOM conforme o template declarativo.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do evento à atualização da tela</text>
+<rect x="0" y="42" width="140" height="90" rx="8" fill="#0b4f8f"/>
+<text x="70" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Evento</text>
+<text x="70" y="96" font-size="11.5" fill="#e3eef9" text-anchor="middle">clique ou entrada</text>
+<text x="148" y="92" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="160" y="42" width="140" height="90" rx="8" fill="#12603a"/>
+<text x="230" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Estado</text>
+<text x="230" y="96" font-size="11.5" fill="#e4f4ea" text-anchor="middle">ref atualizado</text>
+<text x="308" y="92" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="320" y="42" width="140" height="90" rx="8" fill="#7a4b00"/>
+<text x="390" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Reatividade</text>
+<text x="390" y="96" font-size="11.5" fill="#fdf1d3" text-anchor="middle">rastreia dependência</text>
+<text x="468" y="92" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="480" y="42" width="140" height="90" rx="8" fill="#8b3158"/>
+<text x="550" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DOM</text>
+<text x="550" y="96" font-size="11.5" fill="#fbe8f0" text-anchor="middle">tela refletindo estado</text>
+</svg>
+
+<h3>Templates e diretivas</h3>
+<p>O template combina marcação HTML com recursos declarativos de Vue. A interpolação <code>{{ valor }}</code> exibe texto. Diretivas são atributos especiais prefixados por <code>v-</code>; atalhos comuns deixam a sintaxe mais curta.</p>
+
+<pre><code>&lt;template&gt;
+  &lt;p v-if="carregando"&gt;Carregando...&lt;/p&gt;
+  &lt;ul v-else&gt;
+    &lt;li v-for="item in itens" :key="item.id"&gt;
+      {{ item.nome }}
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button @click="recarregar"&gt;Atualizar&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+
+<ul>
+<li><code>v-if</code> inclui ou não um trecho conforme uma condição.</li>
+<li><code>v-for</code> percorre dados para produzir elementos repetidos; uma chave estável ajuda Vue a identificar cada item.</li>
+<li><code>:atributo</code> é o atalho para <code>v-bind:atributo</code>, que vincula um valor.</li>
+<li><code>@evento</code> é o atalho para <code>v-on:evento</code>, que registra um manipulador.</li>
+</ul>
+
+<h3>Componentes e comunicação</h3>
+<p>Componentes podem ser aninhados e reutilizados. O componente pai fornece propriedades (props) ao filho; o filho pode emitir eventos para comunicar uma ação ao pai. A instância de cada componente mantém seu próprio estado local.</p>
+
+<div class="atencao">
+<ul>
+<li>Vue é framework de interface, não uma linguagem de programação separada de JavaScript.</li>
+<li><code>ref.value</code> é usado no script; no template, o ref simples costuma ser desembrulhado automaticamente.</li>
+<li>Template declarativo descreve o resultado desejado; não é uma sequência manual de operações DOM.</li>
+<li>A sintaxe de diretivas Vue não é JSX e não deve ser confundida com os atributos do React.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li><strong>Componente:</strong> unidade reutilizável de interface.</li>
+<li><strong>SFC:</strong> script, template e estilos em um arquivo <code>.vue</code>.</li>
+<li><strong>Reatividade:</strong> mudança de estado atualiza a tela que depende dele.</li>
+<li><strong>Diretivas:</strong> <code>v-if</code>, <code>v-for</code>, <code>v-bind</code> e <code>v-on</code>, entre outras.</li>
+<li><strong>Comunicação:</strong> props descem do pai; eventos podem informar ações ao pai.</li>
+</ul>
+</div>

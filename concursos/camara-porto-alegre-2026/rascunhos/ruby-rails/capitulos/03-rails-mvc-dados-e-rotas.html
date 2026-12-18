@@ -1,0 +1,81 @@
+<h2>Ruby on Rails: MVC, ambientes, migrations e rotas</h2>
+
+<p>O edital de Analista cita Rails e seus conceitos de MVC, migrations, Active Record, environments e routes. Rails é um framework web em Ruby, com convenções que organizam a aplicação e reduzem configurações repetidas.</p>
+
+<h3>Fluxo MVC</h3>
+<p>Na arquitetura Model-View-Controller, o roteador encaminha a requisição à ação de um controller. O controller coordena a operação; o model representa dados e regras; a view prepara a resposta. Em API, a resposta pode ser JSON em vez de uma página HTML.</p>
+
+<svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo MVC no Rails: requisição passa pelo roteador ao controller; o controller consulta o model e produz uma view ou resposta JSON para o cliente.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Caminho de uma requisição Rails</text>
+<rect x="0" y="48" width="112" height="72" rx="8" fill="#0b4f8f"/>
+<text x="56" y="77" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Cliente</text>
+<text x="56" y="98" font-size="11" fill="#e3eef9" text-anchor="middle">HTTP</text>
+<text x="120" y="88" font-size="17" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="132" y="48" width="112" height="72" rx="8" fill="#7a4b00"/>
+<text x="188" y="77" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Routes</text>
+<text x="188" y="98" font-size="11" fill="#fdf1d3" text-anchor="middle">mapeia URL</text>
+<text x="252" y="88" font-size="17" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="264" y="48" width="112" height="72" rx="8" fill="#12603a"/>
+<text x="320" y="77" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Controller</text>
+<text x="320" y="98" font-size="11" fill="#e4f4ea" text-anchor="middle">coordena</text>
+<text x="384" y="88" font-size="17" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="396" y="48" width="104" height="72" rx="8" fill="#8b3158"/>
+<text x="448" y="77" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Model</text>
+<text x="448" y="98" font-size="11" fill="#fbe8f0" text-anchor="middle">dados e regras</text>
+<text x="508" y="88" font-size="17" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="520" y="48" width="100" height="72" rx="8" fill="#384b59"/>
+<text x="570" y="77" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">View</text>
+<text x="570" y="98" font-size="11" fill="#e6edf2" text-anchor="middle">HTML/JSON</text>
+<text x="310" y="150" font-size="11.5" fill="#17202a" text-anchor="middle">A resposta retorna do controller ao cliente</text>
+</svg>
+
+<h3>Routes e ações</h3>
+<p>As rotas vivem em <code>config/routes.rb</code>. Uma declaração de recurso associa verbos HTTP e caminhos a ações convencionais.</p>
+
+<pre><code>Rails.application.routes.draw do
+  resources :concursos, only: [:index, :show]
+end</code></pre>
+
+<p>Uma rota <code>GET /concursos/7</code> pode direcionar para <code>ConcursosController#show</code>, entregando o identificador ao controller. A ordem das rotas importa quando padrões podem se sobrepor.</p>
+
+<h3>Active Record e migrations</h3>
+<p>Active Record é a camada ORM do Rails: modelos Ruby representam registros e encapsulam operações de persistência. As migrations descrevem mudanças versionadas no esquema do banco, como criar tabelas e adicionar colunas. O arquivo de esquema representa a estrutura resultante.</p>
+
+<pre><code># Exemplo didático; confirmar a versão do Rails ao executar
+class Concurso &lt; ApplicationRecord
+  validates :nome, presence: true
+end
+
+class CreateConcursos &lt; ActiveRecord::Migration[8.1]
+  def change
+    create_table :concursos do |t|
+      t.string :nome, null: false
+      t.timestamps
+    end
+  end
+end</code></pre>
+
+<p>Convenções comuns: classe singular em CamelCase para o model e tabela plural em snake_case. A migration registra evolução do esquema; não é uma consulta executada a cada requisição.</p>
+
+<h3>Environments</h3>
+<p>Ambientes separam configurações de execução. Os nomes convencionais são <code>development</code>, <code>test</code> e <code>production</code>: desenvolvimento favorece diagnóstico, teste isola a execução automatizada e produção contém as configurações de uso real. Valores concretos podem variar conforme a versão e a aplicação.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Model</strong> trata dados e regras; <strong>Controller</strong> coordena a requisição; <strong>View</strong> compõe a resposta.</li>
+<li><strong>Routes</strong> encaminham verbo e caminho para uma ação.</li>
+<li><strong>Migration</strong> versiona mudança do esquema; <strong>Active Record</strong> mapeia objetos e tabelas.</li>
+<li>Não confundir environment de Rails com ambiente virtual de máquina ou contêiner.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li><strong>MVC:</strong> separa coordenação, dados/regra e apresentação.</li>
+<li><strong>Routes:</strong> mapeiam requisições HTTP para controllers e ações.</li>
+<li><strong>Migrations:</strong> evolução versionada do esquema relacional.</li>
+<li><strong>Active Record:</strong> ORM que relaciona models Ruby e tabelas.</li>
+<li><strong>Environments:</strong> configurações de desenvolvimento, teste e produção.</li>
+</ul>
+</div>

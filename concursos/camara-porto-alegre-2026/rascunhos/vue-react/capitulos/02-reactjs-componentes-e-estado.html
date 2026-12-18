@@ -1,0 +1,82 @@
+<h2>ReactJS: componentes, JSX, props e estado</h2>
+
+<p>React é uma biblioteca JavaScript para construir interfaces com componentes. Um componente descreve uma parte da tela; quando os dados usados por ele mudam, React renderiza a interface correspondente ao novo estado.</p>
+
+<h3>Componentes e JSX</h3>
+<p>Um componente de função devolve marcação em JSX, uma sintaxe semelhante a HTML que pode expressar JavaScript. JSX não é HTML puro: as tags devem ser fechadas e o retorno precisa formar uma árvore única, por exemplo, com um elemento pai ou fragmento.</p>
+
+<pre><code>function Saudacao({ nome }) {
+  return &lt;h2 className="saudacao"&gt;Olá, {nome}!&lt;/h2&gt;;
+}</code></pre>
+
+<p>Nomes de componentes começam com letra maiúscula; tags nativas, como <code>button</code>, são minúsculas. Em JSX, usa-se <code>className</code> para definir a classe CSS.</p>
+
+<svg viewBox="0 0 620 160" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Modelo React: componentes recebem props do pai, mantêm estado local e retornam JSX; evento atualiza estado e provoca nova renderização da interface.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Dados e interação em React</text>
+<rect x="0" y="44" width="145" height="90" rx="8" fill="#0b4f8f"/>
+<text x="72" y="72" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Pai</text>
+<text x="72" y="98" font-size="11.5" fill="#e3eef9" text-anchor="middle">passa props</text>
+<text x="153" y="94" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="165" y="44" width="145" height="90" rx="8" fill="#12603a"/>
+<text x="237" y="72" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Componente</text>
+<text x="237" y="98" font-size="11.5" fill="#e4f4ea" text-anchor="middle">função + estado</text>
+<text x="318" y="94" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="330" y="44" width="130" height="90" rx="8" fill="#7a4b00"/>
+<text x="395" y="72" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">JSX</text>
+<text x="395" y="98" font-size="11.5" fill="#fdf1d3" text-anchor="middle">descreve a UI</text>
+<text x="468" y="94" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="480" y="44" width="140" height="90" rx="8" fill="#8b3158"/>
+<text x="550" y="72" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Tela</text>
+<text x="550" y="98" font-size="11.5" fill="#fbe8f0" text-anchor="middle">renderizada</text>
+<text x="310" y="153" font-size="11" fill="#17202a" text-anchor="middle">Evento → atualizador de estado → nova renderização</text>
+</svg>
+
+<h3>Props e estado</h3>
+<p><strong>Props</strong> são informações recebidas de um componente pai; funcionam como argumentos de entrada e não devem ser alteradas pelo componente filho. <strong>Estado</strong> é memória local do componente. O Hook <code>useState</code> fornece o valor atual e uma função para pedir sua atualização.</p>
+
+<pre><code>import { useState } from 'react';
+
+function Contador() {
+  const [cliques, setCliques] = useState(0);
+
+  function incrementar() {
+    setCliques(valorAtual =&gt; valorAtual + 1);
+  }
+
+  return (
+    &lt;button onClick={incrementar}&gt;
+      Cliques: {cliques}
+    &lt;/button&gt;
+  );
+}</code></pre>
+
+<p>O atualizador é passado como função ao evento: <code>onClick={incrementar}</code>. Usar <code>onClick={incrementar()}</code> chamaria a função durante a renderização, em vez de aguardar o clique. Não se altera diretamente uma variável local esperando que isso atualize a tela.</p>
+
+<h3>Condições e listas</h3>
+<p>Como JSX usa expressões JavaScript, a interface pode ser condicionada com <code>if</code>, operador ternário ou expressões lógicas. Para transformar uma coleção em elementos, é comum usar <code>map</code> e fornecer uma <code>key</code> estável a cada item.</p>
+
+<pre><code>const linhas = concursos.map(concurso =&gt;
+  &lt;li key={concurso.id}&gt;{concurso.nome}&lt;/li&gt;
+);
+
+return &lt;ul&gt;{linhas}&lt;/ul&gt;;</code></pre>
+
+<div class="atencao">
+<ul>
+<li>Props são entradas do componente; estado representa memória que muda ao longo do tempo.</li>
+<li>A função atualizadora de <code>useState</code> provoca uma nova renderização quando o estado muda.</li>
+<li>Em JSX, passe a função ao evento; não a invoque durante a renderização.</li>
+<li>Use chaves estáveis para identificar itens em listas; não escolha um índice como chave quando a lista puder mudar de ordem ou conteúdo.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li><strong>Componente:</strong> função reutilizável que devolve JSX.</li>
+<li><strong>JSX:</strong> sintaxe para descrever interface dentro de JavaScript.</li>
+<li><strong>Props:</strong> dados recebidos do pai.</li>
+<li><strong>State:</strong> memória local gerenciada, por exemplo, com <code>useState</code>.</li>
+<li><strong>Renderização de listas:</strong> <code>map</code> com uma chave estável por item.</li>
+</ul>
+</div>

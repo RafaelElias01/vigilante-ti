@@ -1,0 +1,81 @@
+<h2>Ruby: arrays, hashes, metaprogramação e gems</h2>
+
+<p>O edital de Analista detalha arrays, hashes, metaprogramação, gems e estruturação de API. Esses itens ampliam a leitura de Ruby: estruturas de dados guardam informações, métodos organizam o comportamento e bibliotecas externas podem ser incluídas como dependências.</p>
+
+<h3>Arrays e hashes</h3>
+<p>Array é uma coleção ordenada acessada por índice numérico, começando em zero. Hash associa chaves a valores; a chave pode ser um símbolo, texto ou outro objeto adequado.</p>
+
+<pre><code>cargos = ["Analista", "Técnico"]
+cargos[0] # "Analista"
+
+vaga = { nome: "Analista", nivel: "superior", ativa: true }
+vaga[:nome] # "Analista"
+
+ativos = [true, false, true]
+ativos.count(true) # 2</code></pre>
+
+<p>Iteradores como <code>each</code>, <code>map</code> e <code>select</code> percorrem ou transformam coleções. Em questões, observe se o método altera a coleção, cria outra ou devolve apenas um resultado.</p>
+
+<h3>Metaprogramação</h3>
+<p>Metaprogramar é usar recursos da própria linguagem para inspecionar ou definir estruturas de código durante a execução. Métodos como <code>define_method</code> permitem criar métodos; reflexão permite perguntar a um objeto quais métodos ele conhece.</p>
+
+<pre><code>class Relatorio
+  [:diario, :mensal].each do |periodo|
+    define_method("gerar_#{periodo}") do
+      "Relatório #{periodo}"
+    end
+  end
+end
+
+Relatorio.new.gerar_diario</code></pre>
+
+<p>O ganho é reduzir repetição quando uma família de comportamentos segue o mesmo padrão. O risco é esconder demais o fluxo do programa; em código comum, prefira métodos explícitos quando forem mais legíveis.</p>
+
+<svg viewBox="0 0 620 155" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo de uma API Ruby: a rota recebe a requisição, a camada de aplicação valida e executa a regra, e a resposta é serializada para o cliente.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Peças de uma API organizada</text>
+<rect x="0" y="42" width="144" height="90" rx="8" fill="#0b4f8f"/>
+<text x="72" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Rota</text>
+<text x="72" y="96" font-size="11.5" fill="#e3eef9" text-anchor="middle">verbo + caminho</text>
+<text x="152" y="91" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="164" y="42" width="144" height="90" rx="8" fill="#12603a"/>
+<text x="236" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Aplicação</text>
+<text x="236" y="96" font-size="11.5" fill="#e4f4ea" text-anchor="middle">valida + executa regra</text>
+<text x="316" y="91" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="328" y="42" width="144" height="90" rx="8" fill="#7a4b00"/>
+<text x="400" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Dados</text>
+<text x="400" y="96" font-size="11.5" fill="#fdf1d3" text-anchor="middle">modelo ou serviço</text>
+<text x="480" y="91" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="492" y="42" width="128" height="90" rx="8" fill="#8b3158"/>
+<text x="556" y="70" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Resposta</text>
+<text x="556" y="96" font-size="11.5" fill="#fbe8f0" text-anchor="middle">status + JSON</text>
+</svg>
+
+<h3>Gems e dependências</h3>
+<p>Uma gem é um pacote distribuível de Ruby. Em aplicações, o <code>Gemfile</code> declara dependências e o Bundler resolve versões e instala as bibliotecas. O arquivo de lock registra a resolução adotada para tornar a instalação repetível.</p>
+
+<pre><code># Gemfile (exemplo conceitual)
+source "https://rubygems.org"
+gem "rack"</code></pre>
+
+<h3>Estrutura de API</h3>
+<p>Uma API separa a entrada HTTP da regra de negócio e da persistência. A rota combina método HTTP e caminho; a aplicação valida os dados; a resposta inclui status e uma representação, frequentemente JSON. REST usa recursos e semântica HTTP, não apenas URLs com nomes diferentes.</p>
+
+<div class="atencao">
+<ul>
+<li>Array guarda elementos em sequência; Hash localiza valores por chave.</li>
+<li>Gem é uma unidade de distribuição de código Ruby; Bundler gerencia dependências da aplicação.</li>
+<li>Metaprogramação cria ou inspeciona estruturas; não é sinônimo de qualquer chamada dinâmica.</li>
+<li>Uma API não deve misturar validação, regra de negócio, SQL e formatação de resposta em um único método.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li><strong>Array:</strong> ordem e índices numéricos.</li>
+<li><strong>Hash:</strong> pares chave-valor.</li>
+<li><strong>Metaprogramação:</strong> código que inspeciona ou define código.</li>
+<li><strong>Gems:</strong> pacotes Ruby; Gemfile e Bundler tratam dependências.</li>
+<li><strong>API:</strong> rota, validação, regra, acesso a dados e resposta.</li>
+</ul>
+</div>

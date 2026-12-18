@@ -1,0 +1,80 @@
+<h2>NPS: RADIUS e políticas de acesso à rede</h2>
+
+<p>O <strong>Network Policy Server (NPS)</strong> é a implementação Microsoft de um servidor RADIUS no Windows Server. Ele centraliza decisões de acesso para conexões sem fio, VPN, acesso discado e switches com autenticação. Embora o edital de 2022 agrupe “NPS” entre protocolos, tecnicamente NPS é uma função/serviço; <strong>RADIUS</strong> é o protocolo que permite a comunicação com os equipamentos de acesso.</p>
+
+<h3>Quem participa</h3>
+<ul>
+<li><strong>Usuário/dispositivo:</strong> tenta entrar na rede, por exemplo, ao conectar-se ao Wi-Fi corporativo.</li>
+<li><strong>Equipamento de acesso:</strong> ponto de acesso, VPN ou switch que controla a conexão. Ele atua como cliente RADIUS e encaminha a solicitação.</li>
+<li><strong>NPS:</strong> servidor RADIUS que avalia a solicitação conforme a identidade e as políticas configuradas.</li>
+<li><strong>AD DS ou SAM local:</strong> base de contas que o NPS pode consultar para autenticar credenciais.</li>
+</ul>
+
+<svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo NPS com RADIUS: usuário solicita acesso ao equipamento de rede; o equipamento encaminha Access-Request ao NPS; o NPS consulta identidade e políticas e retorna Access-Accept, Access-Reject ou Access-Challenge.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Decisão centralizada de acesso</text>
+<rect x="0" y="48" width="130" height="82" rx="8" fill="#0b4f8f"/>
+<text x="65" y="76" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Usuário</text>
+<text x="65" y="101" font-size="11.5" fill="#e3eef9" text-anchor="middle">pede conexão</text>
+<text x="138" y="91" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="150" y="48" width="150" height="82" rx="8" fill="#12603a"/>
+<text x="225" y="76" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Equipamento</text>
+<text x="225" y="101" font-size="11.5" fill="#e4f4ea" text-anchor="middle">cliente RADIUS</text>
+<text x="308" y="91" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="320" y="48" width="140" height="82" rx="8" fill="#7a4b00"/>
+<text x="390" y="76" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">NPS</text>
+<text x="390" y="101" font-size="11.5" fill="#fdf1d3" text-anchor="middle">autentica e autoriza</text>
+<text x="468" y="91" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="480" y="48" width="140" height="82" rx="8" fill="#8b3158"/>
+<text x="550" y="76" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Decisão</text>
+<text x="550" y="101" font-size="11.5" fill="#fbe8f0" text-anchor="middle">aceita, nega ou desafia</text>
+<text x="310" y="154" font-size="11" fill="#17202a" text-anchor="middle">RADIUS transporta a solicitação e a decisão entre equipamento e NPS</text>
+</svg>
+
+<h3>Autenticação, autorização e contabilização</h3>
+<p>RADIUS separa três funções frequentemente chamadas AAA:</p>
+<ul>
+<li><strong>Autenticação:</strong> verifica a identidade e as credenciais apresentadas.</li>
+<li><strong>Autorização:</strong> decide se a conexão pode ocorrer e sob quais condições.</li>
+<li><strong>Accounting (contabilização):</strong> registra informações sobre a sessão, como início, término ou uso; é uma função configurável.</li>
+</ul>
+<p>Não são sinônimos: reconhecer credenciais válidas não garante que a política autorize aquele tipo de acesso.</p>
+
+<h3>Políticas e domínio</h3>
+<p>O NPS centraliza regras para diferentes equipamentos. As políticas podem usar condições da solicitação e da identidade para permitir ou negar o acesso. Em um domínio, o NPS pode usar contas do Active Directory Domain Services (AD DS), permitindo reaproveitar a identidade corporativa. O equipamento de rede não precisa manter uma cópia local de cada conta.</p>
+
+<p>Ao configurar um equipamento como <strong>cliente RADIUS</strong> no NPS, esse termo designa o equipamento que envia solicitações RADIUS, não o notebook ou telefone de quem está tentando entrar. Cliente e servidor precisam compartilhar um segredo configurado de forma compatível.</p>
+
+<h3>Mensagens e portas</h3>
+<table>
+<thead><tr><th>Elemento</th><th>Função</th><th>Referência-base</th></tr></thead>
+<tbody>
+<tr><td>Access-Request</td><td>cliente pede uma decisão ao servidor</td><td>UDP 1812</td></tr>
+<tr><td>Access-Accept</td><td>servidor aceita a autenticação e a autorização</td><td>resposta RADIUS</td></tr>
+<tr><td>Access-Reject</td><td>servidor nega a solicitação</td><td>resposta RADIUS</td></tr>
+<tr><td>Access-Challenge</td><td>servidor pede informação adicional para continuar</td><td>resposta RADIUS</td></tr>
+<tr><td>Accounting</td><td>registra eventos e dados da sessão</td><td>UDP 1813</td></tr>
+</tbody>
+</table>
+<p>As portas oficiais de referência são UDP 1812 para autenticação/autorização RADIUS e UDP 1813 para accounting. Implantações antigas podem usar portas legadas; não confundir esses números com portas TCP.</p>
+
+<h3>NPS servidor e NPS proxy</h3>
+<p>Como <strong>servidor RADIUS</strong>, o NPS avalia as solicitações e responde. Como <strong>proxy RADIUS</strong>, encaminha solicitações a outro servidor RADIUS de acordo com regras de encaminhamento. Uma instalação pode combinar os papéis, conforme a arquitetura.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>NPS</strong> é o serviço do Windows Server; <strong>RADIUS</strong> é o protocolo; <strong>802.1X</strong> controla autenticação de acesso à porta de rede e pode usar RADIUS no backend.</li>
+<li>O cliente RADIUS é o equipamento que fala com o NPS, não a pessoa autenticada.</li>
+<li>Autenticação responde “quem é?”; autorização responde “pode acessar?”; accounting registra a sessão.</li>
+<li>LDAP é um protocolo de acesso a diretório; não é sinônimo de RADIUS nem de NPS.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li><strong>NPS:</strong> servidor ou proxy RADIUS da Microsoft no Windows Server.</li>
+<li><strong>RADIUS:</strong> centraliza autenticação, autorização e, opcionalmente, contabilização.</li>
+<li><strong>Portas-base:</strong> UDP 1812 para autenticação e UDP 1813 para accounting.</li>
+<li><strong>Fluxo:</strong> equipamento de rede encaminha solicitação; NPS consulta identidade e política; servidor responde com decisão.</li>
+</ul>
+</div>
