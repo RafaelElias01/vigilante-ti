@@ -3,7 +3,7 @@
 Cada regra de lei afirmada nos capítulos e nas questões aponta aqui: dispositivo, endereço oficial, data da consulta e trecho **literal** lido.
 Os textos municipais e federais foram consultados nos arquivos oficiais baixados e nas páginas oficiais da Prefeitura de Porto Alegre (SIREL — Sistema de Referência Legislativa, `legislacao.portoalegre.rs.gov.br`) e do Planalto (`planalto.gov.br`).
 
-O **Regimento Interno da Câmara Municipal de Porto Alegre (Resolução nº 1.178/1992)** não foi incluído porque o portal `legislacao.camarapoa.rs.gov.br` retornou erro 403 (Forbidden) e a página de legislação da Câmara remete ao domínio privado `leismunicipais.com.br` (vedado pela política do projeto). A ausência está registrada em `REVISAO.md` como lacuna.
+O **Regimento Interno da Câmara Municipal de Porto Alegre (Resolução nº 1.178/1992)** não foi incluído porque o portal `legislacao.camarapoa.rs.gov.br` retornou erro 403 (Forbidden), inclusive em nova tentativa pelo proxy autorizado, em 17/12/2026. A consulta ao portal oficial de legislação municipal, `https://legislacao.portoalegre.rs.gov.br/norma/pesquisar?numero=1178&ano=1992`, não retornou norma; esse portal não é prova de inexistência ou revogação de resolução interna da Câmara. A página de legislação da Câmara também remete ao domínio privado `leismunicipais.com.br` (vedado pela política do projeto). A lacuna permanece registrada em `REVISAO.md`.
 
 ---
 

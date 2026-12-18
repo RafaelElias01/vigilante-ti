@@ -75,4 +75,4 @@ Comum: Português, Raciocínio Lógico e Matemático, Lei Orgânica de Porto Ale
 
 A Câmara é quem escreve o programa novo, então ele pode mudar.
 
-As apostilas deste projeto já cobrem boa parte: Português (01), Raciocínio Lógico (02), Segurança (05), Banco de Dados (06), Redes (07), Engenharia de Software (08), Sistemas Operacionais (09), Algoritmos (10) e Governança (11). Faltam a legislação de Porto Alegre e Ruby/Rails.
+As apostilas existentes cobrem boa parte do programa: Português (01), Raciocínio Lógico (02), Segurança (05), Banco de Dados (06), Redes (07), Engenharia de Software (08), Sistemas Operacionais (09), Algoritmos (10) e Governança (11). A Apostila 13 cobre parte da legislação municipal; o Regimento continua pendente de fonte oficial acessível. Há rascunhos, ainda não publicados, em [apostila-14-previa/](apostila-14-previa/) (Ruby, Rails, Vue, React e XML-RPC), [apostila-15-previa/](apostila-15-previa/) (NPS/RADIUS e XCP-ng) e [apostila-16-previa/](apostila-16-previa/) (LDAP, Apache, Nginx, TELNET e CVS). O detalhe por item está em [COBERTURA.md](COBERTURA.md).
