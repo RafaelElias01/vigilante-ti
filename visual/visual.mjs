@@ -3,7 +3,7 @@
 // elemento fora da tela, alvo de toque < 44px (< 768) ou falha de acessibilidade (axe).
 // Os dados são de exemplo, com textos longos de propósito. Prints em saida/prints/.
 
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
@@ -33,6 +33,8 @@ const conferido = {
 conferido.vagas = conferido.vagas.map((v) => ({ ...v, dados: { remuneracao: 'R$ 5.000,00', requisito: longo } }));
 const dados = { abertosTI: [conferido, concurso('RS', 0), concurso('RS', 1), concurso('PR', 0)], talvez: [concurso('SC', 1)], pendentes: 3 };
 
+// Apaga os prints e páginas da rodada anterior, para não olhar tela velha.
+await rm(PASTA, { recursive: true, force: true });
 await mkdir(PASTA, { recursive: true });
 const site = gerarSite(dados, '2026-12-09',
   [1, 2].map((numero) => ({ numero, titulo: longo, simulado: 's.html', paginas: 74, questoes: 123 })),
