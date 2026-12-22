@@ -3,12 +3,12 @@
 // elemento fora da tela, alvo de toque < 44px (< 768) ou falha de acessibilidade (axe).
 // Os dados são de exemplo, com textos longos de propósito. Prints em saida/prints/.
 
-import { mkdir, writeFile, rm } from 'node:fs/promises';
+import { copyFile, mkdir, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
-import { ESTILO, gerarSite } from '../src/pagina.mjs';
+import { ARQUIVOS_DA_ARTE, ESTILO, gerarSite } from '../src/pagina.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PASTA = path.join(RAIZ, 'saida', 'prints');
@@ -47,6 +47,7 @@ for (const [nome, html] of Object.entries(site)) await writeFile(path.join(PASTA
 // Todas as páginas: a inicial, a de cada concurso (com e sem edital) e a de preparação.
 const paginas = Object.keys(site);
 await writeFile(path.join(PASTA, 'estilo.css'), ESTILO);
+for (const nome of ARQUIVOS_DA_ARTE) await copyFile(new URL(`../src/arte/${nome}`, import.meta.url), path.join(PASTA, nome));
 
 const navegador = await chromium.launch();
 const falhas = [];
@@ -85,6 +86,10 @@ try {
       // Ação: o atalho de estado leva até a seção.
       await pagina.goto(pathToFileURL(path.join(PASTA, 'index.html')).href);
       const rotulo = `${largura}px ${tema}`;
+      // O banner carrega e aparece grande na primeira tela.
+      const banner = await pagina.locator('.banner').evaluate((el) => ({ natural: el.naturalWidth, largura: el.getBoundingClientRect().width, topo: el.getBoundingClientRect().top }));
+      if (!banner.natural) falhas.push(`${rotulo}: banner não carregou`);
+      if (banner.largura < Math.min(largura * 0.45, 500) || banner.topo > 400) falhas.push(`${rotulo}: banner pouco evidente (${Math.round(banner.largura)}px)`);
       await pagina.click('nav a[href="#PR"]');
       if (!pagina.url().endsWith('#PR')) falhas.push(`${rotulo}: atalho PR não funcionou`);
       // O primeiro prazo aparece sem rolar a tela, e é o que encerra antes.
@@ -92,6 +97,10 @@ try {
       const primeiro = await pagina.locator('.prazos li').first().evaluate((el) => ({ fim: el.querySelector('.linha-prazo').getBoundingClientRect().bottom, texto: el.textContent }));
       if (primeiro.fim > 800) falhas.push(`${rotulo}: primeiro prazo fora da primeira tela (${Math.round(primeiro.fim)}px)`);
       if (!primeiro.texto.includes('faltam 3 dias')) falhas.push(`${rotulo}: prazo mais curto não é o primeiro`);
+      await pagina.setViewportSize({ width: largura, height: 360 });
+      const alturaBanner = await pagina.locator('.banner').evaluate((el) => el.getBoundingClientRect().height);
+      if (alturaBanner > 270) falhas.push(`${rotulo}: banner toma a tela baixa (${Math.round(alturaBanner)}px)`);
+      await pagina.setViewportSize({ width: largura, height: 800 });
       // Teclado: o primeiro Tab mostra o atalho para o conteúdo, e ele funciona.
       const topoDoPular = () => pagina.locator('.pular').evaluate((el) => el.getBoundingClientRect().top);
       if (await topoDoPular() >= 0) falhas.push(`${rotulo}: "Pular para o conteúdo" aparece sem foco`);
