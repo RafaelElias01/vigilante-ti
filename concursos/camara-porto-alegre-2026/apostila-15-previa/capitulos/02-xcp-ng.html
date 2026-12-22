@@ -31,7 +31,7 @@
 </table>
 
 <h3>Pool: o cluster do XCP-ng</h3>
-<p>Um <strong>pool</strong> reúne até <strong>64 hosts</strong> administrados como um conjunto. Um deles é o <strong>pool master</strong> (coordenador): os clientes conectam-se a ele. O banco de metadados do pool é replicado nos membros.</p>
+<p>Um <strong>pool</strong> reúne até <strong>64 hosts</strong> administrados como um conjunto. Um deles é o <strong>coordenador do pool</strong> (pool coordinator; nome antigo: <strong>pool master</strong>): os clientes conectam-se a ele. A documentação atual usa "coordenador", mas a banca pode usar qualquer dos dois nomes; nesta apostila aparece "master". O banco de metadados do pool é replicado nos membros.</p>
 <svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Pool: o Xen Orchestra fala com o pool master, que coordena os demais hosts, e todos acessam o armazenamento compartilhado.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Um pool com armazenamento compartilhado</text>
@@ -55,6 +55,7 @@
 </svg>
 <ul>
 <li>CPUs diferentes <strong>do mesmo fabricante</strong> podem compor o pool: o XAPI expõe só os recursos comuns a todos.</li>
+<li><strong>Duas redações oficiais:</strong> a página de requisitos do XCP-ng diz que um <strong>pool homogêneo</strong> tem CPUs <strong>idênticas</strong> (fabricante, modelo e recursos) e que todos os servidores devem ter CPUs compatíveis, do mesmo fabricante. A página de pools detalha que CPUs diferentes do mesmo fabricante entram com os recursos nivelados, e Intel com AMD só forçando. Se a questão falar em "pool homogêneo", a resposta é "CPUs idênticas".</li>
 <li>Misturar <strong>Intel e AMD</strong> exige forçar a entrada e <strong>impede a migração ao vivo</strong> entre eles.</li>
 <li>Na atualização, o <strong>master vem primeiro</strong>; nenhum membro pode ficar em versão maior que a dele.</li>
 <li><strong>Migração ao vivo</strong> move a VM ligada entre hosts, com poucos segundos de interrupção.</li>
@@ -67,7 +68,7 @@
 <tr><td>Local EXT</td><td>não</td><td>fino (thin)</td></tr>
 <tr><td>Local LVM</td><td>não</td><td>espesso (thick)</td></tr>
 <tr><td>NFS</td><td>sim</td><td>fino</td></tr>
-<tr><td>iSCSI, HBA, Fibre Channel</td><td>sim</td><td>espesso</td></tr>
+<tr><td>iSCSI e HBA (inclui Fibre Channel)</td><td>sim</td><td>espesso</td></tr>
 <tr><td>XOSTOR</td><td>sim (hiperconvergente)</td><td>fino</td></tr>
 </table>
 <p>No <strong>fino</strong>, o disco ocupa só o que foi gravado; no <strong>espesso</strong>, ocupa o tamanho inteiro desde a criação, o que pesa quando há muitos snapshots.</p>

@@ -82,3 +82,37 @@ Feita por Claude Opus em 22/12/2026. Só revisão: nada do conteúdo foi alterad
 - Corretos: 60 de 60 gabaritos, **por leitura e raciocínio, sem executar nenhum código** (o download do JRuby foi bloqueado); 48 deles com trecho de fonte oficial e 12 só por raciocínio (W003, W004, W006, W009, W011, W015, W019, W046, W050, W057, W058, W060). Os que dependem do comportamento real do Ruby só ficam confirmados depois de rodar os exemplos.
 - Com problema: 8 achados (3 médios: 422, strong parameters, certa mais longa; 5 baixos: inspect do Ruby 3.4, protected, cabeçalhos XML-RPC, W023-D, sequência AAA).
 - PENDENTES: execução do código; 12 gabaritos sem trecho de fonte; cerca de 15 afirmações de capítulo listadas acima; W023-D.
+
+## Correções aplicadas em 22/12/2026
+
+Feitas por Claude Opus em 22/12/2026, a partir da "Revisão Opus de 2026-12-22" acima. Cada fonte foi **baixada de novo em texto bruto (curl) e a frase procurada no arquivo** antes de mudar. Nenhum código foi executado (continua sem Ruby neste PC).
+
+### Aplicadas (fonte reconferida)
+1. **Status 422** (capítulo 03, logo abaixo do código do controller). Agora ensina os dois símbolos, com versão:
+   - `:unprocessable_content`: Rack 3.1 em diante. Reconferido em https://raw.githubusercontent.com/rack/rack/main/lib/rack/utils.rb (`422 => 'Unprocessable Content'`; `OBSOLETE_SYMBOL_MAPPINGS` com `unprocessable_entity: :unprocessable_content`; aviso "Status code ... is deprecated ... Please use :unprocessable_content instead") e no CHANGELOG do Rack (https://raw.githubusercontent.com/rack/rack/main/CHANGELOG.md, seção "[3.1.0] - 2024-06-11": "update descriptions for 413, 422, & 451").
+   - `:unprocessable_entity`: o guia atual do Rails 8.1 (https://guides.rubyonrails.org/getting_started.html, rodapé "v8.1.4.1") usa `status: :unprocessable_entity` (14 ocorrências; nenhuma de `:unprocessable_content`).
+   - O código de exemplo continua com `:unprocessable_content`; o texto diz que os dois valem 422 e que `:unprocessable_entity` não é "código antigo".
+2. **Strong parameters** (capítulo 03). Mantido `params.require(:concurso).permit(:nome, :banca)` e acrescentado `params.expect(concurso: [:nome, :banca])` (comentário no código + parágrafo). Reconferido: notas do Rails 8.0 (https://guides.rubyonrails.org/8_0_release_notes.html): "Introduce safer, more explicit params handling method with params#expect such that params.expect(table: [ :attr ]) replaces params.require(:table).permit(:attr)"; guia de controllers 8.1 (https://guides.rubyonrails.org/action_controller_overview.html): "The expect method provides a concise and safe way to require and permit parameters" e exemplo `params.expect(person: [:name, :age])`; getting_started usa `params.expect(product: [ :name ])`. Não afirmei que `require/permit` está obsoleto (as notas dizem "replaces", não "deprecated").
+3. **Saída do `group_by`** (capítulo 02, "Aprofundamento"). Agora `# {3 => ["Ana", "Bia"], 6 => ["Carlos"]}` e uma linha explicando a mudança do Ruby 3.4. Reconferido no anúncio do Ruby 3.4.0 (https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/): "Other keys now have spaces around `=>`: `'{"user" => 1}'`, while previously they didn't: `'{"user"=>1}'`". W013 (`h[3].inspect`, saída de Array) não muda.
+4. **`protected`** (capítulo 01, último parágrafo de "Passagem de argumentos e mutabilidade"). Agora: "pode ser chamado com receptor explícito, como `outro.m`, mas só de dentro de métodos da classe que o define ou de suas subclasses". Reconferido em https://docs.ruby-lang.org/en/master/syntax/modules_and_classes_rdoc.html: "When calling a protected method the sender must inherit the Class or Module which defines the method. Otherwise a NoMethodError will be raised." (o exemplo da página usa `other.m`).
+5. **Cabeçalhos do XML-RPC** (capítulo 06, "Como a chamada acontece", passo 2). Acrescentado User-Agent, Host e Content-Length presente e correto. Reconferido em https://xmlrpc.com/spec.md: "A User-Agent and Host must be specified." / "The Content-Type is text/xml." / "The Content-Length must be specified and must be correct."
+6. **W023, alternativa D** (era `order(params[:nome])`). Confirmado na API do Rails (https://api.rubyonrails.org/classes/ActiveRecord/QueryMethods.html, método `order`, item "strings"): "This could be a source of SQL injection, so only strings composed of plain column names and simple function(column_name) expressions with optional ASC/DESC modifiers are allowed." Ou seja, `order` com texto do usuário já é parcialmente barrado, e D podia ser discutida em recurso. Troquei D por `find_by_sql("select * from c where nome = '" + params[:nome] + "'")` (concatenação, claramente vulnerável) e o comentário. Gabarito continua E.
+7. **Certa mais longa** (questoes.json). Alonguei uma errada, sem mudar o sentido, em 7 questões: W046 (B: "um irmão alterar diretamente as props do outro irmão, sem passar pelo pai"), W053 (B: "HTTP 404 Not Found sem corpo, pois o método não existe"), W054 (C: "status e reason, copiados da linha de status do HTTP"), W044 (D: "a limpeza do efeito anterior é executada e a busca é repetida com o novo id"), W060 (C: "de injeção de SQL, evitado criando índices nas tabelas do banco"), W026 (C: "os cargos têm a coluna concurso_id trocada para nil e continuam na tabela", efeito de `dependent: :nullify`), W017 (troquei a errada `initialize` por `instance_variable_get`; conferido em https://docs.ruby-lang.org/en/master/Object.html: "Returns the value of the given instance variable, or nil if the instance variable is not set"). Comentários atualizados junto. Resultado: 18 de 60 (30%) caiu para 11 de 60 (18,3%).
+8. **Trio AAA** (W051 a W053). Em W052 a certa ("value, array, data, value") trocou de lugar com "array, member, name, value": passou de A para C. Os comentários citam o texto das alternativas, não a letra; nenhuma alternativa diz "todas as anteriores" ou "alternativa A" (conferido com grep).
+
+### Conta do gabarito (mesma conta de `apostilas/test/apostila.test.mjs`, bloco "o banco real não entrega a resposta"), rodada em 22/12/2026 depois das mudanças
+```
+Repetição a cada N (precisa < 0,5): N=1: 6/59 = 0.102; N=2: 8/58 = 0.138; N=3: 8/57 = 0.140; N=4: 11/56 = 0.196; N=5: 10/55 = 0.182; N=6: 10/54 = 0.185; N=7: 10/53 = 0.189; N=8: 13/52 = 0.250; N=9: 14/51 = 0.275; N=10: 10/50 = 0.200
+Giro máximo: 16/59 = 0.271 (precisa < 0,4)
+Certa estritamente mais longa: 11/60 = 18.3% (W020, W021, W025, W030, W033, W034, W036, W037, W047, W050, W057)
+Letras: A=11 B=12 C=13 D=12 E=12
+Trios iguais seguidos: nenhum
+Sequência: EDCAECABEDECBDDEBDCDCEEBBAEDDCDBEABDACCBBEAECDACBCACADBACEBA
+```
+Também conferido por script: JSON válido, 60 questões, 5 alternativas distintas em cada, e o comentário de cada questão cita a certa ("Certa: ...") e todas as erradas pelo texto atual.
+
+### Não aplicado / PENDENTE
+- Nenhum item dos 8 ficou sem aplicar.
+- Continua PENDENTE tudo da lista "NÃO verificado" acima (execução do código Ruby/Rails, Vue e React; 12 gabaritos só por raciocínio; cerca de 15 afirmações de capítulo).
+- As 11 questões em que a certa ainda é a mais longa têm razão de no máximo 1,42 (W057, só "II e III, apenas." contra "I, II e III."); não mexi.
+- O PDF não foi gerado nem olhado (a prévia ainda não está em `gerar.mjs`).

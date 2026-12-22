@@ -121,3 +121,63 @@ Medição feita com script (node) sobre questoes.json, contando caracteres de ca
 - **PENDENTES**: 7 (P1 a P7).
 - Fonte nova sugerida para o FONTES.md: https://docs.xcp-ng.org/management/hosts-pools/ e https://docs.xcp-ng.org/management/manage-locally/xo-lite/ (são onde estão os fatos de pool e XO Lite).
 - Não verificado: nenhum comando foi executado (sem Windows Server nem XCP-ng); os esquemas SVG não foram vistos renderizados; o PDF não foi gerado.
+
+## Correções aplicadas em 22/12/2026
+
+Aplicadas por Opus. Regra usada: só entrou o que o revisor citou com URL e trecho, e cada trecho foi relido com WebFetch em 22/12/2026 antes de mexer. Nenhum gabarito mudou de conteúdo (só de letra, pela troca de posição). Nada foi publicado nem registrado em gerar.mjs.
+
+**Capítulo 01 e N001–N012**
+- **1-A · aplicado.** Novo parágrafo "Duas redações oficiais" em "O que o segredo compartilhado protege": a frase da Microsoft ("the shared secret is also used as the key to encrypt RADIUS messages") e a definição da mesma página ("a Message Digest 5 (MD5) hash of the entire RADIUS message"), com o aviso de que a banca pode copiar a frase da Microsoft. Fonte relida: [MS-CLI] nps-radius-clients (atualizada em 16/02/2026).
+- **1-B · aplicado.** Novo parágrafo "Atenção: a Microsoft usa duas redações" após a regra do Access-Reject. Fontes relidas: [MS-CRP] "If the settings of an incoming RADIUS Access-Request message do not match at least one of the connection request policies, an Access-Reject message is sent to the RADIUS client" e, no exemplo da mesma página, "If the connection request does not match either policy, it is discarded."; [MS-TOP] "If the connection request doesn't match either policy, it's discarded." Gabarito de N011 mantido ("descartado" não é alternativa).
+- **1-C · aplicado.** "No RADIUS clássico" virou "Na RFC 2865". Fonte relida: [RFC2865] seção 5.2 ("On transmission, the password is hidden", MD5 do segredo + Request Authenticator, XOR); o texto inteiro da RFC foi lido em duas partes e nenhum outro atributo é ocultado com o segredo (CHAP-Password é a resposta do CHAP, sem ocultação). Tunnel-Password (RFC 2868) continua PENDENTE (P2), mas o texto agora não fala de outras RFCs.
+- **1-D · aplicado (parte do texto).** "O EAP-TLS é o mais forte" virou "O EAP-TLS oferece segurança forte (a Microsoft o indica para VPN)". Fonte relida: [MS-PLS] "EAP-TLS for VPN connections, due to the strong security that EAP with Transport Layer Security (EAP-TLS) provides". **Não aplicado** o comentário de N008 sobre PAP ("é o mais fraco"): fica como PENDENTE P3 (o revisor não citou fonte; [MS-PLS] só cita PAP para teste de interoperabilidade).
+- **1-E · aplicado.** Comentário de N007 sobre "da mais restritiva para a menos restritiva, automaticamente." agora diz: "O NPS não reordena sozinho; colocar as mais restritivas primeiro é recomendação ao administrador." Fonte relida: [MS-PLS] "plan to place your most restrictive policies first in the list of policies".
+
+**Capítulo 02 e N013–N024**
+- **2-A · aplicado.** Novo item "Duas redações oficiais" na lista do pool. Fontes relidas: [XO-REQ] "Servers in a homogeneous pool must have identical CPUs, including vendor, model, and features." e também "All servers must have compatible CPUs (same vendor: Intel or AMD)." (esta segunda frase o revisor não citou; entrou porque está no mesmo trecho relido e também contradiz a mistura forçada Intel/AMD); [XO-POOL] "XAPI automatically masks the pool's CPU features down to the subset common to all hosts" e "Joining a host with a CPU from a different vendor (Intel and AMD) is refused unless you force it". Gabarito de N018 não muda.
+- **2-B · aplicado.** "pool master (coordenador)" virou "coordenador do pool (pool coordinator; nome antigo: pool master)", com aviso de que a banca pode usar os dois nomes. Fonte relida: [XO-POOL] "One host is the pool coordinator (formerly called "pool master")" (a página hoje diz "formerly"; o revisor citou "previously"; mesmo sentido). Questões, esquema e restante do texto continuam com "master".
+- **2-C · aplicado.** Linha da tabela virou "iSCSI e HBA (inclui Fibre Channel)". Fonte relida: [XO-STO] Fibre Channel "is managed as a block storage type via hardware Host Bus Adapters (HBAs)" e HBA "Shared, thick-provisioned storage". Continua **PENDENTE (P7)** um texto literal dizendo que o Fibre Channel é espesso; a ligação é por dedução (FC usa o SR do tipo HBA).
+
+**PENDENTES do revisor, mantidos como estavam (nada afirmado de novo):** P1 (definições de PV e HVM), P2 (Tunnel-Password), P3 (PAP "o mais fraco" em N008), P4 (VM ligada durante o backup, N023), P5 (master hospeda VMs, N016), P6 (ESXi proprietário, N013), P7 (Fibre Channel espesso).
+
+**Conjunto das questões**
+- **Q-1 · aplicado.** Distratores alongados ou certa encurtada nos quatro casos com pista visível (diferença de 10 ou mais caracteres), sem mudar o sentido; os comentários foram atualizados para citar o texto novo:
+  - N004: certa encurtada para "Apenas a senha do usuário é ocultada, com uso do segredo compartilhado; o resto segue legível." (94 contra 95).
+  - N021: distrator "cifrar o tráfego de heartbeat entre os hosts do pool, para impedir que um host falso entre no pool."
+  - N023: distrator "exige um agente instalado em cada sistema convidado, configurado pelo pool master."
+  - N024: distrator "mantenha a VM desligada e a remova da proteção de HA até nova ordem do administrador."
+  - N010, N012 e N013 ficaram com a certa mais longa por 8, 2 e 1 caractere (3 de 24 = 12,5%, perto do sorteio puro de 20%); não foram mexidas de propósito, para a regra "a mais longa nunca é a certa" também não virar pista.
+- **Q-2 · aplicado.** Certa trocada de lugar com uma errada em três questões (busca automática da menor troca que cumpre os critérios): N008 de E para B, N013 de D para C, N018 de A para D. Nenhum enunciado, alternativa ou comentário cita letra, "todas as anteriores" ou "nenhuma das anteriores" (conferido pelo script).
+
+Resultado do script (node, mesma conta de apostilas/test/apostila.test.mjs, bloco "o banco real não entrega a resposta", mais as metas do pedido), rodado sobre o questoes.json final:
+
+```
+Sequência do gabarito: BDAECDABBECACAEBCDDBBCEA
+Contagem por letra: {"A":5,"B":6,"C":5,"D":4,"E":4}
+Repetição a cada N (limite < 0,5):
+  N=1: 3/23 = 0.130
+  N=2: 2/22 = 0.091
+  N=3: 0/21 = 0.000
+  N=4: 4/20 = 0.200
+  N=5: 4/19 = 0.211
+  N=6: 3/18 = 0.167
+  N=7: 3/17 = 0.176
+  N=8: 4/16 = 0.250
+  N=9: 2/15 = 0.133
+  N=10: 1/14 = 0.071
+Giro máximo: 6/23 = 0.261 (limite < 0,4)
+Certa estritamente mais longa: 3/24 = 12.5% (limite < 45%; meta < 25%) -> N010, N012, N013
+Mesma letra 3 vezes seguidas: 0 | trios de letras repetidos na sequência: nenhum
+  N003: certa 17, maior errada 20
+  N004: certa 94, maior errada 95
+  N010: certa 54, maior errada 46
+  N012: certa 64, maior errada 62
+  N013: certa 57, maior errada 56
+  N015: certa 14, maior errada 14
+Citação de letra/"todas as anteriores": nenhuma
+```
+
+- Todos os critérios do teste passam (repetição máxima 0,250 < 0,5; giro 0,261 < 0,4; mais longa 12,5% < 45%) e as metas também (< 25%; letras entre 4 e 6; sem trio repetido; sem a mesma letra três vezes seguidas).
+- Atenção: a apostila 15 ainda não está na lista de pastas do teste (é prévia). A conta foi refeita fora do teste.
+- FONTES.md: acrescentadas as duas páginas sugeridas (hosts-pools e xo-lite, ambas relidas em 22/12/2026) e as três divergências entre páginas oficiais.
+- Não verificado: o HTML não foi renderizado nem o PDF gerado depois das mudanças; nenhum comando foi executado em Windows Server ou XCP-ng.

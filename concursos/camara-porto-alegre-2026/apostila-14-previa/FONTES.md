@@ -47,3 +47,20 @@ Releitos para os acréscimos da revisão (só os pontos citados, não as página
 - React (reference/react/useEffect): comparação com Object.is e ciclo extra no modo estrito.
 
 O restante continua sem releitura na fonte, e o código Ruby/Rails continua sem execução.
+
+## Reconferência em 22/12/2026 (correções da revisão Opus)
+
+Baixadas em texto bruto (curl) e a frase procurada no arquivo; trechos completos no REVISAO.md, seção "Correções aplicadas em 22/12/2026".
+
+| Tema | Fonte | Trecho usado | Acesso |
+|---|---|---|---|
+| Status 422 no Rack | https://raw.githubusercontent.com/rack/rack/main/lib/rack/utils.rb | `422 => 'Unprocessable Content'`; `unprocessable_entity` obsoleto, "Please use :unprocessable_content instead" | 22/12/2026 |
+| Versão da mudança do 422 | https://raw.githubusercontent.com/rack/rack/main/CHANGELOG.md | "[3.1.0] - 2024-06-11 ... update descriptions for 413, 422, & 451" | 22/12/2026 |
+| 422 e `params.expect` no guia atual | https://guides.rubyonrails.org/getting_started.html (v8.1.4.1) | `status: :unprocessable_entity`; `params.expect(product: [ :name ])` | 22/12/2026 |
+| `params.expect` | https://guides.rubyonrails.org/action_controller_overview.html | "The expect method provides a concise and safe way to require and permit parameters" | 22/12/2026 |
+| Origem do `params.expect` | https://guides.rubyonrails.org/8_0_release_notes.html | "params.expect(table: [ :attr ]) replaces params.require(:table).permit(:attr)" | 22/12/2026 |
+| Inspect de Hash no Ruby 3.4 | https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/ | "Other keys now have spaces around `=>`" | 22/12/2026 |
+| `protected` | https://docs.ruby-lang.org/en/master/syntax/modules_and_classes_rdoc.html | "the sender must inherit the Class or Module which defines the method" | 22/12/2026 |
+| Cabeçalhos do XML-RPC | https://xmlrpc.com/spec.md | "A User-Agent and Host must be specified." / "The Content-Length must be specified and must be correct." | 22/12/2026 |
+| `order` com texto (W023) | https://api.rubyonrails.org/classes/ActiveRecord/QueryMethods.html | "only strings composed of plain column names and simple function(column_name) expressions ... are allowed" | 22/12/2026 |
+| `instance_variable_get` (W017) | https://docs.ruby-lang.org/en/master/Object.html | "Returns the value of the given instance variable" | 22/12/2026 |

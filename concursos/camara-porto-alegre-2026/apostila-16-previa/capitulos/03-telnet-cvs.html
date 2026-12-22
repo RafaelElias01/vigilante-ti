@@ -3,31 +3,34 @@
 <p>Dois itens antigos que continuam no edital: o <strong>TELNET</strong>, de acesso remoto em modo texto, e o <strong>CVS</strong>, de controle de versão.</p>
 
 <h3>TELNET</h3>
-<p>O TELNET (RFC 854) permite usar um terminal em outra máquina pela rede. É um protocolo <strong>cliente/servidor</strong> sobre <strong>TCP</strong>, porta <strong>23</strong>. Nada é cifrado: <strong>usuário, senha e comandos trafegam em texto claro</strong>. Por isso o acesso remoto deve usar <strong>SSH</strong> (porta 22).</p>
+<p>O TELNET (RFC 854) permite usar um terminal em outra máquina pela rede. É um protocolo <strong>cliente/servidor</strong> sobre <strong>TCP</strong>, porta <strong>23</strong> (a porta vem do registro da IANA, não da RFC 854). O TELNET <strong>básico</strong> não cifra nada: <strong>usuário, senha e comandos trafegam em texto claro</strong>. Existe uma opção de cifra (RFC 2946, de 2000), quase nunca usada; por isso o acesso remoto seguro é o <strong>SSH</strong> (porta 22).</p>
 <p>Três ideias definem o protocolo:</p>
 <table>
 <tr><th>Ideia</th><th>O que significa</th><th>Para que serve</th></tr>
 <tr><td>NVT</td><td>terminal virtual de rede, um padrão mínimo comum</td><td>máquinas diferentes se entenderem</td></tr>
 <tr><td>Negociação de opções</td><td>WILL, WONT, DO, DONT</td><td>combinar recursos extras, como o eco</td></tr>
-<tr><td>Simetria</td><td>os dois lados podem propor e recusar</td><td>não há opção imposta</td></tr>
+<tr><td>Simetria</td><td>qualquer um dos lados (ou os dois) pode pedir uma opção</td><td>servir também a usuário com usuário e servidor com servidor</td></tr>
 </table>
 <p>Os comandos viajam no mesmo fluxo dos dados, marcados pelo byte <strong>IAC</strong> (Interpret As Command, valor <strong>255</strong>). Um byte 255 que seja dado é enviado <strong>duplicado</strong>.</p>
-<svg viewBox="0 0 620 112" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Negociação de opção: um lado envia WILL para oferecer e o outro responde DO para aceitar ou DONT para recusar.</title>
-<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Negociando uma opção</text>
-<rect x="0" y="36" width="190" height="66" rx="8" fill="#0b4f8f"/>
-<text x="95" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">WILL X</text>
-<text x="95" y="80" font-size="11" fill="#ffffff" text-anchor="middle">quero usar X</text>
-<text x="202" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
-<rect x="214" y="36" width="190" height="66" rx="8" fill="#12603a"/>
-<text x="309" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DO X</text>
-<text x="309" y="80" font-size="11" fill="#ffffff" text-anchor="middle">pode usar</text>
-<text x="416" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
-<rect x="428" y="36" width="190" height="66" rx="8" fill="#7a4b00"/>
-<text x="523" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DONT X</text>
-<text x="523" y="80" font-size="11" fill="#ffffff" text-anchor="middle">não use</text>
+<svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Negociação de opção: um lado envia WILL X para oferecer; o outro responde com uma de duas respostas alternativas, DO X para aceitar ou DONT X para recusar.</title>
+<defs><marker id="seta-telnet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17202a"/></marker></defs>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Negociando uma opção: uma oferta, duas respostas possíveis</text>
+<rect x="0" y="64" width="190" height="66" rx="8" fill="#0b4f8f"/>
+<text x="95" y="90" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">WILL X</text>
+<text x="95" y="110" font-size="11" fill="#ffffff" text-anchor="middle">oferta: quero usar X</text>
+<line x1="192" y1="90" x2="326" y2="62" stroke="#17202a" stroke-width="2" marker-end="url(#seta-telnet)"/>
+<line x1="192" y1="104" x2="326" y2="132" stroke="#17202a" stroke-width="2" marker-end="url(#seta-telnet)"/>
+<text x="276" y="101" font-size="12" font-weight="bold" fill="#17202a" text-anchor="middle">ou</text>
+<rect x="330" y="34" width="290" height="56" rx="8" fill="#12603a"/>
+<text x="475" y="58" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DO X</text>
+<text x="475" y="76" font-size="11" fill="#ffffff" text-anchor="middle">resposta positiva: aceito</text>
+<rect x="330" y="104" width="290" height="56" rx="8" fill="#7a4b00"/>
+<text x="475" y="128" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DONT X</text>
+<text x="475" y="146" font-size="11" fill="#ffffff" text-anchor="middle">resposta negativa: recuso</text>
 </svg>
-<p><strong>WILL</strong> oferece fazer algo; <strong>DO</strong> pede que o outro faça. <strong>WONT</strong> e <strong>DONT</strong> recusam. Quem não conhece uma opção a recusa, e a conversa segue no NVT básico.</p>
+<p><strong>WILL</strong> oferece fazer algo; a resposta é <strong>DO</strong> (aceito) <strong>ou</strong> <strong>DONT</strong> (recuso), nunca as duas em sequência. O espelho também vale: <strong>DO</strong> pede que o outro faça, e a resposta é <strong>WILL</strong> (aceito) ou <strong>WONT</strong> (recuso). Quem não conhece uma opção a recusa, e a conversa segue no NVT básico.</p>
+<p><strong>Quem pode recusar o quê (RFC 854):</strong> pode-se <strong>sempre recusar</strong> um pedido para <strong>ligar</strong> uma opção; <strong>nunca</strong> se recusa um pedido para <strong>desligar</strong>, porque todos precisam suportar o NVT básico.</p>
 <div class="exemplo">
 <p><strong>Um técnico precisa saber se a porta 25 de um servidor aceita conexões. O TELNET ajuda?</strong></p>
 <p>Sim, como <strong>teste de porta TCP</strong>: <code>telnet servidor 25</code>. Se a conexão abre e o serviço responde, a porta está acessível. Isso não testa serviços em UDP.</p>
@@ -87,8 +90,9 @@ versão do repositório
 
 <div class="atencao">
 <ul>
-<li>TELNET não cifra nada.</li>
-<li>WILL oferece; DO pede.</li>
+<li>TELNET básico não cifra nada (a opção de cifra da RFC 2946 quase não é usada).</li>
+<li>WILL oferece; DO pede. DO e DONT são respostas alternativas ao WILL.</li>
+<li>Pedido para ligar pode ser recusado; pedido para desligar, nunca.</li>
 <li>cvs update não envia nada ao repositório.</li>
 <li>No CVS a numeração é por arquivo.</li>
 </ul>

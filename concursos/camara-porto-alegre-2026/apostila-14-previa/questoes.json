@@ -248,11 +248,11 @@
    "define_method",
    "respond_to_missing?",
    "send",
-   "initialize",
+   "instance_variable_get",
    "attr_accessor"
   ],
   "correta": 1,
-  "comentario": "Certa: \"respond_to_missing?\" É o gancho consultado por respond_to? quando o método é dinâmico. Sobre as demais: \"define_method\": Serve para criar métodos, não para informar a resposta. \"send\": Serve para chamar métodos pelo nome. \"initialize\": É o construtor. \"attr_accessor\": Cria leitor e escritor de atributo."
+  "comentario": "Certa: \"respond_to_missing?\" É o gancho consultado por respond_to? quando o método é dinâmico. Sobre as demais: \"define_method\": Serve para criar métodos, não para informar a resposta. \"send\": Serve para chamar métodos pelo nome. \"instance_variable_get\": Lê uma variável de instância pelo nome; não informa ao respond_to? que o método existe. \"attr_accessor\": Cria leitor e escritor de atributo."
  },
  {
   "id": "W018",
@@ -338,11 +338,11 @@
    "where(\"nome = '#{params[:nome]}'\")",
    "where(\"nome = \" + params[:nome])",
    "find_by_sql(\"select * from c where nome = #{params[:nome]}\")",
-   "order(params[:nome])",
+   "find_by_sql(\"select * from c where nome = '\" + params[:nome] + \"'\")",
    "where(\"nome = ?\", params[:nome])"
   ],
   "correta": 4,
-  "comentario": "Certa: \"where(\"nome = ?\", params[:nome])\" O marcador ? faz o valor ser tratado como dado, com o devido escape. Sobre as demais: \"where(\"nome = '#{params[:nome]}'\")\": A interpolação coloca o texto dentro do SQL. \"where(\"nome = \" + params[:nome])\": A concatenação também injeta o texto. \"find_by_sql(\"select * from c where nome = #{params[:nome]}\")\": SQL montado por interpolação. \"order(params[:nome])\": Passa texto do usuário para a cláusula de ordenação."
+  "comentario": "Certa: \"where(\"nome = ?\", params[:nome])\" O marcador ? faz o valor ser tratado como dado, com o devido escape. Sobre as demais: \"where(\"nome = '#{params[:nome]}'\")\": A interpolação coloca o texto dentro do SQL. \"where(\"nome = \" + params[:nome])\": A concatenação também injeta o texto. \"find_by_sql(\"select * from c where nome = #{params[:nome]}\")\": SQL montado por interpolação. \"find_by_sql(\"select * from c where nome = '\" + params[:nome] + \"'\")\": A concatenação coloca o texto do usuário dentro do SQL."
  },
  {
   "id": "W024",
@@ -382,12 +382,12 @@
   "alternativas": [
    "os cargos associados também são destruídos, um a um, com seus callbacks",
    "os cargos são mantidos com concurso_id inalterado",
-   "os cargos têm concurso_id trocado para nil",
+   "os cargos têm a coluna concurso_id trocada para nil e continuam na tabela",
    "a exclusão é sempre recusada se houver cargos",
    "a tabela cargos é removida do banco"
   ],
   "correta": 0,
-  "comentario": "Certa: \"os cargos associados também são destruídos, um a um, com seus callbacks\" É o comportamento da opção dependent: :destroy. Sobre as demais: \"os cargos são mantidos com concurso_id inalterado\": Isso ocorreria sem a opção dependent. \"os cargos têm concurso_id trocado para nil\": Esse é o efeito de dependent: :nullify. \"a exclusão é sempre recusada se houver cargos\": Isso é dependent: :restrict_with_error ou exception. \"a tabela cargos é removida do banco\": Nenhuma tabela é apagada."
+  "comentario": "Certa: \"os cargos associados também são destruídos, um a um, com seus callbacks\" É o comportamento da opção dependent: :destroy. Sobre as demais: \"os cargos são mantidos com concurso_id inalterado\": Isso ocorreria sem a opção dependent. \"os cargos têm a coluna concurso_id trocada para nil e continuam na tabela\": Esse é o efeito de dependent: :nullify. \"a exclusão é sempre recusada se houver cargos\": Isso é dependent: :restrict_with_error ou exception. \"a tabela cargos é removida do banco\": Nenhuma tabela é apagada."
  },
  {
   "id": "W027",
@@ -653,11 +653,11 @@
    "o efeito roda automaticamente, por ler o id",
    "o componente é sempre desmontado e montado",
    "ocorre erro de execução",
-   "a limpeza é executada e a busca repetida",
+   "a limpeza do efeito anterior é executada e a busca é repetida com o novo id",
    "a tela continua com o usuário anterior, pois o efeito não roda de novo"
   ],
   "correta": 4,
-  "comentario": "Certa: \"a tela continua com o usuário anterior, pois o efeito não roda de novo\" A lista deve conter id para que o efeito seja repetido. Sobre as demais: \"o efeito roda automaticamente, por ler o id\": O React segue a lista declarada. \"o componente é sempre desmontado e montado\": Mudar uma prop não desmonta o componente. \"ocorre erro de execução\": O código executa, mas com dados velhos. \"a limpeza é executada e a busca repetida\": Isso exigiria id nas dependências."
+  "comentario": "Certa: \"a tela continua com o usuário anterior, pois o efeito não roda de novo\" A lista deve conter id para que o efeito seja repetido. Sobre as demais: \"o efeito roda automaticamente, por ler o id\": O React segue a lista declarada. \"o componente é sempre desmontado e montado\": Mudar uma prop não desmonta o componente. \"ocorre erro de execução\": O código executa, mas com dados velhos. \"a limpeza do efeito anterior é executada e a busca é repetida com o novo id\": Isso exigiria id nas dependências."
  },
  {
   "id": "W045",
@@ -681,13 +681,13 @@
   "enunciado": "Dois componentes irmãos precisam mostrar e alterar o mesmo filtro. A solução básica do React é",
   "alternativas": [
    "duplicar um useState em cada irmão",
-   "um irmão alterar as props do outro",
+   "um irmão alterar diretamente as props do outro irmão, sem passar pelo pai",
    "usar uma variável global sem estado",
    "manter o estado no pai comum e passar valor e função por props",
    "usar key igual nos dois"
   ],
   "correta": 3,
-  "comentario": "Certa: \"manter o estado no pai comum e passar valor e função por props\" É a elevação de estado. Sobre as demais: \"duplicar um useState em cada irmão\": Os valores ficariam independentes. \"um irmão alterar as props do outro\": Props são somente leitura. \"usar uma variável global sem estado\": A mudança não renderizaria. \"usar key igual nos dois\": key identifica elementos de lista."
+  "comentario": "Certa: \"manter o estado no pai comum e passar valor e função por props\" É a elevação de estado. Sobre as demais: \"duplicar um useState em cada irmão\": Os valores ficariam independentes. \"um irmão alterar diretamente as props do outro irmão, sem passar pelo pai\": Props são somente leitura. \"usar uma variável global sem estado\": A mudança não renderizaria. \"usar key igual nos dois\": key identifica elementos de lista."
  },
  {
   "id": "W047",
@@ -770,13 +770,13 @@
   "dificuldade": "dificil",
   "enunciado": "Em XML-RPC, a ordem de elementos que representa corretamente um array é",
   "alternativas": [
-   "value, array, data, value",
-   "value, data, array, value",
    "array, member, name, value",
+   "value, data, array, value",
+   "value, array, data, value",
    "value, array, param, value",
    "value, struct, data, value"
   ],
-  "correta": 0,
+  "correta": 2,
   "comentario": "Certa: \"value, array, data, value\" O array tem um elemento data, que contém os valores. Sobre as demais: \"value, data, array, value\": data fica dentro de array. \"array, member, name, value\": member e name pertencem a struct. \"value, array, param, value\": param é usado em params. \"value, struct, data, value\": struct não tem data."
  },
  {
@@ -786,13 +786,13 @@
   "enunciado": "O servidor recebeu a chamada, mas o método informado não existe. Seguindo a especificação, a resposta esperada é",
   "alternativas": [
    "HTTP 200 com methodResponse contendo fault",
-   "HTTP 404 sem corpo",
+   "HTTP 404 Not Found sem corpo, pois o método não existe",
    "HTTP 200 com params vazio",
    "um methodCall de erro",
    "HTTP 500 com JSON"
   ],
   "correta": 0,
-  "comentario": "Certa: \"HTTP 200 com methodResponse contendo fault\" Sem erro de nível inferior, responde-se 200 e a falha vai no XML. Sobre as demais: \"HTTP 404 sem corpo\": A falha do método é descrita no XML. \"HTTP 200 com params vazio\": Sucesso exige um valor; a falha usa fault. \"um methodCall de erro\": O servidor não devolve uma chamada. \"HTTP 500 com JSON\": O formato da resposta é XML."
+  "comentario": "Certa: \"HTTP 200 com methodResponse contendo fault\" Sem erro de nível inferior, responde-se 200 e a falha vai no XML. Sobre as demais: \"HTTP 404 Not Found sem corpo, pois o método não existe\": A falha do método é descrita no XML, com HTTP 200. \"HTTP 200 com params vazio\": Sucesso exige um valor; a falha usa fault. \"um methodCall de erro\": O servidor não devolve uma chamada. \"HTTP 500 com JSON\": O formato da resposta é XML."
  },
  {
   "id": "W054",
@@ -802,12 +802,12 @@
   "alternativas": [
    "code e message em JSON",
    "faultactor e detail",
-   "status e reason de HTTP",
+   "status e reason, copiados da linha de status do HTTP",
    "faultCode (int) e faultString (string)",
    "methodName e params"
   ],
   "correta": 3,
-  "comentario": "Certa: \"faultCode (int) e faultString (string)\" São os dois membros definidos pela especificação. Sobre as demais: \"code e message em JSON\": Pertencem a outro formato. \"faultactor e detail\": Lembram o Fault do SOAP. \"status e reason de HTTP\": Não fazem parte do struct. \"methodName e params\": São elementos da chamada."
+  "comentario": "Certa: \"faultCode (int) e faultString (string)\" São os dois membros definidos pela especificação. Sobre as demais: \"code e message em JSON\": Pertencem a outro formato. \"faultactor e detail\": Lembram o Fault do SOAP. \"status e reason, copiados da linha de status do HTTP\": Não fazem parte do struct; são da resposta HTTP. \"methodName e params\": São elementos da chamada."
  },
  {
   "id": "W055",
@@ -892,11 +892,11 @@
   "alternativas": [
    "XXE, evitado desativando entidades externas no leitor de XML",
    "CSRF, evitado com cookie de sessão",
-   "de injeção de SQL, evitado com índices",
+   "de injeção de SQL, evitado criando índices nas tabelas do banco",
    "XSS, evitado com CSS",
    "de força bruta, evitado com base64"
   ],
   "correta": 0,
-  "comentario": "Certa: \"XXE, evitado desativando entidades externas no leitor de XML\" É o ataque de entidade externa XML. Sobre as demais: \"CSRF, evitado com cookie de sessão\": CSRF força o navegador de uma vítima a fazer requisições. \"de injeção de SQL, evitado com índices\": Não envolve consulta SQL. \"XSS, evitado com CSS\": XSS injeta script em páginas. \"de força bruta, evitado com base64\": Não há tentativa repetida de senha."
+  "comentario": "Certa: \"XXE, evitado desativando entidades externas no leitor de XML\" É o ataque de entidade externa XML. Sobre as demais: \"CSRF, evitado com cookie de sessão\": CSRF força o navegador de uma vítima a fazer requisições. \"de injeção de SQL, evitado criando índices nas tabelas do banco\": Não envolve consulta SQL, e índice não protege contra injeção. \"XSS, evitado com CSS\": XSS injeta script em páginas. \"de força bruta, evitado com base64\": Não há tentativa repetida de senha."
  }
 ]
