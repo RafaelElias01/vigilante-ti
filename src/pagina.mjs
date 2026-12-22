@@ -387,6 +387,8 @@ section{scroll-margin-top:1rem}
 .atualizado{margin:0;color:var(--topo-suave)}
 .atualizado time{color:var(--topo-texto);font-weight:650;font-variant-numeric:tabular-nums}
 .banner{display:block;width:calc(100% + 2.5rem);max-width:none;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 0;max-height:45vh;margin:-1.5rem -1.25rem 0}
+/* Celular largo: a arte não cresce além disto, inteira e centralizada. */
+@media (min-width:440px) and (max-width:767px){.banner{width:100%;max-width:400px;max-height:none;margin:0 auto;border-radius:1rem}}
 /* No celular a arte ocupa o alto; o cabeçalho encolhe para o primeiro prazo seguir na primeira tela. */
 @media (max-width:767px){
 .cabecalho:not(.interno) .faixa{gap:.6rem;padding-bottom:.9rem}
@@ -543,6 +545,8 @@ footer p{margin:.25rem 0}
 .cabecalho:not(.interno) .faixa>:not(.banner){grid-column:1}
 .cabecalho:not(.interno) .placar a,.cabecalho:not(.interno) .placar .largo{flex:1 1 9rem}
 }
+/* Tablet: os atalhos ocupam a largura toda, numa linha, e o cabeçalho fica mais baixo. */
+@media (min-width:768px) and (max-width:1023px){.cabecalho:not(.interno) .faixa>.placar{grid-column:1/-1;max-width:none}.cabecalho:not(.interno) .faixa>.banner{grid-row:1/span 2}.cabecalho:not(.interno) .placar a,.cabecalho:not(.interno) .placar .largo{flex:1 1 6rem}}
 @media (min-width:1024px){
 .bloco{padding:2.75rem 0}
 .bloco-lado{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:0 2rem}
