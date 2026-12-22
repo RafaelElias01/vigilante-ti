@@ -189,7 +189,7 @@ const jaAbriu = (p, abertos) => abertos.some((c) => c.uf === p.uf && p.palavrasD
 function secaoPrevistos(previstos, preparos) {
   if (!previstos.length) return '';
   return `<section class="bloco bloco-lado" id="vao-abrir" aria-labelledby="t-vao-abrir"><h2 id="t-vao-abrir">Vão abrir ${conta(previstos.length, 'concursos')}</h2><div>
-<p class="nota">Concursos anunciados, ainda sem edital. Vagas e requisitos podem mudar.</p>
+<p class="nota">Concursos anunciados, ainda sem edital. Vagas e requisitos podem mudar. Lista mantida à mão, com documentos oficiais.</p>
 <div class="grade">${previstos.map((p) => cartaoPrevisto(p, preparos.has(p.preparo))).join('\n')}</div></div></section>`;
 }
 
