@@ -2284,7 +2284,7 @@
   {
     "id": "O164",
     "capitulo": "12-virtualizacao-e-conteineres",
-    "enunciado": "Para um laboratório de análise de malware, duas VMs do VirtualBox devem conversar entre si, sem que o hospedeiro nem a rede externa as alcancem. Deve-se usar:",
+    "enunciado": "Para um laboratório de análise de malware, duas VMs do VirtualBox devem conversar somente entre si, sem trocar dados com o hospedeiro nem com a rede externa, em nenhum dos sentidos. Deve-se usar:",
     "alternativas": [
       "o modo somente hospedeiro (host-only).",
       "o modo ponte (bridged) na placa física.",
