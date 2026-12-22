@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 import { APOSTILAS } from '../catalogo.mjs';
-import { problemasDeEquilibrio } from '../modelo/equilibrio.mjs';
+import { problemasDeEquilibrio, problemasDeTamanhoPorCapitulo } from '../modelo/equilibrio.mjs';
 import { conferirCapitulo, gerar, paginasDoPdf, publicar } from '../gerar.mjs';
 import { abrir, abrirPrivada, criarChave } from '../modelo/cofre.mjs';
 import { citaPosicao, sortear, validarBanco } from '../modelo/sorteio.mjs';
@@ -113,6 +113,19 @@ test('PDF numerado em todas as páginas e simulado que funciona no celular', { t
 for (const { pasta } of APOSTILAS) test(`o banco real não entrega a resposta pela posição nem pelo tamanho (${pasta})`, async () => {
   const q = JSON.parse(await readFile(new URL(`../${pasta}/questoes.json`, import.meta.url), 'utf8'));
   assert.deepEqual(problemasDeEquilibrio(q), []);
+  assert.deepEqual(problemasDeTamanhoPorCapitulo(q), []);
+});
+
+test('limite de certa mais longa vale por capítulo, não só na soma da apostila', () => {
+  // Em cada capítulo de 9 questões, as `longas` primeiras têm a certa mais comprida; no resto há empate.
+  const capitulo = (nome, longas) => Array.from({ length: 9 }, (_, i) => ({
+    id: `${nome}-${i}`, capitulo: nome, correta: 1,
+    alternativas: ['errada', i < longas ? 'certa comprida' : 'certa1', 'errada', 'errada', 'errada'],
+  }));
+  assert.deepEqual(problemasDeTamanhoPorCapitulo([...capitulo('a', 3), ...capitulo('b', 0)]), []);
+  // 4 de 36 passa na soma, mas o capítulo "b" está viciado.
+  const erros = problemasDeTamanhoPorCapitulo([...capitulo('a', 0), ...capitulo('b', 4), ...capitulo('c', 0), ...capitulo('d', 0)]);
+  assert.deepEqual(erros, ['b: a certa é a mais longa em 4 de 9 (b-0, b-1, b-2, b-3)']);
 });
 
 // A versão da página tem trava de script (CSP): se o hash errar, o botão não faz nada.

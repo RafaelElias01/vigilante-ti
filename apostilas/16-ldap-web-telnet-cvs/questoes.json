@@ -650,14 +650,14 @@
     "dificuldade": "media",
     "enunciado": "Sobre a avaliação das listas de controle de acesso no slapd, é correto afirmar:",
     "alternativas": [
-      "todas as regras são somadas e prevalece a permissão mais ampla encontrada.",
+      "todas as regras que combinam são somadas e prevalece a permissão mais ampla encontrada.",
       "as regras só afetam o rootdn, e os demais usuários leem tudo sempre.",
       "vale a primeira regra cujo alvo combina, por isso as específicas vêm antes.",
       "o servidor ordena as regras sozinho, da mais restrita à mais aberta.",
       "vale sempre a última regra do arquivo, que sobrescreve as anteriores."
     ],
     "correta": 2,
-    "comentario": "Certa: \"vale a primeira regra cujo alvo combina, por isso as específicas vêm antes.\" A ordem no arquivo importa. Sobre as demais: \"todas as regras são somadas e prevalece a permissão mais ampla encontrada.\": Não há soma: o slapd para na primeira que combina. \"as regras só afetam o rootdn, e os demais usuários leem tudo sempre.\": O rootdn tem acesso total; as regras afetam os outros. \"o servidor ordena as regras sozinho, da mais restrita à mais aberta.\": A ordem é a escrita pelo administrador. \"vale sempre a última regra do arquivo, que sobrescreve as anteriores.\": É o contrário."
+    "comentario": "Certa: \"vale a primeira regra cujo alvo combina, por isso as específicas vêm antes.\" A ordem no arquivo importa. Sobre as demais: \"todas as regras que combinam são somadas e prevalece a permissão mais ampla encontrada.\": Não há soma: o slapd para na primeira que combina. \"as regras só afetam o rootdn, e os demais usuários leem tudo sempre.\": O rootdn tem acesso total; as regras afetam os outros. \"o servidor ordena as regras sozinho, da mais restrita à mais aberta.\": A ordem é a escrita pelo administrador. \"vale sempre a última regra do arquivo, que sobrescreve as anteriores.\": É o contrário."
   },
   {
     "id": "D045",
