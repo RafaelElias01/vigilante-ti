@@ -386,7 +386,7 @@ section{scroll-margin-top:1rem}
 .lema{margin:.5rem 0 0;max-width:34rem;color:var(--topo-suave);font-size:1.1rem;line-height:1.4}
 .atualizado{margin:0;color:var(--topo-suave)}
 .atualizado time{color:var(--topo-texto);font-weight:650;font-variant-numeric:tabular-nums}
-.banner{display:block;width:calc(100% + 2.5rem);max-width:none;height:auto;aspect-ratio:2/1;object-fit:cover;margin:-1.5rem -1.25rem 0}
+.banner{display:block;width:calc(100% + 2.5rem);max-width:none;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 0;max-height:45vh;margin:-1.5rem -1.25rem 0}
 /* No celular a arte ocupa o alto; o cabeçalho encolhe para o primeiro prazo seguir na primeira tela. */
 @media (max-width:767px){
 .cabecalho:not(.interno) .faixa{gap:.6rem;padding-bottom:.9rem}
