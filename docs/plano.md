@@ -36,6 +36,7 @@ Atualizado em 2026-12-22.
 - Revisão de 22/12/2026 das apostilas 05 e 08 a 13 (Sonnet, uma rodada, com fonte aberta onde havia): correções e acréscimos descritos no `REVISAO.md` de cada uma. Sem questão ainda para os temas novos (cookies, ISO 9126, PowerShell, VMware/VirtualBox, ROLAP/MOLAP, ITIL 4); questão nova pede id novo e classificação em `apostilas/banco/`. O texto oficial do Regimento da Câmara segue faltando.
 - `test/previas.test.mjs` vigia o gabarito de todas as prévias (sem padrão, certa não é a mais longa, comentário bate com o gabarito).
 - Aviso por issue quando a rodada diária falha: mesclado (PR 42, 22/12/2026); só vale para rodada agendada, e o passo nunca rodou numa falha de verdade.
+- Teste por capítulo: a certa só pode ser a mais longa em até 1/3 das questões, em todas as apostilas (PR 67, 22/12/2026; 37 alternativas erradas alongadas). No banco só do concurso PGE-RS, os itens E9 (3 de 4) e E1.3 (2 de 2) ainda passam disso.
 
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)
 
