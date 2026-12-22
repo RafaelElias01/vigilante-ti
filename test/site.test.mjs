@@ -23,6 +23,10 @@ test('todo link de apostila da página existe no site montado', async () => {
     assert.ok(interna.includes('href="index.html#'), nome);
     links.push(...[...interna.matchAll(/href="(apostilas\/[^"#]+)/g)].map((m) => m[1]));
   }
+  // As imagens da página inicial (banner) também vão para o site montado.
+  const imagens = [...pagina.matchAll(/<img[^>]*src="([^":]+)"/g)].map((m) => m[1]);
+  assert.ok(imagens.includes('banner.webp'));
+  links.push(...imagens);
   assert.ok(links.includes('apostilas/baixar.html'));
   for (const link of new Set(links)) await access(path.join(site, link));
 });
