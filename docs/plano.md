@@ -1,6 +1,6 @@
 # Plano do Vigilante TI
 
-Atualizado em 2026-12-16.
+Atualizado em 2026-12-22.
 
 ## Feito (esqueleto, 2026-12-09)
 
@@ -25,9 +25,20 @@ Atualizado em 2026-12-16.
 
 - Banco de questões da PGE-RS (1.627 questões por item do edital 01/2021 e dificuldade, 138 novas com esquema; filtro já caiu ou inédita), em PR, publicar só com o sim do dono (2026-12-16).
 
+## Feito depois (até 2026-12-22)
+
+- Apostilas 01 a 13 mescladas e em `apostilas/publicado/` (PDF cifrado + simulado). A 11 é Governança de TI, a 12 Inglês técnico e a 13 Legislação de Porto Alegre (parcial: o Regimento da Câmara segue sem fonte oficial acessível).
+- Banco de questões da PGE-RS mesclado.
+- Aviso de vaga nova por issue do GitHub (o GitHub manda o e-mail a quem acompanha o repositório); a primeira issue foi a do IMA de Santa Catarina.
+- Uma página por concurso e visual novo da página.
+- Concurso da Câmara de Porto Alegre 2026 (FCC): material em `concursos/camara-porto-alegre-2026/` (edital de 2022, mapa de cobertura, 19 questões FCC para o dono aprovar). O edital novo ainda não saiu.
+- Rascunhos, não publicados: apostila 14 (Ruby, Rails, Vue, React, XML-RPC), 15 (NPS/RADIUS e XCP-ng) e 16 (LDAP, Apache, Nginx, TELNET e CVS). Falta aprovação do dono, revisão com Opus e publicação.
+- Aviso por issue quando a rodada diária falha: PR 42, aberto, aguardando o dono.
+
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)
 
-1. ❓ **Aviso ativo:** e-mail (Resend) ou Telegram quando surgir vaga nova? Hoje: página e relatório.
-2. Mais fontes: `/concursos/nacional/` do PCI e bancas da região (FUNDATEC, FAURGS, FEPESE, NC-UFPR).
-3. Aviso quando a rodada diária falhar (hoje o GitHub só manda o e-mail padrão de workflow com falha).
+1. ❓ **Aviso por e-mail/Telegram além da issue:** a issue já gera o e-mail do GitHub; vale um canal a mais?
+2. ❓ Aprovar as 19 questões FCC e as prévias 14, 15 e 16 da Câmara (`concursos/camara-porto-alegre-2026/questoes-para-aprovar.md` e `COBERTURA.md`).
+3. Mais fontes: `/concursos/nacional/` do PCI e bancas da região (FUNDATEC, FAURGS, FEPESE, NC-UFPR).
 4. Conferência do edital ainda é manual: concurso novo aparece "ainda não conferido" até alguém conferir.
+5. Quando o edital da Câmara sair: conferir os requisitos (o Analista de TI aceita tecnólogo?) e gravar em `config/editais.json`.
