@@ -79,6 +79,6 @@ Feita por Claude Opus em 22/12/2026. Só revisão: nada do conteúdo foi alterad
 
 ### Resumo
 - Afirmações e gabaritos conferidos: 60 gabaritos refeitos + cerca de 70 afirmações dos capítulos checadas.
-- Corretos: 60 de 60 gabaritos; 48 deles com trecho de fonte oficial.
+- Corretos: 60 de 60 gabaritos, **por leitura e raciocínio, sem executar nenhum código** (o download do JRuby foi bloqueado); 48 deles com trecho de fonte oficial e 12 só por raciocínio (W003, W004, W006, W009, W011, W015, W019, W046, W050, W057, W058, W060). Os que dependem do comportamento real do Ruby só ficam confirmados depois de rodar os exemplos.
 - Com problema: 8 achados (3 médios: 422, strong parameters, certa mais longa; 5 baixos: inspect do Ruby 3.4, protected, cabeçalhos XML-RPC, W023-D, sequência AAA).
 - PENDENTES: execução do código; 12 gabaritos sem trecho de fonte; cerca de 15 afirmações de capítulo listadas acima; W023-D.
