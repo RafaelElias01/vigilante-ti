@@ -95,7 +95,7 @@ let 2</code></pre>
 <li>"A Promise is an object representing the eventual completion or failure of an asynchronous operation." Estados: <strong>pendente</strong> (pending), <strong>cumprida</strong> (fulfilled) ou <strong>rejeitada</strong> (rejected).</li>
 <li>"The then() function returns a new promise", por isso as chamadas encadeiam; "catch(failureCallback) is short for then(null, failureCallback)".</li>
 <li>"async/await builds on promises": uma função async sempre devolve uma Promise, e await pausa só aquela função até a Promise resolver, sem travar o resto do programa.</li>
-<li>Quem decide a ordem é o <strong>event loop</strong>: o código síncrono roda primeiro; callbacks de timers e respostas de rede entram depois, quando a pilha esvazia. No exemplo, a saída foi A, B e só então C.</li>
+<li>Quem decide a ordem é o <strong>event loop</strong>: o código síncrono roda primeiro; callbacks de timers e respostas de rede entram depois, quando a pilha esvazia. Exemplo: <code>console.log('A'); setTimeout(() =&gt; console.log('C'), 0); console.log('B');</code> imprime A, B e só então C, mesmo com espera de zero milissegundo (testado no Node).</li>
 </ul>
 
 <h3>Imperativo contra declarativo</h3>
@@ -149,7 +149,7 @@ console.log(bonus, soma);   // [ 8, 10, 11 ] 29</code></pre>
 </svg>
 <ul>
 <li>ReactiveX: "a library for composing asynchronous and event-based programs by using observable sequences". Ele "extends the observer pattern to support sequences of data and/or events". Em JavaScript, a biblioteca é a RxJS.</li>
-<li>"An Observable is the asynchronous/push dual to the synchronous/pull Iterable." No Iterable, quem consome puxa (next, exceção, hasNext falso); no Observable, quem produz empurra: onNext(valor), onError(erro), onCompleted().</li>
+<li>"An Observable is the asynchronous/push “dual” to the synchronous/pull Iterable" No Iterable, quem consome puxa (next, exceção, hasNext falso); no Observable, quem produz empurra: onNext(valor), onError(erro), onCompleted().</li>
 <li>Operadores como map, filter e debounce transformam o fluxo, no mesmo estilo declarativo das listas.</li>
 <li>Frameworks reativos de interface, como o Vue, atualizam a tela sozinhos quando o estado muda (capítulo 18).</li>
 <li><strong>Manifesto Reativo</strong> (para sistemas, não só para código): responsivo ("responds in a timely manner if at all possible"), resiliente ("stays responsive in the face of failure"), elástico ("stays responsive under varying workload") e orientado a mensagens ("asynchronous message-passing").</li>

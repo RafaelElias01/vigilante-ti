@@ -28,7 +28,7 @@
 </svg>
 <ul>
 <li>O <strong>provedor</strong> descreve o serviço em <strong>WSDL</strong> e o publica no registro <strong>UDDI</strong>; o <strong>consumidor</strong> procura no registro, lê o WSDL e chama o serviço com mensagens <strong>SOAP</strong>.</li>
-<li>É o triângulo clássico da arquitetura orientada a serviços (SOA): publicar, descobrir e invocar.</li>
+<li>É o triângulo clássico da arquitetura orientada a serviços (SOA): publicar, descobrir e invocar. SOA em geral e microsserviços estão na apostila 08, capítulo 8.</li>
 </ul>
 
 <h3>SOAP</h3>
@@ -116,7 +116,7 @@
 <ul>
 <li>Restrições do estilo: cliente-servidor; <strong>sem estado</strong> (stateless: cada requisição traz tudo de que precisa); respostas que podem ir para cache; interface uniforme; sistema em camadas; código sob demanda (a única opcional).</li>
 <li>Métodos: GET lê; POST cria; PUT substitui o recurso inteiro; PATCH altera parte; DELETE apaga.</li>
-<li><strong>Seguro</strong> é o método que não altera o servidor (GET, HEAD, OPTIONS). <strong>Idempotente</strong> é o que, repetido, deixa o mesmo resultado que uma vez só (GET, PUT, DELETE). POST não é seguro nem idempotente: dois POST criam dois pedidos.</li>
+<li><strong>Seguro</strong> é o método que não altera o servidor (GET, HEAD, OPTIONS e TRACE). <strong>Idempotente</strong> é o que, repetido, deixa o mesmo resultado que uma vez só (PUT, DELETE e todos os seguros, como o GET). POST não é seguro nem idempotente: dois POST criam dois pedidos.</li>
 <li>Códigos de status: 200 OK, 201 Created, 204 No Content, 400 requisição inválida, 401 sem autenticação, 403 proibido, 404 não encontrado, 500 erro no servidor.</li>
 <li>O formato mais usado é JSON, mas REST aceita qualquer representação (XML, HTML, texto).</li>
 </ul>

@@ -87,6 +87,44 @@
 <li><strong>Migração ao vivo</strong> (live migration): move uma VM <strong>ligada</strong> de um hospedeiro para outro, sem parada percebida pelos usuários. Serve para manutenção de hardware sem desligar o serviço.</li>
 </ul>
 
+<h3>VMware, VirtualBox e XCP-ng</h3>
+<p>O edital da Câmara de Porto Alegre pede estes três. Resumo:</p>
+<table>
+<thead><tr><th>Produto</th><th>Tipo</th><th>O que lembrar</th></tr></thead>
+<tbody>
+<tr><td>VMware ESXi (plataforma vSphere)</td><td>tipo 1</td><td>a VMware oferece o hipervisor ESXi e a plataforma vSphere</td></tr>
+<tr><td>VMware Workstation</td><td>tipo 2</td><td>programa instalado sobre um sistema operacional hospedeiro</td></tr>
+<tr><td>Oracle VirtualBox</td><td>tipo 2</td><td>"hosted hypervisor"; Guest Additions; quatro modos de rede (abaixo)</td></tr>
+<tr><td>XCP-ng</td><td>tipo 1</td><td>construído sobre o Xen; detalhes na apostila 15, capítulo 2</td></tr>
+</tbody>
+</table>
+<ul>
+<li>O VirtualBox guarda o disco da VM num arquivo de imagem, nos formatos VDI, VMDK, VHD ou HDD.</li>
+<li>As <strong>Guest Additions</strong> são drivers e aplicativos instalados dentro da VM para melhorar o desempenho e o uso.</li>
+<li>Além dos quatro modos do desenho, o VirtualBox tem a "NAT Network" (uma rede interna que permite conexões de saída).</li>
+</ul>
+
+<svg viewBox="0 0 620 240" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro modos de rede do VirtualBox. NAT, o padrão, em azul: a VM navega, baixa arquivos e vê e-mail. Bridge, em verde: a VM aparece como outra máquina na rede física e serve para rodar servidores. Rede interna, em roxo: só as máquinas virtuais escolhidas se enxergam, sem o hospedeiro nem o mundo de fora. Somente hospedeiro, em marrom: o hospedeiro e as VMs formam uma rede, sem usar a placa de rede física.</title>
+<text x="310" y="24" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Modos de rede do VirtualBox</text>
+<rect x="10" y="40" width="170" height="40" rx="8" fill="#0b4f8f"/>
+<text x="95" y="65" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">NAT (padrão)</text>
+<rect x="190" y="40" width="420" height="40" rx="8" fill="#eef1f4" stroke="#0b4f8f" stroke-width="2"/>
+<text x="202" y="65" font-size="12.5" fill="#17202a">navegar, baixar arquivos e ver e-mail; é o padrão</text>
+<rect x="10" y="90" width="170" height="40" rx="8" fill="#2e7d32"/>
+<text x="95" y="115" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Bridge (ponte)</text>
+<rect x="190" y="90" width="420" height="40" rx="8" fill="#eef1f4" stroke="#2e7d32" stroke-width="2"/>
+<text x="202" y="115" font-size="12.5" fill="#17202a">a VM vira outra máquina na rede física; serve a servidores</text>
+<rect x="10" y="140" width="170" height="40" rx="8" fill="#6a3d9a"/>
+<text x="95" y="165" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Rede interna</text>
+<rect x="190" y="140" width="420" height="40" rx="8" fill="#eef1f4" stroke="#6a3d9a" stroke-width="2"/>
+<text x="202" y="165" font-size="12.5" fill="#17202a">só as VMs escolhidas se veem; nem o hospedeiro as vê</text>
+<rect x="10" y="190" width="170" height="40" rx="8" fill="#8b3d1c"/>
+<text x="95" y="215" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Somente hospedeiro</text>
+<rect x="190" y="190" width="420" height="40" rx="8" fill="#eef1f4" stroke="#8b3d1c" stroke-width="2"/>
+<text x="202" y="215" font-size="12.5" fill="#17202a">hospedeiro e VMs, sem usar a placa de rede física</text>
+</svg>
+
 <h3>Contêineres</h3>
 <p>Um contêiner é um processo comum do hospedeiro que roda <strong>isolado</strong>. Ele não tem sistema operacional próprio: <strong>todos os contêineres compartilham o kernel do hospedeiro</strong>. Por isso são mais leves que VMs: não há um sistema convidado inteiro para carregar. Em troca, um contêiner Linux precisa de um kernel Linux por baixo.</p>
 <p>O isolamento vem de dois recursos do kernel Linux:</p>
@@ -188,6 +226,7 @@ docker run -d -v dados:/dados protocolo:1.0</code></pre>
 <li>Tipo 1 roda sobre o hardware; tipo 2 roda como programa sobre um SO hospedeiro.</li>
 <li>VirtualBox e VMware Workstation são tipo 2; Hyper-V, ESXi e Xen são tipo 1.</li>
 <li>KVM tem classificação divergente entre autores; não decore só uma resposta.</li>
+<li>No VirtualBox, o modo de rede padrão é o NAT; a bridge põe a VM na rede física.</li>
 <li>Contêiner não tem kernel próprio: compartilha o kernel do hospedeiro.</li>
 <li>Namespaces isolam a visão; cgroups limitam e contabilizam recursos.</li>
 <li><code>EXPOSE</code> não publica porta; <code>-p hospedeiro:contêiner</code> publica.</li>
@@ -202,6 +241,7 @@ docker run -d -v dados:/dados protocolo:1.0</code></pre>
 <li>Tipo 1 (bare metal): Hyper-V, ESXi, Xen; tipo 2 (hospedado): VirtualBox, VMware Workstation.</li>
 <li>Virtualização total não altera o convidado; paravirtualização altera; Intel VT e AMD-V dão apoio de hardware.</li>
 <li>Snapshot guarda um estado; clone copia a VM; migração ao vivo move a VM ligada.</li>
+<li>Câmara de Porto Alegre: VMware ESXi (tipo 1), VMware Workstation e VirtualBox (tipo 2), XCP-ng (Xen, tipo 1).</li>
 <li>Contêineres compartilham o kernel e usam namespaces e cgroups.</li>
 <li>Imagem é imutável e feita de camadas; contêiner é a imagem rodando com uma camada gravável.</li>
 <li>Dockerfile: FROM, RUN, COPY, CMD, ENTRYPOINT, EXPOSE.</li>

@@ -33,6 +33,7 @@ Atualizado em 2026-12-22.
 - Uma página por concurso e visual novo da página.
 - Concurso da Câmara de Porto Alegre 2026 (FCC): material em `concursos/camara-porto-alegre-2026/` (edital de 2022, mapa de cobertura, 19 questões FCC para o dono aprovar). O edital novo ainda não saiu.
 - Apostilas 14 (Ruby, Rails, Vue, React, XML-RPC), 15 (NPS/RADIUS e XCP-ng), 16 (LDAP, Apache, Nginx, TELNET e CVS) e 17 (XP e mapeamento objeto-relacional) entraram como apostilas numeradas do concurso da Câmara em 22/12/2026, com a aprovação do dono, depois de revisão Opus (passo 2). Também foram revisadas em 22/12/2026 as apostilas 01, 02 (ganhou o cap. 12), 03, 04, 06 e 07. Nenhum código Ruby/Rails/Vue/React foi executado (sem Ruby no PC).
+- Revisão de 22/12/2026 das apostilas 05 e 08 a 13 (Sonnet, uma rodada, com fonte aberta onde havia): correções e acréscimos descritos no `REVISAO.md` de cada uma. Sem questão ainda para os temas novos (cookies, ISO 9126, PowerShell, VMware/VirtualBox, ROLAP/MOLAP, ITIL 4); questão nova pede id novo e classificação em `apostilas/banco/`. O texto oficial do Regimento da Câmara segue faltando.
 - `test/previas.test.mjs` vigia o gabarito de todas as prévias (sem padrão, certa não é a mais longa, comentário bate com o gabarito).
 - Aviso por issue quando a rodada diária falha: mesclado (PR 42, 22/12/2026); só vale para rodada agendada, e o passo nunca rodou numa falha de verdade.
 

@@ -221,3 +221,52 @@ Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de
 
 Correções:
 - E123, enunciado: "Pauta = {{Processo}}" virou "Pauta = {Processo}", a notação de repetição do dicionário de dados, como no capítulo 13.
+
+
+## Revisão 2026-12-22 (passo 2, Sonnet)
+
+Revisor independente (Sonnet) que não escreveu o material. Escopo: 15 capítulos, 147 questões, FONTES.md e REVISAO.md. Fontes baixadas inteiras com curl e conferidas com grep (lista com trechos literais em FONTES.md, seção "Revisão de 22/12/2026"). Código Java dos capítulos 05, 07 e 09 compilado e rodado (JDK 21).
+
+### Conferido e correto (sem mudança)
+- Guia do Scrum 2020 (inglês, scrumguides.org): time de "10 or fewer", cancelamento só pelo PO, Daily de 15 min, Planning 8 h, Review 4 h, Retrospective 3 h, Increment "born" na Definição de Pronto, refinamento como atividade (não evento). Capítulo 03, resumo e questões E022 a E025 batem.
+- 12207:2017: 2 + 6 + 8 + 14 = 30 processos, GCS e QA em gestão técnica (sumário da prévia oficial). Capítulo 01, E005 e E006 batem.
+- Contas refeitas: E022 (15 h), E026 (5 sprints), E027 (11 e 7 dias), E039 (240 h), E101 (73 PF e os quatro distratores 79, 69, 77, 71), E104 (255 e 195, 315, 210, 57), E106 (5), E107 (7), COCOMO 37,01, grafo da taxa (10 − 8 + 2 = 4), exemplo de PF (42), UCP.
+- Códigos Java dos capítulos rodados com as saídas do texto; os das questões E061 ("Oficio geral"), E055 ("Novo Pago") e E085 (pontos(70, true) = 15 e pontos(50, false) = 0) também compilados e executados.
+- Gabarito: 147 questões lidas uma a uma, nenhuma com duas respostas defensáveis; nenhum gabarito mudou.
+- Fórmulas e pesos de APF, UCP, COCOMO II.2000, McCabe, CK, ISO 25010 (subcaracterísticas de 2011 e 2023), CMMI 1.3 (22 áreas, 7 do nível 2, categorias), MPS.BR 2016 (7 níveis G a A), GitFlow, SemVer, REST/RFC 9110 e Twelve-Factor conferidos contra o conhecimento da área e as fontes já listadas; não foram reabertos todos os sites da revisão de 15/12.
+- Tamanho da certa por capítulo (script): máximo 3 de 9 ou 10 (cap. 01: 3; cap. 14: 3; cap. 15: de 5 para 3). Posição: nenhuma repetição seguida depois das correções; distribuição global A 28, B 28, C 31, D 31, E 29 (147 questões, zero repetição seguida).
+- conferirCapitulo: 15 capítulos sem erro; todos com SVG com título (agora 4 no 08 e no 10, cada capítulo com pelo menos 2). `node --test apostilas/test/apostila.test.mjs`: 22 de 22 (uma primeira execução falhou por EPERM ao gravar o PDF da apostila 01 enquanto outro processo usava a pasta saida; repetida, passou).
+
+### Corrigido (antes → depois)
+1. **Cap. 01, ética, confidencialidade.** "guardar o sigilo do cliente e do empregador, mesmo sem contrato assinado" → "das informações confidenciais ... desde que isso seja compatível com o interesse público e com a lei (item 2.05)". "Mesmo sem contrato assinado" não está no código (afirmação sem fonte). Competência e propriedade intelectual passaram a citar os itens 2.01, 2.02 e 2.06; "mau uso do computador" ganhou a ressalva de que é tema de Sommerville, não item literal do código.
+2. **Cap. 14, duração das iterações do XP (ponto conhecido).** "ciclos de uma a quatro semanas" → "ciclos curtos (semanas, não meses)", com a variação por fonte (Wells 1 a 3, Jeffries 2, ciclo semanal na 2ª edição) e remissão à apostila 17; título do SVG ajustado. Motivo: o número só vinha de um blog; o capítulo 21 do livro (O'Reilly) devolveu 403. Alinhado com a apostila 17.
+3. **Cap. 14, fase Produção.** Saiu "ciclos mais curtos" (sem fonte); ficou "ajustes finais, como os de desempenho, e a entrada em uso".
+4. **Cap. 14, OKR.** "É comum tratar OKR ambicioso como bem-sucedido em torno de 0,7" (doutrina) → faixas do Google em OKR ambicioso: 0,7 a 1,0 verde, 0,4 a 0,6 amarelo, 0,0 a 0,3 vermelho (whatmatters.com).
+5. **Cap. 14, BMC.** "com Yves Pigneur" → "a partir do seu doutorado, orientado por Yves Pigneur" (Wikipedia).
+6. **Cap. 14, PM Canvas.** Saíram "antes de detalhar o plano no PMBOK" e "o canvas é integrado ... cada risco ligado a uma premissa" (a fonte de Goiás não diz isso); entrou o que a fonte diz (iniciação e planejamento, folha A1, post-its, ordem das perguntas). A citação duplicada "criado por José Finocchio em 2013" foi limpa. **SMART**: "relevante" → "realista (alguns autores usam 'relevante')": a fonte traz Realistic.
+7. **Cap. 10, MPS.BR nível G.** "Já no nível G há resultados esperados de Engenharia de Requisitos" → no Guia de 2016 o nível G é composto por Gerência de Projetos e Gerência de Requisitos (Engenharia/Desenvolvimento de Requisitos é do nível D). Figura do MPS: legenda "Guia Geral MPS de Software:2024" → "nomes do guia de 2016" (os nomes de 2024 não foram conferidos). **E098**: o enunciado deixou de citar ":2024".
+8. **Cap. 10, inspeção.** "Inspeção no estilo de Fagan" com leitor e escriba → "Inspeção formal", com papéis típicos e a observação de que os nomes variam; as fases (planejamento ... acompanhamento) ficam como método de Fagan.
+9. **Cap. 13.** "também chamada de análise estruturada moderna" (sem fonte) → "também conhecida como análise por eventos". Regras do DFD: o que a Unesp diz (entidade-entidade e depósito-depósito) ficou separado do que é regra clássica sem trecho literal (entidade-depósito); "DFD não mostra decisão" ficou sustentado por "no decision rules and no loops" (Wikipedia).
+10. **E141 e comentário.** Alternativa "Inovação Organizacional e Análise Causal" → "Gestão do Desempenho Organizacional e Análise Causal" (no CMMI-DEV 1.3 a área chama-se OPM; Inovação Organizacional era da 1.2). Gabarito igual (REQM, PP e CM).
+11. **Posição da certa.** E122 (B → D) e E130 (A → C): E121 e E122 tinham a mesma letra seguida; E129 e E130 também. Só as alternativas mudaram de lugar; id, ordem e texto da certa ficam.
+12. **Tamanho da certa, cap. 15.** E144 e E147 reescritas (alternativas erradas mais longas): a certa era a mais longa em 5 de 9; agora em 3 de 9.
+13. **Cap. 15.** "O MPS.BR foi construído compatível com a 15504 e a 12207" (doutrina) → "No Guia Geral de 2016, a definição dos processos do MR-MPS-SW segue os requisitos da ISO/IEC 15504-2" (sustentado no guia).
+
+### Acrescentado por completude (com esquema SVG colorido onde há conteúdo novo)
+- **Cap. 10:** estrutura da ISO/IEC 9126 (4 partes; 6 características; 27 subcaracterísticas) com esquema. O edital PGE-RS (E2.3) pede "9126: conceitos, estrutura, modelos". Fonte: Wikipedia (apoio); nomes em português = tradução usual, não conferida na norma.
+- **Cap. 08:** camadas lógicas × níveis físicos (cliente-servidor em 3 e N níveis), com esquema; o edital da Câmara pede "arquitetura cliente/servidor, multicamadas". Fonte: Microsoft Learn. Remissão para SOAP e WSDL (apostila 10, cap. 16) e XML-RPC (apostila 14, cap. 6).
+- **Cap. 03:** jogo do planejamento e metáfora entre as práticas do XP (as 12 originais, Agile Alliance).
+
+### O que continua NÃO VERIFICADO e por quê
+- Corpo da UML 2.5.1 e se há versão mais nova: omg.org devolve 403 ao curl (não contornei); só a busca na web indicou a 2.5.1 como vigente.
+- Descrições das seis fases do XP segundo Beck (capítulo 21): O'Reilly devolve 403. Os nomes das fases estão conferidos (apostila 17); o conteúdo de cada fase segue como doutrina.
+- Nomes dos 7 níveis no Guia Geral MPS de Software:2024 (PDF não abriu); conferidos só no de 2016. "Alinhado ao CMMI 3.0" segue como paráfrase do comunicado da Softex.
+- Textos das normas pagas: 12207 (fora do sumário), 29148, 25010 completa, 14764:2022 além da prévia, 9126 e a nova 12207:2026.
+- Tradução BSTQB do CTFL; seções 9.2.1 e 9.2.2 da RFC 9110; data binding no MVVM (itens que já eram NÃO CONFERIDO e não reabri).
+- Doutrina sem trecho literal: balanceamento do DFD, entidade-depósito no DFD, tipos de SI (SPT, SIG, SAD, SIE), viabilidade (técnica, econômica, operacional, cronograma, legal), blue-green e canário, nomes em português das subcaracterísticas da 9126.
+- Python dos capítulos 06 e 11 e comandos Git do capítulo 12: não executados nesta rodada (rodados em 15/12).
+- Não reabri nesta rodada: Roteiro SISP 3.0, Guia do Kanban 2025.5, ISO 14764:2022, SemVer, refactoring.guru, Pro Git, nvie.com (conferidos em 15/12).
+
+### Observações para quem mexe em outros arquivos
+- Nenhum id nem ordem de questão mudou, então `banco/*/classificacao.json` continua valendo. Questões novas para o conteúdo acrescentado (9126, camadas × níveis) não foram criadas: exigiriam ids novos (E148 em diante) e classificação no banco.
+- O primeiro `npm test` das apostilas pode falhar por EPERM se dois agentes gerarem os PDFs ao mesmo tempo na pasta `apostilas/saida`.

@@ -65,7 +65,7 @@ OSTEP = Arpaci-Dusseau, https://pages.cs.wisc.edu/~remzi/OSTEP/
 - Híbrido, Windows NT, XNU — MAZ-03 — "Essa abordagem intermediária entre o núcleo monolítico e micronúcleo é denominada núcleo híbrido" / "entre eles o Microsoft Windows, a partir do Windows NT" / "também adotam um núcleo híbrido chamado XNU"
 - Exonúcleo (só pesquisa) — MAZ-03 — "apenas proporciona acesso controlado aos recursos do hardware" (ausência em produtos comerciais: paráfrase da ferramenta)
 - Máquina virtual — MAZ-03 — "Uma máquina virtual é uma camada de software que “transforma” um sistema"
-- NÃO CONFERIDO (afirmações de apoio, sem fonte específica aberta): vantagem de desempenho do monolítico e perda de desempenho do micronúcleo por mensagens/trocas de modo (lógica do texto de Maziero, mas sem trecho literal capturado); exemplo "folha de pagamento" para lote (ilustração).
+- Desempenho do monolítico e do micronúcleo (conferido em 22/12/2026, Maziero, Sistemas Operacionais, cap. 3, texto baixado e lido): a "grande vantagem" do núcleo monolítico "é seu desempenho"; o micronúcleo tem "desempenho bem inferior"; a estrutura em camadas também prejudica o desempenho. NT 4 e XNU (macOS) aparecem como híbridos. Exemplo "folha de pagamento" para lote: ilustração, não atribuído a fonte.
 
 ## Capítulo 02 — processos-e-threads
 
@@ -116,7 +116,7 @@ OSTEP = Arpaci-Dusseau, https://pages.cs.wisc.edu/~remzi/OSTEP/
 - CFS e árvore rubro-negra — https://docs.kernel.org/scheduler/sched-design-CFS.html — "CFS stands for “Completely Fair Scheduler,” and is the “desktop” process scheduler" / "CFS maintains a time-ordered rbtree, where all runnable tasks are sorted by the p->se.vruntime key." / "Nowadays, CFS is making room for EEVDF, for which documentation can be found in"
 - EEVDF a partir do 6.6 — https://docs.kernel.org/scheduler/sched-eevdf.html — "began transitioning to EEVDF in version 6.6 (as a new option in 2024)," / "moving away from the earlier Completely Fair Scheduler (CFS)"
 - Contas: `scripts-A/escalonador.py` (simulador FCFS, SJF, SRTF, RR, prioridade preemptiva e não preemptiva, com as convenções escritas no topo do arquivo) roda o exemplo do capítulo; `scripts-A/gantt_svg.py` gera o Gantt do capítulo a partir do simulador; `scripts-A/questoes_cap03.py` confere O022 a O026 e os distratores (saída em `questoes_cap03.saida.txt`).
-- NÃO CONFERIDO: a frase "em alguns sistemas número menor é prioridade maior; em outros, o contrário" (genérica, sem trecho capturado); exemplos ilustrativos de CPU-bound (compactar arquivo) e I/O-bound (editor de texto).
+- Prioridade e perfis (conferido em 22/12/2026): man7 nice(1) — "-20 (most favorable) to 19 (least favorable)" (no Linux, menor número = mais favorecido); Maziero cap. 6 usa o sentido oposto (valor maior = prioridade maior), e o capítulo diz as duas convenções. Exemplos de Maziero cap. 6: I/O-bound = "editores, compiladores e servidores de rede"; CPU-bound = "conversão de arquivos de vídeo" (o exemplo "compactar arquivo" saiu do capítulo).
 
 ## Divergências entre fontes (ensinadas no texto, sem questão que dependa de um só autor)
 
@@ -297,9 +297,9 @@ scripts-B/gera_svg_quadros.py a partir do simulador; demais contas em scripts-B/
 
 ## NÃO CONFERIDO
 
-- NÃO CONFERIDO: tradução "paginação excessiva" para thrashing (as fontes mantêm o termo em inglês); usada só como glosa.
+- RESOLVIDO em 22/12/2026: a glosa "paginação excessiva" para thrashing foi REMOVIDA do capítulo 6 (as fontes mantêm o termo em inglês).
 - Swapping de processo inteiro (conferido pelo revisor R1, 15/12/2026) — MAZ-17 — "Swapping: consiste em mover um processo ocioso da memória RAM para um disco (swap-out)"
-- NÃO CONFERIDO: que as partições fixas são definidas "na inicialização" (Maziero só diz que podem ser fixas ou variáveis).
+- RESOLVIDO em 22/12/2026: "na inicialização" foi REMOVIDO do capítulo 5; o texto diz só "tamanho fixo" (Maziero: partições fixas ou variáveis).
 
 
 ---
@@ -549,16 +549,16 @@ Precisam de root ou alterariam o sistema, então NÃO foram rodados (conferidos 
 - Registro — https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users — "A central hierarchical database" ; HKCU "Contains the root of the configuration information for the user who is currently logged on."; HKU "Contains all the actively loaded user profiles on the computer."; HKLM "Contains configuration information particular to the computer (for any user)."; HKCR "makes sure that the correct program opens when you open a file"; HKCC "Contains information about the hardware profile that is used by the local computer at system startup."
 - HKCU dentro de HKU — mesma URL — "HKEY_CURRENT_USER is a subkey of HKEY_USERS."
 - HKCR mescla — mesma URL — "The HKEY_CLASSES_ROOT key provides a view of the registry that merges the information from these two sources."
-- Sigla HKCC — NÃO CONFERIDO na Microsoft (a página dá HKCU, HKU, HKLM, HKCR, mas não HKCC); o capítulo usa HKCC como abreviação usual, sem atribuir à Microsoft.
+- Sigla HKCC (conferido em 22/12/2026): teste local no Windows 11, `reg query /?` lista "HKLM | HKCU | HKCR | HKU | HKCC" como abreviações aceitas pelo próprio reg.exe; a página de chaves predefinidas da Microsoft nomeia HKEY_CURRENT_CONFIG.
 - Tipos de inicialização de serviço — https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-service — "Automatic - The service is started or was started by the operating system, at system start-up." / "AutomaticDelayedStart - Starts shortly after the system boots." / "Disabled - The service is disabled and cannot be started by a user or application." / "Manual - The service is started only manually, by a user, using the Service Control Manager, or by an application."
-- services.msc — NÃO CONFERIDO com trecho literal (nome do console citado por ser o usual; a página da Microsoft sobre ferramentas cita a aba Serviços do msconfig)
+- services.msc (conferido em 22/12/2026): console existe e abre no Windows 11 (teste local); a página da Microsoft sobre integration services do Hyper-V também o cita.
 - Logs do Visualizador de Eventos — https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10) — Application: "classified as error, warning, or information"; Security: "contains security-related events, which are called "audit events,""; System: "records system events that are sent by Windows and Windows system services"; Setup: "records events related to installing programs and services"
 - eventvwr.msc — https://support.microsoft.com/en-us/help/13764 — "The Event Viewer is a Microsoft Management Console (MMC) snap-in that you can use to view and manage event logs."
 - compmgmt.msc — mesma URL — "It includes tools for managing disks, services, devices, shared folders, and users"
 - msconfig — mesma URL — "System Configuration is a system utility that allows you to troubleshoot issues with Windows startup."
 - regedit — mesma URL — "The Registry Editor is a powerful tool used to view and modify the system registry."
 - Gerenciamento de Disco — https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management — "Disk Management is a system utility in Windows for advanced storage operations." / "Shrink a basic volume or partition" / "Change a drive letter or assign a new drive letter"
-- diskmgmt.msc — NÃO CONFERIDO com trecho literal (nome usual do console)
+- diskmgmt.msc (conferido em 22/12/2026): console existe no Windows 11 (teste local); eventvwr.msc e compmgmt.msc também.
 - ipconfig — https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig — "Displays all current TCP/IP network configuration values" ; /all "Displays the full TCP/IP configuration for all adapters." ; /flushdns "Flushes and resets the contents of the DNS client resolver cache."
 - ping — https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping — "by sending Internet Control Message Protocol (ICMP) echo Request messages" ; /t "until interrupted" ; /n "The default is 4."
 - tasklist — https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist — "Displays a list of currently running processes on the local computer or on a remote computer."
@@ -585,7 +585,7 @@ Precisam de root ou alterariam o sistema, então NÃO foram rodados (conferidos 
 - Quem vence — mesma URL — "when policy is applied, it overwrites policy that was applied earlier."
 - Windows Update — https://learn.microsoft.com/windows/deployment/update/get-started-updates-channels-tools — feature updates "Released annually" ; quality updates "Provide security and reliability fixes" e "Released on the second Tuesday of each month ("Patch Tuesday")"
 - WSUS — mesma URL — "Windows Server Update Services (WSUS) provides extensive control over updates and is natively available in the Windows Server operating system."
-- Edições Home/Pro/Enterprise: só o que as páginas acima confirmam (gpedit ausente no Home; BitLocker no Pro/Enterprise/Education). Comparação geral de edições: NÃO CONFERIDO além disso.
+- Edições Home/Pro/Enterprise: só o que as páginas acima confirmam (gpedit ausente no Home, confirmado de novo em 22/12/2026 no Windows 11 Home; BitLocker no Pro/Enterprise/Education). Comparação geral de edições: NÃO CONFERIDO além disso.
 
 ## 12 — Virtualização e contêineres (Docker e Kubernetes não rodam aqui; tudo conferido na documentação)
 
@@ -656,21 +656,29 @@ Consultas em 16/12/2026. "Doutrina" marca o que está no texto como conhecimento
 ### Capítulo 13: sistemas operacionais de rede e Windows Server
 - SO de rede × SO distribuído — UFPE, https://www.cin.ufpe.br/~fjclf/if677/aulas/09_SistemasDistribuidos.pdf — "Coleção de computadores, cada um executando seu próprio sistema operacional" / "Trabalham juntos para tornar os serviços e recursos de uns disponíveis aos outros" / "Tentam manter visão única e global dos recursos gerenciados".
 - Server Core — https://learn.microsoft.com/en-us/windows-server/administration/server-core/what-is-server-core — "minimal installation option" disponível nas edições "Standard or Datacenter" / "smaller disk footprint, and therefore a smaller attack surface" / "no desktop in Server Core, by design" / gerenciado "remotely through the command line, PowerShell, a GUI tool like RSAT or Windows Admin Center" / o Server Manager não roda no Server Core.
-- Doutrina: grupo de trabalho × domínio; tabela de funções (AD DS, DNS, DHCP, arquivos, IIS, Hyper-V, impressão, WSUS); função × recurso; Install-WindowsFeature; Standard com 2 VMs por licença e Datacenter sem limite; sconfig; RDP na porta 3389 com 2 sessões de administração; PowerShell remoto; NetWare como exemplo histórico.
+- Windows Server (conferido em 22/12/2026): licenciamento — microsoft.com/licensing/guidance/Windows-Server-2025: Standard 2 OSEs, Datacenter ilimitados (por licenciamento dos núcleos físicos); sconfig e Server Core (learn.microsoft.com/windows-server/administration/server-core); RDP na porta 3389 por padrão (learn.microsoft.com, "change the listening port for Remote Desktop"); `mstsc /admin` e no máximo 2 sessões administrativas: só blog da Microsoft de 2008, NÃO CONFERIDO no texto do Windows Server 2025 (o capítulo avisa). Grupo de trabalho × domínio, tabela de funções, função × recurso, Install-WindowsFeature e NetWare histórico: conhecimento comum da área (doutrina), sem trecho literal. vMotion/ESXi: páginas da Broadcom/VMware renderizadas por JavaScript, NÃO VERIFICADO; por isso vMotion ficou fora do capítulo 12.
 
 ### Capítulo 14: discos no Windows e diagnóstico
 - Discos básicos e dinâmicos — https://learn.microsoft.com/en-us/windows/win32/fileio/basic-and-dynamic-disks — definição de disco básico (partições primárias, estendidas e unidades lógicas) e de disco dinâmico (volumes simples, distribuídos, espelhados, faixas e RAID-5); MBR com até quatro partições primárias (ou três e uma estendida); GPT com até 128 partições; discos dinâmicos marcados como obsoletos, com indicação de Storage Spaces.
 - sfc — https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc — "Scans and verifies the integrity of all protected system files and replaces incorrect versions with correct versions" e a opção /scannow.
-- Doutrina: limite de cerca de 2 TB do MBR e GPT com UEFI; regras de conversão básico/dinâmico; comandos do diskpart; opções do chkdsk (/f, /r); desfragmentação e TRIM em SSD; NTFS, ReFS e BitLocker; logs do eventvwr; taskmgr, resmon e perfmon; DISM; ipconfig, ping, tracert, nslookup, netstat -ano e Test-NetConnection; modo de segurança e msconfig; comandos de diagnóstico do Linux; roteiro de diagnóstico.
+- Discos e diagnóstico (conferido em 22/12/2026): MBR ~2,2 TB (32 bits, setores de 512 bytes; Microsoft KB 2581408); GPT acima de 2 TB, até 128 partições primárias, cópia replicada e CRC; em PC com UEFI o disco do Windows precisa ser GPT; Windows 11 exige firmware UEFI (learn.microsoft.com, requisitos); chkdsk sem parâmetros só mostra estado, /r inclui /f; netstat -o mostra o PID; defrag em SSD envia retrim (TRIM); exFAT sem ACL e sem journaling, FAT32 até 4 GiB (comparação de sistemas de arquivos da Microsoft). Regras de conversão básico/dinâmico, diskpart, taskmgr/resmon/perfmon, DISM, modo de segurança, ferramentas de rede e roteiro de diagnóstico: doutrina, sem trecho literal.
 
 ### Capítulo 15: shell scripts
 - Bash 5.2.21, saída local de `help test`: -d, -e, -f, -r, -w, -x, -z, -n e os comparadores -eq, -ne, -lt, -le, -gt, -ge.
 - Bash 5.2.21, saída local de `help for`, `help case`, `help if` e `help while`: linhas de sintaxe usadas nas tabelas e no diagrama.
 - Testes no terminal (16/12/2026): $0, $#, $@, $? e $$; o script backup.sh do capítulo (ramo de uso com saída 1 sem argumento) e a saída dos exemplos de for, while e case.
-- Doutrina: shebang; chmod +x; aspas; funções; cron (já conferido no capítulo 10 desta apostila); arquivos .bat e .ps1.
+- Scripts (conferido em 22/12/2026): manual do Bash em gnu.org (texto completo baixado): $#, $?, $$, $0, testes -d/-e/-f/-z, -eq…, &&/||, case/esac, aspas simples, linha "#!"; "largely compatible with sh". PowerShell (learn.microsoft.com, about_Comparison_Operators, about_Automatic_Variables, about_Functions, about_Execution_Policies): operadores sem distinção de maiúsculas (-ceq distingue), $? e $LASTEXITCODE, param(), .ps1, política Restricted por padrão. Exemplo .ps1 rodado no Windows PowerShell 5.1 em 22/12/2026. cron: já conferido no capítulo 10.
 - A página do manual do bash no gnu.org não abriu nesta sessão; por isso a conferência foi feita com o `help` do próprio bash.
 
 ### Capítulo 16: Android
 - Arquitetura — https://developer.android.com/guide/platform — "The foundation of the Android platform is the Linux kernel." / a HAL "provides standard interfaces that expose device hardware capabilities to the higher-level Java API framework." / "each app runs in its own process and with its own instance of the Android Runtime (ART)" / DEX "a bytecode format designed specifically for Android" / bibliotecas nativas em C e C++ / Java API framework / apps do sistema.
 - Componentes e segurança — https://developer.android.com/guide/components/fundamentals — activity "the entry point for interacting with the user. It represents a single screen with a user interface." / service "a general-purpose entry point for keeping an app running in the background" / broadcast receiver e "system-wide broadcast announcements" / content provider "manages a shared set of app data" / "An asynchronous message called an intent activates three of the four component types: activities, services, and broadcast receivers." / papel do manifesto / "multi-user Linux system in which each app is a different user" / ID de usuário Linux único por app / "Each process has its own virtual machine (VM)" / "principle of least privilege".
-- Doutrina: Kotlin e Java; APK e AAB; ciclo de vida da Activity (onCreate a onDestroy); permissões normais e perigosas pedidas em tempo de execução desde o Android 6.0; Dalvik substituída pela ART no Android 5.0; adb.
+- Android (conferido em 22/12/2026): developer.android.com — ART no Android 5.0 (API 21) em diante; permissões em tempo de execução desde o Android 6.0 (API 23); "Kotlin-first"; AAB "is a publishing format" e o APK precisa ser assinado; callbacks do ciclo de vida da Activity; recriação em mudança de configuração; source.android.com — Android Security Bulletins mensais ("Monthly device updates") e Play Protect verificando apps "from other sources"; criptografia de arquivos. adb: doutrina.
+
+
+## Versões e novidades conferidas em 22/12/2026
+
+- Kernel Linux: mainline 7.4 (20/12/2026), estável 7.3.10, longterm 6.18/6.12/6.6 (kernel.org/releases.json). Escalonador: docs.kernel.org/scheduler/sched-eevdf.html — "began transitioning to EEVDF in version 6.6"; a página do CFS diz "CFS is making room for EEVDF".
+- Docker Engine: 29.10.2 (10/12/2026). Windows Server 2025 (licenciamento acima). VirtualBox 7.1 (manual: "hosted hypervisor" = tipo 2; modos NAT, NAT Network, Bridged, Internal, Host-only; Guest Additions; imagens VDI/VMDK/VHD/HDD). Red Hat (O que é um hipervisor): VMware ESXi/vSphere = tipo 1; Workstation e VirtualBox = tipo 2. XCP-ng = tipo 1 (apostila 15, cap. 2).
+- Novas seções do passo 2: capítulo 12 "VMware, VirtualBox e XCP-ng" (edital Câmara POA); capítulo 15 "Scripts no PowerShell". Estas duas seções ainda não têm questão própria no banco (não mudei ids nem a ordem; ver REVISAO.md).
+- NÃO VERIFICADO: UDP 3389 do RDP; ano "1972" do monitor (mantido como atribuição de Maziero); texto literal de vMotion/ESXi.

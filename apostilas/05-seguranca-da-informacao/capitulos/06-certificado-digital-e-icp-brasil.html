@@ -101,8 +101,8 @@
 <table>
 <thead><tr><th>Tipo</th><th>Onde fica a chave</th><th>Validade</th></tr></thead>
 <tbody>
-<tr><td>A1</td><td>arquivo no computador ou no celular (software); pode ser copiado para outra máquina</td><td>1 ano</td></tr>
-<tr><td>A3</td><td>cartão inteligente, token criptográfico ou nuvem (HSM remoto)</td><td>de 1 a 5 anos</td></tr>
+<tr><td>A1</td><td>arquivo no computador ou no celular (software); pode ser copiado para outra máquina</td><td>1 ano (regra anterior à Res. 211)</td></tr>
+<tr><td>A3</td><td>cartão inteligente, token criptográfico ou nuvem (HSM remoto)</td><td>até 5 anos</td></tr>
 </tbody>
 </table>
 <p><strong>e-CPF</strong> e <strong>e-CNPJ</strong> são nomes comerciais de certificados de pessoa física e de pessoa jurídica, usados, por exemplo, com a Receita Federal.</p>
@@ -111,6 +111,7 @@
 <ul>
 <li>A3 é mais seguro que A1: a chave privada fica num hardware e não é copiada como arquivo.</li>
 <li>Mudança recente: a Resolução CG ICP-Brasil nº 211/2024 extinguiu os tipos A1 e A2 de assinatura e os de sigilo S1 a S4, com período de transição.</li>
+<li>Transição (texto da Res. 211; V5 e V10 são os nomes de duas cadeias de certificação da AC Raiz): na cadeia V5, os tipos antigos podem ser emitidos e usados até 02/03/2029; na cadeia V10, A1 e A3 só podem ser emitidos até 31/03/2027, para uso restrito em aplicações específicas (prazo prorrogado pela Res. 221, de 11/12/2026).</li>
 <li>A mesma resolução criou o selo eletrônico (SE-S e SE-H, só para pessoa jurídica) e o de aplicações específicas (AE-S e AE-H, para equipamentos, servidores, aplicações e dispositivos IoT); pela norma nova, A3 e A4 são de assinatura e só para pessoa física.</li>
 <li>Provas de editais antigos ainda cobram A1 × A3 e os de sigilo S1 a S4 (usados para cifrar documentos, não para assinar); confira a data da banca.</li>
 <li>T3 e T4 são certificados de equipamentos das Autoridades de Carimbo do Tempo.</li>
@@ -176,7 +177,7 @@
 <li>AC emite e revoga; AR identifica e cadastra; AC Raiz credencia e não emite para usuário final.</li>
 <li>Cadeia de confiança sobe até a raiz, cujo certificado é autoassinado.</li>
 <li>ICP-Brasil: MP 2.200-2/2001; ITI é a AC Raiz; documento assinado presume-se verdadeiro.</li>
-<li>A1: arquivo, 1 ano. A3: cartão, token ou nuvem, 1 a 5 anos. Res. 211/2024 extinguiu A1, A2 e S1 a S4.</li>
+<li>A1: arquivo, 1 ano. A3: cartão, token ou nuvem, até 5 anos. Res. 211/2024 extinguiu A1, A2 e S1 a S4 (transição até 02/03/2029 na cadeia V5).</li>
 <li>Revogação: LCR (lista periódica assinada) ou OCSP (consulta online: good, revoked, unknown).</li>
 <li>Cadeado = canal cifrado e servidor autenticado; não prova que o site é honesto.</li>
 <li>Lei 14.063: simples, avançada (gov.br) e qualificada (ICP-Brasil, obrigatória em imóveis).</li>

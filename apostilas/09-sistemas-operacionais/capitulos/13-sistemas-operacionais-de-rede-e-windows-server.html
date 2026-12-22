@@ -44,7 +44,7 @@
 <tbody>
 <tr><td>AD DS (Serviços de Domínio do Active Directory)</td><td>Controlador de domínio: contas, grupos, GPO</td><td>Cap. 11</td></tr>
 <tr><td>DNS e DHCP</td><td>Resolução de nomes e endereçamento automático</td><td>Apostila 07, caps. 10 e 15</td></tr>
-<tr><td>Serviços de Arquivo e Armazenamento</td><td>Compartilhamentos, cotas, DFS, desduplicação</td><td>Cap. 14</td></tr>
+<tr><td>Serviços de Arquivo e Armazenamento</td><td>Compartilhamentos, cotas, DFS, desduplicação</td><td>Cap. 11 (permissões de compartilhamento) e cap. 14 (discos)</td></tr>
 <tr><td>Serviços de Impressão e Documentos</td><td>Servidor de impressão</td><td>Apostila 07, cap. 15</td></tr>
 <tr><td>Servidor Web (IIS)</td><td>Hospedar sites e aplicações</td><td>Apostila 07, cap. 15</td></tr>
 <tr><td>Hyper-V</td><td>Hipervisor para máquinas virtuais</td><td>Cap. 12</td></tr>
@@ -59,12 +59,12 @@
 
 <h3>Edições e opções de instalação</h3>
 <svg viewBox="0 0 620 192" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Edições e instalação do Windows Server. Standard: servidores físicos ou pouco virtualizados, com direito a duas máquinas virtuais por licença. Datacenter: data centers muito virtualizados, máquinas virtuais ilimitadas e recursos extras. Server Core: instalação mínima, sem área de trabalho, menor superfície de ataque. Experiência Desktop: com interface gráfica completa.</title>
+<title>Edições e instalação do Windows Server. Standard: servidores físicos ou pouco virtualizados, com direito a duas máquinas virtuais por licenciamento dos núcleos físicos. Datacenter: data centers muito virtualizados, máquinas virtuais ilimitadas e recursos extras. Server Core: instalação mínima, sem área de trabalho, menor superfície de ataque. Experiência Desktop: com interface gráfica completa.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Qual Windows Server instalar?</text>
 <rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
 <rect x="0" y="32" width="120" height="33" rx="8" fill="#0b4f8f"/>
 <text x="60" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Standard</text>
-<text x="132" y="52" font-size="12" fill="#17202a" text-anchor="start">até 2 VMs por licença; uso geral</text>
+<text x="132" y="52" font-size="12" fill="#17202a" text-anchor="start">até 2 VMs por licenciamento; uso geral</text>
 <rect x="0" y="73" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
 <rect x="0" y="73" width="120" height="33" rx="8" fill="#6a3d9a"/>
 <text x="60" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Datacenter</text>
@@ -87,7 +87,7 @@
 
 <h3>Acesso remoto ao servidor</h3>
 <ul>
-<li><strong>Área de Trabalho Remota</strong> (RDP, porta TCP 3389): para administração, o Windows Server permite duas conexões simultâneas sem licença extra; para usuários, é preciso o RDS com licenças de acesso (CAL).</li>
+<li><strong>Área de Trabalho Remota</strong> (RDP, porta padrão 3389): para administração (<code>mstsc /admin</code>), a Microsoft descreve até duas sessões administrativas ativas, contando o console, sem consumir licença de acesso (texto da Microsoft de 2008; não conferi o texto do Windows Server 2025); para usuários, é preciso o RDS com licenças de acesso (CAL).</li>
 <li><strong>PowerShell remoto</strong> (WinRM): Enter-PSSession servidor para uma sessão interativa; Invoke-Command para rodar em várias máquinas.</li>
 <li>No Linux, o equivalente é o <strong>SSH</strong> (porta 22).</li>
 </ul>
@@ -97,8 +97,8 @@
 <li>SO de rede: cada máquina com seu SO; SO distribuído: visão única e transparente.</li>
 <li>Função é o papel do servidor; recurso é um complemento.</li>
 <li>Server Core: sem área de trabalho, menor superfície de ataque, gerenciado por sconfig, PowerShell, RSAT ou Windows Admin Center.</li>
-<li>Standard: 2 VMs por licença; Datacenter: VMs ilimitadas.</li>
-<li>RDP usa TCP 3389; administração permite 2 conexões sem RDS.</li>
+<li>Licenciamento do Windows Server 2025: Standard dá direito a 2 ambientes virtuais (VMs) por licenciamento dos núcleos físicos; Datacenter, a ilimitados.</li>
+<li>RDP usa a porta 3389; administração com <code>/admin</code> permite 2 sessões sem CAL de RDS.</li>
 </ul>
 </div>
 

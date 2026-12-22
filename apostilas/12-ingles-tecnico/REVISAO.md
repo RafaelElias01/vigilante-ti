@@ -29,3 +29,23 @@ Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de
 
 Correções:
 - I057, comentário: o 403 Forbidden quer dizer que o servidor entendeu o pedido e se recusa a atendê-lo, e autenticar de novo não muda a resposta (MDN; RFC 9110, 15.5.4).
+
+
+## Revisão 2026-12-22 (passo 2, Sonnet)
+
+Conferido: os 8 capítulos e as 72 questões, linha por linha; textos de leitura e perguntas (cada uma tem uma só resposta defensável pelo texto); RFC 2119, RFC 8174, RFC 9110, man-pages(7) e man(7), Keep a Changelog, Longman (vocabulário), guia de estilo da Microsoft (back up/backup etc.), prova BRDE 2025 (Fundatec) baixada e lida. Trechos literais em FONTES.md. conferirCapitulo sem erro nos 8 capítulos, todos com 2 esquemas SVG com título. Gabaritos: sem divergência; 72 questões, nenhum id nem posição mudou. A certa é a alternativa estritamente mais longa em no máximo 3 de 9 por capítulo (cap. 5: 3; cap. 8: 3; os demais 1 ou 0); empates de tamanho à parte (cap. 5 tem 2 empates).
+
+Corrigido (antes → depois):
+- Cap. 1, "Como a banca cobra": "texto de algumas centenas de palavras e de 5 a 7 questões" → BRDE 2025: texto de cerca de 450 palavras, 7 questões (13 a 19), e o texto era reportagem geral, sem TI (conferido no PDF da prova).
+- Cap. 1, tabela de falsos cognatos: argument ("apenas argumento de debate", ao contrário do Longman, cujo sentido principal é desentendimento) → discussão, briga; assume ("apenas assumir o cargo") → supor, e não "assumir um erro" (admit); realize "≠ realizar" → "≠ realizar uma tarefa" (Longman também traz "realizar um desejo"); support: acrescentado tolerar; eventually: "mais cedo ou mais tarde" → "no final das contas, depois de algum tempo" (também no comentário da I002).
+- Cap. 1, título do esquema dos falsos cognatos citava "data", que não estava desenhado → removido do título. Acrescentado "against all odds" (Longman) em "Palavras que mudam a resposta".
+- Cap. 2: "deprecate" listado como de- (retirar) → "deactivate" (deprecate não vem de prefixo de-); "depois de preposição, sempre -ing" → "o verbo vai para -ing" (sem o absoluto).
+- Cap. 3: "tempo favorito" (voz passiva não é tempo) → "construção favorita".
+- Cap. 4: "o modal não leva to" ganhou a exceção ought to; acrescentada a RFC 8174 (só maiúsculas valem); esquema da RFC 2119 passou a mostrar SHOULD NOT = NOT RECOMMENDED.
+- Cap. 5: "once" = "assim que, uma vez que" → "assim que, depois que" (Longman); superlativo "one of the most + plural" acrescentado (aparece na prova BRDE 2025).
+- Cap. 6: título "Junto, separado ou com hífen" (hífen não era tratado) → "Junto ou separado".
+- FONTES.md: seção "Pendente" resolvida com fonte e trecho (HTTP, terceira condicional, vocabulário); linha do BRDE corrigida (era "cerca de 600 palavras").
+
+Removido: nada (as afirmações sem fonte aberta passaram a constar como "não conferido" em FONTES.md).
+
+Continua não verificado: Cambridge, Merriam-Webster, Collins e Wikipedia recusaram a conexão (403/429) e o British Council não respondeu em 22/12/2026; a terceira condicional foi conferida em site didático (fonte secundária), não em Swan, Cambridge ou Oxford. Voz passiva, comparativos, verbos irregulares, prefixos, sufixos, lista de phrasal verbs, níveis de log e textos de botões ficam como conhecimento de gramática escolar. Comentários das questões explicam a certa e as armadilhas principais, não cada alternativa errada uma a uma. Esquemas conferidos em captura do Edge dos capítulos 1, 4 e 8 (o capítulo 4 depois da edição); os demais não foram renderizados de novo.

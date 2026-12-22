@@ -44,7 +44,7 @@
 <ul>
 <li><strong>Não preemptivo</strong> (cooperativo): quem está na CPU fica até terminar ou se bloquear. Windows 3.x e Mac OS 8 e 9 eram cooperativos.</li>
 <li><strong>Preemptivo</strong>: o SO pode tirar a CPU do processo, por fim de quantum ou porque chegou alguém mais prioritário. Depende da interrupção do temporizador.</li>
-<li><strong>CPU-bound</strong> (orientado a processamento): usa a CPU por longos períodos. Exemplo: compactar um arquivo grande.</li>
+<li><strong>CPU-bound</strong> (orientado a processamento): usa a CPU por longos períodos. Exemplo (do Maziero): converter arquivos de vídeo.</li>
 <li><strong>I/O-bound</strong> (orientado a E/S): usa a CPU um pouco e logo espera disco, rede ou teclado. Exemplo: editor de texto.</li>
 <li><strong>Efeito comboio</strong>: processos curtos presos atrás de um longo, como carros atrás de um caminhão.</li>
 </ul>
@@ -129,7 +129,7 @@
 <p>Repare: SRTF ganhou nas médias; RR perdeu nelas, mas foi o que deu a menor resposta média (1,75 contra 6,25 do FCFS). Todas as contas desta apostila foram conferidas num simulador.</p>
 
 <h3>Prioridade, inanição e envelhecimento</h3>
-<p>Cada processo recebe um número de prioridade. Atenção: em alguns sistemas número menor é prioridade maior; em outros, o contrário. O enunciado sempre precisa dizer qual.</p>
+<p>Cada processo recebe um número de prioridade. Atenção: em alguns sistemas número menor é prioridade maior; em outros, o contrário. Exemplos: no <code>nice</code> do Linux, −20 é o mais favorecido e 19 o menos; no livro de Maziero, valor maior é prioridade maior. O enunciado sempre precisa dizer qual.</p>
 <div class="exemplo">
 <p>Número menor = prioridade maior. P1 (chega 0, dura 5, prioridade 3), P2 (1, 2, prioridade 1), P3 (2, 4, prioridade 4), P4 (3, 1, prioridade 2).</p>
 <p><strong>Não preemptivo:</strong> P1 0–5, P2 5–7, P4 7–8, P3 8–12. Esperas 0, 4, 6 e 4: média <strong>3,5</strong>.</p>
