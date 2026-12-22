@@ -112,3 +112,5 @@ Para reproduzir, fora do repositório:
 ## Correções da auditoria (22/12/2026)
 
 - W064: MDN, statements/switch: "If `break` is omitted, execution will proceed to the next `case` clause, even to the `default` clause, regardless of whether the value of that clause's expression matches."
+
+Segunda conferência em 22/12/2026 (Ruby 4.0.10, o mesmo pacote, SHA-256 conferido; só Ruby puro): os exemplos dos capítulos 01 e 02 (menos o Gemfile), o código de W001 a W006 e W010 a W015 e as afirmações de W007 a W009 e W016 a W018 deram o resultado escrito. Rails, Vue, React, XML-RPC e JavaScript não foram rodados de novo. Nada mudou no conteúdo.
