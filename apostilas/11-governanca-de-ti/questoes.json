@@ -1286,5 +1286,89 @@
     ],
     "correta": 1,
     "comentario": "Com IDC típico, ENT = ONT ÷ IDC = 200 ÷ 0,8 = 250. O IDC abaixo de 1 indica que se gasta mais do que se agrega, então o custo final sobe. A VNT = 200 − 250 = −50."
+  },
+  {
+    "id": "G118",
+    "capitulo": "02-itil-v3",
+    "enunciado": "Um órgão que adota a ITIL 4 precisa adquirir servidores e desenvolver um módulo para que os componentes de um novo serviço estejam disponíveis quando necessário. Na cadeia de valor de serviço, essa é a atividade:",
+    "alternativas": [
+      "desenho e transição.",
+      "obter ou construir.",
+      "entrega e suporte.",
+      "engajar.",
+      "planejar."
+    ],
+    "correta": 1,
+    "comentario": "Certa: obter ou construir assegura que os componentes, como hardware, software e serviços, estejam disponíveis quando e onde forem necessários. As outras: desenho e transição cuida de os produtos e serviços atenderem às expectativas; entrega e suporte opera e apoia o que já está disponível; engajar trata do relacionamento com as partes interessadas; planejar define direção, planos, políticas e padrões."
+  },
+  {
+    "id": "G119",
+    "capitulo": "02-itil-v3",
+    "enunciado": "Sobre a ITIL 4, analise:\nI. O sistema de valor de serviço reúne princípios orientadores, governança, cadeia de valor, práticas e melhoria contínua.\nII. As atividades da cadeia de valor devem ser executadas sempre na mesma ordem.\nIII. As práticas se dividem em gerais de gestão, de gerenciamento de serviços e de gerenciamento técnico.\nQuais estão corretas?",
+    "alternativas": [
+      "Apenas I.",
+      "Apenas III.",
+      "Apenas II e III.",
+      "Apenas I e III.",
+      "I, II e III."
+    ],
+    "correta": 3,
+    "comentario": "Certa: I lista os componentes do sistema de valor e III, os três grupos das 34 práticas. II está errada: as atividades se combinam em fluxos de valor diferentes, conforme a situação, sem sequência fixa. Assim, não servem os conjuntos com II, e os de um único item omitem outra afirmativa correta."
+  },
+  {
+    "id": "G120",
+    "capitulo": "02-itil-v3",
+    "enunciado": "Antes de substituir o processo de atendimento, uma equipe levanta o que já funciona e pode ser reaproveitado, em vez de recomeçar do zero. Ela aplica o princípio orientador da ITIL 4:",
+    "alternativas": [
+      "comece de onde você está.",
+      "foco no valor.",
+      "mantenha simples e prático.",
+      "otimize e automatize.",
+      "progrida iterativamente, com feedback."
+    ],
+    "correta": 0,
+    "comentario": "Certa: o princípio manda avaliar o estado atual e aproveitar o que serve antes de construir de novo. As outras: foco no valor liga cada ação ao valor para as partes interessadas; mantenha simples pede eliminar o que não agrega; otimize e automatize trata de melhorar o trabalho e então automatizá-lo; progredir iterativamente é avançar em partes menores, ajustando pelo retorno."
+  },
+  {
+    "id": "G121",
+    "capitulo": "02-itil-v3",
+    "enunciado": "Na ITIL 4, ao desenhar um serviço, uma prefeitura avalia os contratos com o provedor de nuvem e o grau de integração com ele. Essa análise pertence à dimensão:",
+    "alternativas": [
+      "organizações e pessoas.",
+      "informação e tecnologia.",
+      "parceiros e fornecedores.",
+      "fluxos de valor e processos.",
+      "governança e conformidade."
+    ],
+    "correta": 2,
+    "comentario": "Certa: a dimensão de parceiros e fornecedores cuida das relações e contratos com terceiros envolvidos no serviço. As outras: organizações e pessoas trata de estrutura, cultura e competências; informação e tecnologia, dos dados e ferramentas; fluxos de valor e processos, de como o trabalho se encadeia; governança é componente do sistema de valor, não uma das quatro dimensões."
+  },
+  {
+    "id": "G122",
+    "capitulo": "02-itil-v3",
+    "enunciado": "Um candidato comparou a ITIL v3 com a ITIL 4. Assinale a comparação correta.",
+    "alternativas": [
+      "A v3 tem 34 práticas; a 4 trocou as práticas por 26 processos e quatro funções fixas.",
+      "A v3 usa a cadeia de valor de seis atividades; a 4 adotou o ciclo de vida de cinco estágios.",
+      "As duas têm a mesma estrutura, e a 4 apenas traduziu os nomes dos processos da v3.",
+      "A 4 eliminou o conceito de valor e passou a tratar somente de operação de infraestrutura.",
+      "A v3 organiza por ciclo de vida de cinco estágios; a 4, pelo sistema de valor de serviço."
+    ],
+    "correta": 4,
+    "comentario": "Certa: a mudança central é do ciclo de vida para o sistema de valor de serviço, com a cadeia de valor no meio. As outras: as 34 práticas são da ITIL 4, enquanto a v3 fala em processos e funções; a cadeia de seis atividades é da 4 e os cinco estágios são da v3; a estrutura mudou, não só os nomes; o valor é o foco declarado da ITIL 4."
+  },
+  {
+    "id": "G123",
+    "capitulo": "02-itil-v3",
+    "enunciado": "Na ITIL 4, gestão de incidentes é:",
+    "alternativas": [
+      "uma prática de gerenciamento de serviços.",
+      "uma atividade da cadeia de valor de serviço.",
+      "um dos sete princípios orientadores.",
+      "uma das quatro dimensões do serviço.",
+      "um estágio do ciclo de vida do serviço."
+    ],
+    "correta": 0,
+    "comentario": "Certa: o que a v3 chamava de processo passou a ser tratado como prática, e a de incidentes está no grupo de gerenciamento de serviços. As outras: a cadeia tem seis atividades (planejar, melhorar, engajar, desenho e transição, obter ou construir, entrega e suporte), sem incidentes; os princípios são orientações como foco no valor; as dimensões são perspectivas como pessoas e tecnologia; estágios do ciclo de vida são a organização da v3."
   }
 ]

@@ -35,3 +35,10 @@ Escrita do zero em 17/12/2026 por Claude Sonnet, a partir das páginas abaixo, l
 - /management/hosts-pools/ (30/10/2026): modo de manutenção "stops accepting new VMs and evacuates the running ones (live migrating them to the other members)"; "A standalone host is simply a pool of one".
 - /management/ha/ (16/11/2026): "You can have high availability with as few as 2 hosts, but we strongly recommend doing it with 3 at the minimum"; heartbeat em "iSCSI, NFS, XOSTOR or Fibre Channel LUN".
 - Xen Orchestra, https://docs.xen-orchestra.com/backups-and-dr/backup-features-and-settings: "All backup types rely on snapshots"; opção "back up all VMs, only running VMs, or only halted VMs"; "Offline snapshot or offline backup: the VM is cleanly shut down before the export".
+
+## Capítulos de aprofundamento (22/12/2026, Claude Sonnet 5.6)
+
+Páginas baixadas nesta data com curl e conferidas por busca no texto (trechos pertinentes, não as páginas inteiras). Nenhum comando ou código foi executado. Ainda sem revisão independente.
+
+- Cap. 3 (NPS): Microsoft Learn, .../networking/technologies/nps/ nps-manage-install, nps-manage-register, nps-radius-clients-configure, nps-accounting-configure, nps-manage-export, nps-firewalls-configure; https://learn.microsoft.com/en-us/powershell/module/nps/new-npsradiusclient; RFC 3580 (atributos de VLAN) e RFC 2866 (Acct-Status-Type). Import-NpsConfiguration aparece na página de exportação.
+- Cap. 4 (XCP-ng): https://docs.xcp-ng.org/ installation/install-xcp-ng, networking, appendix/cli_reference, storage, vms, vms/vm-migration, management/updates, management/backup; https://docs.xen-orchestra.com/backups-and-dr/backup-features-and-settings (nomes dos modos de replicação).

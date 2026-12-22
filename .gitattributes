@@ -1,1 +1,5 @@
+* text=auto eol=lf
 *.pdf binary
+*.cifrado binary
+# Gerado pelo gerar.mjs: nunca mesclar à mão. Em conflito, ficar com um lado e gerar de novo.
+apostilas/publicado/** -merge -diff

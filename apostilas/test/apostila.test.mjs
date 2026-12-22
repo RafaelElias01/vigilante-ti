@@ -8,6 +8,8 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
+import { APOSTILAS } from '../catalogo.mjs';
+import { problemasDeEquilibrio } from '../modelo/equilibrio.mjs';
 import { conferirCapitulo, gerar, paginasDoPdf, publicar } from '../gerar.mjs';
 import { abrir, abrirPrivada, criarChave } from '../modelo/cofre.mjs';
 import { citaPosicao, sortear, validarBanco } from '../modelo/sorteio.mjs';
@@ -108,16 +110,9 @@ test('PDF numerado em todas as páginas e simulado que funciona no celular', { t
 });
 
 // Já aconteceu: a certa em sequência fixa (A, C, E, B, D) e quase sempre a mais longa.
-for (const pasta of ['01-portugues', '02-raciocinio-logico', '03-direito-administrativo', '04-informatica-basica', '05-seguranca-da-informacao', '06-banco-de-dados', '07-redes-de-computadores', '08-engenharia-software', '09-sistemas-operacionais', '10-algoritmos-programacao', '11-governanca-de-ti', '12-ingles-tecnico', '13-legislacao-porto-alegre', '14-ruby-rails-web', '15-nps-radius-xcp-ng', '16-ldap-web-telnet-cvs', '17-xp-orm']) test(`o banco real não entrega a resposta pela posição nem pelo tamanho (${pasta})`, async () => {
+for (const { pasta } of APOSTILAS) test(`o banco real não entrega a resposta pela posição nem pelo tamanho (${pasta})`, async () => {
   const q = JSON.parse(await readFile(new URL(`../${pasta}/questoes.json`, import.meta.url), 'utf8'));
-  for (let passo = 1; passo <= 10; passo++) {
-    const iguais = q.slice(passo).filter((x, i) => x.correta === q[i].correta).length;
-    assert.ok(iguais / (q.length - passo) < 0.5, `gabarito se repete a cada ${passo} questões`);
-  }
-  const giro = q.slice(1).map((x, i) => (x.correta - q[i].correta + 5) % 5);
-  assert.ok(Math.max(...[0, 1, 2, 3, 4].map((d) => giro.filter((g) => g === d).length)) / giro.length < 0.4, 'gabarito em sequência');
-  const longas = q.filter((x) => x.alternativas.every((a, i) => i === x.correta || a.length < x.alternativas[x.correta].length));
-  assert.ok(longas.length / q.length < 0.45, `a certa é a mais longa em ${longas.length} de ${q.length}`);
+  assert.deepEqual(problemasDeEquilibrio(q), []);
 });
 
 // A versão da página tem trava de script (CSP): se o hash errar, o botão não faz nada.

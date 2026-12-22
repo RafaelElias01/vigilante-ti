@@ -2,38 +2,24 @@
 // Saída em apostilas/saida/. Precisa do Chromium do Playwright e do pdftotext.
 // Com --publicar grava em apostilas/publicado/ (o que vai para a página) só a versão cifrada:
 // PDF e simulado abrem no navegador com a senha (ver modelo/cofre.mjs e chave.json).
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { access, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { APOSTILAS } from './catalogo.mjs';
 import { cifrar, paraB64 } from './modelo/cofre.mjs';
+import {
+  doisDigitos, inicioDosCapitulos, montarBaixar, montarHtml, montarPaginaBanco, montarSimulado,
+  nomeDoBanco, opcoesPdf, paginasDoPdf, paraPublicar,
+} from './modelo/montagem.mjs';
 import { BANCOS, arquivosDoBanco, montarBanco } from './banco/montar.mjs';
 import { origem, origemDe } from './modelo/origem.mjs';
 import { validarBanco } from './modelo/sorteio.mjs';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
-export const APOSTILAS = [
-  { numero: 1, pasta: '01-portugues', titulo: 'Língua Portuguesa' },
-  { numero: 2, pasta: '02-raciocinio-logico', titulo: 'Raciocínio Lógico' },
-  { numero: 3, pasta: '03-direito-administrativo', titulo: 'Direito Constitucional, Administrativo e Legislação do RS' },
-  { numero: 4, pasta: '04-informatica-basica', titulo: 'Informática Básica' },
-  { numero: 5, pasta: '05-seguranca-da-informacao', titulo: 'Segurança da Informação' },
-  { numero: 6, pasta: '06-banco-de-dados', titulo: 'Banco de Dados' },
-  { numero: 7, pasta: '07-redes-de-computadores', titulo: 'Redes de Computadores' },
-  { numero: 8, pasta: '08-engenharia-software', titulo: 'Engenharia de Software' },
-  { numero: 9, pasta: '09-sistemas-operacionais', titulo: 'Sistemas Operacionais' },
-  { numero: 10, pasta: '10-algoritmos-programacao', titulo: 'Algoritmos e Programação' },
-  { numero: 11, pasta: '11-governanca-de-ti', titulo: 'Governança de TI' },
-  { numero: 12, pasta: '12-ingles-tecnico', titulo: 'Inglês Técnico' },
-  { numero: 13, pasta: '13-legislacao-porto-alegre', titulo: 'Legislação Municipal de Porto Alegre e Ética' },
-  { numero: 14, pasta: '14-ruby-rails-web', titulo: 'Ruby, Rails, VueJS, ReactJS e XML-RPC' },
-  { numero: 15, pasta: '15-nps-radius-xcp-ng', titulo: 'NPS, RADIUS e XCP-ng' },
-  { numero: 16, pasta: '16-ldap-web-telnet-cvs', titulo: 'LDAP, Apache, Nginx, TELNET e CVS' },
-  { numero: 17, pasta: '17-xp-orm', titulo: 'XP e Mapeamento Objeto-Relacional' },
-];
-const doisDigitos = (n) => String(n).padStart(2, '0');
+
+export { APOSTILAS, inicioDosCapitulos, montarPaginaBanco, montarSimulado, nomeDoBanco, paginasDoPdf, paraPublicar };
 
 // Caixas de atenção e resumo, contando os <div> de dentro até fechar a certa.
 function caixas(html) {
@@ -80,79 +66,6 @@ async function carregar(apostila) {
   if (erros.length) throw new Error(erros.join('\n'));
   return { capitulos, questoes };
 }
-
-const tituloDe = (html) => /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(html)[1].trim();
-
-function montarHtml(apostila, capitulos, css, paginas) {
-  const sumario = capitulos
-    .map((c, i) => `<li><a href="#c${i + 1}">${i + 1}. ${tituloDe(c.html)}</a><span></span><span>${paginas[i] ?? '00'}</span></li>`)
-    .join('');
-  const corpo = capitulos
-    .map((c, i) => `<section class="capitulo" id="c${i + 1}"><p class="marca">CAPÍTULO ${i + 1}</p>${c.html}</section>`)
-    .join('\n');
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Apostila ${doisDigitos(apostila.numero)} - ${apostila.titulo}</title><style>${css}</style></head><body>
-<div class="capa"><p class="numero">APOSTILA ${doisDigitos(apostila.numero)}</p><h1>${apostila.titulo}</h1><p>Conteúdo geral para concursos públicos.</p></div>
-<nav class="sumario"><h2>Sumário</h2><ol>${sumario}</ol></nav>
-${corpo}</body></html>`;
-}
-
-// Texto de cada página do PDF (o pdftotext separa as páginas com \f).
-export function paginasDoPdf(arquivo) {
-  const texto = execFileSync('pdftotext', ['-layout', '-enc', 'UTF-8', arquivo, '-'], { encoding: 'utf8', maxBuffer: 64e6 });
-  return texto.split('\f').slice(0, -1);
-}
-
-export function inicioDosCapitulos(paginas, quantos) {
-  return Array.from({ length: quantos }, (_, i) => {
-    const marca = new RegExp(`^\\s*CAPÍTULO ${i + 1}\\s*$`, 'm');
-    const achada = paginas.findIndex((p) => marca.test(p));
-    if (achada < 0) throw new Error(`capítulo ${i + 1} não encontrado no PDF`);
-    return achada + 1;
-  });
-}
-
-// Página pública: só roda o script que foi gerado aqui, e tem caminho de volta.
-// connect-src 'self' só na página de baixar, que busca o PDF cifrado no próprio site.
-export function paraPublicar(html, { busca = false } = {}) {
-  const script = /<script>([\s\S]*?)<\/script>/.exec(html)[1];
-  const hash = createHash('sha256').update(script).digest('base64');
-  const conexao = busca ? " connect-src 'self';" : '';
-  const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src data:;${conexao} base-uri 'none'; form-action 'none'">\n<meta name="robots" content="noindex">`;
-  return html
-    .replace('<meta charset="utf-8">', () => `<meta charset="utf-8">\n${csp}`)
-    .replace('<main>', '<main>\n<p class="volta"><a href="../">Voltar aos concursos</a></p>');
-}
-
-const modelo = async (nome) => (await readFile(path.join(RAIZ, 'modelo', nome), 'utf8')).replace(/\r\n/g, '\n');
-const semExport = (codigo) => codigo.replace(/^export /gm, '');
-const emScript = (valor) => JSON.stringify(valor).replace(/</g, '\\u003c');
-
-// Simulado: com banco em claro (para conferir) ou cifrado (o que vai para a página).
-export async function montarSimulado(titulo, { banco = null, cifrado = null }) {
-  const sorteio = semExport(await modelo('sorteio.mjs'));
-  const cofre = semExport(await modelo('cofre.mjs'));
-  return (await modelo('simulado.html'))
-    .replaceAll('__TITULO__', titulo)
-    .replace('__SORTEIO__', () => sorteio)
-    .replace('__COFRE__', () => cofre)
-    .replace('__BANCO__', () => emScript(banco))
-    .replace('__CIFRADO__', () => emScript(cifrado));
-}
-
-// Banco de questões do concurso: mesma trava do simulado (banco cifrado, abre com a senha).
-export async function montarPaginaBanco(dados, { banco = null, cifrado = null }) {
-  const sorteio = semExport(await modelo('sorteio.mjs'));
-  const cofre = semExport(await modelo('cofre.mjs'));
-  return (await modelo('banco.html'))
-    .replaceAll('__TITULO__', dados.titulo)
-    .replaceAll('__ID__', dados.id)
-    .replace('__SORTEIO__', () => sorteio)
-    .replace('__COFRE__', () => cofre)
-    .replace('__BANCO__', () => emScript(banco))
-    .replace('__CIFRADO__', () => emScript(cifrado));
-}
-
-export const nomeDoBanco = (id) => `Banco-${id}.html`;
 
 export const lerChave = async () => JSON.parse(await readFile(path.join(RAIZ, 'chave.json'), 'utf8'));
 
@@ -224,12 +137,7 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
     });
   }
   await writeFile(path.join(destino, 'banco.json'), `${JSON.stringify(listaBancos, null, 2)}\n`, 'utf8');
-  const paraBaixar = lista.map(({ numero, titulo, nome, cifrado }) => ({ numero, titulo, nome, cifrado }));
-  const baixar = (await modelo('baixar.html'))
-    .replace('__COFRE__', semExport(await modelo('cofre.mjs')))
-    .replace('__CHAVE__', () => emScript(chave))
-    .replace('__LISTA__', () => emScript(paraBaixar));
-  await writeFile(path.join(destino, 'baixar.html'), paraPublicar(baixar, { busca: true }), 'utf8');
+  await writeFile(path.join(destino, 'baixar.html'), await montarBaixar(chave, lista), 'utf8');
   await writeFile(path.join(destino, 'lista.json'), `${JSON.stringify(lista, null, 2)}\n`, 'utf8');
   // Some o que não é mais publicado (ex.: PDF em claro de antes do cofre).
   for (const nome of await readdir(destino)) if (!escritos.has(nome)) await rm(path.join(destino, nome));
@@ -252,17 +160,7 @@ export async function gerar() {
       const imprimir = async (paginas) => {
         await writeFile(arqHtml, montarHtml(apostila, capitulos, css, paginas), 'utf8');
         await pagina.goto(pathToFileURL(arqHtml).href);
-        await pagina.pdf({
-          path: tmp,
-          format: 'A4',
-          printBackground: true,
-          outline: true,
-          tagged: true,
-          displayHeaderFooter: true,
-          headerTemplate: '<span></span>',
-          footerTemplate: `<div style="width:100%;font-size:9pt;text-align:center;color:#444">Apostila ${doisDigitos(apostila.numero)} · ${apostila.titulo} · pág. <span class="pageNumber"></span> de <span class="totalPages"></span></div>`,
-          margin: { top: '16mm', bottom: '18mm', left: '16mm', right: '16mm' },
-        });
+        await pagina.pdf(opcoesPdf(apostila, tmp));
         return inicioDosCapitulos(paginasDoPdf(tmp), capitulos.length);
       };
       // 1ª passada descobre as páginas; a 2ª escreve o sumário e confere que nada se moveu.

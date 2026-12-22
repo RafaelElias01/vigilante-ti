@@ -2056,5 +2056,75 @@
     ],
     "correta": 3,
     "comentario": "Certa: o firewall pessoal protege contra ataques que chegam pela rede. Filtro antispam trata mensagens. Backup recupera dados. Hash confere integridade. Proxy reverso do provedor não é o mecanismo pessoal de filtragem do computador."
+  },
+  {
+    "id": "S148",
+    "capitulo": "15-outros-riscos-e-mecanismos",
+    "enunciado": "Numa biblioteca pública de Pelotas, um servidor entrou no seu webmail, marcou a opção \"Lembre-se de mim\" e fechou a aba. Mais tarde, outra pessoa usou o mesmo computador e abriu a conta sem digitar senha. Segundo os riscos de cookies apontados pela Cartilha do CERT.br, o caso ilustra:",
+    "alternativas": [
+      "a coleta de hábitos de navegação por cookies de terceiros de uma empresa de publicidade",
+      "a ação de um código móvel, que se copia sozinho do navegador para o sistema operacional",
+      "a autenticação automática, arriscada em computador usado por terceiros",
+      "o pharming, pois o servidor de nomes redirecionou a pessoa para uma página falsa do webmail",
+      "a força bruta, já que o navegador testou senhas até encontrar a da conta do servidor"
+    ],
+    "correta": 2,
+    "comentario": "Certa: a opção guarda no computador uma informação que permite entrar de novo sem senha, e por isso é arriscada em máquina de terceiros ou infectada. As outras: a coleta de hábitos existe, mas trata do perfil de navegação e não abre a conta; cookie é um arquivo de dados, não um código que se copia; no pharming o DNS é adulterado, o que o caso não relata; força bruta é adivinhação por tentativas, e aqui nenhuma senha foi testada."
+  },
+  {
+    "id": "S149",
+    "capitulo": "15-outros-riscos-e-mecanismos",
+    "enunciado": "Sobre os tipos de cookie, analise:\nI. O cookie de sessão é apagado quando o navegador é fechado.\nII. O cookie persistente fica gravado até expirar ou ser apagado.\nIII. O cookie de terceiros é definido pelo próprio domínio do site que o usuário está visitando.\nQuais estão corretas?",
+    "alternativas": [
+      "Apenas I e II.",
+      "Apenas I.",
+      "Apenas III.",
+      "Apenas II e III.",
+      "I, II e III."
+    ],
+    "correta": 0,
+    "comentario": "Certa: I e II descrevem a classificação pela duração: de sessão (temporário) e persistente (permanente). III está errada porque o cookie do próprio site visitado é o primário (first-party); o de terceiros vem de outro domínio, em geral de anúncios ou imagens incorporados. Por isso não servem os conjuntos que incluem III nem o que deixa II de fora."
+  },
+  {
+    "id": "S150",
+    "capitulo": "15-outros-riscos-e-mecanismos",
+    "enunciado": "Depois de visitar um portal de notícias, um analista notou que uma empresa de publicidade, cujo domínio não é o do portal, gravou um cookie no navegador e que anúncios parecidos o acompanharam em outros sites. Esse cookie é classificado, quanto à origem, como:",
+    "alternativas": [
+      "primário (first-party).",
+      "de sessão (temporário).",
+      "persistente (permanente).",
+      "de autenticação do portal.",
+      "de terceiros (third-party)."
+    ],
+    "correta": 4,
+    "comentario": "Certa: o cookie definido por domínio diferente do site visitado é de terceiros, e uma mesma empresa de publicidade presente em vários sites pode acompanhar os hábitos de navegação. As outras: o primário pertence ao domínio visitado; sessão e persistente classificam pela duração, não pela origem; o enunciado diz que o cookie não é do portal, então não é de autenticação dele."
+  },
+  {
+    "id": "S151",
+    "capitulo": "15-outros-riscos-e-mecanismos",
+    "enunciado": "Um órgão quer orientar os servidores sobre cookies sem impedir o uso dos sistemas web. Assinale a orientação alinhada à Cartilha do CERT.br.",
+    "alternativas": [
+      "Bloquear totalmente o recebimento de cookies em todas as máquinas, sem exceção.",
+      "Recusar cookies de terceiros e usar lista de exceções para os sites confiáveis.",
+      "Aceitar todos os cookies, pois são arquivos de dados e não trazem risco à privacidade.",
+      "Mudar a configuração do navegador, o que apaga sozinho os cookies já gravados.",
+      "Usar \"Lembre-se de mim\" em computadores alheios para evitar digitar a senha em público."
+    ],
+    "correta": 1,
+    "comentario": "Certa: recusar os de terceiros e manter exceções para sites confiáveis reduz o risco sem quebrar os serviços. As outras: a Cartilha não indica o bloqueio total, porque alguns sites deixam de funcionar; há riscos como coleta de informações e autenticação automática; a nova configuração vale só para cookies novos, e os antigos precisam ser removidos; em computador alheio, o indicado é navegar anonimamente, sem guardar autenticação."
+  },
+  {
+    "id": "S152",
+    "capitulo": "15-outros-riscos-e-mecanismos",
+    "enunciado": "Uma analista configurou o navegador para recusar cookies de terceiros às 10h. À tarde, percebeu que cookies de terceiros gravados pela manhã ainda estavam no computador. A explicação correta é:",
+    "alternativas": [
+      "o navegador ignora a regra enquanto o computador não for reiniciado pelo administrador.",
+      "cookies de terceiros não podem ser apagados, pois pertencem ao servidor do anunciante.",
+      "os cookies antigos viraram cookies primários no momento em que a regra foi aplicada.",
+      "a nova regra vale para os cookies novos; os já gravados precisam ser removidos.",
+      "a recusa só funciona na navegação anônima, e na janela comum a opção não tem efeito."
+    ],
+    "correta": 3,
+    "comentario": "Certa: mudar a configuração afeta o que chega dali em diante, e o que já está gravado permanece até expirar ou ser apagado. As outras: não há exigência de reinício; o cookie fica no computador do usuário, que pode apagá-lo; a origem do cookie não muda com a configuração; a recusa de terceiros é uma opção do navegador, independente da janela anônima."
   }
 ]

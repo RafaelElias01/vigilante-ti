@@ -9,8 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('todo arquivo .mjs de src, visual e test tem sintaxe válida', () => {
-  const arquivos = ['src', 'visual', 'test'].flatMap((pasta) =>
+test('todo arquivo .mjs de src, visual, test e apostilas tem sintaxe válida', () => {
+  const arquivos = ['src', 'visual', 'test', 'apostilas'].flatMap((pasta) =>
     readdirSync(path.join(RAIZ, pasta), { recursive: true })
       .filter((nome) => nome.endsWith('.mjs'))
       .map((nome) => path.join(RAIZ, pasta, nome)),

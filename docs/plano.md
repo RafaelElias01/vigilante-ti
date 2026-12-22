@@ -40,7 +40,7 @@ Atualizado em 2026-12-22.
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)
 
 1. ❓ **Aviso por e-mail/Telegram além da issue:** a issue já gera o e-mail do GitHub; vale um canal a mais?
-2. ❓ Aprovar as 19 questões FCC e as prévias 14, 15 e 16 da Câmara (`concursos/camara-porto-alegre-2026/questoes-para-aprovar.md` e `COBERTURA.md`).
+2. ❓ Aprovar as 19 questões FCC da Câmara (`concursos/camara-porto-alegre-2026/questoes-para-aprovar.md` e `COBERTURA.md`).
 3. Mais fontes: `/concursos/nacional/` do PCI e bancas da região (FUNDATEC, FAURGS, FEPESE, NC-UFPR).
 4. Conferência do edital ainda é manual: concurso novo aparece "ainda não conferido" até alguém conferir.
 5. Quando o edital da Câmara sair: conferir os requisitos (o Analista de TI aceita tecnólogo?) e gravar em `config/editais.json`.

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { montarBaixar } from '../apostilas/modelo/montagem.mjs';
 import { origem } from '../apostilas/modelo/origem.mjs';
 import { gerarPagina, gerarSite } from '../src/pagina.mjs';
 
@@ -37,4 +38,12 @@ test('a página leva às apostilas e o simulado só roda o próprio script', asy
     assert.doesNotMatch(html, /"enunciado"/, `${nome} tem questão em claro`);
   }
   assert.doesNotMatch(gerarPagina(vazio, '2026-12-12'), /Apostilas/);
+});
+
+// baixar.html não entra na impressão digital de cada apostila: compara com o modelo aqui.
+test('a página de baixar publicada é a do modelo atual', async () => {
+  const ler = async (nome) => JSON.parse(await readFile(new URL(`../apostilas/${nome}`, import.meta.url), 'utf8'));
+  const publicada = await readFile(new URL('../apostilas/publicado/baixar.html', import.meta.url), 'utf8');
+  const esperada = await montarBaixar(await ler('chave.json'), await ler('publicado/lista.json'));
+  assert.equal(publicada.replace(/\r\n/g, '\n'), esperada.replace(/\r\n/g, '\n'));
 });

@@ -2098,5 +2098,75 @@
   ],
   "correta": 2,
   "comentario": "Certa: acerto altíssimo no treino e baixo no teste é o sinal de overfitting, e podar ou limitar a profundidade da árvore são formas de evitá-lo. As outras: underfitting tem acerto baixo já no treino, e aprofundar a árvore pioraria o overfitting; o desempenho real se mede em dados que o modelo não viu (teste); avaliar no treino esconde o overfitting, e o teste serve para medir, não para treinar; não há base para dizer que faltam atributos nem que trocar de algoritmo é a única saída."
+ },
+ {
+  "id": "B151",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "Um tribunal precisa que as análises reflitam os dados do banco relacional assim que mudam, sem manter uma cópia deles num cubo, aceitando consultas mais lentas. O modo de armazenamento OLAP indicado é o:",
+  "alternativas": [
+   "MOLAP.",
+   "HOLAP.",
+   "ROLAP.",
+   "OLTP.",
+   "ETL."
+  ],
+  "correta": 2,
+  "comentario": "Certa: no ROLAP os dados permanecem no banco relacional, o que permite vê-los em tempo real e poupa espaço, com respostas em geral mais lentas. As outras: o MOLAP guarda cópia dos dados e agregações na estrutura multidimensional; o HOLAP mantém agregações nessa estrutura, que precisam ser processadas; OLTP é o processamento de transações do dia a dia; ETL é o processo de extrair, transformar e carregar."
+ },
+ {
+  "id": "B152",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "No modo HOLAP, um usuário consulta o total anual de arrecadação e depois faz drill-down até um lançamento individual sem agregação correspondente. É correto afirmar que:",
+  "alternativas": [
+   "o total e o lançamento vêm de uma cópia integral dos dados mantida dentro do cubo.",
+   "o total vem do banco relacional, e o lançamento, das agregações multidimensionais.",
+   "o drill-down é impossível, pois o HOLAP descarta o detalhe depois do processamento.",
+   "as duas consultas leem somente tabelas relacionais, sem nenhuma estrutura de cubo.",
+   "o total vem das agregações do cubo, e o lançamento, do banco relacional."
+  ],
+  "correta": 4,
+  "comentario": "Certa: o HOLAP combina as duas abordagens: agregações em estrutura multidimensional e detalhe na origem relacional. As outras: a cópia integral dos dados é característica do MOLAP; a divisão é a inversa da descrita; o detalhe continua no banco relacional e pode ser acessado; ler tudo do relacional, sem cubo, descreve o ROLAP."
+ },
+ {
+  "id": "B153",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "Sobre ROLAP e MOLAP, analise:\nI. O MOLAP tende a responder mais rápido por usar estrutura multidimensional com dados pré-processados.\nII. O ROLAP trabalha sobre tabelas relacionais, como as de um esquema estrela.\nIII. O MOLAP dispensa qualquer processamento quando os dados de origem mudam.\nQuais estão corretas?",
+  "alternativas": [
+   "Apenas I e II.",
+   "Apenas I.",
+   "Apenas II.",
+   "Apenas II e III.",
+   "I, II e III."
+  ],
+  "correta": 0,
+  "comentario": "Certa: I e II resumem o desempenho do MOLAP e a base relacional do ROLAP. III está errada: como o MOLAP guarda uma cópia, mudanças na origem só aparecem quando a partição é processada de novo. Os conjuntos com III ficam fora, e os de um item só deixam de lado outra afirmativa correta."
+ },
+ {
+  "id": "B154",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "A diferença entre ROLAP, MOLAP e HOLAP está principalmente em:",
+  "alternativas": [
+   "qual operação é usada, entre roll-up, drill-down, slice e dice.",
+   "qual teorema, CAP ou BASE, orienta a distribuição dos dados.",
+   "quantas formas normais o modelo dimensional precisa atender.",
+   "onde ficam armazenados os dados detalhados e as agregações.",
+   "qual linguagem o sistema transacional usa para gravar vendas."
+  ],
+  "correta": 3,
+  "comentario": "Certa: os três nomes classificam o armazenamento: relacional, multidimensional ou híbrido. As outras: as operações OLAP podem ser oferecidas sobre qualquer um deles; CAP e BASE tratam de sistemas distribuídos; o modelo dimensional não é classificado por formas normais; a gravação de vendas é assunto do sistema OLTP de origem."
+ },
+ {
+  "id": "B155",
+  "capitulo": "12-nosql-e-data-warehouse",
+  "enunciado": "Uma secretaria tem um cubo consultado o dia inteiro, carregado uma vez por noite, e a prioridade é o menor tempo de resposta, mesmo gastando espaço com uma cópia dos dados. A melhor escolha é:",
+  "alternativas": [
+   "ROLAP.",
+   "MOLAP.",
+   "HOLAP sem agregações.",
+   "OLTP no banco de origem.",
+   "floco de neve."
+  ],
+  "correta": 1,
+  "comentario": "Certa: o MOLAP guarda agregações e cópia dos dados em estrutura multidimensional otimizada para consulta, e a carga noturna atende à atualização exigida. As outras: o ROLAP costuma ser mais lento; o HOLAP sem agregações não aproveitaria o pré-cálculo e iria ao relacional; consultar o banco transacional pesa na operação; floco de neve é um desenho de dimensões normalizadas, não um modo de armazenamento."
  }
 ]

@@ -682,3 +682,8 @@ Consultas em 16/12/2026. "Doutrina" marca o que está no texto como conhecimento
 - Docker Engine: 29.10.2 (10/12/2026). Windows Server 2025 (licenciamento acima). VirtualBox 7.1 (manual: "hosted hypervisor" = tipo 2; modos NAT, NAT Network, Bridged, Internal, Host-only; Guest Additions; imagens VDI/VMDK/VHD/HDD). Red Hat (O que é um hipervisor): VMware ESXi/vSphere = tipo 1; Workstation e VirtualBox = tipo 2. XCP-ng = tipo 1 (apostila 15, cap. 2).
 - Novas seções do passo 2: capítulo 12 "VMware, VirtualBox e XCP-ng" (edital Câmara POA); capítulo 15 "Scripts no PowerShell". Estas duas seções ainda não têm questão própria no banco (não mudei ids nem a ordem; ver REVISAO.md).
 - NÃO VERIFICADO: UDP 3389 do RDP; ano "1972" do monitor (mantido como atribuição de Maziero); texto literal de vMotion/ESXi.
+
+## Questões novas e complemento (22/12/2026)
+
+- O157 a O162 (PowerShell, cap. 15): fontes já registradas (learn.microsoft.com, about_*). Capítulo não alterado.
+- O163 a O167 (VMware/VirtualBox, cap. 12): fontes já registradas e manual do VirtualBox 7.1, "Virtual Networking" — https://docs.oracle.com/en/virtualization/virtualbox/7.1/user/networkingdetails.html — "the virtual machine is invisible and unreachable from the outside internet. You cannot run a server this way unless you set up port forwarding" (NAT); rede interna "visible to selected virtual machines, but not to applications running on the host or to the outside world".

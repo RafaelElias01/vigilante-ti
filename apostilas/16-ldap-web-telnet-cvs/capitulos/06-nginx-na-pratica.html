@@ -1,0 +1,132 @@
+<h2>Nginx na prática: location, arquivos, redirecionamento, proxy e limites</h2>
+
+<p>Este capítulo aprofunda a configuração do <strong>Nginx</strong> apresentada no capítulo 2.</p>
+
+<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Escolha do location no Nginx: primeiro a igualdade exata, depois o maior prefixo, que dispensa regex se tiver o sinal de circunflexo e til, depois as regex na ordem do arquivo e, se nenhuma casar, o prefixo guardado.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Como o location é escolhido</text>
+<rect x="0" y="36" width="137" height="78" rx="8" fill="#0b4f8f"/>
+<text x="68.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">1. =</text>
+<text x="68.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">igualdade exata:</text>
+<text x="68.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">parou</text>
+<text x="149" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="161" y="36" width="137" height="78" rx="8" fill="#12603a"/>
+<text x="229.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">2. prefixo</text>
+<text x="229.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">guarda o maior</text>
+<text x="229.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">(^~ encerra)</text>
+<text x="310" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="322" y="36" width="137" height="78" rx="8" fill="#7a4b00"/>
+<text x="390.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">3. regex</text>
+<text x="390.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">~ e ~*, na</text>
+<text x="390.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">ordem do arquivo</text>
+<text x="471" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="483" y="36" width="137" height="78" rx="8" fill="#8b3158"/>
+<text x="551.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">4. sobra</text>
+<text x="551.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">usa o prefixo</text>
+<text x="551.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">guardado</text>
+</svg>
+
+<h3>Os tipos de location</h3>
+<table>
+<tr><th>Forma</th><th>Tipo</th><th>Observação</th></tr>
+<tr><td>location = /x</td><td>exato</td><td>casa só a URI idêntica</td></tr>
+<tr><td>location /x</td><td>prefixo</td><td>vence o mais longo, salvo regex</td></tr>
+<tr><td>location ^~ /x</td><td>prefixo prioritário</td><td>se for o mais longo, não testa regex</td></tr>
+<tr><td>location ~ \.php$</td><td>regex</td><td>diferencia maiúsculas</td></tr>
+<tr><td>location ~* \.jpg$</td><td>regex</td><td>ignora maiúsculas</td></tr>
+</table>
+<p>Entre prefixos, a posição no arquivo não importa; entre regex, <strong>importa</strong>: vale a primeira que casar.</p>
+
+<h3>root e alias</h3>
+<pre><code>location /i/ { root  /data/w3; }          # /i/top.gif -&gt; /data/w3/i/top.gif
+location /i/ { alias /data/w3/images/; }  # /i/top.gif -&gt; /data/w3/images/top.gif</code></pre>
+<p><strong>root</strong> acrescenta a URI inteira ao caminho; <strong>alias</strong> substitui a parte que casou no location.</p>
+
+<h3>try_files, return e rewrite</h3>
+<pre><code>location / {
+    try_files $uri $uri/ /index.html;   # testa em ordem; o último é o destino de reserva
+}
+server {
+    listen 80;
+    server_name exemplo.com;
+    return 301 https://exemplo.com$request_uri;
+}
+rewrite ^/antigo/(.*)$ /novo/$1 permanent;</code></pre>
+<table>
+<tr><th>Flag do rewrite</th><th>Efeito</th></tr>
+<tr><td>last</td><td>para as regras atuais e procura de novo o location</td></tr>
+<tr><td>break</td><td>para as regras e continua no location atual</td></tr>
+<tr><td>redirect</td><td>redirecionamento temporário (302)</td></tr>
+<tr><td>permanent</td><td>redirecionamento permanente (301)</td></tr>
+</table>
+
+<h3>server_name: a ordem de escolha</h3>
+<p>Quando vários nomes combinam com o cabeçalho Host, vale: (1) nome exato; (2) o curinga <strong>mais longo que começa com asterisco</strong> (<code>*.exemplo.org</code>); (3) o curinga mais longo que termina com asterisco (<code>mail.*</code>); (4) a <strong>primeira</strong> expressão regular (nome iniciado por <code>~</code>).</p>
+
+<h3>Processos e capacidade</h3>
+<pre><code>worker_processes auto;            # em geral, um por núcleo
+events { worker_connections 1024; }</code></pre>
+<p><code>worker_connections</code> é o máximo de conexões simultâneas <strong>por worker</strong>, e conta também as conexões com os servidores de trás. Outros padrões úteis: <code>client_max_body_size 1m</code> (acima disso, erro <strong>413</strong>).</p>
+
+<h3>Proxy reverso</h3>
+<pre><code>location /api/ {
+    proxy_pass http://app/;        # com URI: /api/x vira /x no destino
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+location /site/ {
+    proxy_pass http://app;         # sem URI: /site/x chega igual
+}</code></pre>
+
+<h3>upstream</h3>
+<pre><code>upstream app {
+    least_conn;
+    server a:8080 weight=3 max_fails=3 fail_timeout=30s;
+    server b:8080;
+    server c:8080 backup;          # só quando os outros estiverem indisponíveis
+    server d:8080 down;            # retirado manualmente
+}</code></pre>
+
+<h3>Cache, compressão, acesso e limites</h3>
+<pre><code>proxy_cache_path /data/nginx/cache keys_zone=um:10m;   # no bloco http
+proxy_cache um;
+proxy_cache_valid 200 302 10m;
+
+gzip on;
+gzip_types text/plain application/xml;   # text/html já é sempre comprimido
+
+limit_req_zone $binary_remote_addr zone=ip:10m rate=1r/s;  # no bloco http
+limit_req zone=ip burst=5;
+
+auth_basic "Restrito";
+auth_basic_user_file conf/htpasswd;
+
+allow 192.168.1.0/24;
+deny all;</code></pre>
+<p>Nas regras <code>allow</code> e <code>deny</code>, são testadas em sequência e vale a <strong>primeira que casar</strong>. No <code>limit_req</code>, o excesso até o <code>burst</code> é <strong>atrasado</strong> (ou atendido de imediato com <code>nodelay</code>); acima dele a requisição é recusada, por padrão com <strong>503</strong>.</p>
+
+<h3>Logs</h3>
+<p><code>access_log</code> usa por padrão o formato <strong>combined</strong>; formatos próprios são criados com <code>log_format</code>. <code>error_log</code> recebe o caminho e o nível.</p>
+
+<div class="exemplo">
+<p><strong>Com "location = /" , "location /" e "location ~ \.html$", quais atendem as URIs / e /a.html?</strong></p>
+<p>Para <code>/</code>, o <strong>exato</strong>. Para <code>/a.html</code>, o prefixo <code>/</code> é guardado, a <strong>regex</strong> casa e vence.</p>
+</div>
+
+<div class="atencao">
+<ul>
+<li>alias substitui o trecho do location; root concatena a URI inteira.</li>
+<li>proxy_pass com URI troca o prefixo; sem URI, repassa como veio.</li>
+<li>backup só recebe pedidos quando os principais falham.</li>
+<li>return é mais simples que rewrite para redirecionar.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>Exato, prefixo (^~), regex, sobra.</li>
+<li>server_name: exato, *.início, fim.*, regex.</li>
+<li>worker_connections é por worker.</li>
+<li>limit_req limita taxa; allow e deny limitam endereços.</li>
+</ul>
+</div>

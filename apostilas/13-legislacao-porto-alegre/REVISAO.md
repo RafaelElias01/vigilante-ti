@@ -1,5 +1,7 @@
 # Revisão da Apostila 13
 
+> A seção "Acréscimo de 22/12/2026" (no fim) atualiza o que se diz abaixo sobre a LC 133 e sobre as lacunas da LOM.
+
 Conteúdo criado em 17/12/2026 com base na Lei Orgânica municipal e em fontes oficiais listadas em `FONTES.md`.
 
 ## Revisão 2026-12-22 (passo 2, Sonnet)
@@ -41,3 +43,20 @@ Conteúdo criado em 17/12/2026 com base na Lei Orgânica municipal e em fontes o
 - Completar o Regimento: ainda pendente (ver acima).
 - No novo edital da Câmara, substituir os exemplos de conteúdo pelo programa oficial: o edital ainda não saiu.
 - Revisar emendas posteriores à versão LC 133/1985: feito o levantamento das leis alteradoras; o texto consolidado continua não obtido.
+
+## Acréscimo de 22/12/2026 (Sonnet 5.6): caps. 08 a 19, questões L065 a L170
+
+### Entrou
+- LOM: arts. 120 a 254 e ADT (arts. 1, 6, 9 e 13), mais as lacunas 9, 22, 27, 28, 44, 48, 49, 55, 56, 85 a 88, 101 a 106, 110, 111, 116-A, 117 e 118 (caps. 08 a 14).
+- LC 133: texto consolidado oficial até a LC 677/2011 (página SIREL), com as alterações das LCs 735, 768, 798, 800, 812, 851, 886, 934, 957, 1.038, 1.041, 1.055 e 1.071 (caps. 15 a 19). Cap. 07 ajustado.
+
+### NÃO verificado (e por quê)
+- **LC 133 consolidada depois de 2011:** não há texto oficial único; a consolidação foi feita aqui, lei a lei, a partir das normas relacionadas na página da norma. Lei alteradora não listada ali passaria despercebida. Da LC 1.049/2025 (Guarda Civil) só se usou o art. 109-A (subsídio); o restante dela não foi lido. A LC 782 e a 682 não foram usadas (tratam de outras leis/situações).
+- **Inconstitucionalidades na LC 133:** o texto SIREL não traz anotações; não foi feita pesquisa de ADIns.
+- **Constituição x Estatuto:** as ressalvas sobre estabilidade, acumulação e prisão administrativa citam só a Constituição; não foi pesquisada jurisprudência.
+- **Previdência (aposentadoria, pensão):** artigos revogados pela LC 478/2002; essa lei não foi estudada.
+- **LOM após a Emenda 48:** o PDF usado não incorpora as Emendas 49 a 51; a 49 muda o art. 183, § 2º (não afirmado).
+- **Regimento:** continua não obtido (403 no portal da Câmara, testado de novo em 22/12/2026).
+- **ADT:** só os artigos 1, 6, 9 e 13 foram apresentados; os demais são prazos de transição.
+- SVGs novos não foram renderizados como imagem; só há conferência de largura de texto por estimativa.
+- `apostilas/publicado/` não foi regerado e a suíte de testes não foi rodada.

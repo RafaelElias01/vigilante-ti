@@ -232,3 +232,7 @@ Escopo: 16 capítulos e 156 questões (O001–O156). Fontes abertas em 22/12/202
 - As seções novas (PowerShell, VMware/VirtualBox) não têm questão no banco: acrescentar exigiria id novo e mexe em banco/*/classificacao.json; fica como pendência.
 - Posições das letras certas nos capítulos 13–16 seguem irregulares (13: 1/2/1/3/2; 14: 3/2/0/3/1; 15: 2/2/3/2/0; 16: 1/3/2/0/3); não mexi para não alterar gabaritos.
 - Comentários dos capítulos 13–16 são curtos; alguns não explicam cada errada (ex.: O121 alt. A).
+
+## Pendência de questões atendida (22/12/2026)
+
+Criadas e classificadas em `banco/pge-rs/classificacao.json`: PowerShell: O157 a O162; VMware/VirtualBox: O163 a O167. As notas anteriores sobre falta de questões desses temas ficam superadas.

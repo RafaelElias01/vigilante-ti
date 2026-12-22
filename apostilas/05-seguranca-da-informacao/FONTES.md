@@ -1018,3 +1018,7 @@ Tudo abaixo foi aberto em 22/12/2026 (curl; texto integral extraído com pdftote
 - Texto da ISO/IEC 27002:2013/2022 e a tabela oficial de correspondência 2013 → 2022 (norma paga).
 - Ano da tradução ABNT NBR ISO/IEC 27001 correspondente à 2022: continua não conferido (o capítulo só cita a ABNT NBR ISO/IEC 27002:2022).
 - Nome comercial/ano de WPA3 (2018), validade "1 ano" do A1 antes da Res. 211: só fontes anteriores (FAQ do ITI); não reabertos.
+
+## Questões novas e complemento (22/12/2026)
+
+- S148 a S152 (cookies, cap. 15): só o texto da Cartilha do CERT.br 6.1, já registrado acima. Capítulo não alterado.

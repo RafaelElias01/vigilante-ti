@@ -317,3 +317,7 @@ Estavam como "não conferido" e agora têm URL, data e trecho em FONTES.md: pé 
 ### Sugestões (não feitas: mexeriam em ids/classificação do banco)
 
 - Criar uma questão sobre ROLAP/MOLAP/HOLAP no fim do arquivo (B151) e classificá-la em `apostilas/banco/` nos concursos que pedem OLAP. Hoje o tema novo do cap. 12 não tem questão.
+
+## Pendência de questões atendida (22/12/2026)
+
+Criadas e classificadas em `banco/pge-rs/classificacao.json`: ROLAP/MOLAP/HOLAP: B151 a B155. As notas anteriores sobre falta de questões desses temas ficam superadas.

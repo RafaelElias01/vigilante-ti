@@ -1,0 +1,125 @@
+<h2>JavaScript: conceitos e estruturas de controle</h2>
+
+<p>O edital pede Ruby <strong>e JavaScript</strong> nos conceitos e nas estruturas de controle. Aqui ficam os dois pontos em JavaScript; funções, closures e assincronia estão na apostila de Algoritmos e Programação.</p>
+
+<h3>O retrato da linguagem</h3>
+<ul>
+<li><strong>Tipagem dinâmica:</strong> a mesma variável pode receber um número e depois um texto.</li>
+<li><strong>Tipagem fraca:</strong> a linguagem converte tipos sozinha em muitas operações.</li>
+<li><strong>Funções de primeira classe:</strong> podem ser guardadas em variáveis e passadas como argumento.</li>
+<li><strong>Objetos por protótipo:</strong> a herança liga objetos a objetos; <code>class</code> é uma sintaxe sobre isso.</li>
+</ul>
+<svg viewBox="0 0 620 145" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Conversão automática: o sinal de mais com texto concatena, o sinal de menos converte para número, e a comparação com três iguais não converte.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quem converte o quê</text>
+<rect x="0" y="40" width="188" height="92" rx="8" fill="#0b4f8f"/>
+<text x="94" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">"5" + 2</text>
+<text x="94" y="94" font-size="11.5" fill="#e3eef9" text-anchor="middle">há texto: junta</text>
+<text x="94" y="114" font-size="11.5" fill="#e3eef9" text-anchor="middle">resultado "52"</text>
+<rect x="216" y="40" width="188" height="92" rx="8" fill="#12603a"/>
+<text x="310" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">"5" - 2</text>
+<text x="310" y="94" font-size="11.5" fill="#e4f4ea" text-anchor="middle">menos pede número</text>
+<text x="310" y="114" font-size="11.5" fill="#e4f4ea" text-anchor="middle">resultado 3</text>
+<rect x="432" y="40" width="188" height="92" rx="8" fill="#7a4b00"/>
+<text x="526" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">"5" === 5</text>
+<text x="526" y="94" font-size="11.5" fill="#fdf1d3" text-anchor="middle">não converte</text>
+<text x="526" y="114" font-size="11.5" fill="#fdf1d3" text-anchor="middle">resultado false</text>
+</svg>
+<pre><code>typeof 1            // "number"
+typeof "a"          // "string"
+typeof undefined    // "undefined"
+typeof null         // "object" (herança antiga da linguagem)
+typeof []           // "object" (use Array.isArray)
+typeof function(){} // "function"</code></pre>
+
+<h3>Verdadeiro e falso</h3>
+<p>Numa condição, são <strong>falsos</strong>: <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code> e <code>NaN</code>. O restante do que se usa no dia a dia é verdadeiro, inclusive <code>"0"</code>, <code>[]</code> e <code>{}</code>.</p>
+<svg viewBox="0 0 620 145" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Operadores de valor padrão: o operador de duas barras troca qualquer valor falso, o de duas interrogações troca apenas null e undefined, e o ponto com interrogação evita erro ao acessar algo ausente.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Três operadores parecidos</text>
+<rect x="0" y="40" width="188" height="92" rx="8" fill="#0b4f8f"/>
+<text x="94" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">a || b</text>
+<text x="94" y="94" font-size="11.5" fill="#e3eef9" text-anchor="middle">usa b se a é falso</text>
+<text x="94" y="114" font-size="11.5" fill="#e3eef9" text-anchor="middle">0 || 9 dá 9</text>
+<rect x="216" y="40" width="188" height="92" rx="8" fill="#12603a"/>
+<text x="310" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">a ?? b</text>
+<text x="310" y="94" font-size="11.5" fill="#e4f4ea" text-anchor="middle">só se null/undefined</text>
+<text x="310" y="114" font-size="11.5" fill="#e4f4ea" text-anchor="middle">0 ?? 9 dá 0</text>
+<rect x="432" y="40" width="188" height="92" rx="8" fill="#7a4b00"/>
+<text x="526" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">a?.x</text>
+<text x="526" y="94" font-size="11.5" fill="#fdf1d3" text-anchor="middle">a ausente?</text>
+<text x="526" y="114" font-size="11.5" fill="#fdf1d3" text-anchor="middle">dá undefined</text>
+</svg>
+<h3>Decisão: if, ternário e switch</h3>
+<p>Blocos usam chaves. O <code>switch</code> compara com <code>===</code> (sem converter) e, sem <code>break</code>, a execução <strong>cai no caso seguinte</strong>.</p>
+<pre><code>const nota = 8;
+const s = nota &gt;= 7 ? "aprovado" : "reprovado";
+
+switch (2) {
+  case 1: console.log("um");
+  case 2: console.log("dois");     // entra aqui
+  case 3: console.log("três");     // cai também
+          break;
+  default: console.log("outro");
+}                                  // dois, três</code></pre>
+
+<h3>Repetição</h3>
+<table>
+<thead><tr><th>Laço</th><th>Percorre</th><th>Detalhe</th></tr></thead>
+<tbody>
+<tr><td><code>for (;;)</code></td><td>o que o contador mandar</td><td>início; condição; passo</td></tr>
+<tr><td><code>while</code></td><td>enquanto a condição valer</td><td>testa antes: pode rodar zero vez</td></tr>
+<tr><td><code>do ... while</code></td><td>idem</td><td>testa depois: roda ao menos uma</td></tr>
+<tr><td><code>for ... of</code></td><td>os <strong>valores</strong></td><td>Array, String, Map, Set</td></tr>
+<tr><td><code>for ... in</code></td><td>as <strong>chaves</strong></td><td>propriedades de objeto</td></tr>
+</tbody>
+</table>
+<pre><code>const a = ["x", "y"];
+for (const v of a) console.log(v);    // x, y
+for (const i in a) console.log(i);    // "0", "1" (texto)
+
+for (let i = 1; i &lt;= 5; i++) {
+  if (i === 2) continue;              // pula esta volta
+  if (i === 4) break;                 // encerra o laço
+  console.log(i);                     // 1, 3
+}</code></pre>
+
+<div class="exemplo">
+<p>Quantas vezes o corpo roda?</p>
+<pre><code>let n = 10;
+do { n++; } while (n &lt; 5);</code></pre>
+<ol>
+<li>O <code>do</code> executa o corpo antes de testar: <code>n</code> vira 11.</li>
+<li>O teste <code>11 &lt; 5</code> é falso e o laço termina.</li>
+<li>Resposta: <strong>uma vez</strong>.</li>
+</ol>
+</div>
+
+<h3>Exceções</h3>
+<p><code>throw</code> dispara; <code>try</code> vigia; <code>catch</code> trata; <code>finally</code> roda <strong>sempre</strong>. São os papéis de <code>raise</code>, <code>begin</code>, <code>rescue</code> e <code>ensure</code> em Ruby.</p>
+<pre><code>try {
+  JSON.parse("{x}");
+} catch (e) {
+  console.log(e.name);   // SyntaxError
+} finally {
+  console.log("fim");
+}</code></pre>
+
+<div class="atencao">
+<ul>
+<li><code>for ... of</code> entrega valores; <code>for ... in</code> entrega chaves, como texto.</li>
+<li>Sem <code>break</code>, o <code>switch</code> continua no caso de baixo.</li>
+<li><code>??</code> preserva <code>0</code> e <code>""</code>; <code>||</code> os troca.</li>
+<li><code>[]</code> e <code>{}</code> são verdadeiros.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>JavaScript: tipagem dinâmica e fraca; funções são valores; herança por protótipo.</li>
+<li><code>+</code> com texto concatena; <code>===</code> compara sem converter.</li>
+<li><code>do...while</code> roda pelo menos uma vez.</li>
+<li><code>break</code> sai do laço; <code>continue</code> pula a volta.</li>
+<li><code>finally</code> roda com ou sem erro.</li>
+</ul>
+</div>

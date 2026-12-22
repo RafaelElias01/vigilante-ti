@@ -86,3 +86,7 @@ Escopo: 5 capítulos, 92 questões, FONTES.md e REVISAO.md; editais PGE/RS 01/20
 - Gabarito de IFC-SC 2023 Q25 e de IPAM Caxias 2026 Q41 e Q42: a pasta de provas não traz o gabarito oficial; só o enunciado foi usado.
 - Contratação de TI no governo (SISP, IN SGD/ME 94/2022, decretos do RS) e Lei 14.133: não fazem parte dos itens E1.1 a E1.4 do edital PGE/RS nem aparecem nos tópicos "PMBOK" e "COBIT e ITIL" da Câmara; ficaram fora e não foram conferidos. LGPD e ISO 27001 ficam nas apostilas 03 e 05.
 - Não mudei id nem ordem de questão; não criei questões novas (classificacao.json em apostilas/banco/ não foi mexido). Sugestão: ITIL 4 (cadeia de valor), PMBOK 7 e COBIT 2019 merecem 3 a 5 questões novas classificadas em banco/pge-rs e banco/camara.
+
+## Pendência de questões atendida (22/12/2026)
+
+Criadas e classificadas em `banco/pge-rs/classificacao.json`: ITIL 4: G118 a G123 (PMBOK 7 e COBIT 2019 seguem sem questões novas). As notas anteriores sobre falta de questões desses temas ficam superadas.

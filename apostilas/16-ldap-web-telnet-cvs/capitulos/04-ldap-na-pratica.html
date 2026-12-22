@@ -1,0 +1,140 @@
+<h2>LDAP na prática: comandos, URL, controle de acesso, réplica e Active Directory</h2>
+
+<p>O capítulo 1 mostrou o modelo (árvore, nomes, operações). Este mostra o uso no dia a dia, com as ferramentas do OpenLDAP.</p>
+
+<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Uma pesquisa com ldapsearch: conectar pela URL, autenticar com o DN, informar a base e o escopo e aplicar o filtro.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">As partes de um ldapsearch</text>
+<rect x="0" y="36" width="137" height="78" rx="8" fill="#0b4f8f"/>
+<text x="68.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">-H</text>
+<text x="68.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">para onde</text>
+<text x="68.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">conectar</text>
+<text x="149" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="161" y="36" width="137" height="78" rx="8" fill="#12603a"/>
+<text x="229.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">-x -D -W</text>
+<text x="229.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">quem sou</text>
+<text x="229.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">(Bind simples)</text>
+<text x="310" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="322" y="36" width="137" height="78" rx="8" fill="#7a4b00"/>
+<text x="390.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">-b e -s</text>
+<text x="390.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">de onde e até</text>
+<text x="390.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">onde procurar</text>
+<text x="471" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="483" y="36" width="137" height="78" rx="8" fill="#8b3158"/>
+<text x="551.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">filtro</text>
+<text x="551.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">o que</text>
+<text x="551.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">procurar</text>
+</svg>
+
+<h3>As ferramentas de linha de comando</h3>
+<pre><code># pesquisar, exigindo StartTLS
+ldapsearch -H ldap://dir.camara.rs -ZZ -x \
+  -D "cn=admin,dc=camara,dc=rs" -W \
+  -b "ou=pessoas,dc=camara,dc=rs" -s one "(uid=ana)" cn mail
+
+ldapadd    -x -D "cn=admin,dc=camara,dc=rs" -W -f novos.ldif
+ldapmodify -x -D "cn=admin,dc=camara,dc=rs" -W -f mudancas.ldif
+ldappasswd -x -D "cn=admin,dc=camara,dc=rs" -W -S "uid=ana,ou=pessoas,dc=camara,dc=rs"</code></pre>
+<table>
+<tr><th>Opção</th><th>Significado</th><th>Cuidado</th></tr>
+<tr><td>-H</td><td>URL do servidor (ldap, ldaps, ldapi)</td><td></td></tr>
+<tr><td>-x</td><td>Bind simples no lugar de SASL</td><td>sem -x, tenta SASL</td></tr>
+<tr><td>-D</td><td>DN usado no Bind</td><td></td></tr>
+<tr><td>-W / -w</td><td>-W pergunta a senha; -w a recebe na linha</td><td>-w deixa a senha no histórico</td></tr>
+<tr><td>-b</td><td>base da pesquisa</td><td></td></tr>
+<tr><td>-s</td><td>escopo: base, one, sub (ou children)</td><td></td></tr>
+<tr><td>-Z / -ZZ</td><td>pede StartTLS</td><td>-ZZ exige sucesso</td></tr>
+<tr><td>-Y</td><td>mecanismo SASL</td><td></td></tr>
+<tr><td>-f</td><td>lê de um arquivo</td><td></td></tr>
+</table>
+<p><code>ldapadd</code> é o <code>ldapmodify</code> com <code>-a</code> sempre ligado. Sem <code>-c</code>, o <code>ldapmodify</code> para no primeiro erro.</p>
+<p>Uma alteração em LDIF separa as mudanças do mesmo registro com um hífen:</p>
+<pre><code>dn: uid=ana,ou=pessoas,dc=camara,dc=rs
+changetype: modify
+replace: mail
+mail: ana@camara.rs
+-
+add: telephoneNumber
+telephoneNumber: 3000-0000</code></pre>
+
+<h3>A URL LDAP (RFC 4516)</h3>
+<p>Uma única linha pode descrever a pesquisa, com os campos separados por interrogação:</p>
+<pre><code>ldap://host:porta/base?atributos?escopo?filtro?extensões
+
+ldap://dir.camara.rs/ou=pessoas,dc=camara,dc=rs?cn,mail?sub?(uid=ana)</code></pre>
+<p>A ordem é <strong>atributos, escopo, filtro</strong>.</p>
+
+<h3>Códigos de resultado que caem</h3>
+<table>
+<tr><th>Código</th><th>Nome</th><th>Sentido</th></tr>
+<tr><td>0</td><td>success</td><td>deu certo</td></tr>
+<tr><td>4</td><td>sizeLimitExceeded</td><td>resultados além do limite</td></tr>
+<tr><td>10</td><td>referral</td><td>procure em outro servidor</td></tr>
+<tr><td>32</td><td>noSuchObject</td><td>a entrada (ou a base) não existe</td></tr>
+<tr><td>49</td><td>invalidCredentials</td><td>DN ou senha inválidos no Bind</td></tr>
+<tr><td>50</td><td>insufficientAccessRights</td><td>autenticou, mas não tem permissão</td></tr>
+<tr><td>66</td><td>notAllowedOnNonLeaf</td><td>tentou apagar entrada com filhos</td></tr>
+<tr><td>68</td><td>entryAlreadyExists</td><td>o DN já existe</td></tr>
+</table>
+
+<h3>SASL: além da senha simples</h3>
+<ul>
+<li><strong>EXTERNAL</strong>: usa uma identidade já estabelecida por uma camada de baixo, como o certificado de cliente no TLS ou o usuário do sistema em <code>ldapi:///</code> (socket local).</li>
+<li><strong>GSSAPI</strong>: autenticação por <strong>Kerberos V</strong>.</li>
+<li><strong>DIGEST-MD5</strong> e <strong>PLAIN</strong>: baseados em senha; PLAIN precisa de canal cifrado.</li>
+</ul>
+
+<h3>Controle de acesso no slapd (ACL)</h3>
+<pre><code>access to attrs=userPassword
+    by self write
+    by anonymous auth
+    by * none
+access to *
+    by self write
+    by users read
+    by * none</code></pre>
+<ul>
+<li>O <code>slapd</code> para na <strong>primeira</strong> regra cujo alvo (<code>to</code>) combina e, dentro dela, na primeira cláusula <code>by</code> que combina com o cliente.</li>
+<li>Por isso as regras <strong>mais específicas vêm antes</strong>.</li>
+<li>Toda lista não vazia termina em um implícito <code>access to * by * none</code>.</li>
+<li>Sem nenhuma regra, o padrão é leitura para todos; o <code>rootdn</code> sempre tem acesso total.</li>
+<li>O nível <code>auth</code> permite usar a senha para autenticar sem deixar lê-la.</li>
+</ul>
+
+<h3>Réplica: syncrepl</h3>
+<p>No OpenLDAP, o <strong>provider</strong> aceita as escritas e oferece as mudanças; o <strong>consumer</strong> as busca. A réplica (<strong>syncrepl</strong>) roda no consumer e tem dois modos:</p>
+<table>
+<tr><th>Modo</th><th>Como atualiza</th><th>Ideia</th></tr>
+<tr><td>refreshOnly</td><td>o consumer consulta de tempos em tempos</td><td>puxar (pull)</td></tr>
+<tr><td>refreshAndPersist</td><td>a conexão fica aberta e o provider envia as mudanças</td><td>empurrar (push)</td></tr>
+</table>
+<p>A documentação atual usa provider e consumer (e <em>multi-provider</em>) no lugar de master e slave.</p>
+
+<h3>Active Directory: portas que caem</h3>
+<table>
+<tr><th>Porta</th><th>Serviço</th><th>Alcance</th></tr>
+<tr><td>389 / 636</td><td>LDAP / LDAPS</td><td>o domínio do controlador</td></tr>
+<tr><td>3268 / 3269</td><td>Catálogo Global sem e com TLS</td><td>pesquisa em toda a floresta</td></tr>
+</table>
+
+<div class="exemplo">
+<p><strong>Um script recebe o código 50 ao tentar mudar o e-mail de outro usuário. A senha do script está errada?</strong></p>
+<p>Não. Senha errada daria <strong>49</strong>. O código <strong>50</strong> mostra que o Bind funcionou, mas as regras de acesso não permitem a alteração.</p>
+</div>
+
+<div class="atencao">
+<ul>
+<li>49 é credencial inválida; 50 é falta de permissão.</li>
+<li>Nas ACLs vale a primeira regra que combina, não a mais generosa.</li>
+<li>-ZZ aborta se o StartTLS falhar; -Z apenas tenta.</li>
+<li>Catálogo Global: 3268 e 3269.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>ldapsearch, ldapadd, ldapmodify e ldappasswd.</li>
+<li>URL: base?atributos?escopo?filtro.</li>
+<li>SASL EXTERNAL usa certificado; GSSAPI usa Kerberos.</li>
+<li>syncrepl: refreshOnly consulta; refreshAndPersist recebe.</li>
+</ul>
+</div>

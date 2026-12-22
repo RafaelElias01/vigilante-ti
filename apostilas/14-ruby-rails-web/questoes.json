@@ -492,7 +492,7 @@
    "immediate: true"
   ],
   "correta": 4,
-  "comentario": "Certa: \"immediate: true\" Faz o callback rodar na criação do observador, além das mudanças. Sobre as demais: \"deep: true\": Observa mudanças internas de objetos, sem execução inicial. \"once: true\": Limitaria a uma única execução. \"lazy: true\": O watch já é preguiçoso por padrão. \"cache: true\": Não é opção do watch."
+  "comentario": "Certa: \"immediate: true\" Faz o callback rodar na criação do observador, além das mudanças. Sobre as demais: \"deep: true\": Observa mudanças internas de objetos, sem execução inicial. \"once: true\": Limitaria a uma única execução. \"lazy: true\": Não é opção do watch, que já é preguiçoso por padrão. \"cache: true\": Não é opção do watch."
  },
  {
   "id": "W034",
@@ -898,5 +898,185 @@
   ],
   "correta": 0,
   "comentario": "Certa: \"XXE, evitado desativando entidades externas no leitor de XML\" É o ataque de entidade externa XML. Sobre as demais: \"CSRF, evitado com cookie de sessão\": CSRF força o navegador de uma vítima a fazer requisições. \"de injeção de SQL, evitado criando índices nas tabelas do banco\": Não envolve consulta SQL, e índice não protege contra injeção. \"XSS, evitado com CSS\": XSS injeta script em páginas. \"de força bruta, evitado com base64\": Não há tentativa repetida de senha."
+ },
+ {
+  "id": "W061",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "media",
+  "enunciado": "Em JavaScript, o resultado de console.log(\"8\" - 3, \"8\" + 3) é",
+  "alternativas": [
+   "83 83",
+   "5 11",
+   "NaN 83",
+   "5 83",
+   "um TypeError"
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"5 83\" O menos converte o texto em número; o mais, havendo texto, concatena. Sobre as demais: \"83 83\": O operador menos não concatena. \"5 11\": Com um texto, o mais concatena em vez de somar. \"NaN 83\": \"8\" é convertido em número sem problema. \"um TypeError\": A linguagem converte os tipos em vez de lançar erro."
+ },
+ {
+  "id": "W062",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "media",
+  "enunciado": "Entre os valores abaixo, o que JavaScript trata como verdadeiro em uma condição é",
+  "alternativas": [
+   "\"\"",
+   "[]",
+   "NaN",
+   "undefined",
+   "0"
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"[]\" Um Array vazio é um objeto, e objetos são verdadeiros. Sobre as demais: \"\"\"\": O texto vazio é falso. \"NaN\": NaN é um dos valores falsos. \"undefined\": undefined é falso. \"0\": O número zero é falso em JavaScript, ao contrário de Ruby."
+ },
+ {
+  "id": "W063",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "dificil",
+  "enunciado": "Considere:\n\nconst q = 0;\nconsole.log(q || 10, q ?? 10);\n\nA saída é",
+  "alternativas": [
+   "0 10",
+   "10 10",
+   "0 0",
+   "true false",
+   "10 0"
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"10 0\" || troca qualquer valor falso, inclusive 0; ?? só troca null e undefined. Sobre as demais: \"0 10\": Os dois operadores estão trocados. \"10 10\": ?? preserva o zero. \"0 0\": || trata o zero como falso e usa 10. \"true false\": Os operadores devolvem um dos operandos, não necessariamente um booleano."
+ },
+ {
+  "id": "W064",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "dificil",
+  "enunciado": "Considere:\n\nlet s = \"\";\nswitch (1) {\n  case 1: s += \"a\";\n  case 2: s += \"b\"; break;\n  default: s += \"c\";\n}\nconsole.log(s);\n\nA saída é",
+  "alternativas": [
+   "a",
+   "abc",
+   "ab",
+   "b",
+   "c"
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"ab\" Sem break no case 1, a execução cai no case 2, que encerra o switch. Sobre as demais: \"a\": Faltaria um break depois do primeiro case. \"abc\": O break do case 2 impede chegar ao default. \"b\": O case 1 é o que coincide e é executado. \"c\": default só vale quando nenhum case coincide."
+ },
+ {
+  "id": "W065",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "media",
+  "enunciado": "Considere:\n\nconst v = [7, 9];\nlet r = \"\";\nfor (const i in v) r += i;\nfor (const x of v) r += x;\nconsole.log(r);\n\nA saída é",
+  "alternativas": [
+   "0179",
+   "7901",
+   "7979",
+   "0101",
+   "17"
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"0179\" for...in percorre as chaves (os índices, como texto) e for...of percorre os valores. Sobre as demais: \"7901\": Os dois laços estão trocados. \"7979\": for...in não entrega os valores. \"0101\": for...of não entrega os índices. \"17\": Os índices são textos, e o operador concatena em vez de somar."
+ },
+ {
+  "id": "W066",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "media",
+  "enunciado": "Um trecho precisa executar o corpo de um laço pelo menos uma vez, ainda que a condição já comece falsa. A estrutura adequada é",
+  "alternativas": [
+   "while",
+   "for (;;) com condição",
+   "for ... of",
+   "do ... while",
+   "for ... in"
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"do ... while\" O teste vem depois do corpo. Sobre as demais: \"while\": Testa antes e pode não executar. \"for (;;) com condição\": Também testa antes de cada volta. \"for ... of\": Com coleção vazia não executa. \"for ... in\": Com objeto sem propriedades não executa."
+ },
+ {
+  "id": "W067",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "media",
+  "enunciado": "Considere:\n\nlet t = 0;\nfor (let i = 1; i <= 6; i++) {\n  if (i % 2 === 0) continue;\n  if (i > 4) break;\n  t += i;\n}\nconsole.log(t);\n\nA saída é",
+  "alternativas": [
+   "9",
+   "1",
+   "4",
+   "10",
+   "12"
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"4\" Somam-se 1 e 3; os pares são pulados e, em i = 5, o break encerra o laço. Sobre as demais: \"9\": Incluiria o 5, mas o break ocorre antes da soma. \"1\": O 3 também é somado. \"10\": Somaria os valores de 1 a 4, sem o continue. \"12\": Essa é a soma dos pares, que são justamente os pulados."
+ },
+ {
+  "id": "W068",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "dificil",
+  "enunciado": "Sobre JavaScript:\n\nI. typeof null devolve \"object\".\nII. A comparação \"1\" === 1 resulta em true.\nIII. O bloco finally é executado com ou sem exceção.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "I, apenas.",
+   "II, apenas.",
+   "I e II, apenas.",
+   "I, II e III.",
+   "I e III, apenas."
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"I e III, apenas.\" I: verdadeira — é um comportamento antigo mantido na linguagem. II: falsa — === não converte tipos. III: verdadeira — finally sempre roda. Sobre as demais: \"I, apenas.\": Deixa de fora a III, verdadeira. \"II, apenas.\": A II é falsa. \"I e II, apenas.\": Inclui a II, falsa. \"I, II e III.\": Inclui a II, falsa."
+ },
+ {
+  "id": "W069",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "media",
+  "enunciado": "A tipagem de JavaScript é descrita corretamente como",
+  "alternativas": [
+   "estática e forte",
+   "dinâmica e fraca",
+   "estática e fraca",
+   "dinâmica e forte",
+   "inexistente, pois não há tipos"
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"dinâmica e fraca\" A variável não tem tipo fixo e há conversões automáticas entre tipos. Sobre as demais: \"estática e forte\": Não há tipo declarado nem verificado antes da execução. \"estática e fraca\": O tipo não é fixado na declaração. \"dinâmica e forte\": Essa é a descrição de Ruby; JavaScript converte sozinho. \"inexistente, pois não há tipos\": Os valores têm tipo, que o typeof informa."
+ },
+ {
+  "id": "W070",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "media",
+  "enunciado": "Considere:\n\nconst u = {};\nconsole.log(u.endereco?.cidade ?? \"sem cidade\");\n\nA saída é",
+  "alternativas": [
+   "sem cidade",
+   "undefined",
+   "null",
+   "um TypeError",
+   "false"
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"sem cidade\" ?. devolve undefined sem erro, e ?? usa o texto alternativo. Sobre as demais: \"undefined\": O operador ?? substitui o undefined. \"null\": Nada na expressão produz null. \"um TypeError\": O ?. evita o acesso em um valor ausente. \"false\": O resultado é o operando da direita."
+ },
+ {
+  "id": "W071",
+  "capitulo": "03-rails-mvc-dados-e-rotas",
+  "dificuldade": "media",
+  "enunciado": "No arquivo de rotas há o bloco resources :cargos do ... end. Deseja-se a rota GET /cargos/vagos, que lista vários registros. A declaração correta, dentro do bloco, é",
+  "alternativas": [
+   "member do get :vagos end",
+   "resource :vagos",
+   "get :vagos, only: :index",
+   "namespace :vagos do end",
+   "collection do get :vagos end"
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"collection do get :vagos end\" collection cria rotas sobre o conjunto, sem id. Sobre as demais: \"member do get :vagos end\": member cria /cargos/:id/vagos, para um só registro. \"resource :vagos\": Criaria um recurso singular aninhado. \"get :vagos, only: :index\": only limita as ações de resources; não cria a rota do conjunto. \"namespace :vagos do end\": namespace apenas prefixa rotas e controllers, e o bloco está vazio."
+ },
+ {
+  "id": "W072",
+  "capitulo": "03-rails-mvc-dados-e-rotas",
+  "dificuldade": "media",
+  "enunciado": "Em uma aplicação Rails criada com --api, a ação destroy exclui o registro e deve responder sucesso sem corpo. O comando adequado é",
+  "alternativas": [
+   "render json: nil, status: :created",
+   "redirect_to :back",
+   "head :no_content",
+   "render :destroy",
+   "head :not_found"
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"head :no_content\" head envia só o status, aqui o 204, sem corpo. Sobre as demais: \"render json: nil, status: :created\": 201 informa criação, não exclusão. \"redirect_to :back\": Redirecionamento é resposta para navegador. \"render :destroy\": Procuraria um template de tela. \"head :not_found\": 404 informaria que o recurso não existe."
  }
 ]

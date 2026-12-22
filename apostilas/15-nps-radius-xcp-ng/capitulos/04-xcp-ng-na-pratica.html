@@ -1,0 +1,112 @@
+<h2>XCP-ng na prática: instalação, redes, comandos, migração e backup</h2>
+
+<p>O capítulo 2 mostrou a arquitetura. Agora o foco é operar: o que se faz e com qual comando.</p>
+
+<svg viewBox="0 0 620 143" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três camadas de rede no XCP-ng: PIF é a ligação física do host, network é o switch virtual e VIF é a placa virtual da VM.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">A rede do XCP-ng em três objetos</text>
+<rect x="0" y="36" width="200" height="97" rx="8" fill="#0b4f8f"/>
+<text x="100" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">PIF</text>
+<text x="100" y="80" font-size="11" fill="#ffffff" text-anchor="middle">interface que sai</text>
+<text x="100" y="99" font-size="11" fill="#ffffff" text-anchor="middle">do host (placa,</text>
+<text x="100" y="118" font-size="11" fill="#ffffff" text-anchor="middle">VLAN ou bond)</text>
+<rect x="210" y="36" width="200" height="97" rx="8" fill="#12603a"/>
+<text x="310" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Network</text>
+<text x="310" y="80" font-size="11" fill="#ffffff" text-anchor="middle">switch virtual</text>
+<text x="310" y="99" font-size="11" fill="#ffffff" text-anchor="middle">(Open vSwitch)</text>
+<text x="310" y="118" font-size="11" fill="#ffffff" text-anchor="middle">externo ou interno</text>
+<rect x="420" y="36" width="200" height="97" rx="8" fill="#7a4b00"/>
+<text x="520" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">VIF</text>
+<text x="520" y="80" font-size="11" fill="#ffffff" text-anchor="middle">placa de rede</text>
+<text x="520" y="99" font-size="11" fill="#ffffff" text-anchor="middle">virtual de</text>
+<text x="520" y="118" font-size="11" fill="#ffffff" text-anchor="middle">uma VM</text>
+</svg>
+
+<h3>Instalação</h3>
+<p>Instala-se a partir da ISO, em pendrive (ou por PXE, ou pela imagem netinstall). O XCP-ng é uma distribuição Linux especializada e pede um <strong>disco dedicado</strong>; o particionamento é automático.</p>
+<ul>
+<li>Escolhe-se o disco do sistema e, em passo separado, o disco do <strong>SR</strong> das VMs. A documentação recomenda <strong>EXT</strong> no lugar de LVM para ter provisionamento fino.</li>
+<li>A senha definida na instalação é a do usuário <code>root</code>, usada no SSH e na XAPI.</li>
+<li>O modo de arranque escolhido (UEFI ou BIOS) <strong>não pode ser trocado depois</strong>.</li>
+<li>Deve-se usar sempre um servidor <strong>NTP</strong>.</li>
+</ul>
+
+<h3>Redes</h3>
+<p>O XCP-ng usa o <strong>Open vSwitch</strong>. Uma <strong>network</strong> com PIF é <strong>externa</strong> (chega à rede física); sem PIF é <strong>interna</strong> (só liga VMs do mesmo host). A VLAN (IEEE 802.1Q) é criada no host: a marcação é feita pelo XCP-ng e a VM não precisa saber de nada.</p>
+<p>Um <strong>bond</strong> agrega duas ou mais placas:</p>
+<table>
+<tr><th>Modo do bond</th><th>Como trabalha</th><th>Exigência no switch</th></tr>
+<tr><td>balance-slb (padrão)</td><td>ativo-ativo, distribui por MAC de origem</td><td>nenhuma</td></tr>
+<tr><td>active-backup</td><td>um link ativo; os outros de reserva</td><td>nenhuma</td></tr>
+<tr><td>lacp</td><td>agregação 802.3ad</td><td>portas configuradas como LACP</td></tr>
+</table>
+<p>No balance-slb, uma única VIF usa um link de cada vez: uma VM sozinha não passa da velocidade de uma placa.</p>
+
+<h3>Os comandos xe</h3>
+<p>A sintaxe é <code>xe objeto-ação parâmetro=valor</code>.</p>
+<pre><code>xe host-list
+xe vm-list power-state=running
+xe vm-shutdown uuid=VM            # com force=true, é como puxar da tomada
+xe vm-snapshot uuid=VM new-name-label=antes-da-atualizacao
+xe vm-clone    uuid=VM new-name-label=copia-rapida
+xe vm-copy     uuid=VM new-name-label=copia-completa
+xe vm-migrate  uuid=VM host-uuid=DESTINO
+xe pool-join   master-address=IP master-username=root master-password=SENHA
+xe sr-create   host-uuid=H type=ext content-type=user name-label="Local Ext" device-config:device=/dev/sdaX
+xe bond-create network-uuid=REDE pif-uuids=PIF1,PIF2 mode=balance-slb</code></pre>
+<ul>
+<li><code>pool-join</code> é executado <strong>no host que vai entrar</strong>, apontando para o coordenador.</li>
+<li>Sem as ferramentas de VM, uma VM HVM só é desligada com <code>force=true</code>.</li>
+<li><code>sr-create</code> com um disco <strong>formata</strong> o dispositivo.</li>
+</ul>
+
+<h3>Snapshot, checkpoint, clone e cópia</h3>
+<table>
+<tr><th>Operação</th><th>O que gera</th><th>Ponto de prova</th></tr>
+<tr><td>snapshot</td><td>retrato dos discos da VM</td><td>permite reverter</td></tr>
+<tr><td>checkpoint</td><td>retrato dos discos <strong>e da memória</strong></td><td>permite retomar o estado em execução</td></tr>
+<tr><td>clone</td><td>nova VM usando a clonagem rápida do armazenamento, quando há</td><td>depende da cadeia copy-on-write</td></tr>
+<tr><td>copy</td><td>nova VM com discos <strong>completos</strong></td><td>independente da origem</td></tr>
+</table>
+<p>Snapshot não é backup: ele fica no mesmo armazenamento da VM e some junto se o armazenamento for perdido.</p>
+
+<h3>Tipos de migração</h3>
+<table>
+<tr><th>Tipo</th><th>A VM para?</th><th>Quando usar</th></tr>
+<tr><td>Ao vivo (live)</td><td>não</td><td>mesmo pool, armazenamento compartilhado</td></tr>
+<tr><td>Ao vivo com disco (storage motion)</td><td>não</td><td>mudar de SR, host com disco local ou outro pool</td></tr>
+<tr><td>Morna (warm)</td><td>só no final</td><td>recurso do Xen Orchestra quando a ao vivo não é possível</td></tr>
+<tr><td>Fria (cold)</td><td>sim</td><td>VM desligada; a mais robusta</td></tr>
+</table>
+<p>Para esvaziar um host antes da manutenção: <code>xe host-disable</code> (impede novas VMs) e depois <code>xe host-evacuate</code> (migra ao vivo as que estão rodando).</p>
+<p>Cuidado com a memória dinâmica: durante a migração ao vivo, a RAM da VM é reduzida ao <strong>mínimo dinâmico</strong> configurado; um mínimo baixo demais pode travar o sistema convidado.</p>
+
+<h3>Atualizações</h3>
+<p>Atualiza-se por repositórios <code>yum</code> ou, de preferência, pelo Xen Orchestra. A função <strong>Rolling Pool Update</strong> migra as VMs, atualiza e reinicia os hosts um a um, sem desligar as VMs; exige pool com pelo menos 2 hosts e armazenamento compartilhado. Regra que não muda: <strong>primeiro o coordenador (master)</strong>. Desativa-se o HA durante a atualização para evitar fencing acidental.</p>
+
+<h3>Backup no Xen Orchestra</h3>
+<table>
+<tr><th>Modo</th><th>O que faz</th><th>Nome anterior</th></tr>
+<tr><td>Backup completo</td><td>exporta a VM inteira para o repositório</td><td>—</td></tr>
+<tr><td>Backup incremental</td><td>depois do primeiro, envia só o que mudou</td><td>Delta Backup</td></tr>
+<tr><td>Disaster Recovery</td><td>replica a VM completa para outro SR</td><td>Full replication</td></tr>
+<tr><td>Continuous Replication</td><td>replica por incrementos para outro SR ou pool</td><td>Incremental replication</td></tr>
+</table>
+<p>Além dos discos, salvam-se os <strong>metadados do pool</strong>: pelo Xen Orchestra ou com <code>xe pool-dump-database file-name=pool-backup.db</code>.</p>
+
+<div class="atencao">
+<ul>
+<li>clone pode depender da origem (copy-on-write); copy é independente.</li>
+<li>Snapshot fica no mesmo SR e não substitui backup.</li>
+<li>Somente o LACP exige configuração no switch.</li>
+<li>Antes de evacuar um host, desabilite-o.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>PIF, network e VIF; Open vSwitch; VLAN no host.</li>
+<li>xe objeto-ação; pool-join roda no host que entra.</li>
+<li>Migração ao vivo, com disco, morna e fria.</li>
+<li>Atualize o master primeiro; RPU exige armazenamento compartilhado.</li>
+</ul>
+</div>

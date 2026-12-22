@@ -23,3 +23,10 @@ Rascunho escrito em 22/12/2026 por Claude Opus, lido primeiro com WebFetch (resu
 - Lista dos papéis da 1ª edição de Beck (programador, cliente, testador, tracker, coach, consultor, chefe): não conferida; o texto usa só os 4 da Agile Alliance.
 - "Ciclos de uma a quatro semanas" do livro de Beck: só aparece na apostila 08 (cap. 14, lá marcada como doutrina); as páginas do livro na O'Reilly não abriram sem login. O capítulo 1 desta apostila cita isso como "não conferido".
 - "Flush não é commit (ainda pode haver rollback)": decorre do Hibernate (o flush executa INSERT/UPDATE/DELETE e acontece antes do commit) e do conceito de transação da apostila 06, cap. 10; não há frase literal com essas palavras nas fontes.
+
+## Capítulos de aprofundamento (22/12/2026, Claude Sonnet 5.6)
+
+Páginas baixadas nesta data com curl e conferidas por busca no texto (trechos pertinentes, não as páginas inteiras). Nenhum comando ou código foi executado. Ainda sem revisão independente.
+
+- Cap. 3 (XP): extremeprogramming.org/rules/ userstories, spike, velocity, planninggame, iterationplanning, functionaltests, unittests, releaseoften, standupmeeting, movepeople, crccards, early. As contas de velocidade são exemplos próprios; "ponto" é a unidade dos exemplos (Wells fala em semanas e dias ideais).
+- Cap. 4 (ORM): especificação Jakarta Persistence 3.1 (versão, orphanRemoval, bloqueio, fetch join, operações em massa); Hibernate 6.6 Introduction; comparação Active Record x Data Mapper já conferida no cap. 2 (catálogo de Fowler). Os trechos Java não foram compilados.

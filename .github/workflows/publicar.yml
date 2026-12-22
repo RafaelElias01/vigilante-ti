@@ -14,6 +14,7 @@ permissions:
   contents: read
   pages: write
   issues: write
+  actions: read # baixar a cópia do estado quando o cache se perde
   id-token: write
 
 concurrency:
@@ -28,23 +29,41 @@ jobs:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - run: npm test
       # O estado ("o que já vi") passa de uma rodada para outra pelo cache.
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: dados
           key: estado-v1-${{ github.run_id }}
           restore-keys: estado-v1-
-      - run: npm run vigiar
-      - uses: actions/upload-pages-artifact@v3
+      # Cache perdido faria toda vaga aberta voltar como "nova": usa a cópia da última rodada.
+      # Só vale artefato gerado por rodada da main deste repositório.
+      - name: recupera o estado se o cache se perdeu
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f dados/estado.json ] && exit 0
+          id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=estado&per_page=100" --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | .[0].id // empty')"
+          if [ -z "$id" ]; then
+            echo '::warning::sem estado salvo (cache e cópia): as vagas abertas serão avisadas como novas'
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > estado.zip
+          mkdir -p dados
+          unzip -o estado.zip -d dados
+          rm estado.zip
+      # Push só remonta a página com a coleta de hoje (não depende do PCI estar no ar);
+      # sem coleta de hoje ou com a regra mudada, lê o site como sempre.
+      - run: npm run vigiar -- ${{ github.event_name == 'push' && '--montar' || '' }}
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: saida/site
       - id: pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
       # Vaga nova: abre uma issue e o GitHub avisa por e-mail quem acompanha o repositório.
       # Se falhar, a rodada falha, o estado não é guardado e o aviso sai na próxima.
       - name: avisa vaga nova
@@ -52,8 +71,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f saida/aviso.md ]; then
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat saida/aviso-titulo.txt)" --body-file saida/aviso.md --assignee "$GITHUB_REPOSITORY_OWNER"
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat saida/aviso-titulo.txt)" --body-file saida/aviso.md --assignee "$GITHUB_REPOSITORY_OWNER" \
+              || gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat saida/aviso-titulo.txt)" --body-file saida/aviso.md
           fi
+      # Depois do aviso: se ele falhou, a cópia do estado também não anda.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: estado
+          path: dados
+          retention-days: 90
       # Rodada diária que falhou: abre uma issue (ou comenta na que já está aberta), para o
       # GitHub avisar por e-mail. A página antiga continua no ar.
       - name: avisa rodada que falhou

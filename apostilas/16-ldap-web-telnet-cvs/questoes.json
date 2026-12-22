@@ -553,5 +553,695 @@
     ],
     "correta": 3,
     "comentario": "Certa: \"não pode recusar, porque todos precisam suportar o NVT básico.\" Pode-se sempre recusar um pedido para ligar uma opção, nunca um pedido para desligar: sem a opção, vale o NVT. Sobre as demais: \"pode recusar, desde que responda WILL ECHO.\": Pedido para desligar não se recusa; a resposta ao DONT é WONT. \"só atende se a opção tiver sido negociada por subnegociação (SB).\": A subnegociação (SB) detalha parâmetros de uma opção, como o tamanho da janela no NAWS; não é condição para desligar. \"deve encerrar a conexão e abrir outra sem a opção.\": Desligar uma opção não exige nova conexão. \"pode ignorar o pedido, pois o eco é padrão do NVT.\": Pela RFC 857, o padrão é sem eco (WONT ECHO e DONT ECHO)."
+  },
+  {
+    "id": "D038",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "No comando ldapsearch, a opção -x indica que o cliente deve:",
+    "alternativas": [
+      "perguntar a senha no terminal ao usuário.",
+      "exigir StartTLS antes de qualquer operação.",
+      "ler o filtro de pesquisa de um arquivo.",
+      "usar autenticação simples em vez de SASL.",
+      "pesquisar somente os filhos diretos da base."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"usar autenticação simples em vez de SASL.\" Sem -x, a ferramenta tenta SASL. Sobre as demais: \"perguntar a senha no terminal ao usuário.\": Quem pergunta a senha é -W. \"exigir StartTLS antes de qualquer operação.\": StartTLS é pedido por -Z ou -ZZ. \"ler o filtro de pesquisa de um arquivo.\": Arquivo de filtros é a opção -f. \"pesquisar somente os filhos diretos da base.\": O escopo é definido por -s."
+  },
+  {
+    "id": "D039",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "A diferença entre as opções -Z e -ZZ das ferramentas do OpenLDAP é que:",
+    "alternativas": [
+      "-ZZ exige que o StartTLS tenha sucesso; -Z apenas o solicita.",
+      "-Z ativa o Bind anônimo; -ZZ ativa o Bind com SASL EXTERNAL.",
+      "-Z cifra só a senha do usuário; -ZZ cifra também o filtro enviado.",
+      "-Z vale para pesquisas; -ZZ vale apenas para as alterações.",
+      "-Z usa a porta 636; -ZZ usa a porta 3269 do catálogo global."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"-ZZ exige que o StartTLS tenha sucesso; -Z apenas o solicita.\" Com -ZZ, a operação é interrompida se o TLS falhar. Sobre as demais: \"-Z ativa o Bind anônimo; -ZZ ativa o Bind com SASL EXTERNAL.\": Nenhuma trata do tipo de Bind. \"-Z cifra só a senha do usuário; -ZZ cifra também o filtro enviado.\": O TLS protege a conexão inteira. \"-Z vale para pesquisas; -ZZ vale apenas para as alterações.\": As duas valem para as várias ferramentas e operações. \"-Z usa a porta 636; -ZZ usa a porta 3269 do catálogo global.\": Ambas se referem à operação StartTLS, não a portas."
+  },
+  {
+    "id": "D040",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Na URL ldap://srv/dc=camara,dc=rs?cn,mail?sub?(uid=ana), os campos entre interrogações são, na ordem:",
+    "alternativas": [
+      "escopo, atributos e filtro.",
+      "atributos, escopo e filtro.",
+      "atributos, filtro e escopo.",
+      "base, porta e senha.",
+      "filtro, escopo e atributos."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"atributos, escopo e filtro.\" É a ordem definida pela RFC 4516. Sobre as demais: \"escopo, atributos e filtro.\": Os atributos vêm antes do escopo. \"atributos, filtro e escopo.\": O escopo vem antes do filtro. \"base, porta e senha.\": A base vem antes da primeira interrogação e não há senha na URL. \"filtro, escopo e atributos.\": A ordem está invertida."
+  },
+  {
+    "id": "D041",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Uma aplicação faz Bind com DN correto e senha errada. O código de resultado esperado é:",
+    "alternativas": [
+      "68 (entryAlreadyExists)",
+      "49 (invalidCredentials)",
+      "10 (referral)",
+      "50 (insufficientAccessRights)",
+      "32 (noSuchObject)"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"49 (invalidCredentials)\" Credenciais inválidas no Bind. Sobre as demais: \"68 (entryAlreadyExists)\": Ocorre ao criar um DN que já existe. \"10 (referral)\": Manda procurar em outro servidor. \"50 (insufficientAccessRights)\": Indica falta de permissão, com o cliente já identificado. \"32 (noSuchObject)\": Indica que a entrada não existe."
+  },
+  {
+    "id": "D042",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Ao tentar excluir a entrada ou=pessoas, que ainda contém usuários, o servidor deve responder com:",
+    "alternativas": [
+      "sizeLimitExceeded",
+      "timeLimitExceeded",
+      "entryAlreadyExists",
+      "notAllowedOnNonLeaf",
+      "invalidCredentials"
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"notAllowedOnNonLeaf\" A exclusão só se aplica a entradas sem filhos. Sobre as demais: \"sizeLimitExceeded\": Refere-se a resultados de pesquisa além do limite. \"timeLimitExceeded\": Refere-se ao tempo de processamento. \"entryAlreadyExists\": Refere-se a criação de DN repetido. \"invalidCredentials\": Refere-se ao Bind."
+  },
+  {
+    "id": "D043",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Considere a ACL do slapd: access to attrs=userPassword by self write by anonymous auth by * none. O efeito é:",
+    "alternativas": [
+      "o anônimo lê a senha em claro antes de concluir a autenticação no Bind.",
+      "qualquer usuário autenticado lê a senha dos demais para conferi-la.",
+      "ninguém, nem o dono, pode alterar o atributo de senha da entrada.",
+      "a regra vale para todos os atributos da entrada, não só para a senha.",
+      "o dono troca a própria senha e o anônimo só pode usá-la para autenticar."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"o dono troca a própria senha e o anônimo só pode usá-la para autenticar.\" O nível auth permite o Bind sem permitir a leitura. Sobre as demais: \"o anônimo lê a senha em claro antes de concluir a autenticação no Bind.\": auth não concede leitura. \"qualquer usuário autenticado lê a senha dos demais para conferi-la.\": by * none nega os demais. \"ninguém, nem o dono, pode alterar o atributo de senha da entrada.\": by self write permite a alteração pelo dono. \"a regra vale para todos os atributos da entrada, não só para a senha.\": O alvo é attrs=userPassword."
+  },
+  {
+    "id": "D044",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre a avaliação das listas de controle de acesso no slapd, é correto afirmar:",
+    "alternativas": [
+      "todas as regras são somadas e prevalece a permissão mais ampla encontrada.",
+      "as regras só afetam o rootdn, e os demais usuários leem tudo sempre.",
+      "vale a primeira regra cujo alvo combina, por isso as específicas vêm antes.",
+      "o servidor ordena as regras sozinho, da mais restrita à mais aberta.",
+      "vale sempre a última regra do arquivo, que sobrescreve as anteriores."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"vale a primeira regra cujo alvo combina, por isso as específicas vêm antes.\" A ordem no arquivo importa. Sobre as demais: \"todas as regras são somadas e prevalece a permissão mais ampla encontrada.\": Não há soma: o slapd para na primeira que combina. \"as regras só afetam o rootdn, e os demais usuários leem tudo sempre.\": O rootdn tem acesso total; as regras afetam os outros. \"o servidor ordena as regras sozinho, da mais restrita à mais aberta.\": A ordem é a escrita pelo administrador. \"vale sempre a última regra do arquivo, que sobrescreve as anteriores.\": É o contrário."
+  },
+  {
+    "id": "D045",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Na replicação syncrepl do OpenLDAP, o modo refreshAndPersist se caracteriza por:",
+    "alternativas": [
+      "o consumer aceitar as escritas e o provider apenas receber as cópias.",
+      "reenviar o diretório inteiro a cada alteração de um único atributo.",
+      "o consumer consultar o provider apenas em intervalos fixos e desconectar.",
+      "manter a pesquisa aberta, com o provider enviando as mudanças ao consumer.",
+      "copiar o banco por backup manual, sem usar o protocolo LDAP."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"manter a pesquisa aberta, com o provider enviando as mudanças ao consumer.\" É a replicação do tipo push. Sobre as demais: \"o consumer aceitar as escritas e o provider apenas receber as cópias.\": Os papéis estão invertidos. \"reenviar o diretório inteiro a cada alteração de um único atributo.\": A sincronização é incremental. \"o consumer consultar o provider apenas em intervalos fixos e desconectar.\": Isso descreve o refreshOnly. \"copiar o banco por backup manual, sem usar o protocolo LDAP.\": A sincronização usa o protocolo LDAP Sync."
+  },
+  {
+    "id": "D046",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "No Active Directory, uma pesquisa em toda a floresta, sem TLS, é dirigida ao Catálogo Global na porta:",
+    "alternativas": [
+      "636",
+      "3269",
+      "389",
+      "2401",
+      "3268"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"3268\" O Catálogo Global usa 3268, e 3269 com TLS. Sobre as demais: \"636\": É a porta do LDAPS. \"3269\": É o Catálogo Global com TLS. \"389\": É a porta LDAP do domínio do controlador. \"2401\": É a porta do pserver do CVS."
+  },
+  {
+    "id": "D047",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "O mecanismo SASL que aproveita a identidade do certificado de cliente apresentado no TLS é o:",
+    "alternativas": [
+      "EXTERNAL",
+      "PLAIN",
+      "DIGEST-MD5",
+      "GSSAPI",
+      "ANONYMOUS"
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"EXTERNAL\" Ele usa a autenticação de uma camada inferior. Sobre as demais: \"PLAIN\": Envia identidade e senha. \"DIGEST-MD5\": É baseado em senha com desafio. \"GSSAPI\": Usa Kerberos V. \"ANONYMOUS\": Não identifica o cliente."
+  },
+  {
+    "id": "D048",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "No Apache 2.4, quando uma diretiva em <Directory> e outra em <Location> tratam do mesmo recurso, prevalece:",
+    "alternativas": [
+      "nenhuma, pois o conflito impede o servidor de iniciar.",
+      "a de <Directory>, pois o sistema de arquivos tem prioridade fixa.",
+      "a de <Location>, pois essa seção é mesclada depois.",
+      "a mais restritiva das duas, qualquer que seja o tipo de seção.",
+      "a que aparecer mais perto do início do arquivo de configuração."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"a de <Location>, pois essa seção é mesclada depois.\" A ordem é Directory, DirectoryMatch, Files e Location. Sobre as demais: \"nenhuma, pois o conflito impede o servidor de iniciar.\": Conflito entre seções é permitido e resolvido pela ordem. \"a de <Directory>, pois o sistema de arquivos tem prioridade fixa.\": Directory é aplicado antes e pode ser sobreposto. \"a mais restritiva das duas, qualquer que seja o tipo de seção.\": O Apache não escolhe pela severidade. \"a que aparecer mais perto do início do arquivo de configuração.\": A ordem entre tipos de seção não depende da posição."
+  },
+  {
+    "id": "D049",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "O comando que lista os módulos carregados pelo servidor Apache é:",
+    "alternativas": [
+      "httpd -l",
+      "httpd -M",
+      "httpd -t",
+      "httpd -S",
+      "htpasswd -c"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"httpd -M\" A opção -M mostra os módulos carregados. Sobre as demais: \"httpd -l\": Lista os módulos compilados dentro do binário. \"httpd -t\": Testa a sintaxe da configuração. \"httpd -S\": Mostra a interpretação dos VirtualHosts. \"htpasswd -c\": Cria um arquivo de senhas."
+  },
+  {
+    "id": "D050",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Ao executar htpasswd -c em um arquivo de senhas que já contém vários usuários, o resultado é:",
+    "alternativas": [
+      "apenas a senha do primeiro usuário do arquivo é substituída.",
+      "todas as senhas são convertidas para texto claro no arquivo.",
+      "o comando recusa a operação e exige a remoção manual do arquivo.",
+      "o novo usuário é acrescentado ao fim, preservando os demais.",
+      "o arquivo é recriado e os usuários anteriores se perdem."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"o arquivo é recriado e os usuários anteriores se perdem.\" A opção -c cria o arquivo. Sobre as demais: \"apenas a senha do primeiro usuário do arquivo é substituída.\": O arquivo inteiro é recriado. \"todas as senhas são convertidas para texto claro no arquivo.\": O arquivo não passa a guardar senhas em claro. \"o comando recusa a operação e exige a remoção manual do arquivo.\": Não há essa proteção. \"o novo usuário é acrescentado ao fim, preservando os demais.\": Isso ocorre quando se omite o -c."
+  },
+  {
+    "id": "D051",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Um site protegido com AuthType Basic precisa de HTTPS porque:",
+    "alternativas": [
+      "o Apache guarda a sessão em um cookie que exige conexão cifrada.",
+      "o navegador se recusa a enviar credenciais em conexões sem cifra.",
+      "o Basic só funciona quando o módulo mod_ssl gera o arquivo de senhas.",
+      "usuário e senha trafegam apenas codificados, sem cifra.",
+      "a diretiva Require valid-user só existe nos VirtualHosts da porta 443."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"usuário e senha trafegam apenas codificados, sem cifra.\" A codificação é reversível por qualquer um que capture o tráfego. Sobre as demais: \"o Apache guarda a sessão em um cookie que exige conexão cifrada.\": A autenticação Basic não usa cookie. \"o navegador se recusa a enviar credenciais em conexões sem cifra.\": Ele envia, e esse é o risco. \"o Basic só funciona quando o módulo mod_ssl gera o arquivo de senhas.\": O arquivo é criado com htpasswd, sem relação com TLS. \"a diretiva Require valid-user só existe nos VirtualHosts da porta 443.\": Require vale em qualquer porta."
+  },
+  {
+    "id": "D052",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Na regra RewriteRule ^(.*)$ https://exemplo.com$1 [R,L], o status devolvido ao navegador é:",
+    "alternativas": [
+      "307, pois o método da requisição é sempre preservado por padrão.",
+      "200, pois a flag L entrega o conteúdo sem avisar o navegador.",
+      "302, pois a flag R sem número gera redirecionamento temporário.",
+      "403, pois a combinação de R com L proíbe o acesso ao recurso.",
+      "301, pois todo redirecionamento de HTTP para HTTPS é permanente."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"302, pois a flag R sem número gera redirecionamento temporário.\" Para permanente, escreve-se R=301. Sobre as demais: \"307, pois o método da requisição é sempre preservado por padrão.\": O padrão da flag R é 302. \"200, pois a flag L entrega o conteúdo sem avisar o navegador.\": L apenas encerra o processamento das regras. \"403, pois a combinação de R com L proíbe o acesso ao recurso.\": Quem proíbe é a flag F. \"301, pois todo redirecionamento de HTTP para HTTPS é permanente.\": O destino ser HTTPS não muda o padrão da flag."
+  },
+  {
+    "id": "D053",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "A flag de RewriteRule que faz o servidor responder com 403 é:",
+    "alternativas": [
+      "L",
+      "F",
+      "NC",
+      "P",
+      "QSA"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"F\" F significa forbidden. Sobre as demais: \"L\": L encerra o processamento das regras. \"NC\": NC ignora maiúsculas e minúsculas. \"P\": P repassa a requisição como proxy. \"QSA\": QSA acrescenta a query string original."
+  },
+  {
+    "id": "D054",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Em relação ao formato common, o formato de log combined acrescenta:",
+    "alternativas": [
+      "o corpo da requisição e os cookies.",
+      "os cabeçalhos Referer e User-Agent.",
+      "o status e o tamanho da resposta.",
+      "o IP do cliente e a data do pedido.",
+      "o nome do MPM e o número do processo."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"os cabeçalhos Referer e User-Agent.\" São os dois campos finais da definição. Sobre as demais: \"o corpo da requisição e os cookies.\": Não fazem parte de nenhum dos dois formatos. \"o status e o tamanho da resposta.\": Esses já fazem parte do common. \"o IP do cliente e a data do pedido.\": Também já estão no common. \"o nome do MPM e o número do processo.\": Não constam do formato."
+  },
+  {
+    "id": "D055",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Os valores padrão de AllowOverride e de KeepAlive no Apache 2.4 são, respectivamente:",
+    "alternativas": [
+      "All e Off.",
+      "AuthConfig e On.",
+      "All e On.",
+      "None e Off.",
+      "None e On."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"None e On.\" O .htaccess é ignorado por padrão e as conexões persistentes ficam ligadas. Sobre as demais: \"All e Off.\": Os dois estão invertidos em relação ao padrão. \"AuthConfig e On.\": AuthConfig é um valor possível, não o padrão. \"All e On.\": O AllowOverride padrão é None. \"None e Off.\": O KeepAlive vem ligado."
+  },
+  {
+    "id": "D056",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "No mod_proxy_balancer, o método bybusyness escolhe o servidor de destino conforme:",
+    "alternativas": [
+      "o número de requisições pendentes em cada um.",
+      "os sinais periódicos enviados pelos servidores.",
+      "o endereço IP do cliente que fez o pedido.",
+      "a contagem de requisições, com os pesos.",
+      "o volume de bytes transferido por cada um."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"o número de requisições pendentes em cada um.\" Recebe o pedido quem está menos ocupado. Sobre as demais: \"os sinais periódicos enviados pelos servidores.\": Esse é o heartbeat. \"o endereço IP do cliente que fez o pedido.\": Isso descreve o ip_hash do Nginx. \"a contagem de requisições, com os pesos.\": Esse é o byrequests. \"o volume de bytes transferido por cada um.\": Esse é o bytraffic."
+  },
+  {
+    "id": "D057",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre o carregamento de módulos no Apache, a diretiva usada para carregar um DSO é:",
+    "alternativas": [
+      "CustomLog",
+      "ProxyPass",
+      "ServerTokens",
+      "LoadModule",
+      "AllowOverride"
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"LoadModule\" Ela carrega o objeto compartilhado. Sobre as demais: \"CustomLog\": Define o log de acesso. \"ProxyPass\": Cria o repasse de um proxy reverso. \"ServerTokens\": Controla o cabeçalho Server. \"AllowOverride\": Controla o que o .htaccess pode mudar."
+  },
+  {
+    "id": "D058",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Com location /img/ { alias /dados/fotos/; }, a requisição /img/a.png lê o arquivo:",
+    "alternativas": [
+      "/img/dados/fotos/a.png",
+      "/dados/fotos/a.png",
+      "/usr/share/nginx/img/a.png",
+      "/dados/fotos/img/a.png",
+      "/dados/img/a.png"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"/dados/fotos/a.png\" O alias substitui o trecho que casou no location. Sobre as demais: \"/img/dados/fotos/a.png\": O caminho do alias não é anexado depois da URI. \"/usr/share/nginx/img/a.png\": O alias define o diretório; não se usa outro padrão. \"/dados/fotos/img/a.png\": Seria o resultado com root no lugar de alias. \"/dados/img/a.png\": O diretório fotos faz parte do alias."
+  },
+  {
+    "id": "D059",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Com location /i/ { root /data/w3; }, a requisição /i/top.gif é atendida pelo arquivo:",
+    "alternativas": [
+      "/data/w3/i/top.gif",
+      "/data/w3/top.gif",
+      "/data/i/w3/top.gif",
+      "/i/data/w3/top.gif",
+      "/data/w3/i/i/top.gif"
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"/data/w3/i/top.gif\" O root concatena a URI inteira ao caminho. Sobre as demais: \"/data/w3/top.gif\": Seria o efeito de alias /data/w3/. \"/data/i/w3/top.gif\": A ordem dos diretórios não muda. \"/i/data/w3/top.gif\": O root vem antes da URI. \"/data/w3/i/i/top.gif\": A URI é acrescentada uma única vez."
+  },
+  {
+    "id": "D060",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Há location /a/ com proxy_pass http://app/; e a requisição é /a/x. O servidor de destino recebe:",
+    "alternativas": [
+      "/x",
+      "/a/x",
+      "/a/a/x",
+      "/app/x",
+      "/"
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"/x\" Com URI no proxy_pass, o trecho do location é substituído por ela. Sobre as demais: \"/a/x\": Isso ocorre quando o proxy_pass não tem URI. \"/a/a/x\": Não há duplicação do prefixo. \"/app/x\": app é o nome do grupo de servidores, não um caminho. \"/\": O restante da URI é preservado."
+  },
+  {
+    "id": "D061",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre a escolha do location no Nginx, é correto afirmar:",
+    "alternativas": [
+      "entre os prefixos, vale o primeiro escrito, qualquer que seja o tamanho.",
+      "o location exato só é consultado depois de todas as expressões regulares.",
+      "entre as expressões regulares, vale a primeira que casar na ordem do arquivo.",
+      "o modificador ~* torna a comparação sensível a maiúsculas e minúsculas.",
+      "uma regex nunca vence um prefixo comum que também casou com a URI."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"entre as expressões regulares, vale a primeira que casar na ordem do arquivo.\" Entre prefixos vale o mais longo; entre regex, a ordem. Sobre as demais: \"entre os prefixos, vale o primeiro escrito, qualquer que seja o tamanho.\": Vale o mais longo. \"o location exato só é consultado depois de todas as expressões regulares.\": Ele é testado primeiro e encerra a busca. \"o modificador ~* torna a comparação sensível a maiúsculas e minúsculas.\": ~* ignora a diferença. \"uma regex nunca vence um prefixo comum que também casou com a URI.\": Vence, salvo se o prefixo tiver ^~ ou houver location exato."
+  },
+  {
+    "id": "D062",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Há três blocos com server_name *.exemplo.org, mail.* e um nome por regex. Para o Host mail.exemplo.org, o escolhido é:",
+    "alternativas": [
+      "*.exemplo.org",
+      "nenhum, e a conexão é recusada com erro 500",
+      "o bloco com expressão regular",
+      "mail.*",
+      "o primeiro bloco do arquivo, ignorando os nomes"
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"*.exemplo.org\" Curinga iniciado por asterisco precede o terminado em asterisco e as regex. Sobre as demais: \"nenhum, e a conexão é recusada com erro 500\": Sempre há um servidor para atender a porta. \"o bloco com expressão regular\": As regex são testadas por último. \"mail.*\": Vem depois do curinga com asterisco no início. \"o primeiro bloco do arquivo, ignorando os nomes\": O primeiro só é padrão quando nada combina."
+  },
+  {
+    "id": "D063",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "A diretiva try_files $uri $uri/ /index.html; faz o Nginx:",
+    "alternativas": [
+      "testar três arquivos de configuração antes de recarregar o serviço.",
+      "tentar o arquivo, depois o diretório e, se faltarem, usar /index.html.",
+      "redirecionar com 301 toda URI para o diretório do index.html.",
+      "repassar o pedido a três servidores, na ordem em que aparecem.",
+      "servir sempre /index.html, mesmo quando o arquivo pedido existe."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"tentar o arquivo, depois o diretório e, se faltarem, usar /index.html.\" Os argumentos são testados em ordem e o último é a reserva. Sobre as demais: \"testar três arquivos de configuração antes de recarregar o serviço.\": Testar configuração é nginx -t. \"redirecionar com 301 toda URI para o diretório do index.html.\": try_files não emite 301 nesse caso. \"repassar o pedido a três servidores, na ordem em que aparecem.\": Os argumentos são caminhos, não servidores. \"servir sempre /index.html, mesmo quando o arquivo pedido existe.\": O index.html só é usado se os anteriores falharem."
+  },
+  {
+    "id": "D064",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Em um bloco upstream, o parâmetro backup indica um servidor que:",
+    "alternativas": [
+      "guarda uma cópia dos logs e do cache dos demais servidores.",
+      "recebe pedidos quando os servidores principais estão indisponíveis.",
+      "recebe o dobro de requisições por ter mais capacidade de processamento.",
+      "foi retirado manualmente e nunca mais recebe nenhuma requisição.",
+      "atende apenas os clientes que têm o mesmo endereço IP do anterior."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"recebe pedidos quando os servidores principais estão indisponíveis.\" Fica de reserva. Sobre as demais: \"guarda uma cópia dos logs e do cache dos demais servidores.\": Não se trata de cópia de dados. \"recebe o dobro de requisições por ter mais capacidade de processamento.\": Capacidade se expressa com weight. \"foi retirado manualmente e nunca mais recebe nenhuma requisição.\": Isso é o parâmetro down. \"atende apenas os clientes que têm o mesmo endereço IP do anterior.\": Afinidade por IP é o ip_hash."
+  },
+  {
+    "id": "D065",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Com limit_req_zone rate=1r/s e limit_req zone=ip burst=5 (sem nodelay), uma rajada que excede o limite é:",
+    "alternativas": [
+      "atrasada até o tamanho do burst e recusada com 503 além dele.",
+      "recusada por inteiro a partir da segunda requisição, com 404.",
+      "atendida de imediato até o burst e respondida com 301 além dele.",
+      "desviada para o servidor marcado como backup no upstream.",
+      "aceita sem limite, pois burst aumenta a taxa definida na zona."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"atrasada até o tamanho do burst e recusada com 503 além dele.\" O padrão de recusa é o status 503. Sobre as demais: \"recusada por inteiro a partir da segunda requisição, com 404.\": Há a tolerância do burst. \"atendida de imediato até o burst e respondida com 301 além dele.\": O atendimento imediato exige nodelay, e a recusa não é 301. \"desviada para o servidor marcado como backup no upstream.\": limit_req não faz balanceamento. \"aceita sem limite, pois burst aumenta a taxa definida na zona.\": O burst é uma fila finita."
+  },
+  {
+    "id": "D066",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Uma requisição envia um corpo de 5 MB a um Nginx com a configuração padrão de client_max_body_size. A resposta é:",
+    "alternativas": [
+      "503, pois a taxa de requisições foi excedida.",
+      "200, pois não existe limite padrão para o corpo.",
+      "404, pois o recurso de envio não foi encontrado.",
+      "413, pois o limite padrão é de 1 MB.",
+      "403, pois o endereço do cliente foi negado."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"413, pois o limite padrão é de 1 MB.\" Acima do limite o Nginx devolve Request Entity Too Large. Sobre as demais: \"503, pois a taxa de requisições foi excedida.\": 503 é o padrão do limit_req. \"200, pois não existe limite padrão para o corpo.\": Há o padrão de 1m. \"404, pois o recurso de envio não foi encontrado.\": O problema é o tamanho do corpo. \"403, pois o endereço do cliente foi negado.\": 403 viria de regra de acesso."
+  },
+  {
+    "id": "D067",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "No rewrite do Nginx, a flag que devolve ao cliente um redirecionamento 301 é:",
+    "alternativas": [
+      "backup",
+      "break",
+      "redirect",
+      "last",
+      "permanent"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"permanent\" permanent gera 301 e redirect gera 302. Sobre as demais: \"backup\": É parâmetro de servidor no upstream. \"break\": Para o processamento das regras no location atual. \"redirect\": Gera o redirecionamento temporário 302. \"last\": Reinicia a busca de location sem redirecionar o cliente."
+  },
+  {
+    "id": "D068",
+    "capitulo": "07-telnet-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "No TELNET, o NVT (Network Virtual Terminal) serve para:",
+    "alternativas": [
+      "cifrar a sessão antes de o usuário digitar a senha de acesso.",
+      "autenticar o servidor por meio de uma chave pública do host.",
+      "oferecer um terminal mínimo comum, para o qual cada lado traduz o seu.",
+      "emular o hardware completo do servidor na máquina do cliente.",
+      "dividir a conexão em vários canais lógicos independentes."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"oferecer um terminal mínimo comum, para o qual cada lado traduz o seu.\" Assim equipamentos diferentes se entendem. Sobre as demais: \"cifrar a sessão antes de o usuário digitar a senha de acesso.\": O NVT não cifra nada. \"autenticar o servidor por meio de uma chave pública do host.\": Isso é recurso do SSH. \"emular o hardware completo do servidor na máquina do cliente.\": É só um modelo de terminal. \"dividir a conexão em vários canais lógicos independentes.\": O TELNET tem um único fluxo."
+  },
+  {
+    "id": "D069",
+    "capitulo": "07-telnet-a-fundo",
+    "dificuldade": "dificil",
+    "enunciado": "Um usuário quer descartar a saída de um programa remoto sem encerrá-lo. O comando TELNET adequado é:",
+    "alternativas": [
+      "No Operation (NOP)",
+      "Abort Output (AO)",
+      "Erase Line (EL)",
+      "Interrupt Process (IP)",
+      "Are You There (AYT)"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"Abort Output (AO)\" AO para de enviar a saída ao usuário sem parar o processo. Sobre as demais: \"No Operation (NOP)\": Não realiza ação. \"Erase Line (EL)\": Apaga a linha que está sendo digitada. \"Interrupt Process (IP)\": Interrompe o próprio processo. \"Are You There (AYT)\": Apenas pede um sinal de vida."
+  },
+  {
+    "id": "D070",
+    "capitulo": "07-telnet-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "A subnegociação no TELNET, usada para enviar parâmetros de uma opção, é delimitada por:",
+    "alternativas": [
+      "EC e EL",
+      "DO e DONT",
+      "WILL e WONT",
+      "AO e AYT",
+      "SB e SE"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"SB e SE\" SB (250) abre e SE (240) fecha. Sobre as demais: \"EC e EL\": Apagam caractere e linha. \"DO e DONT\": São respostas e pedidos de ativação. \"WILL e WONT\": Oferecem ou recusam uma opção. \"AO e AYT\": São comandos de controle."
+  },
+  {
+    "id": "D071",
+    "capitulo": "07-telnet-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "No protocolo TELNET, um lado recebe o pedido para entrar em um modo em que já está. Segundo a RFC 854, ele deve:",
+    "alternativas": [
+      "não responder, para evitar um laço de negociação.",
+      "encerrar a conexão e exigir que o cliente se autentique outra vez.",
+      "responder com DONT para desligar a opção que estava ativa.",
+      "enviar o comando IP para interromper o processo remoto.",
+      "responder com WILL e repetir a confirmação a cada novo dado."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"não responder, para evitar um laço de negociação.\" A não resposta é essencial para não haver confirmações sem fim. Sobre as demais: \"encerrar a conexão e exigir que o cliente se autentique outra vez.\": Não há encerramento nesse caso. \"responder com DONT para desligar a opção que estava ativa.\": O pedido repetido não deve mudar o estado. \"enviar o comando IP para interromper o processo remoto.\": IP não tem relação com negociação. \"responder com WILL e repetir a confirmação a cada novo dado.\": Isso criaria o laço que se quer evitar."
+  },
+  {
+    "id": "D072",
+    "capitulo": "07-telnet-a-fundo",
+    "dificuldade": "dificil",
+    "enunciado": "O sinal Synch do TELNET, que permite a um comando urgente ultrapassar dados acumulados, combina:",
+    "alternativas": [
+      "a subnegociação do terminal com o comando Erase Line.",
+      "a marca de urgente do TCP com o comando Data Mark.",
+      "o fechamento da conexão com uma nova abertura na porta 22.",
+      "a opção de eco com o byte 255 enviado duas vezes.",
+      "um segundo canal UDP com o comando Are You There."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"a marca de urgente do TCP com o comando Data Mark.\" É o mecanismo definido na RFC 854. Sobre as demais: \"a subnegociação do terminal com o comando Erase Line.\": Nenhum dos dois trata de urgência. \"o fechamento da conexão com uma nova abertura na porta 22.\": A porta 22 é do SSH. \"a opção de eco com o byte 255 enviado duas vezes.\": O 255 duplicado representa um dado. \"um segundo canal UDP com o comando Are You There.\": O TELNET roda só sobre TCP, sem canal UDP."
+  },
+  {
+    "id": "D073",
+    "capitulo": "07-telnet-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "Sobre o SSH, em comparação com o TELNET, é correto afirmar:",
+    "alternativas": [
+      "autentica o servidor, cifra a sessão e permite vários canais na conexão.",
+      "usa a mesma porta 23 e apenas acrescenta a opção de eco cifrado.",
+      "dispensa autenticar o usuário, pois a chave do servidor já basta.",
+      "cifra somente a senha e envia os comandos seguintes em texto claro.",
+      "funciona sobre UDP, para reduzir a latência dos terminais remotos."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"autentica o servidor, cifra a sessão e permite vários canais na conexão.\" A arquitetura tem transporte, autenticação e conexão. Sobre as demais: \"usa a mesma porta 23 e apenas acrescenta a opção de eco cifrado.\": O SSH usa a porta 22 e é outro protocolo. \"dispensa autenticar o usuário, pois a chave do servidor já basta.\": Há um protocolo de autenticação do usuário. \"cifra somente a senha e envia os comandos seguintes em texto claro.\": A sessão inteira é cifrada. \"funciona sobre UDP, para reduzir a latência dos terminais remotos.\": Na prática roda sobre TCP."
+  },
+  {
+    "id": "D074",
+    "capitulo": "07-telnet-a-fundo",
+    "dificuldade": "facil",
+    "enunciado": "O teste telnet servidor 443 serve para verificar se:",
+    "alternativas": [
+      "a porta UDP 443 do servidor responde a datagramas.",
+      "a porta TCP 443 do servidor aceita conexão.",
+      "o servidor aceita login de administrador sem cifra.",
+      "o certificado HTTPS do servidor está dentro da validade.",
+      "o DNS do servidor tem registro reverso configurado."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"a porta TCP 443 do servidor aceita conexão.\" Não valida o certificado nem o conteúdo TLS. Sobre as demais: \"a porta UDP 443 do servidor responde a datagramas.\": O telnet usa TCP. \"o servidor aceita login de administrador sem cifra.\": Testa apenas a abertura da conexão. \"o certificado HTTPS do servidor está dentro da validade.\": O telnet não fala TLS. \"o DNS do servidor tem registro reverso configurado.\": Não consulta registros reversos."
+  },
+  {
+    "id": "D075",
+    "capitulo": "07-telnet-a-fundo",
+    "dificuldade": "dificil",
+    "enunciado": "No exemplo de troca do tipo de terminal (opção 24), quem envia IAC SB TERMINAL-TYPE SEND IAC SE é:",
+    "alternativas": [
+      "o lado que enviou WILL, que é quem pede o dado.",
+      "qualquer um dos lados, mesmo antes da negociação.",
+      "o cliente, imediatamente após abrir a conexão TCP.",
+      "um roteador intermediário que inspeciona a sessão.",
+      "o lado que enviou DO, em geral o servidor."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"o lado que enviou DO, em geral o servidor.\" Só quem pediu a informação pode solicitá-la. Sobre as demais: \"o lado que enviou WILL, que é quem pede o dado.\": Quem envia WILL é quem fornece a informação. \"qualquer um dos lados, mesmo antes da negociação.\": A subnegociação depende de DO e WILL trocados. \"o cliente, imediatamente após abrir a conexão TCP.\": Ele responde com IS; não pede. \"um roteador intermediário que inspeciona a sessão.\": A negociação ocorre entre as duas pontas."
+  },
+  {
+    "id": "D076",
+    "capitulo": "08-cvs-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "Após cvs import de um diretório de fontes, para começar a trabalhar no projeto é preciso:",
+    "alternativas": [
+      "executar commit no próprio diretório de origem, já transformado em cópia.",
+      "fazer checkout em outro local, pois o import não cria cópia de trabalho.",
+      "executar cvs init novamente sobre o diretório importado.",
+      "usar cvs release para liberar o diretório antes de editar.",
+      "mesclar a vendor tag com cvs update -j antes de qualquer edição."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"fazer checkout em outro local, pois o import não cria cópia de trabalho.\" O diretório de origem não é alterado. Sobre as demais: \"executar commit no próprio diretório de origem, já transformado em cópia.\": O import não transforma o diretório. \"executar cvs init novamente sobre o diretório importado.\": init cria um repositório. \"usar cvs release para liberar o diretório antes de editar.\": release encerra uma cópia de trabalho. \"mesclar a vendor tag com cvs update -j antes de qualquer edição.\": Não há o que mesclar logo após carregar um projeto próprio."
+  },
+  {
+    "id": "D077",
+    "capitulo": "08-cvs-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "O método de acesso do CVS que usa senha própria e, por padrão, a porta 2401 é o:",
+    "alternativas": [
+      "gserver",
+      "fork",
+      "local",
+      "ext",
+      "pserver"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"pserver\" A codificação da senha é trivial e não protege contra captura. Sobre as demais: \"gserver\": Usa GSSAPI. \"fork\": Executa o servidor localmente. \"local\": Acessa o sistema de arquivos. \"ext\": Usa um programa externo, como o SSH."
+  },
+  {
+    "id": "D078",
+    "capitulo": "08-cvs-a-fundo",
+    "dificuldade": "dificil",
+    "enunciado": "A linha C arquivo.c exibida por cvs update significa que:",
+    "alternativas": [
+      "o arquivo foi gravado no repositório junto com o update.",
+      "o arquivo foi copiado sem alterações a partir do repositório.",
+      "o arquivo não é conhecido pelo repositório nem ignorado.",
+      "houve conflito na mesclagem e o arquivo precisa de ajuste manual.",
+      "o arquivo é novo e aguarda o primeiro commit para existir."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"houve conflito na mesclagem e o arquivo precisa de ajuste manual.\" O CVS marca o trecho e guarda cópia .#arquivo.revisão. Sobre as demais: \"o arquivo foi gravado no repositório junto com o update.\": update não grava no repositório. \"o arquivo foi copiado sem alterações a partir do repositório.\": Atualização aparece como U ou P. \"o arquivo não é conhecido pelo repositório nem ignorado.\": Essa situação é o ponto de interrogação. \"o arquivo é novo e aguarda o primeiro commit para existir.\": Essa situação aparece marcada com A no update."
+  },
+  {
+    "id": "D079",
+    "capitulo": "08-cvs-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "Um arquivo que foi modificado localmente e também recebeu revisão nova no repositório aparece em cvs status como:",
+    "alternativas": [
+      "Needs Patch",
+      "Up-to-date",
+      "Locally Added",
+      "Locally Removed",
+      "Needs Merge"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"Needs Merge\" Há mudanças dos dois lados. Sobre as demais: \"Needs Patch\": Há revisão nova, sem modificação local. \"Up-to-date\": Significa igual à última revisão. \"Locally Added\": Arquivo novo ainda sem commit. \"Locally Removed\": Arquivo marcado para remoção."
+  },
+  {
+    "id": "D080",
+    "capitulo": "08-cvs-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "O comando que cria um ramo a partir das revisões da cópia de trabalho, sem mudar a cópia para ele, é:",
+    "alternativas": [
+      "cvs update -A",
+      "cvs update -j nome",
+      "cvs commit -b nome",
+      "cvs checkout -j nome",
+      "cvs tag -b nome"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"cvs tag -b nome\" O ramo é criado no repositório; para trabalhar nele usa-se update -r. Sobre as demais: \"cvs update -A\": Remove marcas sticky e volta ao tronco. \"cvs update -j nome\": Mescla mudanças de um ramo na cópia. \"cvs commit -b nome\": Não é a forma de criar ramos no CVS. \"cvs checkout -j nome\": Obtém uma cópia mesclando; não cria o ramo."
+  },
+  {
+    "id": "D081",
+    "capitulo": "08-cvs-a-fundo",
+    "dificuldade": "dificil",
+    "enunciado": "Depois de cvs update -j correcao, para que a mesclagem chegue ao repositório é preciso:",
+    "alternativas": [
+      "executar cvs export para publicar o resultado no repositório.",
+      "executar cvs tag -b correcao para confirmar a mesclagem.",
+      "nada, pois o update -j grava direto no tronco do repositório.",
+      "resolver eventuais conflitos e executar cvs commit.",
+      "executar cvs release -d para enviar as mudanças ao servidor."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"resolver eventuais conflitos e executar cvs commit.\" O -j altera apenas a cópia de trabalho. Sobre as demais: \"executar cvs export para publicar o resultado no repositório.\": export só extrai uma cópia. \"executar cvs tag -b correcao para confirmar a mesclagem.\": Isso criaria um ramo. \"nada, pois o update -j grava direto no tronco do repositório.\": update não grava. \"executar cvs release -d para enviar as mudanças ao servidor.\": release encerra a cópia e não envia mudanças."
+  },
+  {
+    "id": "D082",
+    "capitulo": "08-cvs-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "Para gerar uma cópia dos fontes de uma versão, sem os diretórios administrativos CVS, usa-se:",
+    "alternativas": [
+      "cvs checkout, sem informar tag nem data.",
+      "cvs update -A, na cópia de trabalho atual.",
+      "cvs export, informando uma tag ou uma data.",
+      "cvs import, informando a vendor tag.",
+      "cvs init, apontando para um diretório vazio."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"cvs export, informando uma tag ou uma data.\" É o comando próprio para distribuição. Sobre as demais: \"cvs checkout, sem informar tag nem data.\": checkout cria os diretórios CVS. \"cvs update -A, na cópia de trabalho atual.\": Apenas volta ao tronco. \"cvs import, informando a vendor tag.\": import leva fontes para dentro do repositório. \"cvs init, apontando para um diretório vazio.\": Cria um repositório."
+  },
+  {
+    "id": "D083",
+    "capitulo": "08-cvs-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "Com cvs watch on ativado em um arquivo, o desenvolvedor que vai alterá-lo deve usar:",
+    "alternativas": [
+      "cvs release",
+      "cvs edit",
+      "cvs admin -kb",
+      "cvs rdiff",
+      "cvs init"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"cvs edit\" O arquivo sai somente leitura, e edit avisa os observadores. Sobre as demais: \"cvs release\": Encerra a cópia de trabalho. \"cvs admin -kb\": Ajusta o modo binário. \"cvs rdiff\": Gera diferenças entre versões. \"cvs init\": Cria um repositório."
   }
 ]

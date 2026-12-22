@@ -2182,5 +2182,159 @@
     ],
     "correta": 1,
     "comentario": "Certa: Service mantém o trabalho em segundo plano. Activity é tela. Content provider compartilha dados. AndroidManifest é arquivo de declaração. Broadcast receiver só reage a avisos."
+  },
+  {
+    "id": "O157",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Um técnico escreveu um script .ps1 de inventário num Windows 11 recém-instalado, com a política de execução padrão do Windows cliente, e ele não rodou. A causa e a solução adequada são:",
+    "alternativas": [
+      "o arquivo precisa da permissão de execução dada por chmod +x antes de ser chamado.",
+      "o PowerShell só roda scripts com a extensão .bat; basta renomear o arquivo.",
+      "a primeira linha precisa ser #!/bin/bash para o Windows achar o interpretador.",
+      "a política Restricted não roda scripts; é preciso mudar a política de execução.",
+      "scripts só rodam no Windows Server, pois o cliente aceita apenas comandos digitados."
+    ],
+    "correta": 3,
+    "comentario": "Certa: no Windows cliente a política padrão é Restricted, que não deixa rodar scripts; ela precisa ser alterada, por exemplo com Set-ExecutionPolicy. As outras: chmod é do Linux; a extensão de script do PowerShell é .ps1, e .bat é do prompt de comando; o shebang do bash não resolve a política do Windows; o Windows cliente executa scripts quando a política permite."
+  },
+  {
+    "id": "O158",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Num script PowerShell, deseja-se executar um bloco quando a variável $livre for menor que 10. A condição correta é:",
+    "alternativas": [
+      "if ($livre -lt 10) { ... }",
+      "if ($livre < 10) { ... }",
+      "if [ $livre -lt 10 ]; then ... fi",
+      "if ($livre lt 10) then ... end",
+      "if ($livre.lt == 10) { ... }"
+    ],
+    "correta": 0,
+    "comentario": "Certa: o PowerShell compara com operadores iniciados por hífen, e -lt significa menor que, com a condição entre parênteses e o bloco entre chaves. As outras: o sinal < não é operador de comparação no PowerShell; colchetes com then e fi são sintaxe do bash; o operador sem hífen e com then e end não existe; não se usa == nem um membro chamado lt para comparar números."
+  },
+  {
+    "id": "O159",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Após executar o comando .\\copia.ps1, que termina com exit 3, o administrador quer ler o número do código de saída. Ele deve consultar:",
+    "alternativas": [
+      "$?.",
+      "$args.",
+      "$LASTEXITCODE.",
+      "$0.",
+      "$$."
+    ],
+    "correta": 2,
+    "comentario": "Certa: o número passado a exit fica em $LASTEXITCODE. As outras: $? no PowerShell é um valor lógico, True ou False, e não o número; $args guarda os argumentos que sobraram fora do param; $0 como nome do script é do bash; $$ não guarda código de saída (no bash é o PID do shell)."
+  },
+  {
+    "id": "O160",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Um script define $nome = 'Ana' e depois executa Write-Host 'Olá, $nome' e, em seguida, Write-Host \"Olá, $nome\". As saídas são, nessa ordem:",
+    "alternativas": [
+      "Olá, Ana e depois Olá, Ana.",
+      "Olá, Ana e depois Olá, $nome.",
+      "Olá, $nome e depois Olá, $nome.",
+      "um erro nas duas, pois falta declarar o tipo.",
+      "Olá, $nome e depois Olá, Ana."
+    ],
+    "correta": 4,
+    "comentario": "Certa: aspas simples guardam o texto literal, e aspas duplas expandem a variável. As outras: a primeira saída não troca $nome pelo valor, porque está entre aspas simples; a ordem invertida contraria essa regra; aspas duplas expandem, então a segunda não mostra $nome; declarar o tipo da variável é opcional no PowerShell."
+  },
+  {
+    "id": "O161",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Sobre scripts no PowerShell, analise:\nI. Parâmetros nomeados e tipados podem ser declarados no bloco param().\nII. A comparação 'ABC' -eq 'abc' resulta em False, pois -eq diferencia maiúsculas.\nIII. Get-Service | Where-Object {$_.Status -eq 'Running'} filtra objetos por uma propriedade.\nQuais estão corretas?",
+    "alternativas": [
+      "Apenas I.",
+      "Apenas I e III.",
+      "Apenas III.",
+      "Apenas II e III.",
+      "I, II e III."
+    ],
+    "correta": 1,
+    "comentario": "Certa: I e III estão corretas: param() declara os parâmetros e o pipeline entrega objetos, filtrados pela propriedade Status. II está errada, porque a comparação de textos com -eq ignora maiúsculas e resulta em True; para diferenciar usa-se -ceq. Assim, caem os conjuntos com II e os que ficam com só uma das corretas."
+  },
+  {
+    "id": "O162",
+    "capitulo": "15-shell-scripts",
+    "enunciado": "Um script de backup começa com: if (-not (Test-Path $Origem -PathType Container)) { exit 2 }. O efeito desse trecho é:",
+    "alternativas": [
+      "criar a pasta de origem e encerrar com código 2 quando ela já existir no disco.",
+      "apagar o conteúdo da origem quando ela for um arquivo comum, e não uma pasta.",
+      "repetir o teste duas vezes antes de continuar, caso a pasta esteja ocupada.",
+      "encerrar com código 2 quando a origem não existir como pasta.",
+      "encerrar com código 2 somente quando a pasta existir, mas estiver vazia."
+    ],
+    "correta": 3,
+    "comentario": "Certa: Test-Path com -PathType Container é verdadeiro só para pasta existente; o -not inverte e leva ao exit 2 quando ela falta. As outras: Test-Path apenas testa, sem criar nem apagar; exit 2 não repete nada, ele termina o script com esse código; o teste não verifica se a pasta está vazia."
+  },
+  {
+    "id": "O163",
+    "capitulo": "12-virtualizacao-e-conteineres",
+    "enunciado": "Uma desenvolvedora quer rodar um servidor web numa VM do VirtualBox e permitir que os colegas da mesma rede física o acessem como se fosse outro computador, sem configurar redirecionamento de portas. O modo de rede indicado é:",
+    "alternativas": [
+      "Bridged (placa em ponte).",
+      "NAT, o modo padrão.",
+      "rede interna.",
+      "somente hospedeiro (host-only).",
+      "nenhuma placa conectada."
+    ],
+    "correta": 0,
+    "comentario": "Certa: em modo ponte a VM aparece na rede física como mais uma máquina, o que serve a servidores. As outras: com NAT a VM acessa a rede externa, mas não é alcançada de fora sem redirecionar portas; a rede interna liga só as VMs escolhidas; no host-only há comunicação apenas entre o hospedeiro e as VMs; sem placa conectada não há acesso nenhum."
+  },
+  {
+    "id": "O164",
+    "capitulo": "12-virtualizacao-e-conteineres",
+    "enunciado": "Para um laboratório de análise de malware, duas VMs do VirtualBox devem conversar entre si, sem que o hospedeiro nem a rede externa as alcancem. Deve-se usar:",
+    "alternativas": [
+      "o modo somente hospedeiro (host-only).",
+      "o modo ponte (bridged) na placa física.",
+      "a rede interna (internal networking).",
+      "o modo NAT, padrão em cada uma das VMs.",
+      "a NAT Network, com saída para a internet."
+    ],
+    "correta": 2,
+    "comentario": "Certa: a rede interna é visível apenas às VMs selecionadas, e não a programas do hospedeiro nem ao mundo externo. As outras: no host-only o hospedeiro participa da rede; no modo ponte as VMs ficam expostas na rede física; no NAT padrão cada VM sai para fora e não enxerga a outra como rede local; a NAT Network permite conexões de saída, o que o laboratório quer impedir."
+  },
+  {
+    "id": "O165",
+    "capitulo": "12-virtualizacao-e-conteineres",
+    "enunciado": "Sobre o Oracle VirtualBox, analise:\nI. É um hipervisor hospedado (tipo 2), instalado sobre um sistema operacional.\nII. As Guest Additions são instaladas no hospedeiro para substituir o sistema convidado.\nIII. O disco da VM pode ser um arquivo de imagem, como VDI, VMDK ou VHD.\nQuais estão corretas?",
+    "alternativas": [
+      "Apenas I.",
+      "Apenas III.",
+      "Apenas I e II.",
+      "I, II e III.",
+      "Apenas I e III."
+    ],
+    "correta": 4,
+    "comentario": "Certa: I descreve o tipo do VirtualBox e III, formatos de imagem de disco que ele usa. II está errada: as Guest Additions são drivers e aplicativos instalados dentro da VM, no sistema convidado, para melhorar desempenho e uso, sem substituí-lo. Por isso caem os conjuntos com II, e os de um só item ignoram outra afirmativa correta."
+  },
+  {
+    "id": "O166",
+    "capitulo": "12-virtualizacao-e-conteineres",
+    "enunciado": "Um órgão vai instalar o hipervisor diretamente sobre o hardware de um servidor novo, sem sistema operacional hospedeiro, usando produto da VMware. Deve escolher:",
+    "alternativas": [
+      "VMware Workstation.",
+      "VMware ESXi.",
+      "Oracle VirtualBox.",
+      "Docker Engine.",
+      "Guest Additions."
+    ],
+    "correta": 1,
+    "comentario": "Certa: o ESXi é o hipervisor de tipo 1 da plataforma vSphere e roda direto no hardware. As outras: o Workstation é de tipo 2 e precisa de sistema hospedeiro; o VirtualBox é de tipo 2 e não é da VMware; o Docker Engine trabalha com contêineres, não é hipervisor; Guest Additions são o pacote do VirtualBox instalado dentro da VM."
+  },
+  {
+    "id": "O167",
+    "capitulo": "12-virtualizacao-e-conteineres",
+    "enunciado": "Uma VM do VirtualBox está no modo de rede padrão. Ela navega na internet, mas um colega da mesma rede não consegue acessar o SSH que roda nela. A explicação é:",
+    "alternativas": [
+      "o modo padrão é rede interna, que impede a VM de acessar qualquer rede externa.",
+      "o VirtualBox, por ser de tipo 1, bloqueia toda conexão que chega às máquinas virtuais.",
+      "o modo padrão é ponte, e nele somente o hospedeiro pode abrir conexões com a VM.",
+      "o modo padrão é NAT, que esconde a VM de fora sem redirecionamento de portas.",
+      "o SSH não funciona em máquinas virtuais, pois exige acesso direto à placa física."
+    ],
+    "correta": 3,
+    "comentario": "Certa: no NAT a VM sai para a rede através do motor de NAT do VirtualBox e fica invisível de fora; para publicar um serviço é preciso redirecionar portas ou usar ponte. As outras: a rede interna não é o padrão, e a VM do caso navega; o VirtualBox é de tipo 2; no modo ponte a VM é alcançável como outra máquina da rede; SSH funciona normalmente em VMs."
   }
 ]
