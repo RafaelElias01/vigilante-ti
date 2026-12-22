@@ -66,5 +66,5 @@ Busca de termos nos capítulos publicados (`apostilas/*/capitulos/`); mostra ond
 
 ## Sugestão de ordem
 
-1. Apostilas 14 a 17 (NPS e XCP-NG, LDAP/Apache/Nginx/TELNET/CVS, XP e ORM, Ruby/Rails/Vue/React/XML-RPC): aprovadas pelo dono e revisadas por Opus em 22/12/2026; falta só a publicação (PR 50). Depois disso, o código Ruby, Rails, Vue, React e JavaScript foi executado e a apostila 14 ganhou o capítulo 07 (JavaScript: conceitos e estruturas de controle); o conteúdo novo ainda não teve revisão independente nem aprovação.
+1. Apostilas 14 a 17 (NPS e XCP-NG, LDAP/Apache/Nginx/TELNET/CVS, XP e ORM, Ruby/Rails/Vue/React/XML-RPC): aprovadas pelo dono e revisadas por Opus em 22/12/2026; publicadas (PR 50). Depois disso, o código Ruby, Rails, Vue, React e JavaScript foi executado e a apostila 14 ganhou o capítulo 07 (JavaScript: conceitos e estruturas de controle); o conteúdo novo ainda não teve revisão independente nem aprovação.
 2. Regimento da Câmara: falta o PDF oficial (o portal da Câmara devolve erro 403 ao robô).

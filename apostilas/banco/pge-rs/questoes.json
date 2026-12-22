@@ -858,7 +858,7 @@
   "alternativas": [
    "programação em par.",
    "metáfora do sistema.",
-   "integração contínua do código.",
+   "integração contínua do código novo.",
    "propriedade coletiva do código.",
    "padronização do código."
   ],
@@ -876,7 +876,7 @@
    "Meta do Produto, Definição de Pronto e lista de impedimentos mantida pelo Scrum Master durante toda a Sprint corrente.",
    "Meta da Sprint (por quê), itens selecionados do Product Backlog (o quê) e plano acionável para entregar o Incremento (como).",
    "Itens selecionados do Product Backlog, estimativas aprovadas pelo Product Owner e uma tarefa atribuída a cada Developer.",
-   "Meta da Sprint, critérios de aceite definidos pelo Scrum Master e o Incremento entregue ao fim da Sprint anterior.",
+   "Meta da Sprint, critérios de aceite definidos pelo Scrum Master para cada item e o Incremento entregue ao fim da Sprint anterior.",
    "Product Backlog inteiro, já ordenado, gráfico de burndown obrigatório e a ata de cada Daily Scrum da Sprint atual."
   ],
   "correta": 1,
@@ -2288,7 +2288,7 @@
    "o usuário passou do limite de espaço e não salva arquivos novos até liberar espaço ou ter a cota aumentada",
    "os arquivos novos serão salvos, mas os antigos serão apagados automaticamente pelo sistema",
    "o próprio usuário deve aumentar a sua cota antes de apagar qualquer arquivo",
-   "a cota do usuário foi reduzida pelo administrador, que apagou os arquivos mais antigos"
+   "a cota do usuário foi reduzida pelo administrador, que em seguida apagou os arquivos mais antigos para liberar espaço"
   ],
   "correta": 1,
   "comentario": "Certa: o usuário passou do limite e só volta a salvar depois de liberar espaço ou de ter a cota aumentada. \"Quota has been exceeded\" quer dizer que a cota foi ultrapassada; \"cannot be saved until\" diz que os arquivos novos não podem ser salvos até que algo aconteça; as duas saídas são \"older files are deleted\" (arquivos antigos apagados) ou \"an administrator increases the quota\" (um administrador aumenta a cota). As outras: nada foi apagado nem precisa ser restaurado; o sistema não apaga arquivos sozinho, ele só bloqueia novas gravações; quem aumenta a cota é o administrador, não o usuário; a mensagem não diz que a cota foi reduzida.",
@@ -2305,7 +2305,7 @@
    "O usuário deve pausar o agendador manualmente antes de começar a atualização.",
    "A atualização deve falhar se ainda houver backups agendados para depois dela.",
    "Se a atualização falhar, a versão anterior volta a ser usada e o agendador é retomado.",
-   "Os backups já iniciados são cancelados, e o agendador só volta após a atualização."
+   "Os backups já iniciados são cancelados pelo instalador, e o agendador só volta após a atualização."
   ],
   "correta": 3,
   "comentario": "Certa: se a atualização falhar, a versão anterior é restaurada e o agendador é retomado. \"Should the upgrade fail\" é uma condicional com inversão, equivalente a \"If the upgrade fails\"; aqui \"should\" não indica dever. As outras: o texto diz que os backups já iniciados \"are not interrupted\" (não são interrompidos) e rodam até o fim, podendo atrasar a atualização, o que também derruba a ideia de que são cancelados; quem pausa o agendador é o instalador, \"automatically\"; ler \"should fail\" como \"deve falhar\" é a pegadinha da inversão.",

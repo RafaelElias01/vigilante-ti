@@ -31,17 +31,16 @@ Atualizado em 2026-12-22.
 - Banco de questões da PGE-RS mesclado.
 - Aviso de vaga nova por issue do GitHub (o GitHub manda o e-mail a quem acompanha o repositório); a primeira issue foi a do IMA de Santa Catarina.
 - Uma página por concurso e visual novo da página.
-- Concurso da Câmara de Porto Alegre 2026 (FCC): material em `concursos/camara-porto-alegre-2026/` (edital de 2022, mapa de cobertura, 19 questões FCC para o dono aprovar). O edital novo ainda não saiu.
-- Apostilas 14 (Ruby, Rails, Vue, React, XML-RPC), 15 (NPS/RADIUS e XCP-ng), 16 (LDAP, Apache, Nginx, TELNET e CVS) e 17 (XP e mapeamento objeto-relacional) entraram como apostilas numeradas do concurso da Câmara em 22/12/2026, com a aprovação do dono, depois de revisão Opus (passo 2). Também foram revisadas em 22/12/2026 as apostilas 01, 02 (ganhou o cap. 12), 03, 04, 06 e 07. Nenhum código Ruby/Rails/Vue/React foi executado (sem Ruby no PC).
+- Concurso da Câmara de Porto Alegre 2026 (FCC): material em `concursos/camara-porto-alegre-2026/` (edital de 2022, mapa de cobertura; as 19 questões FCC que estavam em `questoes-para-aprovar.md` entraram nas apostilas 01 e 02 pelo PR 66, com P186 e P207 reescritas na revisão e as de Raciocínio renumeradas). O edital novo ainda não saiu.
+- Apostilas 14 (Ruby, Rails, Vue, React, XML-RPC), 15 (NPS/RADIUS e XCP-ng), 16 (LDAP, Apache, Nginx, TELNET e CVS) e 17 (XP e mapeamento objeto-relacional) entraram como apostilas numeradas do concurso da Câmara em 22/12/2026, com a aprovação do dono, depois de revisão Opus (passo 2). Também foram revisadas em 22/12/2026 as apostilas 01, 02 (ganhou o cap. 12), 03, 04, 06 e 07. O código Ruby, Rails, Vue, React e JavaScript da apostila 14 foi executado em 22/12/2026, depois dessa revisão, com ferramentas fora do repositório (limites em `apostilas/14-ruby-rails-web/REVISAO.md`, "Execução do código e acréscimos": os três ambientes do Rails não foram subidos e o XML-RPC foi chamado com a biblioteca do Python, não com um cliente Ruby).
 - Revisão de 22/12/2026 das apostilas 05 e 08 a 13 (Sonnet, uma rodada, com fonte aberta onde havia): correções e acréscimos descritos no `REVISAO.md` de cada uma. Sem questão ainda para os temas novos (cookies, ISO 9126, PowerShell, VMware/VirtualBox, ROLAP/MOLAP, ITIL 4); questão nova pede id novo e classificação em `apostilas/banco/`. O texto oficial do Regimento da Câmara segue faltando.
 - `test/previas.test.mjs` vigia o gabarito de todas as prévias (sem padrão, certa não é a mais longa, comentário bate com o gabarito).
 - Aviso por issue quando a rodada diária falha: mesclado (PR 42, 22/12/2026); só vale para rodada agendada, e o passo nunca rodou numa falha de verdade.
-- Teste por capítulo: a certa só pode ser a mais longa em até 1/3 das questões, em todas as apostilas (PR 67, 22/12/2026; 37 alternativas erradas alongadas). No banco só do concurso PGE-RS, os itens E9 (3 de 4) e E1.3 (2 de 2) ainda passam disso.
+- Teste por capítulo: a certa só pode ser a mais longa em até 1/3 das questões, em todas as apostilas (PR 67, 22/12/2026; 37 alternativas erradas alongadas). No banco só do concurso PGE-RS, os itens E9 e E1.3 foram corrigidos em 22/12/2026 (teste em `apostilas/test/banco-equilibrio.test.mjs`). Outros itens com poucas questões ainda passam de 1/3 (pendente): P1.1, P2.4, P3.2, P3.4, P4, P6.2 e D5.2 (1 de 1); E2.1, E2.2, E2.6, E3.2, E5.1, E5.6, E5.10, E6.1, E6.2, E7.5, E7.6 e E8.2 (1 de 2).
 
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)
 
 1. ❓ **Aviso por e-mail/Telegram além da issue:** a issue já gera o e-mail do GitHub; vale um canal a mais?
-2. ❓ Aprovar as 19 questões FCC da Câmara (`concursos/camara-porto-alegre-2026/questoes-para-aprovar.md` e `COBERTURA.md`).
-3. Mais fontes: `/concursos/nacional/` do PCI e bancas da região (FUNDATEC, FAURGS, FEPESE, NC-UFPR).
-4. Conferência do edital ainda é manual: concurso novo aparece "ainda não conferido" até alguém conferir.
-5. Quando o edital da Câmara sair: conferir os requisitos (o Analista de TI aceita tecnólogo?) e gravar em `config/editais.json`.
+2. Mais fontes: `/concursos/nacional/` do PCI e bancas da região (FUNDATEC, FAURGS, FEPESE, NC-UFPR).
+3. Conferência do edital ainda é manual: concurso novo aparece "ainda não conferido" até alguém conferir.
+4. Quando o edital da Câmara sair: conferir os requisitos (o Analista de TI aceita tecnólogo?) e gravar em `config/editais.json`.
