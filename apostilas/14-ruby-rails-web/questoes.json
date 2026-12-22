@@ -957,7 +957,7 @@
    "c"
   ],
   "correta": 2,
-  "comentario": "Certa: \"ab\" Sem break no case 1, a execução cai no case 2, que encerra o switch. Sobre as demais: \"a\": Faltaria um break depois do primeiro case. \"abc\": O break do case 2 impede chegar ao default. \"b\": O case 1 é o que coincide e é executado. \"c\": default só vale quando nenhum case coincide."
+  "comentario": "Certa: \"ab\" Sem break no case 1, a execução cai no case 2, que encerra o switch. Sobre as demais: \"a\": Faltaria um break depois do primeiro case. \"abc\": O break do case 2 impede chegar ao default. \"b\": O case 1 é o que coincide e é executado. \"c\": o break do case 2 encerra o switch antes do default; sem esse break, o default também seria executado, mesmo havendo case coincidente."
  },
  {
   "id": "W065",

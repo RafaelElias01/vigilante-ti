@@ -30,3 +30,7 @@ Páginas baixadas nesta data com curl e conferidas por busca no texto (trechos p
 
 - Cap. 3 (XP): extremeprogramming.org/rules/ userstories, spike, velocity, planninggame, iterationplanning, functionaltests, unittests, releaseoften, standupmeeting, movepeople, crccards, early. As contas de velocidade são exemplos próprios; "ponto" é a unidade dos exemplos (Wells fala em semanas e dias ideais).
 - Cap. 4 (ORM): especificação Jakarta Persistence 3.1 (versão, orphanRemoval, bloqueio, fetch join, operações em massa); Hibernate 6.6 Introduction; comparação Active Record x Data Mapper já conferida no cap. 2 (catálogo de Fowler). Os trechos Java não foram compilados.
+
+## Correções da auditoria (22/12/2026)
+
+- Jakarta Persistence 3.1: "If X is a detached entity, an IllegalArgumentException will be thrown by the remove operation (or the transaction commit will fail)".

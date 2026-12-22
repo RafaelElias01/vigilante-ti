@@ -597,7 +597,7 @@
       "apaga a linha do banco e insere outra com nova chave primária."
     ],
     "correta": 3,
-    "comentario": "Certa: \"copia o estado para uma instância gerenciada e devolve essa instância.\" O argumento continua desanexado. Sobre as demais: \"torna o próprio obj gerenciado e não retorna valor algum.\": Ele retorna a instância gerenciada. \"ignora a versão do objeto e sempre sobrescreve o banco.\": A cópia desatualizada gera OptimisticLockException. \"só funciona com objetos que nunca foram gravados antes.\": É justamente para reanexar estado existente. \"apaga a linha do banco e insere outra com nova chave primária.\": merge não recria a linha dessa forma."
+    "comentario": "Certa: \"copia o estado para uma instância gerenciada e devolve essa instância.\" O argumento continua desanexado. Sobre as demais: \"torna o próprio obj gerenciado e não retorna valor algum.\": Ele retorna a instância gerenciada. \"ignora a versão do objeto e sempre sobrescreve o banco.\": Com @Version, a cópia desatualizada gera OptimisticLockException. \"só funciona com objetos que nunca foram gravados antes.\": É justamente para reanexar estado existente. \"apaga a linha do banco e insere outra com nova chave primária.\": merge não recria a linha dessa forma."
   },
   {
     "id": "X041",

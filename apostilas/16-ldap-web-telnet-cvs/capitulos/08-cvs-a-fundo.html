@@ -50,7 +50,8 @@ cvs -d /usr/local/cvsroot checkout projeto</code></pre>
 <tr><td>Locally Added / Removed</td><td>marcado com add ou remove, sem commit</td></tr>
 <tr><td>Needs Checkout / Needs Patch</td><td>há revisão mais nova no repositório</td></tr>
 <tr><td>Needs Merge</td><td>há revisão nova e também mudança local</td></tr>
-<tr><td>Unresolved Conflict</td><td>conflito ainda não resolvido</td></tr>
+<tr><td>File had conflicts on merge</td><td>um update anterior gerou conflito que ainda não foi resolvido</td></tr>
+<tr><td>Unresolved Conflict</td><td>arquivo recém-adicionado com o mesmo nome de um já incluído no repositório a partir de outra cópia</td></tr>
 </table>
 
 <h3>As letras do update</h3>
@@ -71,7 +72,7 @@ cvs commit -m "correção"
 cvs update -A                   # volta ao tronco
 cvs update -j rel-1-0-fix       # mescla o ramo na cópia
 cvs commit -m "mescla rel-1-0-fix"</code></pre>
-<p>Criar o ramo <strong>não</strong> move a cópia de trabalho para ele. Ramos têm números como <code>1.2.2.1</code>. A opção <code>-j</code> mescla na <strong>cópia de trabalho</strong>; o repositório só muda no commit. Em mesclagens repetidas do mesmo ramo, convém marcar o ponto já mesclado com uma tag e usar dois <code>-j</code>, para não aplicar as mesmas mudanças outra vez.</p>
+<p>Criar o ramo <strong>não</strong> move a cópia de trabalho para ele. O número de um ramo tem quantidade ímpar de partes, como <code>1.2.2</code>; as revisões dentro dele são <code>1.2.2.1</code>, <code>1.2.2.2</code>. A opção <code>-j</code> mescla na <strong>cópia de trabalho</strong>; o repositório só muda no commit. Em mesclagens repetidas do mesmo ramo, convém marcar o ponto já mesclado com uma tag e usar dois <code>-j</code>, para não aplicar as mesmas mudanças outra vez.</p>
 
 <h3>Outros comandos</h3>
 <table>

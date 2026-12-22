@@ -108,3 +108,7 @@ Para reproduzir, fora do repositório:
 | Ruby 4.0.10 | https://github.com/oneclick/rubyinstaller2/releases (rubyinstaller-4.0.10-1-x64.7z) | SHA-256 0d8f693bb4027378d2c92c285c0bb405f9825623bfbf2caad0d52acabbd4978c; extrair com 7-Zip |
 | Gems | rubygems.org: activerecord, actionpack, actionview, railties 8.1.4.1, sqlite3, tzinfo-data | no PC com proxy, apontar SSL_CERT_FILE para um PEM com os certificados confiáveis do Windows |
 | Vue, React | npm: vue 3.5.48, @vue/compiler-sfc, react e react-dom 19.3.1, jsdom, @babel/preset-react | pasta temporária |
+
+## Correções da auditoria (22/12/2026)
+
+- W064: MDN, statements/switch: "If `break` is omitted, execution will proceed to the next `case` clause, even to the `default` clause, regardless of whether the value of that clause's expression matches."

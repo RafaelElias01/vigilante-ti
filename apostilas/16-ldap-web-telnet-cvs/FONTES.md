@@ -64,3 +64,8 @@ Páginas baixadas nesta data com curl e conferidas por busca no texto (trechos p
 - Cap. 7 (TELNET): RFC 854, 857, 859, 1091 e 4251.
 - Cap. 8 (CVS): manual doc/cvs.texinfo do CVS 1.12.13, do pacote fonte http://deb.debian.org/debian/pool/main/c/cvs/cvs_1.12.13+real.orig.tar.gz (o gnu.org devolveu 403).
 - Sem releitura literal na fonte: exemplo de GET por telnet e o formato ,v do repositório CVS (conhecimento geral).
+
+## Correções da auditoria (22/12/2026)
+
+- CVS 1.12.13 (https://sources.debian.org/data/main/c/cvs/2:1.12.13%2Breal-31/doc/cvs.texinfo): "Unresolved Conflict" é arquivo novo com o mesmo nome de um adicionado de outra cópia; conflito pendente é "File had conflicts on merge"; "branch numbers consist of an odd number of dot-separated decimal integers".
+- Apache (https://httpd.apache.org/docs/2.4/sections.html): as seções <If> são mescladas depois de <Location>.
