@@ -162,10 +162,19 @@ test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, as
     assert.ok(await pagina.locator('#entrar').isVisible());
     assert.ok(!(await pagina.locator('#conteudo').isVisible()));
     await pagina.fill('#senha', 'outra-senha');
-    await pagina.click('#entrar button');
+    // Olho: mostra o que foi digitado e esconde de novo; enviar esconde.
+    const tipo = () => pagina.getAttribute('#senha', 'type');
+    await pagina.click('#olho');
+    assert.equal(await tipo(), 'text');
+    assert.equal(await pagina.getAttribute('#olho', 'aria-pressed'), 'true');
+    await pagina.click('#olho');
+    assert.equal(await tipo(), 'password');
+    await pagina.click('#olho');
+    await pagina.click('#entrar button[type=submit]');
+    assert.equal(await tipo(), 'password');
     await pagina.waitForFunction(() => /errada/.test(document.getElementById('aviso').textContent));
     await pagina.fill('#senha', senha);
-    await pagina.click('#entrar button');
+    await pagina.click('#entrar button[type=submit]');
     await pagina.locator('#conteudo').waitFor();
     await pagina.click('#corrigir');
     assert.match(await pagina.textContent('#placar'), /Você acertou 0 de 30/);
@@ -212,7 +221,11 @@ test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, as
     // Mesma aba: a senha já digitada vale para baixar o PDF.
     await pagina.goto(`${base}baixar.html#${a.numero}`);
     assert.equal(await pagina.inputValue('#senha'), senha);
-    const [baixado] = await Promise.all([pagina.waitForEvent('download'), pagina.click('#entrar button')]);
+    assert.ok(!(await pagina.locator('#olho').isVisible()), 'o olho revelaria a senha lembrada');
+    await pagina.fill('#senha', '');
+    assert.ok(await pagina.locator('#olho').isVisible());
+    await pagina.fill('#senha', senha);
+    const [baixado] = await Promise.all([pagina.waitForEvent('download'), pagina.click('#entrar button[type=submit]')]);
     assert.equal(baixado.suggestedFilename(), a.nome);
     assert.deepEqual(await readFile(await baixado.path()), original);
     assert.deepEqual((await new AxeBuilder({ page: pagina }).analyze()).violations.map((v) => v.id), []);
@@ -221,8 +234,19 @@ test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, as
     const outra = await (await navegador.newContext()).newPage();
     await outra.goto(`${base}baixar.html`);
     await outra.fill('#senha', 'chute');
-    await outra.click('#entrar button');
+    await outra.click('#olho');
+    assert.equal(await outra.getAttribute('#senha', 'type'), 'text');
+    assert.deepEqual((await new AxeBuilder({ page: outra }).analyze()).violations.map((v) => v.id), []);
+    await outra.click('#entrar button[type=submit]');
     await outra.waitForFunction(() => /errada/.test(document.getElementById('aviso').textContent));
+    // Banco sem senha: o olho funciona e a tela de entrada cabe no celular.
+    await outra.setViewportSize({ width: 360, height: 800 });
+    await outra.goto(`${base}${b.arquivo}`);
+    await outra.fill('#senha', 'chute');
+    await outra.click('#olho');
+    assert.equal(await outra.getAttribute('#senha', 'type'), 'text');
+    assert.ok(await outra.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+    assert.deepEqual((await new AxeBuilder({ page: outra }).analyze()).violations.map((v) => v.id), []);
     assert.deepEqual(erros, []);
   } finally {
     await navegador.close();
