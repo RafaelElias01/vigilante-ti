@@ -54,3 +54,24 @@ jobs:
           if [ -f saida/aviso.md ]; then
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat saida/aviso-titulo.txt)" --body-file saida/aviso.md --assignee "$GITHUB_REPOSITORY_OWNER"
           fi
+      # Rodada diária que falhou: abre uma issue (ou comenta na que já está aberta), para o
+      # GitHub avisar por e-mail. A página antiga continua no ar.
+      - name: avisa rodada que falhou
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RODADA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titulo="Vigilante TI: a rodada diária falhou"
+          corpo="A rodada diária não terminou. A página anterior continua no ar. Veja o que deu errado: $RODADA"
+          # Título exato (a busca do GitHub é aproximada); issue de outro assunto não conta.
+          aberta="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title --jq "map(select(.title == \"$titulo\")) | .[0].number // empty")"
+          if [ -n "$aberta" ]; then
+            gh issue comment "$aberta" --repo "$GITHUB_REPOSITORY" --body "Falhou de novo: $RODADA"
+          else
+            # Se a atribuição ao dono falhar, abre a issue mesmo assim: o aviso é o que importa.
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" --body "$corpo" --assignee "$GITHUB_REPOSITORY_OWNER" \
+              || gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" --body "$corpo"
+          fi
+      # Falha em push na main ou rodada manual não abre issue de propósito: quem fez
+      # o push ou o clique já está olhando, e o GitHub avisa por e-mail.
