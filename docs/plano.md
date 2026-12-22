@@ -32,8 +32,9 @@ Atualizado em 2026-12-22.
 - Aviso de vaga nova por issue do GitHub (o GitHub manda o e-mail a quem acompanha o repositório); a primeira issue foi a do IMA de Santa Catarina.
 - Uma página por concurso e visual novo da página.
 - Concurso da Câmara de Porto Alegre 2026 (FCC): material em `concursos/camara-porto-alegre-2026/` (edital de 2022, mapa de cobertura, 19 questões FCC para o dono aprovar). O edital novo ainda não saiu.
-- Rascunhos, não publicados: apostila 14 (Ruby, Rails, Vue, React, XML-RPC), 15 (NPS/RADIUS e XCP-ng) e 16 (LDAP, Apache, Nginx, TELNET e CVS). Falta aprovação do dono, revisão com Opus e publicação.
-- Aviso por issue quando a rodada diária falha: PR 42, aberto, aguardando o dono.
+- Rascunhos, não publicados: apostila 14 (Ruby, Rails, Vue, React, XML-RPC), 15 (NPS/RADIUS e XCP-ng), 16 (LDAP, Apache, Nginx, TELNET e CVS) e 17 (práticas do XP e mapeamento objeto-relacional). Todas passaram por revisão Opus independente (22/12/2026) e as correções com fonte reconferida foram aplicadas; o que não tem fonte segue PENDENTE no `REVISAO.md` de cada uma. Nenhum código Ruby/Rails/Vue/React foi executado (sem Ruby no PC). Falta a aprovação do dono e a publicação (gerador + `--publicar`).
+- `test/previas.test.mjs` vigia o gabarito de todas as prévias (sem padrão, certa não é a mais longa, comentário bate com o gabarito).
+- Aviso por issue quando a rodada diária falha: mesclado (PR 42, 22/12/2026); só vale para rodada agendada, e o passo nunca rodou numa falha de verdade.
 
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)
 
