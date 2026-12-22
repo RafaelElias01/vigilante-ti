@@ -5,55 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banco de questões — __TITULO__</title>
 <style>
-:root{color-scheme:light dark;--fundo:#f4f6f8;--cartao:#fff;--texto:#17202a;--suave:#4a5866;--borda:#c5ced8;--acento:#0b5cad;--sobre:#fff;--ok:#12603a;--ok-fundo:#dcf3e6;--erro:#8f1d1d;--erro-fundo:#fbe3e3;--selo:#e8eef5}
-@media (prefers-color-scheme:dark){:root{--fundo:#0f141a;--cartao:#18202a;--texto:#e8edf3;--suave:#b5c1ce;--borda:#3a4857;--acento:#7db8f5;--sobre:#08121c;--ok:#a8e6c2;--ok-fundo:#143a27;--erro:#ffb4b4;--erro-fundo:#4a1c1c;--selo:#243140}}
+:root{color-scheme:light dark;--fundo:#f3f4fa;--cartao:#fff;--texto:#14162e;--suave:#4b5071;--borda:#dadeee;--borda-forte:#8088ad;--acento:#2138c8;--acento-fundo:#e7eaff;--sobre:#fff;--marca:#ffe35a;--ok:#0a6540;--ok-fundo:#dcf5e8;--erro:#a01530;--erro-fundo:#ffe6ea;--topo:#2138c8;--topo-suave:#dfe4ff;--topo-linha:#6f80ea}
+@media screen and (prefers-color-scheme:dark){:root{--fundo:#0c0e1c;--cartao:#15182c;--texto:#e9ebf8;--suave:#aab0d0;--borda:#2a2f4e;--borda-forte:#6b73a0;--acento:#a5b4ff;--acento-fundo:#222a57;--sobre:#0c0e1c;--ok:#8be6b8;--ok-fundo:#10382a;--erro:#ffb3bf;--erro-fundo:#4a1a28;--topo:#18226b;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fundo);color:var(--texto);font:1rem/1.55 system-ui,"Segoe UI",sans-serif;overflow-wrap:anywhere}
-main{max-width:50rem;margin:0 auto;padding:1rem}
-h1{font-size:1.6rem;margin-bottom:.25rem}
-h2{font-size:1.25rem}
-a{color:var(--acento)}
-.volta{margin:0}
-.volta a{display:inline-flex;align-items:center;min-height:44px}
-.sub{color:var(--suave);margin-top:0}
-button,select,input[type=search]{font:inherit;min-height:44px;min-width:44px;padding:0 .9rem;border-radius:.5rem;border:1px solid var(--borda);background:var(--cartao);color:var(--texto)}
-button{background:var(--acento);color:var(--sobre);border-color:var(--acento);font-weight:600;cursor:pointer}
-button.leve{background:var(--cartao);color:var(--acento)}
-button:disabled{opacity:.45;cursor:default}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font:1rem/1.55 "Segoe UI Variable Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+/* Mesma cara da página de vagas: faixa azul no topo e miolo centralizado (--largura) */
+main{--margem:max(1.25rem,calc((100% - var(--largura))/2));padding-bottom:3rem}
+.volta,.cabeca{margin:0;padding-inline:var(--margem);background:var(--topo);color:#fff}
+.volta{padding-top:.75rem}
+.volta a{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;color:#fff;font-weight:650;text-decoration-color:var(--topo-linha);text-decoration-thickness:2px;text-underline-offset:.2em}
+.volta a::before{content:"";margin-left:.2rem;width:.6rem;height:.6rem;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+.volta a:hover{text-decoration-color:currentColor}
+.volta :focus-visible{outline-color:var(--marca)}
+.cabeca{padding-top:.75rem;padding-bottom:1.75rem}
+h1,h2{line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+h1{margin:0;font-size:clamp(1.75rem,1.4rem + 1.8vw,2.5rem);font-weight:800}
+h2{margin:0;font-size:1.4rem;font-weight:750}
+.cabeca p{margin:.5rem 0 0;color:var(--topo-suave);font-size:1.1rem}
+.miolo{margin:0 var(--margem)}
+button,select,input[type=search],input[type=password]{font:inherit;min-height:44px;min-width:44px;padding:0 .9rem;border:1.5px solid var(--borda-forte);border-radius:.7rem;background:var(--cartao);color:var(--texto)}
+button{padding:0 1.2rem;background:var(--acento);color:var(--sobre);border-color:var(--acento);font-weight:650;cursor:pointer}
+@media (hover:hover){button:hover:not(:disabled){background:var(--texto);border-color:var(--texto);color:var(--cartao)}}
+button.leve{background:transparent;color:var(--acento)}
+@media (hover:hover){button.leve:hover:not(:disabled){background:var(--acento-fundo);border-color:var(--acento);color:var(--acento)}}
+select:hover,input:hover{border-color:var(--acento)}
 :focus-visible{outline:3px solid var(--acento);outline-offset:2px}
-#filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem;margin:1rem 0;padding:1rem;border:1px solid var(--borda);border-radius:.75rem;background:var(--cartao)}
-#filtros label{display:flex;flex-direction:column;gap:.25rem;font-weight:600;font-size:.95rem}
-#filtros select,#filtros input{width:100%;font-weight:400}
-#filtros .largo{grid-column:1/-1}
-.linha{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-#resumo{font-weight:700}
-.dica{color:var(--suave);font-size:.95rem}
-fieldset{margin:1rem 0;padding:1rem;border:1px solid var(--borda);border-radius:.75rem;background:var(--cartao);min-width:0}
-legend{font-weight:700;padding:0 .4rem}
-.selos{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .6rem;padding:0;list-style:none}
-.selos li{background:var(--selo);border-radius:1rem;padding:.1rem .65rem;font-size:.85rem}
-.selos .facil{background:var(--ok-fundo);color:var(--ok)}
-.selos .dificil{background:var(--erro-fundo);color:var(--erro)}
-.enunciado{white-space:pre-wrap;margin-top:0}
-.alt{display:flex;gap:.6rem;align-items:center;min-height:44px;padding:.25rem .5rem;border-radius:.4rem;font-weight:400}
-.alt:hover{box-shadow:0 0 0 2px var(--acento)}
-.alt input{width:1.25rem;height:1.25rem;flex:none}
-.alt span{white-space:pre-wrap}
-.alt.certa{background:var(--ok-fundo);color:var(--ok)}
+#entrar{max-width:28rem;margin:1.75rem 0 0;padding:1.5rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao)}
+#entrar p{margin:.5rem 0 1rem}
+#entrar label{display:block;font-weight:650}
+#entrar :is(input,select){display:block;width:100%;margin:.4rem 0 1.1rem}
+#entrar button{width:100%}
+#entrar #aviso{margin:.9rem 0 0;font-weight:600}
+#entrar #aviso:empty{margin:0}
+fieldset{margin:0 0 1rem;padding:1.25rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao);min-width:0}
+legend{float:left;width:100%;margin:0 0 .6rem;padding:0;font-size:1.15rem;font-weight:750;letter-spacing:-.015em}
+legend+*{clear:both}
+.enunciado{white-space:pre-wrap;margin:0 0 1rem}
+/* Alternativa com bolinha de folha de respostas; a certa e a errada também mudam de sinal, não só de cor */
+.alt{display:flex;gap:.8rem;align-items:center;min-height:48px;margin:0 -.5rem;padding:.5rem .75rem;border-radius:.7rem;cursor:pointer}
+@media (hover:hover){.alt:not(:has(input:disabled)):hover{background:var(--acento-fundo)}}
+.alt:where(:has(input:checked)){background:var(--acento-fundo)}
+.alt:has(input:disabled){cursor:default}
+.alt input:disabled:not(:checked){background:var(--borda)}
+.alt input{appearance:none;flex:none;width:1.4rem;height:1.4rem;margin:0;border:2px solid var(--borda-forte);border-radius:50%;background:var(--cartao);cursor:inherit}
+.alt input:checked{border:.45rem solid var(--acento)}
+.alt span{flex:1;min-width:0;white-space:pre-wrap}
+.alt.certa{background:var(--ok-fundo);color:var(--ok);font-weight:600}
 .alt.errada{background:var(--erro-fundo);color:var(--erro)}
-.comentario{border-left:4px solid var(--acento);padding-left:.75rem;white-space:pre-wrap}
-.esquema{display:block;width:100%;max-width:640px;height:auto;margin:.75rem 0 0;border-radius:.5rem;background:#fff}
-#entrar{margin:1rem 0;padding:1rem;border:1px solid var(--borda);border-radius:.75rem;background:var(--cartao);max-width:26rem}
-#entrar label{display:block;font-weight:600}
-#entrar input{display:block;width:100%;min-height:44px;margin:.4rem 0 .75rem;padding:0 .75rem;font:inherit;border:1px solid var(--borda);border-radius:.5rem;background:var(--fundo);color:var(--texto)}
-#aviso{color:var(--erro);margin:.5rem 0 0}
+.alt.certa input{border-color:var(--ok)}
+.alt.errada input{border-color:var(--erro)}
+.alt.certa::after{content:"✓";font-weight:800}
+.alt.errada::after{content:"✕";font-weight:800}
+.comentario{margin:1rem 0 0;padding:1rem 1.1rem;border-radius:.7rem;background:var(--fundo);white-space:pre-wrap}
+.comentario::first-line{font-weight:700}
+main{--largura:75rem}
+#aviso{color:var(--erro)}
+button:disabled{border-color:var(--borda);background:var(--borda);color:var(--suave);cursor:default}
+#filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem .75rem;margin:1.25rem 0;padding:1.25rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao)}
+#filtros label{display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;font-weight:650;line-height:1.3}
+#filtros select,#filtros input{width:100%;padding:0 .7rem;font-weight:400;text-overflow:ellipsis}
+#filtros .largo{grid-column:1/-1}
+@media (max-width:30rem){#filtros{grid-template-columns:minmax(0,1fr)}}
+::placeholder{color:var(--suave);opacity:1}
+.linha{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.linha>#resumo{text-wrap:balance;flex:1 1 18rem;margin:0;font-weight:700}
+.estado{margin:1.25rem 0}
+.paginas{justify-content:space-between}
+.dica{margin:0;color:var(--suave)}
+#lista>p{margin:0 0 1rem;padding:1rem 1.25rem;border:1.5px dashed var(--borda-forte);border-radius:1rem;color:var(--suave)}
+.selos{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;margin:0 0 1rem;padding:0;list-style:none;color:var(--suave)}
+.selos .facil{color:var(--ok);font-weight:600}
+.selos .dificil{color:var(--erro);font-weight:600}
+fieldset .linha{margin-top:1rem}
+.esquema{display:block;width:100%;max-width:640px;height:auto;margin:1rem 0 0;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
 [hidden]{display:none!important}
+@media (min-width:600px){fieldset{padding:1.5rem 1.75rem}#filtros{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){
+#conteudo{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:0 2rem;align-items:start}
+#filtros{grid-template-columns:1fr;position:sticky;top:1.25rem;max-height:calc(100vh - 2.5rem);overflow:auto}
+.coluna{padding-top:1.25rem}
+}
 </style>
 </head>
 <body>
 <main>
+<div class="cabeca">
 <h1>Banco de questões</h1>
-<p class="sub">__TITULO__</p>
+<p>__TITULO__</p>
+</div>
+<div class="miolo">
 <form id="entrar" hidden>
 <h2>Entrar</h2>
 <p>O banco é protegido pela mesma senha das apostilas.</p>
@@ -72,10 +113,13 @@ legend{font-weight:700;padding:0 .4rem}
 <label>Situação <select id="f-situacao"></select></label>
 <label class="largo">Buscar no texto <input id="f-busca" type="search" placeholder="Ex.: RAID, crase, chave estrangeira"></label>
 </form>
+<div class="coluna">
 <p class="dica" id="sobre-origem"></p>
-<div class="linha"><p id="resumo" role="status"></p><button type="button" class="leve" id="sortear">Embaralhar</button><button type="button" class="leve" id="zerar">Apagar meu histórico</button></div>
+<div class="linha estado"><p id="resumo" role="status"></p><button type="button" class="leve" id="sortear">Embaralhar</button><button type="button" class="leve" id="zerar">Apagar meu histórico</button></div>
 <div id="lista"></div>
-<div class="linha"><button type="button" id="anterior">Anteriores</button><span id="pagina"></span><button type="button" id="proxima">Próximas</button></div>
+<div class="linha paginas"><button type="button" class="leve" id="anterior">Anteriores</button><span id="pagina"></span><button type="button" class="leve" id="proxima">Próximas</button></div>
+</div>
+</div>
 </div>
 </main>
 <script>
