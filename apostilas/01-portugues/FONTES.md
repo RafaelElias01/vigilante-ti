@@ -177,6 +177,23 @@ Sem regra normativa. Única referência: o uso de "este/esse" na referência tex
 - MCSF: "nos casos em que a distância é determinada (expressão à distância de), a crase ocorre e, assim, o acento é obrigatório"
 - MCSF, outro verbete: "Crase: use crase nas indicações de horas definidas — A reunião será às 14h."
 
+### Acréscimos de 22/12/2026 (auditoria): "até", tratamento, relativo
+
+- TCDF, Manual de Redação Oficial (Tribunal de Contas do Distrito Federal), https://www2.tc.df.gov.br/wp-content/uploads/2017/07/ManualRedacao.pdf, baixado em 22/12/2026, item 11.9: "Será facultativo o emprego do acento indicativo de crase: [...] c) depois da preposição até seguida de palavra feminina: Iremos daqui até a montanha (ou: Iremos daqui até à montanha)." "A preposição até estará sempre indicando limite. Não confundir com até, sinônimo de inclusive, também, que não faculta a ocorrência de crase: Foram aprovadas todas as propostas, até a sua." "c) antes de pronomes de tratamento (exceção feita a senhora, senhorita, dona e madame)". "d) com o a do pronome relativo a qual(as quais): Eis a ponte à qual me referi." "Obs.: Se ao substituir a palavra feminina anterior ao que por masculina couber ao, haverá crase [...]: Dei uma sugestão anterior à que você deu (Dei um palpite anterior ao que você deu)." "antes de que: A cidade a que fomos estava em festa."
+- MS, Manual de Redação e Estilo da Editora do Ministério da Saúde, 3ª ed., https://bvsms.saude.gov.br/bvs/publicacoes/manual_redacao_estilo_editorams_3ed.pdf, baixado em 22/12/2026, item 2.5.4 (casos facultativos): "Depois da considerada locução prepositiva até a [...] Vá até a geladeira [...] Vá até à geladeira"; item 2.5: "a (preposição) + a qual, as quais (pronome relativo) = à qual, às quais".
+- MRRS, Manual de Redação Oficial do Poder Executivo do RS (2024), https://apers.rs.gov.br/upload/arquivos/202401/26090139-2024-manual-de-redacao-oficial-do-poder-executivo-do-rs-176p.pdf, baixado em 22/12/2026, p. 79-80: "“Os formulários serão entregues até às/as 18 h.” [...] Em (4) a preposição “até” pode ser seguida da preposição “a” e, neste caso, a crase é facultativa".
+- ALESP, item 41, 9, continua valendo para horas: "nas locuções até as e após as, temporais: a sessão foi suspensa até as 17 horas". A apostila ensina "até as 17h" e avisa que o MRRS aceita as duas. Isto substitui a orientação anterior de escrever sempre sem acento depois de "até".
+
+## Cap. 05 — Ditongo crescente e decrescente (conferido em 22/12/2026)
+
+- Direção-Geral da Educação (Portugal), informativo de fonologia, https://area.dge.mec.pt/gramatica/fonologia_informativo_prog1991_prog2009.pdf: "ditongos decrescentes (vogal +semivogal)"; "um ditongo crescente (semivogal+vogal)".
+
+## Cap. 16 — Sujeito antes do verbo (conferido em 22/12/2026)
+
+- CNJ, Dicas de Português: Sintaxe, https://bibliotecadigital.cnj.jus.br/bitstream/123456789/184/1/SINTAXE.pdf, p. 15-16: ocorre ênclise "quando o sujeito – substantivo ou pronome (que não seja de significação negativa) – vier imediatamente antes do verbo"; e "No Brasil, a gramática moderna traz o seguinte: Usa-se próclise em qualquer circunstância, menos quando o pronome estiver no início do período. [...] “Ela dedicou-se aos filhos” ou “Ela se dedicou aos filhos”."
+- FUNAG (Fundação Alexandre de Gusmão), Manual de Revisão, "Colocação pronominal", https://funag.gov.br/manual/index.php?title=Coloca%C3%A7%C3%A3o_pronominal (baseado em Cunha e Cintra): dá "Calei-me" (ênclise) e "Eu me calei" (próclise); no futuro, "o pronome pessoal reto obriga a próclise" (Eu me calarei), e sem ele "Calar-me-ei".
+- Divergência: ALESP, item 45, 8, lista o pronome reto entre os atrativos. Gramáticas de Bechara e Cegalla não foram abertas.
+
 ## Cap. 16 — Colocação pronominal
 - MRPR, 9.1: o hífen serve "b) para unir pronomes átonos a verbos: agradeceu-lhe" e "O hífen de composição vocabular ou de ênclise e mesóclise é repetido quando coincide com translineação".
 - AO, Base XVII, 1º: "Emprega-se o hífen na ênclise e na tmese: amá-lo, dá-se, deixa-o, partir-lhe; amá-lo-ei, enviar-lhe-emos."
