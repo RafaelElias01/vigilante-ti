@@ -290,3 +290,9 @@ Nada desta lista foi lido em fonte oficial. Onde há divergência, o texto da ap
 | 13 (hoje cap. 15) | "à distância" | RESOLVIDO em 22/12/2026: ALESP, item 41, 8 (sem crase se indeterminada; com crase se determinada). O MCSF aceita o acento "por motivos de clareza" (divergência continua avisada). |
 | 14 (hoje cap. 16) | Regras de próclise, ênclise e mesóclise; "Quero lhe falar" | Em grande parte RESOLVIDO em 22/12/2026 (ALESP, itens 45 e 46): infinitivo impessoal, pronome reto atrativo, locuções. "Quero lhe falar" saiu. Continua PENDENTE: "nunca pronome depois do particípio" (a ALESP só exemplifica "Tinham-lhe dito"; a P112 depende disso) e auxiliares fora dos exemplos. |
 | 14 (hoje cap. 16) | Atrativo "pronomes demonstrativos usados sozinhos (isso, isto, aquilo)" | Apoio parcial em 22/12/2026: ALESP, item 45, "6 - pronomes demonstrativos: Isto me diz respeito." A restrição a "usados sozinhos" continua sem fonte (a ALESP só dá exemplo com "isto"). |
+
+## Correções do code-review (22/12/2026)
+
+- Cap. 07, exceções à junção: AO, Base XVI, 1º e (ex-, sota-, soto-, vice-, vizo-) e 1º f (pós-, pré-, pró- tônicos).
+- Cap. 07: "prometer → promissor" no lugar de "promessa", que não mostrava o par "meter → miss". O par é do MRRS, Quadro 7; o exemplo vem da mesma família latina e não está no quadro.
+- Cap. 10, -iar: Michaelis (https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/ + verbo): "ansiar" ("As mães anseiam-se"), "remediar" ("remedeiam-se", verbo irregular), "intermediar" ("intermedeia entre eles"), "mediar" e "odiar" (irregulares). "incendiar": ALESP, lista de formas certas ("assim incendeiam tudo"). "MARIO" é recurso de memorização (doutrina).

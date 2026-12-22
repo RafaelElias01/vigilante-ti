@@ -224,3 +224,10 @@ on-line (só regência e defectivos) e Manual de Redação Administrativa da ALE
   capítulo; as 52 questões novas não têm revisão independente.
 - A nota antiga "A certa ainda é a mais longa em 66 das 156 questões" está superada: `npm test` limita a um
   terço por capítulo.
+
+## Code-review e revisão às cegas (22/12/2026)
+
+- Revisão às cegas das 52 questões novas (P217 a P268): 52 de 52 gabaritos conferem.
+- Corrigidos: P224, P226, P228, P236 (linha citada), P249 e P268; comentários em que parte da explicação da certa tinha virado marcador.
+- Novo teste `apostilas/test/textos-base.test.mjs`: trecho citado com número de linha tem de existir no texto.
+- Caps. 07, 10 e 15 corrigidos; esquemas SVG nas seções novas dos caps. 01, 07, 09, 10, 13, 14 e 17.
