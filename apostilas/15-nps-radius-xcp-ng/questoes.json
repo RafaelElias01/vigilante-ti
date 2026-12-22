@@ -388,5 +388,305 @@
     ],
     "correta": 1,
     "comentario": "Certa: \"no CHAP, a senha não trafega: o usuário responde ao desafio com um resumo calculado.\" Pela RFC 1994, o servidor envia um desafio e o usuário devolve um resumo (MD5) do desafio com o segredo; o segredo não passa pelo enlace. Sobre as demais: \"o PAP protege a senha com um desafio que o servidor renova periodicamente durante toda a conexão.\": Desafio renovado é do CHAP; o PAP manda nome e senha em texto claro. \"o CHAP exige certificado digital no servidor e no cliente, como o EAP-TLS.\": O CHAP se baseia num segredo, sem certificado. \"o PAP envia a senha em cada pacote de dados, durante toda a conexão.\": O PAP autentica só no início da conexão. \"os dois são variantes do TACACS+ e usam a porta TCP 49.\": PAP e CHAP são protocolos do PPP, sem relação com o TACACS+."
+  },
+  {
+    "id": "N027",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "Para instalar o NPS por PowerShell em um Windows Server, o comando documentado pela Microsoft é:",
+    "alternativas": [
+      "New-NpsRadiusClient -Name NPAS -IncludeManagementTools",
+      "Install-WindowsFeature ADCS -IncludeManagementTools",
+      "Install-WindowsFeature DNS -IncludeManagementTools",
+      "Export-NpsConfiguration -Path NPAS",
+      "Install-WindowsFeature NPAS -IncludeManagementTools"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"Install-WindowsFeature NPAS -IncludeManagementTools\" O NPS é um serviço de função de Network Policy and Access Services (NPAS). Sobre as demais: \"New-NpsRadiusClient -Name NPAS -IncludeManagementTools\": Esse cmdlet cadastra um cliente RADIUS; não instala função. \"Install-WindowsFeature ADCS -IncludeManagementTools\": ADCS é a função de autoridade certificadora. \"Install-WindowsFeature DNS -IncludeManagementTools\": Isso instala o servidor DNS. \"Export-NpsConfiguration -Path NPAS\": Esse cmdlet exporta a configuração de um NPS já instalado."
+  },
+  {
+    "id": "N028",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Registrar um NPS no Active Directory, para que ele leia as propriedades de discagem das contas, equivale a incluí-lo no grupo:",
+    "alternativas": [
+      "Remote Desktop Users",
+      "RAS and IAS Servers",
+      "Enterprise Admins",
+      "Domain Admins",
+      "DnsAdmins"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"RAS and IAS Servers\" É o grupo que concede ao NPS a permissão de leitura das propriedades dial-in. Sobre as demais: \"Remote Desktop Users\": Controla quem acessa por área de trabalho remota. \"Enterprise Admins\": É um grupo administrativo da floresta, não o do registro do NPS. \"Domain Admins\": Dá poderes administrativos sobre o domínio; não é o que o registro faz. \"DnsAdmins\": Administra o serviço DNS, sem relação com discagem."
+  },
+  {
+    "id": "N029",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Um NPS precisa autorizar usuários de um segundo domínio, do qual não é membro. O procedimento indicado é:",
+    "alternativas": [
+      "copiar as contas dos usuários para a base SAM local do próprio servidor NPS.",
+      "desativar a autorização por propriedades de discagem em todos os domínios.",
+      "incluir o NPS no grupo RAS and IAS Servers do domínio onde estão as contas.",
+      "instalar no segundo domínio a função de autoridade certificadora raiz.",
+      "cadastrar o controlador do segundo domínio como cliente RADIUS do NPS."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"incluir o NPS no grupo RAS and IAS Servers do domínio onde estão as contas.\" O registro é feito no domínio em que as contas residem. Sobre as demais: \"copiar as contas dos usuários para a base SAM local do próprio servidor NPS.\": A SAM guarda contas locais; copiar contas não substitui o registro no domínio. \"desativar a autorização por propriedades de discagem em todos os domínios.\": Ignorar o dial-in não dá ao NPS o registro exigido no outro domínio. \"instalar no segundo domínio a função de autoridade certificadora raiz.\": Certificados servem à autenticação EAP; não registram o NPS no domínio. \"cadastrar o controlador do segundo domínio como cliente RADIUS do NPS.\": Cliente RADIUS é equipamento de acesso, não controlador de domínio."
+  },
+  {
+    "id": "N030",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Sobre o cadastro de clientes RADIUS no NPS por faixa de endereços (ex.: 10.10.0.0/16), é correto afirmar:",
+    "alternativas": [
+      "existe na edição Datacenter e os equipamentos da faixa usam o mesmo segredo.",
+      "existe em qualquer edição e cada equipamento da faixa tem o próprio segredo.",
+      "não existe: cada equipamento precisa ser cadastrado por nome DNS próprio.",
+      "serve só para proxies RADIUS remotos, nunca para pontos de acesso sem fio.",
+      "existe apenas no Server Core e dispensa a configuração de segredo compartilhado."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"existe na edição Datacenter e os equipamentos da faixa usam o mesmo segredo.\" A faixa em CIDR é um único cadastro, com a mesma configuração e o mesmo segredo. Sobre as demais: \"existe em qualquer edição e cada equipamento da faixa tem o próprio segredo.\": A Standard não oferece a faixa, e o segredo é comum a ela toda. \"não existe: cada equipamento precisa ser cadastrado por nome DNS próprio.\": A edição Datacenter permite a faixa de endereços. \"serve só para proxies RADIUS remotos, nunca para pontos de acesso sem fio.\": A documentação dá justamente os pontos de acesso como exemplo. \"existe apenas no Server Core e dispensa a configuração de segredo compartilhado.\": O NPS nem é oferecido no Server Core, e o segredo é obrigatório."
+  },
+  {
+    "id": "N031",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Na autenticação 802.1X com NPS, o switch da porta cabeada exerce o papel de:",
+    "alternativas": [
+      "autenticador, que fala EAP com o computador e RADIUS com o servidor.",
+      "servidor de autenticação, que decide sozinho se o acesso é permitido.",
+      "controlador de domínio, que armazena as contas e as senhas dos usuários.",
+      "autoridade certificadora, que emite o certificado do servidor NPS.",
+      "suplicante, que apresenta as credenciais do usuário ao servidor."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"autenticador, que fala EAP com o computador e RADIUS com o servidor.\" Ele é o cliente RADIUS. Sobre as demais: \"servidor de autenticação, que decide sozinho se o acesso é permitido.\": Quem decide é o NPS. \"controlador de domínio, que armazena as contas e as senhas dos usuários.\": Quem guarda as contas é o AD DS. \"autoridade certificadora, que emite o certificado do servidor NPS.\": A AC não participa do controle da porta. \"suplicante, que apresenta as credenciais do usuário ao servidor.\": Suplicante é o computador que quer entrar na rede."
+  },
+  {
+    "id": "N032",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Para que o NPS coloque o usuário autenticado em uma VLAN específica, conforme a RFC 3580, são usados os atributos:",
+    "alternativas": [
+      "User-Name, User-Password e Message-Authenticator.",
+      "Tunnel-Type, Tunnel-Medium-Type e Tunnel-Private-Group-ID.",
+      "Acct-Status-Type, Acct-Session-Id e Acct-Session-Time.",
+      "NAS-IP-Address, NAS-Port e Called-Station-Id.",
+      "Framed-IP-Address, Framed-MTU e Session-Timeout."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"Tunnel-Type, Tunnel-Medium-Type e Tunnel-Private-Group-ID.\" Tipo VLAN, meio 802 e o identificador da VLAN. Sobre as demais: \"User-Name, User-Password e Message-Authenticator.\": Tratam de identificação e integridade, não de VLAN. \"Acct-Status-Type, Acct-Session-Id e Acct-Session-Time.\": São atributos de contabilização. \"NAS-IP-Address, NAS-Port e Called-Station-Id.\": Descrevem o equipamento de acesso e a porta. \"Framed-IP-Address, Framed-MTU e Session-Timeout.\": Tratam de endereço, tamanho de quadro e duração da sessão."
+  },
+  {
+    "id": "N033",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Em um NPS com a configuração de log padrão exigindo gravação, o disco que guarda a contabilização ficou cheio. A consequência descrita pela Microsoft é:",
+    "alternativas": [
+      "o NPS continua autenticando e apenas as políticas de rede ficam desativadas.",
+      "o NPS apaga automaticamente os registros mais antigos e continua atendendo.",
+      "o NPS deixa de processar os pedidos de conexão e os usuários ficam sem acesso.",
+      "o NPS passa a aceitar qualquer pedido, sem autenticar, até haver espaço livre.",
+      "o NPS muda sozinho para o log em SQL Server, mesmo sem ele configurado."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"o NPS deixa de processar os pedidos de conexão e os usuários ficam sem acesso.\" A falha de contabilização interrompe o atendimento; há ajuste para a ação em caso de falha. Sobre as demais: \"o NPS continua autenticando e apenas as políticas de rede ficam desativadas.\": As políticas não são desligadas; o processamento é que para. \"o NPS apaga automaticamente os registros mais antigos e continua atendendo.\": O texto alerta para a parada, não para uma limpeza garantida. \"o NPS passa a aceitar qualquer pedido, sem autenticar, até haver espaço livre.\": Não há liberação sem autenticação. \"o NPS muda sozinho para o log em SQL Server, mesmo sem ele configurado.\": O SQL precisa ser configurado pelo administrador."
+  },
+  {
+    "id": "N034",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "No assistente de contabilização do NPS, a opção em que o arquivo de texto só é usado se a gravação no banco falhar é:",
+    "alternativas": [
+      "Parallel logging",
+      "Text logging only",
+      "SQL logging with backup",
+      "Accounting-On",
+      "SQL logging only"
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"SQL logging with backup\" O texto funciona como reserva do SQL Server. Sobre as demais: \"Parallel logging\": Grava no texto e no SQL ao mesmo tempo, sempre. \"Text logging only\": Grava somente em arquivo de texto. \"Accounting-On\": É um valor do atributo Acct-Status-Type, não uma opção do assistente. \"SQL logging only\": Grava apenas no SQL Server, sem reserva."
+  },
+  {
+    "id": "N035",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre a exportação e a importação da configuração do NPS, é correto afirmar:",
+    "alternativas": [
+      "o arquivo XML exportado é cifrado com o segredo de cada um dos clientes RADIUS.",
+      "as configurações de log em SQL Server são levadas junto no arquivo exportado.",
+      "a exportação leva somente os clientes RADIUS, sem as políticas de rede.",
+      "a importação soma as políticas do arquivo às que já existem no destino.",
+      "o arquivo XML exportado não é cifrado e a importação substitui a configuração atual."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"o arquivo XML exportado não é cifrado e a importação substitui a configuração atual.\" Por isso o arquivo precisa de proteção e não há mesclagem. Sobre as demais: \"o arquivo XML exportado é cifrado com o segredo de cada um dos clientes RADIUS.\": A Microsoft avisa que o XML não é cifrado. \"as configurações de log em SQL Server são levadas junto no arquivo exportado.\": Elas não são exportadas e precisam ser refeitas. \"a exportação leva somente os clientes RADIUS, sem as políticas de rede.\": As políticas também são exportadas. \"a importação soma as políticas do arquivo às que já existem no destino.\": A importação sobrescreve."
+  },
+  {
+    "id": "N036",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "Na contabilização RADIUS (RFC 2866), o valor de Acct-Status-Type que marca o fim de uma sessão é:",
+    "alternativas": [
+      "Start",
+      "Accounting-On",
+      "Interim-Update",
+      "Stop",
+      "Access-Reject"
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"Stop\" Stop (2) encerra o registro da sessão. Sobre as demais: \"Start\": Start (1) marca o início. \"Accounting-On\": Indica que o equipamento passou a contabilizar (7). \"Interim-Update\": É a atualização intermediária (3). \"Access-Reject\": É mensagem de autenticação, não valor desse atributo."
+  },
+  {
+    "id": "N037",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "No modelo de rede do XCP-ng, a placa de rede virtual de uma máquina virtual é o objeto:",
+    "alternativas": [
+      "VIF",
+      "PIF",
+      "PBD",
+      "VDI",
+      "SR"
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"VIF\" A VIF liga a VM a uma network. Sobre as demais: \"PIF\": PIF é a interface que sai do host. \"PBD\": PBD liga um host a um SR. \"VDI\": VDI é um disco virtual. \"SR\": SR é o repositório de armazenamento."
+  },
+  {
+    "id": "N038",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Ao instalar o XCP-ng, um administrador quer provisionamento fino no armazenamento local das VMs. A escolha recomendada para o SR é:",
+    "alternativas": [
+      "LVM, que reserva volumes lógicos para cada disco.",
+      "HBA, que usa um disco interno como se fosse fino.",
+      "iSCSI, que cria discos locais de tamanho variável.",
+      "EXT, que grava os discos virtuais como arquivos.",
+      "ISO, que aceita a gravação de discos virtuais."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"EXT, que grava os discos virtuais como arquivos.\" O Local EXT é baseado em arquivo e fino. Sobre as demais: \"LVM, que reserva volumes lógicos para cada disco.\": O Local LVM é espesso. \"HBA, que usa um disco interno como se fosse fino.\": HBA é armazenamento de bloco compartilhado e espesso. \"iSCSI, que cria discos locais de tamanho variável.\": iSCSI é remoto e espesso. \"ISO, que aceita a gravação de discos virtuais.\": O SR de ISO é só de leitura."
+  },
+  {
+    "id": "N039",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Um bond no XCP-ng que exige a configuração correspondente nas portas do switch é o de modo:",
+    "alternativas": [
+      "balance-slb",
+      "active-backup",
+      "VLAN 0",
+      "lacp",
+      "internal network"
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"lacp\" O LACP forma um grupo 802.3ad com o switch. Sobre as demais: \"balance-slb\": É o ativo-ativo padrão, sem configuração no switch. \"active-backup\": Um link fica de reserva e o switch não precisa de ajuste. \"VLAN 0\": Trata da VLAN nativa; não é modo de bond. \"internal network\": É uma rede sem PIF, não um modo de agregação."
+  },
+  {
+    "id": "N040",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Para que um host entre em um pool existente pela linha de comando, deve-se executar:",
+    "alternativas": [
+      "xe sr-create no host novo, informando o nome do pool como dispositivo.",
+      "xe vm-migrate no host novo, informando a senha do usuário root.",
+      "xe pool-join no coordenador, informando o UUID de cada máquina virtual.",
+      "xe host-evacuate no coordenador, informando o endereço do novo host.",
+      "xe pool-join no host que vai entrar, informando o endereço do coordenador."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"xe pool-join no host que vai entrar, informando o endereço do coordenador.\" Os parâmetros são master-address, master-username e master-password. Sobre as demais: \"xe sr-create no host novo, informando o nome do pool como dispositivo.\": sr-create cria um repositório de armazenamento. \"xe vm-migrate no host novo, informando a senha do usuário root.\": vm-migrate move máquinas virtuais. \"xe pool-join no coordenador, informando o UUID de cada máquina virtual.\": O comando instrui o host local a entrar em um pool; não recebe VMs. \"xe host-evacuate no coordenador, informando o endereço do novo host.\": Evacuar migra VMs para fora de um host."
+  },
+  {
+    "id": "N041",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Antes de desligar um host para manutenção, mantendo as VMs ativas em outros hosts do pool, a sequência correta é:",
+    "alternativas": [
+      "xe host-disable e depois xe host-evacuate.",
+      "xe sr-destroy e depois xe host-shutdown.",
+      "xe vm-shutdown com force em cada VM do host.",
+      "xe host-evacuate e depois xe host-forget.",
+      "xe pool-join e depois xe vm-clone em cada VM."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"xe host-disable e depois xe host-evacuate.\" Primeiro se impede o início de novas VMs, depois se migram as ativas. Sobre as demais: \"xe sr-destroy e depois xe host-shutdown.\": Destruir o SR apagaria dados e não move VMs. \"xe vm-shutdown com force em cada VM do host.\": Isso derruba as VMs em vez de movê-las. \"xe host-evacuate e depois xe host-forget.\": host-forget remove o registro do host; serve para hosts mortos. \"xe pool-join e depois xe vm-clone em cada VM.\": Nenhum dos dois esvazia um host."
+  },
+  {
+    "id": "N042",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "No XCP-ng, a operação que gera uma nova VM com imagens de disco completas, sem cadeia copy-on-write, é:",
+    "alternativas": [
+      "vm-clone",
+      "vm-migrate",
+      "vm-checkpoint",
+      "vm-copy",
+      "vm-snapshot"
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"vm-copy\" A cópia não usa a clonagem rápida do armazenamento. Sobre as demais: \"vm-clone\": O clone usa a clonagem rápida quando disponível e pode depender da cadeia. \"vm-migrate\": Move a VM para outro host. \"vm-checkpoint\": Retrata discos e memória; não cria cópia independente. \"vm-snapshot\": Gera um retrato dos discos da mesma VM."
+  },
+  {
+    "id": "N043",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Uma VM HVM sem as ferramentas de VM instaladas precisa ser desligada pela linha de comando. Nesse caso:",
+    "alternativas": [
+      "o desligamento gracioso funciona normalmente, pois o BIOS é emulado.",
+      "é necessário usar force=true, o que equivale a puxar o cabo de energia.",
+      "a VM só pode ser desligada reiniciando o host físico em que roda.",
+      "é preciso primeiro migrar a VM para um host com disco local.",
+      "é obrigatório destruir os discos virtuais antes de desligar a VM."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"é necessário usar force=true, o que equivale a puxar o cabo de energia.\" Sem guest tools não há desligamento gracioso. Sobre as demais: \"o desligamento gracioso funciona normalmente, pois o BIOS é emulado.\": A documentação exige force=true sem as ferramentas. \"a VM só pode ser desligada reiniciando o host físico em que roda.\": O comando vm-shutdown com force resolve. \"é preciso primeiro migrar a VM para um host com disco local.\": A migração não tem relação com o desligamento. \"é obrigatório destruir os discos virtuais antes de desligar a VM.\": Destruir discos causaria perda de dados."
+  },
+  {
+    "id": "N044",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "A diferença entre migração ao vivo e migração fria é que:",
+    "alternativas": [
+      "na ao vivo só os discos se movem; na fria só a memória é copiada ao destino.",
+      "na ao vivo a VM segue ligada; na fria ela está desligada e só os discos se movem.",
+      "na ao vivo não pode haver pool; na fria o pool é sempre obrigatório.",
+      "na ao vivo a VM é desligada; na fria ela continua atendendo sem interrupção.",
+      "na ao vivo é preciso exportar a VM em arquivo; na fria isso nunca é possível."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"na ao vivo a VM segue ligada; na fria ela está desligada e só os discos se movem.\" A fria é a mais robusta e funciona entre ambientes muito diferentes. Sobre as demais: \"na ao vivo só os discos se movem; na fria só a memória é copiada ao destino.\": A ao vivo move memória e estado de execução. \"na ao vivo não pode haver pool; na fria o pool é sempre obrigatório.\": A ao vivo clássica ocorre dentro do pool. \"na ao vivo a VM é desligada; na fria ela continua atendendo sem interrupção.\": Os conceitos estão invertidos. \"na ao vivo é preciso exportar a VM em arquivo; na fria isso nunca é possível.\": Exportação não é requisito da migração ao vivo."
+  },
+  {
+    "id": "N045",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre a atualização de um pool XCP-ng, é correto afirmar:",
+    "alternativas": [
+      "o Rolling Pool Update desliga todas as VMs antes de tocar no primeiro host.",
+      "atualizam-se primeiro os membros e o coordenador é sempre o último deles.",
+      "atualiza-se primeiro o coordenador e nenhum membro fica em versão maior que a dele.",
+      "o HA deve ficar ligado para religar as VMs durante cada reinicialização.",
+      "a ordem é livre, pois cada host mantém um banco de dados independente."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"atualiza-se primeiro o coordenador e nenhum membro fica em versão maior que a dele.\" Um membro atualizado antes perde a conexão com o coordenador. Sobre as demais: \"o Rolling Pool Update desliga todas as VMs antes de tocar no primeiro host.\": Ele migra as VMs e não as desliga. \"atualizam-se primeiro os membros e o coordenador é sempre o último deles.\": É o contrário do exigido. \"o HA deve ficar ligado para religar as VMs durante cada reinicialização.\": A recomendação é desativar o HA para evitar fencing. \"a ordem é livre, pois cada host mantém um banco de dados independente.\": A ordem é obrigatória."
+  },
+  {
+    "id": "N046",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "No Xen Orchestra, o trabalho que mantém réplicas em outro pool recebendo apenas os incrementos chama-se:",
+    "alternativas": [
+      "Full Backup",
+      "Rolling Pool Update",
+      "Disaster Recovery",
+      "Continuous Replication",
+      "XO Metadata backup"
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"Continuous Replication\" É o nome atual da antiga replicação incremental. Sobre as demais: \"Full Backup\": Exporta a VM inteira para um repositório. \"Rolling Pool Update\": É a atualização dos hosts do pool. \"Disaster Recovery\": É a replicação completa da VM. \"XO Metadata backup\": Salva a configuração do próprio Xen Orchestra."
   }
 ]

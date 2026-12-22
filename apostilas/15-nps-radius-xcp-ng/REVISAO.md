@@ -232,3 +232,7 @@ Revisão independente, capítulo por capítulo e questão por questão. Todas as
 - A frase oficial "XCP ... initially created ... back in 2010" é ambígua; por isso o ano não entrou.
 - Nenhuma prova real da FCC sobre NPS, RADIUS ou XCP-ng foi consultada: sem ranking de frequência; a ênfase segue só o programa do edital 2022.
 - Wiki do Xen (wiki.xenproject.org) bloqueou leitura automática (página anti-robô); usei o manual xl.cfg e o guia do administrador do Xen no lugar.
+
+## Pendente: revisão dos capítulos de aprofundamento (22/12/2026)
+
+Os capítulos 03 e 04 e questões N027 a N046 foram escritos por Claude Sonnet 5.6 e passaram só pelas conferências automáticas (formato, equilíbrio do gabarito e test/previas.test.mjs). Falta revisão independente de fatos.

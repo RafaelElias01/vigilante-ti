@@ -38,6 +38,36 @@ vaga.each { |chave, valor| puts "#{chave}: #{valor}" }</code></pre>
 <text x="310" y="158" font-size="12" fill="#17202a" text-anchor="middle">Chave ou posição inexistente com colchetes devolve nil</text>
 </svg>
 
+<h3>Operações de todo dia</h3>
+<svg viewBox="0 0 620 145" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Operações comuns: no fim do Array usam-se push e pop; no começo, unshift e shift; no Hash, merge e transform_values devolvem um Hash novo.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Onde cada operação mexe</text>
+<rect x="0" y="40" width="188" height="92" rx="8" fill="#0b4f8f"/>
+<text x="94" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Fim do Array</text>
+<text x="94" y="94" font-size="11.5" fill="#e3eef9" text-anchor="middle">push acrescenta</text>
+<text x="94" y="114" font-size="11.5" fill="#e3eef9" text-anchor="middle">pop retira</text>
+<rect x="216" y="40" width="188" height="92" rx="8" fill="#12603a"/>
+<text x="310" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Começo do Array</text>
+<text x="310" y="94" font-size="11.5" fill="#e4f4ea" text-anchor="middle">unshift acrescenta</text>
+<text x="310" y="114" font-size="11.5" fill="#e4f4ea" text-anchor="middle">shift retira</text>
+<rect x="432" y="40" width="188" height="92" rx="8" fill="#7a4b00"/>
+<text x="526" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Hash</text>
+<text x="526" y="94" font-size="11.5" fill="#fdf1d3" text-anchor="middle">merge junta</text>
+<text x="526" y="114" font-size="11.5" fill="#fdf1d3" text-anchor="middle">transform_values gera outro</text>
+</svg>
+<pre><code>fila = [1, 2, 3]
+fila.push(4)      # [1, 2, 3, 4]
+fila.pop          # devolve 4
+fila.unshift(0)   # [0, 1, 2, 3]
+fila.shift        # devolve 0
+
+h = { a: 1, b: 2 }
+h.key?(:a)                        # true
+h.merge(b: 5, c: 3)               # {a: 1, b: 5, c: 3}
+h.transform_values { |v| v * 10 } # {a: 10, b: 20}
+h                                 # continua {a: 1, b: 2}</code></pre>
+<p>Em chaves repetidas, o <code>merge</code> fica com o valor do Hash passado como argumento.</p>
+
 <h3>Blocos e iteradores</h3>
 <p>Um <strong>bloco</strong> é um trecho de código passado a um método, entre <code>{ }</code> (uma linha) ou <code>do ... end</code> (várias). Os nomes entre barras são os parâmetros do bloco. Dentro de um método, <code>yield</code> executa o bloco recebido.</p>
 <pre><code>def duas_vezes
@@ -89,6 +119,15 @@ r.gerar_mensal            # "Relatório mensal"
 r.send(:gerar_diario)     # "Relatório diario"
 r.respond_to?(:gerar_diario)   # true</code></pre>
 <p>Ganha-se em não repetir código; perde-se em clareza se o recurso for usado sem necessidade. Em Ruby, classes podem ainda ser <strong>reabertas</strong> para receber novos métodos (<em>monkey patching</em>).</p>
+
+<p>Outras ferramentas: <code>instance_variable_get</code> e <code>instance_variable_set</code> leem e gravam um atributo pelo nome (<code>"@nome"</code>); <code>class_eval</code> executa um bloco dentro da classe, o que permite usar <code>define_method</code> de fora dela.</p>
+<pre><code>String.class_eval do
+  define_method(:gritar) { upcase + "!" }
+end
+"oi".gritar                               # "OI!"
+
+r.instance_variable_set("@autor", "Ana")
+r.instance_variable_get("@autor")         # "Ana"</code></pre>
 
 <h3>Gems, Gemfile e Bundler</h3>
 <p><strong>Gem</strong> é o pacote de biblioteca do Ruby. <strong>RubyGems</strong> instala as gems. <strong>Bundler</strong> cuida das dependências de um projeto.</p>

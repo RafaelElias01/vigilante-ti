@@ -155,6 +155,21 @@ test('menção só no texto a professor não entra no "talvez"', async () => {
   assert.equal(r.talvez.length, 0);
 });
 
+test('site lento: tempo esgotado com poucas falhas também para com erro', async () => {
+  const lista = [...'jklmnopqrs'].map((s) => item(s, 'Vários Cargos')).join('');
+  let agora = 0;
+  const buscar = async (url) => {
+    if (url === LISTA) return lista;
+    agora += 80_000;
+    throw Object.assign(new Error('timeout'), { passageira });
+  };
+  const opcoes = () => ({ buscar, relogio: () => agora, config: { ...config, tempoMaxRodadaMs: 200_000 } });
+  let passageira = true;
+  await assert.rejects(roda({}, opcoes()), /3 de 3 notícias falharam/);
+  passageira = false; // página quebrada: não derruba a rodada
+  assert.equal((await roda({}, opcoes())).falhas.length, 3);
+});
+
 test('maioria das notícias falhando para a rodada com erro', async () => {
   const lista = [...'jklmnopqrs'].map((s) => item(s, 'Vários Cargos')).join('');
   const buscar = async (url) => {

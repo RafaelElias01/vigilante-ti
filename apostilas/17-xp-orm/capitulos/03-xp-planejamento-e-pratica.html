@@ -1,0 +1,98 @@
+<h2>XP na prática: histórias, estimativas, velocidade e rotina da equipe</h2>
+
+<p>O capítulo 1 listou valores e práticas. Este mostra como o trabalho anda em um projeto XP, segundo as regras publicadas por Don Wells em extremeprogramming.org, e inclui contas resolvidas.</p>
+
+<svg viewBox="0 0 620 143" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ciclo do XP: histórias do usuário alimentam o plano de versão, cada iteração é planejada e termina em testes de aceitação e entrega, medindo a velocidade para a próxima.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do pedido do cliente à entrega</text>
+<rect x="0" y="36" width="137" height="97" rx="8" fill="#0b4f8f"/>
+<text x="68.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Histórias</text>
+<text x="68.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">escritas pelo</text>
+<text x="68.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">cliente</text>
+<text x="149" y="90.5" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="161" y="36" width="137" height="97" rx="8" fill="#12603a"/>
+<text x="229.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Plano de</text>
+<text x="229.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">versão</text>
+<text x="229.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">estimar e</text>
+<text x="229.5" y="118" font-size="11" fill="#ffffff" text-anchor="middle">priorizar</text>
+<text x="310" y="90.5" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="322" y="36" width="137" height="97" rx="8" fill="#7a4b00"/>
+<text x="390.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Iteração</text>
+<text x="390.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">tarefas e</text>
+<text x="390.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">programação</text>
+<text x="471" y="90.5" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="483" y="36" width="137" height="97" rx="8" fill="#8b3158"/>
+<text x="551.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Aceitação</text>
+<text x="551.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">testes passam</text>
+<text x="551.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">e mede-se a</text>
+<text x="551.5" y="118" font-size="11" fill="#ffffff" text-anchor="middle">velocidade</text>
+</svg>
+
+<h3>Histórias do usuário</h3>
+<p>Uma <strong>história</strong> é um texto curto, de cerca de três frases, escrito <strong>pelo cliente</strong>, na linguagem dele, sobre algo que o sistema precisa fazer. Traz só o detalhe necessário para estimar; o restante se esclarece em conversa quando a história for implementada. Cada história gera um ou mais <strong>testes de aceitação</strong>.</p>
+<p>Os programadores estimam em <strong>semanas ideais</strong> (sem interrupções e sabendo o que fazer): de 1 a 3. Acima de 3, divide-se a história; abaixo de 1, juntam-se histórias.</p>
+
+<h3>Planejar a versão (release planning)</h3>
+<p>Negócio decide o que é de negócio; técnicos decidem o que é técnico. Há quatro variáveis: <strong>escopo, recursos, tempo e qualidade</strong>. Ninguém controla as quatro: mudar uma afeta as outras. Na prática a gestão fixa duas e a equipe determina a terceira, sem sacrificar a qualidade.</p>
+<p>Se o plano desagradar a gerência, <strong>renegocia-se o plano</strong>; não se falsificam as estimativas.</p>
+
+<h3>Velocidade do projeto</h3>
+<p>A <strong>velocidade</strong> é a soma das estimativas das histórias <strong>terminadas</strong> na iteração. Ela define quanto entra na próxima.</p>
+<div class="exemplo">
+<p><strong>Na última iteração a equipe terminou histórias de 3, 2 e 1 pontos e deixou uma de 5 pela metade. Quanto o cliente pode escolher agora?</strong></p>
+<p>Velocidade = 3 + 2 + 1 = <strong>6</strong>. A história incompleta <strong>não conta</strong>. O cliente escolhe histórias que somem 6.</p>
+</div>
+<div class="exemplo">
+<p><strong>O backlog soma 48 pontos e a velocidade é 8 por iteração de 2 semanas. Quantas semanas faltam?</strong></p>
+<p>48 ÷ 8 = 6 iterações; 6 × 2 = <strong>12 semanas</strong>. É o planejamento por escopo. No planejamento por tempo, faz-se o inverso: iterações disponíveis × velocidade.</p>
+</div>
+<p>A velocidade é da própria equipe: <strong>não serve para comparar</strong> a produtividade de equipes diferentes, porque cada uma estima de um jeito.</p>
+
+<h3>Planejar a iteração</h3>
+<ul>
+<li>Cada iteração dura de 1 a 3 semanas (Wells).</li>
+<li>O <strong>cliente</strong> escolhe as histórias, pela ordem de valor, e os testes de aceitação que falharam e precisam de correção.</li>
+<li>Os programadores dividem as histórias em <strong>tarefas</strong>, na linguagem técnica, de 1 a 3 dias ideais.</li>
+<li><strong>Quem assume a tarefa é quem a estima.</strong></li>
+<li>Se a soma passar da velocidade, o cliente <strong>adia</strong> histórias; se sobrar, aceita mais uma.</li>
+</ul>
+
+<h3>Spike, YAGNI e CRC</h3>
+<table>
+<tr><th>Técnica</th><th>O que é</th><th>Para que serve</th></tr>
+<tr><td>Spike</td><td>programa muito simples para explorar uma solução; em geral descartado</td><td>reduzir risco ou melhorar uma estimativa</td></tr>
+<tr><td>YAGNI</td><td>não acrescentar função antes da hora</td><td>evitar código que talvez nunca seja usado</td></tr>
+<tr><td>Cartões CRC</td><td>classe, responsabilidades e colaboradores</td><td>projetar objetos em grupo</td></tr>
+</table>
+
+<h3>Rotina da equipe</h3>
+<ul>
+<li><strong>Reunião em pé</strong> diária: cada um diz o que fez ontem, o que fará hoje e o que atrapalha.</li>
+<li><strong>Rodízio de pessoas</strong>: com a programação em par, espalha o conhecimento e evita gargalos.</li>
+<li><strong>Releases frequentes</strong>: algumas equipes publicam todo dia; no mínimo, a cada uma ou duas semanas; ao fim de cada iteração há software testado e pronto, e o cliente decide se vai para produção.</li>
+</ul>
+
+<h3>Testes no XP</h3>
+<table>
+<tr><th>Teste</th><th>Quem define</th><th>Regra</th></tr>
+<tr><td>Unidade</td><td>programadores, antes do código</td><td>código sem teste não é liberado; todos precisam passar</td></tr>
+<tr><td>Aceitação</td><td>cliente</td><td>caixa-preta, automatizado; história só está pronta quando passa</td></tr>
+</table>
+<p>Os testes de unidade são o que torna seguras a <strong>propriedade coletiva</strong> e a <strong>refatoração</strong>. Os de aceitação também servem de testes de regressão antes de ir para produção.</p>
+
+<div class="atencao">
+<ul>
+<li>Só história terminada entra na velocidade.</li>
+<li>Estimativa ruim não se ajusta para agradar o prazo: renegocia-se o plano.</li>
+<li>Spike é exploração descartável, não a primeira versão do produto.</li>
+<li>Cliente escolhe o que; programador estima quanto.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>História: cliente escreve; 1 a 3 semanas ideais.</li>
+<li>Variáveis: escopo, recursos, tempo e qualidade.</li>
+<li>Velocidade = pontos concluídos na iteração anterior.</li>
+<li>Reunião em pé: ontem, hoje, impedimentos.</li>
+</ul>
+</div>

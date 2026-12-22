@@ -2,7 +2,7 @@
 // Não acessa rede nem disco.
 
 import { paginasDosConcursos, SELOS } from './pagina.mjs';
-import { porUfEOrgao } from './relatorio.mjs';
+import { porUfEOrgao } from './campos.mjs';
 
 const SITE = 'https://rafaelelias01.github.io/vigilante-ti/';
 

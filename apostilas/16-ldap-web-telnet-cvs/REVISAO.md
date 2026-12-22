@@ -212,3 +212,7 @@ Feita por Claude Opus em 22/12/2026, capítulo por capítulo e questão por ques
 - Manual do CVS lido por WebFetch (resumo com citações), porque o curl recebeu 403; cvs.nongnu.org/manual/ responde 302 e não foi lido.
 - Capítulos não vistos em PDF nesta revisão (não gerado aqui; o workflow apostilas.yml gera).
 - `npm test`: 78 passam e 3 falham, todos por estado da branch, não por esta revisão: "há apostila sem publicar" (14 a 17 ainda sem `gerar.mjs --publicar`), "banco publicado em dia" e "concurso só cita apostila que existe" (apostila 14 citada antes de publicada). O workflow da branch apostila/... publica.
+
+## Pendente: revisão dos capítulos de aprofundamento (22/12/2026)
+
+Os capítulos 04 a 08 e questões D038 a D083 foram escritos por Claude Sonnet 5.6 e passaram só pelas conferências automáticas (formato, equilíbrio do gabarito e test/previas.test.mjs). Falta revisão independente de fatos.

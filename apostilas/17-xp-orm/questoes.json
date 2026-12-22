@@ -418,5 +418,305 @@
     ],
     "correta": 0,
     "comentario": "Certa: \"as consultas são escritas sobre entidades e seus atributos, e o provedor as traduz para o SQL do banco.\" A especificação JPA 3.1 define a JPQL como linguagem de consulta sobre entidades e seu estado persistente, independente do esquema do banco; as consultas são traduzidas para o banco ao qual as entidades estão mapeadas. Sobre as demais: \"as consultas usam somente nomes de tabelas e colunas físicas, como no SQL nativo do banco usado.\": Usa nomes de entidades e atributos, não de tabelas e colunas; para SQL do banco há a consulta nativa. \"é uma linguagem procedural para escrever gatilhos e procedimentos, equivalente à PL/SQL do Oracle.\": JPQL é linguagem de consulta, não linguagem procedural de gatilhos. \"só existe no Hibernate, porque a especificação JPA não define nenhuma linguagem de consulta própria.\": A JPQL é definida pela própria especificação (capítulo 4); a HQL do Hibernate é um superconjunto dela. \"consulta qualquer classe Java, mesmo sem @Entity, desde que ela tenha atributos públicos.\": Consulta entidades, isto é, classes anotadas com @Entity (ou declaradas como entidade)."
+  },
+  {
+    "id": "X029",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "facil",
+    "enunciado": "No XP, segundo Don Wells, as histórias do usuário são escritas:",
+    "alternativas": [
+      "pelo tracker, depois que o código já está em produção.",
+      "pelo programador, com o esquema do banco de dados detalhado.",
+      "pelo coach, na forma de casos de uso com todos os fluxos.",
+      "pelo gerente, como contrato fechado de escopo e de prazo.",
+      "pelo cliente, na linguagem dele, em poucas frases."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"pelo cliente, na linguagem dele, em poucas frases.\" Elas substituem o grande documento de requisitos. Sobre as demais: \"pelo tracker, depois que o código já está em produção.\": Elas servem para estimar antes de construir. \"pelo programador, com o esquema do banco de dados detalhado.\": Detalhes técnicos devem ser evitados. \"pelo coach, na forma de casos de uso com todos os fluxos.\": Histórias não são casos de uso completos. \"pelo gerente, como contrato fechado de escopo e de prazo.\": São itens negociáveis de planejamento."
+  },
+  {
+    "id": "X030",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "media",
+    "enunciado": "Uma história foi estimada em 5 semanas ideais. A orientação de Wells é:",
+    "alternativas": [
+      "reduzir a estimativa para 3 semanas e manter o mesmo conteúdo.",
+      "dividi-la, pois acima de 3 semanas a história está grande demais.",
+      "transformá-la em um spike que entrega a versão final do código.",
+      "mantê-la, pois toda história deve ter pelo menos 5 semanas.",
+      "descartá-la, pois o XP não admite funcionalidades grandes."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"dividi-la, pois acima de 3 semanas a história está grande demais.\" A faixa esperada é de 1 a 3 semanas. Sobre as demais: \"reduzir a estimativa para 3 semanas e manter o mesmo conteúdo.\": Estimativas não se ajustam para caber. \"transformá-la em um spike que entrega a versão final do código.\": Spike é exploração, em geral descartada. \"mantê-la, pois toda história deve ter pelo menos 5 semanas.\": A faixa recomendada é menor. \"descartá-la, pois o XP não admite funcionalidades grandes.\": A funcionalidade é dividida, não jogada fora."
+  },
+  {
+    "id": "X031",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Na iteração anterior, a equipe concluiu histórias de 2, 3 e 3 pontos e deixou uma de 5 incompleta. O cliente pode selecionar, para a próxima, histórias que somem:",
+    "alternativas": [
+      "13 pontos",
+      "10 pontos",
+      "8 pontos",
+      "3 pontos",
+      "5 pontos"
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"8 pontos\" Velocidade é a soma do que foi terminado: 2 + 3 + 3. Sobre as demais: \"13 pontos\": Inclui indevidamente a história incompleta. \"10 pontos\": Não corresponde a nenhuma soma do que foi concluído. \"3 pontos\": Usa só a maior história concluída. \"5 pontos\": Considera somente a história que não terminou."
+  },
+  {
+    "id": "X032",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "media",
+    "enunciado": "O backlog tem 60 pontos, a velocidade é de 12 pontos por iteração e cada iteração dura 2 semanas. A previsão é de:",
+    "alternativas": [
+      "10 semanas",
+      "5 semanas",
+      "30 semanas",
+      "24 semanas",
+      "12 semanas"
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"10 semanas\" São 60 ÷ 12 = 5 iterações de 2 semanas. Sobre as demais: \"5 semanas\": Confunde o número de iterações com semanas. \"30 semanas\": Divide o backlog por 2, ignorando a velocidade. \"24 semanas\": Multiplica a velocidade pela duração. \"12 semanas\": Usa a velocidade como prazo."
+  },
+  {
+    "id": "X033",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre a velocidade do projeto no XP, é correto afirmar:",
+    "alternativas": [
+      "orienta o planejamento da própria equipe e não serve para comparar equipes.",
+      "é fixada pela gerência no início e nunca muda até o fim do projeto.",
+      "deve ser igual em todos os projetos da organização para comparação.",
+      "inclui o esforço das histórias iniciadas, mesmo que não terminadas.",
+      "mede a produtividade individual e define o bônus de cada programador."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"orienta o planejamento da própria equipe e não serve para comparar equipes.\" Cada equipe estima com seu próprio viés. Sobre as demais: \"é fixada pela gerência no início e nunca muda até o fim do projeto.\": Ela é medida a cada iteração. \"deve ser igual em todos os projetos da organização para comparação.\": Comparar projetos por ela não faz sentido. \"inclui o esforço das histórias iniciadas, mesmo que não terminadas.\": Só as terminadas contam. \"mede a produtividade individual e define o bônus de cada programador.\": É uma medida da equipe, não de indivíduos."
+  },
+  {
+    "id": "X034",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "No planejamento da iteração segundo Wells, quem estima cada tarefa é:",
+    "alternativas": [
+      "o cliente, pela ordem de valor de negócio.",
+      "o desenvolvedor que assumiu a tarefa.",
+      "o gerente, com base no prazo contratado.",
+      "o coach, antes da reunião de planejamento.",
+      "o tracker, a partir da média das equipes."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"o desenvolvedor que assumiu a tarefa.\" Pessoas não são intercambiáveis: quem fará é quem estima. Sobre as demais: \"o cliente, pela ordem de valor de negócio.\": O cliente escolhe histórias; não estima tarefas. \"o gerente, com base no prazo contratado.\": Estimativa técnica não vem do prazo. \"o coach, antes da reunião de planejamento.\": O coach orienta a equipe. \"o tracker, a partir da média das equipes.\": O tracker acompanha métricas."
+  },
+  {
+    "id": "X035",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "media",
+    "enunciado": "Uma equipe XP tem dúvida técnica que impede estimar uma história. A prática indicada é:",
+    "alternativas": [
+      "trocar os testes de aceitação por revisão de documentos.",
+      "adiar a história até que o cliente escreva a arquitetura.",
+      "fazer um spike, um programa simples para explorar a solução.",
+      "programar a história inteira e estimar depois de pronta.",
+      "dobrar a estimativa e proibir qualquer mudança posterior."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"fazer um spike, um programa simples para explorar a solução.\" Reduz o risco e melhora a estimativa. Sobre as demais: \"trocar os testes de aceitação por revisão de documentos.\": Testes de aceitação não respondem a dúvida técnica. \"adiar a história até que o cliente escreva a arquitetura.\": Arquitetura não é escrita pelo cliente. \"programar a história inteira e estimar depois de pronta.\": Perde-se o propósito de estimar antes. \"dobrar a estimativa e proibir qualquer mudança posterior.\": Inflar não elimina a dúvida."
+  },
+  {
+    "id": "X036",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "media",
+    "enunciado": "O princípio YAGNI, adotado no XP, recomenda:",
+    "alternativas": [
+      "construir já toda a flexibilidade que o futuro talvez venha a pedir.",
+      "adiar os testes até que o conjunto de funções esteja completo.",
+      "não acrescentar funcionalidade antes que ela seja necessária.",
+      "refatorar apenas depois da entrega final do produto ao cliente.",
+      "manter um dono para cada módulo, que decide o que entra nele."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"não acrescentar funcionalidade antes que ela seja necessária.\" Código antecipado aumenta a complexidade e talvez nunca seja usado. Sobre as demais: \"construir já toda a flexibilidade que o futuro talvez venha a pedir.\": É o oposto do princípio. \"adiar os testes até que o conjunto de funções esteja completo.\": Os testes vêm antes do código. \"refatorar apenas depois da entrega final do produto ao cliente.\": A refatoração é contínua. \"manter um dono para cada módulo, que decide o que entra nele.\": Isso contraria a propriedade coletiva."
+  },
+  {
+    "id": "X037",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "facil",
+    "enunciado": "Na reunião diária em pé do XP, cada desenvolvedor informa, no mínimo:",
+    "alternativas": [
+      "o custo do mês, o contrato e a lista de riscos jurídicos.",
+      "as estimativas de todo o backlog até a última versão.",
+      "a nota de desempenho de cada colega na iteração passada.",
+      "o código escrito, linha por linha, para revisão do cliente.",
+      "o que fez ontem, o que tentará hoje e o que está atrasando."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"o que fez ontem, o que tentará hoje e o que está atrasando.\" A reunião é curta e promove foco comum. Sobre as demais: \"o custo do mês, o contrato e a lista de riscos jurídicos.\": Não é uma reunião financeira ou contratual. \"as estimativas de todo o backlog até a última versão.\": Isso é assunto do planejamento de versão. \"a nota de desempenho de cada colega na iteração passada.\": Não há avaliação individual na reunião. \"o código escrito, linha por linha, para revisão do cliente.\": A revisão ocorre no par, não na reunião."
+  },
+  {
+    "id": "X038",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre os testes no XP, é correto afirmar:",
+    "alternativas": [
+      "os de unidade são escritos por outra equipe depois da entrega.",
+      "os de aceitação são caixa-branca e medem cobertura de linhas.",
+      "código sem teste de unidade pode ser liberado se o prazo apertar.",
+      "os de aceitação vêm das histórias e têm a correção verificada pelo cliente.",
+      "uma história está pronta assim que o código compila sem erros."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"os de aceitação vêm das histórias e têm a correção verificada pelo cliente.\" São testes de sistema em caixa-preta. Sobre as demais: \"os de unidade são escritos por outra equipe depois da entrega.\": São escritos pelos programadores, antes do código. \"os de aceitação são caixa-branca e medem cobertura de linhas.\": São caixa-preta. \"código sem teste de unidade pode ser liberado se o prazo apertar.\": Código sem teste não pode ser liberado. \"uma história está pronta assim que o código compila sem erros.\": Precisa passar nos testes de aceitação."
+  },
+  {
+    "id": "X039",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Em JPA, um objeto recém-criado com new, ainda sem chamada a persist, está no estado:",
+    "alternativas": [
+      "new (transiente), sem identidade persistente.",
+      "managed, com alterações gravadas automaticamente.",
+      "removed, aguardando a exclusão no banco de dados.",
+      "detached, com identidade mas fora do contexto.",
+      "merged, sincronizado com outra instância."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"new (transiente), sem identidade persistente.\" Ainda não pertence a um contexto de persistência. Sobre as demais: \"managed, com alterações gravadas automaticamente.\": Só fica gerenciado após persist, find ou similar. \"removed, aguardando a exclusão no banco de dados.\": Removido é quem passou por remove. \"detached, com identidade mas fora do contexto.\": Desanexado já teve identidade persistente. \"merged, sincronizado com outra instância.\": Não é um dos estados do ciclo de vida."
+  },
+  {
+    "id": "X040",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Sobre EntityManager.merge(obj), em que obj está desanexado, é correto afirmar:",
+    "alternativas": [
+      "torna o próprio obj gerenciado e não retorna valor algum.",
+      "ignora a versão do objeto e sempre sobrescreve o banco.",
+      "só funciona com objetos que nunca foram gravados antes.",
+      "copia o estado para uma instância gerenciada e devolve essa instância.",
+      "apaga a linha do banco e insere outra com nova chave primária."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"copia o estado para uma instância gerenciada e devolve essa instância.\" O argumento continua desanexado. Sobre as demais: \"torna o próprio obj gerenciado e não retorna valor algum.\": Ele retorna a instância gerenciada. \"ignora a versão do objeto e sempre sobrescreve o banco.\": A cópia desatualizada gera OptimisticLockException. \"só funciona com objetos que nunca foram gravados antes.\": É justamente para reanexar estado existente. \"apaga a linha do banco e insere outra com nova chave primária.\": merge não recria a linha dessa forma."
+  },
+  {
+    "id": "X041",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Dentro de uma transação, um objeto gerenciado tem um atributo alterado por um setter, sem outra chamada. No commit:",
+    "alternativas": [
+      "nada é gravado, pois falta chamar o método update.",
+      "ocorre erro, pois entidades gerenciadas são imutáveis.",
+      "é inserida uma segunda linha com o valor novo.",
+      "a alteração é detectada e gravada no banco.",
+      "o objeto passa para o estado removed e é apagado."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"a alteração é detectada e gravada no banco.\" É o dirty checking sobre entidades gerenciadas. Sobre as demais: \"nada é gravado, pois falta chamar o método update.\": Não é necessário um update explícito. \"ocorre erro, pois entidades gerenciadas são imutáveis.\": Elas podem ser alteradas. \"é inserida uma segunda linha com o valor novo.\": A alteração vira UPDATE na linha existente. \"o objeto passa para o estado removed e é apagado.\": Alterar não remove."
+  },
+  {
+    "id": "X042",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Com orphanRemoval = true em um @OneToMany, ao retirar um filho da coleção do pai gerenciado:",
+    "alternativas": [
+      "nada acontece até que se chame explicitamente o método detach.",
+      "o filho passa a pertencer a outro pai escolhido pelo provedor.",
+      "o filho permanece no banco, apenas com a chave estrangeira nula.",
+      "o pai é excluído junto, em cascata a partir do filho retirado.",
+      "o filho é excluído do banco no flush, mesmo sem remover o pai."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"o filho é excluído do banco no flush, mesmo sem remover o pai.\" O órfão recebe a operação de remoção. Sobre as demais: \"nada acontece até que se chame explicitamente o método detach.\": O efeito ocorre no flush. \"o filho passa a pertencer a outro pai escolhido pelo provedor.\": Não há reatribuição automática. \"o filho permanece no banco, apenas com a chave estrangeira nula.\": Sem orphanRemoval é que o registro pode permanecer. \"o pai é excluído junto, em cascata a partir do filho retirado.\": A remoção é do órfão."
+  },
+  {
+    "id": "X043",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "O atributo anotado com @Version em uma entidade JPA serve para:",
+    "alternativas": [
+      "o controle otimista de concorrência, detectando gravação sobre dado alterado.",
+      "definir a ordem de carregamento das associações preguiçosas.",
+      "bloquear a linha no banco desde a leitura até o fim da transação.",
+      "registrar o número da versão da aplicação que criou o registro.",
+      "guardar o histórico completo de todos os valores anteriores."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"o controle otimista de concorrência, detectando gravação sobre dado alterado.\" Conflitos geram OptimisticLockException. Sobre as demais: \"definir a ordem de carregamento das associações preguiçosas.\": Não tem relação com carga. \"bloquear a linha no banco desde a leitura até o fim da transação.\": Isso é bloqueio pessimista. \"registrar o número da versão da aplicação que criou o registro.\": Não se refere à versão do software. \"guardar o histórico completo de todos os valores anteriores.\": Guarda só o número de versão atual."
+  },
+  {
+    "id": "X044",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Uma consulta JPQL do tipo UPDATE em massa tem como característica:",
+    "alternativas": [
+      "carregar cada entidade, alterá-la e conferir o @Version uma a uma.",
+      "exigir que cada linha seja antes passada ao método merge.",
+      "sincronizar automaticamente todos os objetos já gerenciados.",
+      "ir direto ao banco, sem atualizar o contexto nem conferir a versão.",
+      "disparar orphanRemoval em todas as coleções relacionadas."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"ir direto ao banco, sem atualizar o contexto nem conferir a versão.\" É preciso cuidado com entidades já carregadas. Sobre as demais: \"carregar cada entidade, alterá-la e conferir o @Version uma a uma.\": A operação não passa pelas entidades. \"exigir que cada linha seja antes passada ao método merge.\": Não há essa exigência. \"sincronizar automaticamente todos os objetos já gerenciados.\": O contexto não é sincronizado. \"disparar orphanRemoval em todas as coleções relacionadas.\": Operações em massa não fazem essa cascata."
+  },
+  {
+    "id": "X045",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Para listar secretarias já com os servidores carregados, evitando o problema N+1, usa-se em JPQL:",
+    "alternativas": [
+      "ORDER BY c.servidores",
+      "LEFT JOIN FETCH c.servidores",
+      "GROUP BY c.servidores",
+      "WHERE c.servidores IS NOT NULL",
+      "FetchType.LAZY na coleção"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"LEFT JOIN FETCH c.servidores\" A associação vem na mesma consulta. Sobre as demais: \"ORDER BY c.servidores\": Ordenar não carrega a associação. \"GROUP BY c.servidores\": Agrupar não carrega os objetos relacionados. \"WHERE c.servidores IS NOT NULL\": Filtro não provoca carga e não é a forma para coleções. \"FetchType.LAZY na coleção\": LAZY adia a carga e favorece o N+1 nesse uso."
+  },
+  {
+    "id": "X046",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre JPQL, é correto afirmar que a consulta é escrita com:",
+    "alternativas": [
+      "apenas métodos Java encadeados, sem texto.",
+      "nomes de entidades e de seus atributos.",
+      "os números das colunas retornadas pelo driver.",
+      "nomes físicos das tabelas e colunas do banco.",
+      "arquivos XML que descrevem cada junção."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"nomes de entidades e de seus atributos.\" Ela opera sobre o modelo de objetos. Sobre as demais: \"apenas métodos Java encadeados, sem texto.\": Essa é a Criteria API. \"os números das colunas retornadas pelo driver.\": JPQL não referencia posições de colunas. \"nomes físicos das tabelas e colunas do banco.\": Isso é SQL nativo. \"arquivos XML que descrevem cada junção.\": XML pode descrever mapeamento, não é a linguagem."
+  },
+  {
+    "id": "X047",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "dificil",
+    "enunciado": "Em um mapeamento bidirecional entre Secretaria e Servidor, o atributo que leva mappedBy é:",
+    "alternativas": [
+      "nenhum, pois o padrão exige tabela associativa.",
+      "o @ManyToOne em Servidor, que é o lado dono.",
+      "a coleção em Secretaria, que é o lado inverso.",
+      "o campo @Id das duas entidades envolvidas.",
+      "os dois lados, para que ambos gravem a relação."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"a coleção em Secretaria, que é o lado inverso.\" O lado N, com a chave estrangeira, é o dono. Sobre as demais: \"nenhum, pois o padrão exige tabela associativa.\": Há chave estrangeira no lado N. \"o @ManyToOne em Servidor, que é o lado dono.\": mappedBy não existe no @ManyToOne. \"o campo @Id das duas entidades envolvidas.\": Identificador não define o dono. \"os dois lados, para que ambos gravem a relação.\": Só o lado inverso o declara."
+  },
+  {
+    "id": "X048",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "A diferença entre Active Record e Data Mapper é que no Active Record:",
+    "alternativas": [
+      "não há relação entre classes e tabelas do banco relacional.",
+      "as consultas só podem ser feitas por procedimentos armazenados.",
+      "o objeto de domínio não sabe que existe um banco de dados.",
+      "o próprio objeto de domínio tem os métodos que gravam no banco.",
+      "toda gravação exige um EntityManager injetado pela aplicação."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"o próprio objeto de domínio tem os métodos que gravam no banco.\" No Data Mapper a persistência fica em um objeto separado. Sobre as demais: \"não há relação entre classes e tabelas do banco relacional.\": Em geral a classe corresponde a uma tabela. \"as consultas só podem ser feitas por procedimentos armazenados.\": Não há essa restrição. \"o objeto de domínio não sabe que existe um banco de dados.\": Essa é a característica do Data Mapper. \"toda gravação exige um EntityManager injetado pela aplicação.\": EntityManager é da JPA, um Data Mapper."
   }
 ]

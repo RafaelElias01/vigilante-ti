@@ -1,0 +1,92 @@
+<h2>TELNET a fundo: NVT, comandos, negociação e comparação com SSH</h2>
+
+<p>O capítulo 3 apresentou o essencial. Aqui estão os detalhes que separam quem decorou de quem entendeu o protocolo.</p>
+
+<svg viewBox="0 0 620 162" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Uma sequência de negociação no TELNET: o byte IAC marca o comando, seguido do verbo WILL, WONT, DO ou DONT e do código da opção.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">A forma de um comando de negociação</text>
+<rect x="0" y="36" width="190.7" height="116" rx="8" fill="#0b4f8f"/>
+<text x="95.3" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">IAC</text>
+<text x="95.3" y="80" font-size="11" fill="#ffffff" text-anchor="middle">byte 255:</text>
+<text x="95.3" y="99" font-size="11" fill="#ffffff" text-anchor="middle">vem um comando</text>
+<text x="202.7" y="100" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="214.7" y="36" width="190.7" height="116" rx="8" fill="#12603a"/>
+<text x="310" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Verbo</text>
+<text x="310" y="80" font-size="11" fill="#ffffff" text-anchor="middle">WILL 251</text>
+<text x="310" y="99" font-size="11" fill="#ffffff" text-anchor="middle">WONT 252</text>
+<text x="310" y="118" font-size="11" fill="#ffffff" text-anchor="middle">DO 253</text>
+<text x="310" y="137" font-size="11" fill="#ffffff" text-anchor="middle">DONT 254</text>
+<text x="417.3" y="100" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="429.3" y="36" width="190.7" height="116" rx="8" fill="#7a4b00"/>
+<text x="524.7" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Opção</text>
+<text x="524.7" y="80" font-size="11" fill="#ffffff" text-anchor="middle">ex.: ECHO = 1</text>
+</svg>
+
+<h3>O terminal virtual de rede (NVT)</h3>
+<p>O NVT é um terminal imaginário e mínimo que os dois lados sabem representar. Cada um traduz do seu terminal real para o NVT e vice-versa. Assim, máquinas diferentes se entendem sem conhecer os terminais umas das outras. O que passar do mínimo é combinado por <strong>opções</strong>.</p>
+
+<h3>Os bytes de comando (RFC 854)</h3>
+<table>
+<tr><th>Código</th><th>Nome</th><th>Função</th></tr>
+<tr><td>240</td><td>SE</td><td>fim da subnegociação</td></tr>
+<tr><td>241</td><td>NOP</td><td>nada a fazer</td></tr>
+<tr><td>244</td><td>IP (Interrupt Process)</td><td>interrompe o processo remoto</td></tr>
+<tr><td>245</td><td>AO (Abort Output)</td><td>descarta a saída, sem parar o processo</td></tr>
+<tr><td>246</td><td>AYT (Are You There)</td><td>pede um sinal de vida visível</td></tr>
+<tr><td>247</td><td>EC (Erase Character)</td><td>apaga o último caractere</td></tr>
+<tr><td>248</td><td>EL (Erase Line)</td><td>apaga a linha atual</td></tr>
+<tr><td>250</td><td>SB</td><td>início da subnegociação</td></tr>
+<tr><td>255</td><td>IAC</td><td>marca de comando</td></tr>
+</table>
+<p>Esses comandos padronizam ações que cada sistema faz de um jeito (tecla de interrupção, de apagar e assim por diante).</p>
+<p>O sinal <strong>Synch</strong> combina a marca de <strong>urgente do TCP</strong> com o comando Data Mark: serve para que um IP chegue mesmo quando há muitos dados na fila.</p>
+
+<h3>Subnegociação</h3>
+<p>WILL e DO só ligam ou desligam uma opção. Quando ela precisa de <strong>parâmetros</strong>, usa-se a subnegociação entre SB e SE. Exemplo do tipo de terminal (RFC 1091, opção 24), depois que os lados concordaram com DO e WILL:</p>
+<pre><code>Servidor: IAC SB TERMINAL-TYPE SEND IAC SE
+Cliente:  IAC SB TERMINAL-TYPE IS VT220 IAC SE</code></pre>
+<p>Só o lado que enviou DO (o servidor, no caso) pede o tipo de terminal.</p>
+
+<h3>Evitar laços de negociação</h3>
+<p>A RFC 854 manda <strong>não responder</strong> a um pedido que apenas repete o estado já em vigor. Sem essa regra, os dois lados ficariam trocando confirmações sem fim.</p>
+
+<h3>TELNET e SSH</h3>
+<table>
+<tr><th>Ponto</th><th>TELNET</th><th>SSH</th></tr>
+<tr><td>Porta padrão</td><td>TCP 23</td><td>TCP 22</td></tr>
+<tr><td>Cifra</td><td>não, no protocolo básico</td><td>sim, desde o início da sessão</td></tr>
+<tr><td>Autentica o servidor</td><td>não, no básico</td><td>sim (chave do host)</td></tr>
+<tr><td>Autentica o usuário</td><td>digitado na própria sessão, em claro</td><td>protocolo próprio (senha, chave pública)</td></tr>
+<tr><td>Canais na mesma conexão</td><td>um fluxo só</td><td>vários (terminal, encaminhamento de portas)</td></tr>
+</table>
+<p>A RFC 4251 divide o SSH em três partes: <strong>transporte</strong> (autentica o servidor, cifra e garante integridade), <strong>autenticação do usuário</strong> e <strong>conexão</strong> (multiplexa os canais).</p>
+
+<h3>Usos que sobraram</h3>
+<p>O cliente <code>telnet</code> ainda serve para testar se uma porta TCP aceita conexão e para "conversar" manualmente com protocolos de texto:</p>
+<pre><code>telnet www.exemplo.com 80
+GET / HTTP/1.1
+Host: www.exemplo.com
+                      (linha em branco encerra o pedido)</code></pre>
+<p>Isso não funciona para portas <strong>UDP</strong> nem para serviços que exigem TLS desde o início.</p>
+
+<div class="exemplo">
+<p><strong>Um programa remoto despeja milhares de linhas. O usuário quer parar de vê-las, mas deixar o programa terminar. Qual comando do TELNET?</strong></p>
+<p><strong>AO</strong> (Abort Output). O <strong>IP</strong> interromperia o próprio processo.</p>
+</div>
+
+<div class="atencao">
+<ul>
+<li>IP interrompe o processo; AO só descarta a saída.</li>
+<li>WILL e DO ligam opções; parâmetros vão entre SB e SE.</li>
+<li>Um byte de dado 255 vai duplicado.</li>
+<li>Testar porta com telnet só vale para TCP.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>NVT: terminal mínimo comum; opções acrescentam recursos.</li>
+<li>IAC 255; SB 250; SE 240; WILL 251 a DONT 254.</li>
+<li>Não se responde a pedido que não muda o estado.</li>
+<li>SSH cifra, autentica o servidor e multiplexa canais.</li>
+</ul>
+</div>

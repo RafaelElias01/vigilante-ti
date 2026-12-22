@@ -67,6 +67,77 @@ end</code></pre>
 </ol>
 </div>
 
+<h3>Rotas além do resources simples</h3>
+<svg viewBox="0 0 620 145" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três variações de rota: aninhada coloca o filho sob o id do pai; member age sobre um registro e exige id; collection age sobre o conjunto e não usa id.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Três variações de rota</text>
+<rect x="0" y="40" width="188" height="92" rx="8" fill="#0b4f8f"/>
+<text x="94" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Aninhada</text>
+<text x="94" y="94" font-size="11.5" fill="#e3eef9" text-anchor="middle">/concursos/3/cargos</text>
+<text x="94" y="114" font-size="11.5" fill="#e3eef9" text-anchor="middle">filho sob o pai</text>
+<rect x="216" y="40" width="188" height="92" rx="8" fill="#12603a"/>
+<text x="310" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">member</text>
+<text x="310" y="94" font-size="11.5" fill="#e4f4ea" text-anchor="middle">/concursos/3/publicar</text>
+<text x="310" y="114" font-size="11.5" fill="#e4f4ea" text-anchor="middle">um registro: tem id</text>
+<rect x="432" y="40" width="188" height="92" rx="8" fill="#7a4b00"/>
+<text x="526" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">collection</text>
+<text x="526" y="94" font-size="11.5" fill="#fdf1d3" text-anchor="middle">/concursos/abertos</text>
+<text x="526" y="114" font-size="11.5" fill="#fdf1d3" text-anchor="middle">o conjunto: sem id</text>
+</svg>
+<pre><code>resources :concursos do
+  resources :cargos          # /concursos/:concurso_id/cargos
+  member do
+    patch :publicar          # /concursos/:id/publicar
+  end
+  collection do
+    get :abertos             # /concursos/abertos
+  end
+end
+
+resource :usuario            # singular: sem index e sem :id
+
+namespace :api do
+  namespace :v1 do
+    resources :concursos     # /api/v1/concursos -> Api::V1::ConcursosController
+  end
+end</code></pre>
+<p><code>resource</code> (no singular) serve ao recurso que é <strong>um só</strong> para quem pede, como o próprio usuário logado: gera seis rotas, sem <code>index</code>.</p>
+
+<h3>API em Rails</h3>
+<p><code>rails new minha_api --api</code> cria uma aplicação enxuta, sem os recursos de tela para navegador. Os controllers herdam de <code>ActionController::API</code> e respondem com <code>render json:</code>.</p>
+<pre><code>module Api
+  module V1
+    class ConcursosController &lt; ActionController::API
+      def show
+        concurso = Concurso.find(params[:id])   # não achou: 404
+        render json: concurso                   # 200
+      end
+
+      def destroy
+        Concurso.find(params[:id]).destroy
+        head :no_content                        # 204, sem corpo
+      end
+    end
+  end
+end</code></pre>
+<svg viewBox="0 0 620 145" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Numa API Rails, a rota com namespace leva ao controller da versão, o model consulta o banco e o render json devolve a resposta com status.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Caminho de um pedido à API</text>
+<rect x="0" y="40" width="188" height="92" rx="8" fill="#0b4f8f"/>
+<text x="94" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Rota</text>
+<text x="94" y="94" font-size="11.5" fill="#e3eef9" text-anchor="middle">/api/v1/concursos/3</text>
+<text x="94" y="114" font-size="11.5" fill="#e3eef9" text-anchor="middle">namespace: versão</text>
+<rect x="216" y="40" width="188" height="92" rx="8" fill="#12603a"/>
+<text x="310" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Controller API</text>
+<text x="310" y="94" font-size="11.5" fill="#e4f4ea" text-anchor="middle">Api::V1</text>
+<text x="310" y="114" font-size="11.5" fill="#e4f4ea" text-anchor="middle">consulta o model</text>
+<rect x="432" y="40" width="188" height="92" rx="8" fill="#7a4b00"/>
+<text x="526" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Resposta</text>
+<text x="526" y="94" font-size="11.5" fill="#fdf1d3" text-anchor="middle">render json:</text>
+<text x="526" y="114" font-size="11.5" fill="#fdf1d3" text-anchor="middle">dados + status</text>
+</svg>
+<p>Versionar no caminho (<code>v1</code>, <code>v2</code>) deixa mudar a API sem quebrar quem já a usa.</p>
+
 <h3>Controller e parâmetros permitidos</h3>
 <p>Os dados da requisição chegam em <code>params</code>. Os <strong>strong parameters</strong> escolhem quais campos podem ser gravados em massa, para o cliente não alterar, por exemplo, um campo de administrador.</p>
 <pre><code>class ConcursosController &lt; ApplicationController
@@ -141,6 +212,38 @@ end</code></pre>
 <text x="310" y="142" font-size="12" fill="#17202a" text-anchor="middle">A chave estrangeira fica no lado do belongs_to</text>
 </svg>
 
+<h3>Outras associações</h3>
+<svg viewBox="0 0 620 145" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>has_one liga um registro a no máximo um outro; has_many through atravessa uma tabela intermediária; has_and_belongs_to_many usa uma tabela de junção sem model.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Além de has_many e belongs_to</text>
+<rect x="0" y="40" width="188" height="92" rx="8" fill="#0b4f8f"/>
+<text x="94" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">has_one</text>
+<text x="94" y="94" font-size="11.5" fill="#e3eef9" text-anchor="middle">um para um</text>
+<text x="94" y="114" font-size="11.5" fill="#e3eef9" text-anchor="middle">chave no outro lado</text>
+<rect x="216" y="40" width="188" height="92" rx="8" fill="#12603a"/>
+<text x="310" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">has_many :through</text>
+<text x="310" y="94" font-size="11.5" fill="#e4f4ea" text-anchor="middle">muitos para muitos</text>
+<text x="310" y="114" font-size="11.5" fill="#e4f4ea" text-anchor="middle">com model no meio</text>
+<rect x="432" y="40" width="188" height="92" rx="8" fill="#7a4b00"/>
+<text x="526" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">has_and_belongs_to_many</text>
+<text x="526" y="94" font-size="11.5" fill="#fdf1d3" text-anchor="middle">muitos para muitos</text>
+<text x="526" y="114" font-size="11.5" fill="#fdf1d3" text-anchor="middle">junção sem model</text>
+</svg>
+<pre><code>class Concurso &lt; ApplicationRecord
+  has_one  :edital
+  has_many :inscricoes
+  has_many :candidatos, through: :inscricoes
+end
+
+class Inscricao &lt; ApplicationRecord
+  belongs_to :concurso
+  belongs_to :candidato
+end</code></pre>
+<p>Use <code>through</code> quando a ligação tem <strong>dados próprios</strong> (data da inscrição, situação). Como o Rails pluraliza em inglês, "inscricao" vira <code>inscricaos</code> se a regra não for ensinada em <code>config/initializers/inflections.rb</code>:</p>
+<pre><code>ActiveSupport::Inflector.inflections(:en) do |inflect|
+  inflect.irregular "inscricao", "inscricoes"
+end</code></pre>
+
 <h3>Migrations</h3>
 <p>São arquivos Ruby que <strong>versionam o esquema</strong> do banco. Ficam em <code>db/migrate</code>, com data e hora no nome, e o resultado é registrado em <code>db/schema.rb</code>.</p>
 <pre><code># [8.1]: versão do Rails para a qual a migration foi escrita;
@@ -162,6 +265,15 @@ end</code></pre>
 <tr><td><code>bin/rails db:seed</code></td><td>carrega dados iniciais</td><td>usa <code>db/seeds.rb</code></td></tr>
 </tbody>
 </table>
+
+<p><strong>Alterar uma tabela existente</strong> também é migration. O método <code>change</code> sabe desfazer operações como <code>add_column</code> e <code>add_index</code>. Quando o Rails não tem como adivinhar o caminho de volta (um SQL escrito à mão com <code>execute</code>), escrevem-se <code>up</code> (aplica) e <code>down</code> (desfaz).</p>
+<pre><code>class AjustarCargos &lt; ActiveRecord::Migration[8.1]
+  def change
+    add_column :cargos, :vagas, :integer, default: 0
+    add_index  :cargos, :nome
+  end
+end</code></pre>
+<p><code>bin/rails db:migrate:status</code> mostra quais migrations já foram aplicadas (<code>up</code>) e quais estão pendentes (<code>down</code>).</p>
 
 <h3>Ambientes (environments)</h3>
 <p>A mesma aplicação roda com configurações diferentes, em <code>config/environments/</code>.</p>

@@ -266,6 +266,24 @@
 </tbody>
 </table>
 
+<p>Exemplo de produto: o Analysis Services da Microsoft deixa escolher o modo de armazenamento de cada partição do cubo. No <strong>MOLAP</strong>, as agregações e uma cópia dos dados de origem ficam na estrutura multidimensional, por isso a consulta é a mais rápida. No <strong>ROLAP</strong>, não há cópia: a consulta costuma ser mais lenta, mas permite ver os dados em tempo real e poupa espaço. No <strong>HOLAP</strong>, só as agregações ficam na estrutura multidimensional; o detalhe é lido do banco relacional.</p>
+
+<svg viewBox="0 0 620 123" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Onde ficam agregações e detalhe: no MOLAP, os dois na estrutura multidimensional, com consulta rápida; no ROLAP, os dois ficam no banco relacional, com dado em tempo real e menos espaço; no HOLAP, agregações na estrutura multidimensional e detalhe no relacional.</title>
+<rect x="10" y="10" width="193" height="103" rx="8" fill="#ffffff" stroke="#0b4f8f" stroke-width="2"/><rect x="10" y="10" width="193" height="28" rx="8" fill="#0b4f8f"/><text x="106" y="29" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">MOLAP</text>
+<text x="106" y="58" font-size="12" fill="#17202a" text-anchor="middle">agregações: cubo</text>
+<text x="106" y="77" font-size="12" fill="#17202a" text-anchor="middle">detalhe: cópia no cubo</text>
+<text x="106" y="96" font-size="12" fill="#17202a" text-anchor="middle">consulta rápida</text>
+<rect x="213" y="10" width="193" height="103" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/><rect x="213" y="10" width="193" height="28" rx="8" fill="#2e7d32"/><text x="309" y="29" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">ROLAP</text>
+<text x="309" y="58" font-size="12" fill="#17202a" text-anchor="middle">agregações: relacional</text>
+<text x="309" y="77" font-size="12" fill="#17202a" text-anchor="middle">detalhe: relacional</text>
+<text x="309" y="96" font-size="12" fill="#17202a" text-anchor="middle">tempo real, menos espaço</text>
+<rect x="416" y="10" width="193" height="103" rx="8" fill="#ffffff" stroke="#b5562b" stroke-width="2"/><rect x="416" y="10" width="193" height="28" rx="8" fill="#b5562b"/><text x="512" y="29" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">HOLAP</text>
+<text x="512" y="58" font-size="12" fill="#17202a" text-anchor="middle">agregações: cubo</text>
+<text x="512" y="77" font-size="12" fill="#17202a" text-anchor="middle">detalhe: relacional</text>
+<text x="512" y="96" font-size="12" fill="#17202a" text-anchor="middle">resumo rápido</text>
+</svg>
+
 <div class="exemplo">
 <p>Rodado no PostgreSQL 16. Grão mensal: Pelotas teve 120 e 80 (nov. e dez./2024), 150 e 90 (jan. e fev./2025). Roll-up de mês para ano:</p>
 <pre><code>SELECT u.cidade, t.ano, SUM(f.qtd) AS total
@@ -307,5 +325,6 @@ ORDER BY u.cidade, t.ano;</code></pre>
 <li>ETL transforma antes de carregar; ELT carrega e transforma no destino.</li>
 <li>Kimball: fato com medidas, dimensões com contexto, grão uniforme; estrela × floco de neve.</li>
 <li>OLAP: roll-up, drill-down, slice, dice, pivot.</li>
+<li>MOLAP copia os dados para o cubo; ROLAP consulta o relacional; HOLAP guarda só as agregações no cubo.</li>
 </ul>
 </div>

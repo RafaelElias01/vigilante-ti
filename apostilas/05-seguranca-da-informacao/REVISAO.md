@@ -326,3 +326,7 @@ Sequência das corretas nas 147 questões: sem padrão (a tabela de posição po
 ### Falta (não alterei, por regra)
 - Cookies não têm questão: criar uma ou duas exige novos ids (S148 em diante) e classificação em `banco/pge-rs/classificacao.json`. Sugestão: 2 questões do tipo "cookie de sessão × persistente" e "cookie de terceiros e hábitos de navegação" (texto da Cartilha 6.1).
 - S054 e o cap. 06 ensinam A1 × A3 como "classificação tradicional"; a prova de 2026 em diante pode cobrar a Res. 211 (A3/A4 só pessoa física, SE e AE): há S060 e a caixa do cap. 06; uma questão sobre a Res. 221 (prazo de 31/03/2027) seria nova.
+
+## Pendência de questões atendida (22/12/2026)
+
+Criadas e classificadas em `banco/pge-rs/classificacao.json`: cookies: S148 a S152. As notas anteriores sobre falta de questões desses temas ficam superadas.

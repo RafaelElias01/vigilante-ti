@@ -1,0 +1,133 @@
+<h2>ORM na prática: entidades JPA, ciclo de vida, consultas e concorrência</h2>
+
+<p>O capítulo 2 explicou o mapeamento. Aqui ele aparece em código Java, pela especificação <strong>Jakarta Persistence 3.1</strong> (JPA). O Hibernate é uma implementação. Os trechos são ilustrativos e não foram executados.</p>
+
+<svg viewBox="0 0 620 143" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ciclo de vida de uma entidade JPA: nova, gerenciada após persist, desanexada quando o contexto fecha e removida após remove.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Os estados de uma entidade</text>
+<rect x="0" y="36" width="137" height="97" rx="8" fill="#0b4f8f"/>
+<text x="68.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">new</text>
+<text x="68.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">objeto criado,</text>
+<text x="68.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">sem identidade</text>
+<text x="68.5" y="118" font-size="11" fill="#ffffff" text-anchor="middle">no banco</text>
+<text x="149" y="90.5" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="161" y="36" width="137" height="97" rx="8" fill="#12603a"/>
+<text x="229.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">managed</text>
+<text x="229.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">no contexto de</text>
+<text x="229.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">persistência</text>
+<text x="310" y="90.5" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="322" y="36" width="137" height="97" rx="8" fill="#7a4b00"/>
+<text x="390.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">detached</text>
+<text x="390.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">tem identidade,</text>
+<text x="390.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">fora do contexto</text>
+<text x="471" y="90.5" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="483" y="36" width="137" height="97" rx="8" fill="#8b3158"/>
+<text x="551.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">removed</text>
+<text x="551.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">marcada para</text>
+<text x="551.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">exclusão</text>
+</svg>
+
+<h3>Uma entidade anotada</h3>
+<pre><code>@Entity
+@Table(name = "servidor")
+public class Servidor {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String nome;
+
+    @Version
+    private int versao;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "secretaria_id")
+    private Secretaria secretaria;       // lado dono
+
+    @Transient
+    private int tempoDeTela;             // não é gravado
+}
+
+// na classe Secretaria: lado inverso
+@OneToMany(mappedBy = "secretaria", cascade = CascadeType.ALL, orphanRemoval = true)
+private List&lt;Servidor&gt; servidores = new ArrayList&lt;&gt;();</code></pre>
+<table>
+<tr><th>Anotação</th><th>Para que serve</th></tr>
+<tr><td>@Entity / @Table</td><td>classe persistente / nome da tabela</td></tr>
+<tr><td>@Id / @GeneratedValue</td><td>chave primária / geração (AUTO, IDENTITY, SEQUENCE, TABLE, UUID)</td></tr>
+<tr><td>@Column / @JoinColumn</td><td>coluna simples / coluna da chave estrangeira</td></tr>
+<tr><td>@Version</td><td>controle otimista de concorrência</td></tr>
+<tr><td>@Transient</td><td>atributo não persistente</td></tr>
+</table>
+
+<h3>Operações do EntityManager</h3>
+<table>
+<tr><th>Operação</th><th>Efeito</th></tr>
+<tr><td>persist</td><td>torna uma entidade nova gerenciada; o INSERT chega ao banco no máximo no flush ou commit</td></tr>
+<tr><td>find</td><td>busca pela chave primária</td></tr>
+<tr><td>merge</td><td>copia o estado de uma desanexada para uma instância gerenciada e <strong>devolve essa instância</strong></td></tr>
+<tr><td>remove</td><td>marca uma entidade gerenciada para exclusão</td></tr>
+<tr><td>detach</td><td>tira a entidade do contexto</td></tr>
+</table>
+<p>Depois de <code>merge</code>, o objeto passado continua desanexado: as próximas mudanças devem ser feitas no objeto <strong>retornado</strong>.</p>
+<p>Em uma entidade gerenciada, basta alterar o atributo: a mudança é detectada (<em>dirty checking</em>) e gravada no flush, sem chamar nenhum "update".</p>
+
+<h3>cascade e orphanRemoval</h3>
+<p><code>cascade</code> propaga <strong>operações</strong> do pai para o filho (persist, merge, remove, refresh, detach). <code>orphanRemoval = true</code> vai além: <strong>apaga o filho que for retirado da coleção</strong> (ou cuja referência vire null), mesmo sem remover o pai. Vale para <code>@OneToOne</code> e <code>@OneToMany</code>, para filhos que pertencem só àquele pai.</p>
+
+<h3>Concorrência: bloqueio otimista e pessimista</h3>
+<table>
+<tr><th>Estratégia</th><th>Como funciona</th><th>Quando</th></tr>
+<tr><td>Otimista</td><td>confere o número de versão ao gravar; se mudou, lança OptimisticLockException e marca a transação para rollback</td><td>conflito raro</td></tr>
+<tr><td>Pessimista</td><td>trava a linha no banco (ex.: LockModeType.PESSIMISTIC_WRITE)</td><td>conflito frequente</td></tr>
+</table>
+<div class="exemplo">
+<p><strong>Ana e Bruno leem o registro na versão 3. Ana grava primeiro. O que acontece quando Bruno grava?</strong></p>
+<p>A gravação de Ana leva a versão para 4. A de Bruno ainda espera a 3, não encontra a linha com essa versão e falha com <strong>OptimisticLockException</strong>. Sem a versão, a mudança de Ana se perderia (atualização perdida).</p>
+</div>
+<p>Quem cuida do valor da versão é o provedor; a aplicação não deve alterá-lo.</p>
+
+<h3>JPQL: consulta sobre objetos</h3>
+<pre><code>-- usa nomes de entidades e atributos, não de tabelas e colunas
+SELECT s FROM Servidor s WHERE s.secretaria.sigla = :sigla
+
+-- traz a associação na mesma consulta (evita N+1)
+SELECT DISTINCT c FROM Secretaria c LEFT JOIN FETCH c.servidores
+
+-- atualização em massa
+UPDATE Servidor s SET s.nome = UPPER(s.nome)</code></pre>
+<ul>
+<li>Parâmetros nomeados (<code>:sigla</code>) evitam <strong>injeção de SQL/JPQL</strong>; concatenar texto digitado, não.</li>
+<li>O <strong>JOIN FETCH</strong> carrega a associação junto, mesmo que ela seja LAZY.</li>
+<li>UPDATE e DELETE em massa vão <strong>direto ao banco</strong>: não passam pelo controle de versão e <strong>não atualizam</strong> as entidades já carregadas no contexto.</li>
+</ul>
+
+<h3>Cache</h3>
+<p>O <strong>contexto de persistência</strong> é o cache de primeiro nível: dura o tempo do contexto e garante que a mesma linha corresponda ao mesmo objeto. O cache de <strong>segundo nível</strong> (opcional) é compartilhado entre contextos.</p>
+
+<h3>Active Record x Data Mapper</h3>
+<table>
+<tr><th>Ponto</th><th>Active Record</th><th>Data Mapper</th></tr>
+<tr><td>Quem grava</td><td>o próprio objeto (ex.: servidor.save)</td><td>um objeto separado (ex.: em.persist(servidor))</td></tr>
+<tr><td>O objeto conhece o banco?</td><td>sim</td><td>não precisa conhecer</td></tr>
+<tr><td>Exemplo</td><td>Rails Active Record</td><td>Hibernate/JPA</td></tr>
+<tr><td>Combina com</td><td>domínio simples, próximo das tabelas</td><td>domínio complexo</td></tr>
+</table>
+
+<div class="atencao">
+<ul>
+<li>merge devolve a cópia gerenciada; o argumento não passa a ser gerenciado.</li>
+<li>cascade propaga operações; orphanRemoval apaga o filho retirado da coleção.</li>
+<li>UPDATE em massa ignora a versão e o contexto.</li>
+<li>JPQL consulta entidades, não tabelas.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>Estados: new, managed, detached, removed.</li>
+<li>@Version dá bloqueio otimista.</li>
+<li>JOIN FETCH combate o N+1.</li>
+<li>Active Record grava a si mesmo; Data Mapper separa objeto e banco.</li>
+</ul>
+</div>

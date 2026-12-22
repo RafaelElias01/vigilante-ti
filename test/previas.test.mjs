@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { problemasDeEquilibrio } from '../apostilas/modelo/equilibrio.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -36,16 +37,9 @@ for (const { nome, arquivo } of bancos) {
       assert.ok(x.comentario.startsWith(`Certa: "${x.alternativas[x.correta]}"`), `${x.id}: o comentário não elogia a alternativa marcada como certa`);
       x.alternativas.forEach((a, i) => i === x.correta || assert.ok(x.comentario.includes(a), `${x.id}: o comentário não cita a errada ${i}`));
     }
-    for (let passo = 1; passo <= 10; passo++) {
-      const iguais = q.slice(passo).filter((x, i) => x.correta === q[i].correta).length;
-      assert.ok(iguais / (q.length - passo) < 0.5, `gabarito se repete a cada ${passo} questões`);
-    }
-    const giro = q.slice(1).map((x, i) => (x.correta - q[i].correta + 5) % 5);
-    assert.ok(Math.max(...[0, 1, 2, 3, 4].map((d) => giro.filter((g) => g === d).length)) / giro.length < 0.4, 'gabarito em sequência');
+    assert.deepEqual(problemasDeEquilibrio(q), []);
     for (let i = 2; i < q.length; i++) {
       assert.ok(!(q[i].correta === q[i - 1].correta && q[i].correta === q[i - 2].correta), `mesma letra três vezes seguidas em ${q[i].id}`);
     }
-    const longas = q.filter((x) => x.alternativas.every((a, i) => i === x.correta || a.length < x.alternativas[x.correta].length));
-    assert.ok(longas.length / q.length < 0.45, `a certa é a mais longa em ${longas.length} de ${q.length}`);
   });
 }

@@ -2056,5 +2056,89 @@
     ],
     "correta": 3,
     "comentario": "Certa: dimensão de processo e dimensão de capacidade. Custo, prazo, escopo e risco são variáveis de projeto. Usuário e sistema, hardware e software não são as dimensões da norma."
+  },
+  {
+    "id": "E148",
+    "capitulo": "10-qualidade-e-maturidade",
+    "enunciado": "Após uma queda de energia, o sistema de protocolo de uma prefeitura volta ao nível de desempenho especificado e recupera os dados dos processos que estavam sendo gravados. Na ISO/IEC 9126-1, esse atributo é a subcaracterística:",
+    "alternativas": [
+      "estabilidade, da manutenibilidade.",
+      "recuperabilidade, da confiabilidade.",
+      "adaptabilidade, da portabilidade.",
+      "acurácia, da funcionalidade.",
+      "operacionalidade, da usabilidade."
+    ],
+    "correta": 1,
+    "comentario": "Certa: recuperabilidade é restabelecer o desempenho e recuperar os dados afetados depois de uma falha, e pertence à confiabilidade. As outras: estabilidade é não sofrer efeitos colaterais por causa de modificações; adaptabilidade é adequar-se a outros ambientes; acurácia é entregar resultado correto ou com a precisão combinada; operacionalidade é permitir que o usuário opere e controle o software."
+  },
+  {
+    "id": "E149",
+    "capitulo": "10-qualidade-e-maturidade",
+    "enunciado": "Sobre a estrutura da ISO/IEC 9126, analise:\nI. A norma tem quatro partes: modelo de qualidade, métricas externas, métricas internas e métricas de qualidade em uso.\nII. As métricas internas exigem a execução do software.\nIII. O modelo de qualidade em uso tem quatro características: eficácia, produtividade, segurança e satisfação.\nQuais estão corretas?",
+    "alternativas": [
+      "Apenas I.",
+      "Apenas II.",
+      "Apenas I e II.",
+      "Apenas I e III.",
+      "I, II e III."
+    ],
+    "correta": 3,
+    "comentario": "Certa: I e III correspondem à estrutura da norma e ao modelo de qualidade em uso da 9126-1. II está errada: as métricas internas são medidas estáticas, que não dependem da execução; as que se aplicam ao software executando são as externas. Os conjuntos com II caem por isso, e ficar só com I omite III, também correta."
+  },
+  {
+    "id": "E150",
+    "capitulo": "10-qualidade-e-maturidade",
+    "enunciado": "A equipe de um tribunal mede quanto esforço é preciso para descobrir a causa de um defeito e localizar o trecho a corrigir. Pela ISO/IEC 9126-1, ela avalia a:",
+    "alternativas": [
+      "analisabilidade.",
+      "testabilidade.",
+      "modificabilidade.",
+      "maturidade.",
+      "inteligibilidade."
+    ],
+    "correta": 0,
+    "comentario": "Certa: analisabilidade é a facilidade de diagnosticar problemas e identificar as causas de falhas, dentro da manutenibilidade. As outras: testabilidade é poder validar o software modificado; modificabilidade é a facilidade de fazer a alteração em si; maturidade, da confiabilidade, é evitar falhas decorrentes de defeitos; inteligibilidade, da usabilidade, é o usuário compreender se o software serve e como usá-lo."
+  },
+  {
+    "id": "E151",
+    "capitulo": "10-qualidade-e-maturidade",
+    "enunciado": "Um sistema de folha calcula corretamente os valores e gera o arquivo que o banco importa sem ajustes. Na ISO/IEC 9126-1, o cálculo correto e a troca de dados com o sistema do banco referem-se, nessa ordem, a:",
+    "alternativas": [
+      "maturidade e coexistência, ambas da confiabilidade do produto.",
+      "adequação e adaptabilidade, ambas da portabilidade do produto.",
+      "estabilidade e substituibilidade, da manutenibilidade.",
+      "acurácia, da eficiência, e interoperabilidade, da usabilidade.",
+      "acurácia e interoperabilidade, ambas da funcionalidade."
+    ],
+    "correta": 4,
+    "comentario": "Certa: resultado correto é acurácia e interagir com outro sistema especificado é interoperabilidade, as duas dentro de funcionalidade. As outras: maturidade trata de evitar falhas, e coexistência (da portabilidade) é conviver no mesmo ambiente sem necessariamente trocar dados; adequação é da funcionalidade e adaptabilidade trata de mudar de ambiente; estabilidade trata de efeitos de modificações e substituibilidade, de tomar o lugar de outro software; acurácia e interoperabilidade não pertencem a eficiência nem a usabilidade."
+  },
+  {
+    "id": "E152",
+    "capitulo": "10-qualidade-e-maturidade",
+    "enunciado": "Na avaliação em campo, observa-se que os atendentes concluem os cadastros com exatidão e por completo, mas gastam tempo e recursos demais para isso. No modelo de qualidade em uso da ISO/IEC 9126-1, o resultado é bom em eficácia e ruim em:",
+    "alternativas": [
+      "satisfação.",
+      "segurança.",
+      "produtividade.",
+      "portabilidade.",
+      "funcionalidade."
+    ],
+    "correta": 2,
+    "comentario": "Certa: produtividade relaciona os recursos gastos com a eficácia obtida, no contexto de uso. As outras: satisfação trata de o usuário ficar satisfeito, o que o caso não mede; segurança, na qualidade em uso, é o risco aceitável de danos; portabilidade e funcionalidade são características do modelo de qualidade do produto, não do modelo de qualidade em uso."
+  },
+  {
+    "id": "E153",
+    "capitulo": "10-qualidade-e-maturidade",
+    "enunciado": "Sobre a relação entre as normas de qualidade de produto de software, assinale a afirmação correta.",
+    "alternativas": [
+      "A ISO/IEC 25010 substituiu a 9126 e, em 2011, passou a ter oito características.",
+      "A ISO/IEC 9126 substituiu a 25010 e reduziu o modelo de oito para seis características.",
+      "A ISO/IEC 9126 avalia a maturidade dos processos em níveis que vão de G até A.",
+      "Compatibilidade e segurança eram características de topo já no modelo da 9126-1.",
+      "A ISO/IEC 25010:2011 manteve as seis características e mudou apenas as métricas."
+    ],
+    "correta": 0,
+    "comentario": "Certa: a 25010 é a sucessora, dentro da série SQuaRE, e a edição de 2011 tem oito características. As outras: a ordem histórica é a inversa; níveis de G a A são do MPS.BR, um modelo de maturidade de processo; na 9126-1 segurança de acesso e interoperabilidade eram subcaracterísticas de funcionalidade; a 25010 acrescentou compatibilidade e segurança ao topo, portanto não manteve só seis."
   }
 ]

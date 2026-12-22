@@ -270,3 +270,7 @@ Revisor independente (Sonnet) que não escreveu o material. Escopo: 15 capítulo
 ### Observações para quem mexe em outros arquivos
 - Nenhum id nem ordem de questão mudou, então `banco/*/classificacao.json` continua valendo. Questões novas para o conteúdo acrescentado (9126, camadas × níveis) não foram criadas: exigiriam ids novos (E148 em diante) e classificação no banco.
 - O primeiro `npm test` das apostilas pode falhar por EPERM se dois agentes gerarem os PDFs ao mesmo tempo na pasta `apostilas/saida`.
+
+## Pendência de questões atendida (22/12/2026)
+
+Criadas e classificadas em `banco/pge-rs/classificacao.json`: ISO/IEC 9126: E148 a E153. As notas anteriores sobre falta de questões desses temas ficam superadas.

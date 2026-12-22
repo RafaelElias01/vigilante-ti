@@ -96,3 +96,15 @@ Os "acréscimos não relidos" citados no topo foram conferidos nesta passada; o 
 | XXE | https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html | "Disable document type definitions (DTDs) whenever possible" | 22/12/2026 |
 
 Nenhum código foi executado (sem Ruby; download do JRuby bloqueado).
+
+## Execução e acréscimos de 22/12/2026
+
+A frase "Nenhum código foi executado", acima, vale só até a revisão anterior. O código foi executado depois (lista no REVISAO.md, "Execução do código e acréscimos"). Os acréscimos (capítulos 01 a 03 e 07) têm como base a própria execução; a documentação não foi relida para eles.
+
+Para reproduzir, fora do repositório:
+
+| Ferramenta | Origem | Observação |
+|---|---|---|
+| Ruby 4.0.10 | https://github.com/oneclick/rubyinstaller2/releases (rubyinstaller-4.0.10-1-x64.7z) | SHA-256 0d8f693bb4027378d2c92c285c0bb405f9825623bfbf2caad0d52acabbd4978c; extrair com 7-Zip |
+| Gems | rubygems.org: activerecord, actionpack, actionview, railties 8.1.4.1, sqlite3, tzinfo-data | no PC com proxy, apontar SSL_CERT_FILE para um PEM com os certificados confiáveis do Windows |
+| Vue, React | npm: vue 3.5.48, @vue/compiler-sfc, react e react-dom 19.3.1, jsdom, @babel/preset-react | pasta temporária |

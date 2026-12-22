@@ -3,6 +3,9 @@
 //   node src/cli.mjs            rodada real (internet), estado em dados/estado.json
 //   node src/cli.mjs --offline  rodada de ensaio com as páginas salvas em test/fixtures,
 //                               estado em dados/offline/ (não mistura com o real)
+//   node src/cli.mjs --montar   só monta a página com a coleta de hoje já salva (sem ler o
+//                               site); sem coleta de hoje, ou com regra, fontes, UFs ou
+//                               editais mudados, faz a rodada
 // Saída: saida/relatorio.md (ou saida/offline/relatorio.md) e um resumo no terminal.
 // Código de saída: 0 = ok; 1 = erro que impediu a rodada (ex.: lista não carregou).
 
@@ -12,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { aplicarEditais, validarEditais } from './editais.mjs';
 import { gerarAviso } from './aviso.mjs';
+import { buscarComRetentativa } from './buscar.mjs';
 import { ESTILO, gerarSite } from './pagina.mjs';
 import { gerarRelatorio } from './relatorio.mjs';
 import { ESTADO_VAZIO, rodar } from './vigia.mjs';
@@ -28,13 +32,32 @@ export function hojeEmBrasilia(agora = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(agora);
 }
 
-async function buscarNaInternet(url) {
-  const resp = await fetch(url, {
-    headers: { 'user-agent': AGENTE, accept: 'text/html' },
-    signal: AbortSignal.timeout(20_000),
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const buscarNaInternet = (url) =>
+  buscarComRetentativa(url, {
+    pedir: (u) => fetch(u, { headers: { 'user-agent': AGENTE, accept: 'text/html' }, signal: AbortSignal.timeout(20_000) }),
+    dormir,
   });
-  if (!resp.ok) throw new Error(`HTTP ${resp.status} em ${url}`);
-  return resp.text();
+
+// Tudo que muda o resultado da coleta: a regra, as fontes, as UFs e os editais conferidos
+// (edital novo pode promover uma vaga, e só a rodada completa avisa e salva isso).
+export function chaveDaColeta(regra, config, editais) {
+  return createHash('sha256').update(JSON.stringify([regra, config.ufs, config.fontes, editais])).digest('hex').slice(0, 16);
+}
+
+// A coleta salva só vale se é de hoje e foi feita com a mesma chave.
+export function podeReaproveitar(salvo, chave, hoje) {
+  return salvo?.chave === chave && salvo.hoje === hoje && Array.isArray(salvo.lido?.abertosTI);
+}
+
+async function lerColeta(arquivo) {
+  try {
+    return JSON.parse(await readFile(arquivo, 'utf8'));
+  } catch (e) {
+    if (e.code === 'ENOENT' || e instanceof SyntaxError) return null; // sem coleta: faz a rodada
+    throw e;
+  }
 }
 
 async function buscarNoFixture(url) {
@@ -91,16 +114,25 @@ export async function principal(args = process.argv.slice(2)) {
   if (erros.length) throw new Error(`config/editais.json: ${erros.join(' | ')}`);
   const estado = await lerEstado(arqEstado);
   const hoje = hojeEmBrasilia();
-  const lido = await rodar({
-    config,
-    estado,
-    hoje,
-    regra: await impressaoDaRegra(config),
-    prazos: Object.fromEntries(Object.entries(editais).map(([url, e]) => [url, e.inscricaoAte])),
-    buscar: offline ? buscarNoFixture : buscarNaInternet,
-    dormir: offline ? async () => {} : (ms) => new Promise((r) => setTimeout(r, ms)),
-  });
+  const regra = await impressaoDaRegra(config);
+  const arqColeta = path.join(RAIZ, 'dados', sub, 'resultado.json');
+  const salvo = args.includes('--montar') ? await lerColeta(arqColeta) : null;
+  const chave = chaveDaColeta(regra, config, editais);
+  const soMontar = podeReaproveitar(salvo, chave, hoje);
+  const lido = soMontar
+    ? salvo.lido
+    : await rodar({
+        config,
+        estado,
+        hoje,
+        regra,
+        prazos: Object.fromEntries(Object.entries(editais).map(([url, e]) => [url, e.inscricaoAte])),
+        buscar: offline ? buscarNoFixture : buscarNaInternet,
+        dormir: offline ? async () => {} : dormir,
+      });
 
+  // Copiado antes: aplicarEditais marca `avisadoEm` nos objetos da coleta.
+  const coleta = JSON.stringify({ chave, hoje, lido });
   const resultado = aplicarEditais(lido, editais, hoje);
   if (!offline) {
     for (const url of Object.keys(editais)) {
@@ -111,7 +143,8 @@ export async function principal(args = process.argv.slice(2)) {
   }
 
   // Só existem quando há vaga nova: o publicar.yml abre a issue a partir deles.
-  const aviso = gerarAviso(resultado.novosTI, resultado.abertosTI);
+  // Ao só montar, o aviso já saiu na rodada que coletou.
+  const aviso = soMontar ? null : gerarAviso(resultado.novosTI, resultado.abertosTI);
   for (const [nome, texto] of [['aviso-titulo.txt', aviso?.titulo], ['aviso.md', aviso?.corpo]]) {
     const arq = path.join(RAIZ, 'saida', sub, nome);
     if (texto) await gravarSeguro(arq, texto);
@@ -140,9 +173,13 @@ export async function principal(args = process.argv.slice(2)) {
     await gravarSeguro(path.join(pastaSite, nome), html);
   }
   await gravarSeguro(path.join(pastaSite, 'estilo.css'), ESTILO);
-  await gravarSeguro(arqEstado, `${JSON.stringify(resultado.estado, null, 2)}\n`);
+  if (!soMontar) {
+    await gravarSeguro(arqEstado, `${JSON.stringify(resultado.estado, null, 2)}\n`);
+    await gravarSeguro(arqColeta, coleta);
+  }
 
   console.log(`Vigilante TI ${offline ? '(offline) ' : ''}· ${hoje}`);
+  if (soMontar) console.log('  página montada com a coleta de hoje, sem ler o site');
   console.log(`  lidos na lista: ${resultado.totalLista}`);
   console.log(`  vagas novas: ${resultado.novosTI.length} · abertas: ${resultado.abertosTI.length} · TI fora da regra: ${resultado.fora.length}`);
   console.log(`  pendentes: ${resultado.pendentes} · falhas: ${resultado.falhas.length}`);

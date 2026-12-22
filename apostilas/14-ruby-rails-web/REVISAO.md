@@ -176,3 +176,32 @@ Feita por Claude Opus em 22/12/2026, sobre a pasta já movida para `apostilas/14
 - `x += n` devolver 13 (W006) e `sum { |_, v| v }` em Hash dar 12: raciocínio apoiado nas regras citadas, sem frase literal.
 - PATCH (RFC 5789) na tabela HTTP: não conferido.
 - O PDF não foi olhado nesta revisão (os esquemas foram lidos no código SVG: textos dentro das caixas, cores fortes com texto branco).
+
+## Execução do código e acréscimos (22/12/2026)
+
+Feito por Claude Sonnet 5.6. **As pendências de execução acima estão encerradas** (ficam só as listadas no fim desta seção).
+
+### Executado
+- Ruby 4.0.10 portátil (RubyInstaller oficial, fora do repositório): exemplos dos capítulos 01 e 02 e o código de W001 a W006 e W010 a W018. Todas as saídas bateram.
+- Rails 8.1.4.1 com SQLite, numa aplicação mínima montada à mão: rotas, only, ordem declarada na listagem, strong parameters (require/permit e expect), 422 com os dois símbolos, 404, CSRF, escape na view, before_action, validações, save/save!/create!, scope, before_save, dependent: :destroy, N+1 (51 contra 2 consultas), where com ?, interpolação e concatenação injetáveis, order com SQL bruto recusado, migrate, rollback, STEP=2, seed. Ambientes: conferidos nos modelos de config/environments do gerador (não subi os três).
+- RubyGems e Bundler: Gemfile com "pg", "~> 1.5" (instalou pg 1.7.1), Gemfile.lock e bundle exec.
+- XML-RPC: exemplos lidos e chamadas feitas com a biblioteca xmlrpc do Python 3.12 (value sem tipo vira texto; método inexistente volta 200 com fault). Não foi usado um cliente XML-RPC em Ruby.
+- Vue 3.5.48 e React 19.3.1 em jsdom (Node 24): refs, computed, watch, watchEffect, toRef, diretivas, .prevent, SFC com script setup, props e emit; lotes de estado, W041, W042, W043, W047, W050, useEffect e modo estrito, useRef, useMemo, useCallback, useContext.
+- JavaScript (capítulo 07 e W061 a W070) no Node 24.
+
+### Erros achados
+- Nenhuma saída nem gabarito errado nas questões W001 a W060 executáveis.
+- W033, comentário de "lazy: true": "O watch já é preguiçoso por padrão." → "Não é opção do watch, que já é preguiçoso por padrão."
+
+### Acrescentado (lacunas frente ao edital)
+- Cap. 01: ternário, case com intervalo, loop, super. Cap. 02: push/pop/shift/unshift, merge, transform_values, class_eval e instance_variable_get/set. Cap. 03: rotas aninhadas, member, collection, resource singular, namespace, API (--api, ActionController::API, render json), add_column/add_index, up/down, has_one, has_many through, inflexão em português. Cada bloco com esquema SVG (menos os dois parágrafos curtos de metaprogramação e migrations).
+- Cap. 07 novo (item 15, "javascript: conceitos, estruturas de controle"): não havia if/switch/laços de JavaScript em nenhuma apostila (a 10, cap. 13, trata de var/let, ===, funções e assincronia).
+- Questões W061 a W072 (10 do cap. 07, 2 do cap. 03).
+
+### Conferências
+- test/previas.test.mjs: 5 de 5. conferirCapitulo e problemasDeEquilibrio: sem achados. Esquemas dos capítulos 01, 02, 03 e 07 desenhados no Edge e olhados.
+- Não rodei apostilas/test nem gerar.mjs; o PDF não foi gerado.
+
+### Continua sem verificar
+- PATCH na RFC 5789.
+- Fora desta pasta: o título da apostila em gerar.mjs não cita JavaScript; COBERTURA.md ainda diz que nenhum código foi executado e não lista o cap. 07.

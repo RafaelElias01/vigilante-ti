@@ -1,0 +1,96 @@
+<h2>NPS na prática: instalar, configurar, registrar e auditar</h2>
+
+<p>O capítulo 1 explicou o RADIUS e as políticas. Aqui está o caminho do administrador, na ordem em que as coisas são feitas, com os comandos que uma questão pode mostrar.</p>
+
+<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Implantação do NPS em quatro passos: instalar a função NPAS, registrar o servidor no Active Directory, cadastrar os clientes RADIUS e criar políticas e contabilização.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Os quatro passos da implantação</text>
+<rect x="0" y="36" width="137" height="78" rx="8" fill="#0b4f8f"/>
+<text x="68.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Instalar</text>
+<text x="68.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">função NPAS</text>
+<text x="149" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="161" y="36" width="137" height="78" rx="8" fill="#12603a"/>
+<text x="229.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Registrar</text>
+<text x="229.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">no Active</text>
+<text x="229.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">Directory</text>
+<text x="310" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="322" y="36" width="137" height="78" rx="8" fill="#7a4b00"/>
+<text x="390.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Cadastrar</text>
+<text x="390.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">os clientes</text>
+<text x="390.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">RADIUS</text>
+<text x="471" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="483" y="36" width="137" height="78" rx="8" fill="#8b3158"/>
+<text x="551.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Definir</text>
+<text x="551.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">políticas e</text>
+<text x="551.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">contabilização</text>
+</svg>
+
+<h3>Passo 1: instalar</h3>
+<p>O NPS é um serviço de função de <strong>Network Policy and Access Services (NPAS)</strong>. Pode ser instalado pelo Gerenciador do Servidor (Adicionar Funções e Recursos) ou pelo PowerShell:</p>
+<pre><code>Install-WindowsFeature NPAS -IncludeManagementTools</code></pre>
+<p>Na instalação, o NPS passa a escutar nas portas UDP <strong>1812, 1813, 1645 e 1646</strong>, em todas as placas de rede, e o Firewall do Windows recebe as exceções automaticamente. Quem muda a porta no NPS e nos equipamentos precisa <strong>refazer as regras de firewall</strong>.</p>
+<p>A documentação traz um ajuste para o Windows Server 2019: se o firewall descartar o tráfego RADIUS, rodar <code>sc sidtype IAS unrestricted</code>. <strong>IAS</strong> é o nome interno do serviço RADIUS.</p>
+
+<h3>Passo 2: registrar no Active Directory</h3>
+<p>Para ler as <strong>propriedades de discagem (dial-in)</strong> das contas, o NPS precisa de permissão no domínio. <strong>Registrar o servidor</strong> o coloca no grupo <strong>RAS and IAS Servers</strong>. No console, clica-se com o botão direito em "NPS (Local)" e em "Registrar servidor no Active Directory". Para autenticar contas de <strong>outro domínio</strong>, o NPS é incluído no grupo RAS and IAS Servers <strong>daquele domínio</strong>.</p>
+
+<h3>Passo 3: cadastrar os clientes RADIUS</h3>
+<p>Cada equipamento de acesso entra com nome amigável, endereço (IP ou DNS), fabricante e <strong>segredo compartilhado</strong>, que pode ser digitado (manual) ou gerado pelo próprio console. Na edição <strong>Datacenter</strong> é possível cadastrar uma <strong>faixa de endereços em notação CIDR</strong> (ex.: <code>10.10.0.0/16</code>) como um só cliente; todos os equipamentos da faixa usam a mesma configuração e o mesmo segredo. A edição Standard não oferece a faixa.</p>
+<pre><code>New-NpsRadiusClient -Name "WirelessAP" -Address "10.0.0.200" -SharedSecret "segredo-longo"</code></pre>
+<p>Depois desse cmdlet, a documentação manda <strong>reiniciar o serviço do NPS</strong>.</p>
+
+<h3>802.1X: os três papéis e a VLAN dinâmica</h3>
+<table>
+<tr><th>Papel no 802.1X</th><th>Quem é</th><th>Fala o quê</th></tr>
+<tr><td>Suplicante</td><td>o computador que quer entrar</td><td>EAP com o autenticador</td></tr>
+<tr><td>Autenticador</td><td>switch ou ponto de acesso</td><td>EAP de um lado, RADIUS do outro</td></tr>
+<tr><td>Servidor de autenticação</td><td>NPS</td><td>RADIUS</td></tr>
+</table>
+<p>Ao aceitar o acesso, o servidor pode dizer em qual <strong>VLAN</strong> colocar o usuário. A RFC 3580 usa três atributos:</p>
+<pre><code>Tunnel-Type = VLAN (13)
+Tunnel-Medium-Type = 802
+Tunnel-Private-Group-ID = identificador da VLAN (de 1 a 4094)</code></pre>
+
+<h3>Passo 4: contabilização</h3>
+<p>Em "Contabilização" há um assistente com quatro opções:</p>
+<table>
+<tr><th>Opção</th><th>Onde grava</th><th>Quando escolher</th></tr>
+<tr><td>Somente SQL</td><td>SQL Server</td><td>uma base central para vários NPS</td></tr>
+<tr><td>Somente texto</td><td>arquivo local</td><td>ambiente simples</td></tr>
+<tr><td>Log em paralelo</td><td>texto e SQL ao mesmo tempo</td><td>quer as duas cópias</td></tr>
+<tr><td>SQL com backup</td><td>SQL; texto só se o SQL falhar</td><td>contingência</td></tr>
+</table>
+<p><strong>Atenção a uma consequência importante:</strong> se a contabilização falhar (disco cheio, por exemplo), o NPS <strong>para de processar os pedidos de conexão</strong> e os usuários ficam sem acesso. Esse comportamento é ajustável na ação em caso de falha de log. Por isso a Microsoft recomenda guardar os logs em uma partição separada da do sistema.</p>
+<p>Na RFC 2866, o atributo <code>Acct-Status-Type</code> diz o que o registro representa: <strong>Start</strong> (1), <strong>Stop</strong> (2), <strong>Interim-Update</strong> (3), <strong>Accounting-On</strong> (7) e <strong>Accounting-Off</strong> (8).</p>
+
+<h3>Copiar a configuração para outro NPS</h3>
+<pre><code>Export-NpsConfiguration -Path c:\config.xml
+Import-NpsConfiguration -Path c:\config.xml</code></pre>
+<ul>
+<li>A exportação leva clientes, servidores remotos, políticas e configuração de log.</li>
+<li>A importação <strong>substitui</strong> a configuração existente; não há mesclagem.</li>
+<li>O XML <strong>não é cifrado</strong> e traz segredos: deve ser protegido no transporte e no armazenamento.</li>
+<li>A configuração de log em <strong>SQL Server não é exportada</strong> e precisa ser refeita.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>O Wi-Fi parou de autenticar todos os usuários; o serviço do NPS está ativo e o disco onde ficam os logs está cheio. Qual a causa provável?</strong></p>
+<p>A falha de contabilização. Sem conseguir gravar o log, o NPS deixa de processar os pedidos. Libera-se espaço, move-se o log para outra partição e revê-se a ação em caso de falha.</p>
+</div>
+
+<div class="atencao">
+<ul>
+<li>Registrar o NPS no AD significa incluí-lo no grupo RAS and IAS Servers.</li>
+<li>Faixa de clientes em CIDR só na edição Datacenter.</li>
+<li>Falha de log pode derrubar o acesso de todos.</li>
+<li>Importar configuração substitui tudo, e o XML tem segredos em claro.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>Instalar NPAS, registrar no AD, cadastrar clientes, criar políticas e contabilização.</li>
+<li>802.1X: suplicante, autenticador (cliente RADIUS) e servidor de autenticação.</li>
+<li>VLAN dinâmica: Tunnel-Type, Tunnel-Medium-Type e Tunnel-Private-Group-ID.</li>
+<li>Contabilização em texto, SQL Server, ambos ou SQL com texto de reserva.</li>
+</ul>
+</div>

@@ -1,7 +1,7 @@
 // Monta o relatório em Markdown (saida/relatorio.md) a partir do resultado de rodar().
 
 import { ROTULOS } from './detalhes.mjs';
-import { DO_CARGO, DO_EDITAL } from './pagina.mjs';
+import { DO_CARGO, DO_EDITAL, porUfEOrgao } from './campos.mjs';
 
 function linha(c) {
   const ate = c.inscricaoAte ? `inscrição até ${c.inscricaoAte}` : 'inscrição: ver edital';
@@ -19,10 +19,6 @@ function linha(c) {
     if (c.detalhes?.[chave]) partes.push(`  - ${rotulo}: ${c.detalhes[chave].join(' ')}`);
   }
   return partes.join('\n');
-}
-
-export function porUfEOrgao(a, b) {
-  return a.uf.localeCompare(b.uf) || a.orgao.localeCompare(b.orgao, 'pt-BR');
 }
 
 export function gerarRelatorio({ novosTI, abertosTI, talvez, fora, pendentes, falhas, totalLista }, quando) {

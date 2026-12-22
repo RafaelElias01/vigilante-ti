@@ -53,3 +53,14 @@ Baixado nesta data; trecho literal de cada fonte:
 - Subversion, livro oficial 1.7 (https://svnbook.red-bean.com/en/1.7/svn.basic.in-action.html): "Subversion's revision numbers apply to the entire repository tree, not individual files"; commit: "either all of the changes are accepted into the repository, or none of them is". svn.basic.version-control-basics.html: "Subversion, CVS, and many other version control systems use a copy-modify-merge model".
 - Pro Git, 1.1 (https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control): "These systems (such as CVS, Subversion, and Perforce) have a single server that contains all the versioned files"; "In a DVCS (such as Git, Mercurial or Darcs), clients [...] fully mirror the repository, including its full history."
 - Manual do CVS (https://www.gnu.org/software/trans-coord/manual/cvs/cvs.html, lido por WebFetch: o curl recebeu 403): "The default model with CVS is known as unreserved checkouts"; "Revision numbers look like 1.1, 1.2, 1.3.2.2"; renomear: "$ mv old new / $ cvs remove old / $ cvs add new / $ cvs commit"; "-kb [...] insures that neither line ending conversion nor keyword expansion will be done"; update -A: "removing any sticky tags, dates, or options"; commit: "exit without committing, if any of the specified files must be made current first with update". O endereço cvs.nongnu.org/manual/ responde 302 e não foi lido.
+
+## Capítulos de aprofundamento (22/12/2026, Claude Sonnet 5.6)
+
+Páginas baixadas nesta data com curl e conferidas por busca no texto (trechos pertinentes, não as páginas inteiras). Nenhum comando ou código foi executado. Ainda sem revisão independente.
+
+- Cap. 4 (LDAP): man pages ldapsearch, ldapmodify e ldappasswd (openldap.org/software/man.cgi); guia 2.6 do OpenLDAP (access-control, replication, sasl); RFC 4511 (códigos), RFC 4516 (URL); portas do Catálogo Global em learn.microsoft.com (config-firewall-for-ad-domains-and-trusts e planning-global-catalog-server-placement).
+- Cap. 5 (Apache): httpd.apache.org/docs/2.4/ sections, logs, mod/core, mod/mpm_common, mod/mod_proxy, mod/mod_proxy_balancer, howto/auth, rewrite/intro, rewrite/flags, dso, invoking, programs/httpd, programs/htpasswd.
+- Cap. 6 (Nginx): nginx.org/en/docs/ ngx_core_module e, em http/, core, rewrite, server_names, upstream, proxy, log, limit_req, auth_basic, gzip, access.
+- Cap. 7 (TELNET): RFC 854, 857, 859, 1091 e 4251.
+- Cap. 8 (CVS): manual doc/cvs.texinfo do CVS 1.12.13, do pacote fonte http://deb.debian.org/debian/pool/main/c/cvs/cvs_1.12.13+real.orig.tar.gz (o gnu.org devolveu 403).
+- Sem releitura literal na fonte: exemplo de GET por telnet e o formato ,v do repositório CVS (conhecimento geral).

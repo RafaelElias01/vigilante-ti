@@ -140,3 +140,7 @@ Revisor independente (Opus), revisão completa como prova. Método: todas as fon
 - Papéis da 1ª edição de Beck: mesmo motivo; o texto não os usa.
 - "Flush não é commit": dedução (Hibernate + transação da apostila 06), sem frase literal na fonte.
 - Contradição a avisar fora desta pasta: a apostila 08, cap. 14, afirma "ciclos de uma a quatro semanas" (doutrina lá); não editei a 08.
+
+## Pendente: revisão dos capítulos de aprofundamento (22/12/2026)
+
+Os capítulos 03 e 04 e questões X029 a X048 foram escritos por Claude Sonnet 5.6 e passaram só pelas conferências automáticas (formato, equilíbrio do gabarito e test/previas.test.mjs). Falta revisão independente de fatos.

@@ -206,14 +206,18 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       }
       registro.regra = regra;
     } catch (erro) {
-      falhas.push({ url: registro.url, erro: String(erro?.message || erro) });
+      falhas.push({ url: registro.url, erro: String(erro?.message || erro), passageira: Boolean(erro?.passageira) });
     }
   }
 
+  // Com o site lento o tempo da rodada acaba antes de chegar a 10 falhas: aí bastam 3
+  // falhas passageiras (página quebrada para sempre não conta).
+  const estourou = tentadas < Math.min(fila.length, max);
   // Piso de 10: poucas páginas quebradas para sempre não podem travar a atualização.
   // Maioria falhando = site fora, bloqueando ou com HTML novo: melhor parar com
   // erro (a página antiga fica no ar) do que publicar uma lista vazia.
-  if (falhas.length >= 10 && falhas.length * 2 > tentadas) {
+  const siteLento = estourou && falhas.filter((f) => f.passageira).length >= 3;
+  if ((falhas.length >= 10 || siteLento) && falhas.length * 2 > tentadas) {
     throw new Error(`${falhas.length} de ${tentadas} notícias falharam: ${falhas[0].erro}`);
   }
 

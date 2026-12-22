@@ -1,0 +1,109 @@
+<h2>CVS a fundo: repositório, estados, ramos, mesclagem e acesso remoto</h2>
+
+<p>O capítulo 3 mostrou o ciclo básico. Este segue o manual do CVS nos pontos que rendem questão.</p>
+
+<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ramificação no CVS: cria-se o ramo com tag -b, muda-se a cópia de trabalho com update -r, grava-se no ramo e mescla-se no tronco com update -j seguido de commit.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Da ramificação à mesclagem</text>
+<rect x="0" y="36" width="137" height="78" rx="8" fill="#0b4f8f"/>
+<text x="68.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">tag -b</text>
+<text x="68.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">cria o ramo no</text>
+<text x="68.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">repositório</text>
+<text x="149" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="161" y="36" width="137" height="78" rx="8" fill="#12603a"/>
+<text x="229.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">update -r</text>
+<text x="229.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">põe a cópia</text>
+<text x="229.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">no ramo</text>
+<text x="310" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="322" y="36" width="137" height="78" rx="8" fill="#7a4b00"/>
+<text x="390.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">commit</text>
+<text x="390.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">grava no</text>
+<text x="390.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">ramo</text>
+<text x="471" y="81" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="483" y="36" width="137" height="78" rx="8" fill="#8b3158"/>
+<text x="551.5" y="59" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">update -j</text>
+<text x="551.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">mescla na cópia</text>
+<text x="551.5" y="99" font-size="11" fill="#ffffff" text-anchor="middle">e depois commit</text>
+</svg>
+
+<h3>Repositório e cópia de trabalho</h3>
+<p>O repositório guarda, para cada arquivo, um arquivo de histórico (no formato RCS, com final <code>,v</code>). Ele é criado com <code>cvs init</code> e inclui o diretório administrativo <code>CVSROOT</code>. A cópia de trabalho tem subdiretórios <code>CVS</code> com o controle local. O repositório é indicado pela opção <code>-d</code> ou pela variável <code>CVSROOT</code>.</p>
+<pre><code>cvs -d /usr/local/cvsroot init
+cvs import -m "carga inicial" projeto FORNECEDOR INICIO
+cvs -d /usr/local/cvsroot checkout projeto</code></pre>
+<p><code>import</code> faz a primeira carga e recebe a <em>vendor tag</em> e a <em>release tag</em>. Ele <strong>não</strong> transforma o diretório de origem em cópia de trabalho: depois do import, faz-se checkout em outro lugar.</p>
+
+<h3>Métodos de acesso</h3>
+<table>
+<tr><th>Método</th><th>Como conecta</th><th>Exemplo</th></tr>
+<tr><td>local</td><td>direto no sistema de arquivos</td><td>/usr/local/cvsroot</td></tr>
+<tr><td>ext</td><td>por um programa externo (rsh ou ssh)</td><td>:ext:ana@srv:/cvsroot</td></tr>
+<tr><td>pserver</td><td>senha própria do CVS, porta 2401</td><td>:pserver:ana@srv:/cvsroot</td></tr>
+</table>
+<p>No <strong>pserver</strong>, usa-se <code>cvs login</code>. A senha é guardada e transmitida com uma codificação <strong>trivial</strong>, que o próprio manual diz não proteger de um atacante. Para acesso seguro, <code>:ext:</code> com SSH.</p>
+
+<h3>Estados de um arquivo (cvs status)</h3>
+<table>
+<tr><th>Estado</th><th>Significado</th></tr>
+<tr><td>Up-to-date</td><td>igual à última revisão do ramo</td></tr>
+<tr><td>Locally Modified</td><td>editado e ainda sem commit</td></tr>
+<tr><td>Locally Added / Removed</td><td>marcado com add ou remove, sem commit</td></tr>
+<tr><td>Needs Checkout / Needs Patch</td><td>há revisão mais nova no repositório</td></tr>
+<tr><td>Needs Merge</td><td>há revisão nova e também mudança local</td></tr>
+<tr><td>Unresolved Conflict</td><td>conflito ainda não resolvido</td></tr>
+</table>
+
+<h3>As letras do update</h3>
+<table>
+<tr><th>Letra</th><th>Significado</th></tr>
+<tr><td>U / P</td><td>atualizado (arquivo inteiro / só um patch)</td></tr>
+<tr><td>M</td><td>modificado localmente, inclusive mesclado sem conflito</td></tr>
+<tr><td>C</td><td>conflito na mesclagem</td></tr>
+<tr><td>A / R</td><td>adição / remoção pendente de commit</td></tr>
+<tr><td>?</td><td>arquivo desconhecido pelo repositório</td></tr>
+</table>
+<p>No conflito, o CVS guarda uma cópia do arquivo anterior com o nome <code>.#arquivo.revisão</code>. Antes de fazer commit, edita-se o arquivo e removem-se as marcas.</p>
+
+<h3>Ramos e mesclagem</h3>
+<pre><code>cvs tag -b rel-1-0-fix          # cria o ramo a partir das revisões da cópia
+cvs update -r rel-1-0-fix       # passa a cópia para o ramo
+cvs commit -m "correção"
+cvs update -A                   # volta ao tronco
+cvs update -j rel-1-0-fix       # mescla o ramo na cópia
+cvs commit -m "mescla rel-1-0-fix"</code></pre>
+<p>Criar o ramo <strong>não</strong> move a cópia de trabalho para ele. Ramos têm números como <code>1.2.2.1</code>. A opção <code>-j</code> mescla na <strong>cópia de trabalho</strong>; o repositório só muda no commit. Em mesclagens repetidas do mesmo ramo, convém marcar o ponto já mesclado com uma tag e usar dois <code>-j</code>, para não aplicar as mesmas mudanças outra vez.</p>
+
+<h3>Outros comandos</h3>
+<table>
+<tr><th>Comando</th><th>O que faz</th></tr>
+<tr><td>cvs export -r TAG</td><td>tira uma cópia <strong>sem</strong> os diretórios CVS, para distribuir; exige tag ou data</td></tr>
+<tr><td>cvs release -d</td><td>confere pendências e apaga a cópia de trabalho</td></tr>
+<tr><td>cvs watch on</td><td>arquivos saem somente leitura</td></tr>
+<tr><td>cvs edit / unedit</td><td>avisa que vai editar / desiste</td></tr>
+<tr><td>cvs admin -l</td><td>trava uma revisão (modelo reservado)</td></tr>
+</table>
+
+<h3>Palavras-chave</h3>
+<p>No texto do arquivo, o CVS expande marcas como <code>$Id$</code> (nome, revisão, data e autor), <code>$Revision$</code>, <code>$Author$</code> e <code>$Date$</code>. Em binários isso corromperia o conteúdo, por isso <code>cvs add -kb</code> (ou <code>cvs admin -kb</code> para corrigir depois).</p>
+
+<div class="exemplo">
+<p><strong>Depois de cvs update -r release-1-0, o programador não consegue fazer commit no tronco. Por quê?</strong></p>
+<p>A cópia ficou com uma tag <strong>sticky</strong>, presa àquela revisão. <code>cvs update -A</code> remove a marca e volta à linha principal.</p>
+</div>
+
+<div class="atencao">
+<ul>
+<li>import não cria cópia de trabalho; checkout cria.</li>
+<li>tag -b cria o ramo, mas não muda a cópia para ele.</li>
+<li>pserver não protege a senha; prefira ext com SSH.</li>
+<li>export exige tag ou data e não leva diretórios CVS.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>init, import, checkout, update, commit.</li>
+<li>Métodos: local, ext e pserver (2401).</li>
+<li>update: U, P, M, C, A, R e ?.</li>
+<li>Ramo: tag -b, update -r; mescla: update -j e commit.</li>
+</ul>
+</div>

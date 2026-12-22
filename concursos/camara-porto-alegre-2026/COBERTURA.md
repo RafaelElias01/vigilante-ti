@@ -8,17 +8,17 @@ Método (conferir o nome por extenso **e a sigla**, ex.: "Extreme Programming" e
 
 | Item do edital | Cargo | Situação |
 |---|---|---|
-| NPS (Network Policy Server) | Analista e Técnico | Apostila 15 (cap. 1, 12 questões). RADIUS aparece em Redes 05 e Segurança 08 |
-| XCP-NG | Analista | Apostila 15 (cap. 2, 12 questões). VirtualBox e VMware estão em Sistemas Operacionais 12 |
+| NPS (Network Policy Server) | Analista e Técnico | Apostila 15 (caps. 1 e 3, 22 questões). RADIUS aparece em Redes 05 e Segurança 08 |
+| XCP-NG | Analista | Apostila 15 (caps. 2 e 4). VirtualBox e VMware estão em Sistemas Operacionais 12 |
 
 ## Cobertura fraca (só citação)
 
 | Item do edital | Cargo | Onde aparece |
 |---|---|---|
-| TELNET | Analista e Técnico | Comparação com SSH (Segurança 08, Redes 10). Apostila 16 (cap. 3) |
-| CVS | Analista e Técnico | Uma linha em Engenharia de Software 12, junto do controle de versão centralizado. Apostila 16 (cap. 3) |
-| LDAP | Analista e Técnico | Poucas linhas (Redes 10, Segurança 03). Apostila 16 (cap. 1) |
-| Apache e Nginx | Analista e Técnico | Poucas linhas em Redes 15. Apostila 16 (cap. 2) |
+| TELNET | Analista e Técnico | Comparação com SSH (Segurança 08, Redes 10). Apostila 16 (caps. 3 e 7) |
+| CVS | Analista e Técnico | Uma linha em Engenharia de Software 12, junto do controle de versão centralizado. Apostila 16 (caps. 3 e 8) |
+| LDAP | Analista e Técnico | Poucas linhas (Redes 10, Segurança 03). Apostila 16 (caps. 1 e 4) |
+| Apache e Nginx | Analista e Técnico | Poucas linhas em Redes 15. Apostila 16 (caps. 2, 5 e 6) |
 
 ## Coberto pela apostila 14 (revisada, no PR de 22/12/2026)
 
@@ -54,17 +54,17 @@ Busca de termos nos capítulos publicados (`apostilas/*/capitulos/`); mostra ond
 | Item | Resultado |
 |---|---|
 | Scrum | Capítulo próprio: Engenharia de Software 03 (14 menções) |
-| XP (Extreme Programming) | Engenharia de Software 14 (fases do XP, 8 menções à sigla) e 03 (4 menções). A apostila 17 acrescenta as práticas e os valores do XP sem repetir as fases. (Primeira versão desta linha dizia "uma única menção": errado, a busca só procurou o nome por extenso e não a sigla "XP".) |
+| XP (Extreme Programming) | Engenharia de Software 14 (fases do XP, 8 menções à sigla) e 03 (4 menções). A apostila 17 (caps. 1 e 3) acrescenta as práticas, os valores e o planejamento do XP sem repetir as fases. (Primeira versão desta linha dizia "uma única menção": errado, a busca só procurou o nome por extenso e não a sigla "XP".) |
 | TDD e BDD | Engenharia de Software 09 (4 e 3 menções) e 04 |
 | Docker | Sistemas Operacionais 12 (10 menções) |
 | UML | Engenharia de Software (5 capítulos citam) |
 | Modelo ER | Banco de Dados 02 |
-| Mapeamento objeto-relacional (ORM) | **Sem cobertura geral** nas apostilas publicadas. Active Record entra só na prévia 14 (Rails). Apostila 17 |
+| Mapeamento objeto-relacional (ORM) | **Sem cobertura geral** nas apostilas publicadas. Active Record entra só na prévia 14 (Rails). Apostila 17 (caps. 2 e 4) |
 | PMBOK, COBIT, ITIL | Governança de TI 11 |
 | Criptografia e certificação digital | Segurança 03 e 08, Informática 04 |
 | Windows, Linux, TCP/IP | Sistemas Operacionais 09 e Redes 07 |
 
 ## Sugestão de ordem
 
-1. Apostilas 14 a 17 (NPS e XCP-NG, LDAP/Apache/Nginx/TELNET/CVS, XP e ORM, Ruby/Rails/Vue/React/XML-RPC): aprovadas pelo dono e revisadas por Opus em 22/12/2026; falta só a publicação (PR 50). Nenhum código Ruby, Vue ou React foi executado.
+1. Apostilas 14 a 17 (NPS e XCP-NG, LDAP/Apache/Nginx/TELNET/CVS, XP e ORM, Ruby/Rails/Vue/React/XML-RPC): aprovadas pelo dono e revisadas por Opus em 22/12/2026; falta só a publicação (PR 50). Depois disso, o código Ruby, Rails, Vue, React e JavaScript foi executado e a apostila 14 ganhou o capítulo 07 (JavaScript: conceitos e estruturas de controle); o conteúdo novo ainda não teve revisão independente nem aprovação.
 2. Regimento da Câmara: falta o PDF oficial (o portal da Câmara devolve erro 403 ao robô).

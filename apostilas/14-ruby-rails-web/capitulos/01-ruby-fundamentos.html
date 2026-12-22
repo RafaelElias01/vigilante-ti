@@ -98,6 +98,47 @@ for n in [1, 2, 3]               # usa each por baixo
 end</code></pre>
 <p>Dois pontos <strong>incluem</strong> o final do intervalo; três pontos <strong>excluem</strong>. <code>until</code> é o oposto de <code>while</code>; <code>next</code> pula para a próxima volta e <code>break</code> sai do laço. O <code>for</code> existe, mas é raro em Ruby moderno, que prefere <code>each</code>.</p>
 
+<h3>Mais formas de decidir e repetir</h3>
+<svg viewBox="0 0 620 145" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três recursos: o operador ternário escolhe entre dois valores, o case com intervalos testa faixas e o loop repete até encontrar break.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Três atalhos de controle</text>
+<rect x="0" y="40" width="188" height="92" rx="8" fill="#0b4f8f"/>
+<text x="94" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Ternário</text>
+<text x="94" y="94" font-size="11.5" fill="#e3eef9" text-anchor="middle">condição ? sim : não</text>
+<text x="94" y="114" font-size="11.5" fill="#e3eef9" text-anchor="middle">devolve um valor</text>
+<rect x="216" y="40" width="188" height="92" rx="8" fill="#12603a"/>
+<text x="310" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">case com faixa</text>
+<text x="310" y="94" font-size="11.5" fill="#e4f4ea" text-anchor="middle">when 7..10</text>
+<text x="310" y="114" font-size="11.5" fill="#e4f4ea" text-anchor="middle">testa se está na faixa</text>
+<rect x="432" y="40" width="188" height="92" rx="8" fill="#7a4b00"/>
+<text x="526" y="68" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">loop do</text>
+<text x="526" y="94" font-size="11.5" fill="#fdf1d3" text-anchor="middle">repete sem condição</text>
+<text x="526" y="114" font-size="11.5" fill="#fdf1d3" text-anchor="middle">sai com break</text>
+</svg>
+<pre><code>situacao = nota &gt;= 7 ? "aprovado" : "reprovado"
+
+conceito = case nota          # com nota = 8
+           when 9..10 then "A"
+           when 7...9 then "B"    # 7 entra, 9 não
+           else "C"
+           end                    # "B"
+
+i = 0
+loop do
+  i += 1
+  break if i == 3
+end
+i                             # 3</code></pre>
+<p>O <code>case</code> compara com o operador <code>===</code>, por isso aceita intervalos (<code>7...9</code>), classes (<code>when Integer</code>) e expressões regulares. <code>if</code> e <code>case</code> <strong>devolvem valor</strong> e podem ficar à direita de uma atribuição.</p>
+<p>Numa subclasse, <code>super</code> chama o método de mesmo nome do nível seguinte da busca (módulo incluído ou superclasse). Sem parênteses, repassa os <strong>mesmos argumentos</strong> recebidos; <code>super()</code> não passa nenhum.</p>
+<pre><code>class Ave
+  def falar(nome) = "Ave #{nome}"
+end
+class Pato &lt; Ave
+  def falar(nome) = super + " diz quá"
+end
+Pato.new.falar("Zé")          # "Ave Zé diz quá"</code></pre>
+
 <h3>Atribuição condicional</h3>
 <p><code>||=</code> atribui somente quando a variável é <code>nil</code> ou <code>false</code>. Já <code>&amp;.</code> chama o método só se o objeto não for <code>nil</code>.</p>
 <div class="exemplo">

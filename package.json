@@ -11,7 +11,9 @@
     "test": "node --test test/*.test.mjs",
     "vigiar": "node src/cli.mjs",
     "ensaio": "node src/cli.mjs --offline",
-    "visual": "node visual/visual.mjs"
+    "visual": "node visual/visual.mjs",
+    "apostilas": "node apostilas/gerar.mjs --publicar",
+    "test:apostilas": "node --test apostilas/test/*.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

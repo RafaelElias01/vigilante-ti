@@ -1,0 +1,121 @@
+<h2>Apache na prática: seções, acesso, autenticação, logs e balanceamento</h2>
+
+<p>O capítulo 2 comparou Apache e Nginx. Este aprofunda o que o administrador configura no <strong>Apache HTTP Server 2.4</strong>.</p>
+
+<svg viewBox="0 0 620 234" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ordem de mesclagem das seções do Apache: Directory e .htaccess, depois DirectoryMatch, depois Files e por último Location; o que vem depois sobrepõe.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quem é aplicado depois vence</text>
+<rect x="10" y="34" width="600" height="44" rx="8" fill="#0b4f8f"/>
+<text x="310" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Directory e .htaccess</text>
+<text x="310" y="70" font-size="11" fill="#ffffff" text-anchor="middle">do caminho mais curto para o mais longo</text>
+<rect x="10" y="84" width="600" height="44" rx="8" fill="#12603a"/>
+<text x="310" y="103" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. DirectoryMatch</text>
+<text x="310" y="120" font-size="11" fill="#ffffff" text-anchor="middle">expressões regulares sobre diretórios</text>
+<rect x="10" y="134" width="600" height="44" rx="8" fill="#7a4b00"/>
+<text x="310" y="153" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Files e FilesMatch</text>
+<text x="310" y="170" font-size="11" fill="#ffffff" text-anchor="middle">nomes de arquivo</text>
+<rect x="10" y="184" width="600" height="44" rx="8" fill="#8b3158"/>
+<text x="310" y="203" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Location e LocationMatch</text>
+<text x="310" y="220" font-size="11" fill="#ffffff" text-anchor="middle">caminho da URL: aplicado depois, prevalece</text>
+</svg>
+
+<h3>Seções de configuração</h3>
+<p><code>&lt;Directory&gt;</code> e <code>&lt;Files&gt;</code> olham o <strong>sistema de arquivos</strong>; <code>&lt;Location&gt;</code> olha a <strong>URL</strong>. Para proteger arquivos do disco, usa-se Directory, porque o mesmo arquivo pode ser alcançado por URLs diferentes.</p>
+
+<h3>Módulos</h3>
+<p>Um módulo pode ser compilado dentro do httpd ou carregado como <strong>DSO</strong> (objeto compartilhado) pela diretiva <code>LoadModule</code>. A ferramenta <code>apxs</code> compila módulos fora da árvore do servidor.</p>
+<pre><code>LoadModule rewrite_module modules/mod_rewrite.so</code></pre>
+<table>
+<tr><th>Comando</th><th>Para que serve</th></tr>
+<tr><td>httpd -t</td><td>testar a sintaxe</td></tr>
+<tr><td>httpd -M</td><td>listar os módulos carregados</td></tr>
+<tr><td>httpd -l</td><td>listar os módulos compilados dentro</td></tr>
+<tr><td>httpd -S</td><td>mostrar como os VirtualHosts foram entendidos</td></tr>
+</table>
+
+<h3>Autenticação básica</h3>
+<pre><code>htpasswd -c /etc/apache2/senhas ana     # -c cria o arquivo (e apaga o que houver)
+
+&lt;Directory "/var/www/restrito"&gt;
+    AuthType Basic
+    AuthName "Área restrita"
+    AuthUserFile "/etc/apache2/senhas"
+    Require valid-user
+&lt;/Directory&gt;</code></pre>
+<p>Na autenticação <strong>Basic</strong>, usuário e senha seguem apenas codificados, não cifrados: ela pede <strong>HTTPS</strong>. O arquivo de senhas deve ficar <strong>fora</strong> da área publicada.</p>
+
+<h3>Redirecionar e reescrever</h3>
+<pre><code>Redirect permanent "/antigo" "https://www.exemplo.com/novo"
+
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}$1 [R=301,L]</code></pre>
+<table>
+<tr><th>Flag</th><th>Efeito</th></tr>
+<tr><td>R</td><td>devolve redirecionamento ao navegador (302 se nada for dito)</td></tr>
+<tr><td>L</td><td>encerra o processamento das regras naquela passagem</td></tr>
+<tr><td>F</td><td>responde 403 (proibido)</td></tr>
+<tr><td>P</td><td>repassa como proxy (mod_proxy)</td></tr>
+<tr><td>QSA</td><td>acrescenta a query string original</td></tr>
+<tr><td>NC</td><td>ignora maiúsculas e minúsculas</td></tr>
+</table>
+<p><code>RewriteCond</code> vale só para a <code>RewriteRule</code> que vem logo depois.</p>
+
+<h3>Logs</h3>
+<pre><code>ErrorLog "logs/error_log"
+LogLevel warn
+LogFormat "%h %l %u %t \"%r\" %&gt;s %b" common
+LogFormat "%h %l %u %t \"%r\" %&gt;s %b \"%{Referer}i\" \"%{User-agent}i\"" combined
+CustomLog "logs/access_log" combined</code></pre>
+<p><code>%h</code> é o cliente, <code>%r</code> a linha da requisição, <code>%&gt;s</code> o status final e <code>%b</code> o tamanho da resposta. O formato <strong>combined</strong> é o common mais <strong>Referer</strong> e <strong>User-Agent</strong>. O nível padrão do log de erros é <code>warn</code>.</p>
+
+<h3>Conexões e ajustes</h3>
+<table>
+<tr><th>Diretiva</th><th>Padrão</th><th>O que controla</th></tr>
+<tr><td>KeepAlive</td><td>On</td><td>conexões persistentes</td></tr>
+<tr><td>KeepAliveTimeout</td><td>5 (segundos)</td><td>espera pela próxima requisição</td></tr>
+<tr><td>MaxKeepAliveRequests</td><td>100</td><td>requisições por conexão</td></tr>
+<tr><td>MaxRequestWorkers</td><td>depende do MPM</td><td>requisições atendidas ao mesmo tempo</td></tr>
+<tr><td>AllowOverride</td><td>None</td><td>o que o .htaccess pode mudar</td></tr>
+<tr><td>ServerTokens</td><td>Full</td><td>quanto o cabeçalho Server revela</td></tr>
+</table>
+<p>Em produção é comum reduzir a exposição com <code>ServerTokens Prod</code>.</p>
+
+<h3>Balanceamento de carga</h3>
+<pre><code>&lt;Proxy "balancer://app"&gt;
+    BalancerMember "http://192.168.1.50:80"
+    BalancerMember "http://192.168.1.51:80" loadfactor=2
+    ProxySet lbmethod=byrequests
+&lt;/Proxy&gt;
+ProxyPass        "/app" "balancer://app"
+ProxyPassReverse "/app" "balancer://app"</code></pre>
+<table>
+<tr><th>lbmethod</th><th>Critério</th></tr>
+<tr><td>byrequests</td><td>número de requisições (com peso)</td></tr>
+<tr><td>bytraffic</td><td>volume de bytes</td></tr>
+<tr><td>bybusyness</td><td>quem tem menos pedidos pendentes</td></tr>
+<tr><td>heartbeat</td><td>sinais enviados pelos próprios servidores</td></tr>
+</table>
+<p>Precisa dos módulos <code>mod_proxy</code>, <code>mod_proxy_balancer</code>, o do protocolo (<code>mod_proxy_http</code>) e o do método escolhido.</p>
+
+<div class="exemplo">
+<p><strong>Uma regra em &lt;Directory&gt; nega o acesso e outra, em &lt;Location&gt; que alcança o mesmo recurso, libera. O que vale?</strong></p>
+<p>A de <strong>Location</strong>, porque é mesclada depois. Por isso não se usa Location para proteger arquivos.</p>
+</div>
+
+<div class="atencao">
+<ul>
+<li>Directory é caminho no disco; Location é caminho na URL.</li>
+<li>htpasswd -c recria o arquivo e apaga os usuários existentes.</li>
+<li>Autenticação Basic sem HTTPS expõe a senha.</li>
+<li>R sem número gera 302, não 301.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>Ordem: Directory/.htaccess, DirectoryMatch, Files, Location.</li>
+<li>httpd -t testa; -M lista módulos; -S mostra VirtualHosts.</li>
+<li>combined = common + Referer + User-Agent.</li>
+<li>Balanceador: balancer://, BalancerMember e lbmethod.</li>
+</ul>
+</div>
