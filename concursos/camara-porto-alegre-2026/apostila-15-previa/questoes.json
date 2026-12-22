@@ -312,7 +312,7 @@
       "reduzir a memória das VMs antes de uma migração."
     ],
     "correta": 1,
-    "comentario": "Certa: \"reiniciar o host isolado para impedir gravação simultânea no mesmo disco virtual.\" O host isolado se reinicia; só então as VMs sobem em outro. Sobre as demais: \"cifrar o tráfego de heartbeat entre os hosts do pool, para impedir que um host falso entre no pool.\": Fencing não trata de criptografia. \"copiar a memória das VMs para o Xen Orchestra.\": Não é cópia de memória. \"bloquear no firewall o acesso externo às máquinas virtuais.\": Não se refere a firewall. \"reduzir a memória das VMs antes de uma migração.\": Isso é a memória dinâmica, outro assunto."
+    "comentario": "Certa: \"reiniciar o host isolado para impedir gravação simultânea no mesmo disco virtual.\" O host isolado se reinicia; só então as VMs sobem em outro. Sobre as demais: \"cifrar o tráfego de heartbeat entre os hosts do pool, para impedir que um host falso entre no pool.\": Fencing não trata de criptografia nem de impedir a entrada de host falso; ele isola um host que falhou para que as VMs sejam reiniciadas em outro. \"copiar a memória das VMs para o Xen Orchestra.\": Não é cópia de memória. \"bloquear no firewall o acesso externo às máquinas virtuais.\": Não se refere a firewall. \"reduzir a memória das VMs antes de uma migração.\": Isso é a memória dinâmica, outro assunto."
   },
   {
     "id": "N022",

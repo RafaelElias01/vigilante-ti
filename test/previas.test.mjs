@@ -37,7 +37,11 @@ for (const { nome, arquivo } of bancos) {
       assert.equal(x.alternativas.length, 5, `${x.id}: não tem 5 alternativas`);
       assert.ok(Number.isInteger(x.correta) && x.correta >= 0 && x.correta <= 4, `${x.id}: gabarito inválido`);
       assert.ok(x.comentario && x.comentario.length > 40, `${x.id}: sem comentário`);
-      assert.doesNotMatch(x.alternativas.join(' '), /todas as anteriores|nenhuma das anteriores|alternativas? [A-E]\b/i, `${x.id}: alternativa cita outra`);
+      assert.doesNotMatch(x.alternativas.join(' '), /todas as anteriores|nenhuma das anteriores|alternativas? \(?[A-E]\)/i, `${x.id}: alternativa cita outra`);
+      assert.doesNotMatch(x.alternativas.join(' '), /alternativas? [A-E]\b/, `${x.id}: alternativa cita outra pela letra`);
+      // Quem reordena as alternativas e esquece o gabarito ensinaria a resposta errada.
+      assert.ok(x.comentario.startsWith(`Certa: "${x.alternativas[x.correta]}"`), `${x.id}: o comentário não elogia a alternativa marcada como certa`);
+      x.alternativas.forEach((a, i) => i === x.correta || assert.ok(x.comentario.includes(a), `${x.id}: o comentário não cita a errada ${i}`));
     }
     for (let passo = 1; passo <= 10; passo++) {
       const iguais = q.slice(passo).filter((x, i) => x.correta === q[i].correta).length;
