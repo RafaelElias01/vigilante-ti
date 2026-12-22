@@ -396,13 +396,13 @@
     "enunciado": "Para instalar o NPS por PowerShell em um Windows Server, o comando documentado pela Microsoft é:",
     "alternativas": [
       "New-NpsRadiusClient -Name NPAS -IncludeManagementTools",
-      "Install-WindowsFeature ADCS -IncludeManagementTools",
+      "Install-WindowsFeature ADCS-Cert-Authority -IncludeManagementTools",
       "Install-WindowsFeature DNS -IncludeManagementTools",
       "Export-NpsConfiguration -Path NPAS",
       "Install-WindowsFeature NPAS -IncludeManagementTools"
     ],
     "correta": 4,
-    "comentario": "Certa: \"Install-WindowsFeature NPAS -IncludeManagementTools\" O NPS é um serviço de função de Network Policy and Access Services (NPAS). Sobre as demais: \"New-NpsRadiusClient -Name NPAS -IncludeManagementTools\": Esse cmdlet cadastra um cliente RADIUS; não instala função. \"Install-WindowsFeature ADCS -IncludeManagementTools\": ADCS é a função de autoridade certificadora. \"Install-WindowsFeature DNS -IncludeManagementTools\": Isso instala o servidor DNS. \"Export-NpsConfiguration -Path NPAS\": Esse cmdlet exporta a configuração de um NPS já instalado."
+    "comentario": "Certa: \"Install-WindowsFeature NPAS -IncludeManagementTools\" O NPS é um serviço de função de Network Policy and Access Services (NPAS). Sobre as demais: \"New-NpsRadiusClient -Name NPAS -IncludeManagementTools\": Esse cmdlet cadastra um cliente RADIUS; não instala função. \"Install-WindowsFeature ADCS-Cert-Authority -IncludeManagementTools\": Instala a autoridade certificadora dos Serviços de Certificados (AD CS), não o NPS. \"Install-WindowsFeature DNS -IncludeManagementTools\": Isso instala o servidor DNS. \"Export-NpsConfiguration -Path NPAS\": Esse cmdlet exporta a configuração de um NPS já instalado."
   },
   {
     "id": "N028",
@@ -682,11 +682,11 @@
     "alternativas": [
       "Full Backup",
       "Rolling Pool Update",
-      "Disaster Recovery",
-      "Continuous Replication",
+      "Full replication",
+      "Incremental replication",
       "XO Metadata backup"
     ],
     "correta": 3,
-    "comentario": "Certa: \"Continuous Replication\" É o nome atual da antiga replicação incremental. Sobre as demais: \"Full Backup\": Exporta a VM inteira para um repositório. \"Rolling Pool Update\": É a atualização dos hosts do pool. \"Disaster Recovery\": É a replicação completa da VM. \"XO Metadata backup\": Salva a configuração do próprio Xen Orchestra."
+    "comentario": "Certa: \"Incremental replication\" É o nome atual do trabalho que o XO 5 ainda mostra como Continuous Replication. Sobre as demais: \"Full Backup\": Exporta a VM inteira para um repositório. \"Rolling Pool Update\": É a atualização dos hosts do pool. \"Full replication\": É a replicação completa da VM (antes chamada Disaster Recovery). \"XO Metadata backup\": Salva a configuração do próprio Xen Orchestra."
   }
 ]

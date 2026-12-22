@@ -42,3 +42,8 @@ Páginas baixadas nesta data com curl e conferidas por busca no texto (trechos p
 
 - Cap. 3 (NPS): Microsoft Learn, .../networking/technologies/nps/ nps-manage-install, nps-manage-register, nps-radius-clients-configure, nps-accounting-configure, nps-manage-export, nps-firewalls-configure; https://learn.microsoft.com/en-us/powershell/module/nps/new-npsradiusclient; RFC 3580 (atributos de VLAN) e RFC 2866 (Acct-Status-Type). Import-NpsConfiguration aparece na página de exportação.
 - Cap. 4 (XCP-ng): https://docs.xcp-ng.org/ installation/install-xcp-ng, networking, appendix/cli_reference, storage, vms, vms/vm-migration, management/updates, management/backup; https://docs.xen-orchestra.com/backups-and-dr/backup-features-and-settings (nomes dos modos de replicação).
+
+## Correções da auditoria (22/12/2026)
+
+- Nomes dos modos de backup: https://docs.xen-orchestra.com/backups-and-dr/backup-features-and-settings ("Full replication" era "Disaster Recovery (DR)"; "Incremental replication" era "Continuous Replication (CR)").
+- N027: https://learn.microsoft.com/en-us/windows-server/networking/core-network-guide/cncg/server-certs/install-the-certification-authority ("Install-WindowsFeature -Name ADCS-Cert-Authority -IncludeManagementTools").

@@ -89,8 +89,8 @@ xe bond-create network-uuid=REDE pif-uuids=PIF1,PIF2 mode=balance-slb</code></pr
 <tr><th>Modo</th><th>O que faz</th><th>Nome anterior</th></tr>
 <tr><td>Backup completo</td><td>exporta a VM inteira para o repositório</td><td>—</td></tr>
 <tr><td>Backup incremental</td><td>depois do primeiro, envia só o que mudou</td><td>Delta Backup</td></tr>
-<tr><td>Disaster Recovery</td><td>replica a VM completa para outro SR</td><td>Full replication</td></tr>
-<tr><td>Continuous Replication</td><td>replica por incrementos para outro SR ou pool</td><td>Incremental replication</td></tr>
+<tr><td>Full replication</td><td>replica a VM completa para outro SR</td><td>Disaster Recovery</td></tr>
+<tr><td>Incremental replication</td><td>replica por incrementos para outro SR ou pool</td><td>Continuous Replication</td></tr>
 </table>
 <p>Além dos discos, salvam-se os <strong>metadados do pool</strong>: pelo Xen Orchestra ou com <code>xe pool-dump-database file-name=pool-backup.db</code>.</p>
 

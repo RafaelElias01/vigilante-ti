@@ -67,7 +67,7 @@ Cliente:  IAC SB TERMINAL-TYPE IS VT220 IAC SE</code></pre>
 GET / HTTP/1.1
 Host: www.exemplo.com
                       (linha em branco encerra o pedido)</code></pre>
-<p>Isso não funciona para portas <strong>UDP</strong> nem para serviços que exigem TLS desde o início.</p>
+<p>O teste não vale para portas <strong>UDP</strong>. Em serviço que exige TLS desde o início (como a porta 443), ele mostra que a porta TCP aceita conexão, mas não permite conversar no protocolo.</p>
 
 <div class="exemplo">
 <p><strong>Um programa remoto despeja milhares de linhas. O usuário quer parar de vê-las, mas deixar o programa terminar. Qual comando do TELNET?</strong></p>

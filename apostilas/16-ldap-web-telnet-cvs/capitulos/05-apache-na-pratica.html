@@ -3,7 +3,7 @@
 <p>O capítulo 2 comparou Apache e Nginx. Este aprofunda o que o administrador configura no <strong>Apache HTTP Server 2.4</strong>.</p>
 
 <svg viewBox="0 0 620 234" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Ordem de mesclagem das seções do Apache: Directory e .htaccess, depois DirectoryMatch, depois Files e por último Location; o que vem depois sobrepõe.</title>
+<title>Ordem de mesclagem das seções do Apache: Directory e .htaccess, depois DirectoryMatch, depois Files, depois Location e por último as seções If; o que vem depois sobrepõe.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quem é aplicado depois vence</text>
 <rect x="10" y="34" width="600" height="44" rx="8" fill="#0b4f8f"/>
 <text x="310" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Directory e .htaccess</text>
@@ -18,6 +18,7 @@
 <text x="310" y="203" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Location e LocationMatch</text>
 <text x="310" y="220" font-size="11" fill="#ffffff" text-anchor="middle">caminho da URL: aplicado depois, prevalece</text>
 </svg>
+<p>Depois de <code>&lt;Location&gt;</code> ainda são aplicadas as seções <code>&lt;If&gt;</code>.</p>
 
 <h3>Seções de configuração</h3>
 <p><code>&lt;Directory&gt;</code> e <code>&lt;Files&gt;</code> olham o <strong>sistema de arquivos</strong>; <code>&lt;Location&gt;</code> olha a <strong>URL</strong>. Para proteger arquivos do disco, usa-se Directory, porque o mesmo arquivo pode ser alcançado por URLs diferentes.</p>
@@ -113,7 +114,7 @@ ProxyPassReverse "/app" "balancer://app"</code></pre>
 </div>
 <div class="resumo">
 <ul>
-<li>Ordem: Directory/.htaccess, DirectoryMatch, Files, Location.</li>
+<li>Ordem: Directory/.htaccess, DirectoryMatch, Files, Location e, por fim, If.</li>
 <li>httpd -t testa; -M lista módulos; -S mostra VirtualHosts.</li>
 <li>combined = common + Referer + User-Agent.</li>
 <li>Balanceador: balancer://, BalancerMember e lbmethod.</li>

@@ -104,7 +104,7 @@ auth_basic_user_file conf/htpasswd;
 
 allow 192.168.1.0/24;
 deny all;</code></pre>
-<p>Nas regras <code>allow</code> e <code>deny</code>, são testadas em sequência e vale a <strong>primeira que casar</strong>. No <code>limit_req</code>, o excesso até o <code>burst</code> é <strong>atrasado</strong> (ou atendido de imediato com <code>nodelay</code>); acima dele a requisição é recusada, por padrão com <strong>503</strong>.</p>
+<p>As regras <code>allow</code> e <code>deny</code> são testadas em sequência e vale a <strong>primeira que casar</strong>. No <code>limit_req</code>, o excesso até o <code>burst</code> é <strong>atrasado</strong> (ou atendido de imediato com <code>nodelay</code>); acima dele a requisição é recusada, por padrão com <strong>503</strong>.</p>
 
 <h3>Logs</h3>
 <p><code>access_log</code> usa por padrão o formato <strong>combined</strong>; formatos próprios são criados com <code>log_format</code>. <code>error_log</code> recebe o caminho e o nível.</p>
