@@ -45,7 +45,7 @@ Método (conferir o nome por extenso **e a sigla**, ex.: "Extreme Programming" e
 | Data warehouse e OLAP | Banco de Dados 12 |
 | Gatilhos e procedimentos | Banco de Dados 11 e 13 |
 
-Os demais itens (Windows e Linux, TCP/IP, redes, UML, ER, Scrum, XP, arquitetura, SQL, segurança, criptografia, PMBOK, COBIT, ITIL) têm apostila própria do tema, mas não foram conferidos termo a termo neste levantamento.
+Os demais itens (Windows e Linux, TCP/IP, redes, UML, ER, Scrum, XP, arquitetura, SQL, segurança, criptografia, PMBOK, COBIT, ITIL) têm apostila própria do tema; Scrum, XP, UML, ER, PMBOK, COBIT, ITIL, criptografia e certificação digital, Windows, Linux e TCP/IP foram conferidos por termo na seção "Conferência por termo", abaixo. O resto (arquitetura, SQL, segurança em geral) não foi conferido termo a termo.
 
 ## Conferência por termo dos itens que faltavam (22/12/2026)
 

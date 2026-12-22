@@ -47,7 +47,7 @@
 <tr><td>Herança (subtipos)</td><td>herança é natural</td><td>não há herança como recurso próprio; há formas padronizadas de representar subtipos</td></tr>
 <tr><td>Identidade</td><td>dois conceitos: mesmo objeto na memória (<code>a == b</code>) e igualdade de valor (<code>a.equals(b)</code>)</td><td>um só: a <strong>chave primária</strong></td></tr>
 <tr><td>Associações</td><td>referências <strong>de um sentido só</strong>; para ir e voltar, código dos dois lados</td><td>chave estrangeira, que se consulta nos dois sentidos com junção</td></tr>
-<tr><td>Navegação</td><td>anda-se de objeto em objeto</td><td>é preciso poucas consultas SQL, trazendo os dados relacionados com junções</td></tr>
+<tr><td>Navegação</td><td>anda-se de objeto em objeto</td><td>é preciso fazer poucas consultas SQL, trazendo os dados relacionados com junções</td></tr>
 </table>
 <p>Martin Fowler resume: o mapeamento é <strong>difícil</strong>, porque é preciso conciliar duas representações e as mudanças podem acontecer dos dois lados.</p>
 
@@ -90,11 +90,11 @@ CREATE TABLE inscricao (                             -- N-N: tabela associativa
 <tr><th>Estratégia (Fowler / JPA)</th><th>Tabelas</th><th>A favor</th><th>Contra</th></tr>
 <tr><td><strong>Tabela única</strong> (Single Table Inheritance / <code>SINGLE_TABLE</code>)</td><td>uma só tabela com colunas de todas as classes e uma <strong>coluna discriminadora</strong> que diz a classe de cada linha</td><td>consulta simples, sem junção; boa quando as subclasses têm poucos atributos próprios</td><td>muitas colunas vazias (NULL); não dá para pôr <code>NOT NULL</code> em coluna de subclasse</td></tr>
 <tr><td><strong>Tabela por classe</strong> (Class Table Inheritance / <code>JOINED</code>)</td><td>uma tabela para <strong>cada classe</strong>, inclusive a superclasse, cada uma só com os atributos que declara</td><td>normalizada; respeita restrições</td><td>ler um objeto exige <strong>junção</strong> entre tabelas</td></tr>
-<tr><td><strong>Tabela por classe concreta</strong> (Concrete Table Inheritance / <code>TABLE_PER_CLASS</code>)</td><td>uma tabela para cada classe <strong>concreta</strong>, repetindo nela os atributos herdados</td><td>ler uma subclasse não exige junção</td><td>atributos herdados repetidos; consulta pela superclasse precisa juntar várias tabelas (UNION); pouco popular</td></tr>
+<tr><td><strong>Tabela por classe concreta</strong> (Concrete Table Inheritance / <code>TABLE_PER_CLASS</code>)</td><td>uma tabela para cada classe <strong>concreta</strong>, repetindo nela os atributos herdados</td><td>ler uma subclasse não exige junção</td><td>atributos herdados repetidos; consulta pela superclasse precisa juntar várias tabelas (UNION); pouco popular; na JPA 3.1 o suporte a esta estratégia é opcional</td></tr>
 </table>
 <ul>
 <li>Na JPA, se não se indica a estratégia, vale <strong>SINGLE_TABLE</strong> (é o padrão, segundo a documentação do Hibernate).</li>
-<li>O Rails usa <strong>tabela única</strong> (STI): a coluna <code>type</code> guarda o nome da classe. Um <code>Car</code> é gravado na tabela <code>vehicles</code> com <code>type = 'Car'</code>; as subclasses não têm tabela própria.</li>
+<li>O Rails traz pronta a <strong>tabela única</strong> (STI; como alternativa, oferece <em>delegated types</em>): a coluna <code>type</code> guarda o nome da classe. Um <code>Car</code> é gravado na tabela <code>vehicles</code> com <code>type = 'Car'</code>; as subclasses não têm tabela própria.</li>
 </ul>
 <pre><code>-- Tabela única: uma tabela, coluna discriminadora
 CREATE TABLE servidor (id INTEGER PRIMARY KEY, nome VARCHAR(100),
@@ -160,7 +160,7 @@ confirmar transação                  // flush: UPDATE servidor ...; INSERT INT
 
 <div class="exemplo">
 <p><strong>Uma tela lista 50 processos e mostra o nome do relator de cada um. O log mostra 51 consultas SQL. O que houve e como resolver?</strong></p>
-<p>É o <strong>problema N+1</strong>: 1 consulta para os 50 processos + 50 consultas, uma por relator, por causa da carga sob demanda. Resolve-se buscando o relator junto, com junção (<code>join fetch</code> na JPA ou <code>includes</code> no Rails): caem para 1 ou 2 consultas.</p>
+<p>É o <strong>problema N+1</strong>: 1 consulta para os 50 processos + 50 consultas, uma por relator, por causa da carga sob demanda. Resolve-se buscando o relator junto: com <strong>junção</strong> (<code>join fetch</code> na JPA ou <code>eager_load</code> no Rails, 1 consulta) ou com <strong>uma segunda consulta em lote</strong> (<code>includes</code> ou <code>preload</code> no Rails, 2 consultas, a segunda com <code>WHERE id IN (...)</code>). O <code>includes</code> não é, por si só, uma junção.</p>
 </div>
 
 <div class="atencao">

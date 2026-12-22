@@ -94,3 +94,6 @@ Revisor independente (Opus), que não escreveu o material. Só acrescentei esta 
 
 ### Correção aplicada em 22/12/2026 (achado 1, alto)
 As alternativas de X008 a X021 foram reordenadas (a certa trocou de lugar com outra alternativa; texto e comentários não mudaram, pois citam o texto e não a letra). Novo gabarito: A B C D E C A E B C E D A C A D B D B B C E C B. Conferido com a mesma conta de `apostilas/test/apostila.test.mjs`: repetição por passo no máximo 0,25 (limite 0,5) e "giro" no máximo 0,30 (limite 0,4). Os demais achados (2 a 4 e os baixos) continuam como propostas, sem alteração no texto.
+
+### Correções de texto aplicadas em 22/12/2026 (após o /code-review do PR 45)
+Aplicadas: `includes` do Rails deixa de ser apresentado como junção (achado 4); "papéis" do Scrum passa a "responsabilidades" no Guia 2020 (achado 2); iteração do XP "em geral 1 ou 2 semanas, Beck admite 1 a 4" (achado 3); justificativa de X016 trocada (não diz mais "não normalizada"); suporte a TABLE_PER_CLASS opcional na JPA 3.1; Rails também oferece delegated types; concordância na tabela do descompasso. Ainda como proposta, sem aplicar: atribuição da tabela 1ª x 2ª edição a Wake, linha "40 horas" sem nome em inglês, texto de FONTES.md sobre os nomes das estratégias da JPA, e a certa estritamente mais longa em 8 de 24 questões.
