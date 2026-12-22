@@ -207,3 +207,20 @@ on-line (só regência e defectivos) e Manual de Redação Administrativa da ALE
 - Nenhum id nem ordem de questão mudou: `apostilas/banco/*/classificacao.json` não foi tocado. O
   `banco-pge-rs` publicado ficou desatualizado (o hash mudou com o `questoes.json`): falta rodar
   `node apostilas/gerar.mjs --publicar` (ou deixar o workflow `apostilas.yml` gravar na branch).
+
+## Correção após a auditoria de conteúdo (22/12/2026), sem revisão independente ainda
+
+- Revertidas duas mudanças da revisão anterior do mesmo dia: (1) "depois de 'até' escreva sem acento" agora é
+  "crase facultativa depois de 'até'", com a ressalva das horas ("até as 17h"; o manual do RS aceita "até às");
+  (2) "pronome reto atrai o pronome átono" saiu: sujeito antes do verbo aceita as duas posições.
+- Corrigidos: "à qual / à que" no cap. 15, pronomes de tratamento, esquema do ditongo no cap. 05.
+- Acrescentado o que as questões cobravam e o capítulo não ensinava (caps. 01, 07, 09, 10, 13, 14, 17).
+- Banco: 52 questões novas (P217 a P268) no estilo da prova da Fundatec; 3 distratores trocados (P097, P104,
+  P108); comentários quebrados em linhas curtas sem mudar o texto (menos nos 3 trocados).
+- Cada capítulo ganhou o trecho "Como a banca cobrou"; os dados estão em `prova-pge-rs-2021.json`.
+  Base: uma só prova (16 questões de Português), caderno em cópia de agregador e gabarito definitivo oficial.
+- Não verificado: Bechara e Cegalla não foram abertos; sentidos das preposições e parte de "dar/bater horas"
+  são doutrina; "caber", "valer" e "crer" conferidos só em fonte secundária; prova da FCC não analisada por
+  capítulo; as 52 questões novas não têm revisão independente.
+- A nota antiga "A certa ainda é a mais longa em 66 das 156 questões" está superada: `npm test` limita a um
+  terço por capítulo.
