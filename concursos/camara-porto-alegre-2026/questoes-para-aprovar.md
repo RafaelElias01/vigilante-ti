@@ -1,5 +1,9 @@
 # Questões alteradas, para aprovar
 
+> **Situação (conferida no git em 22/12/2026): as 19 questões já foram incorporadas às apostilas 01 e 02 e publicadas pelo PR #66.** Este arquivo fica só como histórico; o texto que vale é o de `apostilas/01-portugues/questoes.json` e `apostilas/02-raciocinio-logico/questoes.json`.
+> - P186 e P207 foram reescritas na revisão (os enunciados de P170, P189 e P210 também mudaram um pouco).
+> - As de Raciocínio foram renumeradas, 10 adiante: R116 → R126, R129 → R139, R136 → R146, R140 → R150, R141 → R151, R143 → R153, R151 → R161, R144 → R154, R167 → R177.
+
 19 questões ajustadas ou substituídas nos arquivos `questoes-fcc-novas.json`. Nada publicado.
 
 ## P170

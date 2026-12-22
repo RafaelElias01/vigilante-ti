@@ -18,6 +18,7 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
 
 ## Apostilas (`apostilas/`, na página pública)
 - Regra do dono (2026-12-15), não afrouxar: "Todas as apostilas têm que ser visuais para mim". Todo capítulo tem ao menos um esquema colorido (SVG em linha, com `<title>`, cores fortes com texto branco ou fundo claro com borda), e todo conteúdo novo vem com esquema. Também: apostila não pode ficar incompleta frente ao edital (enquanto o novo não sai, vale o PGE-RS 2021, Fundatec). Estilo didático de cursinho, sem copiar texto, questão ou imagem de cursinho.
+- Regra do dono (22/12/2026): conteúdo de estudo é gerado e revisado sempre pelo agente `professor-cursinho`; só está pronto pelos critérios de `docs/padrao-conteudo.md` (nota 8 ou mais em cada um).
 - Conteúdo em `apostilas/NN-materia/` (capítulos HTML, `questoes.json`, `FONTES.md`, `REVISAO.md`); genérico, escrito e revisado por Opus; toda apostila numerada.
 - `node apostilas/gerar.mjs --publicar` atualiza `apostilas/publicado/` (o que vai ao ar); sem isso `npm test` falha.
 - O que muda o PDF, o simulado ou o banco vai em `apostilas/modelo/montagem.mjs` (entra na impressão digital); `gerar.mjs` só orquestra.
