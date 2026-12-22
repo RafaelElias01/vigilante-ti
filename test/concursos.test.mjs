@@ -12,6 +12,8 @@ test('concurso só cita apostila que existe, sem repetir', () => {
   const existem = new Set(apostilas.map((a) => a.numero));
   for (const c of concursos) {
     assert.ok(c.id && c.nome && c.nota, c.id);
+    // O id vira nome de arquivo (preparo-<id>.html e Banco-<id>.html): ponto ou espaço derruba a rodada.
+    assert.match(c.id, /^[\w-]+$/, c.id);
     assert.equal(new Set(c.apostilas).size, c.apostilas.length, c.id);
     for (const numero of c.apostilas) assert.ok(existem.has(numero), `${c.id}: apostila ${numero}`);
   }
