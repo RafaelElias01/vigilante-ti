@@ -3,6 +3,7 @@
 
 import { ROTULOS } from './detalhes.mjs';
 import { DO_CARGO, DO_EDITAL, porUfEOrgao } from './campos.mjs';
+import { dataIso } from './vigia.mjs';
 
 export const ESTADOS = { RS: 'Rio Grande do Sul', SC: 'Santa Catarina', PR: 'Paraná' };
 
@@ -31,7 +32,22 @@ export const SELOS = {
   conferir: ['ver', 'Edital não cita tecnólogo: confirmar', 'Conferir diploma no edital'],
 };
 
-const topo = (c, hoje) => `<p class="topo"><span class="uf">${escapar(c.uf)}</span> <span class="prazo">Inscrição até <strong>${escapar(c.inscricaoAte || 'ver edital')}</strong></span>${c.avisadoEm === hoje ? ' <span class="selo novo">Novo</span>' : ''}</p>`;
+// Dias entre a data da atualização e o fim da inscrição; null sem data válida ou já encerrada.
+export function diasAte(inscricaoAte, hoje) {
+  const fim = dataIso(inscricaoAte);
+  if (!fim || fim < hoje) return null;
+  return Math.round((Date.parse(fim) - Date.parse(hoje)) / 86400000);
+}
+const URGENTE = 7;
+const frasePrazo = (dias) => (dias === 0 ? 'último dia' : dias === 1 ? 'falta 1 dia' : `faltam ${dias} dias`);
+function contagem(c, hoje) {
+  const dias = diasAte(c.inscricaoAte, hoje);
+  return dias === null ? '' : ` <span class="dias${dias <= URGENTE ? ' urgente' : ''}">${frasePrazo(dias)}</span>`;
+}
+// Quem encerra antes vem primeiro; sem data vai para o fim.
+const porPrazo = (a, b) => (dataIso(a.inscricaoAte) || '9999').localeCompare(dataIso(b.inscricaoAte) || '9999') || porUfEOrgao(a, b);
+
+const topo = (c, hoje) => `<p class="topo"><span class="uf">${escapar(c.uf)}</span> <span class="prazo">Inscrição até <strong>${escapar(c.inscricaoAte || 'ver edital')}</strong></span>${contagem(c, hoje)}${c.avisadoEm === hoje ? ' <span class="selo novo">Novo</span>' : ''}</p>`;
 
 function vagaComSelo(c, v) {
   const [classe, noEdital, naNoticia] = SELOS[v.situacao];
@@ -54,7 +70,7 @@ function cartao(c, hoje) {
   const link = c.url.startsWith('https://www.pciconcursos.com.br/') ? c.url : '#';
   const fora = `<span class="oculto"> de ${escapar(c.orgao)}</span>`;
   const origem = c.edital
-    ? `<p class="selo ok">Conferido no edital em ${dataBr(c.edital.conferidoEm)}</p>`
+    ? `<p class="conferido">Conferido no edital em ${dataBr(c.edital.conferidoEm)}</p>`
     : '<p class="nota">Ainda não conferido no edital: dados copiados da notícia, valem para o concurso inteiro.</p>';
   const botoes = c.edital
     ? `<a class="botao" href="${escapar(c.edital.editalUrl)}" rel="noopener noreferrer">Abrir edital oficial${fora}</a>
@@ -62,7 +78,7 @@ function cartao(c, hoje) {
     : `<a class="botao" href="${escapar(link)}" rel="noopener noreferrer">Ver notícia e edital${fora}</a>`;
   return `<article class="cartao ficha">
 <div class="ficha-topo">${topo(c, hoje)}
-<h2>${escapar(c.orgao)}</h2>
+<h1>${escapar(c.orgao)}</h1>
 <p>${escapar(c.titulo)}</p>
 ${origem}
 <div class="acoes">${botoes}</div></div>
@@ -78,13 +94,12 @@ function cartaoApostila(a, nivel) {
 <p class="topo"><span class="uf">Apostila ${numero}</span></p>
 <${nivel}>${escapar(a.titulo)}</${nivel}>
 <ul class="fatos"><li>${a.paginas} páginas</li><li>Simulado com ${a.questoes} questões comentadas</li></ul>
-<p class="nota">Pede a senha das apostilas.</p>
 <div class="acoes"><a class="botao" href="apostilas/baixar.html#${a.numero}">Baixar PDF${de}</a>
 <a class="secundario" href="apostilas/${escapar(a.simulado)}">Fazer o simulado${de}</a></div>
 </article>`;
 }
 
-const lista = (apostilas, nivel) => `<div class="lista">${apostilas.map((a) => cartaoApostila(a, nivel)).join('\n')}</div>`;
+const lista = (apostilas, nivel) => `<p class="nota senha">Os PDFs e os simulados pedem a senha das apostilas.</p><div class="lista">${apostilas.map((a) => cartaoApostila(a, nivel)).join('\n')}</div>`;
 
 // Nome do arquivo da página de cada vaga: o fim do endereço da notícia.
 export function paginasDosConcursos(lista) {
@@ -111,10 +126,44 @@ function resumo(c, hoje, pagina) {
 ${topo(c, hoje)}
 <h3>${escapar(c.orgao)}</h3>
 <p>${escapar(c.titulo)}</p>
-${c.edital ? `<p class="selo ok">Conferido no edital em ${dataBr(c.edital.conferidoEm)}</p>` : ''}
+${c.edital ? `<p class="conferido">Conferido no edital em ${dataBr(c.edital.conferidoEm)}</p>` : ''}
 <ul class="vagas">${vagas}</ul>
 <div class="acoes"><a class="botao" href="${pagina}">Ver detalhes<span class="oculto"> de ${escapar(c.orgao)}</span></a></div>
 </article>`;
+}
+
+// Painel do alto da página inicial: todas as inscrições abertas, da que encerra antes para a última.
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+function linhaPrazo(c, hoje, pagina) {
+  const iso = dataIso(c.inscricaoAte);
+  const dias = diasAte(c.inscricaoAte, hoje);
+  const folha = iso ? `<b>${iso.slice(8)}</b>${MESES[Number(iso.slice(5, 7)) - 1]}` : '<b>?</b>';
+  const servem = c.vagas.filter((v) => v.situacao !== 'fora');
+  const vaga = servem.find((v) => v.situacao === 'tecnologo') || servem[0];
+  const [classe, noEdital, naNoticia] = vaga ? SELOS[vaga.situacao] : [];
+  // Cargos com situações diferentes: diz de qual cargo é o selo, para não valer pelo concurso todo.
+  const qual = servem.some((v) => v.situacao !== vaga.situacao) ? `<span class="linha-cargo">${escapar(vaga.nome)}</span>\n` : '';
+  // Sem edital conferido, o título da notícia fica à vista: ele avisa de suspensão ou reabertura.
+  return `<li><a href="${pagina}"><span class="folha${dias !== null && dias <= URGENTE ? ' urgente' : ''}" aria-hidden="true">${folha}</span>
+<span class="linha"><span class="linha-orgao">${escapar(c.orgao)}</span>
+<span class="linha-prazo">${escapar(c.uf)} · até ${escapar(c.inscricaoAte || 'ver edital')}${contagem(c, hoje)}</span>
+${c.edital ? '' : `<span class="nota">${escapar(c.titulo)}</span>
+`}${qual}${vaga ? `<span class="selo ${classe}">${c.edital ? noEdital : naNoticia}</span>` : ''}</span></a></li>`;
+}
+
+function secaoPrazos(abertos, hoje, paginas) {
+  if (!abertos.length) return '';
+  return `<section class="bloco prazos" id="prazos" aria-labelledby="t-prazos"><h2 id="t-prazos">Inscrições que encerram primeiro</h2>
+<p class="nota">Dias contados a partir de ${dataBr(hoje)}. Confirme a data no edital.</p>
+<ol>${[...abertos].sort(porPrazo).map((c) => linhaPrazo(c, hoje, paginas.get(c))).join('\n')}</ol></section>`;
+}
+
+// Na página do concurso: caminho para o material, sem dizer que foi feito para aquele edital.
+function secaoEstudar(apostilas, concursos, bancos) {
+  if (!apostilas.length || !concursos.length) return '';
+  return `<section class="bloco estudar" aria-labelledby="t-estudar"><h2 id="t-estudar">Onde estudar</h2>
+<p class="nota">Material montado para os concursos abaixo. Compare as matérias com o conteúdo pedido neste edital.</p>
+${cartoesDePreparo(apostilas, concursos, bancos)}</section>`;
 }
 
 // Um cartão por concurso de preparação (config/concursos.json), com página própria.
@@ -137,7 +186,7 @@ function cartaoBanco(b, nome, nivel) {
 </article>`;
 }
 
-function blocosPorConcurso(apostilas, concursos, bancos = []) {
+function cartoesDePreparo(apostilas, concursos, bancos = []) {
   const cartoes = concursos.map((c) => {
     const quantas = doConcurso(apostilas, c).length;
     const banco = bancoDe(bancos, c);
@@ -149,13 +198,17 @@ function blocosPorConcurso(apostilas, concursos, bancos = []) {
 <div class="acoes"><a class="botao" href="preparo-${escapar(c.id)}.html">Ver apostilas${de}</a>${banco ? `\n<a class="secundario" href="apostilas/${escapar(banco.arquivo)}">Banco de questões${de}</a>` : ''}</div>
 </article>`;
   });
+  return `<div class="grade">${cartoes.join('\n')}</div>`;
+}
+
+function blocosPorConcurso(apostilas, concursos, bancos = []) {
   const usadas = new Set(concursos.flatMap((c) => c.apostilas));
   const outras = apostilas.filter((a) => !usadas.has(a.numero));
   const resto = outras.length
     ? `<section class="sub-bloco" aria-labelledby="c-outras"><h3 class="concurso" id="c-outras">Outras matérias ${conta(outras.length, 'apostilas')}</h3>
 <p class="nota">Não fazem parte do edital acima.</p>${lista(outras, 'h4')}</section>`
     : '';
-  return `<div class="grade">${cartoes.join('\n')}</div>\n${resto}`;
+  return `${cartoesDePreparo(apostilas, concursos, bancos)}\n${resto}`;
 }
 
 function secaoApostilas(apostilas, concursos, bancos = []) {
@@ -165,7 +218,7 @@ function secaoApostilas(apostilas, concursos, bancos = []) {
   return `<section class="bloco bloco-lado" id="apostilas" aria-labelledby="t-apostilas"><h2 id="t-apostilas">${titulo} ${conta(apostilas.length, 'apostilas')}</h2><div>${corpo}</div></section>`;
 }
 
-const AVISO = `<div class="aviso">${ICONE_AVISO}<p><strong>Confira sempre o edital.</strong> Cartão marcado como conferido traz os dados do cargo de TI lidos no edital oficial; os demais trazem textos copiados de notícias do PCI Concursos. O edital pode ser retificado depois da conferência. Vaga que exige bacharelado, nível médio ou de professor fica de fora quando a notícia deixa isso claro.</p></div>`;
+const AVISO = `<details class="aviso"><summary>${ICONE_AVISO}<span><strong>Confira sempre o edital.</strong> <span class="abrir">Entenda os dados</span></span></summary><p>Cartão marcado como conferido traz os dados do cargo de TI lidos no edital oficial; os demais trazem textos copiados de notícias do PCI Concursos. O edital pode ser retificado depois da conferência. Vaga que exige bacharelado, nível médio ou de professor fica de fora quando a notícia deixa isso claro.</p></details>`;
 
 // Concurso anunciado e ainda sem edital (config/previstos.json, mantido à mão com fonte oficial).
 function cartaoPrevisto(p, temPreparo) {
@@ -207,16 +260,17 @@ function moldura({ titulo, hoje, atalhos, interna = false, miolo }) {
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="cabecalho${interna ? ' interno' : ''}">
 <div class="faixa">
-<div class="marca">${ICONE_MARCA}<div><h1>Vigilante TI</h1>
+<div class="marca">${ICONE_MARCA}<div>${interna ? '<a class="nome" href="index.html">Vigilante TI</a>' : '<h1 class="nome">Vigilante TI</h1>'}
 <p class="lema">Concursos de nível superior em TI para tecnólogo no RS, SC e PR.</p></div></div>
 ${GABARITO}
 <p class="atualizado">Atualizado em <time datetime="${escapar(hoje)}">${dataBr(hoje)}</time></p>
 <nav class="${interna ? 'voltar' : 'placar'}" aria-label="Atalhos">${atalhos}</nav>
 </div>
 </header>
-<main>
+<main id="conteudo" tabindex="-1">
 ${miolo}
 </main>
 <footer><div class="faixa"><p>Fonte: <a href="https://www.pciconcursos.com.br/concursos/sul/" rel="noopener noreferrer">PCI Concursos</a>. Página sem vínculo com bancas ou órgãos.</p><p>A atualização é diária. Se a data no topo tiver mais de 3 dias, ela parou.</p></div></footer>
@@ -230,7 +284,7 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
   const paginas = paginasDosConcursos(ordenados);
   const secoes = Object.entries(ESTADOS)
     .map(([uf, nome]) => {
-      const itens = ordenados.filter((c) => c.uf === uf);
+      const itens = ordenados.filter((c) => c.uf === uf).sort(porPrazo);
       const corpo = itens.length
         ? `<div class="grade">${itens.map((c) => resumo(c, hoje, paginas.get(c))).join('\n')}</div>`
         : '<p class="vazio caixa-vazia">Nenhuma vaga aberta que sirva hoje.</p>';
@@ -248,25 +302,27 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
     : '';
   const falta = pendentes ? `<p class="aviso discreto">Ainda faltam ${pendentes} concursos para ler; entram na próxima atualização.</p>` : '';
 
+  const vaoAbrir = previstos.filter((p) => !jaAbriu(p, [...abertosTI, ...talvez]));
+
   return moldura({
     titulo: 'Vigilante TI: vagas para tecnólogo no Sul',
     hoje,
-    atalhos: `${atalhos}${apostilas.length ? `<a href="#apostilas">Apostilas ${conta(apostilas.length, 'apostilas')}</a>` : ''}`,
-    miolo: `${AVISO}\n${falta}\n${secaoPrevistos(previstos.filter((p) => !jaAbriu(p, [...abertosTI, ...talvez])), new Set(apostilas.length ? concursos.map((c) => c.id) : []))}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos)}`,
+    atalhos: `${atalhos}${vaoAbrir.length ? `<a class="largo" href="#vao-abrir">Vão abrir ${conta(vaoAbrir.length, 'concursos')}</a>` : ''}${apostilas.length ? `<a class="largo" href="#apostilas">Apostilas ${conta(apostilas.length, 'apostilas')}</a>` : ''}`,
+    miolo: `${AVISO}\n${falta}\n${secaoPrazos(ordenados, hoje, paginas)}\n${secaoPrevistos(vaoAbrir, new Set(apostilas.length ? concursos.map((c) => c.id) : []))}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos)}`,
   });
 }
 
 // Todas as páginas do site: { nome do arquivo: HTML }.
 export function gerarSite(resultado, hoje, apostilas = [], concursos = [], bancos = [], previstos = []) {
   const site = { 'index.html': gerarPagina(resultado, hoje, apostilas, concursos, bancos, previstos) };
-  const voltar = (ancora) => `<a href="index.html#${escapar(ancora)}">Voltar aos concursos</a>`;
+  const voltar = (ancora, texto = 'Voltar aos concursos') => `<a href="index.html#${escapar(ancora)}">${texto}</a>`;
   for (const [c, nome] of paginasDosConcursos([...resultado.abertosTI].sort(porUfEOrgao))) {
     site[nome] = moldura({
       titulo: `${escapar(c.orgao)} - Vigilante TI`,
       hoje,
       interna: true,
       atalhos: voltar(c.uf),
-      miolo: `${AVISO}\n${cartao(c, hoje)}`,
+      miolo: `${AVISO}\n${cartao(c, hoje)}\n${secaoEstudar(apostilas, concursos, bancos)}`,
     });
   }
   if (apostilas.length) {
@@ -277,9 +333,9 @@ export function gerarSite(resultado, hoje, apostilas = [], concursos = [], banco
         titulo: `${escapar(c.nome)} - Vigilante TI`,
         hoje,
         interna: true,
-        atalhos: voltar('apostilas'),
-        miolo: `<section class="bloco preparo" aria-labelledby="t-preparo"><h2 id="t-preparo">${escapar(c.nome)} ${conta(doEdital.length, 'apostilas')}</h2>
-<p class="nota">${escapar(c.nota)}</p>${banco ? `${cartaoBanco(banco, c.nome, 'h3')}` : ''}${lista(doEdital, 'h3')}</section>`,
+        atalhos: voltar('apostilas', 'Voltar às apostilas'),
+        miolo: `<section class="bloco preparo" aria-labelledby="t-preparo"><h1 id="t-preparo">${escapar(c.nome)} ${conta(doEdital.length, 'apostilas')}</h1>
+<p class="nota">${escapar(c.nota)}</p>${banco ? `${cartaoBanco(banco, c.nome, 'h2')}` : ''}${lista(doEdital, 'h2')}</section>`,
       });
     }
   }
@@ -291,13 +347,13 @@ export const ESTILO = `/* Vigilante TI: caneta azul e marca-texto (contraste AA 
 --fundo:#f3f4fa;--cartao:#fff;--texto:#14162e;--suave:#4b5071;--borda:#dadeee;--borda-forte:#8d93b5;
 --acento:#2138c8;--acento-fundo:#e7eaff;--sobre-acento:#fff;
 --marca:#ffe35a;--sobre-marca:#14162e;
---ok:#0a6540;--ver:#8a4500;
+--ok:#0a6540;--ok-fundo:#dff5ea;--ver:#8a4500;--ver-fundo:#fdeeda;
 --topo:#2138c8;--topo-texto:#fff;--topo-suave:#dfe4ff;--topo-linha:#6f80ea;--topo-ativo:#182ba6}
 @media (prefers-color-scheme:dark){:root{
 --fundo:#0c0e1c;--cartao:#15182c;--texto:#e9ebf8;--suave:#aab0d0;--borda:#2a2f4e;--borda-forte:#6b73a0;
 --acento:#a5b4ff;--acento-fundo:#222a57;--sobre-acento:#0c0e1c;
 --marca:#ffe35a;--sobre-marca:#14162e;
---ok:#7ddfae;--ver:#ffc27a;
+--ok:#7ddfae;--ok-fundo:#12352a;--ver:#ffc27a;--ver-fundo:#3b2a17;
 --topo:#18226b;--topo-texto:#fff;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8;--topo-ativo:#26338c}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -309,9 +365,14 @@ a{color:var(--acento);text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:.35rem}
 h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
 p{text-wrap:pretty}
-h1{font-size:clamp(2rem,1.4rem + 2.8vw,3.25rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
-h2{font-size:clamp(1.5rem,1.35rem + .7vw,1.9rem);font-weight:750}
-h3,h4{font-size:1.25rem;font-weight:700}
+.nome{display:block;margin:0;font-size:clamp(2rem,1.4rem + 2.8vw,3.25rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+main h1,h2{font-size:clamp(1.5rem,1.35rem + .7vw,1.9rem);font-weight:750}
+h3,h4,.cartao h2{font-size:1.25rem;font-weight:700}
+main:focus{outline:none}
+.pular{position:absolute;z-index:1;top:.5rem;left:.5rem;padding:.6rem 1rem;min-height:44px;border-radius:.7rem;background:var(--marca);color:var(--sobre-marca);font-weight:700;transform:translateY(-200%)}
+.pular:focus{transform:none}
+/* Chegou por um atalho: o título da seção fica marcado */
+section:target>h2{text-decoration:underline;text-decoration-color:var(--acento);text-decoration-thickness:4px;text-underline-offset:.25em}
 section{scroll-margin-top:1rem}
 .conta{color:var(--suave);font-weight:500;font-variant-numeric:tabular-nums}
 /* Cabeçalho */
@@ -324,15 +385,19 @@ section{scroll-margin-top:1rem}
 .atualizado{margin:0;color:var(--topo-suave)}
 .atualizado time{color:var(--topo-texto);font-weight:650;font-variant-numeric:tabular-nums}
 .gabarito{display:none}
-.interno h1{font-size:1.75rem}
+a.nome{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+@media (hover:hover){a.nome:hover{text-decoration:underline;text-decoration-thickness:2px}}
+.interno .nome{font-size:1.75rem}
+.interno .marca{align-items:center}
 .interno .marca-icone{width:2.25rem;height:2.25rem}
-.interno .lema{margin-top:.3rem;font-size:1rem}
+.interno .lema{display:none}
 .interno .faixa{gap:.6rem;padding-bottom:.75rem}
 nav a,.botao,.secundario,.links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 nav a{color:var(--topo-texto);font-weight:650;text-decoration:none}
-.placar{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
-.placar a{justify-content:space-between;gap:.5rem;padding:.55rem .9rem;border:1px solid var(--topo-linha);border-radius:.75rem;transition:background .15s,border-color .15s}
-.placar a:nth-child(4){grid-column:1/-1}
+.placar{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem}
+.placar a{grid-column:span 2;justify-content:space-between;gap:.5rem;padding:.55rem .9rem;border:1px solid var(--topo-linha);border-radius:.75rem;transition:background .15s,border-color .15s}
+.placar .largo{grid-column:span 3}
+.placar a:nth-child(4):last-child{grid-column:1/-1}
 @media (hover:hover){.placar a:hover{background:var(--topo-ativo);border-color:var(--topo-suave)}}
 .placar .conta{color:var(--marca);font-size:1.6rem;font-weight:800;line-height:1.1}
 .placar .zero{color:var(--topo-suave);font-weight:500}
@@ -340,16 +405,37 @@ nav a{color:var(--topo-texto);font-weight:650;text-decoration:none}
 .voltar a::before{content:"";margin-left:.2rem;width:.6rem;height:.6rem;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
 .voltar a:hover{text-decoration-color:currentColor}
 /* Avisos */
-.aviso{display:flex;gap:.8rem;align-items:flex-start;padding:1.25rem 0;color:var(--suave);border-bottom:1px solid var(--borda)}
-.aviso p{margin:0;max-width:62rem}
+.aviso{padding:.6rem 0;color:var(--suave);border-bottom:1px solid var(--borda)}
+.aviso summary{display:flex;gap:.8rem;align-items:center;min-height:44px;cursor:pointer;list-style:none}
+.aviso summary::-webkit-details-marker{display:none}
+.abrir{display:inline-block;color:var(--acento);text-decoration:underline;text-underline-offset:.2em}
+@media (hover:hover){.aviso summary:hover .abrir{text-decoration-thickness:2px}}
+.abrir::after{content:"";display:inline-block;width:.5rem;height:.5rem;margin:0 .2rem .2rem .5rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.aviso[open] .abrir::after{margin-bottom:-.05rem;transform:rotate(225deg)}
+.aviso p{margin:.2rem 0 .6rem;max-width:62rem}
 .aviso strong{color:var(--texto)}
 .aviso-icone{width:1.5rem;height:1.5rem;flex:none;color:var(--acento)}
-.aviso.discreto{display:block;margin:0;color:var(--texto)}
+.aviso.discreto{margin:0;padding:1rem 0;max-width:none;color:var(--texto)}
+/* Prazos: folhinha de calendário, da inscrição que encerra antes para a última */
+.prazos>h2{margin-bottom:.35rem}
+.prazos>.nota,.estudar>.nota{margin:0 0 1rem}
+.prazos ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:.6rem;margin:0;padding:0;list-style:none}
+.prazos a{display:flex;gap:.9rem;height:100%;padding:.8rem;background:var(--cartao);border:1px solid var(--borda);border-radius:1rem;color:var(--texto);text-decoration:none;transition:border-color .15s}
+@media (hover:hover){.prazos a:hover{border-color:var(--acento)}.prazos a:hover .linha-orgao{text-decoration:underline}}
+.folha{flex:none;align-self:flex-start;width:3.6rem;padding:.45rem 0 .5rem;border-radius:.7rem;background:var(--acento-fundo);color:var(--acento);font-weight:650;line-height:1.15;text-align:center}
+.folha b{display:block;font-size:1.6rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.folha.urgente{background:var(--marca);color:var(--sobre-marca)}
+.linha{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;min-width:0}
+.linha-orgao{font-weight:700;line-height:1.3}
+.linha-prazo{display:flex;flex-wrap:wrap;gap:0 .6rem;color:var(--suave);font-variant-numeric:tabular-nums}
+.linha .selo{margin-top:.25rem}
+.dias{white-space:nowrap}
+.dias.urgente{color:var(--texto);font-weight:750}
 /* Seções: o nome fica ao lado dos cartões em tela larga */
 .bloco{padding:2rem 0;border-bottom:1px solid var(--borda)}
 .bloco:last-child{border-bottom:0;padding-bottom:0}
 .bloco>h2{margin:0 0 1rem}
-:is(h2,h3)>.conta{margin-left:.1em}
+:is(h1,h2,h3)>.conta{margin-left:.1em}
 .grade{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))}
 /* Cartões */
 .grade>:only-child{grid-column:1/-1}
@@ -364,13 +450,16 @@ nav a{color:var(--topo-texto);font-weight:650;text-decoration:none}
 .vagas{margin:1rem 0 0;padding:0;list-style:none}
 .vagas li{padding:.8rem 0;border-top:1px solid var(--borda)}
 .vaga{display:block;font-weight:650;line-height:1.35}
-/* Situação: bolinha cheia = confirmado, vazia = conferir (não depende só da cor) */
-.vaga+.selo{margin-top:.25rem}
-.ok,.ver{display:flex;align-items:baseline;gap:.5rem;font-weight:600}
+/* Aceita tecnólogo? Bolinha cheia = sim, vazia = conferir (não depende só da cor) */
+.vagas .selo{margin-top:.35rem}
+.ok,.ver{display:flex;width:fit-content;max-width:100%;align-items:baseline;gap:.5rem;padding:.2rem .65rem;border-radius:.6rem;font-weight:600;line-height:1.4}
 .ok::before,.ver::before{content:"";flex:none;width:.8rem;height:.8rem;border:2px solid currentColor;border-radius:50%;transform:translateY(.1rem)}
 .ok::before{background:currentColor}
-.ok{color:var(--ok)}
-.ver{color:var(--ver)}
+.ok{background:var(--ok-fundo);color:var(--ok)}
+.ver{background:var(--ver-fundo);color:var(--ver)}
+/* Origem do dado: sinal de visto, em cor neutra, para não parecer "aceita tecnólogo" */
+.conferido{color:var(--suave)}
+.conferido::before{content:"";display:inline-block;width:.4rem;height:.75rem;margin:0 .6rem .1rem .25rem;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .vazio,.nota{color:var(--suave)}
 .fatos{margin:.8rem 0 0;padding:0;list-style:none}
 .fatos li{padding:.15rem 0}
@@ -403,9 +492,12 @@ dd:last-child{margin-bottom:0}
 .lista .cartao{background:none;border:0;border-radius:0}
 .lista .cartao+.cartao{border-top:1px solid var(--borda)}
 .lista .topo{margin-bottom:.3rem}
+.lista .acoes>a{flex:1 1 auto;padding-inline:.7rem}
 .sub-bloco{margin-top:2.25rem}
 .sub-bloco>.nota{margin:.35rem 0 1rem}
-.preparo>.nota{margin:0 0 1.25rem;max-width:44rem}
+.preparo>.nota{margin:.4rem 0 1.25rem;max-width:44rem}
+.senha{margin:0 0 .8rem}
+.bloco-lado>div>.nota:first-child{margin-top:0}
 .destaque{margin-bottom:1rem;background:var(--acento-fundo);border-color:transparent}
 /* Lista de "citam TI" */
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:0 1.5rem;margin:0;padding:0;list-style:none}
@@ -418,8 +510,9 @@ footer .faixa{padding-top:1.5rem;padding-bottom:2rem}
 footer p{margin:.25rem 0}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (min-width:600px){
-.placar{grid-template-columns:repeat(3,1fr) 1.6fr}
-.placar a:nth-child(4){grid-column:auto}
+.placar{display:flex;flex-wrap:wrap}
+.placar a{flex:1 1 6rem}
+.placar .largo{flex-grow:1.8}
 .dados{display:grid;grid-template-columns:12rem 1fr;gap:.7rem 1.5rem}
 .dados dd{margin:0}
 .acoes>a{flex:0 1 auto}
@@ -429,7 +522,7 @@ footer p{margin:.25rem 0}
 .cabecalho .faixa{position:relative;padding-top:2.5rem;padding-bottom:2rem}
 .marca-icone{width:3.5rem;height:3.5rem}
 .marca{gap:1.1rem}
-.placar{max-width:44rem}
+.placar{max-width:52rem}
 .interno .faixa{grid-template-columns:1fr auto;align-items:start;padding-top:1.5rem;padding-bottom:.75rem}
 .interno .gabarito{display:none}
 .interno nav{grid-column:1/-1}
@@ -437,8 +530,7 @@ footer p{margin:.25rem 0}
 .lista .cartao>*{grid-column:2}
 .lista .topo{grid-column:1;grid-row:1;margin:0;line-height:1.5}
 .lista .fatos{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:.35rem}
-.lista .nota{margin-top:0}
-.lista .acoes{grid-column:3;grid-row:1/span 3;align-self:center;margin:0;padding:0;flex-direction:column}
+.lista .acoes{grid-column:3;grid-row:1/span 2;align-self:center;margin:0;padding:0;flex-direction:column}
 }
 @media (min-width:1024px){
 .gabarito{display:block;position:absolute;right:1.25rem;top:2.5rem;height:7.5rem;width:auto;color:var(--topo-linha)}

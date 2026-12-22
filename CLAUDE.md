@@ -56,6 +56,7 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
 - Relatório termina com "confira o edital oficial": o vigia lê agregador e pode errar.
 - Repositório e página são PÚBLICOS: sem dado pessoal; commits com e-mail noreply do GitHub.
 - `.github/workflows/publicar.yml` roda todo dia 09:00 UTC; estado passa entre rodadas pelo cache do Actions (cópia no artefato `estado`). No push, `--montar` reaproveita a coleta de hoje sem ler o PCI.
+- Página inicial: painel "Inscrições que encerram primeiro" (ordem de prazo; amarelo = 7 dias ou menos; dias contados da data da atualização). Selo verde só para "aceita/cita tecnólogo"; "Conferido no edital" fica em cor neutra. Testes em `test/pagina.test.mjs` e `visual/visual.mjs`.
 - O site esconde o link do edital: não contornar; a página aponta para a notícia.
 - `config/editais.json` = dados do cargo lidos no edital oficial (trechos em `docs/conferencia-editais.md`). Concurso novo: achar o edital no site da banca/órgão e conferir antes de gravar.
   Data que vem de TABELA de PDF: conferir na imagem da página (o texto extraído desalinha; já errou duas).
