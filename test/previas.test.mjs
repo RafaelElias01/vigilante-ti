@@ -16,12 +16,12 @@ for (const pasta of readdirSync(PASTA_APOSTILAS, { withFileTypes: true })) {
   if (pasta.isDirectory() && Number(pasta.name.slice(0, 2)) >= 14 && existsSync(arquivo)) bancos.push({ nome: pasta.name, arquivo });
 }
 
-test('há prévias para conferir', () => {
-  assert.ok(bancos.length >= 4, `só achei ${bancos.length} prévias`);
+test('há apostilas do bloco da Câmara (14 em diante) para conferir', () => {
+  assert.ok(bancos.length >= 4, `só achei ${bancos.length} apostilas`);
 });
 
 for (const { nome, arquivo } of bancos) {
-  test(`prévia ${nome}: gabarito sem padrão, certa não é a mais longa e formato válido`, () => {
+  test(`apostila ${nome}: gabarito sem padrão, certa não é a mais longa e formato válido`, () => {
     const q = JSON.parse(readFileSync(arquivo, 'utf8'));
     assert.ok(q.length >= 20, 'poucas questões');
     const ids = new Set(q.map((x) => x.id));
