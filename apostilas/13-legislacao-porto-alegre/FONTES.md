@@ -8,7 +8,7 @@ Revisão de 22/12/2026 (passo 2): o texto da LOM foi baixado de novo do portal o
 | Norma | Fonte usada | Estado |
 |---|---|---|
 | LOM (Lei Orgânica, 3/4/1990) | PDF oficial "atualizada até Emenda nº 48, de 05.05.2022": http://legislacao.portoalegre.rs.gov.br/media/sapl/public/normajuridica/1990/25277/lei_organica_atualizada_ate_emenda_no_48_2022.pdf (texto extraído com pdftotext). A data 03/04/1990 vem da página da norma, https://legislacao.portoalegre.rs.gov.br/norma/25277 | Conferido |
-| Emendas à LOM posteriores à nº 48 | Portal oficial, busca por tipo "Emenda à Lei Orgânica": nº 49 (12/12/2022, art. 183 § 2º, escolas), nº 50 e nº 51 (28/08/2024). Textos das nº 50 e 51 baixados do site da Câmara (camarapoa.rs.gov.br/draco/processos/139596 e /140314). Busca de 2023, 2025 e 2026 no portal: nenhuma emenda | Conferido; as emendas 49, 50 e 51 não alteram nada além do que o capítulo cita (a 49 só mexe no art. 183, fora dos capítulos) |
+| Emendas à LOM posteriores à nº 48 | Portal oficial, busca por tipo "Emenda à Lei Orgânica": nº 49 (12/12/2022, art. 183 § 2º, escolas), nº 50 e nº 51 (28/08/2024). Textos das nº 50 e 51 baixados do site da Câmara (camarapoa.rs.gov.br/draco/processos/139596 e /140314). Busca de 2023, 2025 e 2026 no portal: nenhuma emenda | Conferido; as emendas 49, 50 e 51 não alteram nada além do que o capítulo cita (a 49 mexe no § 2º do art. 183, citado no capítulo 11) |
 | LC 611/2009 | Texto em `concursos/camara-porto-alegre-2026/fontes/LC-611.txt` (do .docx oficial, https://legislacao.portoalegre.rs.gov.br/norma/35980). A página da norma no portal lista só "Revoga a LC 452/2000": nenhuma lei alteradora registrada | Conferido |
 | LC 133/1985 | Página SIREL do portal oficial (alterações inseridas até a LC 677/2011) e textos das leis complementares posteriores; ver a seção "Caps. 15 a 19" | Conferido até a LC 1.071/2026 pelas leis listadas na página da norma (23346) |
 | Lei 8.429/1992 (redação da Lei 14.230/2021), Lei 9.784/1999, CF art. 37, Código Penal | Planalto. O curl ao Planalto expirou (timeout) em 22/12/2026; a leitura foi feita pela ferramenta de leitura de páginas (WebFetch), que devolve resumo e trechos curtos exatos | Trechos curtos entre aspas conferidos; o restante é resumo (marcado) |
@@ -227,7 +227,7 @@ Fonte: LOM, PDF oficial (ver quadro no topo). Trechos literais:
 - LOM, art. 108, I a IV: "propriedade predial e territorial urbana;" / "transmissão "inter-vivos", a qualquer título, por ato oneroso, de bens imóveis" / "vendas a varejo de combustíveis líquidos e gasosos, exceto óleo diesel;" / "serviços de qualquer natureza não compreendidos na competência do Estado"
 - LOM, art. 116, § 4º: "sendo vedada sua suplementação nos últimos cento e oitenta dias de cada legislatura, salvo se o conteúdo da divulgação for previamente autorizado pelo Poder Legislativo."
 - LOM, art. 119, caput e §§ 3º e 5º: "O Poder Executivo publicará, até vinte e oito dias após o encerramento de cada mês, relatório de execução orçamentária" / "até sessenta dias após o início da sessão legislativa do exercício subsequente." / "As contas do Município ficarão, durante 30 (trinta) dias, anualmente, à disposição de qualquer contribuinte"
-- Emenda à LOM nº 49/2022 (12/12/2022), art. 183, § 2º (escolas públicas: transferência mínima trimestral): fora do conteúdo dos capítulos.
+- Emenda à LOM nº 49/2022 (12/12/2022), art. 183, § 2º, no capítulo 11. Texto integral: https://dopaonlineupload.procempa.com.br/dopaonlineupload/4610_cl_388748_1.pdf (publicada no Diário Oficial de 15/12/2022). Trecho literal: "§ 2º O Município promoverá, no mínimo trimestralmente, transferência de verbas às escolas públicas municipais, garantindo-lhes autonomia de gestão financeira, por meio de sua competência para o ordenamento e a execução de gastos rotineiros de manutenção, custeio e com pequenos investimentos."
 - Emenda nº 50, art. 1º e 3º (texto da Câmara, 22/12/2026): "§ 1º É fixado em 35 (trinta e cinco) o número de vereadores da Câmara Municipal." / "Art. 3º Ficam revogados os incs. I e II do § 1º do art. 50". Emenda nº 51, art. 1º: "III – nos casos de calamidade pública decretada pelo Poder Público, de acordo com a lei concessiva do benefício ou incentivo."
 
 ## Como foi conferido (22/12/2026)
@@ -239,7 +239,7 @@ Fonte: LOM, PDF oficial (ver quadro no topo). Trechos literais:
 
 ## Caps. 08 a 14: Lei Orgânica (acréscimo de 22/12/2026)
 
-Fonte: o mesmo PDF oficial da LOM (até a Emenda nº 48), http://legislacao.portoalegre.rs.gov.br/media/sapl/public/normajuridica/1990/25277/lei_organica_atualizada_ate_emenda_no_48_2022.pdf, baixado em 22/12/2026 e extraído com `pdftotext -layout`. Abaixo, o texto literal de cada artigo usado (com as notas do próprio PDF). O art. 183, § 2º, foi alterado pela Emenda nº 49/2022 e não é afirmado nos capítulos.
+Fonte: o mesmo PDF oficial da LOM (até a Emenda nº 48), http://legislacao.portoalegre.rs.gov.br/media/sapl/public/normajuridica/1990/25277/lei_organica_atualizada_ate_emenda_no_48_2022.pdf, baixado em 22/12/2026 e extraído com `pdftotext -layout`. Abaixo, o texto literal de cada artigo usado (com as notas do próprio PDF). O art. 183, § 2º, foi alterado pela Emenda nº 49/2022; o capítulo 11 usa a redação nova (texto na seção de emendas acima).
 
 ### Cap. 08
 
