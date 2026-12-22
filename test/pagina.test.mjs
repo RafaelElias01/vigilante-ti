@@ -39,6 +39,13 @@ test('painel: sem edital conferido mostra o título da notícia (avisa de suspen
   assert.match(html, /Conferir diploma no edital/);
 });
 
+test('painel: com edital conferido, o título só aparece se avisar de mudança', () => {
+  const edital = { conferidoEm: '2026-12-12', editalUrl: 'https://banca.exemplo.br/e.pdf' };
+  const com = (titulo) => painel(site([concurso('Alfa', '11/01/2027', { titulo, edital, vagas: [{ ...vaga('conferir'), dados: {} }] })])['index.html']);
+  assert.match(com('Alfa suspende inscrições'), /Alfa suspende inscrições/);
+  assert.doesNotMatch(com('Alfa abre concurso'), /Alfa abre concurso/);
+});
+
 test('painel: com cargos em situações diferentes, o selo diz de qual cargo é', () => {
   const misto = concurso('Alfa', '11/01/2027', { vagas: [vaga('conferir', 'Analista'), vaga('tecnologo', 'Tecnólogo em Redes')] });
   assert.match(painel(site([misto])['index.html']), /Tecnólogo em Redes<\/span>\s*<span class="selo ok">Cita tecnólogo/);
@@ -65,5 +72,8 @@ test('cada página tem um só h1, e nas internas ele é o assunto da página', (
   const todas = site([concurso('Alfa', '11/01/2027')], apostilas, [{ id: 'x', nome: 'Concurso X', nota: 'n', apostilas: [1, 2] }]);
   const titulos = Object.fromEntries(Object.entries(todas).map(([nome, html]) => [nome, [...html.matchAll(/<h1[^>]*>([^<]+)/g)].map((m) => m[1].trim())]));
   assert.deepEqual(titulos, { 'index.html': ['Vigilante TI'], 'concurso-alfa.html': ['Alfa'], 'preparo-x.html': ['Concurso X'] });
-  assert.equal(todas['preparo-x.html'].split('pedem a senha').length - 1, 1, 'aviso da senha uma vez só');
+  assert.equal(todas['preparo-x.html'].split('a senha das').length - 1, 1, 'aviso da senha uma vez só');
+  const banco = [{ id: 'x', arquivo: 'B.html', questoes: 1, novas: 0, jaCaiu: 0 }];
+  const comBanco = site([], apostilas, [{ id: 'x', nome: 'Concurso X', nota: 'n', apostilas: [1, 2] }], banco)['preparo-x.html'];
+  assert.equal(comBanco.split('a senha das').length - 1, 1, 'com banco, também uma vez só');
 });

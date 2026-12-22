@@ -99,7 +99,8 @@ function cartaoApostila(a, nivel) {
 </article>`;
 }
 
-const lista = (apostilas, nivel) => `<p class="nota senha">Os PDFs e os simulados pedem a senha das apostilas.</p><div class="lista">${apostilas.map((a) => cartaoApostila(a, nivel)).join('\n')}</div>`;
+const AVISO_SENHA = '<p class="nota senha">Os PDFs e os simulados pedem a senha das apostilas.</p>';
+const lista = (apostilas, nivel, avisar = true) => `${avisar ? AVISO_SENHA : ''}<div class="lista">${apostilas.map((a) => cartaoApostila(a, nivel)).join('\n')}</div>`;
 
 // Nome do arquivo da página de cada vaga: o fim do endereço da notícia.
 export function paginasDosConcursos(lista) {
@@ -132,6 +133,9 @@ ${c.edital ? `<p class="conferido">Conferido no edital em ${dataBr(c.edital.conf
 </article>`;
 }
 
+// Título de notícia que muda o prazo: aparece no painel mesmo com edital conferido.
+const ALERTA = /suspen|cancel|reabert|reabr|prorrog|retific|adia|anul/i;
+
 // Painel do alto da página inicial: todas as inscrições abertas, da que encerra antes para a última.
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 function linhaPrazo(c, hoje, pagina) {
@@ -143,11 +147,11 @@ function linhaPrazo(c, hoje, pagina) {
   const [classe, noEdital, naNoticia] = vaga ? SELOS[vaga.situacao] : [];
   // Cargos com situações diferentes: diz de qual cargo é o selo, para não valer pelo concurso todo.
   const qual = servem.some((v) => v.situacao !== vaga.situacao) ? `<span class="linha-cargo">${escapar(vaga.nome)}</span>\n` : '';
-  // Sem edital conferido, o título da notícia fica à vista: ele avisa de suspensão ou reabertura.
+  // Sem edital conferido, ou com aviso no título, a notícia fica à vista: ele avisa de suspensão ou reabertura.
   return `<li><a href="${pagina}"><span class="folha${dias !== null && dias <= URGENTE ? ' urgente' : ''}" aria-hidden="true">${folha}</span>
 <span class="linha"><span class="linha-orgao">${escapar(c.orgao)}</span>
 <span class="linha-prazo">${escapar(c.uf)} · até ${escapar(c.inscricaoAte || 'ver edital')}${contagem(c, hoje)}</span>
-${c.edital ? '' : `<span class="nota">${escapar(c.titulo)}</span>
+${c.edital && !ALERTA.test(c.titulo) ? '' : `<span class="nota">${escapar(c.titulo)}</span>
 `}${qual}${vaga ? `<span class="selo ${classe}">${c.edital ? noEdital : naNoticia}</span>` : ''}</span></a></li>`;
 }
 
@@ -181,7 +185,7 @@ function cartaoBanco(b, nome, nivel) {
 <p class="topo"><span class="uf">Banco de questões</span></p>
 <${nivel}>Todas as questões, por item do edital</${nivel}>
 <ul class="fatos"><li>${milhar(b.questoes)} questões comentadas (${milhar(b.novas)} novas com esquema)</li><li>Filtros por matéria, item do edital, dificuldade e já caiu ou inédita (${caiu})</li></ul>
-<p class="nota">Pede a senha das apostilas.</p>
+<p class="nota">O banco, os PDFs e os simulados pedem a senha das apostilas.</p>
 <div class="acoes"><a class="botao" href="apostilas/${escapar(b.arquivo)}">Abrir o banco de questões${de}</a></div>
 </article>`;
 }
@@ -335,7 +339,7 @@ export function gerarSite(resultado, hoje, apostilas = [], concursos = [], banco
         interna: true,
         atalhos: voltar('apostilas', 'Voltar às apostilas'),
         miolo: `<section class="bloco preparo" aria-labelledby="t-preparo"><h1 id="t-preparo">${escapar(c.nome)} ${conta(doEdital.length, 'apostilas')}</h1>
-<p class="nota">${escapar(c.nota)}</p>${banco ? `${cartaoBanco(banco, c.nome, 'h2')}` : ''}${lista(doEdital, 'h2')}</section>`,
+<p class="nota">${escapar(c.nota)}</p>${banco ? `${cartaoBanco(banco, c.nome, 'h2')}` : ''}${lista(doEdital, 'h2', !banco)}</section>`,
       });
     }
   }
