@@ -1,6 +1,6 @@
 <h2>LDAP: o serviço de diretório</h2>
 
-<p>Uma empresa precisa guardar, em um só lugar, quem são as pessoas, a que grupos pertencem e quais equipamentos existem, para que vários sistemas consultem a mesma informação. Esse lugar é um <strong>diretório</strong>: uma base organizada em <strong>árvore</strong> e otimizada para <strong>muita leitura e pouca escrita</strong>. O <strong>LDAP</strong> (Lightweight Directory Access Protocol) é o <strong>protocolo</strong> para consultar e alterar esse diretório. Active Directory e OpenLDAP são servidores que falam LDAP.</p>
+<p>Uma empresa precisa guardar, em um só lugar, quem são as pessoas, a que grupos pertencem e quais equipamentos existem, para que vários sistemas consultem a mesma informação. Esse lugar é um <strong>diretório</strong>: uma base organizada em <strong>árvore</strong> e otimizada para <strong>muita leitura e pouca escrita</strong> (característica apontada pela doutrina, muito cobrada em prova; não está nas RFC 4510 a 4515). O <strong>LDAP</strong> (Lightweight Directory Access Protocol) é o <strong>protocolo</strong> para consultar e alterar esse diretório. Active Directory e OpenLDAP são servidores que falam LDAP.</p>
 <p>O LDAP nasceu como forma mais leve de acessar diretórios no modelo <strong>X.500</strong>: roda direto sobre <strong>TCP/IP</strong>. A versão atual é a <strong>3</strong>, descrita na série da <strong>RFC 4510</strong>.</p>
 <p>Erro comum: dizer que LDAP é um banco de dados ou um produto da Microsoft. LDAP é um <strong>protocolo aberto</strong>; quem armazena é o servidor de diretório.</p>
 
@@ -44,7 +44,7 @@
 <tr><td>Bind</td><td>autentica a sessão</td><td>define quem é o cliente</td></tr>
 <tr><td>Unbind</td><td>encerra a sessão</td><td>não "desfaz" nada</td></tr>
 <tr><td>Search</td><td>consulta entradas</td><td>base, escopo e filtro</td></tr>
-<tr><td>Compare</td><td>testa um valor</td><td>responde verdadeiro ou falso</td></tr>
+<tr><td>Compare</td><td>testa um valor</td><td>responde compareTrue, compareFalse ou um erro</td></tr>
 <tr><td>Add, Delete</td><td>cria e apaga</td><td>Delete apaga entrada sem filhos</td></tr>
 <tr><td>Modify</td><td>altera atributos</td><td>adicionar, apagar, substituir</td></tr>
 <tr><td>Modify DN</td><td>renomeia ou move</td><td>muda RDN ou pai</td></tr>
@@ -95,7 +95,7 @@
 (!(ou=ti))                         NÃO
 (uidNumber&gt;=1000)                  maior ou igual</code></pre>
 <p>Só existem <code>&gt;=</code> e <code>&lt;=</code>: não há operador "maior que" estrito. Para isso, combina-se com a negação.</p>
-<p>Texto digitado pelo usuário e colado no filtro permite <strong>injeção LDAP</strong>; os caracteres <code>* ( ) \</code> devem ser escapados.</p>
+<p>Texto digitado pelo usuário e colado no filtro permite <strong>injeção LDAP</strong>. Por isso, no <strong>filtro</strong>, os caracteres <code>*</code>, <code>(</code>, <code>)</code>, <code>\</code> e o caractere <strong>NUL</strong> devem ser escapados como <strong>barra invertida + dois dígitos hexadecimais</strong> (RFC 4515): o <code>*</code> vira <code>\2a</code>, como em <code>(cn=*\2a*)</code>. Não confunda com o escape do <strong>DN</strong> visto acima (<code>cn=Silva\, Ana</code>: barra antes do próprio caractere, RFC 4514).</p>
 
 <h3>LDIF: o diretório em texto</h3>
 <p>O <strong>LDIF</strong> (RFC 2849) representa entradas e alterações em texto, para importar e exportar.</p>
@@ -104,7 +104,7 @@ objectClass: inetOrgPerson
 cn: Ana Silva
 sn: Silva
 uid: ana</code></pre>
-<p>Uma entrada vem separada da seguinte por linha em branco. Para alterar, usa-se <code>changetype</code> (add, delete, modify, modrdn). Dois pontos duplos (<code>::</code>) indicam valor em <strong>base64</strong>, que é codificação e <strong>não</strong> cifra.</p>
+<p>Uma entrada vem separada da seguinte por linha em branco. Para alterar, usa-se <code>changetype</code> (add, delete, modify, modrdn; <code>moddn</code> é sinônimo de modrdn). Dois pontos duplos (<code>::</code>) indicam valor em <strong>base64</strong>, que é codificação e <strong>não</strong> cifra.</p>
 
 <div class="atencao">
 <ul>

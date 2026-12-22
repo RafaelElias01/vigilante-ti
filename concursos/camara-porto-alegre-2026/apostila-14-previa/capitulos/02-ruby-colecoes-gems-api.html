@@ -149,13 +149,14 @@ gem "pg", "~&gt; 1.5"    # 1.5 ou maior, mas menor que 2.0</code></pre>
 <h3>Aprofundamento: agrupar, ordenar e encadear</h3>
 <p>Os métodos do módulo <strong>Enumerable</strong> valem para Array, Hash e Range. Uma classe ganha todos eles ao incluir o módulo e definir <code>each</code>.</p>
 <pre><code>nomes = ["Ana", "Bia", "Carlos"]
-nomes.group_by(&amp;:length)     # {3=&gt;["Ana", "Bia"], 6=&gt;["Carlos"]}
+nomes.group_by(&amp;:length)     # {3 =&gt; ["Ana", "Bia"], 6 =&gt; ["Carlos"]}
 nomes.partition { |n| n.start_with?("A") }  # [["Ana"], ["Bia", "Carlos"]]
 nomes.each_with_index.map { |n, i| "#{i}:#{n}" }
 nomes.sort_by { |n| -n.length }
 [1, [2, [3]]].flatten        # [1, 2, 3]
 [1, nil, 2, nil].compact     # [1, 2]
 [1, 2, 2, 3].uniq            # [1, 2, 3]</code></pre>
+<p>Desde o Ruby 3.4 o <code>p</code>/<code>inspect</code> de um Hash põe espaço em volta de <code>=&gt;</code> (<code>{3 =&gt; [...]}</code>); antes saía <code>{3=&gt;[...]}</code>. O valor é o mesmo, só muda a escrita na tela.</p>
 <p>A forma <code>&amp;:length</code> é um atalho para <code>{ |n| n.length }</code>.</p>
 <div class="exemplo">
 <p>Quanto vale <code>total</code>?</p>

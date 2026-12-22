@@ -118,3 +118,58 @@ RFC 2849: `change-moddn = ("modrdn" / "moddn")`. Acrescentar "moddn" como sinôn
 - Itens com problema: 14 (0 crítico, 0 alto, 2 médios, 12 baixos). Nenhum muda gabarito.
 - PENDENTES: 6.
 - Contagens: certa estritamente mais longa em 10/36 (+1 empate); letras A 8, B 7, C 7, D 7, E 7; um trio repetido (BBB, D001–D003).
+
+## Correções aplicadas em 22/12/2026
+
+Feitas por Claude Opus. Antes de cada mudança, baixei de novo a fonte nesta data (com `curl`, texto bruto, em vez de WebFetch, para ler a frase exata) e achei o trecho citado pelo revisor. Trechos e URLs também estão em `FONTES.md`, seção "Reconferido em 22/12/2026".
+
+| # | Item | Situação | Fonte reconferida |
+|---|------|----------|-------------------|
+| 1 | Esquema "Negociando uma opção" (`03-telnet-cvs.html`) | **Aplicado.** Desenho refeito: WILL X à esquerda, duas setas com "ou" para DO X (aceito) e DONT X (recuso). Texto abaixo ensina o espelho DO X → WILL/WONT. Esquema renderizado em PNG e conferido a olho. | RFC 854: "WILL XXX is sent [...] DO XXX and DON'T XXX being its positive and negative acknowledgments; similarly, DO XXX [...] WILL XXX and WON'T XXX being the positive and negative acknowledgments" |
+| 2 | "os dois lados podem propor e recusar" | **Aplicado.** Linha "Simetria" reescrita ("qualquer um dos lados, ou os dois, pode pedir uma opção"; serve a usuário-usuário e servidor-servidor); parágrafo novo "Quem pode recusar o quê" e linha na caixa "atenção": recusa-se sempre pedido para ligar, nunca para desligar. | RFC 854: "a party may always refuse a request to enable, and must never refuse a request to disable some option"; "either party (or both) initiate a request"; "covers the user-user [...] and server-server [...] cases" |
+| 3 | "TELNET não cifra nada" | **Aplicado** no 1º parágrafo e na caixa "atenção": "TELNET básico não cifra nada; existe opção de cifra (RFC 2946), quase nunca usada". D027 não muda. | RFC 2946: "Telnet Data Encryption Option", "Category: Standards Track", "September 2000" |
+| 4 | Escape do filtro LDAP | **Aplicado.** Agora: `*`, `(`, `)`, `\` e NUL viram barra + dois dígitos hexadecimais; `*` vira `\2a`, exemplo `(cn=*\2a*)`; aviso para não confundir com o escape do DN (`cn=Silva\, Ana`). | RFC 4515, seção 3 (trecho e exemplo "(cn=*\2a*)"); RFC 4514, 2.4: "can be prefixed by a backslash" |
+| 5 | Compare | **Aplicado:** "responde compareTrue, compareFalse ou um erro". | RFC 4511, 4.10: "The resultCode is set to compareTrue, compareFalse, or an appropriate error." |
+| 6 | "otimizado para leitura" | **Aplicado como marcação** (não afirma nada novo): no capítulo, "(característica apontada pela doutrina [...]; não está nas RFC 4510 a 4515)"; no comentário da D001, "segundo a doutrina". A fonte oficial continua **PENDENTE**. | Não há fonte oficial; registrado em FONTES.md, seção "Doutrina" |
+| 7 | Comentário da D007 sobre top | **Aplicado:** "top é abstrata; toda classe estrutural deriva dela (RFC 4512, 2.4.1)." Gabarito não muda. | RFC 4512, 2.4.1: "All structural object classes derive (directly or indirectly) from the 'top' abstract object class." |
+| 8 | Predicate locations do Nginx | **Aplicado** como nota logo abaixo do esquema "A ordem de decisão" (desde a 1.31.5; testado depois das regex e antes do prefixo guardado; `^~` também dispensa). O esquema de 4 passos não mudou. | ngx_http_core_module, location: "a predicate (1.31.5)"; "If no match with a regular expression is found, predicate locations are checked"; "regular expressions and predicate locations are not checked" |
+| 9 | Certa mais longa | **Aplicado.** Encurtei a certa e/ou alonguei um distrator sem mudar o sentido: D010, D033, D018, D030 (os comentários citam o texto novo). De 10/36 para 6/36. | Conta abaixo |
+| 10 | Trio BBB | **Aplicado.** D002: certa trocada de lugar com a alternativa D (B→D). Para manter a distribuição, D035: certa trocada com a alternativa B (D→B). | Conta abaixo |
+| 11 | D014, distratores "ssl." e "proxy." | **Não aplicado:** o revisor não citou trecho da fonte (só "mpm.html"); trocar por "mpm_winnt" sem reler seria afirmar fato não conferido. Fica como sugestão. | — |
+| 12 | IANA para portas 23, 389, 636 | **Aplicado** em FONTES.md (seção "Portas"); 636 saiu da lista "sem releitura". No capítulo 03: "a porta vem do registro da IANA, não da RFC 854". Achado novo ao reler: a IANA registra telnet também em 23/udp; a RFC 854 define o TELNET sobre TCP, então D027 (UDP como errado) segue certa. | IANA CSV: "telnet,23,tcp,Telnet,...,[RFC 854]", "ldap,389,tcp,Lightweight Directory Access Protocol", "ldaps,636,tcp,ldap protocol over TLS/SSL (was sldap)" |
+| 13 | apache2.conf no Debian | **PENDENTE** (o revisor não conferiu a documentação do Debian; eu também não). Texto não mudou. | — |
+| 14 | `moddn` no LDIF | **Aplicado:** "(add, delete, modify, modrdn; moddn é sinônimo de modrdn)". | RFC 2849: `change-moddn = ("modrdn" / "moddn") SEP` |
+
+Nenhum gabarito mudou de conteúdo: só D002 e D035 mudaram de letra (troca de posição).
+
+### Conta do gabarito (mesma conta de `apostilas/test/apostila.test.mjs`, bloco "o banco real não entrega a resposta")
+Script em node rodado sobre `questoes.json` em 22/12/2026. Antes: sequência `BBBCBAEACEADDADCCAEBDCEAABEADDBCCEDE`, certa estritamente mais longa 10/36 (0,278), trio BBB em D001.
+
+Depois:
+```
+Sequência: BDBCBAEACEADDADCCAEBDCEAABEADDBCCEBE
+Letras: A 8, B 7, C 7, D 7, E 7
+repetição a cada 1: 5/35 = 0.143
+repetição a cada 2: 5/34 = 0.147
+repetição a cada 3: 5/33 = 0.152
+repetição a cada 4: 6/32 = 0.188
+repetição a cada 5: 4/31 = 0.129
+repetição a cada 6: 5/30 = 0.167
+repetição a cada 7: 4/29 = 0.138
+repetição a cada 8: 5/28 = 0.179
+repetição a cada 9: 5/27 = 0.185
+repetição a cada 10: 5/26 = 0.192
+giro máximo: 9/35 = 0.257
+certa estritamente mais longa: 6/36 = 0.167 (D001, D007, D014, D027, D029, D034)
+certa empatada como mais longa: D013
+trios seguidos iguais: nenhum
+citação de letra/"anteriores": nenhuma
+comentário que não cita a certa primeiro ou omite alternativa: nenhum
+RESULTADO: passa nos três critérios do teste
+```
+Critérios do teste: repetição a cada N < 0,5 (máximo 0,192); giro < 0,4 (0,257); certa mais longa < 0,45 (0,167, abaixo da meta de 25%); letras de 6 a 8 cada; nenhum trio. Sobraram 6 como mais longas (D001, D007, D014, D027, D029, D034); D013 empata.
+
+### Ainda PENDENTE
+- Itens 6 (fonte oficial para "otimizado para leitura"), 11 (D014) e 13 (Debian).
+- Os PENDENTES da revisão de 22/12 (Subversion, ".htaccess não existe no Nginx", Apache em Windows, AD/OpenLDAP) continuam como estavam.
+- Capítulos não vistos em PDF; só o esquema do TELNET foi renderizado (PNG, navegador headless).

@@ -74,6 +74,7 @@ server {
 <rect x="10" y="172" width="600" height="38" rx="8" fill="#8b3158"/>
 <text x="310" y="196" font-size="12.5" fill="#ffffff" text-anchor="middle">4. Nenhuma regex serviu: usa o maior prefixo</text>
 </svg>
+<p>Nota: versões recentes do Nginx (desde a 1.31.5) têm também o <em>location</em> por predicado (<code>location $variavel</code>), testado depois das regex e antes de voltar ao maior prefixo; o <code>^~</code> também dispensa esse teste. A ordem de 4 passos acima vale para configurações sem predicado.</p>
 <div class="exemplo">
 <p><strong>Há location /imagens/ e location ~* \.(png|jpg)$. Qual atende /imagens/foto.png?</strong></p>
 <p>A <strong>regex</strong>. O prefixo é apenas guardado; a regex que casa vence. Se o prefixo fosse <code>^~ /imagens/</code>, ele atenderia sem testar as regex.</p>

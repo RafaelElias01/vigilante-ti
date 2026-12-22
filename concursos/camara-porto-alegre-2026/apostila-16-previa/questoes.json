@@ -12,7 +12,7 @@
       "um serviço que distribui endereços IP e parâmetros de rede às estações."
     ],
     "correta": 1,
-    "comentario": "Certa: \"um protocolo para consultar e modificar serviços de diretório organizados em árvore.\" É o protocolo; o armazenamento é do servidor de diretório. Sobre as demais: \"um banco de dados relacional otimizado para grande volume de transações de escrita.\": Diretório é hierárquico e voltado a leitura; LDAP é protocolo. \"um produto proprietário que só funciona em domínios do Active Directory.\": É padrão aberto; OpenLDAP também o implementa. \"um protocolo de envio de mensagens entre servidores de correio eletrônico.\": Esse é o papel do SMTP. \"um serviço que distribui endereços IP e parâmetros de rede às estações.\": Esse é o DHCP."
+    "comentario": "Certa: \"um protocolo para consultar e modificar serviços de diretório organizados em árvore.\" É o protocolo; o armazenamento é do servidor de diretório. Sobre as demais: \"um banco de dados relacional otimizado para grande volume de transações de escrita.\": Diretório é hierárquico e, segundo a doutrina, voltado a leitura; LDAP é protocolo. \"um produto proprietário que só funciona em domínios do Active Directory.\": É padrão aberto; OpenLDAP também o implementa. \"um protocolo de envio de mensagens entre servidores de correio eletrônico.\": Esse é o papel do SMTP. \"um serviço que distribui endereços IP e parâmetros de rede às estações.\": Esse é o DHCP."
   },
   {
     "id": "D002",
@@ -21,12 +21,12 @@
     "enunciado": "Na entrada de DN uid=joao,ou=ti,dc=orgao,dc=br, o RDN é",
     "alternativas": [
       "ou=ti,dc=orgao,dc=br",
-      "uid=joao",
-      "dc=br",
       "dc=orgao,dc=br",
+      "dc=br",
+      "uid=joao",
       "ou=ti"
     ],
-    "correta": 1,
+    "correta": 3,
     "comentario": "Certa: \"uid=joao\" O RDN é o primeiro componente, o mais à esquerda. Sobre as demais: \"ou=ti,dc=orgao,dc=br\": Esse é o DN do pai da entrada. \"dc=br\": É o componente do topo da árvore. \"dc=orgao,dc=br\": É a base que representa o domínio. \"ou=ti\": É o RDN da unidade, não o da entrada."
   },
   {
@@ -102,7 +102,7 @@
       "Uma classe auxiliar acrescenta atributos a uma entrada que já tem classe estrutural."
     ],
     "correta": 4,
-    "comentario": "Certa: \"Uma classe auxiliar acrescenta atributos a uma entrada que já tem classe estrutural.\" Auxiliar complementa; estrutural define o que a entrada é. Sobre as demais: \"Uma entrada pode ser formada apenas por classes abstratas, sem nenhuma estrutural.\": Toda entrada precisa de classe estrutural. \"Os atributos listados em MAY são obrigatórios em toda entrada da classe.\": Obrigatórios são os de MUST. \"A classe top é auxiliar e só aparece em entradas de usuário.\": top é abstrata e base das demais. \"O atributo objectClass é opcional quando o DN já indica o tipo.\": Toda entrada tem objectClass."
+    "comentario": "Certa: \"Uma classe auxiliar acrescenta atributos a uma entrada que já tem classe estrutural.\" Auxiliar complementa; estrutural define o que a entrada é. Sobre as demais: \"Uma entrada pode ser formada apenas por classes abstratas, sem nenhuma estrutural.\": Toda entrada precisa de classe estrutural. \"Os atributos listados em MAY são obrigatórios em toda entrada da classe.\": Obrigatórios são os de MUST. \"A classe top é auxiliar e só aparece em entradas de usuário.\": top é abstrata; toda classe estrutural deriva dela (RFC 4512, 2.4.1). \"O atributo objectClass é opcional quando o DN já indica o tipo.\": Toda entrada tem objectClass."
   },
   {
     "id": "D008",
@@ -140,14 +140,14 @@
     "dificuldade": "dificil",
     "enunciado": "Um formulário monta o filtro (uid=VALOR) com o texto digitado. Um atacante informa apenas um asterisco. O risco e a correção são:",
     "alternativas": [
-      "o diretório é apagado; basta trocar a operação Search por Compare.",
+      "o diretório inteiro é apagado; basta trocar a operação Search pela operação Compare.",
       "a senha é exposta no DN; basta aumentar o tamanho do campo.",
       "nada ocorre, porque o asterisco é sempre lido como texto comum.",
       "a conexão deixa de usar TLS; basta usar a porta 389.",
-      "a pesquisa passa a casar qualquer uid; os caracteres especiais do filtro devem ser escapados."
+      "o filtro passa a casar qualquer uid; é preciso escapar os caracteres especiais."
     ],
     "correta": 4,
-    "comentario": "Certa: \"a pesquisa passa a casar qualquer uid; os caracteres especiais do filtro devem ser escapados.\" É a injeção LDAP. Sobre as demais: \"o diretório é apagado; basta trocar a operação Search por Compare.\": Search não apaga nada. \"a senha é exposta no DN; basta aumentar o tamanho do campo.\": O asterisco atua no filtro, e tamanho não resolve. \"nada ocorre, porque o asterisco é sempre lido como texto comum.\": No filtro, o asterisco é curinga. \"a conexão deixa de usar TLS; basta usar a porta 389.\": O filtro não altera o canal."
+    "comentario": "Certa: \"o filtro passa a casar qualquer uid; é preciso escapar os caracteres especiais.\" É a injeção LDAP. Sobre as demais: \"o diretório inteiro é apagado; basta trocar a operação Search pela operação Compare.\": Search não apaga nada. \"a senha é exposta no DN; basta aumentar o tamanho do campo.\": O asterisco atua no filtro, e tamanho não resolve. \"nada ocorre, porque o asterisco é sempre lido como texto comum.\": No filtro, o asterisco é curinga. \"a conexão deixa de usar TLS; basta usar a porta 389.\": O filtro não altera o canal."
   },
   {
     "id": "D011",
@@ -260,14 +260,14 @@
     "dificuldade": "media",
     "enunciado": "Sobre o arquivo .htaccess, é correto afirmar que",
     "alternativas": [
-      "permite ajustar a configuração do Apache por diretório, dentro do que AllowOverride autorizar.",
-      "é lido apenas na inicialização do Apache e exige reinício a cada alteração.",
+      "ajusta a configuração do Apache por diretório, dentro do que AllowOverride permitir.",
+      "é lido apenas na inicialização do Apache e, por isso, exige reinício a cada alteração feita.",
       "é o arquivo principal de configuração do Nginx para cada bloco server.",
       "melhora o desempenho, pois evita que o servidor consulte o sistema de arquivos.",
       "funciona sempre, mesmo quando AllowOverride está definido como None."
     ],
     "correta": 0,
-    "comentario": "Certa: \"permite ajustar a configuração do Apache por diretório, dentro do que AllowOverride autorizar.\" AllowOverride tem padrão None no Apache 2.4. Sobre as demais: \"é lido apenas na inicialização do Apache e exige reinício a cada alteração.\": É lido durante o atendimento; não exige reinício. \"é o arquivo principal de configuração do Nginx para cada bloco server.\": O Nginx não usa .htaccess. \"melhora o desempenho, pois evita que o servidor consulte o sistema de arquivos.\": Ao contrário: há custo de busca a cada pedido. \"funciona sempre, mesmo quando AllowOverride está definido como None.\": Com None ele é ignorado."
+    "comentario": "Certa: \"ajusta a configuração do Apache por diretório, dentro do que AllowOverride permitir.\" AllowOverride tem padrão None no Apache 2.4. Sobre as demais: \"é lido apenas na inicialização do Apache e, por isso, exige reinício a cada alteração feita.\": É lido durante o atendimento; não exige reinício. \"é o arquivo principal de configuração do Nginx para cada bloco server.\": O Nginx não usa .htaccess. \"melhora o desempenho, pois evita que o servidor consulte o sistema de arquivos.\": Ao contrário: há custo de busca a cada pedido. \"funciona sempre, mesmo quando AllowOverride está definido como None.\": Com None ele é ignorado."
   },
   {
     "id": "D019",
@@ -443,11 +443,11 @@
       "É um sistema distribuído: cada cópia de trabalho contém o histórico completo do projeto.",
       "Exige que o arquivo seja bloqueado antes de qualquer edição, sem exceção.",
       "Numera cada commit com um identificador único para todo o repositório.",
-      "É um sistema centralizado: o histórico fica no repositório e cada pessoa usa uma cópia de trabalho.",
+      "É centralizado: o histórico fica no repositório; cada pessoa tem uma cópia de trabalho.",
       "Não permite ramos, apenas uma linha de desenvolvimento."
     ],
     "correta": 3,
-    "comentario": "Certa: \"É um sistema centralizado: o histórico fica no repositório e cada pessoa usa uma cópia de trabalho.\" É o modelo cliente e servidor com repositório central. Sobre as demais: \"É um sistema distribuído: cada cópia de trabalho contém o histórico completo do projeto.\": Essa é a característica do Git. \"Exige que o arquivo seja bloqueado antes de qualquer edição, sem exceção.\": O padrão é o checkout não reservado. \"Numera cada commit com um identificador único para todo o repositório.\": A numeração é por arquivo. \"Não permite ramos, apenas uma linha de desenvolvimento.\": O CVS tem ramos."
+    "comentario": "Certa: \"É centralizado: o histórico fica no repositório; cada pessoa tem uma cópia de trabalho.\" É o modelo cliente e servidor com repositório central. Sobre as demais: \"É um sistema distribuído: cada cópia de trabalho contém o histórico completo do projeto.\": Essa é a característica do Git. \"Exige que o arquivo seja bloqueado antes de qualquer edição, sem exceção.\": O padrão é o checkout não reservado. \"Numera cada commit com um identificador único para todo o repositório.\": A numeração é por arquivo. \"Não permite ramos, apenas uma linha de desenvolvimento.\": O CVS tem ramos."
   },
   {
     "id": "D031",
@@ -485,14 +485,14 @@
     "dificuldade": "dificil",
     "enunciado": "Como se renomeia um arquivo controlado pelo CVS?",
     "alternativas": [
-      "Executando cvs rename com os dois nomes, o que preserva o histórico.",
+      "Executando cvs rename com o nome antigo e o novo, o que preserva o histórico do arquivo.",
       "Apenas renomeando o arquivo no sistema operacional; o CVS detecta sozinho.",
-      "Renomeando-o na cópia de trabalho, removendo o nome antigo, adicionando o novo e fazendo commit.",
+      "Movendo o arquivo, com cvs remove do nome antigo, cvs add do novo e commit.",
       "Criando uma tag com o nome novo para o arquivo.",
       "Executando cvs update -A depois de trocar o nome."
     ],
     "correta": 2,
-    "comentario": "Certa: \"Renomeando-o na cópia de trabalho, removendo o nome antigo, adicionando o novo e fazendo commit.\" São cvs remove e cvs add. Sobre as demais: \"Executando cvs rename com os dois nomes, o que preserva o histórico.\": O CVS não tem comando de renomear. \"Apenas renomeando o arquivo no sistema operacional; o CVS detecta sozinho.\": O CVS não detecta renomeação. \"Criando uma tag com o nome novo para o arquivo.\": Tag nomeia revisões. \"Executando cvs update -A depois de trocar o nome.\": -A remove marcas presas."
+    "comentario": "Certa: \"Movendo o arquivo, com cvs remove do nome antigo, cvs add do novo e commit.\" São cvs remove e cvs add. Sobre as demais: \"Executando cvs rename com o nome antigo e o novo, o que preserva o histórico do arquivo.\": O CVS não tem comando de renomear. \"Apenas renomeando o arquivo no sistema operacional; o CVS detecta sozinho.\": O CVS não detecta renomeação. \"Criando uma tag com o nome novo para o arquivo.\": Tag nomeia revisões. \"Executando cvs update -A depois de trocar o nome.\": -A remove marcas presas."
   },
   {
     "id": "D034",
@@ -516,12 +516,12 @@
     "enunciado": "Para marcar o conjunto de arquivos que compõe a versão 2.0 de um produto no CVS, usa-se",
     "alternativas": [
       "o mesmo número de revisão forçado em todos os arquivos pelo update.",
-      "um CVSROOT diferente para cada versão.",
-      "o comando cvs release, que publica a versão.",
       "uma tag (marca simbólica).",
+      "o comando cvs release, que publica a versão.",
+      "um CVSROOT diferente para cada versão.",
       "um arquivo .htaccess no repositório."
     ],
-    "correta": 3,
+    "correta": 1,
     "comentario": "Certa: \"uma tag (marca simbólica).\" A tag reúne as revisões daquele momento. Sobre as demais: \"o mesmo número de revisão forçado em todos os arquivos pelo update.\": Revisões são de cada arquivo. \"um CVSROOT diferente para cada versão.\": CVSROOT é o endereço do repositório. \"o comando cvs release, que publica a versão.\": release encerra o uso de uma cópia de trabalho. \"um arquivo .htaccess no repositório.\": É um recurso do Apache."
   },
   {

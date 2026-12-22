@@ -54,10 +54,10 @@
       "A senha é enviada em texto claro e o segredo compartilhado serve só para identificar o cliente.",
       "A proteção depende de o transporte ser TCP, que cifra os dados de cada pacote enviado.",
       "O segredo compartilhado é transmitido em cada Access-Request para o servidor conferir.",
-      "Apenas a senha do usuário é ocultada, com uso do segredo compartilhado; outros atributos seguem legíveis."
+      "Apenas a senha do usuário é ocultada, com uso do segredo compartilhado; o resto segue legível."
     ],
     "correta": 4,
-    "comentario": "Certa: \"Apenas a senha do usuário é ocultada, com uso do segredo compartilhado; outros atributos seguem legíveis.\" Só o atributo User-Password é ocultado. Sobre as demais: \"Toda a mensagem, inclusive o nome do usuário, é cifrada com a chave pública do servidor.\": O protocolo não usa chave pública nem cifra o pacote inteiro. \"A senha é enviada em texto claro e o segredo compartilhado serve só para identificar o cliente.\": A senha é ocultada por operação com MD5 e o segredo. \"A proteção depende de o transporte ser TCP, que cifra os dados de cada pacote enviado.\": TCP não cifra, e o RADIUS clássico usa UDP. \"O segredo compartilhado é transmitido em cada Access-Request para o servidor conferir.\": O segredo nunca trafega; ele é configurado nos dois lados."
+    "comentario": "Certa: \"Apenas a senha do usuário é ocultada, com uso do segredo compartilhado; o resto segue legível.\" Só o atributo User-Password é ocultado. Sobre as demais: \"Toda a mensagem, inclusive o nome do usuário, é cifrada com a chave pública do servidor.\": O protocolo não usa chave pública nem cifra o pacote inteiro. \"A senha é enviada em texto claro e o segredo compartilhado serve só para identificar o cliente.\": A senha é ocultada por operação com MD5 e o segredo. \"A proteção depende de o transporte ser TCP, que cifra os dados de cada pacote enviado.\": TCP não cifra, e o RADIUS clássico usa UDP. \"O segredo compartilhado é transmitido em cada Access-Request para o servidor conferir.\": O segredo nunca trafega; ele é configurado nos dois lados."
   },
   {
     "id": "N005",
@@ -102,7 +102,7 @@
       "somente a política padrão, ficando as demais como registro."
     ],
     "correta": 0,
-    "comentario": "Certa: \"em ordem, até que uma corresponda ao pedido de conexão.\" São uma lista ordenada de regras. Sobre as demais: \"todas ao mesmo tempo, somando as permissões encontradas.\": Elas não se acumulam. \"em ordem alfabética do nome, aplicando a última que corresponder.\": Vale a ordem definida na lista, e a primeira correspondência. \"da mais restritiva para a menos restritiva, automaticamente.\": O NPS não reordena políticas. \"somente a política padrão, ficando as demais como registro.\": Todas as políticas ativas podem ser avaliadas."
+    "comentario": "Certa: \"em ordem, até que uma corresponda ao pedido de conexão.\" São uma lista ordenada de regras. Sobre as demais: \"todas ao mesmo tempo, somando as permissões encontradas.\": Elas não se acumulam. \"em ordem alfabética do nome, aplicando a última que corresponder.\": Vale a ordem definida na lista, e a primeira correspondência. \"da mais restritiva para a menos restritiva, automaticamente.\": O NPS não reordena sozinho; colocar as mais restritivas primeiro é recomendação ao administrador. \"somente a política padrão, ficando as demais como registro.\": Todas as políticas ativas podem ser avaliadas."
   },
   {
     "id": "N008",
@@ -111,12 +111,12 @@
     "enunciado": "Para a rede sem fio, um órgão quer exigir certificado tanto do servidor quanto do usuário. O método de autenticação adequado é",
     "alternativas": [
       "PEAP-MS-CHAP v2.",
-      "PAP.",
+      "EAP-TLS.",
       "MS-CHAP v2 sem encapsulamento.",
       "acesso sem validação de credenciais.",
-      "EAP-TLS."
+      "PAP."
     ],
-    "correta": 4,
+    "correta": 1,
     "comentario": "Certa: \"EAP-TLS.\" EAP-TLS autentica os dois lados por certificado. Sobre as demais: \"PEAP-MS-CHAP v2.\": Nele o certificado é do servidor; o usuário usa senha. \"PAP.\": PAP envia a senha sem certificado e é o mais fraco. \"MS-CHAP v2 sem encapsulamento.\": Baseia-se em senha, sem certificado. \"acesso sem validação de credenciais.\": Essa opção libera sem autenticar."
   },
   {
@@ -187,11 +187,11 @@
     "alternativas": [
       "KVM, de tipo 2, instalado como aplicativo do Windows.",
       "Hyper-V, de tipo 1, licenciado pela Microsoft.",
-      "ESXi, de tipo 1, mantido como código aberto pela VMware.",
       "Xen, de tipo 1, que executa diretamente sobre o hardware.",
+      "ESXi, de tipo 1, mantido como código aberto pela VMware.",
       "VirtualBox, de tipo 2, executado sobre um Linux comum."
     ],
-    "correta": 3,
+    "correta": 2,
     "comentario": "Certa: \"Xen, de tipo 1, que executa diretamente sobre o hardware.\" O Xen arranca no hardware; acima dele rodam os domínios. Sobre as demais: \"KVM, de tipo 2, instalado como aplicativo do Windows.\": A base é o Xen, e não há Windows por baixo. \"Hyper-V, de tipo 1, licenciado pela Microsoft.\": Hyper-V é outra plataforma. \"ESXi, de tipo 1, mantido como código aberto pela VMware.\": ESXi é proprietário e não é a base do XCP-ng. \"VirtualBox, de tipo 2, executado sobre um Linux comum.\": VirtualBox é outro produto, de tipo 2."
   },
   {
@@ -260,13 +260,13 @@
     "dificuldade": "dificil",
     "enunciado": "Um pool é formado por hosts com processadores Intel e, mediante entrada forçada, um host AMD. Em consequência,",
     "alternativas": [
-      "não é possível a migração ao vivo entre o host AMD e os hosts Intel.",
+      "as VMs passam a ser executadas por emulação total de CPU.",
       "a migração ao vivo funciona normalmente, pois o XAPI iguala os fabricantes.",
       "o pool deixa de ter pool master.",
-      "as VMs passam a ser executadas por emulação total de CPU.",
+      "não é possível a migração ao vivo entre o host AMD e os hosts Intel.",
       "os discos virtuais precisam ser convertidos a cada reinício."
     ],
-    "correta": 0,
+    "correta": 3,
     "comentario": "Certa: \"não é possível a migração ao vivo entre o host AMD e os hosts Intel.\" Misturar fabricantes impede a migração ao vivo entre eles. Sobre as demais: \"a migração ao vivo funciona normalmente, pois o XAPI iguala os fabricantes.\": O nivelamento automático vale para CPUs do mesmo fabricante. \"o pool deixa de ter pool master.\": O master continua existindo. \"as VMs passam a ser executadas por emulação total de CPU.\": Não há emulação de um fabricante pelo outro. \"os discos virtuais precisam ser convertidos a cada reinício.\": O formato do disco não depende da CPU."
   },
   {
@@ -305,14 +305,14 @@
     "dificuldade": "dificil",
     "enunciado": "Em um pool com HA, a finalidade do fencing é",
     "alternativas": [
-      "cifrar o tráfego de heartbeat entre os hosts do pool.",
+      "cifrar o tráfego de heartbeat entre os hosts do pool, para impedir que um host falso entre no pool.",
       "reiniciar o host isolado para impedir gravação simultânea no mesmo disco virtual.",
       "copiar a memória das VMs para o Xen Orchestra.",
       "bloquear no firewall o acesso externo às máquinas virtuais.",
       "reduzir a memória das VMs antes de uma migração."
     ],
     "correta": 1,
-    "comentario": "Certa: \"reiniciar o host isolado para impedir gravação simultânea no mesmo disco virtual.\" O host isolado se reinicia; só então as VMs sobem em outro. Sobre as demais: \"cifrar o tráfego de heartbeat entre os hosts do pool.\": Fencing não trata de criptografia. \"copiar a memória das VMs para o Xen Orchestra.\": Não é cópia de memória. \"bloquear no firewall o acesso externo às máquinas virtuais.\": Não se refere a firewall. \"reduzir a memória das VMs antes de uma migração.\": Isso é a memória dinâmica, outro assunto."
+    "comentario": "Certa: \"reiniciar o host isolado para impedir gravação simultânea no mesmo disco virtual.\" O host isolado se reinicia; só então as VMs sobem em outro. Sobre as demais: \"cifrar o tráfego de heartbeat entre os hosts do pool, para impedir que um host falso entre no pool.\": Fencing não trata de criptografia nem de impedir a entrada de host falso; ele isola um host que falhou para que as VMs sejam reiniciadas em outro. \"copiar a memória das VMs para o Xen Orchestra.\": Não é cópia de memória. \"bloquear no firewall o acesso externo às máquinas virtuais.\": Não se refere a firewall. \"reduzir a memória das VMs antes de uma migração.\": Isso é a memória dinâmica, outro assunto."
   },
   {
     "id": "N022",
@@ -335,14 +335,14 @@
     "dificuldade": "media",
     "enunciado": "Sobre o backup de máquinas virtuais com o Xen Orchestra, é correto afirmar que",
     "alternativas": [
-      "exige um agente instalado em cada sistema convidado.",
+      "exige um agente instalado em cada sistema convidado, configurado pelo pool master.",
       "copia somente os metadados, nunca os discos virtuais.",
       "só grava em fita conectada fisicamente ao pool master.",
       "depende de a VM estar desligada durante toda a cópia.",
       "é feito sem agente dentro das VMs e pode ser completo ou incremental."
     ],
     "correta": 4,
-    "comentario": "Certa: \"é feito sem agente dentro das VMs e pode ser completo ou incremental.\" Há snapshots rotativos, backup completo, incremental e replicação. Sobre as demais: \"exige um agente instalado em cada sistema convidado.\": O backup do XO é sem agente. \"copia somente os metadados, nunca os discos virtuais.\": Copia as VMs; os metadados são outro trabalho. \"só grava em fita conectada fisicamente ao pool master.\": Os destinos são NFS, SMB e compatíveis com S3. \"depende de a VM estar desligada durante toda a cópia.\": Usa snapshots, com a VM em funcionamento."
+    "comentario": "Certa: \"é feito sem agente dentro das VMs e pode ser completo ou incremental.\" Há snapshots rotativos, backup completo, incremental e replicação. Sobre as demais: \"exige um agente instalado em cada sistema convidado, configurado pelo pool master.\": O backup do XO é sem agente. \"copia somente os metadados, nunca os discos virtuais.\": Copia as VMs; os metadados são outro trabalho. \"só grava em fita conectada fisicamente ao pool master.\": Os destinos são NFS, SMB e compatíveis com S3. \"depende de a VM estar desligada durante toda a cópia.\": Usa snapshots, com a VM em funcionamento."
   },
   {
     "id": "N024",
@@ -351,12 +351,12 @@
     "enunciado": "Com HA ativo e na configuração padrão, um operador desliga uma VM protegida por um comando dentro do próprio sistema convidado. O esperado é que o XCP-ng",
     "alternativas": [
       "ligue a VM novamente, por considerar o desligamento uma anomalia.",
-      "mantenha a VM desligada e a remova da proteção de HA.",
+      "mantenha a VM desligada e a remova da proteção de HA até nova ordem do administrador.",
       "reinicie o host em que a VM estava, por fencing.",
       "mova os discos da VM para o armazenamento local.",
       "eleja um novo pool master antes de qualquer ação."
     ],
     "correta": 0,
-    "comentario": "Certa: \"ligue a VM novamente, por considerar o desligamento uma anomalia.\" O gerenciamento não foi informado do desligamento. Sobre as demais: \"mantenha a VM desligada e a remova da proteção de HA.\": A proteção não é retirada sozinha. \"reinicie o host em que a VM estava, por fencing.\": Fencing é reação à perda de heartbeat do host. \"mova os discos da VM para o armazenamento local.\": HA não move discos. \"eleja um novo pool master antes de qualquer ação.\": A eleição não se relaciona ao desligamento de uma VM."
+    "comentario": "Certa: \"ligue a VM novamente, por considerar o desligamento uma anomalia.\" O gerenciamento não foi informado do desligamento. Sobre as demais: \"mantenha a VM desligada e a remova da proteção de HA até nova ordem do administrador.\": A proteção não é retirada sozinha. \"reinicie o host em que a VM estava, por fencing.\": Fencing é reação à perda de heartbeat do host. \"mova os discos da VM para o armazenamento local.\": HA não move discos. \"eleja um novo pool master antes de qualquer ação.\": A eleição não se relaciona ao desligamento de uma VM."
   }
 ]

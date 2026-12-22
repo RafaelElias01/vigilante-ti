@@ -87,9 +87,17 @@ end</code></pre>
 
   def concurso_params
     params.require(:concurso).permit(:nome, :banca)
+    # Rails 8.0 em diante, mesmo efeito:
+    # params.expect(concurso: [:nome, :banca])
   end
 end</code></pre>
-<p>O status 422 tem hoje o símbolo <code>:unprocessable_content</code>. Em código mais antigo aparece <code>:unprocessable_entity</code>, que é o mesmo número e está marcado como obsoleto no Rack.</p>
+<p><strong>Duas formas de strong parameters.</strong> <code>params.require(:concurso).permit(:nome, :banca)</code> é a forma clássica, que aparece em material e prova mais antigos. O Rails 8.0 trouxe <code>params.expect(concurso: [:nome, :banca])</code>, que exige e permite numa chamada só; as notas da versão 8.0 dizem que ela substitui a forma clássica, e os guias do Rails 8.1 só mostram <code>expect</code>. Reconheça as duas na prova.</p>
+<p><strong>Status 422, dois símbolos.</strong> Os dois dão o mesmo número 422:</p>
+<ul>
+<li><code>:unprocessable_content</code>: nome novo, do Rack 3.1 (junho de 2024) em diante. O Rack (a camada que liga o Rails ao servidor web) marca o outro como obsoleto e avisa "use :unprocessable_content".</li>
+<li><code>:unprocessable_entity</code>: nome antigo, mas <strong>ainda é o que o guia oficial do Rails 8.1</strong> (Getting Started) usa: <code>render :new, status: :unprocessable_entity</code>.</li>
+</ul>
+<p>Na prova, aceite os dois como 422; não é "código antigo" só porque usa <code>:unprocessable_entity</code>.</p>
 
 <h3>Active Record: o ORM do Rails</h3>
 <p><strong>ORM</strong> é o mapeamento objeto-relacional: a <strong>classe</strong> corresponde à <strong>tabela</strong>, o <strong>objeto</strong> à <strong>linha</strong> e o <strong>atributo</strong> à <strong>coluna</strong>.</p>

@@ -218,7 +218,7 @@ muda(a, b)</code></pre>
 <li><code>+</code> cria uma String nova, presa à variável local: <code>b</code> continua <code>"oi"</code>.</li>
 </ol>
 </div>
-<p><code>freeze</code> impede alterações no objeto: tentar modificá-lo gera <code>FrozenError</code>. Visibilidade de métodos: <code>public</code> (padrão), <code>protected</code> (chamável por outros objetos da mesma classe, dentro dela) e <code>private</code> (sem indicar outro receptor).</p>
+<p><code>freeze</code> impede alterações no objeto: tentar modificá-lo gera <code>FrozenError</code>. Visibilidade de métodos: <code>public</code> (padrão), <code>protected</code> (pode ser chamado com receptor explícito, como <code>outro.m</code>, mas só de dentro de métodos da classe que o define ou de suas subclasses) e <code>private</code> (sem indicar outro receptor).</p>
 
 <div class="atencao">
 <ul>

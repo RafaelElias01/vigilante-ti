@@ -25,7 +25,7 @@
 <h3>Como a chamada acontece</h3>
 <ol>
 <li>O cliente monta um documento <code>methodCall</code> com o nome do método e os parâmetros.</li>
-<li>Envia esse XML no corpo de um <strong>POST</strong>, com <code>Content-Type: text/xml</code>.</li>
+<li>Envia esse XML no corpo de um <strong>POST</strong>, com <code>Content-Type: text/xml</code>. A especificação exige também os cabeçalhos <code>User-Agent</code> e <code>Host</code>, e um <code>Content-Length</code> presente e correto.</li>
 <li>O servidor lê o XML, executa o método e monta um <code>methodResponse</code>.</li>
 <li>O cliente lê o resultado, ou a falha.</li>
 </ol>

@@ -71,7 +71,8 @@
 <h3>Portas</h3>
 <p>As portas oficiais são <strong>UDP 1812</strong> (autenticação) e <strong>UDP 1813</strong> (contabilização). O NPS escuta por padrão também nas portas antigas, <strong>1645</strong> e <strong>1646</strong>.</p>
 <h3>O que o segredo compartilhado protege</h3>
-<p>No RADIUS clássico, <strong>só o atributo da senha (User-Password) é ocultado</strong>, com um cálculo MD5 que usa o segredo compartilhado; o restante do pacote, como o nome do usuário, segue legível. Erro comum: achar que o RADIUS cifra a mensagem inteira. O atributo <strong>Message-Authenticator</strong> acrescenta a verificação de integridade da mensagem e é obrigatório quando se usa EAP.</p>
+<p>Na RFC 2865, <strong>só o atributo da senha (User-Password) é ocultado</strong>, com um cálculo MD5 que usa o segredo compartilhado; o restante do pacote, como o nome do usuário, segue legível. Erro comum: achar que o RADIUS cifra a mensagem inteira. O atributo <strong>Message-Authenticator</strong> acrescenta a verificação de integridade da mensagem e é obrigatório quando se usa EAP.</p>
+<p><strong>Duas redações oficiais.</strong> A página da Microsoft sobre clientes RADIUS diz que, quando se usa o Message-Authenticator, o segredo compartilhado "também é usado como chave para cifrar as mensagens RADIUS". A mesma página define o Message-Authenticator como um resumo MD5 (hash) da mensagem inteira: na prática é verificação de integridade, não cifragem. Se a questão copiar a frase da Microsoft ("o segredo cifra as mensagens"), ela pode ser dada como certa; se seguir a RFC, "o RADIUS cifra a mensagem inteira" é falso.</p>
 
 <h3>O que o NPS pode ser</h3>
 <table>
@@ -98,6 +99,7 @@
 <text x="310" y="196" font-size="12.5" fill="#ffffff" text-anchor="middle">4. Resposta: Access-Accept ou Access-Reject</text>
 </svg>
 <p>As políticas formam uma <strong>lista ordenada</strong>: o NPS testa a primeira, depois a segunda, até uma corresponder. Existe uma política de solicitação de conexão padrão que manda <strong>processar localmente</strong>. Se o pedido não corresponder a nenhuma política de solicitação de conexão, a resposta é <strong>Access-Reject</strong>.</p>
+<p><strong>Atenção: a Microsoft usa duas redações.</strong> A regra geral, na página das políticas de solicitação de conexão, diz que o pedido sem correspondência recebe <strong>Access-Reject</strong> e o acesso é negado. Mas, no exemplo de um NPS que é servidor e proxy ao mesmo tempo, a mesma página (e a visão geral do NPS) diz que o pedido que não corresponde a nenhuma das duas políticas é <strong>descartado</strong>. As duas frases são oficiais, então a banca pode copiar qualquer uma: se a questão falar da regra geral, marque Access-Reject; se copiar o exemplo e disser "descartado", leia o contexto antes de marcar como errado.</p>
 <p>Uma política de rede tem quatro grupos de propriedades:</p>
 <table>
 <tr><th>Grupo</th><th>Para que serve</th><th>Se não bater</th></tr>
@@ -119,7 +121,7 @@
 <tr><td>PEAP-MS-CHAP v2</td><td>certificado</td><td>nome e senha</td></tr>
 <tr><td>EAP-TLS</td><td>certificado</td><td><strong>certificado</strong> (ou cartão inteligente)</td></tr>
 </table>
-<p>Os dois oferecem autenticação mútua e os dois exigem certificado <strong>no servidor</strong>. A diferença está no lado do cliente. O <strong>EAP-TLS</strong> é o mais forte, mas pede uma infraestrutura de chaves (PKI) para emitir certificados aos clientes. O computador precisa confiar na autoridade que emitiu o certificado do NPS.</p>
+<p>Os dois oferecem autenticação mútua e os dois exigem certificado <strong>no servidor</strong>. A diferença está no lado do cliente. O <strong>EAP-TLS</strong> oferece segurança forte (a Microsoft o indica para VPN), mas pede uma infraestrutura de chaves (PKI) para emitir certificados aos clientes. O computador precisa confiar na autoridade que emitiu o certificado do NPS.</p>
 
 <div class="atencao">
 <ul>
