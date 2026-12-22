@@ -196,7 +196,7 @@ WHERE d.folha &gt; 5000;      -- setores 10 e 20</code></pre>
 <div class="atencao">
 <ul>
 <li>LEFT JOIN preserva a tabela escrita à esquerda do JOIN.</li>
-<li>Filtro com IS NULL no lado de fora de um LEFT JOIN acha quem não tem par.</li>
+<li>LEFT JOIN com WHERE IS NULL numa coluna da tabela da direita acha quem não tem par.</li>
 <li>CROSS JOIN gera N × M linhas, sem condição.</li>
 <li>NATURAL JOIN casa por todas as colunas de mesmo nome, não só pela chave.</li>
 <li>NOT IN com um NULL na subconsulta devolve 0 linhas; NOT EXISTS não tem esse problema.</li>

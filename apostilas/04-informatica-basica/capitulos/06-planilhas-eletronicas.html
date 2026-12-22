@@ -26,7 +26,7 @@
 <tr><td>Mista (linha travada)</td><td>A$1</td><td>só a coluna muda</td></tr>
 </tbody>
 </table>
-<p>No Excel, <kbd>F4</kbd> alterna entre os tipos de referência enquanto a fórmula é editada.</p>
+<p>No Excel e no Calc, <kbd>F4</kbd> alterna entre referência relativa, absoluta e mista enquanto a fórmula é editada.</p>
 
 <svg viewBox="0 0 620 280" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Grade de planilha com colunas A a D e linhas 1 a 4. A1 vazia, B1 10, C1 20, D1 30; A2 2, A3 3, A4 4. A célula B2 contém =$A2*B$1, com resultado 20. Copiada para D4, vira =$A4*D$1, com resultado 120. Copiada para C3, vira =$A3*C$1, com resultado 60. As partes travadas com cifrão aparecem em vermelho e as partes que mudam, em azul.</title>
@@ -125,7 +125,7 @@
 </svg>
 
 <ul>
-<li><strong>PROCX</strong> (Excel do Microsoft 365 e 2021): <code>=PROCX(valor; onde_procurar; o_que_devolver)</code>. A coluna de busca pode ficar em qualquer posição, até à direita da coluna do resultado (o PROCV só busca na 1ª coluna). Não existe no Excel 2016 e 2019. O Calc tem PROCX a partir da versão 24.8.</li>
+<li><strong>PROCX</strong> (Excel do Microsoft 365, 2021 e 2024): <code>=PROCX(valor; onde_procurar; o_que_devolver)</code>. A coluna de busca pode ficar em qualquer posição, até à direita da coluna do resultado (o PROCV só busca na 1ª coluna). Não existe no Excel 2016 e 2019. O Calc tem PROCX a partir da versão 24.8.</li>
 <li><strong>CONCATENAR</strong> continua no Excel por compatibilidade; as versões novas têm também CONCAT. O operador <strong>&amp;</strong> faz o mesmo nos dois programas.</li>
 </ul>
 

@@ -1,0 +1,55 @@
+# Fontes da apostila 16 (LDAP, Apache e Nginx, TELNET e CVS)
+
+Escrita em 18/12/2026 por Claude Sonnet, a partir das páginas abaixo, baixadas nesta data (conferidos os trechos pertinentes, não as páginas inteiras).
+
+## LDAP
+- https://www.rfc-editor.org/rfc/rfc4511.txt (operações, escopos, StartTLS), rfc4512 (classes de objeto), rfc4513 (Bind anônimo, não autenticado, senha), rfc4514 (DN), rfc4515 (filtros), rfc2849 (LDIF)
+
+## Apache HTTP Server 2.4
+- https://httpd.apache.org/docs/2.4/ : mpm.html, mod/event.html, vhosts/name-based.html, sections.html, howto/htaccess.html, howto/reverse_proxy.html, howto/access.html, ssl/ssl_howto.html, stopping.html
+
+## Nginx
+- https://nginx.org/en/docs/ : beginners_guide.html, control.html, http/request_processing.html, http/ngx_http_core_module.html, http/load_balancing.html, http/ngx_http_proxy_module.html, http/configuring_https_servers.html
+
+## TELNET e CVS
+- https://www.rfc-editor.org/rfc/rfc854.txt e rfc855.txt
+- https://www.rfc-editor.org/rfc/rfc2946.txt (Telnet Data Encryption Option, Standards Track, setembro de 2000)
+- https://www.gnu.org/software/trans-coord/manual/cvs/cvs.html
+
+## Portas (registro oficial da IANA)
+- https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.csv, baixado em 22/12/2026:
+  - `telnet,23,tcp,Telnet,...,[RFC 854]` (a IANA também registra 23/udp, mas a RFC 854 define o TELNET sobre TCP). **Correção de 22/12/2026, passo 2:** a RFC 854 cita, sim, a porta, na seção "Port Assignment": "this protocol is assigned server port 23 (27 octal).  That is L=23." A afirmação anterior ("a RFC 854 não cita a porta") estava errada.
+  - `ldap,389,tcp,Lightweight Directory Access Protocol`
+  - `ldaps,636,tcp,ldap protocol over TLS/SSL (was sldap)`
+
+## Reconferido em 22/12/2026 (correções da revisão Opus)
+Trechos lidos no texto baixado nesta data:
+- RFC 854: "a party may always refuse a request to enable, and must never refuse a request to disable some option"; "WILL XXX is sent [...] DO XXX and DON'T XXX being its positive and negative acknowledgments"; "either party (or both) initiate a request"; "server-user symmetrical so that it easily and naturally covers the user-user [...] and server-server [...] cases".
+- RFC 2946: título "Telnet Data Encryption Option", "Category: Standards Track", "September 2000".
+- RFC 4515, seção 3: "*", "(", ")", "\" e NUL "are represented as a backslash [...] followed by the two hexadecimal digits"; exemplo "(cn=*\2a*)".
+- RFC 4514, seção 2.4: o caractere especial no DN "can be prefixed by a backslash".
+- RFC 4511, 4.10: "The resultCode is set to compareTrue, compareFalse, or an appropriate error."
+- RFC 4512, 2.4.1: "All structural object classes derive (directly or indirectly) from the 'top' abstract object class."
+- RFC 2849: `change-moddn = ("modrdn" / "moddn") SEP`.
+- https://nginx.org/en/docs/http/ngx_http_core_module.html (diretiva location): "a predicate (1.31.5)"; "If no match with a regular expression is found, predicate locations are checked"; "If the longest matching prefix location has the '^~' modifier, then regular expressions and predicate locations are not checked."
+
+## Doutrina (sem fonte oficial)
+- (resolvido em 22/12/2026, passo 2) "Diretório otimizado para muita leitura e pouca escrita": não está nas RFC 4510 a 4515, mas está no guia oficial do OpenLDAP, ver a seção "Conferido em 22/12/2026 (passo 2)".
+
+## Sem releitura na fonte (conhecimento geral)
+- Injeção LDAP como nome do ataque (o risco do curinga e o escape vêm da RFC 4515; o nome "injeção LDAP" não). Uso do `telnet servidor 25` como teste de porta TCP (prática de administração, sem fonte oficial aberta). Comandos `apachectl configtest` e `nginx -t` foram conferidos na revisão Opus de 22/12; a comparação com Subversion foi conferida no passo 2.
+
+## Conferido em 22/12/2026 (passo 2, revisão Opus)
+Baixado nesta data; trecho literal de cada fonte:
+- RFC 854 (https://www.rfc-editor.org/rfc/rfc854.txt), "Port Assignment": "this protocol is assigned server port 23 (27 octal).  That is L=23."; códigos: "SB 250 Indicates that what follows is subnegotiation of the indicated option"; "DON'T (option code) 254 Indicates the demand that the other party stop performing".
+- RFC 857 (ECHO): "ECHO 1"; "3. Default  WON'T ECHO  DON'T ECHO  No echoing is done over the TELNET connection."
+- RFC 858 (SUPPRESS GO AHEAD): "SUPPRESS-GO-AHEAD 3"; "suppressing transmission of the TELNET GO AHEAD (GA) character".
+- RFC 1073 (Telnet Window Size Option): "Name = NAWS (Negotiate About Window Size)  Code = 31"; "allow a client to convey window size to a Telnet server".
+- Guia do administrador do OpenLDAP 2.6, cap. 1 (https://www.openldap.org/doc/admin26/intro.html): "A directory is a specialized database specifically designed for searching and browsing"; "Directories are generally tuned to give quick response to high-volume lookup or search operations"; "Directory updates are typically simple all-or-nothing changes"; "A directory is defined by some as merely a database optimized for read access.  This definition, at best, is overly simplistic."; "slapd(8) is an LDAP directory server"; "LDAP runs over TCP/IP or other connection oriented transfer services".
+- Microsoft Learn, Active Directory Domain Services (https://learn.microsoft.com/en-us/windows/win32/ad/active-directory-domain-services, atualizado em 15/04/2025): "Applications that access data in Active Directory Domain Services can be written using the [...] Lightweight Directory Access Protocol API".
+- Apache httpd 2.4, platform/windows.html: título "Using Apache HTTP Server on Microsoft Windows". mpm.html: "Windows mpm_winnt". mod/mpm_winnt.html: "It uses a single control process which launches a single child process which in turn creates threads to handle requests". mod/prefork.html: "implements a non-threaded, pre-forking web server".
+- Apache wiki oficial, DistrosDefaultLayout (https://cwiki.apache.org/confluence/display/HTTPD/DistrosDefaultLayout): Debian/Ubuntu "Apache Config Files :: /etc/apache2/apache2.conf"; layout padrão do código-fonte "/usr/local/apache2/conf/httpd.conf".
+- Nginx, beginners_guide.html: "Changes made in the configuration file will not be applied until the command to reload configuration is sent to nginx or it is restarted." (base para "o Nginx não tem ajuste por diretório como o .htaccess"; a página antiga do wiki do nginx.com sobre .htaccess hoje redireciona para docs.nginx.com e não foi lida). ngx_http_core_module.html (relido nesta data; versão corrente 1.31.11, de 09/12/2026): "a predicate (1.31.5)".
+- Subversion, livro oficial 1.7 (https://svnbook.red-bean.com/en/1.7/svn.basic.in-action.html): "Subversion's revision numbers apply to the entire repository tree, not individual files"; commit: "either all of the changes are accepted into the repository, or none of them is". svn.basic.version-control-basics.html: "Subversion, CVS, and many other version control systems use a copy-modify-merge model".
+- Pro Git, 1.1 (https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control): "These systems (such as CVS, Subversion, and Perforce) have a single server that contains all the versioned files"; "In a DVCS (such as Git, Mercurial or Darcs), clients [...] fully mirror the repository, including its full history."
+- Manual do CVS (https://www.gnu.org/software/trans-coord/manual/cvs/cvs.html, lido por WebFetch: o curl recebeu 403): "The default model with CVS is known as unreserved checkouts"; "Revision numbers look like 1.1, 1.2, 1.3.2.2"; renomear: "$ mv old new / $ cvs remove old / $ cvs add new / $ cvs commit"; "-kb [...] insures that neither line ending conversion nor keyword expansion will be done"; update -A: "removing any sticky tags, dates, or options"; commit: "exit without committing, if any of the specified files must be made current first with update". O endereço cvs.nongnu.org/manual/ responde 302 e não foi lido.

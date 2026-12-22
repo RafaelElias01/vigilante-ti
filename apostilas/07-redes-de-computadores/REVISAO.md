@@ -147,7 +147,7 @@ Validação: `node work07/checar.mjs questoes-corrigidas.json <6 capítulos>` de
 - Criados para cobrir os itens do edital PGE-RS 2021 que faltavam: 5.1 montagem, manutenção e solução de problemas; 5.2 Samba; 5.3 NBR 14565 e reparo de cabos; 5.5 Frame Relay e RARP; 5.6 Fast e Gigabit Ethernet, MAN e WAN; 5.7 modem; 5.8 filtragem de conteúdo; 5.9 e 5.10 servidores (impressão, arquivos, comunicação, DNS, DHCP, web, e-mail, banco de dados, proxy, certificados, IIS, firewall, monitoramento).
 - Questões N121 a N147, 9 por capítulo, com as alternativas embaralhadas (semente 3; certas distribuídas 6/7/4/5/5).
 - O capítulo 14 remete ao capítulo 3 para T568A e T568B, sem repetir; o capítulo 15 remete aos capítulos 10 e 11 para o funcionamento dos protocolos e os comandos.
-- **Pendente:** revisão cega dos capítulos 13 a 15 antes de publicar.
+- Revisão cega dos capítulos 13 a 15: feita em 16/12/2026 (seção abaixo); nada pendente.
 
 
 ## Revisão cega das questões novas — 16/12/2026
@@ -158,3 +158,44 @@ Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de
 
 Correções:
 - Nenhuma.
+
+## Revisão 2026-12-22 (passo 2, Sonnet)
+
+Revisor independente, capítulo por capítulo e questão por questão (147 questões). Fontes: textos integrais das RFCs baixados com curl e pesquisados com grep; registro de portas da IANA em CSV; NIST SP 800-41 Rev. 1 (PDF, pdftotext). Detalhes e trechos literais em FONTES.md, seção "Conferências de 22/12/2026".
+
+### O que foi conferido
+- Todas as contas refeitas em node (sub-rede, máscara, broadcast, hosts, VLSM, sumarização, fragmentação, atrasos, Nyquist/Shannon, vazão janela/RTT, T1/T2 do DHCP, PRI do syslog, DSCP, EUI-64, MSS, encapsulamento, domínios de colisão): nenhuma divergência. Gabaritos de N001 a N147 conferidos um a um contra o capítulo e a fonte: nenhum gabarito errado.
+- conferirCapitulo em 15 capítulos: 0 erros. Cada capítulo tem 2 ou 3 esquemas SVG, todos com <title>. Os SVG não foram renderizados de novo (sem navegador na máquina); valem as conferências visuais de 15/12.
+- Caixas "atenção" e "resumo": cada frase absoluta foi comparada com o corpo e com os comentários das questões (achados abaixo).
+- Contagem, com script, de quantas vezes a certa é a alternativa estritamente mais longa: máximo 3 por capítulo depois dos ajustes (antes: capítulo 14 com 6 de 9 e capítulo 15 com 4 de 9). Posições das certas: 2 de cada letra nos capítulos 1 a 12; capítulos 13 a 15 como antes.
+- Apostilas 15 e 16 (RADIUS, LDAP, Telnet): sem contradição (LDAP 389/636, RADIUS UDP 1812/1813 e Telnet 23 batem com o que a 07 diz).
+
+### Correções (antes → depois)
+1. **Cap. 13, tabela, 1000BASE-LX:** "até 10 km" → "até 5 km em monomodo (802.3z); o 1000BASE-LX10 (802.3ah) chega a 10 km". O padrão 802.3z dá 5 km no monomodo e 550 m no multimodo; os 10 km são do LX10 (a Cisco vende o LX/LH com 10 km, além do padrão).
+2. **Cap. 10, métodos HTTP:** o texto listava só GET, HEAD e OPTIONS como seguros e dizia que CONNECT e PATCH "não são idempotentes". RFC 9110 §9.2.1: GET, HEAD, OPTIONS e TRACE são seguros. Passou a: acrescenta o TRACE; PATCH "não é seguro nem, por definição, idempotente (RFC 5789)"; CONNECT também não. Resumo atualizado ("e TRACE").
+3. **Cap. 10, caixa "atenção" do DHCP:** "DISCOVER e REQUEST são broadcast" → "DISCOVER e o REQUEST inicial são broadcast; na renovação (T1) o REQUEST vai por unicast" (o corpo do capítulo e a RFC 2131 §4.4.5 já diziam unicast na renovação; a caixa contradizia).
+4. **Cap. 10, resumo do TLS 1.3:** "troca por chave pública sempre com sigilo de encaminhamento" → "... tem sigilo de encaminhamento (exceto 0-RTT e PSK sem Diffie-Hellman)", para não contradizer o corpo.
+5. **Cap. 12, regras do firewall:** "As regras são lidas em ordem" → "Em muitos firewalls (o NIST SP 800-41 descreve os que conferem as regras em sequência até achar uma que case)...". O NIST diz "some firewalls", não todos.
+6. **Cap. 3, tabela e caixa:** "10GBASE-T só até 55 m" no Cat 6 → "cerca de 55 m (depende do ruído entre cabos vizinhos)"; é valor típico de projeto, não limite fixo.
+7. **Cap. 5, tabela, Wi-Fi 7:** "2,4 e 5 GHz; 6 GHz opcional" → "2,4, 5 e 6 GHz (o 6 GHz pode faltar no equipamento)". A Wi-Fi Alliance cita as três faixas; só a tabela da HPE Aruba marca o 6 GHz como opcional.
+8. **Cap. 15, portas de banco de dados:** passou a "portas padrão" e a avisar que o 1521 não está registrado na IANA para o Oracle (registro: ncube-lm).
+9. **N042 (questão):** alternativa C "4, 8 e 12" → "2, 5 e 8". Em canais de 20 MHz com centros 20 MHz distantes (4, 8, 12), a sobreposição era discutível; com 2, 5 e 8 (15 MHz entre os centros) a alternativa é claramente errada. Comentário ajustado. Gabarito e posição da certa não mudaram.
+10. **Questões N132, N133, N134, N136, N141:** alternativas reescritas (sem mudar posição nem gabarito) para a certa deixar de ser a mais longa. N132 A, B e D ganharam complemento; N133 certa "Aumentar a diafonia (NEXT)."; N134 certa "Não obteve endereço do DHCP." e C alongada; N136 certa "A ferramenta punch down."; N141 A, B e E alongadas. Comentário da N133 ajustado.
+
+### Acrescentado (completude frente ao programa da Câmara de Porto Alegre)
+- **Cap. 2:** nota de que a RFC 1122 junta na Aplicação as funções de Apresentação e Aplicação (as duas de cima); livros contam três. Fonte: RFC 1122 §1.1.3.
+- **Cap. 10:** bloco "O diálogo SMTP" (EHLO, MAIL FROM, RCPT TO, DATA, QUIT, códigos 2yz a 5yz, ponto final). Fonte: RFC 5321. FTPS (RFC 4217) × SFTP (subsistema do SSH, porta 22).
+- Pendência: o programa da Câmara pede FTP, SMTP, SNMP, DNS, DHCP, LAN, WAN e redes sem fio; todos já tinham capítulo. Não acrescentei questões novas (ids e ordem travados pelo banco); o diálogo SMTP e o FTPS/SFTP ficam sem questão própria.
+
+### Pendências resolvidas (eram "não conferido")
+- Telnet sem criptografia (RFC 2946 e RFC 854 porta 23), comunidade SNMP aberta (RFC 3410 §8.2), fim da concessão DHCP e unicast/broadcast de RENEWING/REBINDING (RFC 2131 §4.4.5), "100 Continue" (RFC 9110 §15.2.1), TRACE seguro (RFC 9110), ping Linux sem -c (man ping), política padrão negar (NIST SP 800-41 r1), porta 3128 do Squid, smb.conf, V.90 (56 kbit/s) e ADSL assimétrico (ITU), Frame Relay em camada 2 (fontes secundárias).
+
+### Continua não verificado
+- Tempo de convergência do STP (o texto diz só "dezenas de segundos"); potência no equipamento alimentado (PoE), fora do texto; taxas máximas do Wi-Fi 4/5/6/7, fora do texto.
+- Doutrina sem fonte aberta: "Frame Relay substituído por MPLS e Metro Ethernet"; medidas práticas do capítulo 14 (2 a 3 cm de capa, 1,3 cm de fio); IPS "no caminho do tráfego" (raciocínio); página da Microsoft sobre servidor de impressão; Zabbix e Nagios; NFS como o tradicional do Unix; SFTP só em fontes secundárias; limite de 55 m do Cat 6 só em resumo de busca (norma paga).
+- Normas pagas (ABNT NBR 14565, TIA-568, ISO/IEC 27002 etc.) não foram abertas; o capítulo 14 se apoia em artigos que citam a norma.
+- Cat 5e/6/6A/8 em MHz: fabricante (Black Box, Fluke), não a TIA.
+
+### Riscos
+- Resultados de busca resumidos (V.90, ADSL, Frame Relay, 1000BASE-LX, 10GBASE-T) vêm de resumo de ferramenta, não do texto integral da norma.
+- Ranking de frequência por banca: esta apostila não tem; a priorização segue o programa dos editais (PGE-RS 2021 e Câmara de Porto Alegre 2026), sem prova da banca contada aqui.

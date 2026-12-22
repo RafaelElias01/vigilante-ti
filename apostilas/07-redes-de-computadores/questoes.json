@@ -580,12 +580,12 @@
     "alternativas": [
       "1, 6 e 11",
       "1, 3 e 5",
-      "4, 8 e 12",
+      "2, 5 e 8",
       "6, 7 e 8",
       "1, 6 e 9"
     ],
     "correta": 0,
-    "comentario": "Certa: em 2,4 GHz, com canais de cerca de 20 MHz, só 1, 6 e 11 não se sobrepõem no plano clássico. As outras: 1, 3 e 5 estão colados e se sobrepõem; 4, 8 e 12 estão a só quatro canais de distância e invadem o vizinho; 6, 7 e 8 são vizinhos imediatos; em 1, 6 e 9, os canais 6 e 9 se sobrepõem."
+    "comentario": "Certa: em 2,4 GHz, com canais de cerca de 20 MHz, só 1, 6 e 11 não se sobrepõem no plano clássico. As outras: 1, 3 e 5 estão colados e se sobrepõem; 2, 5 e 8 estão a só três canais de distância um do outro (15 MHz entre os centros, menos que a largura de 20 MHz) e se sobrepõem; 6, 7 e 8 são vizinhos imediatos; em 1, 6 e 9, os canais 6 e 9 se sobrepõem."
   },
   {
     "id": "N043",
@@ -1838,10 +1838,10 @@
     "capitulo": "14-montagem-e-manutencao-de-redes",
     "enunciado": "Um técnico precisa entregar a obra de cabeamento com um laudo que comprove que cada ponto atende aos parâmetros da categoria (comprimento, atenuação, diafonia). O equipamento indicado é o:",
     "alternativas": [
-      "Testador de continuidade.",
-      "Ferramenta punch down.",
+      "Testador de continuidade, que confere o mapa de fios.",
+      "Ferramenta punch down, que insere os fios no patch panel.",
       "Multímetro comum.",
-      "Alicate de crimpar.",
+      "Alicate de crimpar, que prende o conector RJ-45.",
       "Certificador de cabeamento."
     ],
     "correta": 4,
@@ -1853,13 +1853,13 @@
     "enunciado": "Durante a montagem de um cabo de rede, destrançar os pares além do necessário perto do conector tende a:",
     "alternativas": [
       "Aumentar a velocidade do link.",
-      "Aumentar a diafonia (interferência entre pares).",
+      "Aumentar a diafonia (NEXT).",
       "Transformar o cabo UTP em STP.",
       "Eliminar a necessidade de teste.",
       "Converter o cabo direto em cruzado."
     ],
     "correta": 1,
-    "comentario": "Certa: a trança reduz a interferência; destrançar demais aumenta a diafonia (NEXT). Não aumenta a velocidade, não muda a pinagem, não dispensa teste e não acrescenta blindagem."
+    "comentario": "Certa: a trança reduz a interferência; destrançar demais aumenta a diafonia, a interferência de um par no outro (NEXT). Não aumenta a velocidade, não muda a pinagem, não dispensa teste e não acrescenta blindagem."
   },
   {
     "id": "N134",
@@ -1867,8 +1867,8 @@
     "enunciado": "Um computador com Windows mostra o endereço IP 169.254.10.20 e não acessa a rede. A causa mais provável é:",
     "alternativas": [
       "Falha no DNS.",
-      "O computador não obteve endereço de um servidor DHCP.",
-      "Servidor de e-mail fora do ar.",
+      "Não obteve endereço do DHCP.",
+      "Servidor de e-mail da empresa fora do ar.",
       "Navegador desatualizado.",
       "Excesso de memória RAM."
     ],
@@ -1897,7 +1897,7 @@
       "O alicate de crimpar.",
       "O decapador.",
       "O testador de continuidade.",
-      "A ferramenta de inserção (punch down).",
+      "A ferramenta punch down.",
       "O certificador."
     ],
     "correta": 3,
@@ -1964,11 +1964,11 @@
     "capitulo": "15-servidores-de-rede",
     "enunciado": "No IIS, o recurso que separa aplicações em processos distintos, evitando que uma aplicação com problema afete as demais, é o:",
     "alternativas": [
-      "Spooler.",
-      "Escopo DHCP.",
+      "Spooler de impressão.",
+      "Escopo do servidor DHCP.",
       "Arquivo smb.conf.",
       "Pool de aplicativos.",
-      "Registro MX."
+      "Registro MX do DNS."
     ],
     "correta": 3,
     "comentario": "Certa: o pool de aplicativos isola as aplicações em processos. Registro MX é do DNS de e-mail. Escopo é do DHCP. Spooler é a fila de impressão. smb.conf é a configuração do Samba."

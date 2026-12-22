@@ -1,6 +1,5 @@
-// As prévias de apostila (concursos/*/apostila-NN-previa/) ainda não entram no teste das apostilas
-// publicadas, e já saíram com o gabarito em ciclo (E B D A C) e a certa quase sempre a mais longa.
-// Aqui elas passam pela mesma conta de apostilas/test/apostila.test.mjs, antes de qualquer publicação.
+// As apostilas 14 a 17 (antes prévias em concursos/camara-porto-alegre-2026/) já saíram com o gabarito em ciclo (E B D A C) e a certa quase sempre a mais longa.
+// Aqui elas passam, além da conta de apostilas/test/apostila.test.mjs, por uma conferência mais rígida.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -8,19 +7,13 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CONCURSOS = path.join(RAIZ, 'concursos');
 
 const bancos = [];
-if (existsSync(CONCURSOS)) {
-  for (const concurso of readdirSync(CONCURSOS, { withFileTypes: true })) {
-    if (!concurso.isDirectory()) continue;
-    for (const pasta of readdirSync(path.join(CONCURSOS, concurso.name), { withFileTypes: true })) {
-      const arquivo = path.join(CONCURSOS, concurso.name, pasta.name, 'questoes.json');
-      if (pasta.isDirectory() && /^apostila-.*-previa$/.test(pasta.name) && existsSync(arquivo)) {
-        bancos.push({ nome: `${concurso.name}/${pasta.name}`, arquivo });
-      }
-    }
-  }
+// Apostilas 14 em diante nasceram como prévias do concurso da Câmara; seguem com a conta mais rígida.
+const PASTA_APOSTILAS = path.join(RAIZ, 'apostilas');
+for (const pasta of readdirSync(PASTA_APOSTILAS, { withFileTypes: true })) {
+  const arquivo = path.join(PASTA_APOSTILAS, pasta.name, 'questoes.json');
+  if (pasta.isDirectory() && Number(pasta.name.slice(0, 2)) >= 14 && existsSync(arquivo)) bancos.push({ nome: pasta.name, arquivo });
 }
 
 test('há prévias para conferir', () => {

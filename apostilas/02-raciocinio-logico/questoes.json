@@ -170,7 +170,7 @@
   {
     "id": "R013",
     "capitulo": "02-tabela-verdade",
-    "enunciado": "Quantas linhas tem a tabela-verdade da proposição (p ∧ q) → (r ∨ ~p) ∨ (q ↔ r)?",
+    "enunciado": "Quantas linhas tem a tabela-verdade da proposição (p ∧ q) → [(r ∨ ~p) ∨ (q ↔ r)]?",
     "alternativas": [
       "32",
       "8",
@@ -1538,5 +1538,145 @@
     ],
     "correta": 2,
     "comentario": "Certa: as quatro frases dão números diferentes de mentirosos, então no máximo uma é V. Se nenhuma fosse V, os quatro seriam mentirosos e a frase de Dênis seria V: contradição. Logo, exatamente uma frase é V, há um veraz e três mentirosos, e a frase certa é a de Carla. Conferindo: Carla veraz, os outros mentem; Alice (1), Bento (2) e Dênis (4) dizem números errados. Erradas: \"nenhum veraz\" torna a frase de Dênis verdadeira; \"só Alice\" daria três mentirosos, e não um como ela diz; \"só Dênis\" daria três mentirosos, e não quatro; \"Bento e Dênis\" é impossível, pois as duas frases não podem ser V ao mesmo tempo."
+  },
+  {
+    "id": "R111",
+    "capitulo": "12-numeros-fracoes-e-medidas",
+    "enunciado": "Na planilha de controle de um setor, aparece a expressão 18 − 2 × [(9 − 3) ÷ 2 + 1]² ÷ 4. Qual é o valor dessa expressão?",
+    "alternativas": [
+      "64",
+      "10",
+      "16",
+      "2",
+      "8"
+    ],
+    "correta": 1,
+    "comentario": "Certa: 10. Parênteses: 9 − 3 = 6. Dentro do colchete: 6 ÷ 2 = 3 e 3 + 1 = 4. Potência: 4² = 16. Multiplicação e divisão, da esquerda para a direita: 2 × 16 = 32 e 32 ÷ 4 = 8. Por último a subtração: 18 − 8 = 10. Erradas: 64 faz 18 − 2 = 16 primeiro e depois 16 × 16 ÷ 4, desrespeitando a ordem (subtração vem por último); 16 esquece de elevar o colchete ao quadrado (2 × 4 ÷ 4 = 2 e 18 − 2 = 16); 2 eleva ao quadrado também o 2 que multiplica, como se fosse (2 × 4)² ÷ 4 = 16, e faz 18 − 16; 8 é só a parte que é subtraída, faltou o último passo."
+  },
+  {
+    "id": "R112",
+    "capitulo": "12-numeros-fracoes-e-medidas",
+    "enunciado": "Qual é o valor de −3² + (−2)³ − 2⁰?",
+    "alternativas": [
+      "0",
+      "−17",
+      "16",
+      "−2",
+      "−18"
+    ],
+    "correta": 4,
+    "comentario": "Certa: −18. Em −3², o expoente vale só para o 3: −3² = −9. Em (−2)³, a base é −2 e o expoente é ímpar: (−2)³ = −8. E 2⁰ = 1, porque todo número diferente de zero elevado a 0 dá 1. Conta: −9 + (−8) − 1 = −18. Erradas: 0 trata −3² como 9 (9 − 8 − 1); −17 toma 2⁰ como 0 (−9 − 8 − 0); −2 dá sinal positivo a (−2)³ (−9 + 8 − 1); 16 erra os dois sinais (9 + 8 − 1)."
+  },
+  {
+    "id": "R113",
+    "capitulo": "12-numeros-fracoes-e-medidas",
+    "enunciado": "No servidor de uma câmara municipal, o backup roda a cada 6 horas, a varredura de antivírus a cada 8 horas e o relatório de uso a cada 10 horas. As três rotinas rodaram juntas à meia-noite. Depois de quantas horas elas voltarão a rodar juntas pela primeira vez?",
+    "alternativas": [
+      "120",
+      "24",
+      "480",
+      "30",
+      "2"
+    ],
+    "correta": 0,
+    "comentario": "Certa: 120. \"Voltar a coincidir\" pede o MMC. Fatorando: 6 = 2 × 3, 8 = 2³ e 10 = 2 × 5. MMC = 2³ × 3 × 5 = 120 horas (5 dias). Erradas: 24 é o MMC só de 6 e 8, esquecendo o relatório (24 não é múltiplo de 10); 480 é o produto 6 × 8 × 10, que é um múltiplo comum, mas não o menor; 30 é o MMC só de 6 e 10 (30 não é múltiplo de 8); 2 é o MDC dos três números, que responde a outra pergunta (o maior divisor comum)."
+  },
+  {
+    "id": "R114",
+    "capitulo": "12-numeros-fracoes-e-medidas",
+    "enunciado": "Um técnico tem dois rolos de cabo de rede, um com 90 m e outro com 54 m. Ele vai cortar os dois em pedaços todos do mesmo tamanho, o maior possível, sem sobrar cabo. Quantos pedaços ele obterá ao todo?",
+    "alternativas": [
+      "18",
+      "24",
+      "270",
+      "8",
+      "144"
+    ],
+    "correta": 3,
+    "comentario": "Certa: 8. \"Partes iguais, do maior tamanho possível, sem sobra\" pede o MDC. 90 = 2 × 3² × 5 e 54 = 2 × 3³; MDC = 2 × 3² = 18 m. Pedaços: 90 ÷ 18 + 54 ÷ 18 = 5 + 3 = 8. Erradas: 18 é o tamanho de cada pedaço, e não a quantidade; 24 sai de pedaços de 6 m (15 + 9), que não sobram, mas não são os maiores possíveis; 270 é o MMC, que serviria para \"voltar a coincidir\"; 144 é a soma 90 + 54, o total de metros."
+  },
+  {
+    "id": "R115",
+    "capitulo": "12-numeros-fracoes-e-medidas",
+    "enunciado": "De uma verba, 2/5 foram gastos com equipamentos e 1/3 do restante com treinamento. Sobraram R$ 12.000,00. Qual era o valor total da verba?",
+    "alternativas": [
+      "R$ 45.000,00",
+      "R$ 30.000,00",
+      "R$ 20.000,00",
+      "R$ 60.000,00",
+      "R$ 18.000,00"
+    ],
+    "correta": 1,
+    "comentario": "Certa: R$ 30.000,00. Depois dos equipamentos, resta 1 − 2/5 = 3/5. Treinamento: 1/3 de 3/5 = 1/5 da verba. Sobra: 3/5 − 1/5 = 2/5, que valem 12.000; então 1/5 vale 6.000 e a verba inteira, 5 × 6.000 = 30.000. Conferência: 12.000 em equipamentos, 6.000 em treinamento e 12.000 de sobra. Erradas: R$ 45.000,00 calcula 1/3 da verba inteira, e não do restante (sobra 1 − 2/5 − 1/3 = 4/15); R$ 20.000,00 trata os 12.000 como 3/5, esquecendo o treinamento; R$ 60.000,00 trata os 12.000 como 1/5, que é a parte do treinamento; R$ 18.000,00 esquece os equipamentos (12.000 como 2/3 do total)."
+  },
+  {
+    "id": "R116",
+    "capitulo": "12-numeros-fracoes-e-medidas",
+    "enunciado": "Qual é o resultado de 2/3 + 1/4 × 2/5?",
+    "alternativas": [
+      "11/30",
+      "3/13",
+      "23/30",
+      "17/30",
+      "1/10"
+    ],
+    "correta": 2,
+    "comentario": "Certa: 23/30. A multiplicação vem antes da soma: 1/4 × 2/5 = 2/20 = 1/10. Depois, 2/3 + 1/10 com o MMC 30: 20/30 + 3/30 = 23/30. Erradas: 11/30 soma primeiro (2/3 + 1/4 = 11/12) e depois multiplica por 2/5 (22/60 = 11/30), desrespeitando a ordem; 3/13 soma numerador com numerador e denominador com denominador (2 + 1 sobre 3 + 10), o que não vale para frações; 17/30 subtrai em vez de somar (20/30 − 3/30); 1/10 é só o produto, esquecendo o 2/3."
+  },
+  {
+    "id": "R117",
+    "capitulo": "12-numeros-fracoes-e-medidas",
+    "enunciado": "Uma manutenção na rede começou às 9h50 e durou 2,6 horas. A que horas terminou?",
+    "alternativas": [
+      "12h50",
+      "11h56",
+      "12h20",
+      "12h36",
+      "12h26"
+    ],
+    "correta": 4,
+    "comentario": "Certa: 12h26. Tempo não é decimal: 0,6 h = 0,6 × 60 = 36 min, então 2,6 h = 2 h 36 min. Somando: 50 + 36 = 86 min = 1 h 26 min; 9 h + 2 h + 1 h = 12 h. Termina às 12h26. Erradas: 12h50 lê 0,6 h como 60 min (somaria 3 h); 11h56 lê 0,6 h como 6 min; 12h20 arredonda 0,6 h para meia hora; 12h36 conta 2 h 36 min a partir das 10h, e não das 9h50."
+  },
+  {
+    "id": "R118",
+    "capitulo": "12-numeros-fracoes-e-medidas",
+    "enunciado": "Uma caixa-d'água do prédio da prefeitura tem a forma de um bloco retangular com 1,2 m de comprimento, 0,8 m de largura e 0,5 m de altura. Cheia, quantos litros ela comporta?",
+    "alternativas": [
+      "480 litros",
+      "48 litros",
+      "4.800 litros",
+      "4,8 litros",
+      "48.000 litros"
+    ],
+    "correta": 0,
+    "comentario": "Certa: 480 litros. Volume = 1,2 × 0,8 × 0,5 = 0,48 m³. Como 1 m³ = 1.000 litros, 0,48 m³ = 480 litros. Pela outra conta, em decímetros: 12 dm × 8 dm × 5 dm = 480 dm³, e 1 dm³ = 1 litro. Erradas: 48 litros usa 1 m³ = 100 litros e 4,8 litros usa 1 m³ = 10 litros, como se o volume tivesse os degraus da área (100) ou do comprimento (10); 4.800 e 48.000 litros multiplicam por 10 e por 100 além do certo."
+  },
+  {
+    "id": "R119",
+    "capitulo": "12-numeros-fracoes-e-medidas",
+    "enunciado": "Um servidor comprou 3 resmas de papel a R$ 23,90 cada e 2 cartuchos de tinta a R$ 47,35 cada. Pagou com uma nota de R$ 200,00. Quanto recebeu de troco?",
+    "alternativas": [
+      "R$ 80,95",
+      "R$ 166,40",
+      "R$ 33,60",
+      "R$ 128,75",
+      "R$ 10,15"
+    ],
+    "correta": 2,
+    "comentario": "Certa: R$ 33,60. Resmas: 3 × 23,90 = 71,70. Cartuchos: 2 × 47,35 = 94,70. Total: 71,70 + 94,70 = 166,40. Troco: 200,00 − 166,40 = 33,60. Erradas: R$ 166,40 é o valor da compra, e não o troco; R$ 80,95 conta um cartucho só (200 − 71,70 − 47,35); R$ 128,75 conta uma unidade de cada item (200 − 23,90 − 47,35); R$ 10,15 troca as quantidades, 2 resmas e 3 cartuchos (200 − 47,80 − 142,05)."
+  },
+  {
+    "id": "R120",
+    "capitulo": "12-numeros-fracoes-e-medidas",
+    "enunciado": "Um vigilante está de frente para o Norte. Ele gira 90° para a direita, depois 180° e, em seguida, 270° para a direita. Para que ponto cardeal ele fica de frente?",
+    "alternativas": [
+      "Norte",
+      "Oeste",
+      "Leste",
+      "Sul",
+      "Nordeste"
+    ],
+    "correta": 3,
+    "comentario": "Certa: Sul. 90° à direita leva do Norte ao Leste; 180° é meia-volta, do Leste ao Oeste; 270° à direita equivale a 90° à esquerda, do Oeste ao Sul. Conferência: 90 + 180 + 270 = 540° = 360° + 180°, ou seja, uma volta completa mais meia-volta a partir do Norte: Sul. Erradas: Norte trata o último giro de 270° como se fosse de 90° à direita (Oeste → Norte); Leste para depois do primeiro giro; Oeste esquece o último giro; Nordeste é um ponto colateral, e giros múltiplos de 90° a partir de um ponto cardeal sempre caem em outro ponto cardeal."
   }
 ]

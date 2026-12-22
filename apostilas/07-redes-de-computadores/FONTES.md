@@ -130,7 +130,7 @@ Todas conferidas com WebFetch em 15/12/2026. Formato: item conferido — URL —
 ### 05-redes-sem-fio
 
 - Gerações Wi-Fi 4/5/6/6E/7 e faixas — https://arubanetworking.hpe.com/techdocs/aos/wifi-design-deploy/generations/overview/ — Wi-Fi 4 "2.4 GHz, 5 GHz"; Wi-Fi 5 "5 GHz"; Wi-Fi 6E "6 GHz"; Wi-Fi 7 "2.4 GHz, 5 GHz, 6 GHz (opt.)"
-- NÃO CONFERIDO no guia oficial em PDF da Wi-Fi Alliance (redireciona para login); a correspondência foi conferida na HPE Aruba acima e no anúncio abaixo.
+- Wi-Fi 7 e as faixas — https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7 (lido em 22/12/2026) — "enhances performance across the 2.4 GHz, 5 GHz, and 6 GHz bands"; a página não diz se o 6 GHz é obrigatório. O texto da apostila diz "2,4, 5 e 6 GHz (o 6 GHz pode faltar no equipamento)", com base na tabela da HPE Aruba acima ("6 GHz (opt.)"). O guia em PDF da Wi-Fi Alliance continua NÃO CONFERIDO (pede login).
 - Anúncio dos nomes de geração em 03/10/2018; Wi-Fi 6 = 802.11ax, Wi-Fi 5 = ac, Wi-Fi 4 = n; marca Wi-Fi® — https://www.wi-fi.org/node/35672 — "October 3, 2018" / "easily differentiate between Wi-Fi® technologies"
 - Limite de RTS (RTS threshold) — https://www.cisco.com/c/dam/assets/sol/sb/isa500_emulator/help/guide/ae1269129.html — "The RTS threshold determines the packet size that requires a Request To Send (RTS)/Clear To Send (CTS) handshake before sending"
 - 802.11b 11 Mbps; 802.11g 54 Mbps em 2,4 GHz; 802.11a 54 Mbps em 5 GHz; canais 1, 6, 11; CSMA/CA — https://www3-realm.cisco.com/en/US/docs/solutions/Enterprise/Mobility/vowlan/41dg/vowlan_ch3.html — "IEEE 802.11b provides rates of 1, 2, 5.5, and 11 Mbps." / "only three non-overlapping (and thus, non-interfering) channels: 1, 6, and 11" / "The IEEE 802.11 MAC is a Carrier Sense Multiple Access-Collision Avoidance (CSMA-CA) algorithm"
@@ -342,7 +342,7 @@ Todas conferidas com WebFetch em 15/12/2026. Formato: item conferido — URL —
 - LDAP — https://www.rfc-editor.org/rfc/rfc4511.html — "LDAP provides access to distributed directory services that act in accordance with X.500 data and service models."
 - LDAP 389 / LDAPS 636 — IANA ?search=ldap — "ldap 389 tcp Lightweight Directory Access Protocol" / "ldaps 636 tcp ldap protocol over TLS/SSL (was sldap)"
 - SNMP 161/162 — IANA ?search=snmp — "snmp 161 udp SNMP" / "snmptrap 162 udp SNMPTRAP"
-- NÃO CONFERIDO: TRACE como método "seguro" (MDN de segurança não cita TRACE; a seção 9 da RFC 9110 não abriu por limite de tamanho). Tirado do texto: o capítulo lista só GET, HEAD e OPTIONS como seguros.
+- TRACE seguro — https://www.rfc-editor.org/rfc/rfc9110.txt §9.2.1 (lido em 22/12/2026) — "Of the request methods defined by this specification, the GET, HEAD, OPTIONS, and TRACE methods are defined to be safe." Tabela 7 (§9.3.8 e seguintes): TRACE seguro e idempotente; CONNECT não seguro e não idempotente. O capítulo 10 passou a citar o TRACE. PATCH — https://www.rfc-editor.org/rfc/rfc5789.txt — "PATCH is neither safe nor idempotent" (a mesma RFC diz que uma requisição PATCH pode ser emitida de modo idempotente).
 
 ### 11-ferramentas-e-gerencia
 
@@ -447,8 +447,8 @@ Todas conferidas com WebFetch em 15/12/2026. Formato: item conferido — URL —
 
 ### Acréscimos ao capítulo 10
 - SPF em TXT — https://www.rfc-editor.org/rfc/rfc7208.html — "SPF records MUST be published as a DNS TXT (type 16) Resource Record (RR) [RFC1035] only." / "v=spf1"
-- NÃO CONFERIDO literal: "Telnet não tem criptografia". A RFC 4251 só diz que o SSH é muito mais seguro que o telnet. Mantido no texto por ser o motivo da comparação; sem fonte literal aberta nesta sessão.
-- NÃO CONFERIDO literal: no fim da concessão sem renovação o cliente para de usar o endereço (seção 4.4.5 da RFC 2131 lida só nos trechos de T1/T2).
+- Telnet sem criptografia — https://www.rfc-editor.org/rfc/rfc2946.txt (lido em 22/12/2026) — "The Telnet protocol has no form of protection from some intervening gateway looking at IP packets as they travel through the network. This is especially dangerous when passwords are sent as clear text over the network."; porta 23 — https://www.rfc-editor.org/rfc/rfc854.txt — "this protocol is assigned server port 23 (27 octal)". RFC 4251: o SSH dá "a much higher level of security than that offered by older solutions (e.g., telnet [RFC0854]". RESOLVIDO.
+- Fim da concessão DHCP — https://www.rfc-editor.org/rfc/rfc2131.txt §4.4.5 (lido em 22/12/2026) — "If the lease expires before the client receives a DHCPACK, the client moves to INIT state, MUST immediately stop any other network processing"; RENEWING: "sends (via unicast) a DHCPREQUEST"; REBINDING: "sends (via broadcast) a DHCPREQUEST". RESOLVIDO.
 
 ### Acréscimos ao capítulo 12
 - VPN de túnel — https://csrc.nist.gov/glossary/term/tunnel_vpn — "An SSL connection that allows a remote user to securely access a wide variety of protocols and applications,"
@@ -458,13 +458,13 @@ Todas conferidas com WebFetch em 15/12/2026. Formato: item conferido — URL —
 
 ### Acréscimos ao capítulo 11
 - Contas (PRI e DSCP) em work07/D/contas11.py.
-- NÃO CONFERIDO literal: "a comunidade vai aberta (em texto) na rede" no v1/v2c. A RFC 1157 define a comunidade como sequência de octetos e não trata de segurança; a RFC 3411 diz que o v3 trouxe autenticação e privacidade. Mantido como consequência.
+- Comunidade SNMP aberta — https://www.rfc-editor.org/rfc/rfc3410.txt §8.2 (lido em 22/12/2026) — "Protocol operations via SNMPv1 and SNMPv2c message wrappers support only trivial authentication based on plain-text community strings and, as a result, are fundamentally insecure." RESOLVIDO.
 - Raciocínio, sem fonte literal: "IntServ escala mal" (decorre do estado por fluxo em cada roteador, RFC 1633).
 
-### Pendências menores (todas no texto, sem trecho literal conferido)
-- Cap. 10: RENEWING por unicast ao mesmo servidor e REBINDING por broadcast (RFC 2131 §4.4.5, só os trechos de T1/T2 foram lidos literalmente).
-- Cap. 10: "100 Continue" como exemplo de 1xx (a página do MDN lida listou as classes; o código 100 não foi citado no trecho).
-- Cap. 11: ping do Linux contínuo sem -c (o man7 só sugere isso: "if the program is terminated with a SIGINT, a brief summary is displayed").
+### Pendências menores (resolvidas em 22/12/2026)
+- Cap. 10: RENEWING por unicast e REBINDING por broadcast: RESOLVIDO (RFC 2131 §4.4.5, trechos na linha acima).
+- Cap. 10: "100 Continue" — https://www.rfc-editor.org/rfc/rfc9110.txt §15.2.1 — "The 100 (Continue) status code indicates that the initial part of a request has been received and has not yet been rejected by the server." RESOLVIDO.
+- Cap. 11: ping do Linux sem -c — https://man7.org/linux/man-pages/man8/ping.8.html (iputils, lido em 22/12/2026) — "-c count: Stop after sending count ECHO_REQUEST packets."; sem a opção não há contagem e o ping segue até ser interrompido ("if the program is terminated with a SIGINT, a brief summary is displayed"). Leitura do trecho, sem frase literal "roda para sempre": resolvido por dedução da opção -c.
 - Cap. 11: tamanho dos capítulos fica entre 17,8 e 18,7 mil caracteres com o código dos SVG (texto sem SVG: 10 a 12 mil).
 
 ## Capítulos 13 a 15 (completar pelo edital PGE-RS 2021, Fundatec, Analista de Informática, itens 5.1 a 5.10)
@@ -490,3 +490,21 @@ Consultas em 15/12/2026. "Doutrina" marca o que está no texto como conhecimento
 - CUPS — https://www.cups.org/ — "The standards-based, open source printing system developed by Apple." / "CUPS uses IPP Everywhere™ to support printing to local and network printers."
 - NÃO CONFERIDO: página da Microsoft sobre servidor de impressão no Windows Server (não abriu). O trecho sobre a função de serviços de impressão e o console de gerenciamento ficou como Doutrina.
 - Doutrina: smb.conf; NFS; permissão de compartilhamento combinada com NTFS (vale a mais restritiva); spooler e fila travada; tabela de configuração de DNS, DHCP, web, e-mail e comunicação; open relay; Apache e Nginx; porta 3128 do Squid; proxy transparente e reverso; filtragem de conteúdo e inspeção TLS; passos do certificado (chaves, CSR, AC, cadeia, renovação); portas de SGBD; firewall negando por padrão; Zabbix e Nagios.
+
+
+## Conferências de 22/12/2026 (passo 2, revisão Sonnet)
+
+Textos integrais baixados com curl e pesquisados com grep em 22/12/2026. Trechos literais:
+- RFC 1122 §1.1.3 (https://www.rfc-editor.org/rfc/rfc1122.txt): camadas "Application Layer", "Transport Layer", "Internet Layer", "Link Layer"; sobre a Aplicação: "essentially combines the functions of the top two layers -- Presentation and Application -- of the OSI reference model." (as duas de cima, não as três; o capítulo 2 diz as duas versões).
+- RFC 8200 §4.1 (https://www.rfc-editor.org/rfc/rfc8200.txt): ordem "Hop-by-Hop Options header; Destination Options header (note 1); Routing header; Fragment header; Authentication header (note 2); Encapsulating Security Payload header (note 2); Destination Options header (note 3); Upper-Layer header"; "note 3: for options to be processed only by the final destination of the packet." Confere com o capítulo 7.
+- RFC 5321 (https://www.rfc-editor.org/rfc/rfc5321.txt): comandos "MAIL FROM:<reverse-path>", "RCPT TO:<forward-path>", EHLO, DATA, QUIT; respostas "354  Start mail input; end with <CRLF>.<CRLF>", "250  Requested mail action okay, completed", "221  <domain> Service closing transmission channel", "550  Requested action not taken: mailbox unavailable"; classes "2yz Positive Completion", "3yz Positive Intermediate", "4yz Transient Negative Completion", "5yz Permanent Negative Completion". Usado no bloco "O diálogo SMTP" do capítulo 10.
+- FTPS — https://www.rfc-editor.org/rfc/rfc4217.txt — título "Securing FTP with TLS". SFTP como subsistema do SSH, na porta 22 (e não FTP): fontes secundárias (documentação da Progress MOVEit, https://www.progress.com/moveit-transfer/documentation/sftp-server-configuration-reference/sshsftp-protocol-discussion, e comparativos de fornecedores); a especificação do SFTP é um rascunho do IETF, não RFC: marcado como doutrina.
+- FTP, porta de dados — https://www.rfc-editor.org/rfc/rfc959.txt — o padrão do servidor é a porta L-1 (a porta de controle é L = 21, logo 20).
+- NIST SP 800-41 Rev. 1 (https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf, texto extraído com pdftotext) — "firewalls should block all inbound and outbound traffic that has not been expressly permitted by the firewall policy ... This practice, known as deny by default"; "some firewalls check traffic against rules in a sequential manner until a match is found" (o texto do capítulo 12 passou a dizer "em muitos firewalls").
+- Portas, conferidas no registro da IANA (https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.csv, baixado em 22/12/2026): ftp-data 20, ftp 21, ssh 22, telnet 23, smtp 25, domain 53, bootps 67, bootpc 68, pop3 110, ntp 123, imap 143, snmp 161, snmptrap 162, bgp 179, ldap 389, submissions 465, syslog 514/udp, router 520/udp, submission 587, ldaps 636, imaps 993, pop3s 995, ms-sql-s 1433, mysql 3306, sip 5060, sips 5061, postgresql 5432, syslog-tls 6514, dhcpv6-client 546, dhcpv6-server 547, isakmp 500, ipsec-nat-t 4500, traceroute 33434. Atenção: 1521 está registrado na IANA como "ncube-lm" (é a porta padrão do Oracle, mas o registro não é do Oracle) e 3128 como "ndl-aas" (é a porta padrão do Squid, não o registro). O capítulo 15 passou a dizer "porta padrão" e a avisar do 1521.
+- Squid, porta padrão — http://www.squid-cache.org/Doc/config/http_port/ — "Squid normally listens to port 3128".
+- Samba, smb.conf — https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html — "Each section in the configuration file (except for the [global] section) describes a shared resource." / "Parameters in this section apply to the server as a whole."
+- Modem: ITU-T V.90 (https://www.itu.int/rec/T-REC-V.90): até 56 kbit/s no sentido do usuário e até 33,6 kbit/s no outro; ADSL, ITU-T G.992.1 (https://www.itu.int/rec/T-REC-G.992.1): assimétrico (mínimo de 6,144 Mbit/s de descida e 640 kbit/s de subida). Frame Relay: especificação cobre camadas física e de enlace e nasceu do X.25 sem a sobrecarga da camada de rede (fontes: Wikipedia e material da Washington University, lidos pelo resumo da busca; Q.922 é a versão melhorada do LAPD). "Substituído por MPLS e Metro Ethernet" continua doutrina.
+- 1000BASE-LX — IEEE 802.3z: 550 m em fibra multimodo e 5 km em monomodo; 1000BASE-LX10 (IEEE 802.3ah-2004): 10 km. Fontes: resumos de busca da Cisco (a Cisco diz que o seu GBIC LX/LH chega a 10 km contra os 5 km do padrão), do kb.wisc.edu/7829 e do itwissen.info. A tabela do capítulo 13 dizia "até 10 km" (fonte TechTarget); corrigida.
+- 10GBASE-T em Cat 6: o IEEE 802.3an trabalhou com "55 m a 100 m" em cabeamento Cat 6; 55 m é o valor típico de projeto e depende do ruído entre cabos vizinhos (resumo de busca; o texto do padrão é pago). O capítulo 3 passou a dizer "cerca de 55 m".
+- Wi-Fi 7 — ver a linha de 22/12/2026 no grupo B (Wi-Fi Alliance: 2,4, 5 e 6 GHz).

@@ -1,0 +1,126 @@
+<h2>XCP-ng: virtualização com o hipervisor Xen</h2>
+
+<p><strong>XCP-ng</strong> (Xen Cloud Platform, next generation) é uma plataforma de virtualização de <strong>código aberto</strong> construída sobre o hipervisor <strong>Xen</strong>. É a sucessora moderna do XCP, e sua origem é uma versão de código aberto do <strong>Citrix XenServer</strong>; hoje é um projeto da comunidade com apoio da empresa Vates. É distribuída como uma imagem ISO que se instala <strong>direto no hardware</strong>, já pronta para rodar VMs.</p>
+<p>Este capítulo segue a documentação oficial do <strong>XCP-ng 8.3 LTS</strong>, a versão com suporte (até 30/11/2028). A 9.0 existe só como versão de teste (alfa de 18/12/2026).</p>
+
+<h3>Hipervisor de tipo 1</h3>
+<p>O Xen é um hipervisor de <strong>tipo 1</strong> (bare metal): ele arranca no próprio hardware, sem um sistema operacional comum por baixo (a documentação do XCP-ng o desenha como "type-1"). Acima dele ficam os <strong>domínios</strong>. O primeiro é o <strong>dom0</strong>, o domínio de controle, um Linux que tem os drivers dos dispositivos e executa o gerenciamento. O Xen é propositalmente mínimo: não tem drivers de disco nem de placa de rede, e isso fica com o dom0. Cada máquina virtual comum é um <strong>domU</strong>.</p>
+<svg viewBox="0 0 620 222" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Camadas do XCP-ng: hardware, hipervisor Xen, dom0 de controle e máquinas virtuais.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">De baixo para cima</text>
+<rect x="10" y="34" width="600" height="38" rx="8" fill="#0b4f8f"/>
+<text x="310" y="58" font-size="12.5" fill="#ffffff" text-anchor="middle">domU: as máquinas virtuais, com o sistema de cada uma</text>
+<rect x="10" y="80" width="600" height="38" rx="8" fill="#12603a"/>
+<text x="310" y="104" font-size="12.5" fill="#ffffff" text-anchor="middle">dom0: domínio de controle (XAPI, drivers, E/S das VMs)</text>
+<rect x="10" y="126" width="600" height="38" rx="8" fill="#7a4b00"/>
+<text x="310" y="150" font-size="12.5" fill="#ffffff" text-anchor="middle">Hipervisor Xen (tipo 1)</text>
+<rect x="10" y="172" width="600" height="38" rx="8" fill="#8b3158"/>
+<text x="310" y="196" font-size="12.5" fill="#ffffff" text-anchor="middle">Hardware: CPU, memória, discos e rede</text>
+</svg>
+<p>Erro comum: dizer que o dom0 <em>é</em> o hipervisor. O hipervisor é o Xen; o dom0 é uma máquina privilegiada que roda <strong>sobre</strong> ele.</p>
+<h3>Drivers paravirtualizados</h3>
+<p>No modo <strong>PV</strong> (paravirtualizado), o sistema convidado é "Xen-aware": sabe que roda sobre o Xen e conversa com ele. No modo <strong>HVM</strong> (virtualização completa), a VM enxerga um computador inteiro, com BIOS, disco e rede <strong>emulados</strong>; para isso o XCP-ng exige as extensões de virtualização do processador (Intel VT-x ou AMD-V).</p>
+<p>No XCP-ng, toda VM <strong>arranca como HVM</strong>, com dispositivos emulados. Depois que as <strong>ferramentas de VM</strong> (guest tools) estão instaladas, os <strong>drivers PV</strong> substituem os emulados. Eles dividem o trabalho em duas metades, o <em>frontend</em> no domU e o <em>backend</em> no dom0 (modelo "split-driver"), e evitam a lentidão da emulação. Por isso a documentação manda instalar sempre as ferramentas.</p>
+
+<h3>Gerenciamento</h3>
+<p>Todos os clientes conversam com a mesma interface, a <strong>XAPI</strong>.</p>
+<table>
+<tr><th>Ferramenta</th><th>O que é</th><th>Uso típico</th></tr>
+<tr><td><code>xe</code></td><td>linha de comando</td><td>administração direta do host</td></tr>
+<tr><td>XO Lite</td><td>cliente web leve embutido</td><td>um host ou pool pequeno</td></tr>
+<tr><td>Xen Orchestra (XO)</td><td>gerenciador central, web</td><td>vários hosts e pools; <strong>backup</strong></td></tr>
+<tr><td>XCP-ng Center</td><td>cliente Windows</td><td>descontinuado, sem suporte</td></tr>
+</table>
+
+<h3>Pool: o cluster do XCP-ng</h3>
+<p>Um <strong>pool</strong> reúne até <strong>64 hosts</strong> administrados como um conjunto. Um deles é o <strong>coordenador do pool</strong> (pool coordinator; nome antigo: <strong>pool master</strong>): os clientes conectam-se a ele. A documentação atual usa "coordenador", mas a banca pode usar qualquer dos dois nomes; nesta apostila aparece "master". O banco de metadados do pool é replicado nos membros.</p>
+<svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Pool: o Xen Orchestra fala com o pool master, que coordena os demais hosts, e todos acessam o armazenamento compartilhado.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Um pool com armazenamento compartilhado</text>
+<rect x="0" y="36" width="137" height="86" rx="8" fill="#0b4f8f"/>
+<text x="68.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Xen Orchestra</text>
+<text x="68.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">administração</text>
+<text x="68.5" y="100" font-size="11" fill="#ffffff" text-anchor="middle">e backup</text>
+<text x="149" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="161" y="36" width="137" height="86" rx="8" fill="#12603a"/>
+<text x="229.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Pool master</text>
+<text x="229.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">recebe a XAPI</text>
+<text x="229.5" y="100" font-size="11" fill="#ffffff" text-anchor="middle">coordena</text>
+<text x="310" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="322" y="36" width="137" height="66" rx="8" fill="#7a4b00"/>
+<text x="390.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Demais hosts</text>
+<text x="390.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">executam VMs</text>
+<text x="471" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="483" y="36" width="137" height="66" rx="8" fill="#8b3158"/>
+<text x="551.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">SR compartilhado</text>
+<text x="551.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">discos das VMs</text>
+</svg>
+<ul>
+<li>CPUs diferentes <strong>do mesmo fabricante</strong> podem compor o pool: o XAPI expõe só os recursos comuns a todos.</li>
+<li><strong>Pool homogêneo</strong> é o que tem CPUs <strong>idênticas</strong> (fabricante, modelo e recursos). <strong>Pool heterogêneo</strong> tem CPUs diferentes, com o nivelamento (masking) dos recursos. Se a questão falar em "pool homogêneo", a resposta é "CPUs idênticas".</li>
+<li>Misturar <strong>Intel e AMD</strong> exige forçar a entrada e <strong>impede a migração ao vivo</strong> entre eles.</li>
+<li>Na atualização, o <strong>master vem primeiro</strong>; nenhum membro pode ficar em versão maior que a dele.</li>
+<li><strong>Migração ao vivo</strong> move a VM ligada entre hosts, com poucos segundos de interrupção.</li>
+<li>O <strong>modo de manutenção</strong> faz o host parar de aceitar VMs e esvazia-o, migrando as VMs ligadas para os outros membros.</li>
+<li>Um host sozinho já é um "pool de um": o pool nasce quando um segundo host entra no primeiro (<code>xe pool-join</code>).</li>
+</ul>
+
+<h3>Armazenamento: os SRs</h3>
+<p><strong>SR (Storage Repository)</strong> é o local onde ficam os discos virtuais; <strong>VDI</strong> é um disco virtual; <strong>PBD</strong> é a ligação entre um host e um SR.</p>
+<table>
+<tr><th>Tipo de SR</th><th>Compartilhado?</th><th>Provisionamento</th></tr>
+<tr><td>Local EXT</td><td>não</td><td>fino (thin)</td></tr>
+<tr><td>Local LVM</td><td>não</td><td>espesso (thick)</td></tr>
+<tr><td>NFS</td><td>sim</td><td>fino</td></tr>
+<tr><td>iSCSI, HBA e Fibre Channel</td><td>sim</td><td>espesso</td></tr>
+<tr><td>XOSTOR</td><td>sim (hiperconvergente)</td><td>fino</td></tr>
+</table>
+<p>No <strong>fino</strong>, o disco ocupa só o que foi gravado; no <strong>espesso</strong>, ocupa o tamanho inteiro desde a criação, o que pesa quando há muitos snapshots.</p>
+<p>Regra prática da tabela oficial: SR <strong>baseado em arquivo</strong> (EXT, NFS) é fino; SR <strong>baseado em bloco</strong> (LVM, iSCSI, HBA, Fibre Channel) é espesso, com uma exceção, o <strong>XOSTOR</strong>. Para guardar imagens de instalação existe um tipo especial, o <strong>SR de ISO</strong>, só de leitura.</p>
+
+<h3>Alta disponibilidade (HA)</h3>
+<p>Com HA, as VMs de um host que falhou são religadas em outro. Exige <strong>armazenamento compartilhado</strong>, onde fica também o SR de <em>heartbeat</em> (no mínimo 4 GiB, em iSCSI, NFS, XOSTOR ou Fibre Channel). Funciona com dois hosts, mas são recomendados <strong>três ou mais</strong>. Cada host sinaliza que está vivo pela <strong>rede</strong> e pelo <strong>armazenamento</strong>; o host isolado se reinicia à força (<strong>fencing</strong>), para que a mesma VM nunca grave no disco a partir de dois lugares.</p>
+<svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>HA: perda de sinal, fencing do host isolado e reinício das VMs em outro host.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">O que acontece na falha</text>
+<rect x="0" y="36" width="190" height="86" rx="8" fill="#0b4f8f"/>
+<text x="95" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Falha</text>
+<text x="95" y="80" font-size="11" fill="#ffffff" text-anchor="middle">host perde</text>
+<text x="95" y="100" font-size="11" fill="#ffffff" text-anchor="middle">o heartbeat</text>
+<text x="202" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="214" y="36" width="190" height="86" rx="8" fill="#12603a"/>
+<text x="309" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Fencing</text>
+<text x="309" y="80" font-size="11" fill="#ffffff" text-anchor="middle">host isolado</text>
+<text x="309" y="100" font-size="11" fill="#ffffff" text-anchor="middle">é reiniciado</text>
+<text x="416" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="428" y="36" width="190" height="86" rx="8" fill="#7a4b00"/>
+<text x="523" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Reinício</text>
+<text x="523" y="80" font-size="11" fill="#ffffff" text-anchor="middle">VMs sobem</text>
+<text x="523" y="100" font-size="11" fill="#ffffff" text-anchor="middle">em outro host</text>
+</svg>
+<div class="exemplo">
+<p><strong>Com HA ligado, o administrador desliga uma VM protegida por dentro do sistema convidado. O que o XCP-ng faz?</strong></p>
+<p>Como o desligamento não passou pelo gerenciamento, ele é visto como anomalia e, na configuração padrão, a VM é <strong>ligada de novo</strong>. A partir do XAPI 25.16.0, o parâmetro de pool <code>ha-reboot-vm-on-internal-shutdown=false</code> muda esse comportamento, e a VM fica desligada.</p>
+<p>Para manutenção, o host deve ser posto antes em <strong>modo de manutenção</strong>.</p>
+</div>
+
+<h3>Backup</h3>
+<p>O <strong>Xen Orchestra</strong> faz backup <strong>sem agente</strong> nas VMs: snapshots rotativos, backup completo e incremental, replicação e restauração de arquivos, em destinos NFS, SMB ou compatíveis com S3. Todo tipo de backup parte de um <strong>snapshot</strong>, então a VM pode continuar ligada; desligá-la antes (backup "offline") é uma opção para garantir a consistência do disco. Os metadados do pool também devem ser salvos (<code>xe pool-dump-database</code>).</p>
+
+<div class="atencao">
+<ul>
+<li>Xen é tipo 1; o dom0 é o domínio de controle, não o hipervisor.</li>
+<li>HA depende de armazenamento compartilhado.</li>
+<li>Atualize o pool master antes dos demais.</li>
+<li>SR local não serve para HA.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>XCP-ng: código aberto, sobre o Xen, sucessor do XCP (origem: versão aberta do XenServer).</li>
+<li>dom0 controla; domU são as VMs; XAPI é a interface.</li>
+<li>xe, XO Lite e Xen Orchestra.</li>
+<li>Pool de até 64 hosts com um master.</li>
+<li>SR guarda os discos; VDI é o disco.</li>
+</ul>
+</div>

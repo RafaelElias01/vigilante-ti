@@ -2,7 +2,7 @@
 
 Levantamento de 17/12/2026, para planejar o estudo enquanto o edital novo não sai. Base: [EDITAL-2022.md](EDITAL-2022.md) e os textos em `editais/`.
 
-Método (conferir o nome por extenso **e a sigla**, ex.: "Extreme Programming" e "XP"; a primeira auditoria de 22/12/2026 errou por buscar só um deles): busca de termos nos capítulos de `apostilas/*/capitulos/` e na prévia `apostila-14-previa/`. **Mostra onde o assunto é citado, não se a profundidade basta para a banca.** Português, Raciocínio Lógico, Ética e Legislação não entram aqui.
+Método (conferir o nome por extenso **e a sigla**, ex.: "Extreme Programming" e "XP"; a primeira auditoria de 22/12/2026 errou por buscar só um deles): busca de termos nos capítulos de `apostilas/*/capitulos/` e nas apostilas 14 a 17 (antes prévias). **Mostra onde o assunto é citado, não se a profundidade basta para a banca.** Português, Raciocínio Lógico, Ética e Legislação não entram aqui.
 
 ## Sem cobertura
 

@@ -558,8 +558,7 @@ artigo em vez de transcrevê-lo, isso está dito.
 ### PENDENTE
 - Súmula 473 do STF (autotutela), citada no capítulo como "no mesmo sentido": a página oficial do STF (https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=1602, achada na busca) falhou ao abrir (client_error) em 15/12/2026. A regra ensinada está conferida pela Lei 9.784/1999, art. 53.
 - Súmula 365 do STF (pessoa jurídica não tem legitimidade para ação popular): não procurada em página oficial; o capítulo não cita a súmula, só a regra.
-- CF, art. 74, § 1º: o texto literal não foi encontrado em página oficial; conferido pela remissão da IN TCU 84/2020 à "responsabilidade solidária" "nos termos do § 1º do art. 74".
-- CF, arts. 70 (caput) e 71 (incisos I, II, VIII, IX, X e § 3º): conferidos pela descrição da página "Competências do TCU", que resume os dispositivos; não obtive a transcrição literal desses incisos em página oficial. A página do STF "CF 35 anos" falhou ao abrir (client_error).
+- (Resolvido em 22/12/2026) CF, arts. 70, 71 (I, II, VIII, IX, X e § 3º), 74, § 1º, e 75: texto literal lido na CF compilada do Planalto (WebFetch, offset 200000); trechos no fim deste arquivo.
 
 ---
 
@@ -645,7 +644,7 @@ Observação: as páginas do STF (portal.stf.jus.br e o PDF da ADI em stf.jus.br
 - LIA, art. 17-B, II: "a reversão à pessoa jurídica lesada da vantagem indevida obtida, ainda que oriunda de agentes privados."
 - LIA, art. 23, caput: "A ação para a aplicação das sanções previstas nesta Lei prescreve em 8 (oito) anos, contados a partir da ocorrência do" / "ou, no caso de infrações permanentes, do dia em que cessou a permanência."
 - LIA, art. 23, § 4º: "O prazo da prescrição referido no caput deste artigo interrompe-se:"
-- LIA, art. 23, § 5º: "pela metade do prazo previsto no caput deste artigo"
+- LIA, art. 23, § 5º: "pela metade do prazo previsto no caput deste artigo" (ANULADO pelo STF nas ADIs 7156 e 7236, 1º/7/2026: ver "Conferência Opus 22/12/2026" no fim deste arquivo; o capítulo ensina a regra atual)
 
 ### Decisões do STF
 - ADI7042, ementa, item 2: "legitimidade ativa concorrente e disjuntiva entre o Ministério Público e as pessoas jurídicas interessadas"
@@ -657,7 +656,7 @@ Observação: as páginas do STF (portal.stf.jus.br e o PDF da ADI em stf.jus.br
 - "Rol taxativo" do art. 11: leitura da expressão legal "caracterizada por uma das seguintes condutas".
 
 ### PENDENTE
-- Nenhuma regra de lei do capítulo ficou sem conferência. Observação para quem revisa: o capítulo não trata do art. 12, § 1º (perda da função pública) nem de outros pontos da Lei 14.230/2021 cuja eficácia o STF discute em outras ações (por exemplo, a ADI 7236); não foi possível abrir as páginas do STF para conferir o estado atual dessas ações.
+- (Resolvido em 22/12/2026) Estado das ADIs 7156 e 7236 conferido na notícia oficial da PGR/MPF de 1º/7/2026 (ver fim do arquivo). Texto antigo da observação: o capítulo não trata do art. 12, § 1º (perda da função pública) nem de outros pontos da Lei 14.230/2021 cuja eficácia o STF discute em outras ações (por exemplo, a ADI 7236); não foi possível abrir as páginas do STF para conferir o estado atual dessas ações.
 
 ---
 
@@ -767,7 +766,7 @@ Trechos literais devolvidos pela ferramenta de leitura (limite de cerca de 120 c
 
 ## Caps. 13 a 16: Direito Constitucional (Constituição Federal)
 
-Fonte: Constituição Federal compilada no Planalto (https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm), lida no navegador em 15/12/2026, já com as emendas até a EC 141/2026. Trechos literais entre aspas; o resto é resumo do dispositivo.
+Fonte: Constituição Federal compilada no Planalto (https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm), lida no navegador em 15/12/2026, já com as emendas até a EC 141/2026. Em 22/12/2026 o quadro de emendas do Planalto foi relido até a EC 143/2026 e os capítulos 09, 14 e 15 receberam as EC 139, 141 e 142 (ver "Conferência Opus 22/12/2026" no fim deste arquivo). Trechos literais entre aspas; o resto é resumo do dispositivo.
 
 Art. 1º caput "...constitui-se em Estado Democrático de Direito e tem como fundamentos:" I soberania II cidadania III dignidade da pessoa humana IV valores sociais do trabalho e da livre iniciativa V pluralismo político
 Par. único "Todo o poder emana do povo, que o exerce por meio de representantes eleitos ou diretamente, nos termos desta Constituição."
@@ -932,7 +931,7 @@ Outros com PGE: art. 82 XV (Governador) "atribuir caráter jurídico-normativo a
 
 
 ## LC 10.098/1994 (Estatuto e Regime Jurídico Único dos servidores civis do RS)
-Fonte: PDF oficial "lc-10098-1994-estatuto-servidores-civis-atualizado", rrf.rs.gov.br (portal do Estado), atualizado até LC 15.680/2021. Deveres/proibições/penas conferidos na compilação conjur (até LC 13.925/2012). PENDENTE: rol de prescrição e prazos do PAD (texto não alcançado); conferir na AL-RS.
+Fonte: PDF oficial "lc-10098-1994-estatuto-servidores-civis-atualizado", rrf.rs.gov.br (portal do Estado), atualizado até LC 15.680/2021. Deveres/proibições/penas conferidos na compilação conjur (até LC 13.925/2012). (Resolvido em 22/12/2026: compilação oficial da AL-RS até a LC 16.181/2024 lida por inteiro; ver fim do arquivo.)
 - art. 6º provimento efetivo "dependerá de aprovação prévia em concurso público de provas ou de provas e títulos"
 - art. 7º requisitos de ingresso (nacionalidade, quitação militar/eleitoral, 18 anos, aptidão física e mental, direitos políticos, condições do cargo)
 - art. 10 "São formas de provimento de cargo público:" nomeação, readaptação, reintegração, reversão, aproveitamento e recondução
@@ -991,12 +990,12 @@ Fonte: texto original (aspgers.org.br) + Lei 14.668/2014 compilada até Lei 16.1
 - Lei 14.668/2014 "Reorganiza o Quadro de Pessoal dos Serviços Auxiliares da Procuradoria-Geral do Estado": Técnico Administrativo e Técnico em Informática (nível médio, graus A-D); Analistas (superior, graus A-C) incl. Analista de Informática; escolaridade "Curso superior, com habilitação na área de processamento eletrônico de dados ou equivalente."; 40h semanais
 - promoção de grau a grau alternando antiguidade e merecimento (1ª vaga antiguidade), 2 anos no grau, sem estágio probatório em curso, apurada no último dia útil de abril; progressão nível I->II após 1 ano + avaliação de títulos/cursos
 - Atribuições do Analista de Informática: projetar, desenvolver, implantar e manter sistemas; segurança de equipamentos e dados; treinar; documentar e elaborar manuais
-- ATENÇÃO: Lei 16.165/2024 e Resolução PGE 316/2026 (8º concurso dos Serviços Auxiliares, DOE 21/09/2026) falam em carreira de Analista e Técnico em TI; estrutura pode ter mudado. PENDENTE: conferir com o novo edital.
+- ATENÇÃO: Lei 16.165/2024 e Resolução PGE 316/2026 (8º concurso dos Serviços Auxiliares, DOE 21/09/2026) falam em carreira de Analista e Técnico em TI; estrutura mudou. (Resolvido em 22/12/2026: capítulo 18 reescrito pela compilação oficial da AL-RS da Lei 13.380 até a LC 16.181/2024; ver fim do arquivo. O texto acima, da Lei 14.668/2014, é histórico.)
 
 ### PENDENTE
 
-- LC 10.098: prazos do processo administrativo disciplinar e prescrição (fora da apostila até conferir).
-- Carreira dos serviços auxiliares: conferir Lei 16.165/2024 e o edital novo.
+- (Resolvido em 22/12/2026) LC 10.098 e Lei 13.380: compilações oficiais da AL-RS lidas; ver fim do arquivo.
+- Edital novo dos Serviços Auxiliares (Res. PGE 316/2026): não lido; a apostila segue a lei.
 
 ---
 
@@ -1130,12 +1129,12 @@ Título III Sinapir: Art. 47 "como forma de organização e de articulação vol
 Cap. IV Ouvidorias e acesso à Justiça: Art. 51 Ouvidorias Permanentes em Defesa da Igualdade Racial, no Legislativo e Executivo federais. Art. 52 acesso a Ouvidoria, Defensoria, MP e Judiciário; par. único mulheres negras em situação de violência. Art. 53 coibir violência policial. Art. 54 discriminação por servidores (Lei 7.716). Art. 55 ação civil pública (Lei 7.347).
 Cap. V Financiamento: Art. 56 PPA/LOA da União observam ações afirmativas; Art. 57 fontes (transferências, doações).
 Disposições finais: Art. 58 medidas não excluem outras; Art. 60 altera Lei 7.716 (art. 4 §2 exigir aparência própria de raça em recrutamento: multa e prestação de serviços); Art. 62 Lei 7.347 art. 13 §2 (dinheiro de condenação por discriminação étnica vai ao fundo); Art. 63 Lei 10.778; Art. 64 Lei 7.716 art. 20 §3 III (interdição de páginas na internet). Art. 65 vigência 90 dias.
-Observação: o Estatuto não cria crime novo próprio; altera a Lei 7.716. Lei 12.990/2014 (cotas em concursos federais) foi substituída pela Lei 15.142/2025 — PENDENTE conferir antes de citar.
+Observação: o Estatuto não cria crime novo próprio; altera a Lei 7.716. A apostila não trata de cotas em concursos federais (Lei 12.990/2014 e lei posterior): tema fora dos itens do edital, não conferido.
 
 ### Lei RS 13.694/2011 (Estatuto da Igualdade Racial e de Combate à Intolerância Religiosa do RS)
-Texto oficial (ww3.al.rs.gov.br/filerepository/repLegis/arquivos/13.694.pdf) inacessível em 15/12/2026 (timeout no navegador e no fetch). LegisWeb não tem. PENDENTE conferir texto literal.
+Texto oficial (ww3.al.rs.gov.br/filerepository/repLegis/arquivos/13.694.pdf) inacessível em 15/12/2026; baixado e lido por inteiro em 22/12/2026 (ver fim do arquivo).
 O que foi confirmado, só pelo portal oficial do Governo do RS (estado.rs.gov.br, "Governo do Estado institui o Estatuto da Igualdade Racial"):
-- autoria dep. Raul Carrion, sancionada pelo governador Tarso Genro, DOE de 20/01/2011 (outra fonte jornalística diz 21/01: data PENDENTE);
+- autoria dep. Raul Carrion, sancionada pelo governador Tarso Genro, DOE nº 015, de 20/01/2011 (confirmado no cabeçalho do texto oficial da AL-RS em 22/12/2026);
 - objetivo: superar preconceito, discriminação e desigualdades raciais no RS;
 - saúde: "acesso universal e igualitário ao Sistema Único de Saúde (SUS)"; quilombolas com "incentivos específicos" (condições ambientais etc.);
 - educação: ações afirmativas para acesso da população negra à educação pública em todos os níveis, proporcional à participação na população do Estado;
@@ -1145,8 +1144,8 @@ Regra: questões só sobre esses pontos gerais; nada de número de artigo.
 
 ### PENDENTE
 
-- Lei RS 13.694/2011: texto oficial inacessível em 15/12/2026; questões só sobre os pontos gerais confirmados no portal do Governo do RS.
-- Lei 12.990/2014 e Lei 15.142/2025 (cotas em concursos): fora da apostila até conferir.
+- (Resolvido em 22/12/2026) Lei RS 13.694/2011: texto oficial da AL-RS lido por inteiro.
+- Cotas em concursos federais: não tratadas na apostila (fora do edital).
 
 ## Complemento de 16/12/2026: processo disciplinar da LC 10.098 e Lei estadual 13.694/2011
 
@@ -1189,5 +1188,56 @@ O site de legislação da Assembleia (al.rs.gov.br, todos os endereços) continu
 
 ### Ficou sem conferência em fonte oficial
 - Constituição do RS: emendas depois da EC 85/2023 (lida em cópia não oficial do texto da Assembleia).
-- LC 10.098: arts. 244 a 246 na redação atual (a cópia da Polícia Civil foi lida só até o art. 221); leis posteriores a 2015 além da LC 15.450/2020 e da LC 16.181/2024 não foram procuradas uma a uma.
-- Leis 15.612/2021 e 13.694/2011: alterações posteriores à publicação original.
+- (Resolvido em 22/12/2026) LC 10.098: compilação oficial da AL-RS até a LC 16.181/2024, arts. 244 a 246 incluídos.
+- Lei 15.612/2021: alterações posteriores à publicação original (continua sem conferência: a AL-RS não tem compilação dela no repositório; endereço devolveu 404).
+- Lei 13.694/2011: a AL-RS não tem compilação (404 em repLegisComp em 22/12/2026), o que indica, sem provar, que não houve alteração.
+
+## Conferência Opus 22/12/2026 (passo 2)
+
+Como foi lido: Planalto pelo WebFetch (citações curtas; curl recusado pelo site); Assembleia Legislativa do RS (AL-RS) por curl + pdftotext; notícia oficial da PGR/MPF por curl. As páginas do STF devolveram 403 (não contornado).
+
+### Constituição Federal (Planalto compilado, lido 22/12/2026)
+- Quadro de emendas: EC 139/2026 (Tribunais de Contas; arts. 31 e 75), EC 141/2026 (jornada e repouso; art. 7º), EC 142/2026 (segurança pública; arts. 5º, 15, 24 e outros), EC 143/2026 (vários artigos: 17, 37, 100, 149, 195 e outros; o capítulo 05 só depende do art. 37, em que entraram o inciso X-A e o § 19).
+- Art. 75, caput (EC 139/2026): "Os Tribunais de Contas são instituições permanentes, essenciais ao exercício do controle externo,"
+- Art. 75, parágrafo único: "As Constituições estaduais disporão sobre os Tribunais de Contas respectivos, que serão integrados por sete Conselheiros."
+- Art. 70, caput: "A fiscalização contábil, financeira, orçamentária, operacional e patrimonial da União"
+- Art. 71, I: "apreciar as contas prestadas anualmente pelo Presidente da República, mediante parecer prévio" / II: "julgar as contas dos administradores e demais responsáveis por dinheiros, bens e valores públicos" / VIII: "aplicar aos responsáveis, em caso de ilegalidade de despesa ou irregularidade de contas, as sanções previstas em lei" / IX: "assinar prazo para que o órgão ou entidade adote as providências necessárias" / X: "sustar, se não atendido, a execução do ato impugnado, comunicando a decisão à Câmara dos Deputados e ao Senado Federal;" / § 3º: "As decisões do Tribunal de que resulte imputação de débito ou multa terão eficácia de título executivo."
+- Art. 74, § 1º: "Os responsáveis pelo controle interno, ao tomarem conhecimento de qualquer irregularidade ou ilegalidade," (segue: darão ciência ao TCU, sob pena de responsabilidade solidária).
+- Art. 31, § 4º: vedada a criação de Tribunais, Conselhos ou órgãos de Contas Municipais; EC 139/2026 acrescentou a vedação de extinguir os existentes (resumo da ferramenta, sem trecho literal longo).
+- Art. 5º, LXXX (EC 142/2026): tutela judicial efetiva às vítimas de crime; art. 15, III-A (EC 142/2026): "prisão provisória, durante o período de recolhimento"; art. 24, XVII (EC 142/2026): "segurança pública e defesa social".
+- EC 141/2026, art. 7º, XV: repouso semanal remunerado de "2 (dois) dias"; art. 6º da emenda: 42 horas semanais 2 meses após a publicação (16/10/2026) e 40 horas um ano depois.
+
+### Lei 8.429/1992 e ADIs 7156 e 7236
+- Notícia oficial da PGR/MPF, "Supremo anula dispositivo que reduzia pela metade o prazo de prescrição da ação de improbidade", publicada 01/07/2026, https://www.mpf.mp.br/o-mpf/unidades/procuradoria-geral-da-republica-pgr/noticias/supremo-anula-dispositivo-que-reduzia-pela-metade-o-prazo-de-prescricao-da-acao-de-improbidade, lida 22/12/2026: "anulou, nesta quarta-feira (1º), o dispositivo da Lei de Improbidade Administrativa (Lei nº 8429/1992) que reduzia de oito para quatro anos o prazo de prescrição" / "O Supremo também limitou em 20 anos o tempo total de duração do processo" / "a absolvição criminal não encerra a ação de improbidade administrativa de forma automática". Fonte secundária oficial (o acórdão do STF não abriu: 403).
+
+### Lei 9.784/1999 (Planalto compilado, lido 22/12/2026)
+- Art. 49-A (Lei 14.210/2021): decisão coordenada quando a matéria exigir a participação de "3 (três) ou mais setores, órgãos ou entidades", em caso de relevância da matéria (I) e de discordância que prejudique a celeridade (II); art. 49-B: interessados podem participar como ouvintes.
+
+### Lei 11.340/2006 (Planalto compilado, lido 22/12/2026)
+- Art. 7º, VI (Lei 15.384/2026): "a violência vicária, entendida como qualquer forma de violência praticada contra descendente, ascendente"
+- Art. 16-A (Lei 15.438/2026): "a ofendida decai do direito de queixa ou de representação se não o exerce no prazo de 12 (doze) meses"
+- Art. 12-C, § 1º: "o juiz será comunicado no prazo máximo de 24 (vinte e quatro) horas"; art. 24-A: "reclusão, de 2 (dois) a 5 (cinco) anos, e multa." (Lei 14.994/2024); § 2º: "Na hipótese de prisão em flagrante, apenas a autoridade judicial poderá conceder fiança."
+- Art. 23, VI: auxílio-aluguel "por período não superior a 6 (seis) meses" (Lei 14.674/2023); art. 22, VIII (Lei 15.383/2026): "monitoração eletrônica".
+
+### Lei 12.288/2010 (Planalto compilado, lido 22/12/2026)
+- Art. 31: "é reconhecida a propriedade definitiva, devendo o Estado emitir-lhes os títulos respectivos." Única lei de 2023 a 2026 que a altera: Lei 14.553/2023 (art. 39, §§ 8º e 9º; art. 49, § 4º).
+
+### Lei RS 13.694/2011 (texto oficial da AL-RS)
+- https://ww3.al.rs.gov.br/filerepository/repLegis/arquivos/13.694.pdf, lido por inteiro 22/12/2026 ("publicada no DOE nº 015, de 20 de janeiro de 2011"; 24 artigos; capítulos I a VI).
+- Art. 1º, § 3º: "considerar-se-á negro aquele que se declare, expressamente, como negro, pardo, mestiço de ascendência africana, ou através de palavra ou expressão equivalente que o caracterize negro."
+- Art. 8º: "em especial, a doença falciforme, as hemoglobinopatias, o lúpus, a hipertensão, o diabetes e os miomas."
+- Art. 17: "igualdade de oportunidades aos negros no acesso aos cargos públicos, proporcionalmente a sua parcela na composição da população do Estado"
+- Art. 19: "será reconhecida a propriedade definitiva das mesmas, estando o Estado autorizado a emitir-lhes os títulos respectivos"
+- Art. 24: "Esta Lei entra em vigor 120 (cento e vinte) dias após sua publicação."
+
+### Lei RS 13.380/2010 (compilação oficial da AL-RS, "atualizada até a LC 16.181, de 7/10/2024")
+- https://ww3.al.rs.gov.br/filerepository/repLegisComp/Lei%20n%C2%BA%2013.380.pdf, lida 22/12/2026: art. 13 (ingresso no grau inicial e no nível I; estágio probatório de 3 anos); art. 15-B, IX e XIII (Analista de Tecnologia da Informação; Engenheiro de Dados; redação da Lei 16.165/2024); art. 15-C (Técnico Administrativo e Técnico em Tecnologia da Informação; LC 16.181/2024); art. 17 (graus A a F, níveis I a III); art. 19, §§ 1º, 4º e 6º (promoção alternada, começando por antiguidade; interstício de 4 anos nos graus A e B e 5 anos nos graus C a F); art. 21 (progressão por avaliação anual: 2 anos nos graus A e B, 3 anos nos graus C a F); Anexo III (escolaridade do Analista de TI: "Curso superior em ciência da computação, engenharia da computação, sistemas de informação, ou equivalente com habilitação para atuar na área de tecnologia da informação.").
+
+### LC RS 10.098/1994 (compilação oficial da AL-RS até a LC 16.181/2024)
+- https://ww3.al.rs.gov.br/filerepository/repLegisComp/Lec%20n%C2%BA%2010.098.pdf, lida 22/12/2026: art. 18 (posse: prazo "prorrogável por igual período a pedido do interessado"); art. 53 (aproveitamento sem efeito e disponibilidade cassada se o servidor não entrar em exercício, "salvo doença comprovada por junta médica"); art. 200-A (LC 15.680/2021: processos "preferencialmente, por meio eletrônico, conforme regulamento"); arts. 187, 189, 190, 197 a 213, 232 e 244 a 246 conferem com o capítulo 19.
+
+### LC RS 11.742/2002 (compilação oficial da AL-RS até a LC 16.181/2024)
+- https://ww3.al.rs.gov.br/filerepository/repLegisComp/Lec%20n%C2%BA%2011.742.pdf, lida 22/12/2026: arts. 1º, 2º, 10, 11, 24 (Conselho Superior: 15 Procuradores, 6 indicados pelo Procurador-Geral e 9 pelos Procuradores, nomeados pelo Governador), 25, 30, § 1º (15 dias), 34, 35, 51 e 81, VII conferem com o capítulo 18.
+
+### Continua sem fonte oficial
+- Constituição do RS depois da EC 85/2023 (a AL-RS não devolveu a compilação: 404); Lei 15.612/2021 (só texto original); Súmulas 365 e 473 e Tema 532 do STF (site do STF: 403).

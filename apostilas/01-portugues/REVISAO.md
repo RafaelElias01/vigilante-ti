@@ -132,3 +132,78 @@ atribuições, não regras invertidas). Os itens 16 e 17 abaixo são atualizaç�
 - Todo capítulo tem ao menos um esquema colorido (regra do dono: apostilas visuais).
 - 33 questões novas (P124–P156). Ainda falta uma revisão independente desses acréscimos, como a de
   antes; o gerador passou (capítulos, banco e mínimo de 8 por capítulo).
+
+## Revisão Opus 2026-12-22 (passo 2)
+
+Revisor: agente professor (Opus), que não escreveu o material. Foco: capítulos 05 a 16, as 156 questões
+e os itens PENDENTE do `FONTES.md`. Fontes novas desta rodada (endereço e trechos no `FONTES.md`,
+seção "Conferências da revisão de 22/12/2026"): VOLP pela busca do site da ABL, Dicionário Michaelis
+on-line (só regência e defectivos) e Manual de Redação Administrativa da ALESP (2003).
+
+### O que foi conferido
+
+- As 156 questões: gabarito refeito, comentário lido, alternativas comparadas. **Nenhum gabarito errado.**
+- Regras dos capítulos contra MRPR (itens 11.2, 11.7, 11.8.1, 11.9, 11.10, 12.1, 12.2), MCSF (crase,
+  vírgula, particípios, lista de regência nominal, à medida que/na medida em que, "o mesmo"), Acordo
+  (Bases VIII a XX), VOLP (grafias, gêneros e superlativos citados) e ALESP (itens 40, 41, 45, 46, 52, 63).
+- Formato: os 17 capítulos passam no `conferirCapitulo` (um `<h2>`, sem script/style/img, tabelas de até
+  3 colunas); todos têm ao menos um SVG colorido, todos os SVG têm `<title>`.
+- Cobertura: itens P1.1 a P6.4 do PGE-RS (`apostilas/banco/pge-rs/itens.json`) e programa de Português da
+  FCC 2022 (`concursos/camara-porto-alegre-2026/EDITAL-2022.md`): todos têm capítulo.
+
+### Corrigido (antes → depois)
+
+- Cap. 01: "isto/este anunciam ou indicam o mais próximo" → "anunciam o que vem a seguir (MRPR 11.10.3)".
+- Cap. 05: "ditongo e tritongo nunca se separam; hiato sempre se separa" → "ditongo decrescente e tritongo
+  nunca se separam (Base XX, 4º e 5º); hiato se separa", com o aviso de que o Acordo permite separar
+  vogais fora de ditongo decrescente (áre-as). Resumo igual. P127: alternativa "história" → "água".
+- Cap. 06: "pró-reforma" (não está no VOLP) → "pró-europeu" (exemplo do Acordo).
+- Cap. 07: "super-resistente" → "super-revista" (Acordo); "co-herdeiro" → o VOLP registra "coerdeiro";
+  caixa "casos que o Acordo não trata" agora diz o que o VOLP registra (sub-reitor, sub-região, sub-rogar;
+  não fumante).
+- Cap. 08: "pólen/polens" → "éden/edens" (Base IX, 2º a); P048 igual. "xiita, vadiice" com nota do VOLP.
+- Cap. 09: "o champanha" saiu da lista de masculinos (o VOLP registra os dois gêneros; aviso no texto).
+- Cap. 10: "adequar" defectivo com "evite adéqua e adequo" (Michaelis); particípios de pagar, ganhar,
+  gastar, pegar com os dois auxiliares (MCSF). P063: comentário refeito pelo MCSF.
+- Cap. 11: "obedecer a e assistir a não vão para a passiva" → "em regra; assistir a (ver) não vai (MRPR)".
+  O cap. 10 dizia o contrário sobre "obedecer" (contradição entre capítulos).
+- Cap. 12: vírgula da adverbial anteposta passou a se apoiar no MCSF ("orações deslocadas").
+- Cap. 13: exemplo de adjetivo com substantivos de gêneros diferentes era "língua e literatura
+  portuguesas" (dois femininos!) → "comércio e navegação costeiros" (ALESP, item 63).
+- Cap. 14: tabela de regência nominal refeita pela lista do MCSF (alheio a/de; compatível com; dúvida
+  sobre/em/acerca de); "esquecer/lembrar" reescrito: o Michaelis registra "esquecer de", então o erro
+  ensinado passou a ser só "esqueci-me o prazo" (texto, SVG, resumo e P095). P096: comentário refeito.
+- Cap. 15: "até" deixou de ser "crase facultativa" → escrever sem acento (ALESP item 41, 9; MCSF "até as
+  23h59"), com aviso de que há gramáticas que aceitam "até à"; SVG e resumo iguais. "matar à fome, ferir
+  à bala" (ALESP) no lugar dos exemplos sem fonte; casa, terra e distância com fonte (ALESP item 41).
+- Cap. 16: infinitivo impessoal saiu da "ênclise obrigatória" → aceita as duas posições (ALESP item 45);
+  atrativo novo "pronome pessoal reto" (lista da ALESP: "Ele se chama João"), com pegadinha refeita
+  (sujeito substantivo continua sem atrair); locução com estar/continuar pelos exemplos da ALESP.
+- P139: alternativas erradas alongadas (a certa era 2 vezes maior).
+
+### Removido (sem fonte; "não confirmado some")
+
+- Cap. 09: "o champanha" como único gênero. Cap. 10: "parte dos gramáticos já aceita tinha aceito/entregue"
+  (o MCSF põe aceitar na lista de particípio irregular só com ser/estar) e "obedecer" como exceção da
+  passiva. Cap. 12: vírgula da posposta "salvo concessivas", vírgula antes de "e" adversativo e no
+  polissíndeto. Cap. 13: "vasta cultura e conhecimento". Cap. 14: linha "namorar" (o Michaelis registra
+  "namorar com"), linhas "contrário" e "residente/situado/sito", "alguns gramáticos toleram certeza que".
+  Cap. 15: "senhora/senhorita/dona podem ter crase" (a ALESP escreve "a Dona Maria"), "à vista, à
+  máquina" e a divergência "à faca". Cap. 16: "Quero lhe falar" com divergência.
+
+### Continua sem verificação (e por quê)
+
+- Tabela de conectivos (cap. 03), "mal/mau" e figuras de linguagem (cap. 04), Marcuschi, Jakobson e
+  variação (cap. 02, marcados como doutrina): nenhuma fonte aberta que trate do tema inteiro.
+- Prosódia (rubrica, Nobel, ruim): o VOLP não marca a sílaba tônica. Formas de ver/vir, intervir,
+  requerer; imperativo; correlação de tempos (cap. 10): gramática tradicional.
+- "Chegar em" como coloquial e "lembrar de" (cap. 14): o verbete do Michaelis não traz "lembrar de".
+- "Nunca pronome depois do particípio" (cap. 16; a P112 depende disso): a ALESP só exemplifica
+  "Tinham-lhe dito". Relativo "que", "obrigado", "menos", "meio-dia e meia", "é proibido" (cap. 13).
+- Decreto 9.758/2019 não foi reaberto: o site do Planalto recusou a conexão em 22/12/2026.
+- A certa ainda é a mais longa em 66 das 156 questões (letras certas: A 33, B 40, C 30, D 26, E 27);
+  só a P139 foi corrigida nesta rodada. As de maior diferença (1,25 vez ou mais): P001, P005, P012,
+  P021, P025, P053, P055, P058, P071, P082, P102, P116, P120, P121, P145, P151.
+- Nenhum id nem ordem de questão mudou: `apostilas/banco/*/classificacao.json` não foi tocado. O
+  `banco-pge-rs` publicado ficou desatualizado (o hash mudou com o `questoes.json`): falta rodar
+  `node apostilas/gerar.mjs --publicar` (ou deixar o workflow `apostilas.yml` gravar na branch).

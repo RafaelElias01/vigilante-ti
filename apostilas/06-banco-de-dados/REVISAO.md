@@ -258,3 +258,62 @@ Todos os subitens estão explicados e cobrados. O único ponto fraco era o OLTP,
 - Não abri, nesta sessão, fontes oficiais para algumas afirmações de rodapé: portas padrão (1521, 3306, 5432), InnoDB × MyISAM (tabela do cap. 14), RMAN incremental "diferencial" × "cumulativo", pg_dump sem bloqueio, NIST SP 1500-1 (definição de Big Data e Vs), CRISP-DM em 6 fases e Spark. Pelo que sei, estão corretas, mas não conferi o trecho literal.
 - O artigo de Fayyad et al. lista 9 passos no texto. As 5 etapas do capítulo (seleção, pré-processamento, transformação, mineração, interpretação/avaliação) são o resumo da figura do próprio artigo. Não conferi a figura em si, só o texto.
 - Ajuste de aparência, não é erro: no SVG dos quatro tipos de NoSQL (cap. 12), as legendas de baixo ("partição pela chave; muitas colunas" e "nós e relações; caminhos rápidos") ficam a cerca de 6 px da borda da caixa. Estão dentro da caixa e não mexi.
+
+## Revisão 2026-12-22 (passo 2, Sonnet)
+
+Revisor: Sonnet (não escreveu o material). Escopo: 15 capítulos, 150 questões, FONTES.md e REVISAO.md. Editais: PGE-RS 01/2021 (item 7) e Câmara de Porto Alegre 2026 (itens "Banco de dados", "SQL DDL e DML", "Segurança de banco de dados", "Data Warehouse e OLAP", conforme `concursos/camara-porto-alegre-2026/EDITAL-2022.md`).
+
+### Como conferi
+
+1. Li os 15 capítulos inteiros (texto, tabelas, caixas, títulos e texto dos 59 esquemas SVG) e as 150 questões com comentário.
+2. PostgreSQL e sqlite3 **não existem** nesta máquina (o Oracle XE instalado não está rodando e não foi ligado). Por isso o SQL não foi rodado no PostgreSQL. Reproduzi em `node:sqlite` (SQLite 3.50, Node 24) as tabelas e consultas dos capítulos 7 e 8 e das questões B009, B024, B030, B036, B037, B048, B054, B061, B063, B064, B067, B071 a B075, B078, B079, B081, B082, B085: todos os resultados bateram com o gabarito e com o texto. Contas de B035, B038 a B040, B042, B044 a B047, B049, B092, B124, B137, B145 e B149 refeitas à mão. **Não executado** em PostgreSQL: B057, B058, B059, B087 a B089, B099, B103, B105, B107, B129 e B140, que dependem de comportamento próprio dele (TRUNCATE em transação, GRANT, WITH CHECK OPTION, visão materializada, gatilhos, EXPLAIN, bloco com EXCEPTION). Para essas, vale a conferência de 15/12 e a documentação citada.
+3. Fatos: baixei o texto e busquei o termo (curl + grep) nas páginas oficiais; ver "Conferências de 22/12/2026" no fim de FONTES.md (trecho literal e URL de cada uma).
+4. Passei `conferirCapitulo` (de `apostilas/gerar.mjs`) nos 15 capítulos: nenhum erro. Todos têm de 3 a 5 esquemas SVG, todos com `<title>`.
+5. Estatística das questões (script): posições da certa 30/30/30/30/30 (A a E); nenhuma posição repetida em seguida; nenhuma questão com número de alternativas diferente de 5; ids B001 a B150 únicos. Certa estritamente mais longa, por capítulo: 01 = 2, 02 = 2, 03 = 2, 04 = 1, 05 = 3, 06 = 0, 07 = 3, 08 = 3, 09 = 1, 10 = 2, 11 = 2, 12 = 2, 13 = 2, 14 = 0, 15 = 2. O teto é 3 por capítulo (cada capítulo tem 10 questões, não 9): ninguém passou, nada foi reescrito.
+
+### Corrigido (antes → depois)
+
+1. **Cap. 3, valor NULL.** "uma coluna UNIQUE aceita várias linhas com NULL (no PostgreSQL, isso muda com NULLS NOT DISTINCT)" → "no PostgreSQL uma coluna UNIQUE aceita várias linhas com NULL (isso muda com NULLS NOT DISTINCT). No SQL Server a coluna UNIQUE aceita um único NULL; confira o SGBD do enunciado." Motivo: generalização falsa; a página da Microsoft diz "only one null value is allowed per column".
+2. **Cap. 1 e cap. 2, títulos dos esquemas.** Vírgulas duplas no `<title>`: "níveis externo,, conceitual", "inicial,, válido" (cap. 1) e "binário,, ternário" (cap. 2) → vírgula única. Mesmo defeito que a revisão R2 tinha corrigido nos capítulos 6 a 10.
+3. **Cap. 6, SQL Server.** "O SQL Server não tem BOOLEAN: para verdadeiro/falso usa BIT" → "No SQL Server, o verdadeiro/falso é guardado em BIT (1, 0 ou NULL)." A página da Microsoft diz que BIT "can be used to store Boolean values", mas não diz que não existe BOOLEAN; não confirmado, saiu.
+4. **Cap. 8, caixa de resumo.** "Filtro com IS NULL no lado de fora de um LEFT JOIN acha quem não tem par." (ambíguo) → "LEFT JOIN com WHERE IS NULL numa coluna da tabela da direita acha quem não tem par." (alinhado com o corpo, que usa `s.matricula IS NULL`).
+5. **Cap. 10, UNDO.** Acrescentado: "É o modelo de livro-texto; cada SGBD implementa o seu jeito." Motivo: o texto dava UNDO/REDO como mecanismo universal, e o PostgreSQL não desfaz páginas (a R2 já tinha anotado isso só no relatório).
+6. **Cap. 11, árvore B.** "Na árvore B original, valores aparecem também nos nós internos." (pendente, sem fonte) → "Na B+, os nós internos só guiam a busca. Na árvore B no sentido estrito, as chaves também ficam nos nós internos." (Wikipédia, B-tree: "In the narrow sense, a B-tree stores keys in its internal nodes"; B+: "the internal nodes do not store any pointers to records").
+7. **Cap. 11, procedimento × função.** "pode, no PostgreSQL, se o CALL não estiver num bloco BEGIN" → "...se o CALL não estiver dentro de um bloco de transação (BEGIN ... COMMIT)" (o "bloco BEGIN" podia ser lido como o BEGIN do PL/pgSQL).
+8. **Cap. 12, cartão do Redis (SVG 3).** "muito rápido" (sem fonte, anotado como pendente) → "valores: strings, listas, hashes" (redis.io, tipos de dados). O `<title>` do esquema também foi limpo do trecho.
+9. **Cap. 12, conteúdo novo.** Tabela "Onde o cubo fica guardado: ROLAP, MOLAP e HOLAP" (3 colunas), porque o edital da Câmara cita "Data Warehouse e OLAP" e o capítulo só tinha as operações. Fonte terciária (Wikipédia); ver FONTES.md. Não há questão sobre isso: ver "Sugestões".
+10. **Questão B030, comentário.** As explicações das alternativas "1" e "0" estavam trocadas ("0 seria o caso de CASCADE apagando 20 e 30 e não contando o 40"; com CASCADE a contagem seria 1, porque o 40 já era NULL). Agora: "1 seria o resultado com ON DELETE CASCADE (20 e 30 apagados, sobra só o 40) ou se a exclusão não afetasse ninguém; ... 0 não ocorre em nenhum caso, porque o servidor 40 já tinha cod_setor nulo antes do DELETE." Gabarito e alternativas intactos.
+
+Total: 10 correções (6 de texto de capítulo, 2 de esquema, 1 de comentário de questão, 1 de conteúdo novo). Nenhuma em gabarito; nenhum id nem ordem de questão mudou.
+
+### Pendências resolvidas com fonte
+
+Estavam como "não conferido" e agora têm URL, data e trecho em FONTES.md: pé de galinha/Everest, estados do banco, utilitários e dicionário de dados, estados da transação, 2PL estrito, quem garante cada ACID, SQL Server (UNIQUE com NULL, BIT, NULL no ORDER BY, FETCH dentro de OFFSET), CREATE DATABASE fora do padrão, NULL no ORDER BY do MySQL, prefixo à esquerda no MySQL, portas 1521/3306/5432, listen_addresses, InnoDB × MyISAM, RMAN diferencial × cumulativo, pg_dump sem bloqueio, CREATE no schema public (PostgreSQL 15), segmentos de 1 GB, PostgreSQL sem pacotes, NIST SP 1500-1, Spark, CRISP-DM em 6 fases.
+
+### Conferido e correto (sem alteração)
+
+- Gabarito das 150 questões: resolvi todas; 0 divergências. Duas certas ou nenhuma: nenhuma.
+- Dados dos capítulos 7 a 9 (somas, contagens de junção, NOT IN com NULL, divisão, conjuntos): reproduzidos e iguais ao texto.
+- Contas do cap. 15 (suporte e confiança da cantina: 7, 6 e 5 cupons; 50%, 71,4%, 83,3%; matriz de confusão 85%, 60%, 75%): refeitas.
+- Capítulos 13 e 14 contra a documentação Oracle 19c e PostgreSQL 16 que já estava citada: SQL%ISOPEN, faixa de RAISE_APPLICATION_ERROR, SQLCODE, pacotes.
+- Caixas "atenção" e resumos comparados com o corpo e com os comentários das questões: nenhuma frase absoluta contradita, além do item 4 acima.
+
+### Não verificado e por quê
+
+- SQL no PostgreSQL 16, no MySQL e no Oracle: não há esses SGBDs rodando aqui (ver acima). PL/SQL e MySQL só pela documentação.
+- Esquemas SVG: não renderizei imagens (não há conversor nesta sessão). Conferi só o texto e os `<title>`; um cálculo de contraste do texto sobre o preenchimento deu no mínimo 4,2:1 (laranja #b5562b sobre #fdecd9) e 4,5:1 (verde #2e7d32 sobre #e4f4ea), sem nada abaixo de 4. Aparência final (cortes, sobreposição) fica sem olhar.
+- Fontes terciárias: Everest 1976 (Wikipédia, sem o artigo original), ROLAP/MOLAP/HOLAP (Wikipédia), 2PL estrito (Wikipédia), estados da transação e da base (slides de curso, nomes vindos de busca), "recuperação garante A e D" (slides de curso, resultado de busca). A definição de HOLAP varia entre fornecedores, e o capítulo diz isso.
+- InnoDB como motor padrão "desde o 5.5": o manual 8.0 diz "5.5 and higher" no glossário (via busca); o 5.5.5 vem de relato de bug.
+- Índice invertido do Elasticsearch (ordem das notas): não rodado num Elasticsearch real; a conclusão de que o doc 1 tem a maior nota decorre da soma dos termos no BM25 com tamanhos iguais.
+- A comparação "o Oracle põe GRANT/REVOKE na DDL" e demais itens do Oracle ficaram como na R1/R2.
+- Fim de linha: os arquivos têm CRLF na árvore de trabalho e LF no índice do git; mantive CRLF nos HTML, em FONTES.md e REVISAO.md. `questoes.json` também.
+
+### Cobertura do edital
+
+- PGE-RS item 7: todos os subitens da tabela do topo de FONTES.md continuam explicados e com pelo menos uma questão. Subitens com uma só questão como base: 7.4 DQL/DTL (cap. 6, B051), componentes e utilitários do SGBD (sem questão própria: já anotado na R1).
+- Câmara de Porto Alegre 2026: "arquitetura" (cap. 1, B008), "procedures, funções, triggers" (cap. 11, B105 a B108), "views" (cap. 9, B086 a B089), "integridade referencial" (caps. 3, 6, 9: B023, B024, B030, B055, B082, B083), "SQL DDL e DML" (caps. 6 a 9), "Segurança de banco de dados" (cap. 14 e DCL do cap. 6: B058, B059, B136, B139, B140), "Data Warehouse e OLAP" (cap. 12: B114 a B117, B120). O edital da Câmara é da banca FCC; **não há prova da FCC no banco**, então a profundidade pedida por ela é suposição pelo programa, sem ranking de frequência.
+- Mapeamento objeto-relacional, também do edital da Câmara, é da apostila 17.
+
+### Sugestões (não feitas: mexeriam em ids/classificação do banco)
+
+- Criar uma questão sobre ROLAP/MOLAP/HOLAP no fim do arquivo (B151) e classificá-la em `apostilas/banco/` nos concursos que pedem OLAP. Hoje o tema novo do cap. 12 não tem questão.

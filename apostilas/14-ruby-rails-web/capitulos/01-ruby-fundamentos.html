@@ -1,0 +1,250 @@
+<h2>Ruby: fundamentos, paradigmas e controle</h2>
+
+<p>Ruby é uma linguagem de sintaxe enxuta, muito usada na web. O que rende questão é o que ela faz <strong>diferente</strong> de C, Java e JavaScript: <strong>quem é verdadeiro e quem é falso</strong>, <strong>o que um método devolve</strong> e <strong>como se reaproveita código sem herança múltipla</strong>. Vamos por partes.</p>
+
+<h3>O retrato da linguagem</h3>
+<ul>
+<li><strong>Interpretada:</strong> o programa é executado pelo interpretador, sem etapa de compilação feita pelo programador.</li>
+<li><strong>Tipagem dinâmica:</strong> a variável não tem tipo declarado; quem tem tipo é o objeto.</li>
+<li><strong>Tipagem forte:</strong> <code>"2" + 3</code> dá <code>TypeError</code>, porque Ruby não converte sozinho.</li>
+<li><strong>Orientada a objetos:</strong> números, textos, listas e até <code>nil</code> são objetos.</li>
+</ul>
+<pre><code>5.class        # Integer
+"oi".class     # String
+nil.class      # NilClass
+3.14.round     # 3</code></pre>
+
+<svg viewBox="0 0 620 150" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Paradigmas usados no edital: sequência estruturada, objetos com dados e comportamento, e transformações funcionais de coleções.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Três formas de organizar o raciocínio</text>
+<rect x="0" y="38" width="188" height="96" rx="8" fill="#0b4f8f"/>
+<text x="94" y="65" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Estruturado</text>
+<text x="94" y="91" font-size="12" fill="#e3eef9" text-anchor="middle">Sequência, condição</text>
+<text x="94" y="112" font-size="12" fill="#e3eef9" text-anchor="middle">e repetição</text>
+<rect x="216" y="38" width="188" height="96" rx="8" fill="#12603a"/>
+<text x="310" y="65" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Orientado a objetos</text>
+<text x="310" y="91" font-size="12" fill="#e4f4ea" text-anchor="middle">Objeto reúne estado</text>
+<text x="310" y="112" font-size="12" fill="#e4f4ea" text-anchor="middle">e comportamento</text>
+<rect x="432" y="38" width="188" height="96" rx="8" fill="#7a4b00"/>
+<text x="526" y="65" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Funcional</text>
+<text x="526" y="91" font-size="12" fill="#fdf1d3" text-anchor="middle">Transforma dados</text>
+<text x="526" y="112" font-size="12" fill="#fdf1d3" text-anchor="middle">com map, select, reduce</text>
+</svg>
+
+<h3>Variáveis: o nome diz o alcance</h3>
+<p>Em Ruby, o começo do nome já informa que tipo de variável é.</p>
+<table>
+<thead><tr><th>Forma</th><th>O que é</th><th>Onde vale</th></tr></thead>
+<tbody>
+<tr><td><code>total</code></td><td>local</td><td>no método ou bloco em que nasceu</td></tr>
+<tr><td><code>@nome</code></td><td>de instância</td><td>em cada objeto, separadamente</td></tr>
+<tr><td><code>@@contador</code></td><td>de classe</td><td>compartilhada pela classe e pelas filhas</td></tr>
+<tr><td><code>$saida</code></td><td>global</td><td>no programa inteiro</td></tr>
+<tr><td><code>LIMITE</code></td><td>constante</td><td>começa com maiúscula; reatribuir gera aviso</td></tr>
+</tbody>
+</table>
+<p>Para montar texto com valores, usa-se a <strong>interpolação</strong> <code>#{ }</code>, que só funciona entre <strong>aspas duplas</strong>.</p>
+<pre><code>nome = "Ada"
+puts "Olá, #{nome}"   # Olá, Ada
+puts 'Olá, #{nome}'   # Olá, #{nome}</code></pre>
+
+<h3>Verdadeiro e falso: a pegadinha número um</h3>
+<p>Só existem <strong>dois valores falsos</strong> em Ruby: <code>false</code> e <code>nil</code>. Todo o resto é verdadeiro, inclusive <code>0</code>, a String vazia e o Array vazio.</p>
+
+<svg viewBox="0 0 620 150" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Em Ruby, apenas false e nil são tratados como falsos. Zero, texto vazio, lista vazia e hash vazio são tratados como verdadeiros.</title>
+<rect x="0" y="10" width="200" height="130" rx="8" fill="#8b1e18"/>
+<text x="100" y="45" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">FALSOS (só dois)</text>
+<text x="100" y="80" font-size="14" fill="#ffffff" text-anchor="middle">false</text>
+<text x="100" y="108" font-size="14" fill="#ffffff" text-anchor="middle">nil</text>
+<rect x="220" y="10" width="400" height="130" rx="8" fill="#12603a"/>
+<text x="420" y="45" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">VERDADEIROS (todo o resto)</text>
+<text x="420" y="80" font-size="14" fill="#ffffff" text-anchor="middle">true · 0 · "" · [] · {}</text>
+<text x="420" y="108" font-size="12" fill="#e4f4ea" text-anchor="middle">em JavaScript, 0 e "" são falsos; em Ruby, não</text>
+</svg>
+
+<h3>Estruturas de decisão e repetição</h3>
+<p>Blocos terminam com <code>end</code>. Além do <code>if</code>, há o <code>unless</code> (executa quando a condição é <strong>falsa</strong>) e a forma de uma linha, com a condição no final.</p>
+<pre><code>if nota &gt;= 7
+  "aprovado"
+elsif nota &gt;= 5
+  "exame"
+else
+  "reprovado"
+end
+
+puts "sem acesso" unless autorizado
+
+case status
+when :aberto then "em andamento"
+when :fechado then "concluído"
+else "indefinido"
+end</code></pre>
+<p>Para repetir, Ruby prefere os <strong>iteradores</strong> aos laços clássicos.</p>
+<pre><code>3.times { |i| print i }          # 012
+1.upto(3) { |i| print i }        # 123
+(1..4).to_a                      # [1, 2, 3, 4]
+(1...4).to_a                     # [1, 2, 3]
+while tentativas &gt; 0             # repete enquanto for verdadeira
+  tentativas -= 1
+end
+until fila.empty?                # repete enquanto for falsa
+  fila.shift
+end
+for n in [1, 2, 3]               # usa each por baixo
+  next if n == 2                 # pula o resto desta volta
+  break if n == 3                # sai do laço
+  print n                        # 1
+end</code></pre>
+<p>Dois pontos <strong>incluem</strong> o final do intervalo; três pontos <strong>excluem</strong>. <code>until</code> é o oposto de <code>while</code>; <code>next</code> pula para a próxima volta e <code>break</code> sai do laço. O <code>for</code> existe, mas é raro em Ruby moderno, que prefere <code>each</code>.</p>
+
+<h3>Atribuição condicional</h3>
+<p><code>||=</code> atribui somente quando a variável é <code>nil</code> ou <code>false</code>. Já <code>&amp;.</code> chama o método só se o objeto não for <code>nil</code>.</p>
+<div class="exemplo">
+<p>Quanto vale <code>limite</code> ao final?</p>
+<ol>
+<li><code>limite = nil</code> — começa sem valor.</li>
+<li><code>limite ||= 5</code> — como é <code>nil</code>, recebe 5.</li>
+<li><code>limite ||= 9</code> — 5 é verdadeiro, então nada muda.</li>
+<li>Resposta: <strong>5</strong>.</li>
+</ol>
+</div>
+
+<h3>Métodos</h3>
+<p>O método devolve o valor da <strong>última expressão avaliada</strong>; <code>return</code> é opcional. Parâmetros podem ter valor padrão ou ser nomeados.</p>
+<pre><code>def saudacao(nome, tratamento = "Olá")
+  "#{tratamento}, #{nome}!"
+end
+
+def criar(nome:, ativo: true)   # parâmetros nomeados
+  [nome, ativo]
+end
+
+saudacao("Ana")          # "Olá, Ana!"
+criar(nome: "Beto")      # ["Beto", true]</code></pre>
+
+<h3>Símbolos</h3>
+<p>Um <strong>símbolo</strong> (<code>:ativo</code>) é um identificador <strong>único</strong>: durante toda a execução, o mesmo nome dá sempre o <strong>mesmo objeto</strong>, em qualquer lugar do programa. Uma String com o mesmo texto pode ser um objeto novo a cada vez. Por isso o símbolo é muito usado como chave de Hash, que tem até uma escrita curta só para chave símbolo: <code>{ nome: "Ana" }</code>.</p>
+
+<h3>Classes, herança e módulos</h3>
+<p><code>initialize</code> é o construtor, chamado por <code>new</code>. <code>attr_reader</code> cria o leitor, <code>attr_writer</code> o escritor e <code>attr_accessor</code> os dois. Ruby tem <strong>herança simples</strong> (<code>&lt;</code>). Para compartilhar comportamento, usa-se <strong>módulo</strong>: <code>include</code> acrescenta métodos às instâncias; <code>extend</code>, ao próprio objeto ou classe.</p>
+<pre><code>module Registravel
+  def registrar
+    "registrado: #{nome}"
+  end
+end
+
+class Pessoa
+  attr_accessor :nome
+  def initialize(nome)
+    @nome = nome
+  end
+end
+
+class Servidor &lt; Pessoa
+  include Registravel
+end
+
+puts Servidor.new("Ana").registrar   # registrado: Ana</code></pre>
+
+<svg viewBox="0 0 620 180" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>A classe Servidor tem uma única superclasse, Pessoa, e inclui o módulo Registravel. Ao procurar um método, Ruby olha primeiro em Servidor, depois em Registravel, depois em Pessoa.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Ordem em que Ruby procura um método</text>
+<rect x="0" y="45" width="180" height="70" rx="8" fill="#0b4f8f"/>
+<text x="90" y="76" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1º Servidor</text>
+<text x="90" y="98" font-size="11.5" fill="#e3eef9" text-anchor="middle">a própria classe</text>
+<text x="200" y="86" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="220" y="45" width="180" height="70" rx="8" fill="#7a4b00"/>
+<text x="310" y="76" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2º Registravel</text>
+<text x="310" y="98" font-size="11.5" fill="#fdf1d3" text-anchor="middle">módulo incluído</text>
+<text x="420" y="86" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="440" y="45" width="180" height="70" rx="8" fill="#12603a"/>
+<text x="530" y="76" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3º Pessoa</text>
+<text x="530" y="98" font-size="11.5" fill="#e4f4ea" text-anchor="middle">superclasse</text>
+<text x="310" y="150" font-size="12" fill="#17202a" text-anchor="middle">Uma superclasse só; módulos, quantos forem precisos</text>
+</svg>
+
+<h3>Exceções</h3>
+<p><code>begin</code> delimita o trecho vigiado; <code>rescue</code> trata o erro; <code>else</code> roda quando <strong>não</strong> houve erro; <code>ensure</code> roda <strong>sempre</strong>. <code>raise</code> dispara a exceção.</p>
+<pre><code>begin
+  resultado = 10 / divisor
+rescue ZeroDivisionError =&gt; e
+  puts "erro: #{e.message}"
+else
+  puts resultado
+ensure
+  puts "fim"
+end</code></pre>
+<p>Com <code>divisor = 0</code>, a saída é <code>erro: divided by 0</code> e depois <code>fim</code>.</p>
+
+<h3>Ruby e JavaScript lado a lado</h3>
+<table>
+<thead><tr><th>Assunto</th><th>Ruby</th><th>JavaScript</th></tr></thead>
+<tbody>
+<tr><td>Fim de bloco</td><td><code>end</code></td><td>chaves <code>{ }</code></td></tr>
+<tr><td>Valor nulo</td><td><code>nil</code></td><td><code>null</code> e <code>undefined</code></td></tr>
+<tr><td><code>0</code> numa condição</td><td>verdadeiro</td><td>falso</td></tr>
+<tr><td>Filtrar lista</td><td><code>select</code></td><td><code>filter</code></td></tr>
+<tr><td>Herança</td><td>classes e módulos</td><td>protótipos (e sintaxe <code>class</code>)</td></tr>
+</tbody>
+</table>
+
+<h3>Aprofundamento: blocos, Proc e lambda</h3>
+<p>Um bloco pode ser guardado num objeto: <code>Proc</code> e <code>lambda</code> são objetos que guardam um trecho de código e o executam com <code>call</code>. A diferença entre os dois é assunto de prova.</p>
+<table>
+<thead><tr><th>Comportamento</th><th>lambda</th><th>Proc comum</th></tr></thead>
+<tbody>
+<tr><td>Número de argumentos</td><td>confere; errar gera <code>ArgumentError</code></td><td>tolera: falta vira <code>nil</code>, sobra é ignorada</td></tr>
+<tr><td><code>return</code> dentro dele</td><td>sai só da lambda</td><td>sai do método que o definiu</td></tr>
+</tbody>
+</table>
+<pre><code>dobro = -&gt;(x) { x * 2 }          # lambda
+soma  = proc { |a, b| "#{a}-#{b}" }
+dobro.call(4)     # 8
+soma.call(1)      # "1-"
+
+def teste
+  p = proc { return 1 }
+  p.call
+  2
+end
+teste             # 1: o return da Proc encerrou o método</code></pre>
+
+<h3>Passagem de argumentos e mutabilidade</h3>
+<p>A variável guarda uma <strong>referência</strong> ao objeto. Um método que <strong>altera</strong> o objeto recebido é percebido por quem chamou; um que apenas <strong>reatribui</strong> a variável local, não.</p>
+<div class="exemplo">
+<p>O que sobra em <code>a</code> e <code>b</code>?</p>
+<pre><code>def muda(x, y)
+  x &lt;&lt; "!"        # altera o mesmo objeto
+  y = y + "!"     # cria outro objeto
+end
+a = +"oi"
+b = +"oi"
+muda(a, b)</code></pre>
+<ol>
+<li><code>&lt;&lt;</code> acrescenta no próprio objeto: <code>a</code> vale <code>"oi!"</code>.</li>
+<li><code>+</code> cria uma String nova, presa à variável local: <code>b</code> continua <code>"oi"</code>.</li>
+</ol>
+</div>
+<p><code>freeze</code> impede alterações no objeto: tentar modificá-lo gera <code>FrozenError</code>. Visibilidade de métodos: <code>public</code> (padrão), <code>protected</code> (pode ser chamado com receptor explícito, como <code>outro.m</code>, mas só de dentro de métodos da classe que o define ou de suas subclasses) e <code>private</code> (sem indicar outro receptor).</p>
+
+<div class="atencao">
+<ul>
+<li>Somente <code>false</code> e <code>nil</code> são falsos: <code>0</code> é verdadeiro.</li>
+<li>A interpolação <code>#{ }</code> precisa de aspas duplas.</li>
+<li>O método devolve a última expressão avaliada, mesmo sem <code>return</code>.</li>
+<li>Três pontos no intervalo excluem o limite final.</li>
+<li><code>include</code> leva os métodos para as instâncias; <code>extend</code>, para o próprio objeto.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Ruby: interpretada, tipagem dinâmica e forte, tudo é objeto.</li>
+<li>Prefixos: <code>@</code> instância, <code>@@</code> classe, <code>$</code> global, maiúscula é constante.</li>
+<li><code>unless</code> é o "se não"; <code>case/when</code> escolhe entre vários valores.</li>
+<li><code>||=</code> só atribui se o valor atual for <code>nil</code> ou <code>false</code>.</li>
+<li>Herança simples (<code>&lt;</code>) e mixins com módulos.</li>
+<li><code>rescue</code> trata; <code>ensure</code> sempre executa.</li>
+</ul>
+</div>

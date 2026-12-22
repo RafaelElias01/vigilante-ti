@@ -32,7 +32,7 @@ DROP INDEX ix_cpf;  -- PostgreSQL</code></pre>
 <ul>
 <li>Fica sempre <strong>balanceada</strong>: todas as folhas na mesma altura.</li>
 <li>Guarda as chaves <strong>em ordem</strong>. Por isso serve para <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>, <code>ORDER BY</code> e <code>LIKE 'abc%'</code>.</li>
-<li>Na B+, os dados (ou ponteiros para as linhas) ficam <strong>só nas folhas</strong>, e cada folha aponta para a próxima. Na árvore B original, valores aparecem também nos nós internos.</li>
+<li>Na B+, os dados (ou ponteiros para as linhas) ficam <strong>só nas folhas</strong>, e cada folha aponta para a próxima. Na B+, os nós internos só guiam a busca. Na árvore B no sentido estrito, as chaves também ficam nos nós internos.</li>
 </ul>
 
 <svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -133,7 +133,7 @@ EXPLAIN SELECT * FROM contribuinte
 <tbody>
 <tr><td>Como chama</td><td><code>CALL nome(...)</code>, sozinho</td><td>dentro de um comando: <code>SELECT nome(...)</code></td></tr>
 <tr><td>Retorno</td><td>não tem valor de retorno (pode ter parâmetros OUT)</td><td>devolve um valor (ou tabela)</td></tr>
-<tr><td>COMMIT dentro</td><td>pode, no PostgreSQL, se o CALL não estiver num bloco BEGIN</td><td>não pode</td></tr>
+<tr><td>COMMIT dentro</td><td>pode, no PostgreSQL, se o CALL não estiver dentro de um bloco de transação (BEGIN ... COMMIT)</td><td>não pode</td></tr>
 </tbody>
 </table>
 
