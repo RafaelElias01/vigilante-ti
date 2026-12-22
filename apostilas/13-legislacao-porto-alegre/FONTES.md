@@ -631,3 +631,16 @@ Planalto, https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, l
 - art. 41, caput: "São estáveis após três anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo" "em virtude de concurso público."
 - art. 37, XVI: "é vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários," a) "a de dois cargos de professor;" b) (EC 138/2025) "a de um cargo de professor com outro de qualquer natureza;" c) "a de dois cargos ou empregos privativos de profissionais de saúde, com profissões regulamentadas;"
 - art. 5º, LXI: "ninguém será preso senão em flagrante delito ou por ordem escrita e fundamentada de autoridade judiciária competente,"
+
+## Correções da auditoria (22/12/2026)
+
+- Código Penal, texto compilado (https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm), redação completa:
+  - art. 312: "Apropriar-se o funcionário público de dinheiro, valor ou qualquer outro bem móvel, público ou particular, de que tem a posse em razão do cargo, ou desviá-lo, em proveito próprio ou alheio"
+  - art. 316: "Exigir, para si ou para outrem, direta ou indiretamente, ainda que fora da função ou antes de assumi-la, mas em razão dela, vantagem indevida"
+  - art. 317: "Solicitar ou receber, para si ou para outrem, direta ou indiretamente, ainda que fora da função ou antes de assumi-la, mas em razão dela, vantagem indevida, ou aceitar promessa de tal vantagem"
+  - art. 319: "Retardar ou deixar de praticar, indevidamente, ato de ofício, ou praticá-lo contra disposição expressa de lei, para satisfazer interesse ou sentimento pessoal"
+- LOM, art. 19, parágrafo único (texto até a Emenda 48): "I - do Prefeito, do Vice-Prefeito, dos Secretários Municipais, dos Presidentes, Vice-Presidentes e Diretores-Gerais de autarquia, fundação instituída ou mantida pelo Poder Público, empresa pública ou sociedade de economia mista controladas pelo Município, bem como dos detentores de cargos de direção, chefia e assessoramento no âmbito do Poder Executivo Municipal; e II - dos Vereadores e dos titulares de cargos de direção, chefia e assessoramento no âmbito da Câmara Municipal Porto Alegre."
+- Constituição Federal, art. 156 (https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm): I - propriedade predial e territorial urbana; II - transmissão "inter vivos" de bens imóveis; III - "serviços de qualquer natureza, não compreendidos no art. 155, II, definidos em lei complementar. (Redação dada pela Emenda Constitucional nº 3, de 1993)".
+- LC 133/1985, texto consolidado SIREL (URL na seção dos caps. 15 a 19):
+  - art. 8º: "São requisitos para ingresso no serviço público municipal: I - ser brasileiro; II - ter dezoito anos de idade; III - estar quite com as obrigações militares e eleitorais; IV - ter boa conduta; V - gozar de boa saúde física e mental; VI - ter atendido as condições prescritas para o cargo."
+  - art. 10, parágrafo único: "De acordo com a natureza das respectivas atribuições, serão indicados em lei os cargos para os quais será realizado exame psicológico para ingresso, em caráter seletivo."
