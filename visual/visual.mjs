@@ -36,7 +36,9 @@ const dados = { abertosTI: [conferido, concurso('RS', 0), concurso('RS', 1), con
 await mkdir(PASTA, { recursive: true });
 const site = gerarSite(dados, '2026-12-09',
   [1, 2].map((numero) => ({ numero, titulo: longo, simulado: 's.html', paginas: 74, questoes: 123 })),
-  [{ id: 'exemplo', nome: `Concurso de exemplo ${longo}`, nota: `Baseado no edital ${longo}.`, apostilas: [1] }]);
+  [{ id: 'exemplo', nome: `Concurso de exemplo ${longo}`, nota: `Baseado no edital ${longo}.`, apostilas: [1] }],
+  [],
+  [{ uf: 'RS', palavrasDoOrgao: ['nenhum órgão'], orgao: longo, cargo: longo, nivel: 'nível superior', vagas: longo, banca: longo, conferidoEm: '2026-12-09', documentos: 'https://orgao.exemplo.br/', rotuloDocumentos: 'Documentos', preparo: 'exemplo' }]);
 for (const [nome, html] of Object.entries(site)) await writeFile(path.join(PASTA, nome), html);
 // Todas as páginas: a inicial, a de cada concurso (com e sem edital) e a de preparação.
 const paginas = Object.keys(site);

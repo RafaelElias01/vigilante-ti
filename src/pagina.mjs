@@ -167,6 +167,32 @@ function secaoApostilas(apostilas, concursos, bancos = []) {
 
 const AVISO = `<div class="aviso">${ICONE_AVISO}<p><strong>Confira sempre o edital.</strong> Cartão marcado como conferido traz os dados do cargo de TI lidos no edital oficial; os demais trazem textos copiados de notícias do PCI Concursos. O edital pode ser retificado depois da conferência. Vaga que exige bacharelado, nível médio ou de professor fica de fora quando a notícia deixa isso claro.</p></div>`;
 
+// Concurso anunciado e ainda sem edital (config/previstos.json, mantido à mão com fonte oficial).
+function cartaoPrevisto(p, temPreparo) {
+  const de = `<span class="oculto"> de ${escapar(p.orgao)}</span>`;
+  const documentos = p.documentos.startsWith('https://') ? p.documentos : '#';
+  const apostilas = temPreparo ? `<a class="botao" href="preparo-${escapar(p.preparo)}.html">Ver apostilas${de}</a>\n` : '';
+  return `<article class="cartao">
+<p class="topo"><span class="uf">${escapar(p.uf)}</span> <span>Edital ainda não publicado</span></p>
+<h3>${escapar(p.orgao)}</h3>
+<ul class="vagas"><li><span class="vaga">${escapar(p.cargo)}</span> (${escapar(p.nivel)})<br>${escapar(p.vagas)} <span class="selo ver">Conferir diploma no edital</span></li></ul>
+<p>${escapar(p.banca)}</p>
+<p class="nota">Situação conferida em ${dataBr(p.conferidoEm)}.</p>
+<div class="acoes">${apostilas}<a class="secundario" href="${escapar(documentos)}" rel="noopener noreferrer">${escapar(p.rotuloDocumentos)}${de}</a></div>
+</article>`;
+}
+
+// Sai sozinho da lista quando o vigia passa a mostrar o concurso como aberto (todas as palavras no nome do órgão).
+const semAcento = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const jaAbriu = (p, abertos) => abertos.some((c) => c.uf === p.uf && p.palavrasDoOrgao.every((t) => semAcento(c.orgao).includes(semAcento(t))));
+
+function secaoPrevistos(previstos, preparos) {
+  if (!previstos.length) return '';
+  return `<section class="bloco bloco-lado" id="vao-abrir" aria-labelledby="t-vao-abrir"><h2 id="t-vao-abrir">Vão abrir ${conta(previstos.length, 'concursos')}</h2><div>
+<p class="nota">Concursos anunciados, ainda sem edital. Vagas e requisitos podem mudar.</p>
+<div class="grade">${previstos.map((p) => cartaoPrevisto(p, preparos.has(p.preparo))).join('\n')}</div></div></section>`;
+}
+
 // Moldura comum a todas as páginas.
 function moldura({ titulo, hoje, atalhos, interna = false, miolo }) {
   return `<!doctype html>
@@ -199,7 +225,7 @@ ${miolo}
 `;
 }
 
-export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = [], concursos = [], bancos = []) {
+export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = [], concursos = [], bancos = [], previstos = []) {
   const ordenados = [...abertosTI].sort(porUfEOrgao);
   const paginas = paginasDosConcursos(ordenados);
   const secoes = Object.entries(ESTADOS)
@@ -226,13 +252,13 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
     titulo: 'Vigilante TI: vagas para tecnólogo no Sul',
     hoje,
     atalhos: `${atalhos}${apostilas.length ? `<a href="#apostilas">Apostilas ${conta(apostilas.length, 'apostilas')}</a>` : ''}`,
-    miolo: `${AVISO}\n${falta}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos)}`,
+    miolo: `${AVISO}\n${falta}\n${secaoPrevistos(previstos.filter((p) => !jaAbriu(p, [...abertosTI, ...talvez])), new Set(apostilas.length ? concursos.map((c) => c.id) : []))}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos)}`,
   });
 }
 
 // Todas as páginas do site: { nome do arquivo: HTML }.
-export function gerarSite(resultado, hoje, apostilas = [], concursos = [], bancos = []) {
-  const site = { 'index.html': gerarPagina(resultado, hoje, apostilas, concursos, bancos) };
+export function gerarSite(resultado, hoje, apostilas = [], concursos = [], bancos = [], previstos = []) {
+  const site = { 'index.html': gerarPagina(resultado, hoje, apostilas, concursos, bancos, previstos) };
   const voltar = (ancora) => `<a href="index.html#${escapar(ancora)}">Voltar aos concursos</a>`;
   for (const [c, nome] of paginasDosConcursos([...resultado.abertosTI].sort(porUfEOrgao))) {
     site[nome] = moldura({
