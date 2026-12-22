@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X4j+AI56li+4PYepxS/G2l6fMsbXcuaidcyYt68RuYM='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GXQrZ6Z7NHTP10F3cMFR2eyIyI6aYf2jmxxFU1Qxivk='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apostilas: entrar e baixar</title>
@@ -26,7 +26,7 @@ h1{margin:0;font-size:clamp(1.75rem,1.4rem + 1.8vw,2.5rem);font-weight:800}
 h2{margin:0;font-size:1.4rem;font-weight:750}
 .cabeca p{margin:.5rem 0 0;color:var(--topo-suave);font-size:1.1rem}
 .miolo{margin:0 var(--margem)}
-button,select,input[type=search],input[type=password]{font:inherit;min-height:44px;min-width:44px;padding:0 .9rem;border:1.5px solid var(--borda-forte);border-radius:.7rem;background:var(--cartao);color:var(--texto)}
+button,select,input[type=search],input[type=password],input:where(#senha){font:inherit;min-height:44px;min-width:44px;padding:0 .9rem;border:1.5px solid var(--borda-forte);border-radius:.7rem;background:var(--cartao);color:var(--texto)}
 button{padding:0 1.2rem;background:var(--acento);color:var(--sobre);border-color:var(--acento);font-weight:650;cursor:pointer}
 @media (hover:hover){button:hover:not(:disabled){background:var(--texto);border-color:var(--texto);color:var(--cartao)}}
 button.leve{background:transparent;color:var(--acento)}
@@ -38,6 +38,13 @@ select:hover,input:hover{border-color:var(--acento)}
 #entrar label{display:block;font-weight:650}
 #entrar :is(input,select){display:block;width:100%;margin:.4rem 0 1.1rem}
 #entrar button{width:100%}
+#entrar .senha{display:flex;gap:.5rem;margin:.4rem 0 1.1rem}
+#entrar .senha input{flex:1;min-width:0;margin:0}
+#entrar .senha button{flex:none;width:48px;padding:0;display:grid;place-items:center;background:var(--cartao);color:var(--acento);border-color:var(--borda-forte)}
+@media (hover:hover){#entrar .senha button:hover{background:var(--acento-fundo);border-color:var(--acento)}}
+#entrar .senha button[hidden]{display:none}
+#olho .risco{display:none}
+#olho[aria-pressed="true"] .risco{display:inline}
 #entrar #aviso{margin:.9rem 0 0;font-weight:600}
 #entrar #aviso:empty{margin:0}
 main{--largura:34rem}
@@ -57,13 +64,24 @@ main{--largura:34rem}
 <label for="apostila">Apostila</label>
 <select id="apostila"></select>
 <label for="senha">Senha</label>
-<input id="senha" type="password" autocomplete="current-password" required>
+<div class="senha"><input id="senha" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" id="olho" aria-label="Mostrar senha" title="Mostrar senha" aria-pressed="false" aria-controls="senha"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.4-4.3 5.7-6.5 10-6.5s7.6 2.2 10 6.5c-2.4 4.3-5.7 6.5-10 6.5S4.4 16.3 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 20 20 4"/></svg></button></div>
 <button type="submit">Entrar e baixar</button>
 <p id="aviso" role="status"></p>
 </form>
 </div>
 </main>
 <script>
+// Olho da senha: mostra o que foi digitado; volta a esconder ao enviar.
+{
+  const senha = document.getElementById('senha');
+  const olho = document.getElementById('olho');
+  const mostrar = (sim) => {
+    senha.type = sim ? 'text' : 'password';
+    olho.setAttribute('aria-pressed', String(sim));
+  };
+  olho.addEventListener('click', () => mostrar(senha.type === 'password'));
+  document.getElementById('entrar').addEventListener('submit', () => mostrar(false));
+}
 // Cofre das apostilas: o GitHub cifra com a chave pública (sem precisar da senha) e o navegador
 // abre com a senha. Sem acesso a disco nem rede: o gerador embute este arquivo nas páginas publicadas.
 // Formato do arquivo cifrado: "VTI1" + tamanho do embrulho (2 bytes) + embrulho RSA da chave AES
@@ -158,6 +176,12 @@ const memoria = {
   apagar() { try { sessionStorage.removeItem('vigilante-senha'); } catch {} },
 };
 campo.value = memoria.ler();
+// Senha lembrada da aba não é revelada pelo olho: ele só volta quando o campo é esvaziado.
+const olho = document.getElementById('olho');
+olho.hidden = campo.value !== '';
+campo.addEventListener('input', () => {
+  if (!campo.value) olho.hidden = false;
+});
 function avisar(texto, erro = false) {
   aviso.textContent = texto;
   aviso.className = erro ? 'erro' : '';
