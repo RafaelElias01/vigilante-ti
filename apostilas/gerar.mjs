@@ -28,6 +28,10 @@ export const APOSTILAS = [
   { numero: 11, pasta: '11-governanca-de-ti', titulo: 'Governança de TI' },
   { numero: 12, pasta: '12-ingles-tecnico', titulo: 'Inglês Técnico' },
   { numero: 13, pasta: '13-legislacao-porto-alegre', titulo: 'Legislação Municipal de Porto Alegre e Ética' },
+  { numero: 14, pasta: '14-ruby-rails-web', titulo: 'Ruby, Rails, VueJS, ReactJS e XML-RPC' },
+  { numero: 15, pasta: '15-nps-radius-xcp-ng', titulo: 'NPS, RADIUS e XCP-ng' },
+  { numero: 16, pasta: '16-ldap-web-telnet-cvs', titulo: 'LDAP, Apache, Nginx, TELNET e CVS' },
+  { numero: 17, pasta: '17-xp-orm', titulo: 'XP e Mapeamento Objeto-Relacional' },
 ];
 const doisDigitos = (n) => String(n).padStart(2, '0');
 

@@ -1,0 +1,114 @@
+<h2>TELNET e CVS</h2>
+
+<p>Dois itens antigos que continuam no edital: o <strong>TELNET</strong>, de acesso remoto em modo texto, e o <strong>CVS</strong>, de controle de versão.</p>
+
+<h3>TELNET</h3>
+<p>O TELNET (RFC 854) permite usar um terminal em outra máquina pela rede. É um protocolo <strong>cliente/servidor</strong> sobre <strong>TCP</strong>, porta <strong>23</strong> do servidor (fixada na própria RFC 854, seção "Port Assignment", e no registro da IANA). O TELNET <strong>básico</strong> não cifra nada: <strong>usuário, senha e comandos trafegam em texto claro</strong>. Existe uma opção de cifra (RFC 2946, de 2000), quase nunca usada; por isso o acesso remoto seguro é o <strong>SSH</strong> (porta 22).</p>
+<p>Três ideias definem o protocolo:</p>
+<table>
+<tr><th>Ideia</th><th>O que significa</th><th>Para que serve</th></tr>
+<tr><td>NVT</td><td>terminal virtual de rede, um padrão mínimo comum</td><td>máquinas diferentes se entenderem</td></tr>
+<tr><td>Negociação de opções</td><td>WILL, WONT, DO, DONT</td><td>combinar recursos extras, como o eco</td></tr>
+<tr><td>Simetria</td><td>qualquer um dos lados (ou os dois) pode pedir uma opção</td><td>as mesmas regras servem ao terminal de um usuário falando com um servidor e a dois programas conversando entre si</td></tr>
+</table>
+<p>Os comandos viajam no mesmo fluxo dos dados, marcados pelo byte <strong>IAC</strong> (Interpret As Command, valor <strong>255</strong>). Um byte 255 que seja dado é enviado <strong>duplicado</strong>.</p>
+<svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Negociação de opção: um lado envia WILL X para oferecer; o outro responde com uma de duas respostas alternativas, DO X para aceitar ou DONT X para recusar.</title>
+<defs><marker id="seta-telnet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17202a"/></marker></defs>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Negociando uma opção: uma oferta, duas respostas possíveis</text>
+<rect x="0" y="64" width="190" height="66" rx="8" fill="#0b4f8f"/>
+<text x="95" y="90" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">WILL X</text>
+<text x="95" y="110" font-size="11" fill="#ffffff" text-anchor="middle">oferta: quero usar X</text>
+<line x1="192" y1="90" x2="326" y2="62" stroke="#17202a" stroke-width="2" marker-end="url(#seta-telnet)"/>
+<line x1="192" y1="104" x2="326" y2="132" stroke="#17202a" stroke-width="2" marker-end="url(#seta-telnet)"/>
+<text x="276" y="101" font-size="12" font-weight="bold" fill="#17202a" text-anchor="middle">ou</text>
+<rect x="330" y="34" width="290" height="56" rx="8" fill="#12603a"/>
+<text x="475" y="58" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DO X</text>
+<text x="475" y="76" font-size="11" fill="#ffffff" text-anchor="middle">resposta positiva: aceito</text>
+<rect x="330" y="104" width="290" height="56" rx="8" fill="#7a4b00"/>
+<text x="475" y="128" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DONT X</text>
+<text x="475" y="146" font-size="11" fill="#ffffff" text-anchor="middle">resposta negativa: recuso</text>
+</svg>
+<p><strong>WILL</strong> oferece fazer algo; a resposta a esse pedido é <strong>DO</strong> (aceito) <strong>ou</strong> <strong>DONT</strong> (recuso), uma só das duas. Mais tarde, quem aceitou pode enviar DONT para desligar a opção. O espelho também vale: <strong>DO</strong> pede que o outro faça, e a resposta é <strong>WILL</strong> (aceito) ou <strong>WONT</strong> (recuso). Quem não conhece uma opção a recusa, e a conversa segue no NVT básico.</p>
+<p><strong>Quem pode recusar o quê (RFC 854):</strong> pode-se <strong>sempre recusar</strong> um pedido para <strong>ligar</strong> uma opção; <strong>nunca</strong> se recusa um pedido para <strong>desligar</strong>, porque todos precisam suportar o NVT básico.</p>
+<p>Algumas opções, cada uma em uma RFC própria, com o código que vai depois de WILL, WONT, DO ou DONT:</p>
+<table>
+<tr><th>Opção</th><th>Código</th><th>Para que serve</th></tr>
+<tr><td>ECHO (RFC 857)</td><td>1</td><td>quem a liga devolve os caracteres que recebe; o padrão é sem eco</td></tr>
+<tr><td>SUPPRESS-GO-AHEAD (RFC 858)</td><td>3</td><td>deixa de enviar o caractere GA (Go Ahead)</td></tr>
+<tr><td>NAWS (RFC 1073)</td><td>31</td><td>o cliente informa o tamanho da janela do terminal</td></tr>
+</table>
+<div class="exemplo">
+<p><strong>Um técnico precisa saber se a porta 25 de um servidor aceita conexões. O TELNET ajuda?</strong></p>
+<p>Sim, como <strong>teste de porta TCP</strong>: <code>telnet servidor 25</code>. Se a conexão abre e o serviço responde, a porta está acessível. Isso não testa serviços em UDP.</p>
+</div>
+
+<h3>CVS: Concurrent Versions System</h3>
+<p>O CVS é um sistema de controle de versão <strong>centralizado</strong>: o histórico fica no <strong>repositório</strong>, no servidor, e cada pessoa trabalha em uma <strong>cópia de trabalho</strong>. O endereço do repositório é o <code>CVSROOT</code>.</p>
+<p>Seu modelo padrão é <strong>copiar, modificar e mesclar</strong> (checkout <em>não reservado</em>): várias pessoas editam o mesmo arquivo ao mesmo tempo, sem bloqueio, e o CVS junta as alterações.</p>
+<svg viewBox="0 0 620 112" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ciclo do CVS: checkout, edição, update para trazer mudanças e commit para gravar no repositório.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">O ciclo de trabalho</text>
+<rect x="0" y="36" width="137" height="66" rx="8" fill="#0b4f8f"/>
+<text x="68.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">checkout</text>
+<text x="68.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">cria a cópia</text>
+<text x="149" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="161" y="36" width="137" height="66" rx="8" fill="#12603a"/>
+<text x="229.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">editar</text>
+<text x="229.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">na cópia</text>
+<text x="310" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="322" y="36" width="137" height="66" rx="8" fill="#7a4b00"/>
+<text x="390.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">update</text>
+<text x="390.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">traz e mescla</text>
+<text x="471" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="483" y="36" width="137" height="66" rx="8" fill="#8b3158"/>
+<text x="551.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">commit</text>
+<text x="551.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">grava</text>
+</svg>
+<table>
+<tr><th>Comando</th><th>O que faz</th><th>Atenção</th></tr>
+<tr><td>cvs checkout</td><td>obtém um módulo do repositório</td><td>primeira vez</td></tr>
+<tr><td>cvs update</td><td>traz mudanças dos outros e mescla</td><td>não grava no repositório</td></tr>
+<tr><td>cvs commit</td><td>envia suas mudanças</td><td>exige cópia atualizada</td></tr>
+<tr><td>cvs add / remove</td><td>marca inclusão ou exclusão</td><td>só vale após o commit</td></tr>
+<tr><td>cvs diff / log</td><td>mostra diferenças e histórico</td><td></td></tr>
+<tr><td>cvs tag</td><td>dá nome simbólico a revisões</td><td>usado em versões</td></tr>
+</table>
+
+<h3>Revisões, ramos e conflitos</h3>
+<p>No CVS o número de revisão é <strong>de cada arquivo</strong>: <code>1.1</code>, <code>1.2</code>, <code>1.3</code>. Ramos têm números mais longos, como <code>1.3.2.2</code>. Para marcar o conjunto de um produto usa-se uma <strong>tag</strong>.</p>
+<p>Se duas pessoas mudam as <strong>mesmas linhas</strong>, o <code>update</code> aponta <strong>conflito</strong> e marca o arquivo:</p>
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; arquivo.c
+minha versão
+=======
+versão do repositório
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; 1.4</code></pre>
+<p>A pessoa edita o trecho, remove as marcas e faz o commit.</p>
+<p>O CVS <strong>não tem comando de renomear</strong>: copia-se ou move-se o arquivo, faz-se <code>cvs remove</code> do nome antigo e <code>cvs add</code> do novo. Arquivos binários devem ser marcados com <code>-kb</code>, para não sofrerem conversão nem substituição de palavras-chave.</p>
+<p>Uma opção de update por tag ou data deixa o arquivo <strong>preso</strong> àquele ponto (<em>sticky</em>); <code>cvs update -A</code> volta à linha principal.</p>
+
+<h3>CVS, Subversion e Git</h3>
+<table>
+<tr><th>Sistema</th><th>Modelo</th><th>Marca de diferença</th></tr>
+<tr><td>CVS</td><td>centralizado</td><td>revisão por arquivo</td></tr>
+<tr><td>Subversion</td><td>centralizado</td><td>revisão do repositório e commit atômico</td></tr>
+<tr><td>Git</td><td>distribuído</td><td>cada clone tem o histórico</td></tr>
+</table>
+
+<div class="atencao">
+<ul>
+<li>TELNET básico não cifra nada (a opção de cifra da RFC 2946 quase não é usada).</li>
+<li>WILL oferece; DO pede. DO e DONT são respostas alternativas ao WILL.</li>
+<li>Pedido para ligar pode ser recusado; pedido para desligar, nunca.</li>
+<li>cvs update não envia nada ao repositório.</li>
+<li>No CVS a numeração é por arquivo.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>TELNET: TCP 23, NVT, negociação de opções, IAC.</li>
+<li>CVS: centralizado, checkout não reservado, mescla.</li>
+<li>Ciclo: checkout, editar, update, commit.</li>
+<li>Sem comando de renomear: remove e add.</li>
+</ul>
+</div>

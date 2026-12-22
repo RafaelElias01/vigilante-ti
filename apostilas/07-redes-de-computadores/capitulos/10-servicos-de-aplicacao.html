@@ -137,7 +137,8 @@
 </table>
 <ul>
 <li><strong>Seguro</strong>: só lê. <strong>Idempotente</strong>: repetir deixa o servidor como se fosse uma vez só.</li>
-<li>PATCH (altera parte) e CONNECT (abre túnel via proxy) não são idempotentes.</li>
+<li>A RFC 9110 define como seguros GET, HEAD, OPTIONS e <strong>TRACE</strong> (teste de laço da requisição).</li>
+<li>PATCH (RFC 5789: altera parte) não é seguro nem, por definição, idempotente. CONNECT (abre túnel via proxy) também não é.</li>
 </ul>
 
 <h4>Códigos de status</h4>
@@ -191,11 +192,33 @@
 <li><strong>POP3</strong> (RFC 1939, porta 110): baixa a caixa postal; em geral apaga do servidor.</li>
 </ul>
 
+<h4>O diálogo SMTP</h4>
+<p>O cliente manda comandos e o servidor responde com um código de 3 dígitos. Exemplo ilustrativo (S = servidor, C = cliente):</p>
+<pre><code>S: 220 mx.exemplo.gov.br Service ready
+C: EHLO pc.exemplo.gov.br
+S: 250 mx.exemplo.gov.br
+C: MAIL FROM:&lt;ana@exemplo.gov.br&gt;
+S: 250 OK
+C: RCPT TO:&lt;bia@destino.gov.br&gt;
+S: 250 OK
+C: DATA
+S: 354 Start mail input; end with &lt;CRLF&gt;.&lt;CRLF&gt;
+C: (texto da mensagem)
+C: .
+S: 250 OK
+C: QUIT
+S: 221 Service closing transmission channel</code></pre>
+<ul>
+<li>A mensagem termina numa linha só com um ponto (<code>&lt;CRLF&gt;.&lt;CRLF&gt;</code>).</li>
+<li>O primeiro dígito da resposta diz o resultado: <strong>2</strong> = sucesso; <strong>3</strong> = continue, falta informação (o 354 pede o texto); <strong>4</strong> = erro temporário, o cliente tenta de novo; <strong>5</strong> = erro permanente, não repetir o mesmo pedido (550 = caixa indisponível).</li>
+</ul>
+
 <h3>FTP: duas conexões</h3>
 <p>O FTP separa <strong>controle</strong> (comandos, porta <strong>21</strong>) e <strong>dados</strong> (arquivos e listagens). A porta 20 é a porta de dados padrão do servidor.</p>
 <ul>
 <li><strong>Ativo</strong> (PORT): o <strong>servidor abre</strong> a conexão de dados até o cliente. O firewall do cliente vê uma entrada em porta aleatória e costuma barrar.</li>
 <li><strong>Passivo</strong> (PASV): o servidor escuta e informa a porta; o <strong>cliente abre</strong> a conexão de dados. Para o firewall do cliente é saída: modo "amigo de firewall".</li>
+<li><strong>FTPS</strong> é o FTP protegido por TLS (RFC 4217). <strong>SFTP</strong> é outro protocolo: um subsistema do SSH, na porta 22. SFTP não é FTP.</li>
 </ul>
 
 <h3>Outros serviços e portas</h3>
@@ -215,7 +238,7 @@
 <li>O cliente faz consulta recursiva ao resolvedor; o resolvedor faz consultas iterativas.</li>
 <li>DNS usa UDP e TCP na porta 53; transferência de zona (AXFR) vai por TCP.</li>
 <li>No MX, vence o menor número de preferência, não o maior.</li>
-<li>DHCP: servidor na porta 67, cliente na 68, ambos UDP. DISCOVER e REQUEST são broadcast.</li>
+<li>DHCP: servidor na porta 67, cliente na 68, ambos UDP. DISCOVER e o REQUEST inicial são broadcast; na renovação (T1) o REQUEST vai por unicast.</li>
 <li>401 é "falta autenticar"; 403 é "sei quem você é e mesmo assim não pode".</li>
 <li>PUT e DELETE são idempotentes, mas não são seguros. POST não é nenhum dos dois.</li>
 <li>HTTP/3 roda sobre QUIC, que usa UDP, não TCP.</li>
@@ -228,9 +251,9 @@
 <li>A (IPv4), AAAA (IPv6), CNAME (apelido), MX (e-mail), NS, PTR (reverso), SOA, TXT.</li>
 <li>DORA em UDP 67/68; relay atravessa roteadores; T1 = 50% e T2 = 87,5% da concessão.</li>
 <li>HTTP/1.1 texto e persistente; HTTP/2 binário com streams; HTTP/3 sobre QUIC/UDP.</li>
-<li>Métodos seguros: GET, HEAD, OPTIONS. Idempotentes: os seguros mais PUT e DELETE.</li>
+<li>Métodos seguros: GET, HEAD, OPTIONS (e TRACE). Idempotentes: os seguros mais PUT e DELETE.</li>
 <li>Status: 1xx informa, 2xx sucesso, 3xx redireciona, 4xx erro do cliente, 5xx erro do servidor.</li>
-<li>TLS 1.3: handshake em 1 RTT, opção 0-RTT; troca por chave pública sempre com sigilo de encaminhamento.</li>
+<li>TLS 1.3: handshake em 1 RTT, opção 0-RTT; troca de chaves por chave pública tem sigilo de encaminhamento (exceto 0-RTT e PSK sem Diffie-Hellman).</li>
 <li>Portas: SMTP 25/587/465, IMAP 143/993, POP3 110/995, FTP 20/21, SSH 22, Telnet 23, DNS 53, NTP 123, LDAP 389.</li>
 </ul>
 </div>

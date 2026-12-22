@@ -77,6 +77,34 @@
 <li><strong>Pasta térmica</strong>: camada fina entre processador e dissipador; ao trocar o cooler, limpe a antiga e aplique pouca pasta nova.</li>
 </ul>
 
+<h3>Configuração do firmware (setup da BIOS ou UEFI)</h3>
+<p>O <strong>setup</strong> é a tela de configuração do firmware da placa-mãe. É lá que se escolhe o modo de inicialização, se liga a Inicialização Segura e se diz de qual disco ou pendrive o computador vai dar a partida.</p>
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Dois caminhos para entrar no setup do firmware. Ao ligar o computador: pressionar a tecla do fabricante, como Esc, Delete, F1, F2, F10, F11 ou F12. Pelo Windows 11: segurar Shift ao clicar em Reiniciar e escolher Solucionar problemas, Opções avançadas, Configurações de firmware UEFI. Os dois caminhos chegam ao setup, onde se escolhe o modo de inicialização UEFI ou herdado (CSM), a Inicialização Segura e o dispositivo de inicialização.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Dois caminhos até o setup do firmware</text>
+<rect x="0" y="32" width="300" height="76" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="150" y="54" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Ao ligar o computador</text>
+<text x="150" y="76" font-size="12" fill="#17202a" text-anchor="middle">tecla do fabricante: Esc, Delete,</text>
+<text x="150" y="94" font-size="12" fill="#17202a" text-anchor="middle">F1, F2, F10, F11 ou F12</text>
+<rect x="320" y="32" width="300" height="76" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<text x="470" y="54" font-size="14" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Pelo Windows 11</text>
+<text x="470" y="76" font-size="12" fill="#17202a" text-anchor="middle">Shift + Reiniciar, Solucionar problemas,</text>
+<text x="470" y="94" font-size="12" fill="#17202a" text-anchor="middle">Opções avançadas, Config. de firmware UEFI</text>
+<line x1="150" y1="110" x2="290" y2="138" stroke="#455a64" stroke-width="2.5"/>
+<line x1="470" y1="110" x2="330" y2="138" stroke="#455a64" stroke-width="2.5"/>
+<rect x="60" y="140" width="500" height="56" rx="8" fill="#2e7d32"/>
+<text x="310" y="162" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Setup: modo UEFI ou herdado (CSM)</text>
+<text x="310" y="184" font-size="12" fill="#ffffff" text-anchor="middle">Inicialização Segura e dispositivo de boot (disco, pendrive, rede)</text>
+</svg>
+<ul>
+<li><strong>Ao ligar:</strong> pressione a tecla do fabricante. As mais comuns são Esc, Delete, F1, F2, F10, F11 ou F12; em tablets, Volume para cima ou Volume para baixo.</li>
+<li><strong>Pelo Windows 11:</strong> segure <kbd>Shift</kbd> ao clicar em Reiniciar (ou vá em Configurações &gt; Sistema &gt; Recuperação &gt; Inicialização avançada &gt; Reiniciar agora) e escolha Solucionar problemas &gt; Opções avançadas &gt; Configurações de firmware UEFI.</li>
+<li><strong>Modo de inicialização:</strong> UEFI ou BIOS herdado (também chamado CSM). A Microsoft recomenda instalar o Windows no modo UEFI, que tem mais recursos de segurança.</li>
+<li><strong>Inicialização Segura</strong> (Secure Boot): só deixa rodar, na partida, software confiável e assinado digitalmente. Para ligá-la, o modo de inicialização precisa ser UEFI, e não herdado/CSM.</li>
+<li><strong>Dispositivo de inicialização:</strong> no menu de boot do firmware se escolhe de onde o computador parte, por exemplo "UEFI: Unidade USB" para instalar o sistema por um pendrive.</li>
+<li>Os nomes e a posição das opções mudam de um fabricante para outro: confira o manual da placa-mãe ou do computador.</li>
+</ul>
+
 <h3>Montagem e upgrade de desktop</h3>
 <svg viewBox="0 0 620 162" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Upgrade de desktop: o que conferir antes de comprar. Memória: tipo (DDR4 ou DDR5), que precisa ser o mesmo do slot, e quantidade máxima da placa-mãe. Disco: interface SATA ou M.2, e se o M.2 é NVMe ou SATA. Placa de vídeo: slot PCI Express, potência da fonte e espaço no gabinete. Processador: soquete e chipset compatíveis, e atualização do BIOS.</title>
@@ -172,6 +200,7 @@
 <li>Liga sem vídeo: primeiro suspeito é a memória RAM.</li>
 <li>Bipes no POST indicam falha antes do vídeo; o código depende do fabricante.</li>
 <li>Relógio voltando: bateria da placa-mãe.</li>
+<li>Inicialização Segura exige o modo UEFI; no modo herdado (CSM) ela não liga.</li>
 <li>Memória só encaixa em slot do mesmo tipo (DDR4 não entra em DDR5).</li>
 <li>Servidor: RAID, hot swap, fonte redundante e memória ECC.</li>
 </ul>
@@ -181,6 +210,7 @@
 <ul>
 <li>Segurança: desligar, tirar da tomada, aterrar-se, fazer backup.</li>
 <li>Método: identificar, hipótese, testar, corrigir, verificar, documentar.</li>
+<li>Setup do firmware: tecla do fabricante ao ligar ou, no Windows 11, Configurações de firmware UEFI.</li>
 <li>Upgrade exige compatibilidade de slot, soquete, fonte e driver.</li>
 <li>Celular e tablet: manutenção por software; restauração apaga tudo.</li>
 </ul>

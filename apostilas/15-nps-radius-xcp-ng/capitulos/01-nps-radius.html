@@ -1,0 +1,179 @@
+<h2>NPS e RADIUS: quem pode entrar na rede</h2>
+
+<p>Quando alguém conecta um notebook ao Wi-Fi da empresa ou abre uma VPN, três perguntas precisam de resposta: <strong>quem é você</strong>, <strong>o que você pode fazer</strong> e <strong>o que você fez</strong>. São os três "A": <strong>autenticação</strong>, <strong>autorização</strong> e <strong>contabilização</strong> (accounting). No Windows Server, quem responde é o <strong>NPS (Network Policy Server)</strong>, a implementação da Microsoft do protocolo <strong>RADIUS</strong>.</p>
+
+<h3>Os três papéis: o ponto que mais confunde</h3>
+<p>O usuário <strong>não</strong> conversa em RADIUS. Quem fala RADIUS com o servidor é o <strong>equipamento de acesso</strong>: o ponto de acesso sem fio, o switch com 802.1X, o servidor de VPN ou de acesso discado. Esse equipamento é o <strong>cliente RADIUS</strong>, também chamado NAS (Network Access Server).</p>
+<svg viewBox="0 0 620 152" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo de autenticação: o notebook pede acesso ao ponto de acesso, que é o cliente RADIUS e consulta o NPS, que valida no Active Directory.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quem fala com quem</text>
+<rect x="0" y="36" width="137" height="106" rx="8" fill="#0b4f8f"/>
+<text x="68.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Computador</text>
+<text x="68.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">do usuário</text>
+<text x="68.5" y="100" font-size="11" fill="#ffffff" text-anchor="middle">não é cliente</text>
+<text x="68.5" y="120" font-size="11" fill="#ffffff" text-anchor="middle">RADIUS</text>
+<text x="149" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="161" y="36" width="137" height="106" rx="8" fill="#12603a"/>
+<text x="229.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Ponto de acesso</text>
+<text x="229.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">switch ou VPN</text>
+<text x="229.5" y="100" font-size="11" fill="#ffffff" text-anchor="middle">cliente RADIUS</text>
+<text x="229.5" y="120" font-size="11" fill="#ffffff" text-anchor="middle">(NAS)</text>
+<text x="310" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="322" y="36" width="137" height="106" rx="8" fill="#7a4b00"/>
+<text x="390.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">NPS</text>
+<text x="390.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">servidor</text>
+<text x="390.5" y="100" font-size="11" fill="#ffffff" text-anchor="middle">RADIUS</text>
+<text x="390.5" y="120" font-size="11" fill="#ffffff" text-anchor="middle">decide</text>
+<text x="471" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="483" y="36" width="137" height="106" rx="8" fill="#8b3158"/>
+<text x="551.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">AD DS ou SAM</text>
+<text x="551.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">base de contas</text>
+<text x="551.5" y="100" font-size="11" fill="#ffffff" text-anchor="middle">confere quem</text>
+<text x="551.5" y="120" font-size="11" fill="#ffffff" text-anchor="middle">é o usuário</text>
+</svg>
+<div class="exemplo">
+<p><strong>Um notebook usa o Wi-Fi corporativo autenticado pelo NPS. Qual deles deve ser cadastrado no NPS como cliente RADIUS?</strong></p>
+<p>O <strong>ponto de acesso</strong>. É ele que monta a mensagem Access-Request e a envia ao servidor.</p>
+<p>Ao cadastrar o cliente informam-se um nome amigável, o endereço IP ou nome DNS, o fabricante e o <strong>segredo compartilhado</strong>, igual nos dois lados.</p>
+</div>
+
+<h3>O protocolo RADIUS</h3>
+<p>RADIUS é um protocolo <strong>cliente/servidor</strong> que viaja sobre <strong>UDP</strong>. A autenticação e a autorização estão na <strong>RFC 2865</strong>; a contabilização, na <strong>RFC 2866</strong>.</p>
+<table>
+<tr><th>Mensagem</th><th>Código</th><th>Sentido e significado</th></tr>
+<tr><td>Access-Request</td><td>1</td><td>cliente → servidor: pede acesso</td></tr>
+<tr><td>Access-Accept</td><td>2</td><td>servidor → cliente: liberado</td></tr>
+<tr><td>Access-Reject</td><td>3</td><td>servidor → cliente: negado</td></tr>
+<tr><td>Access-Challenge</td><td>11</td><td>servidor → cliente: falta mais uma informação</td></tr>
+<tr><td>Accounting-Request</td><td>4</td><td>cliente → servidor: registra o uso</td></tr>
+<tr><td>Accounting-Response</td><td>5</td><td>servidor → cliente: registro recebido</td></tr>
+</table>
+<svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Sequência RADIUS: Access-Request, eventual Access-Challenge, Access-Accept ou Access-Reject e, depois, contabilização.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">A conversa em ordem</text>
+<rect x="0" y="36" width="137" height="66" rx="8" fill="#0b4f8f"/>
+<text x="68.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Pedido</text>
+<text x="68.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">Access-Request</text>
+<text x="149" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="161" y="36" width="137" height="86" rx="8" fill="#12603a"/>
+<text x="229.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Desafio</text>
+<text x="229.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">Access-Challenge</text>
+<text x="229.5" y="100" font-size="11" fill="#ffffff" text-anchor="middle">(se preciso)</text>
+<text x="310" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="322" y="36" width="137" height="66" rx="8" fill="#7a4b00"/>
+<text x="390.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Resposta</text>
+<text x="390.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">Accept ou Reject</text>
+<text x="471" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="483" y="36" width="137" height="66" rx="8" fill="#8b3158"/>
+<text x="551.5" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Registro</text>
+<text x="551.5" y="80" font-size="11" fill="#ffffff" text-anchor="middle">Accounting</text>
+</svg>
+<h3>Portas</h3>
+<p>As portas oficiais são <strong>UDP 1812</strong> (autenticação) e <strong>UDP 1813</strong> (contabilização). O NPS escuta por padrão também nas portas antigas, <strong>1645</strong> e <strong>1646</strong> (as próprias RFCs contam que as primeiras instalações usavam essas portas).</p>
+<p>Existem RFCs <strong>experimentais</strong> de 2012 que levam o RADIUS para TCP com TLS (RFC 6613 e 6614). Em prova, o RADIUS clássico é <strong>UDP</strong>.</p>
+<h3>O que o segredo compartilhado protege</h3>
+<p>Na RFC 2865, <strong>só o atributo da senha (User-Password) é ocultado</strong>, com um cálculo MD5 que usa o segredo compartilhado; o restante do pacote, como o nome do usuário, segue legível. Erro comum: achar que o RADIUS cifra a mensagem inteira. O atributo <strong>Message-Authenticator</strong> (RFC 3579) é um <strong>HMAC-MD5</strong> do pacote inteiro, calculado com o segredo compartilhado como chave: garante que a mensagem não foi alterada e veio de quem conhece o segredo, mas <strong>não esconde</strong> o conteúdo. Ele é obrigatório nos pacotes que levam EAP.</p>
+<p><strong>Duas redações oficiais.</strong> A página da Microsoft sobre clientes RADIUS diz que, quando se usa o Message-Authenticator, o segredo compartilhado "também é usado como chave para cifrar as mensagens RADIUS". A mesma página define o Message-Authenticator como um resumo MD5 (hash) da mensagem inteira: na prática o segredo é a <strong>chave do resumo</strong> (verificação de integridade), não uma cifragem do pacote. Se a questão copiar a frase da Microsoft ("o segredo cifra as mensagens"), ela pode ser dada como certa; se seguir a RFC, "o RADIUS cifra a mensagem inteira" é falso.</p>
+
+<h3>O que o NPS pode ser</h3>
+<table>
+<tr><th>Papel</th><th>O que faz</th><th>Onde se configura</th></tr>
+<tr><td>Servidor RADIUS</td><td>autentica, autoriza e contabiliza</td><td>clientes RADIUS e políticas de rede</td></tr>
+<tr><td>Proxy RADIUS</td><td>encaminha os pedidos a outros servidores</td><td>políticas de solicitação de conexão e grupos de servidores remotos</td></tr>
+<tr><td>Contabilização</td><td>registra em arquivo de texto ou SQL Server</td><td>log do NPS</td></tr>
+</table>
+<p>Um mesmo servidor pode ser as duas coisas: processa alguns pedidos e encaminha outros. O <strong>proxy</strong> serve para escolher o destino pelo <strong>realm</strong> (o sufixo do nome do usuário), atender domínios sem relação de confiança e <strong>balancear carga</strong>. Como não autoriza ninguém, o proxy não precisa de políticas de rede nem de registro no Active Directory.</p>
+<p>O NPS é instalado com a função <strong>Network Policy and Access Services (NPAS)</strong>, nas edições Standard e Datacenter com interface gráfica. A função <strong>não está disponível no Server Core</strong>.</p>
+
+<h3>As duas famílias de política</h3>
+<p>Primeiro o NPS decide <strong>quem vai tratar</strong> o pedido; depois, se for ele mesmo, decide <strong>se o acesso é permitido</strong>.</p>
+<svg viewBox="0 0 620 222" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ordem de avaliação no NPS: política de solicitação de conexão, depois autenticação, depois política de rede.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">A ordem dentro do NPS</text>
+<rect x="10" y="34" width="600" height="38" rx="8" fill="#0b4f8f"/>
+<text x="310" y="58" font-size="12.5" fill="#ffffff" text-anchor="middle">1. Política de solicitação de conexão: tratar aqui ou encaminhar?</text>
+<rect x="10" y="80" width="600" height="38" rx="8" fill="#12603a"/>
+<text x="310" y="104" font-size="12.5" fill="#ffffff" text-anchor="middle">2. Autenticação: a identidade confere no AD DS ou na SAM?</text>
+<rect x="10" y="126" width="600" height="38" rx="8" fill="#7a4b00"/>
+<text x="310" y="150" font-size="12.5" fill="#ffffff" text-anchor="middle">3. Política de rede: este usuário pode entrar, e em que condições?</text>
+<rect x="10" y="172" width="600" height="38" rx="8" fill="#8b3158"/>
+<text x="310" y="196" font-size="12.5" fill="#ffffff" text-anchor="middle">4. Resposta: Access-Accept ou Access-Reject</text>
+</svg>
+<p>As políticas formam uma <strong>lista ordenada</strong>: o NPS testa a primeira, depois a segunda, até uma corresponder. Existe uma política de solicitação de conexão padrão que manda <strong>processar localmente</strong>. Se o pedido não corresponder a nenhuma política de solicitação de conexão, a resposta é <strong>Access-Reject</strong>.</p>
+<p><strong>Atenção: a Microsoft usa duas redações.</strong> A regra geral, na página das políticas de solicitação de conexão, diz que o pedido sem correspondência recebe <strong>Access-Reject</strong> e o acesso é negado. Mas, no exemplo de um NPS que é servidor e proxy ao mesmo tempo, a mesma página (e a visão geral do NPS) diz que o pedido que não corresponde a nenhuma das duas políticas é <strong>descartado</strong>. As duas frases são oficiais, então a banca pode copiar qualquer uma: se a questão falar da regra geral, marque Access-Reject; se copiar o exemplo e disser "descartado", leia o contexto antes de marcar como errado.</p>
+<p>Uma política de rede tem quatro grupos de propriedades:</p>
+<table>
+<tr><th>Grupo</th><th>Para que serve</th><th>Se não bater</th></tr>
+<tr><td>Visão geral</td><td>ativa ou não; concede ou nega; tipo de servidor de acesso</td><td>política desativada não é avaliada</td></tr>
+<tr><td>Condições</td><td>quando a política se aplica (grupo, NAS, horário)</td><td>passa para a próxima política</td></tr>
+<tr><td>Restrições</td><td>exigências extras do pedido</td><td><strong>nega na hora</strong>, sem olhar as demais</td></tr>
+<tr><td>Configurações</td><td>o que aplicar à conexão (ex.: VLAN)</td><td>—</td></tr>
+</table>
+<div class="exemplo">
+<p><strong>O pedido atende às condições da primeira política, mas viola uma restrição dela. A segunda política o aceitaria. O que acontece?</strong></p>
+<p>O acesso é <strong>negado</strong>. A restrição não atendida encerra a avaliação.</p>
+<p>Se o que falhasse fosse uma <strong>condição</strong>, o NPS passaria à segunda política.</p>
+</div>
+<p>Se <strong>nenhuma</strong> política de rede corresponder ao pedido, ele é <strong>rejeitado</strong>. A ordem da lista é do administrador, e a Microsoft recomenda pôr as políticas <strong>mais restritivas primeiro</strong>; o NPS não reordena sozinho.</p>
+<p>Na autorização o NPS também consulta as <strong>propriedades de discagem (dial-in)</strong> da conta no Active Directory, a não ser que a política mande ignorá-las.</p>
+
+<h3>Métodos de autenticação</h3>
+<table>
+<tr><th>Método</th><th>Servidor prova quem é com</th><th>Usuário prova quem é com</th></tr>
+<tr><td>PEAP-MS-CHAP v2</td><td>certificado</td><td>nome e senha</td></tr>
+<tr><td>EAP-TLS</td><td>certificado</td><td><strong>certificado</strong> (ou cartão inteligente)</td></tr>
+</table>
+<p>Os dois oferecem autenticação mútua e os dois exigem certificado <strong>no servidor</strong>. A diferença está no lado do cliente. O <strong>EAP-TLS</strong> oferece segurança forte (a Microsoft o indica para VPN), mas pede uma infraestrutura de chaves (PKI) para emitir certificados aos clientes. O computador precisa confiar na autoridade que emitiu o certificado do NPS.</p>
+<p>O <strong>PEAP-MS-CHAP v2</strong> não exige PKI para os clientes (basta o certificado do servidor) e tem a <strong>reconexão rápida</strong> (fast reconnect): o notebook passa de um ponto de acesso a outro da mesma rede sem se autenticar de novo a cada troca. Por isso a Microsoft o sugere para o Wi-Fi e o EAP-TLS para a VPN.</p>
+
+<h3>Outros protocolos que caem junto: PAP, CHAP e TACACS+</h3>
+<p>Antes do EAP, a autenticação em enlaces PPP (acesso discado e VPN) usava dois protocolos simples, que ainda aparecem como alternativa em prova:</p>
+<ul>
+<li><strong>PAP</strong> (RFC 1334): o usuário manda nome e senha <strong>em texto claro</strong>, só no início da conexão. A própria RFC diz que não é um método forte e que não protege contra repetição (replay).</li>
+<li><strong>CHAP</strong> (RFC 1994): o servidor manda um <strong>desafio</strong>; o usuário responde com um resumo (MD5) calculado sobre o desafio e o segredo. A senha <strong>não trafega</strong>, e o desafio pode ser repetido durante a conexão.</li>
+</ul>
+<p>O <strong>TACACS+</strong> (RFC 8907) é o outro protocolo AAA famoso, muito usado para administrar roteadores e switches. A banca gosta de compará-lo ao RADIUS:</p>
+<svg viewBox="0 0 620 196" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação: RADIUS usa UDP 1812 e 1813, oculta só a senha e junta autenticação e autorização; TACACS+ usa TCP 49, ofusca o corpo inteiro do pacote e separa as três funções.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">RADIUS x TACACS+</text>
+<rect x="10" y="34" width="290" height="152" rx="8" fill="#0b4f8f"/>
+<text x="155" y="60" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">RADIUS</text>
+<text x="155" y="88" font-size="12" fill="#ffffff" text-anchor="middle">UDP 1812 e 1813</text>
+<text x="155" y="112" font-size="12" fill="#ffffff" text-anchor="middle">oculta só a senha</text>
+<text x="155" y="136" font-size="12" fill="#ffffff" text-anchor="middle">autenticação + autorização juntas</text>
+<text x="155" y="160" font-size="12" fill="#ffffff" text-anchor="middle">acesso de usuários à rede</text>
+<rect x="320" y="34" width="290" height="152" rx="8" fill="#7a4b00"/>
+<text x="465" y="60" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">TACACS+</text>
+<text x="465" y="88" font-size="12" fill="#ffffff" text-anchor="middle">TCP 49</text>
+<text x="465" y="112" font-size="12" fill="#ffffff" text-anchor="middle">ofusca o corpo inteiro</text>
+<text x="465" y="136" font-size="12" fill="#ffffff" text-anchor="middle">três funções separadas</text>
+<text x="465" y="160" font-size="12" fill="#ffffff" text-anchor="middle">administração de equipamentos</text>
+</svg>
+<table>
+<tr><th>Ponto</th><th>RADIUS</th><th>TACACS+</th></tr>
+<tr><td>Transporte</td><td>UDP 1812 e 1813</td><td>TCP, porta 49</td></tr>
+<tr><td>O que esconde</td><td>só o atributo da senha</td><td>o corpo do pacote inteiro (o cabeçalho de 12 bytes fica legível)</td></tr>
+<tr><td>Funções AAA</td><td>o Access-Accept já leva a configuração do serviço (autorização)</td><td>autenticação, autorização e contabilização separadas</td></tr>
+<tr><td>Situação do documento</td><td>RFC 2865: padrão (Standards Track)</td><td>RFC 8907 (2020): apenas informativa</td></tr>
+</table>
+<p>Erro comum: dizer que o TACACS+ usa criptografia forte. A RFC 8907 chama o mecanismo de <strong>ofuscação</strong> (um XOR com uma sequência gerada por MD5 e pelo segredo) e explica que deixou de chamá-lo de "encryption" porque o algoritmo não atende aos padrões modernos. Já o NPS é a implementação Microsoft do <strong>RADIUS</strong>.</p>
+
+<div class="atencao">
+<ul>
+<li>O cliente RADIUS é o equipamento de acesso, não o computador do usuário.</li>
+<li>Condição não atendida: próxima política. Restrição não atendida: acesso negado.</li>
+<li>PEAP-MS-CHAP v2 usa certificado só no servidor; EAP-TLS, nos dois lados.</li>
+<li>Server Core não oferece a função NPAS.</li>
+<li>RADIUS: UDP e só a senha oculta. TACACS+: TCP 49 e corpo inteiro ofuscado.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>NPS é o RADIUS da Microsoft: servidor, proxy e contabilização.</li>
+<li>UDP 1812 autentica; UDP 1813 contabiliza; 1645 e 1646 são as antigas.</li>
+<li>Request, Accept, Reject e Challenge.</li>
+<li>Política de solicitação de conexão escolhe o destino; política de rede autoriza.</li>
+<li>Políticas avaliadas em ordem; a primeira que corresponde vale; nenhuma corresponde, acesso negado.</li>
+<li>PAP manda a senha em claro; CHAP usa desafio e resumo, sem enviar a senha.</li>
+</ul>
+</div>

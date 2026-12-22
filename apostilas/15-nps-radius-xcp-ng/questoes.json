@@ -1,0 +1,392 @@
+[
+  {
+    "id": "N001",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "media",
+    "enunciado": "Em uma rede sem fio corporativa autenticada por um servidor NPS, atua como cliente RADIUS",
+    "alternativas": [
+      "o notebook do usuário, que digita a senha.",
+      "o ponto de acesso sem fio.",
+      "o controlador de domínio.",
+      "o próprio servidor NPS.",
+      "o navegador do usuário."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"o ponto de acesso sem fio.\" O equipamento de acesso (NAS) monta o Access-Request e o envia ao NPS. Sobre as demais: \"o notebook do usuário, que digita a senha.\": O computador do usuário não envia mensagens RADIUS ao servidor. \"o controlador de domínio.\": Ele guarda as contas consultadas pelo NPS; não é o cliente. \"o próprio servidor NPS.\": No papel descrito ele é o servidor; só seria cliente como proxy. \"o navegador do usuário.\": Navegador não participa do protocolo RADIUS."
+  },
+  {
+    "id": "N002",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "media",
+    "enunciado": "Sobre o transporte e as portas do RADIUS, é correto afirmar:",
+    "alternativas": [
+      "usa TCP, com a porta 1812 para autenticação e 389 para contabilização.",
+      "usa UDP, com a porta 1813 para autenticação e 1812 para contabilização.",
+      "usa TCP, com uma única porta, a 443, tanto para autenticar quanto para contabilizar as conexões.",
+      "usa UDP, com as portas oficiais 1812 para autenticação e 1813 para contabilização.",
+      "usa UDP, com as portas 161 para autenticação e 162 para contabilização."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"usa UDP, com as portas oficiais 1812 para autenticação e 1813 para contabilização.\" UDP 1812 e 1813; o NPS aceita também as antigas 1645 e 1646. Sobre as demais: \"usa TCP, com a porta 1812 para autenticação e 389 para contabilização.\": O transporte clássico é UDP, e 389 é a porta do LDAP. \"usa UDP, com a porta 1813 para autenticação e 1812 para contabilização.\": As duas portas estão trocadas. \"usa TCP, com uma única porta, a 443, tanto para autenticar quanto para contabilizar as conexões.\": 443 é a porta do HTTPS. \"usa UDP, com as portas 161 para autenticação e 162 para contabilização.\": 161 e 162 são do SNMP."
+  },
+  {
+    "id": "N003",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "dificil",
+    "enunciado": "Um cliente RADIUS envia um Access-Request e o servidor precisa de uma informação adicional, como o código de um token, antes de decidir. O servidor responde com",
+    "alternativas": [
+      "Access-Challenge.",
+      "Access-Reject.",
+      "Accounting-Response.",
+      "Access-Accept.",
+      "Accounting-Request."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"Access-Challenge.\" Access-Challenge (código 11) pede um novo Access-Request com a informação que falta. Sobre as demais: \"Access-Reject.\": Essa mensagem encerra o pedido negando o acesso. \"Accounting-Response.\": Ela apenas confirma o recebimento de um registro de contabilização. \"Access-Accept.\": Ela libera o acesso, sem pedir mais nada. \"Accounting-Request.\": É enviada pelo cliente, para registrar o uso."
+  },
+  {
+    "id": "N004",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "dificil",
+    "enunciado": "A respeito da proteção das mensagens no RADIUS definido pela RFC 2865, assinale a afirmação correta.",
+    "alternativas": [
+      "Toda a mensagem, inclusive o nome do usuário, é cifrada com a chave pública do servidor.",
+      "A senha é enviada em texto claro e o segredo compartilhado serve só para identificar o cliente.",
+      "A proteção depende de o transporte ser TCP, que cifra os dados de cada pacote enviado.",
+      "O segredo compartilhado é transmitido em cada Access-Request para o servidor conferir.",
+      "Apenas a senha do usuário é ocultada, com uso do segredo compartilhado; o resto segue legível."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"Apenas a senha do usuário é ocultada, com uso do segredo compartilhado; o resto segue legível.\" Só o atributo User-Password é ocultado. Sobre as demais: \"Toda a mensagem, inclusive o nome do usuário, é cifrada com a chave pública do servidor.\": O protocolo não usa chave pública nem cifra o pacote inteiro. \"A senha é enviada em texto claro e o segredo compartilhado serve só para identificar o cliente.\": A senha é ocultada por operação com MD5 e o segredo. \"A proteção depende de o transporte ser TCP, que cifra os dados de cada pacote enviado.\": TCP não cifra, e o RADIUS clássico usa UDP. \"O segredo compartilhado é transmitido em cada Access-Request para o servidor conferir.\": O segredo nunca trafega; ele é configurado nos dois lados."
+  },
+  {
+    "id": "N005",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "media",
+    "enunciado": "Uma organização quer que o NPS encaminhe os pedidos de usuários de um domínio parceiro, sem relação de confiança, ao servidor RADIUS desse parceiro. O NPS deve ser configurado como",
+    "alternativas": [
+      "cliente DHCP, com escopo reservado para os usuários do domínio parceiro.",
+      "servidor RADIUS local, com uma política de rede específica para cada usuário cadastrado no domínio parceiro.",
+      "proxy RADIUS, com política de solicitação de conexão e grupo de servidores remotos.",
+      "controlador de domínio secundário, replicando as contas do domínio parceiro.",
+      "servidor de contabilização, com os registros gravados no SQL Server."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"proxy RADIUS, com política de solicitação de conexão e grupo de servidores remotos.\" O proxy decide o destino pela política de solicitação de conexão, em geral pelo realm do usuário. Sobre as demais: \"cliente DHCP, com escopo reservado para os usuários do domínio parceiro.\": DHCP distribui endereços; não encaminha autenticação. \"servidor RADIUS local, com uma política de rede específica para cada usuário cadastrado no domínio parceiro.\": Sem acesso às contas do parceiro, o NPS local não os autentica. \"controlador de domínio secundário, replicando as contas do domínio parceiro.\": Não há replicação entre domínios sem confiança. \"servidor de contabilização, com os registros gravados no SQL Server.\": Contabilização só registra o uso."
+  },
+  {
+    "id": "N006",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "dificil",
+    "enunciado": "No NPS, um pedido atende às condições da primeira política de rede, mas não atende a uma restrição dela. A segunda política atenderia ao pedido por completo. Nesse caso,",
+    "alternativas": [
+      "o NPS passa a avaliar a segunda política e libera o acesso.",
+      "o NPS combina as configurações das duas políticas e libera o acesso com a união das permissões.",
+      "o acesso é liberado pela primeira política, com um alerta no log.",
+      "o acesso é negado, sem que as demais políticas sejam avaliadas.",
+      "o pedido é encaminhado a um grupo de servidores remotos."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"o acesso é negado, sem que as demais políticas sejam avaliadas.\" Restrição não atendida rejeita o pedido de imediato. Sobre as demais: \"o NPS passa a avaliar a segunda política e libera o acesso.\": Isso ocorre quando a falha é numa condição, não numa restrição. \"o NPS combina as configurações das duas políticas e libera o acesso com a união das permissões.\": Apenas uma política de rede é aplicada. \"o acesso é liberado pela primeira política, com um alerta no log.\": Restrição é obrigatória, não um aviso. \"o pedido é encaminhado a um grupo de servidores remotos.\": Quem encaminha é a política de solicitação de conexão."
+  },
+  {
+    "id": "N007",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "media",
+    "enunciado": "As políticas de rede do NPS são avaliadas",
+    "alternativas": [
+      "em ordem, até que uma corresponda ao pedido de conexão.",
+      "todas ao mesmo tempo, somando as permissões encontradas.",
+      "em ordem alfabética do nome, aplicando a última que corresponder.",
+      "da mais restritiva para a menos restritiva, automaticamente.",
+      "somente a política padrão, ficando as demais como registro."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"em ordem, até que uma corresponda ao pedido de conexão.\" São uma lista ordenada de regras. Sobre as demais: \"todas ao mesmo tempo, somando as permissões encontradas.\": Elas não se acumulam. \"em ordem alfabética do nome, aplicando a última que corresponder.\": Vale a ordem definida na lista, e a primeira correspondência. \"da mais restritiva para a menos restritiva, automaticamente.\": O NPS não reordena sozinho; colocar as mais restritivas primeiro é recomendação ao administrador. \"somente a política padrão, ficando as demais como registro.\": Todas as políticas ativas podem ser avaliadas."
+  },
+  {
+    "id": "N008",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "dificil",
+    "enunciado": "Para a rede sem fio, um órgão quer exigir certificado tanto do servidor quanto do usuário. O método de autenticação adequado é",
+    "alternativas": [
+      "PEAP-MS-CHAP v2.",
+      "EAP-TLS.",
+      "MS-CHAP v2 sem encapsulamento.",
+      "acesso sem validação de credenciais.",
+      "PAP."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"EAP-TLS.\" EAP-TLS autentica os dois lados por certificado. Sobre as demais: \"PEAP-MS-CHAP v2.\": Nele o certificado é do servidor; o usuário usa senha. \"PAP.\": PAP envia a senha em texto claro e sem certificado; a RFC 1334 diz que não é um método forte. \"MS-CHAP v2 sem encapsulamento.\": Baseia-se em senha, sem certificado. \"acesso sem validação de credenciais.\": Essa opção libera sem autenticar."
+  },
+  {
+    "id": "N009",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "media",
+    "enunciado": "Sobre a instalação do NPS no Windows Server, é correto afirmar que",
+    "alternativas": [
+      "é um recurso do cliente Windows, instalado em cada estação da rede.",
+      "faz parte da função Network Policy and Access Services, indisponível no Server Core.",
+      "faz parte da função DNS Server e só pode ser instalado junto com ela em um controlador de domínio.",
+      "está disponível apenas na instalação Server Core, sem interface gráfica.",
+      "é um componente do IIS, administrado pelo gerenciador de sites."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"faz parte da função Network Policy and Access Services, indisponível no Server Core.\" A função NPAS está nas edições Standard e Datacenter com interface gráfica. Sobre as demais: \"é um recurso do cliente Windows, instalado em cada estação da rede.\": É uma função de servidor. \"faz parte da função DNS Server e só pode ser instalado junto com ela em um controlador de domínio.\": É função própria, sem relação obrigatória com o DNS. \"está disponível apenas na instalação Server Core, sem interface gráfica.\": É o contrário: exige a experiência de desktop. \"é um componente do IIS, administrado pelo gerenciador de sites.\": Não é componente do servidor web."
+  },
+  {
+    "id": "N010",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "media",
+    "enunciado": "Os registros de contabilização (accounting) do NPS podem ser gravados",
+    "alternativas": [
+      "somente na memória do ponto de acesso sem fio.",
+      "somente no registro do DNS do domínio.",
+      "apenas em um servidor LDAP externo ao domínio.",
+      "no certificado digital do próprio usuário.",
+      "em arquivos de texto locais ou em um banco SQL Server."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"em arquivos de texto locais ou em um banco SQL Server.\" O NPS grava em texto ou em SQL Server, local ou remoto. Sobre as demais: \"somente na memória do ponto de acesso sem fio.\": Quem registra é o servidor, de forma persistente. \"somente no registro do DNS do domínio.\": O DNS não armazena contabilização. \"apenas em um servidor LDAP externo ao domínio.\": LDAP não é destino de log do NPS. \"no certificado digital do próprio usuário.\": Certificado não armazena registros de uso."
+  },
+  {
+    "id": "N011",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "dificil",
+    "enunciado": "Quando um Access-Request não corresponde a nenhuma política de solicitação de conexão do NPS, o servidor",
+    "alternativas": [
+      "processa o pedido com a primeira política de rede da lista.",
+      "envia Access-Accept e registra o evento para auditoria.",
+      "envia Access-Reject ao cliente RADIUS.",
+      "devolve Access-Challenge até que o usuário desista.",
+      "encaminha o pedido ao controlador de domínio por LDAP."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"envia Access-Reject ao cliente RADIUS.\" A correspondência é obrigatória. Sobre as demais: \"processa o pedido com a primeira política de rede da lista.\": Sem política de solicitação de conexão, o pedido não chega à autorização. \"envia Access-Accept e registra o evento para auditoria.\": O NPS não libera o que não corresponde a política. \"devolve Access-Challenge até que o usuário desista.\": O desafio pede informação para autenticar, não serve para isso. \"encaminha o pedido ao controlador de domínio por LDAP.\": Não há encaminhamento automático."
+  },
+  {
+    "id": "N012",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "media",
+    "enunciado": "Um NPS configurado somente como proxy RADIUS",
+    "alternativas": [
+      "não precisa de políticas de rede, pois não autoriza as conexões.",
+      "precisa de uma política de rede para cada servidor remoto.",
+      "precisa ser controlador de domínio para encaminhar pedidos.",
+      "autentica o usuário e delega apenas a contabilização.",
+      "dispensa o cadastro dos pontos de acesso como clientes RADIUS."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"não precisa de políticas de rede, pois não autoriza as conexões.\" A autorização é feita pelo servidor que recebe o pedido. Sobre as demais: \"precisa de uma política de rede para cada servidor remoto.\": Os destinos ficam em grupos de servidores remotos. \"precisa ser controlador de domínio para encaminhar pedidos.\": A participação no domínio é irrelevante para o proxy. \"autentica o usuário e delega apenas a contabilização.\": Como proxy, a autenticação é do servidor remoto. \"dispensa o cadastro dos pontos de acesso como clientes RADIUS.\": Os equipamentos continuam sendo cadastrados como clientes."
+  },
+  {
+    "id": "N013",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "media",
+    "enunciado": "O XCP-ng é uma plataforma de virtualização baseada no hipervisor",
+    "alternativas": [
+      "KVM, de tipo 2, instalado como aplicativo do Windows.",
+      "Hyper-V, de tipo 1, licenciado pela Microsoft.",
+      "Xen, de tipo 1, que executa diretamente sobre o hardware.",
+      "ESXi, de tipo 1, desenvolvido pela VMware e instalado no servidor.",
+      "VirtualBox, de tipo 2, executado sobre um Linux comum."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"Xen, de tipo 1, que executa diretamente sobre o hardware.\" O Xen arranca no hardware; acima dele rodam os domínios. Sobre as demais: \"KVM, de tipo 2, instalado como aplicativo do Windows.\": A base é o Xen, e não há Windows por baixo. \"Hyper-V, de tipo 1, licenciado pela Microsoft.\": Hyper-V é outra plataforma. \"ESXi, de tipo 1, desenvolvido pela VMware e instalado no servidor.\": ESXi é outro hipervisor, da VMware; a base do XCP-ng é o Xen. \"VirtualBox, de tipo 2, executado sobre um Linux comum.\": VirtualBox é outro produto, de tipo 2."
+  },
+  {
+    "id": "N014",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "media",
+    "enunciado": "Na arquitetura do Xen usada pelo XCP-ng, o dom0 é",
+    "alternativas": [
+      "o domínio de controle, privilegiado, que gerencia dispositivos e as demais máquinas.",
+      "o próprio hipervisor, que arranca no hardware e substitui o sistema operacional de todas as máquinas virtuais.",
+      "a primeira máquina virtual de usuário, sem privilégios especiais.",
+      "o armazenamento compartilhado onde ficam os discos virtuais.",
+      "o console web que administra vários pools ao mesmo tempo."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"o domínio de controle, privilegiado, que gerencia dispositivos e as demais máquinas.\" O dom0 é um Linux com a XAPI e os drivers. Sobre as demais: \"o próprio hipervisor, que arranca no hardware e substitui o sistema operacional de todas as máquinas virtuais.\": O hipervisor é o Xen; o dom0 roda sobre ele. \"a primeira máquina virtual de usuário, sem privilégios especiais.\": As VMs de usuário são os domU. \"o armazenamento compartilhado onde ficam os discos virtuais.\": Armazenamento é o SR. \"o console web que administra vários pools ao mesmo tempo.\": Essa é a função do Xen Orchestra."
+  },
+  {
+    "id": "N015",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "media",
+    "enunciado": "Para administrar vários pools e realizar backup das máquinas virtuais por uma interface web central, a ferramenta indicada é o",
+    "alternativas": [
+      "XCP-ng Center.",
+      "XO Lite.",
+      "comando xe.",
+      "driver PV.",
+      "Xen Orchestra."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"Xen Orchestra.\" O Xen Orchestra é o orquestrador e a solução de backup. Sobre as demais: \"XCP-ng Center.\": Cliente Windows descontinuado e sem suporte. \"XO Lite.\": É o cliente leve embutido, para um host ou pool pequeno. \"comando xe.\": É linha de comando, sem a função central de backup. \"driver PV.\": É componente de desempenho dentro da VM."
+  },
+  {
+    "id": "N016",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "media",
+    "enunciado": "Em um pool do XCP-ng, o papel do pool master é",
+    "alternativas": [
+      "guardar sozinho, em seus discos locais, os discos de todas as máquinas virtuais do pool.",
+      "coordenar o pool e receber as conexões dos clientes pela XAPI.",
+      "executar apenas cópias de segurança, sem hospedar VMs.",
+      "traduzir as instruções de CPU entre hosts Intel e AMD.",
+      "substituir o hipervisor nos demais hosts do pool."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"coordenar o pool e receber as conexões dos clientes pela XAPI.\" Os clientes falam com o master. Sobre as demais: \"guardar sozinho, em seus discos locais, os discos de todas as máquinas virtuais do pool.\": Os discos ficam nos SRs. \"executar apenas cópias de segurança, sem hospedar VMs.\": O papel dele é coordenar o pool; o backup é feito pelo Xen Orchestra. \"traduzir as instruções de CPU entre hosts Intel e AMD.\": Não há essa tradução. \"substituir o hipervisor nos demais hosts do pool.\": Cada host tem seu próprio Xen."
+  },
+  {
+    "id": "N017",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "dificil",
+    "enunciado": "Na atualização de um pool do XCP-ng, deve-se",
+    "alternativas": [
+      "atualizar primeiro os membros e deixar o master por último.",
+      "atualizar todos os hosts ao mesmo tempo, com as VMs ligadas.",
+      "atualizar primeiro o pool master e depois os demais hosts.",
+      "desfazer o pool, atualizar cada host e criar um pool novo.",
+      "atualizar somente o master, pois ele atualiza os demais por HA."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"atualizar primeiro o pool master e depois os demais hosts.\" Nenhum membro pode rodar versão superior à do master. Sobre as demais: \"atualizar primeiro os membros e deixar o master por último.\": Membro em versão maior que o master deixa de se conectar. \"atualizar todos os hosts ao mesmo tempo, com as VMs ligadas.\": Reinícios simultâneos derrubam as VMs. \"desfazer o pool, atualizar cada host e criar um pool novo.\": Não é necessário desfazer o pool. \"atualizar somente o master, pois ele atualiza os demais por HA.\": HA não distribui atualizações."
+  },
+  {
+    "id": "N018",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "dificil",
+    "enunciado": "Um pool é formado por hosts com processadores Intel e, mediante entrada forçada, um host AMD. Em consequência,",
+    "alternativas": [
+      "as VMs passam a ser executadas por emulação total de CPU.",
+      "a migração ao vivo funciona normalmente, pois o XAPI iguala os fabricantes.",
+      "o pool deixa de ter pool master.",
+      "não é possível a migração ao vivo entre o host AMD e os hosts Intel.",
+      "os discos virtuais precisam ser convertidos a cada reinício."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"não é possível a migração ao vivo entre o host AMD e os hosts Intel.\" Misturar fabricantes impede a migração ao vivo entre eles. Sobre as demais: \"a migração ao vivo funciona normalmente, pois o XAPI iguala os fabricantes.\": O nivelamento automático vale para CPUs do mesmo fabricante. \"o pool deixa de ter pool master.\": O master continua existindo. \"as VMs passam a ser executadas por emulação total de CPU.\": Não há emulação de um fabricante pelo outro. \"os discos virtuais precisam ser convertidos a cada reinício.\": O formato do disco não depende da CPU."
+  },
+  {
+    "id": "N019",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "media",
+    "enunciado": "No XCP-ng, a sigla SR designa",
+    "alternativas": [
+      "o serviço de replicação da memória entre hosts.",
+      "o servidor que roteia o tráfego entre as máquinas virtuais.",
+      "o registro de eventos do domínio de controle.",
+      "o repositório onde são armazenados os discos virtuais.",
+      "o conjunto de regras de firewall de cada VM."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"o repositório onde são armazenados os discos virtuais.\" SR é Storage Repository; o disco virtual é o VDI. Sobre as demais: \"o serviço de replicação da memória entre hosts.\": Não é o significado da sigla. \"o servidor que roteia o tráfego entre as máquinas virtuais.\": Roteamento é função de rede. \"o registro de eventos do domínio de controle.\": Logs não são SR. \"o conjunto de regras de firewall de cada VM.\": Firewall não é SR."
+  },
+  {
+    "id": "N020",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "dificil",
+    "enunciado": "Para habilitar alta disponibilidade (HA) em um pool do XCP-ng, é requisito",
+    "alternativas": [
+      "usar apenas armazenamento local LVM em cada host, com cópias agendadas das máquinas virtuais.",
+      "dispor de armazenamento compartilhado, usado também para o heartbeat.",
+      "manter exatamente um host no pool.",
+      "instalar o XCP-ng Center em todas as máquinas virtuais.",
+      "desativar a XAPI para evitar reinícios automáticos."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"dispor de armazenamento compartilhado, usado também para o heartbeat.\" São recomendados três ou mais hosts e um SR compartilhado. Sobre as demais: \"usar apenas armazenamento local LVM em cada host, com cópias agendadas das máquinas virtuais.\": Disco local não é acessível pelos outros hosts. \"manter exatamente um host no pool.\": Sem outro host não há para onde mover as VMs. \"instalar o XCP-ng Center em todas as máquinas virtuais.\": Cliente descontinuado e sem relação com HA. \"desativar a XAPI para evitar reinícios automáticos.\": A XAPI é necessária ao gerenciamento."
+  },
+  {
+    "id": "N021",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "dificil",
+    "enunciado": "Em um pool com HA, a finalidade do fencing é",
+    "alternativas": [
+      "cifrar o tráfego de heartbeat entre os hosts do pool, para impedir que um host falso entre no pool.",
+      "reiniciar o host isolado para impedir gravação simultânea no mesmo disco virtual.",
+      "copiar a memória das VMs para o Xen Orchestra.",
+      "bloquear no firewall o acesso externo às máquinas virtuais.",
+      "reduzir a memória das VMs antes de uma migração."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"reiniciar o host isolado para impedir gravação simultânea no mesmo disco virtual.\" O host isolado se reinicia; só então as VMs sobem em outro. Sobre as demais: \"cifrar o tráfego de heartbeat entre os hosts do pool, para impedir que um host falso entre no pool.\": Fencing não trata de criptografia nem de impedir a entrada de host falso; ele isola um host que falhou para que as VMs sejam reiniciadas em outro. \"copiar a memória das VMs para o Xen Orchestra.\": Não é cópia de memória. \"bloquear no firewall o acesso externo às máquinas virtuais.\": Não se refere a firewall. \"reduzir a memória das VMs antes de uma migração.\": Isso é a memória dinâmica, outro assunto."
+  },
+  {
+    "id": "N022",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "media",
+    "enunciado": "Um SR do tipo NFS no XCP-ng caracteriza-se por ser",
+    "alternativas": [
+      "local e com provisionamento espesso (thick).",
+      "local e com provisionamento fino (thin).",
+      "compartilhado e com provisionamento fino (thin).",
+      "compartilhado e exclusivo para imagens ISO, só de leitura.",
+      "compartilhado e sem suporte oficial do fabricante."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"compartilhado e com provisionamento fino (thin).\" NFS é recomendado pela facilidade e pela economia de espaço. Sobre as demais: \"local e com provisionamento espesso (thick).\": Essa é a descrição do LVM local. \"local e com provisionamento fino (thin).\": Essa é a descrição do Local EXT. \"compartilhado e exclusivo para imagens ISO, só de leitura.\": O SR de ISO é um tipo à parte. \"compartilhado e sem suporte oficial do fabricante.\": NFS tem suporte oficial."
+  },
+  {
+    "id": "N023",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "media",
+    "enunciado": "Sobre o backup de máquinas virtuais com o Xen Orchestra, é correto afirmar que",
+    "alternativas": [
+      "exige um agente instalado em cada sistema convidado, configurado pelo pool master.",
+      "copia somente os metadados, nunca os discos virtuais.",
+      "só grava em fita conectada fisicamente ao pool master.",
+      "depende de a VM estar desligada durante toda a cópia.",
+      "é feito sem agente dentro das VMs e pode ser completo ou incremental."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"é feito sem agente dentro das VMs e pode ser completo ou incremental.\" Há snapshots rotativos, backup completo, incremental e replicação. Sobre as demais: \"exige um agente instalado em cada sistema convidado, configurado pelo pool master.\": O backup do XO é sem agente. \"copia somente os metadados, nunca os discos virtuais.\": Copia as VMs; os metadados são outro trabalho. \"só grava em fita conectada fisicamente ao pool master.\": Os destinos são NFS, SMB e compatíveis com S3. \"depende de a VM estar desligada durante toda a cópia.\": Todo backup do XO parte de um snapshot, e a VM pode seguir ligada; desligar antes (backup offline) é só uma opção."
+  },
+  {
+    "id": "N024",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "dificil",
+    "enunciado": "Com HA ativo e na configuração padrão, um operador desliga uma VM protegida por um comando dentro do próprio sistema convidado. O esperado é que o XCP-ng",
+    "alternativas": [
+      "ligue a VM novamente, por considerar o desligamento uma anomalia.",
+      "mantenha a VM desligada e a remova da proteção de HA até nova ordem do administrador.",
+      "reinicie o host em que a VM estava, por fencing.",
+      "mova os discos da VM para o armazenamento local.",
+      "eleja um novo pool master antes de qualquer ação."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"ligue a VM novamente, por considerar o desligamento uma anomalia.\" O gerenciamento não foi informado do desligamento. Sobre as demais: \"mantenha a VM desligada e a remova da proteção de HA até nova ordem do administrador.\": A proteção não é retirada sozinha. \"reinicie o host em que a VM estava, por fencing.\": Fencing é reação à perda de heartbeat do host. \"mova os discos da VM para o armazenamento local.\": HA não move discos. \"eleja um novo pool master antes de qualquer ação.\": A eleição não se relaciona ao desligamento de uma VM."
+  },
+  {
+    "id": "N025",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "media",
+    "enunciado": "Comparado ao RADIUS, o protocolo TACACS+ (RFC 8907)",
+    "alternativas": [
+      "usa UDP nas portas 1812 e 1813 e oculta apenas a senha do usuário.",
+      "dispensa segredo compartilhado, pois cifra os pacotes com a chave pública do servidor.",
+      "junta autenticação e autorização numa só resposta, como o Access-Accept.",
+      "usa TCP na porta 49 e ofusca o corpo inteiro de cada pacote.",
+      "é a implementação da Microsoft incluída no Windows Server como função NPAS."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"usa TCP na porta 49 e ofusca o corpo inteiro de cada pacote.\" A RFC 8907 reserva a porta TCP 49 e ofusca o corpo do pacote com o segredo; só o cabeçalho de 12 bytes fica legível. Sobre as demais: \"usa UDP nas portas 1812 e 1813 e oculta apenas a senha do usuário.\": Isso descreve o RADIUS. \"dispensa segredo compartilhado, pois cifra os pacotes com a chave pública do servidor.\": A ofuscação usa um segredo compartilhado, sem chave pública. \"junta autenticação e autorização numa só resposta, como o Access-Accept.\": No TACACS+ as três funções AAA são separadas. \"é a implementação da Microsoft incluída no Windows Server como função NPAS.\": Essa é a descrição do NPS, que implementa o RADIUS."
+  },
+  {
+    "id": "N026",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "media",
+    "enunciado": "Sobre os protocolos PAP e CHAP, usados na autenticação de enlaces PPP, é correto afirmar:",
+    "alternativas": [
+      "o PAP protege a senha com um desafio que o servidor renova periodicamente durante toda a conexão.",
+      "no CHAP, a senha não trafega: o usuário responde ao desafio com um resumo calculado.",
+      "o CHAP exige certificado digital no servidor e no cliente, como o EAP-TLS.",
+      "o PAP envia a senha em cada pacote de dados, durante toda a conexão.",
+      "os dois são variantes do TACACS+ e usam a porta TCP 49."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"no CHAP, a senha não trafega: o usuário responde ao desafio com um resumo calculado.\" Pela RFC 1994, o servidor envia um desafio e o usuário devolve um resumo (MD5) do desafio com o segredo; o segredo não passa pelo enlace. Sobre as demais: \"o PAP protege a senha com um desafio que o servidor renova periodicamente durante toda a conexão.\": Desafio renovado é do CHAP; o PAP manda nome e senha em texto claro. \"o CHAP exige certificado digital no servidor e no cliente, como o EAP-TLS.\": O CHAP se baseia num segredo, sem certificado. \"o PAP envia a senha em cada pacote de dados, durante toda a conexão.\": O PAP autentica só no início da conexão. \"os dois são variantes do TACACS+ e usam a porta TCP 49.\": PAP e CHAP são protocolos do PPP, sem relação com o TACACS+."
+  }
+]

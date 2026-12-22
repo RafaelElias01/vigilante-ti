@@ -1,0 +1,557 @@
+[
+  {
+    "id": "D001",
+    "capitulo": "01-ldap",
+    "dificuldade": "media",
+    "enunciado": "Sobre o LDAP, é correto afirmar que é",
+    "alternativas": [
+      "um banco de dados relacional otimizado para grande volume de transações de escrita.",
+      "um protocolo para consultar e modificar serviços de diretório organizados em árvore.",
+      "um produto proprietário que só funciona em domínios do Active Directory.",
+      "um protocolo de envio de mensagens entre servidores de correio eletrônico.",
+      "um serviço que distribui endereços IP e parâmetros de rede às estações."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"um protocolo para consultar e modificar serviços de diretório organizados em árvore.\" É o protocolo; o armazenamento é do servidor de diretório. Sobre as demais: \"um banco de dados relacional otimizado para grande volume de transações de escrita.\": Diretório é hierárquico e ajustado para muitas pesquisas, com atualizações simples; LDAP é protocolo. \"um produto proprietário que só funciona em domínios do Active Directory.\": É padrão aberto; OpenLDAP também o implementa. \"um protocolo de envio de mensagens entre servidores de correio eletrônico.\": Esse é o papel do SMTP. \"um serviço que distribui endereços IP e parâmetros de rede às estações.\": Esse é o DHCP."
+  },
+  {
+    "id": "D002",
+    "capitulo": "01-ldap",
+    "dificuldade": "media",
+    "enunciado": "Na entrada de DN uid=joao,ou=ti,dc=orgao,dc=br, o RDN é",
+    "alternativas": [
+      "ou=ti,dc=orgao,dc=br",
+      "dc=orgao,dc=br",
+      "dc=br",
+      "uid=joao",
+      "ou=ti"
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"uid=joao\" O RDN é o primeiro componente, o mais à esquerda. Sobre as demais: \"ou=ti,dc=orgao,dc=br\": Esse é o DN do pai da entrada. \"dc=br\": É o componente do topo da árvore. \"dc=orgao,dc=br\": É a base que representa o domínio. \"ou=ti\": É o RDN da unidade, não o da entrada."
+  },
+  {
+    "id": "D003",
+    "capitulo": "01-ldap",
+    "dificuldade": "dificil",
+    "enunciado": "Uma pesquisa LDAP com base ou=pessoas,dc=orgao,dc=br e escopo de um nível (singleLevel) retorna, entre as entradas que satisfazem o filtro,",
+    "alternativas": [
+      "somente a própria entrada base.",
+      "somente os filhos diretos da entrada base.",
+      "a entrada base e todos os seus descendentes, em qualquer profundidade.",
+      "os filhos diretos e também a própria entrada base.",
+      "todas as entradas do diretório, a partir da raiz."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"somente os filhos diretos da entrada base.\" singleLevel alcança apenas o nível imediatamente abaixo. Sobre as demais: \"somente a própria entrada base.\": Isso é o escopo baseObject. \"a entrada base e todos os seus descendentes, em qualquer profundidade.\": Isso é o escopo wholeSubtree. \"os filhos diretos e também a própria entrada base.\": No escopo de um nível a base não entra. \"todas as entradas do diretório, a partir da raiz.\": A pesquisa nunca sobe acima da base."
+  },
+  {
+    "id": "D004",
+    "capitulo": "01-ldap",
+    "dificuldade": "dificil",
+    "enunciado": "Qual filtro LDAP seleciona entradas de pessoas cujo sobrenome é Silva ou Souza?",
+    "alternativas": [
+      "(objectClass=person && (sn=Silva || sn=Souza))",
+      "(|(objectClass=person)(&(sn=Silva)(sn=Souza)))",
+      "(&(objectClass=person)(|(sn=Silva)(sn=Souza)))",
+      "(&(objectClass=person)(sn=Silva)(sn=Souza))",
+      "((objectClass=person) AND (sn=Silva OR sn=Souza))"
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"(&(objectClass=person)(|(sn=Silva)(sn=Souza)))\" O & envolve a classe e o bloco | dos sobrenomes. Sobre as demais: \"(objectClass=person && (sn=Silva || sn=Souza))\": LDAP usa notação prefixada, sem operadores de linguagem C. \"(|(objectClass=person)(&(sn=Silva)(sn=Souza)))\": Os operadores estão invertidos. \"(&(objectClass=person)(sn=Silva)(sn=Souza))\": Exige os dois sobrenomes ao mesmo tempo. \"((objectClass=person) AND (sn=Silva OR sn=Souza))\": AND e OR por extenso não fazem parte da sintaxe."
+  },
+  {
+    "id": "D005",
+    "capitulo": "01-ldap",
+    "dificuldade": "dificil",
+    "enunciado": "Uma aplicação envia um Bind simples com o nome de um usuário e a senha vazia, e o servidor responde com sucesso. Isso significa que",
+    "alternativas": [
+      "a identidade foi confirmada, porque o servidor conhece o nome enviado.",
+      "ocorreu um Bind não autenticado, que não comprova a identidade informada.",
+      "a sessão passou a ser cifrada pelo servidor de diretório.",
+      "o usuário não possui senha cadastrada e por isso foi autenticado normalmente.",
+      "o servidor converteu a operação em SASL com certificado."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"ocorreu um Bind não autenticado, que não comprova a identidade informada.\" Por isso a aplicação deve recusar senha vazia. Sobre as demais: \"a identidade foi confirmada, porque o servidor conhece o nome enviado.\": Sem senha nada foi comprovado. \"a sessão passou a ser cifrada pelo servidor de diretório.\": Bind não cifra o canal. \"o usuário não possui senha cadastrada e por isso foi autenticado normalmente.\": O resultado não revela isso: é o mecanismo não autenticado. \"o servidor converteu a operação em SASL com certificado.\": Não há conversão de Bind simples em SASL."
+  },
+  {
+    "id": "D006",
+    "capitulo": "01-ldap",
+    "dificuldade": "media",
+    "enunciado": "A operação LDAP usada para aplicar TLS a uma conexão já aberta na porta 389 é",
+    "alternativas": [
+      "StartTLS, uma operação estendida.",
+      "LDAPS, que é um Bind com certificado na porta 389.",
+      "Compare, que negocia os algoritmos de cifra.",
+      "Modify DN, que troca o nome do canal.",
+      "Unbind, que reabre a conexão de forma cifrada."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"StartTLS, uma operação estendida.\" StartTLS está definida na RFC 4511. Sobre as demais: \"LDAPS, que é um Bind com certificado na porta 389.\": LDAPS é TLS desde o início, na porta 636. \"Compare, que negocia os algoritmos de cifra.\": Compare testa o valor de um atributo. \"Modify DN, que troca o nome do canal.\": Modify DN renomeia ou move entradas. \"Unbind, que reabre a conexão de forma cifrada.\": Unbind encerra a sessão."
+  },
+  {
+    "id": "D007",
+    "capitulo": "01-ldap",
+    "dificuldade": "media",
+    "enunciado": "A respeito das classes de objeto do esquema LDAP, assinale a afirmação correta.",
+    "alternativas": [
+      "Uma entrada pode ser formada apenas por classes abstratas, sem nenhuma estrutural.",
+      "Os atributos listados em MAY são obrigatórios em toda entrada da classe.",
+      "A classe top é auxiliar e só aparece em entradas de usuário.",
+      "O atributo objectClass é opcional quando o DN já indica o tipo.",
+      "Uma classe auxiliar acrescenta atributos a uma entrada que já tem classe estrutural."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"Uma classe auxiliar acrescenta atributos a uma entrada que já tem classe estrutural.\" Auxiliar complementa; estrutural define o que a entrada é. Sobre as demais: \"Uma entrada pode ser formada apenas por classes abstratas, sem nenhuma estrutural.\": Toda entrada precisa de classe estrutural. \"Os atributos listados em MAY são obrigatórios em toda entrada da classe.\": Obrigatórios são os de MUST. \"A classe top é auxiliar e só aparece em entradas de usuário.\": top é abstrata; toda classe estrutural deriva dela (RFC 4512, 2.4.1). \"O atributo objectClass é opcional quando o DN já indica o tipo.\": Toda entrada tem objectClass."
+  },
+  {
+    "id": "D008",
+    "capitulo": "01-ldap",
+    "dificuldade": "media",
+    "enunciado": "No formato LDIF, um atributo escrito como descricao:: seguido de um texto indica que o valor",
+    "alternativas": [
+      "está codificado em base64.",
+      "está cifrado com a senha do administrador.",
+      "é um resumo (hash) que não pode ser revertido.",
+      "deve ser apagado da entrada na importação.",
+      "aponta para um arquivo externo por URL."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"está codificado em base64.\" Os dois pontos duplos marcam base64. Sobre as demais: \"está cifrado com a senha do administrador.\": Base64 não é cifra. \"é um resumo (hash) que não pode ser revertido.\": Base64 é reversível. \"deve ser apagado da entrada na importação.\": Apagar usa changetype ou delete. \"aponta para um arquivo externo por URL.\": Referência por URL usa :< ."
+  },
+  {
+    "id": "D009",
+    "capitulo": "01-ldap",
+    "dificuldade": "media",
+    "enunciado": "Para alterar o sobrenome de uma entrada existente, mantendo-a no mesmo lugar da árvore, usa-se a operação",
+    "alternativas": [
+      "Modify DN.",
+      "Compare.",
+      "Modify.",
+      "Extended StartTLS.",
+      "Bind."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"Modify.\" Modify adiciona, apaga ou substitui valores de atributos. Sobre as demais: \"Modify DN.\": Serve para renomear (RDN) ou mover. \"Compare.\": Apenas testa um valor. \"Extended StartTLS.\": Trata de segurança do canal. \"Bind.\": Autentica a sessão."
+  },
+  {
+    "id": "D010",
+    "capitulo": "01-ldap",
+    "dificuldade": "dificil",
+    "enunciado": "Um formulário monta o filtro (uid=VALOR) com o texto digitado. Um atacante informa apenas um asterisco. O risco e a correção são:",
+    "alternativas": [
+      "o diretório inteiro é apagado; basta trocar a operação Search pela operação Compare.",
+      "a senha é exposta no DN; basta aumentar o tamanho do campo.",
+      "nada ocorre, porque o asterisco é sempre lido como texto comum.",
+      "a conexão deixa de usar TLS; basta usar a porta 389.",
+      "o filtro passa a casar qualquer uid; é preciso escapar os caracteres especiais."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"o filtro passa a casar qualquer uid; é preciso escapar os caracteres especiais.\" É a injeção LDAP. Sobre as demais: \"o diretório inteiro é apagado; basta trocar a operação Search pela operação Compare.\": Search não apaga nada. \"a senha é exposta no DN; basta aumentar o tamanho do campo.\": O asterisco atua no filtro, e tamanho não resolve. \"nada ocorre, porque o asterisco é sempre lido como texto comum.\": No filtro, o asterisco é curinga. \"a conexão deixa de usar TLS; basta usar a porta 389.\": O filtro não altera o canal."
+  },
+  {
+    "id": "D011",
+    "capitulo": "01-ldap",
+    "dificuldade": "media",
+    "enunciado": "Sobre a estrutura de um diretório LDAP, é correto afirmar:",
+    "alternativas": [
+      "um atributo de uma entrada pode conter vários valores.",
+      "cada entrada só pode ter um atributo, além do próprio nome.",
+      "duas entradas irmãs podem ter o mesmo RDN.",
+      "o DN é escrito da raiz para a folha, separado por barras.",
+      "a organização é em tabelas ligadas por chaves estrangeiras."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"um atributo de uma entrada pode conter vários valores.\" Por exemplo, mail pode ter dois endereços. Sobre as demais: \"cada entrada só pode ter um atributo, além do próprio nome.\": Entradas têm muitos atributos. \"duas entradas irmãs podem ter o mesmo RDN.\": O RDN distingue as irmãs. \"o DN é escrito da raiz para a folha, separado por barras.\": É da folha para a raiz, separado por vírgulas. \"a organização é em tabelas ligadas por chaves estrangeiras.\": Essa é a organização relacional."
+  },
+  {
+    "id": "D012",
+    "capitulo": "01-ldap",
+    "dificuldade": "media",
+    "enunciado": "A porta TCP tradicionalmente usada pelo LDAPS, em que o TLS começa antes de qualquer mensagem LDAP, é",
+    "alternativas": [
+      "389",
+      "443",
+      "88",
+      "636",
+      "3389"
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"636\" LDAP 389; LDAPS 636. Sobre as demais: \"389\": É a porta do LDAP, usada também com StartTLS. \"443\": É a porta do HTTPS. \"88\": É a porta do Kerberos. \"3389\": É a porta do RDP."
+  },
+  {
+    "id": "D013",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "media",
+    "enunciado": "No Apache HTTP Server, o módulo que define como o servidor cria processos e threads para atender as conexões é o",
+    "alternativas": [
+      "mod_rewrite, que pode ser carregado várias vezes, um para cada processo.",
+      "mod_proxy, que distribui as conexões entre threads do próprio servidor.",
+      "VirtualHost, que reserva um conjunto de processos para cada site.",
+      "MPM (Multi-Processing Module), do qual apenas um fica carregado por vez.",
+      "AllowOverride, que controla quantas threads cada diretório pode usar."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"MPM (Multi-Processing Module), do qual apenas um fica carregado por vez.\" prefork, worker e event são exemplos. Sobre as demais: \"mod_rewrite, que pode ser carregado várias vezes, um para cada processo.\": mod_rewrite reescreve URLs. \"mod_proxy, que distribui as conexões entre threads do próprio servidor.\": mod_proxy repassa pedidos a outros servidores. \"VirtualHost, que reserva um conjunto de processos para cada site.\": VirtualHost define sites, não o modelo de processos. \"AllowOverride, que controla quantas threads cada diretório pode usar.\": Trata do que o .htaccess pode mudar."
+  },
+  {
+    "id": "D014",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "media",
+    "enunciado": "Um módulo de aplicação que não é seguro para threads precisa rodar dentro do Apache. O MPM adequado é o",
+    "alternativas": [
+      "prefork.",
+      "worker.",
+      "event.",
+      "mpm_winnt.",
+      "proxy."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"prefork.\" No prefork cada processo atende uma conexão, sem threads. Sobre as demais: \"worker.\": Usa várias threads por processo. \"event.\": Também é baseado em threads. \"mpm_winnt.\": É o MPM padrão do Windows e atende com várias threads em um único processo filho. \"proxy.\": mod_proxy não é um MPM."
+  },
+  {
+    "id": "D015",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "media",
+    "enunciado": "A arquitetura do Nginx é caracterizada por",
+    "alternativas": [
+      "um processo novo criado para cada requisição recebida e encerrado após a resposta.",
+      "uma única thread que lê a configuração e atende todos os clientes, sem processos auxiliares.",
+      "a escolha obrigatória de um MPM no arquivo nginx.conf.",
+      "um processo master que controla processos worker orientados a eventos.",
+      "a execução como módulo interno do Apache HTTP Server."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"um processo master que controla processos worker orientados a eventos.\" O master administra; os workers atendem. Sobre as demais: \"um processo novo criado para cada requisição recebida e encerrado após a resposta.\": Os workers são reaproveitados e atendem muitas conexões. \"uma única thread que lê a configuração e atende todos os clientes, sem processos auxiliares.\": Há master e workers. \"a escolha obrigatória de um MPM no arquivo nginx.conf.\": MPM é conceito do Apache. \"a execução como módulo interno do Apache HTTP Server.\": É um servidor independente."
+  },
+  {
+    "id": "D016",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "dificil",
+    "enunciado": "No Apache, três hosts virtuais por nome compartilham o IP e a porta 80. Chega uma requisição cujo cabeçalho Host não corresponde a nenhum ServerName ou ServerAlias. Ela é atendida",
+    "alternativas": [
+      "pelo último VirtualHost definido, que sobrescreve os anteriores.",
+      "por nenhum deles: o Apache encerra a conexão sem resposta.",
+      "pelo primeiro VirtualHost definido para aquele IP e porta.",
+      "pelo VirtualHost cujo DocumentRoot tem o caminho mais curto.",
+      "pelos três, em sequência, até um responder sem erro."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"pelo primeiro VirtualHost definido para aquele IP e porta.\" O primeiro da lista é o padrão. Sobre as demais: \"pelo último VirtualHost definido, que sobrescreve os anteriores.\": A ordem favorece o primeiro. \"por nenhum deles: o Apache encerra a conexão sem resposta.\": Há sempre um padrão. \"pelo VirtualHost cujo DocumentRoot tem o caminho mais curto.\": O DocumentRoot não participa da escolha. \"pelos três, em sequência, até um responder sem erro.\": Só um atende cada requisição."
+  },
+  {
+    "id": "D017",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "dificil",
+    "enunciado": "Um servidor Nginx tem location = /a, location ^~ /img/ e location ~* \\.png$. A requisição /img/logo.png é atendida por",
+    "alternativas": [
+      "location ~* \\.png$, porque expressões regulares sempre têm prioridade sobre prefixos.",
+      "location = /a, porque a igualdade exata é avaliada primeiro e encerra a busca.",
+      "location ^~ /img/, porque o modificador impede o teste das expressões regulares.",
+      "ambas, a de prefixo e a regex, com as diretivas somadas.",
+      "nenhuma, e o servidor responde obrigatoriamente 404."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"location ^~ /img/, porque o modificador impede o teste das expressões regulares.\" Se o maior prefixo tem ^~, a busca termina nele. Sobre as demais: \"location ~* \\.png$, porque expressões regulares sempre têm prioridade sobre prefixos.\": O ^~ no maior prefixo dispensa as regex. \"location = /a, porque a igualdade exata é avaliada primeiro e encerra a busca.\": /a não é igual a /img/logo.png. \"ambas, a de prefixo e a regex, com as diretivas somadas.\": Um único location é escolhido. \"nenhuma, e o servidor responde obrigatoriamente 404.\": O prefixo casa com o pedido."
+  },
+  {
+    "id": "D018",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "media",
+    "enunciado": "Sobre o arquivo .htaccess, é correto afirmar que",
+    "alternativas": [
+      "ajusta a configuração do Apache por diretório, dentro do que AllowOverride permitir.",
+      "é lido apenas na inicialização do Apache e, por isso, exige reinício a cada alteração feita.",
+      "é o arquivo principal de configuração do Nginx para cada bloco server.",
+      "melhora o desempenho, pois evita que o servidor consulte o sistema de arquivos.",
+      "funciona sempre, mesmo quando AllowOverride está definido como None."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"ajusta a configuração do Apache por diretório, dentro do que AllowOverride permitir.\" AllowOverride tem padrão None no Apache 2.4. Sobre as demais: \"é lido apenas na inicialização do Apache e, por isso, exige reinício a cada alteração feita.\": É lido durante o atendimento; não exige reinício. \"é o arquivo principal de configuração do Nginx para cada bloco server.\": O Nginx não usa .htaccess. \"melhora o desempenho, pois evita que o servidor consulte o sistema de arquivos.\": Ao contrário: há custo de busca a cada pedido. \"funciona sempre, mesmo quando AllowOverride está definido como None.\": Com None ele é ignorado."
+  },
+  {
+    "id": "D019",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "dificil",
+    "enunciado": "Em um proxy reverso com Apache, a diretiva ProxyPassReverse serve para",
+    "alternativas": [
+      "repassar ao servidor interno as requisições recebidas, substituindo ProxyPass.",
+      "permitir que o servidor interno inicie conexões com o cliente.",
+      "habilitar o uso do Apache como proxy aberto para a internet.",
+      "inverter a ordem dos servidores em um balanceamento.",
+      "ajustar os cabeçalhos de redirecionamento enviados pelo servidor interno."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"ajustar os cabeçalhos de redirecionamento enviados pelo servidor interno.\" Sem ela o redirecionamento pode apontar para o endereço interno. Sobre as demais: \"repassar ao servidor interno as requisições recebidas, substituindo ProxyPass.\": Quem repassa é ProxyPass. \"permitir que o servidor interno inicie conexões com o cliente.\": O cliente fala só com o proxy. \"habilitar o uso do Apache como proxy aberto para a internet.\": Isso envolve ProxyRequests, e é um risco. \"inverter a ordem dos servidores em um balanceamento.\": Não se refere a balanceamento."
+  },
+  {
+    "id": "D020",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "media",
+    "enunciado": "Em um upstream do Nginx sem indicação de método, as requisições são distribuídas por",
+    "alternativas": [
+      "menor número de conexões ativas.",
+      "rodízio (round-robin), levando em conta os pesos.",
+      "endereço IP do cliente.",
+      "menor tempo de resposta medido.",
+      "sorteio entre os servidores, sem considerar pesos."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"rodízio (round-robin), levando em conta os pesos.\" round-robin é o padrão. Sobre as demais: \"menor número de conexões ativas.\": Isso exige least_conn. \"endereço IP do cliente.\": Isso exige ip_hash. \"menor tempo de resposta medido.\": Não é o padrão. \"sorteio entre os servidores, sem considerar pesos.\": O padrão é o rodízio ponderado."
+  },
+  {
+    "id": "D021",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "dificil",
+    "enunciado": "Uma aplicação guarda a sessão na memória de cada servidor de aplicação. No balanceamento pelo Nginx, a opção que mantém o mesmo cliente no mesmo servidor, com base no endereço de origem, é",
+    "alternativas": [
+      "least_conn.",
+      "weight.",
+      "proxy_set_header.",
+      "ip_hash.",
+      "default_server."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"ip_hash.\" ip_hash calcula o destino pelo IP do cliente. Sobre as demais: \"least_conn.\": Escolhe o servidor menos ocupado, que pode mudar. \"weight.\": Define proporção, não persistência. \"proxy_set_header.\": Ajusta cabeçalhos enviados ao servidor. \"default_server.\": Define o bloco server padrão."
+  },
+  {
+    "id": "D022",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "dificil",
+    "enunciado": "Um administrador alterou o nginx.conf e executou nginx -s reload, mas há um erro de sintaxe. O resultado esperado é que o Nginx",
+    "alternativas": [
+      "encerre o master e todos os workers, ficando fora do ar.",
+      "aplique as linhas corretas e ignore apenas a linha com erro.",
+      "continue funcionando com a configuração anterior.",
+      "suba novos workers sem configuração alguma.",
+      "reinicie o sistema operacional para reler o arquivo."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"continue funcionando com a configuração anterior.\" O master volta atrás e mantém a antiga. Sobre as demais: \"encerre o master e todos os workers, ficando fora do ar.\": A recarga não derruba o serviço. \"aplique as linhas corretas e ignore apenas a linha com erro.\": A configuração é aceita ou rejeitada inteira. \"suba novos workers sem configuração alguma.\": Os novos workers só surgem se a configuração for válida. \"reinicie o sistema operacional para reler o arquivo.\": O Nginx não reinicia o sistema."
+  },
+  {
+    "id": "D023",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "media",
+    "enunciado": "O comando que verifica a sintaxe da configuração do Nginx sem aplicá-la é",
+    "alternativas": [
+      "nginx -s reload",
+      "nginx -s quit",
+      "apachectl configtest",
+      "nginx -s reopen",
+      "nginx -t"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"nginx -t\" -t testa a configuração. Sobre as demais: \"nginx -s reload\": Recarrega a configuração. \"nginx -s quit\": Encerra com suavidade. \"apachectl configtest\": É o teste do Apache. \"nginx -s reopen\": Reabre os arquivos de log."
+  },
+  {
+    "id": "D024",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "dificil",
+    "enunciado": "Para recarregar a configuração do Apache sem interromper as requisições em andamento, deve-se usar",
+    "alternativas": [
+      "apachectl -k graceful.",
+      "apachectl -k stop.",
+      "apachectl -k restart.",
+      "apachectl configtest.",
+      "apachectl -k graceful-stop."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"apachectl -k graceful.\" graceful usa o sinal USR1. Sobre as demais: \"apachectl -k stop.\": Encerra o servidor. \"apachectl -k restart.\": Encerra os filhos sem esperar os pedidos terminarem. \"apachectl configtest.\": Só testa a sintaxe. \"apachectl -k graceful-stop.\": Espera os pedidos, mas para o servidor."
+  },
+  {
+    "id": "D025",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "media",
+    "enunciado": "No Apache 2.4, para permitir o acesso a um recurso apenas a partir da rede 10.1.0.0/16, usa-se",
+    "alternativas": [
+      "Require ip 10.1.0.0/16",
+      "Require all granted",
+      "Require all denied",
+      "ServerAlias 10.1.0.0/16",
+      "AllowOverride ip 10.1.0.0/16"
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"Require ip 10.1.0.0/16\" Require ip restringe por endereço de origem. Sobre as demais: \"Require all granted\": Libera para todos. \"Require all denied\": Bloqueia todos. \"ServerAlias 10.1.0.0/16\": ServerAlias define nomes do site. \"AllowOverride ip 10.1.0.0/16\": AllowOverride trata do .htaccess."
+  },
+  {
+    "id": "D026",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "media",
+    "enunciado": "No Nginx, o conjunto de diretivas que define um site virtual, com porta e nomes, é o bloco",
+    "alternativas": [
+      "location",
+      "server",
+      "upstream",
+      "events",
+      "VirtualHost"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"server\" listen e server_name ficam no bloco server. Sobre as demais: \"location\": Trata caminhos dentro de um server. \"upstream\": Agrupa servidores de destino. \"events\": Configura o processamento de conexões. \"VirtualHost\": É a diretiva do Apache."
+  },
+  {
+    "id": "D027",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "media",
+    "enunciado": "Sobre o protocolo TELNET, é correto afirmar que",
+    "alternativas": [
+      "usa TCP, porta 22, e cifra toda a sessão com chaves do servidor.",
+      "usa UDP, porta 23, e dispensa o estabelecimento de conexão.",
+      "usa TCP, porta 443, e exige certificado digital do usuário.",
+      "usa UDP, porta 161, e serve para monitorar equipamentos.",
+      "usa TCP, porta 23, e transmite credenciais e comandos sem criptografia."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"usa TCP, porta 23, e transmite credenciais e comandos sem criptografia.\" Por isso foi substituído pelo SSH. Sobre as demais: \"usa TCP, porta 22, e cifra toda a sessão com chaves do servidor.\": Essa descrição é a do SSH. \"usa UDP, porta 23, e dispensa o estabelecimento de conexão.\": O TELNET usa TCP. \"usa TCP, porta 443, e exige certificado digital do usuário.\": 443 é HTTPS. \"usa UDP, porta 161, e serve para monitorar equipamentos.\": 161 é SNMP."
+  },
+  {
+    "id": "D028",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "dificil",
+    "enunciado": "Na negociação de opções do TELNET, quando um lado envia DO seguido de uma opção, ele",
+    "alternativas": [
+      "pede que o outro lado passe a usar a opção.",
+      "oferece passar a usar ele mesmo a opção.",
+      "recusa usar a opção proposta pelo outro.",
+      "exige que o outro lado deixe de usar a opção.",
+      "encerra a conexão por incompatibilidade."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"pede que o outro lado passe a usar a opção.\" DO pede; WILL oferece; DONT e WONT negam. Sobre as demais: \"oferece passar a usar ele mesmo a opção.\": A oferta é WILL. \"recusa usar a opção proposta pelo outro.\": A recusa é WONT. \"exige que o outro lado deixe de usar a opção.\": Isso é DONT. \"encerra a conexão por incompatibilidade.\": Recusar opção não encerra a sessão."
+  },
+  {
+    "id": "D029",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "dificil",
+    "enunciado": "O conceito do TELNET que descreve um terminal imaginário e padronizado, para o qual cada sistema traduz as características do seu terminal, é o",
+    "alternativas": [
+      "IAC (Interpret As Command).",
+      "CVSROOT.",
+      "PTR.",
+      "NVT (Network Virtual Terminal).",
+      "SASL."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"NVT (Network Virtual Terminal).\" O NVT é o mínimo comum entre as pontas. Sobre as demais: \"IAC (Interpret As Command).\": É o byte que marca comandos. \"CVSROOT.\": É o endereço do repositório CVS. \"PTR.\": É um registro de DNS. \"SASL.\": É uma camada de autenticação."
+  },
+  {
+    "id": "D030",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "media",
+    "enunciado": "Sobre o CVS, assinale a afirmação correta.",
+    "alternativas": [
+      "É um sistema distribuído: cada cópia de trabalho contém o histórico completo do projeto.",
+      "Exige que o arquivo seja bloqueado antes de qualquer edição, sem exceção.",
+      "Numera cada commit com um identificador único para todo o repositório.",
+      "É centralizado: o histórico fica no repositório; cada pessoa tem uma cópia de trabalho.",
+      "Não permite ramos, apenas uma linha de desenvolvimento."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"É centralizado: o histórico fica no repositório; cada pessoa tem uma cópia de trabalho.\" É o modelo cliente e servidor com repositório central. Sobre as demais: \"É um sistema distribuído: cada cópia de trabalho contém o histórico completo do projeto.\": Essa é a característica do Git. \"Exige que o arquivo seja bloqueado antes de qualquer edição, sem exceção.\": O padrão é o checkout não reservado. \"Numera cada commit com um identificador único para todo o repositório.\": A numeração é por arquivo. \"Não permite ramos, apenas uma linha de desenvolvimento.\": O CVS tem ramos."
+  },
+  {
+    "id": "D031",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "media",
+    "enunciado": "No CVS, o comando que traz para a cópia de trabalho as alterações feitas por outras pessoas, mesclando-as com as locais, é",
+    "alternativas": [
+      "cvs commit",
+      "cvs update",
+      "cvs checkout",
+      "cvs tag",
+      "cvs add"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"cvs update\" update não grava no repositório. Sobre as demais: \"cvs commit\": Envia as mudanças ao repositório. \"cvs checkout\": Cria a cópia de trabalho. \"cvs tag\": Dá nome simbólico a revisões. \"cvs add\": Marca arquivo para inclusão."
+  },
+  {
+    "id": "D032",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "dificil",
+    "enunciado": "Duas pessoas alteraram as mesmas linhas de um arquivo no CVS. A primeira já fez commit. Quando a segunda executar o update,",
+    "alternativas": [
+      "a versão da segunda pessoa substituirá automaticamente a do repositório.",
+      "o arquivo local será sempre descartado em favor da versão do repositório.",
+      "o CVS marcará o conflito no arquivo, para ser resolvido antes do commit.",
+      "o repositório ficará bloqueado até o administrador intervir.",
+      "a primeira alteração será desfeita no repositório."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"o CVS marcará o conflito no arquivo, para ser resolvido antes do commit.\" As marcas <<<<<<< e >>>>>>> delimitam o trecho. Sobre as demais: \"a versão da segunda pessoa substituirá automaticamente a do repositório.\": Nada é gravado no update. \"o arquivo local será sempre descartado em favor da versão do repositório.\": O CVS tenta mesclar e preserva as mudanças. \"o repositório ficará bloqueado até o administrador intervir.\": O repositório segue disponível. \"a primeira alteração será desfeita no repositório.\": O commit já feito permanece."
+  },
+  {
+    "id": "D033",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "dificil",
+    "enunciado": "Como se renomeia um arquivo controlado pelo CVS?",
+    "alternativas": [
+      "Executando cvs rename com o nome antigo e o novo, o que preserva o histórico do arquivo.",
+      "Apenas renomeando o arquivo no sistema operacional; o CVS detecta sozinho.",
+      "Movendo o arquivo, com cvs remove do nome antigo, cvs add do novo e commit.",
+      "Criando uma tag com o nome novo para o arquivo.",
+      "Executando cvs update -A depois de trocar o nome."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"Movendo o arquivo, com cvs remove do nome antigo, cvs add do novo e commit.\" São cvs remove e cvs add. Sobre as demais: \"Executando cvs rename com o nome antigo e o novo, o que preserva o histórico do arquivo.\": O CVS não tem comando de renomear. \"Apenas renomeando o arquivo no sistema operacional; o CVS detecta sozinho.\": O CVS não detecta renomeação. \"Criando uma tag com o nome novo para o arquivo.\": Tag nomeia revisões. \"Executando cvs update -A depois de trocar o nome.\": -A remove marcas presas."
+  },
+  {
+    "id": "D034",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "media",
+    "enunciado": "Ao incluir imagens em um repositório CVS, a opção que evita conversões e substituições indevidas no conteúdo é",
+    "alternativas": [
+      "-A",
+      "-d",
+      "-m",
+      "-j",
+      "-kb"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"-kb\" -kb marca o arquivo como binário. Sobre as demais: \"-A\": Remove tags e datas presas no update. \"-d\": Indica o repositório ou traz diretórios, conforme o comando. \"-m\": Informa a mensagem de log. \"-j\": Mescla revisões ou ramos."
+  },
+  {
+    "id": "D035",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "media",
+    "enunciado": "Para marcar o conjunto de arquivos que compõe a versão 2.0 de um produto no CVS, usa-se",
+    "alternativas": [
+      "o mesmo número de revisão forçado em todos os arquivos pelo update.",
+      "uma tag (marca simbólica).",
+      "o comando cvs release, que publica a versão.",
+      "um CVSROOT diferente para cada versão.",
+      "um arquivo .htaccess no repositório."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"uma tag (marca simbólica).\" A tag reúne as revisões daquele momento. Sobre as demais: \"o mesmo número de revisão forçado em todos os arquivos pelo update.\": Revisões são de cada arquivo. \"um CVSROOT diferente para cada versão.\": CVSROOT é o endereço do repositório. \"o comando cvs release, que publica a versão.\": release encerra o uso de uma cópia de trabalho. \"um arquivo .htaccess no repositório.\": É um recurso do Apache."
+  },
+  {
+    "id": "D036",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "dificil",
+    "enunciado": "Um arquivo da cópia de trabalho ficou preso a uma tag antiga (sticky). Para voltar a acompanhar a linha principal, usa-se",
+    "alternativas": [
+      "cvs commit -m",
+      "cvs tag -d",
+      "cvs checkout -kb",
+      "cvs add -m",
+      "cvs update -A"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"cvs update -A\" -A remove tags, datas e opções presas. Sobre as demais: \"cvs commit -m\": Grava mudanças; não remove marcas. \"cvs tag -d\": Apaga uma tag, sem atualizar a cópia. \"cvs checkout -kb\": -kb trata de binários. \"cvs add -m\": Inclui arquivos."
+  },
+  {
+    "id": "D037",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "dificil",
+    "enunciado": "Em uma sessão TELNET, um lado envia DONT ECHO para que o outro pare de ecoar os caracteres. Segundo a RFC 854, o outro lado",
+    "alternativas": [
+      "pode recusar, desde que responda WILL ECHO.",
+      "só atende se a opção tiver sido negociada por subnegociação (SB).",
+      "deve encerrar a conexão e abrir outra sem a opção.",
+      "não pode recusar, porque todos precisam suportar o NVT básico.",
+      "pode ignorar o pedido, pois o eco é padrão do NVT."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"não pode recusar, porque todos precisam suportar o NVT básico.\" Pode-se sempre recusar um pedido para ligar uma opção, nunca um pedido para desligar: sem a opção, vale o NVT. Sobre as demais: \"pode recusar, desde que responda WILL ECHO.\": Pedido para desligar não se recusa; a resposta ao DONT é WONT. \"só atende se a opção tiver sido negociada por subnegociação (SB).\": A subnegociação (SB) detalha parâmetros de uma opção, como o tamanho da janela no NAWS; não é condição para desligar. \"deve encerrar a conexão e abrir outra sem a opção.\": Desligar uma opção não exige nova conexão. \"pode ignorar o pedido, pois o eco é padrão do NVT.\": Pela RFC 857, o padrão é sem eco (WONT ECHO e DONT ECHO)."
+  }
+]

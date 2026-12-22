@@ -1,6 +1,6 @@
 <h2>Impressoras, FireWire, Bluetooth e placa de som</h2>
 
-<p>Este capítulo completa o item de montagem e diagnóstico do edital: tipos de impressora, as conexões FireWire e Bluetooth e a placa de som. Questões costumam comparar tecnologias ("qual imprime cópias carbonadas?") e pedir a causa de um defeito.</p>
+<p>Este capítulo completa o item de montagem e diagnóstico do edital: tipos de impressora, as conexões FireWire, Bluetooth e USB, a placa de som e o monitor de vídeo. Questões costumam comparar tecnologias ("qual imprime cópias carbonadas?") e pedir a causa de um defeito.</p>
 
 <h3>Impressoras: impacto ou não impacto</h3>
 <p>"Existem impressoras de impacto e impressoras sem impacto, estas deixam marcas sem tocar no papel." A matricial é de impacto; jato de tinta, laser e térmica são sem impacto.</p>
@@ -168,14 +168,49 @@
 <li>Sem som: conferir volume e mudo, o dispositivo de saída escolhido no sistema, o conector certo e o driver.</li>
 </ul>
 
+<h3>USB e monitor de vídeo</h3>
+<svg viewBox="0 0 620 190" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Escada de velocidades do USB, da mais lenta para a mais rápida: 1,5 e 12 megabits por segundo no USB original; 480 megabits por segundo, a Hi-Speed do USB 2.0; 5, 10 e 20 gigabits por segundo no USB 3.2; até 80 gigabits por segundo no USB4, com cabo certificado para 80 gigabits. Todas as versões são compatíveis com as anteriores, na velocidade da mais lenta.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">USB: velocidade máxima de cada geração</text>
+<rect x="0" y="140" width="146" height="44" rx="8" fill="#455a64"/>
+<text x="73" y="160" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">USB original</text>
+<text x="73" y="177" font-size="12" fill="#ffffff" text-anchor="middle">1,5 e 12 Mb/s</text>
+<rect x="158" y="104" width="146" height="80" rx="8" fill="#0b4f8f"/>
+<text x="231" y="126" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">USB 2.0</text>
+<text x="231" y="146" font-size="12" fill="#ffffff" text-anchor="middle">480 Mb/s</text>
+<text x="231" y="164" font-size="12" fill="#ffffff" text-anchor="middle">(Hi-Speed)</text>
+<rect x="316" y="68" width="146" height="116" rx="8" fill="#b5562b"/>
+<text x="389" y="90" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">USB 3.2</text>
+<text x="389" y="112" font-size="12" fill="#ffffff" text-anchor="middle">5, 10 ou</text>
+<text x="389" y="130" font-size="12" fill="#ffffff" text-anchor="middle">20 Gbps</text>
+<rect x="474" y="32" width="146" height="152" rx="8" fill="#2e7d32"/>
+<text x="547" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">USB4</text>
+<text x="547" y="76" font-size="12" fill="#ffffff" text-anchor="middle">até 80 Gbps</text>
+<text x="547" y="94" font-size="12" fill="#ffffff" text-anchor="middle">(cabo certificado</text>
+<text x="547" y="112" font-size="12" fill="#ffffff" text-anchor="middle">para 80 Gbps)</text>
+</svg>
+<ul>
+<li><strong>Mb/s × Gbps:</strong> 1 Gbps = 1.000 Mb/s. O USB 2.0 chega a 480 Mb/s; o USB 3.2 define 5, 10 e 20 Gbps; o USB4 chega a 80 Gbps.</li>
+<li>Hoje a USB-IF (associação que mantém o padrão) pede que a embalagem e a porta mostrem a velocidade: "USB 5Gbps", "USB 10Gbps", "USB 20Gbps", "USB 40Gbps" ou "USB 80Gbps".</li>
+<li><strong>USB-C</strong> (USB Type-C) é o formato do conector, não a velocidade. Um cabo USB-C pode ser lento ou rápido: confira o rótulo.</li>
+<li>O USB4 é compatível com as versões anteriores; a ligação funciona na velocidade do mais lento dos dois lados.</li>
+</ul>
+<ul>
+<li><strong>Resolução</strong> do monitor: quantidade de pontos (pixels) da imagem, como 1920 × 1080. No Windows 11, fica em Configurações &gt; Sistema, na parte de vídeo, em Escala e layout &gt; Resolução da tela; o melhor costuma ser a marcada como "Recomendada".</li>
+<li><strong>Taxa de atualização</strong>: quantas vezes por segundo a imagem é redesenhada, em hertz (Hz). Uma tela de 60 Hz atualiza a imagem 60 vezes por segundo.</li>
+<li>Monitor sem imagem: confira cabo, entrada escolhida no próprio monitor e se ele está ligado na placa de vídeo certa (o primeiro passo do capítulo anterior).</li>
+</ul>
+
 <div class="atencao">
 <ul>
-<li>Matricial é a única de impacto: imprime várias vias e papel contínuo.</li>
+<li>Entre as impressoras deste capítulo, a matricial é a única de impacto: imprime várias vias e papel contínuo.</li>
 <li>Laser: toner em pó, tambor fotossensível e fusor; toner saindo no dedo é fusor.</li>
 <li>Jato de tinta: térmica (bolha) ou piezoelétrica.</li>
 <li>FireWire = IEEE 1394: até 63 dispositivos, isócrono, 400 e 800 Mbps.</li>
 <li>Bluetooth: 2,4 GHz, salto de frequência, piconet com até 7 ativos.</li>
 <li>Placa de som: ADC para gravar, DAC para tocar.</li>
+<li>USB 2.0 = 480 Mb/s; USB 3.2 = 5, 10 ou 20 Gbps; USB4 = até 80 Gbps.</li>
+<li>USB-C é o formato do conector, não a velocidade.</li>
 </ul>
 </div>
 
@@ -185,5 +220,6 @@
 <li>FireWire: barramento serial IEEE 1394, bom para vídeo.</li>
 <li>Bluetooth: rede pessoal sem fio; clássico para áudio, LE para baixo consumo.</li>
 <li>Placa de som: conversão analógico-digital e digital-analógico.</li>
+<li>USB: cada geração é mais rápida e compatível com as anteriores; monitor: resolução em pixels e taxa de atualização em Hz.</li>
 </ul>
 </div>

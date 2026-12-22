@@ -73,7 +73,7 @@
 <h4>O valor NULL</h4>
 <ul>
 <li><strong>NULL</strong> é ausência de valor: o dado é desconhecido ou não se aplica. Não é zero nem texto vazio.</li>
-<li>Dois NULL não são considerados iguais. Por isso, uma coluna <code>UNIQUE</code> aceita várias linhas com NULL (no PostgreSQL, isso muda com <code>NULLS NOT DISTINCT</code>).</li>
+<li>Dois NULL não são considerados iguais. Por isso, no PostgreSQL uma coluna <code>UNIQUE</code> aceita várias linhas com NULL (isso muda com <code>NULLS NOT DISTINCT</code>). No SQL Server a coluna <code>UNIQUE</code> aceita um único NULL; confira o SGBD do enunciado.</li>
 </ul>
 
 <h3>Chaves</h3>

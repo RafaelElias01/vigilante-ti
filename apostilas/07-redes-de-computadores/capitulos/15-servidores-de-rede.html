@@ -153,7 +153,7 @@
 
 <h3>Banco de dados, firewall e monitoramento</h3>
 <ul>
-<li><strong>Servidor de banco de dados</strong>: instalar o SGBD, criar usuários com o mínimo de privilégio, liberar a porta só para os servidores de aplicação (MySQL 3306, PostgreSQL 5432, Oracle 1521, SQL Server 1433) e programar backup.</li>
+<li><strong>Servidor de banco de dados</strong>: instalar o SGBD, criar usuários com o mínimo de privilégio, liberar a porta só para os servidores de aplicação (portas padrão: MySQL 3306, PostgreSQL 5432, SQL Server 1433 e Oracle 1521; só o 1521 não está registrado na IANA para o Oracle) e programar backup.</li>
 <li><strong>Firewall do servidor</strong>: negar por padrão e liberar só as portas dos serviços que o servidor oferece.</li>
 <li><strong>Monitoramento</strong>: acompanhar disponibilidade, uso de processador, memória e disco, serviços no ar e validade de certificados, com alertas. Ferramentas comuns: Zabbix e Nagios, usando SNMP e agentes; registros centralizados por syslog (capítulo 11).</li>
 </ul>

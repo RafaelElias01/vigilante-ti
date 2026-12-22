@@ -99,7 +99,7 @@
 <text x="157" y="178" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">Redis</text>
 <text x="25" y="213" font-size="13" fill="#0b4f8f" font-weight="bold">chave-valor em memória</text>
 <text x="25" y="237" font-size="13" fill="#17202a">o valor é achado pela chave</text>
-<text x="25" y="257" font-size="13" fill="#17202a">muito rápido</text>
+<text x="25" y="257" font-size="13" fill="#17202a">valores: strings, listas, hashes</text>
 <text x="25" y="277" font-size="13" fill="#17202a">uso típico: cache</text>
 <rect x="315" y="155" width="295" height="135" rx="10" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/>
 <rect x="315" y="155" width="295" height="34" rx="10" fill="#6a3d9a"/>
@@ -254,6 +254,15 @@
 <tr><td>Slice (fatia)</td><td>fixa um valor de uma dimensão</td><td>só o ano de 2025</td></tr>
 <tr><td>Dice (cubo menor)</td><td>seleciona em várias dimensões ao mesmo tempo</td><td>2025, só Pelotas e Rio Grande</td></tr>
 <tr><td>Pivot</td><td>gira os eixos da visão</td><td>cidades nas colunas, anos nas linhas</td></tr>
+</tbody>
+</table>
+<h3>Onde o cubo fica guardado: ROLAP, MOLAP e HOLAP</h3>
+<table>
+<thead><tr><th>Tipo</th><th>Onde ficam os dados</th><th>Característica</th></tr></thead>
+<tbody>
+<tr><td>ROLAP (relacional)</td><td>em tabelas relacionais, como no esquema estrela</td><td>trabalha direto no banco relacional, sem pré-cálculo; o cubo é simulado por consultas</td></tr>
+<tr><td>MOLAP (multidimensional)</td><td>em uma matriz multidimensional própria, fora do banco relacional</td><td>algumas ferramentas pré-calculam e guardam os totais</td></tr>
+<tr><td>HOLAP (híbrido)</td><td>parte em tabelas relacionais e parte em armazenamento especializado</td><td>o conceito varia entre fornecedores (ex.: detalhe no relacional e resumos no especializado)</td></tr>
 </tbody>
 </table>
 

@@ -153,7 +153,7 @@ Gabarito errado: **0**. Questão com duas respostas: **0**.
 - Figuras olhadas em PNG: 01 (3), 02 (2), 03 (2), 04 (3), 05 (3), 06 (3). Sem texto cortado ou fora da
   figura; os textos de cada figura dizem o mesmo que o capítulo (depois das correções acima).
 
-### PENDENTE (não verificado nesta revisão)
+### Pontos que ficaram abertos nesta revisão (situação de cada um em "Revisão Opus 2026-12-22 (passo 2)", no fim)
 
 - **Ctrl + G no Word em português** não foi confirmado numa página oficial da Microsoft: as páginas pt-br
   consultadas dão Ctrl + R (e outras teclas do inglês). A correção se apoia no Word em português, num artigo
@@ -280,7 +280,7 @@ Observação: as correções foram feitas só em `rev-R2/gabarito-e-comentarios.
 - Figuras sem problema depois de renderizadas: 07 (3), 08 camadas TCP/IP, 09 (2), 10 caminho da mensagem,
   11 (2), 12 IaaS/PaaS/SaaS e modelos de implantação. Cada figura diz o mesmo que o texto.
 
-### PENDENTE (não verificado nesta revisão)
+### Pontos que ficaram abertos nesta revisão (situação de cada um em "Revisão Opus 2026-12-22 (passo 2)", no fim)
 
 - Os nomes de menu do Impress em pt-BR vieram do Guia do Impress 7.0 (a ajuda on-line em "pt" usa a
   grafia de Portugal); não conferi a interface do LibreOffice 24.x em pt-BR.
@@ -298,7 +298,7 @@ Observação: as correções foram feitas só em `rev-R2/gabarito-e-comentarios.
 ### Capítulos 13 a 15 (edital PGE-RS 2021, itens 8.1 a 8.3) — 15/12/2026
 
 - Escritos para cobrir CISC × RISC, ciclo de instrução e E/S (8.1), instalação, upgrade, manutenção e diagnóstico de desktop, notebook, tablet, smartphone e servidor (8.2) e impressoras, FireWire, Bluetooth e placa de som (8.3). 27 questões novas (I121 a I147).
-- PENDENTE: ainda sem revisão cega independente. Fazer antes de publicar, com atenção aos itens marcados como Doutrina no FONTES.md (piconet com sete ativos, etapas da laser, cores P2).
+- Revisão cega independente: feita em 16/12/2026 (seção abaixo), com atenção aos itens marcados como Doutrina no FONTES.md (piconet com sete ativos, etapas da laser, cores P2).
 
 
 ## Revisão cega das questões novas — 16/12/2026
@@ -309,3 +309,67 @@ Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de
 
 Correções:
 - Nenhuma.
+
+## Revisão Opus 2026-12-22 (passo 2)
+
+Revisor: Opus, que não escreveu o material. Escopo: os 15 capítulos, as 147 questões, FONTES.md e as pendências das revisões anteriores. Fontes baixadas com curl e lidas no texto bruto; cada trecho literal está em FONTES.md, seção "Conferência de 22/12/2026".
+
+### Como foi feita
+
+1. Li os 15 capítulos inteiros e as 147 questões (enunciado, alternativas, gabarito e comentário), resolvendo cada uma.
+2. Reabri as páginas oficiais dos pontos que mudam com o tempo (Windows 11, Windows 10 ESU, Chrome, Edge, OneDrive, Google Docs, Gmail, Ajuda do LibreOffice em pt-BR, PROCX).
+3. Contas e fórmulas refeitas à mão: tabela de funções do cap. 06 (35, 7, 9/5, 5, 6, 3, 24, Abaixo, VERDADEIRO, FALSO, 6, 7,5), =2+3*2^2-4/2 = 12 e as leituras erradas da I054 (18, 62, 48, 5), I053 (3 e 5), I055 (2000, 2800, 3250, 3), I058 (Ouvidoria, #N/D, Rui na correspondência aproximada), I060 (4, 1200, 3) e cópias com referência mista (20, 60, 120). Todas certas. As contas de download e de unidades (KB/KiB) não foram refeitas nesta revisão (conferidas em 15/12). Não rodei o LibreOffice nesta máquina (não está instalado); o Calc já tinha sido usado nas revisões de 15/12.
+4. Rodei `conferirCapitulo` (apostilas/gerar.mjs) nos 15 capítulos: todos sem erro; todo capítulo tem SVG com `<title>` (2 a 5 por capítulo).
+5. Renderizei no Chrome headless os SVGs novos ou alterados (setup do firmware, escada do USB, tela do PowerPoint, janela do navegador) e olhei a imagem: nada cortado ou sobreposto.
+
+### Corrigido (antes → depois)
+
+Capítulos:
+1. Cap. 02, menu Iniciar (médio, desatualizado): "Todos os aplicativos (lista em ordem alfabética)" → a lista agora se chama **Todos** e pode ser vista por Categoria, Grade ou Lista (página atual da Microsoft); tabela 10 × 11 ajustada.
+2. Cap. 02, Windows 10 (baixo, atualização): acrescentado até quando vai o ESU — uso doméstico até 12/10/2027; empresas e escolas até três anos depois do fim do suporte.
+3. Cap. 05, Writer (médio): "Editar > Registrar alterações > **Registrar**" → "> **Gravar**" (Ajuda pt-BR atual).
+4. Cap. 06 (baixo): "No Excel, F4 alterna..." → "No Excel e no Calc, F4..." (Ajuda do Calc pt-BR, conferida no HTML da tabela).
+5. Cap. 06 (baixo): PROCX "Excel do Microsoft 365 e 2021" → "Microsoft 365, 2021 e 2024".
+6. Cap. 07, figura (baixo): guias da faixa escritas com espaços seguidos, que o SVG junta ("Página Inicial Inserir Design...") → separadas por barras.
+7. Cap. 07 (baixo): Impress "em abas no topo" → acrescentado que, se as abas não aparecerem, são ligadas no menu Exibir (Guia do Impress 26.2).
+8. Cap. 09, tabela (baixo): "Chrome e Firefox: também Alt + D ou F6" → "nos três também Alt + D; Chrome e Firefox: F6" (o Edge também tem Alt + D; o F6 do Edge faz outra coisa).
+9. Cap. 09, cadeado (médio, desatualizado): "ícone de segurança (o tradicional cadeado)" no texto e na figura → ícone de segurança, com item novo: o Chrome trocou o cadeado por um ícone de ajustes na versão 117 (set/2023), porque o cadeado era lido como "site confiável".
+10. Cap. 12 (baixo): OneDrive "Pode revisar (sugere alterações)" → "Pode revisar (só em documentos do Word)".
+11. Cap. 12 (médio): "No OneDrive dá para pôr data de expiração e senha num link" → acrescentado "na conta pessoal, só para assinantes do Microsoft 365".
+12. Cap. 15, caixa de atenção (médio, contradição): "Matricial é a única de impacto" contrariava o comentário da I141 ("Margarida é outra impressora de impacto") → "Entre as impressoras deste capítulo, a matricial é a única de impacto".
+13. Cap. 01 (baixo): freeware "permite redistribuir" → "em geral permite redistribuir" (a licença de cada freeware decide; há os que proíbem redistribuir).
+
+Questões (12 alteradas; nenhum gabarito mudou de sentido, nenhuma questão tinha duas respostas):
+14. Caps. 13 e 14 entregavam a resposta pelo tamanho: a certa era a mais longa em 6 de 9 (cap. 13) e 8 de 9 (cap. 14), muitas vezes com o dobro do tamanho. Reescrevi as erradas (continuam claramente erradas) e encurtei algumas certas em I124, I125, I127, I128, I130, I131, I134, I136 e I138. Depois: 2 no cap. 13, 3 no cap. 14, 3 no cap. 15 (limite do GUIA: 3).
+15. I124 (baixo): o comentário não explicava a alternativa sobre "programa gravado no processador" → explica agora que o programa fica na memória principal.
+16. Posição da certa (baixo): o cap. 14 não tinha nenhuma certa na 3ª posição e o cap. 15 nenhuma na 4ª, com três na 1ª e três na 5ª. Troquei alternativas de lugar em I133 (4ª → 3ª), I146 (1ª → 4ª) e I147 (5ª → 2ª). Ids não mudaram; classificacao.json não precisou de ajuste.
+
+Acrescentado (completude frente ao item 8.3 do edital PGE-RS 2021, "configuração do BIOS", "tecnologia e dispositivos USB", "monitor de vídeo"):
+17. Cap. 14: seção "Configuração do firmware (setup da BIOS ou UEFI)" com esquema SVG: como entrar (teclas Esc, Delete, F1, F2, F10, F11, F12; Shift + Reiniciar no Windows 11), modo UEFI × herdado/CSM, Inicialização Segura, dispositivo de inicialização. Fontes: learn.microsoft.com e support.microsoft.com.
+18. Cap. 15: seção "USB e monitor de vídeo" com esquema SVG (escada de velocidades: 1,5 e 12 Mb/s, 480 Mb/s, 5/10/20 Gbps, até 80 Gbps; rótulos atuais da USB-IF; USB-C é conector) e resolução/taxa de atualização. Fontes: usb.org e support.microsoft.com. Caixas de atenção e resumo dos dois capítulos receberam as frases correspondentes.
+
+### Pendências das revisões anteriores: como ficaram
+
+- Ctrl + G no Word em português: a página oficial pt-BR, relida hoje, continua com teclas do inglês (até Ctrl + H para centralizar). Sem página oficial que confirme o Ctrl + G; mantido por regra do dono no CLAUDE.md do projeto e com o aviso no cap. 05. **Continua não verificado em fonte oficial.**
+- Guia Revisão × Examinar: mantido "Revisão" (página oficial dedicada), com aviso. Não abri o Word em português.
+- Atalho do Calc para alternar referências: **resolvido** (F4; cap. 06 corrigido).
+- Nomes dos erros no Calc em pt-BR: o capítulo não afirma nomes do Calc (só "nomes parecidos" e Err:502); nada a confirmar. Fechado.
+- "Registrar alterações" e "anotação" no Writer: **resolvido** (Ajuda pt-BR 26.8; "Registrar" virou "Gravar").
+- Render das figuras: feito agora no Chrome headless para as figuras novas ou alteradas; as demais tinham sido vistas em 15/12 com o LibreOffice.
+- Correções que estavam só nos arquivos de trabalho (I033, I042, I049, I066, I100, I109, I120): conferido que já estão no questoes.json. Fechado.
+- Dificuldade por questão: hoje está em apostilas/banco/pge-rs/classificacao.json. Fechado.
+- Nomes do Impress em pt-BR: "Organizador de slides" **confirmado** na Ajuda pt-BR 26.8; abas dos modos confirmadas no Guia do Impress 26.2 (cap. 07 ajustado).
+- PowerPoint Arquivo > Exportar (PDF): a página pt-BR não abriu (404); continua conferido só na página em espanhol.
+- PAN, modem, ponto de acesso: conteúdo conceitual, continua sem fonte oficial (o fascículo Redes do CERT.br pede login).
+- "Pode revisar" do OneDrive: **resolvido** (só documentos do Word; cap. 12 ajustado). Restaurar versão no Excel com coautoria: **confirmado** na página de coautoria.
+- Tamanho dos capítulos acima de 140 linhas: o validador não cobra; não é erro. Fechado.
+
+### Continua não verificado (e por quê)
+
+- Ctrl + G (Word pt-BR) e o rótulo "Revisão" na versão atual do Microsoft 365: não há Word nesta máquina e a página pt-BR da Microsoft mistura teclas.
+- Fórmulas não foram rodadas no LibreOffice desta vez (não instalado); recalculadas à mão e já conferidas no Calc em 15/12.
+- "USB 2.0 = 480 Mb/s" e "USB-C é o conector": uso corrente do site da USB-IF, sem frase literal que defina.
+- Itens de doutrina dos caps. 13 a 15 (lista no FONTES.md) e o conteúdo conceitual de redes do cap. 08.
+- Mouse (citado no item 8.3 do edital) não tem seção própria; pen drive, HD externo, placa de rede e redes sem fio aparecem só de forma breve (caps. 01, 08 e 15).
+- Não criei questões para as seções novas (setup do firmware, USB, monitor): o banco continua com 147 questões.
+- `apostilas/publicado/` não foi regerado (fica para o workflow); por isso o teste "banco publicado em dia" falha até lá.

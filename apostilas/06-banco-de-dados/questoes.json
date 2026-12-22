@@ -417,7 +417,7 @@
    "0"
   ],
   "correta": 0,
-  "comentario": "Certa: ON DELETE SET NULL deixa nula a FK das linhas que apontavam para o setor apagado; os servidores 20 e 30 ficam com cod_setor nulo e se somam ao 40, que já era nulo: 3 linhas. As outras: 1 contaria só o 40, como se a exclusão não afetasse ninguém; 2 esquece o 40, que já era nulo; 4 incluiria o servidor 10, que continua no setor 1; 0 seria o caso de CASCADE apagando 20 e 30 e não contando o 40, que segue nulo."
+  "comentario": "Certa: ON DELETE SET NULL deixa nula a FK das linhas que apontavam para o setor apagado; os servidores 20 e 30 ficam com cod_setor nulo e se somam ao 40, que já era nulo: 3 linhas. As outras: 1 seria o resultado com ON DELETE CASCADE (20 e 30 apagados, sobra só o 40) ou se a exclusão não afetasse ninguém; 2 esquece o 40, que já era nulo; 4 incluiria o servidor 10, que continua no setor 1; 0 não ocorre em nenhum caso, porque o servidor 40 já tinha cod_setor nulo antes do DELETE."
  },
  {
   "id": "B031",

@@ -294,3 +294,51 @@ Detalhes e endereços em FONTES.md, seção de mesmo nome.
 - D178 e D215: comentários atualizados (destituição; relatório também interrompe a prescrição).
 - Conferidos sem mudança: Constituição do RS até a EC 85/2023 (D126, D156 a D164), LC 11.742 art. 34 (D166), Lei 15.612 art. 68 (D197), Lei 13.694 arts. 1º e 24 (D218), LC 10.098 arts. 198, 200, 201, 204 e 212 (D209 a D213).
 - **Sem conferência oficial:** emendas à Constituição do RS depois da EC 85/2023; arts. 244 a 246 da LC 10.098 na redação atual; alterações posteriores das Leis 15.612 e 13.694.
+
+## Revisão Opus 2026-12-22 (passo 2)
+
+Revisor: Opus, independente. Leitura de todos os 22 capítulos e das questões, conferindo cada regra de lei no texto oficial em vigor em 22/12/2026. Trechos literais no fim de `FONTES.md` ("Conferência Opus 22/12/2026").
+
+### O que foi conferido
+- CF (Planalto): quadro de emendas até a EC 143/2026; arts. 5º (LXXX), 7º (XIII e XV), 15, 24, 31, 70, 71, 74 e 75.
+- Lei 9.784/1999: arts. 2º, 49-A, 49-B, 54, 56, 66 e 69-A. Lei 14.133/2021 e Decreto 12.807/2025 (valores de 2026). Lei 8.429/1992 e o estado das ADIs 7042, 7043, 7156 e 7236. LGPD (art. 55-A, ANPD como agência, Lei 15.352/2026).
+- Compilações oficiais da AL-RS até a LC 16.181/2024: LC 10.098/1994 (lida por inteiro nos artigos usados), LC 11.742/2002 e Lei 13.380/2010. Texto oficial original da Lei RS 13.694/2011.
+- Leis 11.340/2006 e 12.288/2010 (Planalto compilado, com as leis de 2026).
+- Regras de forma em todos os capítulos (um h2, sem script/style/img, tabelas com até 3 colunas, SVG com `<title>`). Quebras de linha CRLF mantidas nos HTML; `questoes.json` continua em LF, como no git.
+
+### O que foi corrigido (antes → depois)
+1. Cap. 09: TCs → "instituições permanentes, essenciais ao exercício do controle externo" (CF, art. 75, caput, EC 139/2026).
+2. Cap. 09: "vedada a criação de TC municipal" → vedada também a extinção dos que existem (EC 139/2026), no texto e na caixa.
+3. Cap. 04: sigla do texto "COM-FI-FOR-M-OB" → "CO-FI-FO-M-OB", igual ao esquema.
+4. Cap. 06: frase não conferida ("a Lei 9.784 não traz regras de processo eletrônico") → removida; entrou a decisão coordenada (arts. 49-A e 49-B, Lei 14.210/2021).
+5. Cap. 11: prescrição intercorrente "pela metade (4 anos)" → anulada pelo STF (ADIs 7156 e 7236, 1º/7/2026): de novo 8 anos após cada interrupção, com limite total de 20 anos.
+6. Cap. 14: art. 5º ganhou a linha LXXX (tutela judicial efetiva à vítima de crime, EC 142/2026).
+7. Cap. 14: jornada → transição de 42 horas desde 16/12/2026 e 40 horas um ano depois (EC 141/2026, art. 6º), no texto e na caixa.
+8. Cap. 14: novo item sobre o repouso semanal de 2 dias (art. 7º, XV, EC 141/2026).
+9. Cap. 14: novo item com o art. 15 inteiro, incluindo o III-A (prisão provisória, EC 142/2026).
+10. Cap. 15: art. 24 ganhou "segurança pública e defesa social" (XVII, EC 142/2026).
+11. Cap. 18: carreira dos Serviços Auxiliares, que estava pela Lei 14.668/2014 (graus A–D/A–C, Analista de Informática, promoção a cada 2 anos) → reescrita pela Lei 13.380 atual (Lei 16.165/2024 e LC 16.181/2024): ingresso no grau inicial e nível I, estágio de 3 anos, 13 especialidades de Analista (incluindo TI e Engenheiro de Dados), Técnico em TI, graus A–F e níveis I–III, interstícios 4/5 anos (promoção) e 2/3 anos (progressão). Esquema novo, caixa, resumo e introdução refeitos.
+12. Questão D171: ingresso "na classe inicial" → "no grau inicial e no nível I"; comentário refeito.
+13. Questão D172: Analista de Informática → Analista de Tecnologia da Informação, com a escolaridade literal do Anexo III; dois distratores trocados para não ficarem absurdos; comentário refeito.
+14. Cap. 19: posse "prorrogável" → "prorrogável por igual período a pedido do interessado" (art. 18).
+15. Cap. 19: aproveitamento → incluída a ressalva "salvo doença comprovada por junta médica" (art. 53).
+16. Cap. 19: novo item sobre o art. 200-A (processo disciplinar preferencialmente eletrônico, LC 15.680/2021).
+17. Cap. 21: sigla "NOR-RE-EX" (que não existe no cap. 06) → remissão à sigla CE-NO-RE do capítulo "Processo administrativo".
+18. Cap. 22: art. 8º da Lei 13.694 sem o lúpus → lista literal com "o lúpus".
+19. Cap. 22: quilombos na lei gaúcha "com emissão dos títulos pelo Estado" → "estando o Estado autorizado a emitir-lhes os títulos" (art. 19), em contraste com o "devendo" da lei federal (art. 31).
+20. Cap. 22: tabela de processo ganhou o prazo de 12 meses para queixa ou representação (art. 16-A, Lei 15.438/2026).
+
+Nenhum id nem ordem de questão mudou; `banco/*/classificacao.json` não precisou mudar.
+
+### O que foi removido
+- A frase sobre processo eletrônico na Lei 9.784 (item 4).
+- PENDENTEs resolvidos em `FONTES.md`: CF arts. 70/71/74; LIA e ADI 7236; LC 10.098 (prazos do PAD e arts. 244–246); carreira da Lei 13.380; Lei 13.694 (texto e data de publicação); Lei 12.990 (a apostila não trata de cotas em concursos federais: fora do edital).
+
+### O que ficou sem verificar, e por quê
+- Constituição do RS depois da EC 85/2023: a AL-RS não tem compilação no endereço de arquivos (404); cap. 17 continua conferido em cópia do texto da Assembleia hospedada por terceiros.
+- Lei RS 15.612/2021: só o texto original (sem compilação oficial achada); alterações posteriores não conferidas.
+- Páginas do STF (Súmulas 365 e 473, Tema 532, acórdãos das ADIs): o site devolveu 403. As regras ensinadas estão apoiadas em lei ou em fonte oficial secundária (TJMG, PGR/MPF).
+- Lei 14.133/2021: lida só até cerca do art. 100 nesta rodada (o resto ficou como na revisão anterior).
+- EC 142/2026 nos arts. 49 (V-A), 84 (XXIX) e 103-B: não incluídos no cap. 16 (não são o que a prova costuma cobrar; entram se o edital novo pedir). EC 143/2026 (arts. 100, 149, 175-A etc.): não incluída.
+- Lacuna de edital: "crimes contra a Administração Pública" (Código Penal, arts. 312 a 327), pedido no item de Ética do edital da Câmara de Porto Alegre, não está em nenhuma apostila. Não foi escrito nesta rodada (precisa de texto oficial do CP e de questões novas).
+- Lei 13.694: sem compilação na AL-RS (404), o que sugere que não houve alteração, mas não prova.

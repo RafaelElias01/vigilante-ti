@@ -11,9 +11,9 @@ headless), pelos autores e de novo pelo revisor; as contas (bits, bytes, velocid
 
 | Item | Versão usada |
 |---|---|
-| Windows | 10 e 11 (diferenças avisadas no capítulo 02) |
-| Microsoft Office | Microsoft 365 / Office 2021 em português do Brasil |
-| LibreOffice | 24.x em português do Brasil (Ajuda online atual) |
+| Windows | 10 e 11 (diferenças avisadas no capítulo 02; páginas de suporte relidas em 22/12/2026) |
+| Microsoft Office | Microsoft 365 / Office 2021 e 2024 em português do Brasil |
+| LibreOffice | Ajuda on-line atual em pt-BR (versão 26.8 da Ajuda, consultada em 22/12/2026); PROCX exige 24.8 ou mais nova |
 | Linux | genérico, comandos GNU e apt do Debian/Ubuntu |
 
 ## Cuidado com a página de atalhos do Word em português
@@ -321,7 +321,7 @@ Conferido em 15/12/2026 com WebFetch (páginas oficiais). Trechos curtos copiado
 - Operadores do Google — https://support.google.com/websearch/answer/2466433?hl=pt-BR
   - Documentados: aspas, site:, hífen (-), before:, after:, filetype: (ex.: "documento sobre efeito fotoelétrico filetype:pdf"); "site:nytimes.com funciona, mas site: nytimes.com não".
   - OR e intitle: NÃO aparecem nessa página nem em https://developers.google.com/search/docs/monitor-debug/search-operators?hl=pt-br (que documenta filetype:, imagesize:, site:, src:). O capítulo só diz que não constam na ajuda oficial; nenhuma questão usa OR ou intitle:.
-- Não conferido em fonte oficial: definição de cache do navegador (escrita de forma geral); o cadeado como ícone (a ajuda do Chrome fala em "ícone de status de segurança", sem citar cadeado).
+- Não conferido em fonte oficial: definição de cache do navegador (escrita de forma geral). O cadeado: resolvido em 22/12/2026 (ver a seção do fim deste arquivo; o Chrome trocou o cadeado por outro ícone em 2023).
 
 ## Fontes — Grupo D (capítulos 10, 11 e 12; questões I091–I120)
 
@@ -404,3 +404,54 @@ Conferido em 15/12/2026.
 - Bluetooth — Bluetooth SIG, Tech Overview — https://www.bluetooth.com/learn-about-bluetooth/tech-overview/ — "streams data over 79 channels in the 2.4GHz unlicensed industrial, scientific, and medical (ISM) frequency band"; "Frequency-Hopping Spread Spectrum (FHSS)"; "designed for very low power operation"; "mainly used to enable wireless audio streaming"; "point-to-point, broadcast and mesh"
 - Placa de som: conversão analógico/digital, amostragem e bits — hardware.com.br — https://www.hardware.com.br/artigos/fatiando-som/amp/ — "Um estágio muito importante na aquisição de áudio é a conversão analógico/digital."
 - Doutrina, sem trecho literal anotado: jato de tinta térmica × piezoelétrica, as seis etapas da laser, os defeitos típicos de cada impressora, impressora térmica, CMYK, FireWire 800 e ligação em cadeia, piconet com até sete ativos e scatternet, pareamento, CD a 44,1 kHz e 16 bits, cores dos conectores P2 e o cálculo de níveis (2 elevado ao número de bits).
+
+## Conferência de 22/12/2026 (revisão Opus, passo 2)
+
+Páginas baixadas com curl e lidas no texto bruto (busca do termo no texto inteiro antes de concluir).
+
+- Barra de tarefas do Windows 11 (relida) — https://support.microsoft.com/pt-br/windows/experience/personalization/customize-the-taskbar-in-windows
+  - "Não há configurações para mover uma barra de tarefas para a parte superior ou lateral da tela." (continua valendo; capítulo 02 e I017 sem mudança)
+- Menu Iniciar atual — https://support.microsoft.com/pt-br/windows/personalizar-o-menu-iniciar-do-windows-fde6f576-0fc0-0813-6b0d-d3ec1d244c50
+  - "Todos : aplicativos instalados que podem ser exibidos no modo de exibição de categoria, grade ou lista." / "incluindo Categoria, Grade e Lista"
+- Windows 10 ESU — https://support.microsoft.com/en-us/windows/windows-10-consumer-extended-security-updates-esu-program-33e17de9-36b3-43bb-874d-6c53d2e4bf42
+  - "Both enrollment options provide extended security updates through October 12, 2027."
+  - Empresas: https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates — "can receive security updates for a maximum of three years after end of support"; "The price doubles every consecutive year"
+- Compactar no Windows 11 (relido) — https://support.microsoft.com/pt-br/windows/compactar-e-descompactar-arquivos-zip-8d28fa72-f2f9-712f-67df-f80cf89fd4e5
+  - "Mostrar mais opções > Enviar para pasta > Comprimida (zipada)"; "Extrair tudo"; "Windows 11, versão 24H2 suporta ZIP, RAR. Formatos de arquivo 7z e TAR."
+- Atalhos do Word em pt-BR (relida) — https://support.microsoft.com/pt-br/office/atalhos-de-teclado-do-word-95ef89dd-7142-4b50-afb2-f762f663ceb2
+  - Continua com teclas do inglês: "Alinhar o parágrafo à direita. Ctrl+R" e até "Centralizar o parágrafo. Ctrl+H". O Ctrl + G do Word em português segue sem página oficial; fica por decisão do dono (CLAUDE.md do projeto) e com o aviso do capítulo 05.
+- Writer: registrar alterações — https://help.libreoffice.org/latest/pt-BR/text/shared/guide/redlining_enter.html
+  - "escolha Editar - Registrar alterações . Em seguida, escolha Gravar ." (o capítulo dizia "Registrar"; corrigido)
+- Writer: anotação — https://help.libreoffice.org/latest/pt-BR/text/shared/01/04050000.html
+  - "Utilize o comando Inserir - Anotação ou a combinação de teclas Comando + Opção Ctrl + Alt + C"
+- Calc: F4 alterna referências — https://help.libreoffice.org/latest/pt-BR/text/scalc/04/01020000.html
+  - linha da tabela: "Reorganiza as referências relativas ou absolutas (por exemplo, A1, $A$1, $A1, A$1) no campo de entrada." | "F4" (conferido no HTML da tabela, não só no texto extraído)
+- PROCX no Calc — https://help.libreoffice.org/latest/pt-BR/text/scalc/01/func_xlookup.html — "Esta função está disponível desde o LibreOffice 24.8."
+- PROCX no Excel — https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-procx-b7fd680e-6d10-43e6-84f9-88eae8bf5929 — "Aplica-se a Excel para Microsoft 365 ... Excel 2024 ... Excel 2021"; "O PROCX não está disponível no Excel 2016 e Excel 2019."
+- Impress: abas dos modos — Guia do Impress 26.2 — https://books.libreoffice.org/en/IG262/IG26201-IntroducingImpress.html — "Click on a tab at the top of the Workspace. If tabs are not displayed, then go to View > Views Tab Bar on the Menu bar."
+- Impress: Organizador de slides em pt-BR — https://help.libreoffice.org/latest/pt-BR/text/simpress/01/03100000.html — "Organizador de slides Exibe versões em miniatura dos slides para que possam ser facilmente reordenados." / "Escolha Exibir - Organizador de slides"
+- Chrome: o cadeado virou outro ícone — https://blog.chromium.org/2023/05/an-update-on-lock-icon.html — "we will be replacing the lock icon in Chrome's address bar with a new "tune" icon"; "scheduled to launch in Chrome 117, which releases in early September 2023"; motivo: o cadeado era lido como sinal de site confiável ("Does not imply "trustworthy"").
+  - Ajuda atual do Chrome (https://support.google.com/chrome/answer/95617?hl=pt-BR) fala em "símbolo de status de segurança à esquerda do endereço da Web" e não usa a palavra cadeado.
+- Edge: atalhos (página en-US) — https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad — "Alt + D Select the URL in the address bar to edit"; "Ctrl + Shift+ Delete Open clear browsing data options"; "Shift + F5 Reload the current tab, ignoring cached content"; F6 no Edge é "Move focus to next pane" (por isso o capítulo cita F6 só para Chrome e Firefox).
+- Google Docs: histórico de versões (relido) — https://support.google.com/docs/answer/190843?hl=pt-BR — "No canto superior direito, clique em "Última edição" ."; "Você precisa ter permissão de editor para procurar versões anteriores de um arquivo."
+- Gmail: 25 MB (relido) — https://support.google.com/mail/answer/6584?hl=pt-BR — "Para contas pessoais do Gmail, o limite é de 25 MB."
+- OneDrive (relido) — https://support.microsoft.com/pt-br/office/compartilhar-arquivos-e-pastas-do-onedrive-9fcc2f7d-de0c-4cec-93b0-a82024800c07
+  - "Para documentos do Word, use Pode revisar para permitir que alguém adicione comentários e sugestões."
+  - Data de expiração e senha: "Observação Disponível apenas para assinantes do Microsoft 365."
+  - "Qualquer pessoa permite que qualquer pessoa que receba a ligação abra o item sem iniciar sessão."
+- Setup do firmware (capítulo 14, conteúdo novo) — https://learn.microsoft.com/pt-br/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode
+  - "Inicialize o computador e pressione a tecla do fabricante para abrir os menus. Teclas comuns usadas: Esc, Delete, F1, F2, F10, F11 ou F12 . Em tablets, os botões comuns são Volume para cima ou Volume para baixo"
+  - "selecione Ligar/Desligar ( )> e segure Shift ao selecionar Reiniciar . Selecione Solucionar problemas > Opções avançadas > Configurações de firmware UEFI"
+  - "Em geral, instale o Windows usando o modo UEFI mais recente , pois ele inclui mais recursos de segurança do que o modo BIOS herdado."; "Por exemplo, selecione UEFI: Unidade USB ou BIOS: Rede/LAN"
+  - Inicialização Segura — https://support.microsoft.com/pt-br/windows/windows-11-e-inicializa%C3%A7%C3%A3o-segura-a8ff1202-c0d9-42f5-940f-843abef64fad — "permitindo que apenas software confiável e assinado digitalmente seja executado durante o processo de inicialização"; caminho "Configurações , selecione Sistema , escolha Recuperação ... Reiniciar agora em Inicialização avançada"; "você precisará alternar o modo de inicialização do computador de um habilitado como BIOS "Herdado" (também conhecido como modo "CSM") para UEFI"
+- USB (capítulo 15, conteúdo novo)
+  - USB original e 480 Mb/s — https://www.usb.org/faq — "Does USB support data rates besides 12 Mb/s and 1.5 Mb/s? Yes. The new hi-speed data transfer rate is 480 Mb/s."
+  - USB 3.2 — https://www.usb.org/usb-32-0 — "USB 3.2 identifies three transfer rates – 20Gbps, 10Gbps, and 5Gbps."
+  - USB4 — https://www.usb.org/usb4 — "up to 80 Gbps operation over 80 Gbps certified cables"; "Backwards compatibility with all previous versions of USB"; "the resulting connection scales to the best mutual capability of the devices being connected"
+  - Rótulos de velocidade — https://usb.org/sites/default/files/usb_performance_logo_usage_guidelines_20240621.pdf (PDF, lido com pdftotext) — "USB 5Gbps, USB 10Gbps, USB 20Gbps, USB 40Gbps, and USB 80Gbps Packaging Logos"; "indicates the port's signaling capability (i.e. 5Gbps, etc.)"
+  - Não conferido literalmente: a ligação do nome "USB 2.0" com 480 Mb/s (a FAQ diz "new hi-speed data transfer rate", sem o número da versão) e "USB-C é o formato do conector" (o site da USB-IF lista "USB Type-C® Cables and Connectors", sem frase que defina). Os dois são o uso corrente do próprio site da USB-IF.
+- Monitor (capítulo 15, conteúdo novo)
+  - Taxa de atualização — https://support.microsoft.com/pt-br/windows/alterar-a-taxa-de-atualiza%C3%A7%C3%A3o-da-tela-no-windows-c8ea729e-0678-015c-c415-f806f04aae5a — "Por exemplo, uma tela de 60 Hz atualizará a tela 60 vezes por segundo."
+  - Resolução — https://support.microsoft.com/pt-br/windows/alterar-a-resolu%C3%A7%C3%A3o-de-tela-no-windows-5effefe3-2eac-e306-0b5d-2073b765876b — "Role para Escala e layout . Em Resolução da tela , selecione a resolução marcada ( Recomendada )." (a página traduz o caminho como "Exibição do sistema"; o capítulo diz "Sistema, na parte de vídeo" para não depender do rótulo exato)
+- Restaurar versão no Excel com coautoria — https://support.microsoft.com/pt-br/Excel/get-started/collaborate-on-excel-workbooks-at-the-same-time-with-co-authoring — "Se quiser restaurá-la para a versão atual, aguarde até que já ninguém esteja a cocriar" (frase do capítulo 12 confirmada)
+- Não abriram nesta conferência (404 ou bloqueio; não contornado): página pt-BR da Microsoft "Salvar como PDF" do PowerPoint (o caminho Arquivo > Exportar continua conferido só na página em espanhol); página pt-BR "Alinhar ou justificar texto no Word"; wiki.documentfoundation.org (proteção anti-robô).

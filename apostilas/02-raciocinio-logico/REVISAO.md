@@ -115,21 +115,86 @@ cap. 10 é uma dica de conferência errada, não uma fórmula errada).
 - Formato: cada capítulo com um `<h2>`, tabelas de até 3 colunas, caixas só com listas, resumo no fim
   (o gerador confere e passou); de 931 a 1.249 palavras por capítulo (texto sem tags e sem SVG).
 
-## PENDENTE (não verificado nesta revisão)
+## Pendências da revisão de 15/12/2026 (resolvidas em 22/12/2026)
 
-- Dificuldade (3 fáceis, 5 médias, 2 difíceis por capítulo): o banco não tem campo de dificuldade, então
-  não há como conferir a distribuição.
-- Ainda há 16 pares de questões seguidas com a certa na mesma posição (cerca de 22 seriam esperados ao
-  acaso); corrigi só as trincas e a quadra.
-- Os SVG foram conferidos por coordenadas, não renderizados; no cap. 10 o rótulo "conta 1 vez" começa
-  rente à borda do círculo B (cosmético).
-- A R013 mistura → e ∨ sem parênteses; como só pergunta o número de linhas, a precedência não importa,
-  mas quem seguir um livro com outra ordem não é prejudicado. Não alterei.
-- O teste `apostilas/test/apostila.test.mjs` não rodou neste ambiente (falta o pacote
-  `@axe-core/playwright`); rodei só os dois validadores pedidos.
+- Dificuldade por capítulo: o banco não tem campo de dificuldade e a apostila 02 não entra em banco de concurso
+  (`apostilas/banco/` só tem o PGE-RS, cujo edital não tem Raciocínio Lógico). Item removido: não há o que conferir.
+- Pares seguidos com a certa na mesma posição: 14 em 119 pares (com as 10 questões novas); o teste de equilíbrio
+  (`apostila.test.mjs`) passa. Item removido.
+- SVG renderizados com o Chromium do Playwright e olhados (caps. 04, 05, 06, 07, 09, 10 e 12); o rótulo do cap. 10 foi corrigido.
+- R013: ganhou colchetes, ver abaixo.
+- `apostila.test.mjs`: rodou (22 de 22).
+- "Falta revisão independente" dos esquemas de 15/12: feita no passo 2 abaixo.
 
 ## Acréscimo de 15/12/2026 (regra do dono: apostilas visuais)
 
 - Esquemas coloridos nos capítulos 02, 03, 05, 08 e 11, que eram só texto; agora todo capítulo tem esquema.
   Eles só resumem regras e exemplos que já estavam no texto (nenhuma conta nova). Falta revisão independente.
 - 16/12/2026: code review dos esquemas. Corrigidos: passo 4 do cap. 11, seta entre as duas saídas do cap. 05, erros marcados como erro (caps. 03 e 05). O passo 3 do método de validade (texto antigo do cap. 05) passou a exigir o teste de todos os casos de conclusão F (aprovado pelo dono em 16/12/2026).
+
+## Revisão Opus 2026-12-22 (passo 2)
+
+Revisor independente (Opus). Sem Python na máquina: tudo refeito em Node.js (scripts fora do repositório).
+
+### O que foi conferido
+
+- **Gabaritos: 110 de 110 certos, 0 divergências**, cada alternativa julgada por programa: valores lógicos e tabelas-verdade
+  por enumeração (R002, R005, R010–R020); equivalências e negações comparando todas as linhas (R021–R030); validade de
+  cada alternativa testando todas as valorações (R041–R050); quantificadores enumerando os 256 diagramas possíveis de três
+  conjuntos com grupos não vazios (R031–R040: a certa é a única "necessária" ou a única negação); sequências, PA, ciclos e
+  dia da semana com `Date` (R051–R060; R059 dá segunda-feira em ano comum e bissexto); conjuntos (R061–R070, inclusive as
+  regiões do diagrama); porcentagem e regra de três (R071–R080, inclusive as contas das erradas, ex.: 99,20 e 98 na R080);
+  contagens por força bruta (R081–R090: anagramas, filas, comissões, varredura de 1.000 a 9.999 dá 2.296 pares);
+  probabilidades por enumeração com frações exatas (R091–R100); verdades/mentiras e associações por força bruta
+  (R101–R110: solução única em todas).
+- **Comentários:** as contas usadas para explicar as erradas foram refeitas (ex.: R015 7 linhas para (p ∧ q) → r; R067 regiões
+  3, 7, 5, 3, 15, 12, 9; R070 regiões 17, 14, 12; R090 4.536, 2.268, 2.520, 2.016; R100 0,72, 0,98, 0,02, 0,28). Sem erro.
+- **Capítulos 01–11:** todos os exemplos refeitos (tabelas, tautologias, contradição, equivalências do bicondicional, distributivas,
+  "recíproca ≡ inversa", dilema, 3 linhas V de p ∧ (q ∨ r), 61 palitos, 650, 96, resto dos ciclos, quinta-feira em 45 dias,
+  58/12, 88/12/22/61, 1/4, 4, 400/600/800, 156/104, R$ 192,00, 15 e 10 dias, 51, 0,96, 1,21, R$ 120,00, 175.760.000, 5.040,
+  1.100, 56, 120/48/6, 10 e 60, 120 comissões, 48/72, 30/74/112, 13/20, 9/25, 3/10, 2/7, 3/8, 7/8, 11/36, Carla, Marta/Nilo,
+  Joana/Lucas/Mara). Sem erro.
+- **Regras:** negações (De Morgan, condicional, bicondicional, quantificadores), precedência, quadro de oposição (com grupos não
+  vazios, como o cap. 04 avisa) e probabilidade condicional batem com a enumeração. Caixas "atenção" e "resumo" de cada capítulo
+  comparadas com o corpo e com as questões: nenhuma frase sem apoio.
+- **Padrão de gabarito:** distribuição 22/21/25/29/23 (A–E) em 120; sem trincas; a certa é a mais longa em 5 de 120.
+- **Formato:** `conferirCapitulo` sem erro nos 12 capítulos; todo capítulo com SVG colorido e `<title>`.
+
+### O que foi corrigido (antes → depois)
+
+1. **Completude (alto).** O programa de RLM da Câmara (edital de 2022) pede "números inteiros e racionais: operações,
+   expressões numéricas, múltiplos e divisores", "frações e operações com frações", "medidas de tempo; sistema decimal de
+   medidas; sistema monetário brasileiro" e "orientação espacial", e a apostila não tinha nada disso (só porcentagem e
+   calendário). Antes: 11 capítulos. Depois: **cap. 12 "Números, frações, medidas e orientação"** (ordem das operações, sinais e
+   potências, critérios de divisibilidade, MMC/MDC, frações e "do restante", escada do metro, área/volume, litro, tempo em
+   base 60, dinheiro, pontos cardeais e giros), com 4 esquemas SVG e **10 questões novas (R111–R120)**, todas com conta
+   conferida em Node.js (ex.: R113 MMC(6, 8, 10) = 120; R114 MDC(90, 54) = 18 → 8 pedaços; R115 R$ 30.000,00; R117 12h26;
+   R119 R$ 33,60). Relações de unidade (1 L = 1 dm³, 1 h = 3.600 s) conferidas no NIST (ver `FONTES.md`).
+2. **R013 (baixo, leitura).** Antes: "(p ∧ q) → (r ∨ ~p) ∨ (q ↔ r)". Depois: "(p ∧ q) → [(r ∨ ~p) ∨ (q ↔ r)]". A resposta
+   (8 linhas) não muda; os colchetes tiram a dependência da ordem de precedência.
+3. **Cap. 10, esquema (baixo, visual).** Antes: rótulo "conta 1 vez" em cima da borda do círculo B (visto na imagem).
+   Depois: "A ∩ B" dentro da interseção e a frase "A ∩ B entra 2 vezes na soma: tire 1 vez" embaixo.
+4. **Cap. 05, esquema (baixo, impressão).** Antes: emoji "❌" dentro do SVG (pode sair como quadrado na impressão).
+   Depois: sem o emoji; o cartão já diz "Erro" e "FALÁCIA" (símbolo junto da cor).
+5. **Esquemas só com contorno (baixo, regra "apostilas visuais").** Caps. 04, 06, 07 e 10: círculos e quadrados sem
+   preenchimento → fundo claro com borda forte. Cap. 09: a árvore era só texto colorido → caixas com fundo claro e
+   resultado em cartão vermelho com texto branco. Nenhum número mudou de lugar (conferido na imagem).
+6. **`FONTES.md`:** convenções novas (ordem das operações, −3², pontos cardeais), unidades com fonte e tabela de cobertura
+   do programa; "esta apostila não cita fonte externa" ganhou a exceção das unidades.
+
+### Removido
+
+- Nada do conteúdo. Da lista de pendências antiga, os itens resolvidos (acima).
+
+### Continua não verificado
+
+- **Provas da FCC:** não há prova da banca no repositório; a ênfase segue só o programa de 2022, sem ranking do que "mais cai".
+  O edital de 2026 ainda não saiu, e o programa pode mudar.
+- **"Formação de conceitos" e "discriminação de elementos"** (item 6 do programa) não têm capítulo próprio; o cap. 11 cobre
+  relações e o cap. 06 padrões, mas não há questão do tipo "qual figura não pertence ao grupo" (depende de figura, e o simulado
+  só mostra texto).
+- **Orientação espacial** ficou só em pontos cardeais e giros; não há questões de vista de sólidos, dobradura ou mapa.
+- **PDF não renderizado como imagem** (não há pdftoppm nem outro rasterizador na máquina). O PDF gerado pelo teste tem
+  66 páginas; conferido por texto (pdftotext) que nenhum título ficou sozinho no fim das páginas 61 a 65 e que o rodapé
+  numera todas. Os SVG foram renderizados à parte, no Chromium, e olhados.
+- O teste `test/banco.test.mjs` falha só em "banco publicado em dia" (o publicado não foi regerado nesta tarefa).

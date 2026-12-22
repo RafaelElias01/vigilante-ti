@@ -1730,21 +1730,21 @@
       "Não existe barramento de endereços.",
       "Não há unidade de controle.",
       "Instruções e dados compartilham a mesma memória principal, e o programa fica armazenado nela.",
-      "O programa fica gravado apenas no processador."
+      "O programa fica gravado apenas nos registradores do processador, e a memória principal guarda só os dados."
     ],
     "correta": 3,
-    "comentario": "Certa: o programa armazenado na mesma memória dos dados é a marca de von Neumann. Memórias separadas para instruções e dados descrevem a arquitetura Harvard. O modelo tem unidade de controle e barramentos de dados, endereços e controle."
+    "comentario": "Certa: o programa armazenado na mesma memória dos dados é a marca de von Neumann. Memórias separadas para instruções e dados descrevem a arquitetura Harvard. O modelo tem unidade de controle e barramentos de dados, endereços e controle. O programa fica na memória principal, não nos registradores: eles guardam só a instrução e os dados do momento."
   },
   {
     "id": "I125",
     "capitulo": "13-arquitetura-e-organizacao",
     "enunciado": "Sobre o pipeline de instruções, é correto afirmar:",
     "alternativas": [
-      "Só funciona em processadores CISC.",
-      "Permite sobrepor etapas de instruções diferentes, aumentando o número de instruções concluídas por unidade de tempo.",
-      "Elimina a necessidade de memória cache.",
-      "Reduz o tempo de execução de cada instrução individual a zero.",
-      "Impede o uso de desvios no programa."
+      "Só funciona em processadores CISC, porque depende de instruções complexas e de tamanho variável.",
+      "Sobrepõe etapas de instruções diferentes e aumenta o número de instruções concluídas por unidade de tempo.",
+      "Elimina a necessidade de memória cache, já que cada instrução passa a ser buscada direto na memória principal.",
+      "Reduz a zero o tempo de execução de cada instrução individual, pois todas as etapas acontecem ao mesmo tempo.",
+      "Impede o uso de desvios no programa, porque o processador só consegue buscar instruções em sequência."
     ],
     "correta": 1,
     "comentario": "Certa: o pipeline é uma linha de montagem que aumenta a vazão. Ele não zera o tempo de cada instrução, funciona melhor justamente no RISC, não substitui a cache e convive com desvios, que são tratados por previsão de desvio."
@@ -1768,11 +1768,11 @@
     "capitulo": "13-arquitetura-e-organizacao",
     "enunciado": "Na E/S programada (polling):",
     "alternativas": [
-      "A CPU executa outro processo enquanto espera.",
-      "Não há necessidade de driver.",
-      "A CPU fica verificando repetidamente se o dispositivo está pronto, o que desperdiça tempo de processador.",
-      "Um controlador dedicado copia blocos inteiros sem participação da CPU.",
-      "O dispositivo avisa a CPU por interrupção quando termina."
+      "A CPU executa outro processo enquanto espera e só volta quando o dispositivo a chama.",
+      "Não há necessidade de driver, porque a própria CPU conversa direto com o dispositivo.",
+      "A CPU verifica repetidamente se o dispositivo está pronto, desperdiçando tempo de processador.",
+      "Um controlador dedicado copia blocos inteiros para a memória, sem participação da CPU.",
+      "O dispositivo avisa a CPU por interrupção quando termina, e a CPU fica livre para outras tarefas."
     ],
     "correta": 2,
     "comentario": "Certa: a CPU espera o dispositivo ficar pronto, verificando sem parar. Aviso por interrupção e executar outro processo enquanto espera descrevem a E/S por interrupção. Cópia de blocos por controlador próprio é o DMA. O driver continua necessário."
@@ -1782,11 +1782,11 @@
     "capitulo": "13-arquitetura-e-organizacao",
     "enunciado": "A diferença entre arquitetura e organização de computadores é que:",
     "alternativas": [
-      "São sinônimos.",
+      "São sinônimos: os dois termos descrevem o mesmo nível de detalhe do computador.",
       "Arquitetura trata do que o programador enxerga, como o conjunto de instruções, e organização trata de como isso é implementado.",
-      "Organização só se aplica a periféricos.",
-      "Arquitetura trata dos circuitos internos e organização do conjunto de instruções.",
-      "Arquitetura só se aplica a servidores."
+      "Organização só se aplica a periféricos, como impressoras, e não ao processador.",
+      "Arquitetura trata dos circuitos internos, como a cache e a frequência, e organização trata do conjunto de instruções visível ao programador.",
+      "Arquitetura só se aplica a servidores, e organização, a computadores pessoais."
     ],
     "correta": 1,
     "comentario": "Certa: arquitetura é o conjunto de instruções, registradores e tipos de dados visíveis; organização é a implementação (cache, circuitos, frequência). Trocar os papéis ou dizer que são sinônimos está errado, e nenhum dos termos se limita a servidores ou periféricos."
@@ -1810,10 +1810,10 @@
     "capitulo": "14-montagem-manutencao-e-diagnostico",
     "enunciado": "Um computador liga (ventoinhas giram e luzes acendem), mas não aparece nenhuma imagem no monitor e não há bipes de erro conhecidos. Seguindo o princípio de começar pelo mais simples, a primeira verificação recomendada é:",
     "alternativas": [
-      "Reinstalar o sistema operacional.",
-      "Atualizar o driver da placa de vídeo pelo Windows.",
-      "Trocar a placa-mãe.",
-      "Substituir o processador.",
+      "Reinstalar o sistema operacional, porque arquivos corrompidos impedem a imagem.",
+      "Atualizar o driver da placa de vídeo pelo Gerenciador de Dispositivos do Windows.",
+      "Trocar a placa-mãe, que é a peça que liga todas as outras.",
+      "Substituir o processador por um modelo mais novo e compatível com a placa.",
       "Conferir o cabo do monitor e reencaixar e limpar os contatos das memórias RAM."
     ],
     "correta": 4,
@@ -1824,11 +1824,11 @@
     "capitulo": "14-montagem-manutencao-e-diagnostico",
     "enunciado": "O POST (Power-On Self Test) é:",
     "alternativas": [
-      "Um programa antivírus que roda ao ligar.",
-      "O protocolo de envio de e-mail.",
-      "O teste de velocidade da internet.",
-      "O autoteste feito pelo firmware ao ligar o computador, que pode indicar falhas por bipes antes de haver vídeo.",
-      "Uma porta de comunicação serial."
+      "Um programa antivírus que o firmware executa a cada inicialização para procurar ameaças gravadas no disco.",
+      "O protocolo usado pelo programa de e-mail para enviar mensagens ao servidor.",
+      "O teste de velocidade da internet feito pelo roteador ao ser ligado na tomada.",
+      "O autoteste do firmware ao ligar o computador, que pode avisar falhas por bipes antes de haver vídeo.",
+      "Uma porta de comunicação serial usada para ligar periféricos antigos à placa-mãe."
     ],
     "correta": 3,
     "comentario": "Certa: é o autoteste do firmware (BIOS ou UEFI) ao ligar, e os bipes avisam falhas antes do vídeo, com código que depende do fabricante. Não é antivírus, porta serial, protocolo de e-mail nem teste de internet."
@@ -1854,11 +1854,11 @@
     "alternativas": [
       "Fonte de alimentação com potência excessiva.",
       "Disco rígido cheio.",
-      "Memória RAM incompatível.",
       "Bateria da placa-mãe (CMOS) descarregada.",
+      "Memória RAM incompatível.",
       "Vírus no navegador."
     ],
-    "correta": 3,
+    "correta": 2,
     "comentario": "Certa: a bateria tipo moeda mantém o relógio e as configurações do firmware sem energia externa. Vírus no navegador, fonte potente demais, disco cheio ou RAM incompatível não causam esse sintoma específico."
   },
   {
@@ -1866,11 +1866,11 @@
     "capitulo": "14-montagem-manutencao-e-diagnostico",
     "enunciado": "Um técnico vai aumentar a memória RAM de um desktop. Antes de comprar o módulo, ele deve verificar principalmente:",
     "alternativas": [
-      "A marca do monitor.",
-      "O tamanho do gabinete apenas.",
-      "A versão do navegador.",
+      "A marca do monitor, que precisa ser a mesma do fabricante da memória.",
+      "Apenas o tamanho do gabinete, para saber se há espaço para mais módulos.",
+      "A versão do navegador, que limita quanta memória os programas podem usar.",
       "O tipo de memória aceito pela placa-mãe (por exemplo, DDR4 ou DDR5) e a capacidade máxima suportada.",
-      "A velocidade da internet contratada."
+      "A velocidade da internet contratada, porque ela define quanta memória RAM o computador consegue aproveitar."
     ],
     "correta": 3,
     "comentario": "Certa: \"Um tipo de memória só encaixa no slot do mesmo tipo\", e a placa tem limite de capacidade. Monitor, internet e navegador não têm relação, e o tamanho do gabinete não decide a compatibilidade da RAM."
@@ -1894,11 +1894,11 @@
     "capitulo": "14-montagem-manutencao-e-diagnostico",
     "enunciado": "Um smartphone começou a travar depois da instalação de vários aplicativos. Antes de restaurar para as configurações de fábrica, uma medida adequada é:",
     "alternativas": [
-      "Iniciar no modo de segurança para verificar se algum aplicativo de terceiros causa o problema e fazer backup dos dados.",
-      "Restaurar imediatamente, sem backup.",
-      "Trocar a bateria por uma de outro modelo.",
-      "Abrir o aparelho e trocar a memória.",
-      "Desativar todas as atualizações do sistema."
+      "Iniciar no modo de segurança para ver se um aplicativo de terceiros causa o problema e fazer backup dos dados.",
+      "Restaurar imediatamente para as configurações de fábrica, sem fazer backup, para eliminar o problema de uma vez.",
+      "Trocar a bateria por uma de outro modelo, de maior capacidade, para o aparelho aguentar os aplicativos.",
+      "Abrir o aparelho e trocar a memória por um módulo maior, como se faz num desktop.",
+      "Desativar todas as atualizações do sistema e dos aplicativos, para que nada mude até o problema sumir."
     ],
     "correta": 0,
     "comentario": "Certa: o modo de segurança inicia sem apps de terceiros e ajuda a achar o culpado, e o backup protege os dados, porque a restauração apaga o aparelho. Memória e bateria de outro modelo não são trocas do usuário. Restaurar sem backup perde dados. Desativar atualizações piora a segurança."
@@ -1922,11 +1922,11 @@
     "capitulo": "14-montagem-manutencao-e-diagnostico",
     "enunciado": "Na metodologia de solução de problemas, após aplicar a correção, o técnico deve:",
     "alternativas": [
-      "Encerrar o atendimento sem testar.",
-      "Verificar se o sistema funciona por completo, aplicar medidas de prevenção e documentar a causa e a solução.",
-      "Apagar o histórico do chamado.",
-      "Trocar todas as peças restantes.",
-      "Formatar o computador por precaução."
+      "Encerrar o atendimento logo após a correção, sem testar, para atender o próximo chamado.",
+      "Verificar se tudo funciona, aplicar medidas de prevenção e documentar a causa e a solução.",
+      "Apagar o histórico do chamado, já que o problema foi resolvido e o registro não tem mais uso.",
+      "Trocar todas as peças restantes, para evitar que outro defeito apareça nos próximos dias.",
+      "Formatar o computador por precaução, mesmo que a correção já tenha resolvido o defeito."
     ],
     "correta": 1,
     "comentario": "Certa: verificar, prevenir e documentar fecham o método. Encerrar sem testar arrisca o defeito voltar. Formatar ou trocar peças sem motivo é desperdício. Apagar o histórico perde a informação para a próxima vez."
@@ -2034,13 +2034,13 @@
     "capitulo": "15-impressoras-e-conexoes",
     "enunciado": "Uma impressora laser imprime uma mancha que se repete em intervalos iguais ao longo de toda a folha. A causa mais provável é:",
     "alternativas": [
-      "Risco ou sujeira em um cilindro, como o tambor fotossensível.",
+      "Driver de áudio desatualizado.",
       "Bico entupido do cartucho.",
       "Agulha quebrada.",
-      "Driver de áudio desatualizado.",
+      "Risco ou sujeira em um cilindro, como o tambor fotossensível.",
       "Fita gasta."
     ],
-    "correta": 0,
+    "correta": 3,
     "comentario": "Certa: um defeito num cilindro marca o papel a cada volta, em intervalos iguais. Fita gasta e agulha quebrada são defeitos da matricial. Bico entupido é do jato de tinta. Driver de áudio não tem relação com impressão."
   },
   {
@@ -2049,12 +2049,12 @@
     "enunciado": "Quanto à resolução do áudio digital, uma amostra de 16 bits permite representar:",
     "alternativas": [
       "44.100 níveis de amplitude.",
-      "1.024 níveis de amplitude.",
+      "65.536 níveis de amplitude.",
       "256 níveis de amplitude.",
       "16 níveis de amplitude.",
-      "65.536 níveis de amplitude."
+      "1.024 níveis de amplitude."
     ],
-    "correta": 4,
+    "correta": 1,
     "comentario": "Certa: 2 elevado a 16 dá 65.536 níveis. 256 níveis são 8 bits e 1.024 são 10 bits. 44.100 é a taxa de amostragem do CD (amostras por segundo), não níveis. 16 é o número de bits, não de níveis."
   }
 ]

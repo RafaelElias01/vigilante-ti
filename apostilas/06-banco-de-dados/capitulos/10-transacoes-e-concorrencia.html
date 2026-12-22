@@ -189,7 +189,7 @@ COMMIT;</code></pre>
 <li><strong>Regra do write-ahead log:</strong> o registro do log vai para o disco <strong>antes</strong> da página de dados alterada.</li>
 <li><strong>Checkpoint:</strong> ponto em que todas as páginas alteradas até ali já foram gravadas nos arquivos. A recuperação começa do último checkpoint, sem ler o log inteiro.</li>
 <li><strong>REDO (refazer):</strong> transações que tinham COMMIT e cujas mudanças talvez não estivessem nos arquivos são refeitas a partir do log. Garante durabilidade.</li>
-<li><strong>UNDO (desfazer):</strong> transações sem COMMIT na hora da queda têm suas mudanças desfeitas. Garante atomicidade.</li>
+<li><strong>UNDO (desfazer):</strong> transações sem COMMIT na hora da queda têm suas mudanças desfeitas. Garante atomicidade. É o modelo de livro-texto; cada SGBD implementa o seu jeito.</li>
 </ul>
 
 <div class="atencao">
