@@ -16,12 +16,11 @@ const dataBr = (iso) => iso.split('-').reverse().join('/');
 // Quantidade ao lado do nome; o leitor de tela ouve "3 concursos".
 const conta = (n, nome) => `<span class="conta${n ? '' : ' zero'}">${n}<span class="oculto"> ${n === 1 ? nome.slice(0, -1) : nome}</span></span>`;
 
-// Ícones decorativos, desenhados no próprio HTML (a CSP não deixa carregar imagem).
+// Ícones decorativos, desenhados no próprio HTML (sem arquivo à parte).
 const ICONE_MARCA = '<svg class="marca-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="currentColor" opacity=".18"/><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 12.2c1.3-2 3.1-3 5.2-3s3.9 1 5.2 3c-1.3 2-3.1 3-5.2 3s-3.9-1-5.2-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.2" r="1.7" fill="currentColor"/></svg>';
-// Enfeite do topo: folha de respostas com uma bolinha marcada por linha.
-const MARCADAS = [2, 0, 3, 1];
-const GABARITO = `<svg class="gabarito" viewBox="0 0 150 120" aria-hidden="true" focusable="false">${MARCADAS.map((certa, l) =>
-  [0, 1, 2, 3, 4].map((c) => `<circle cx="${15 + c * 30}" cy="${15 + l * 30}" r="10" ${c === certa ? 'fill="#ffe35a"' : 'fill="none" stroke="currentColor" stroke-width="2.5"'}/>`).join('')).join('')}</svg>`;
+// Arte 3D do site (src/arte/banner.webp, desenhada para o projeto). Só na página inicial.
+const BANNER = '<img class="banner" src="banner.webp" width="1200" height="675" alt="Ilustração 3D: escudo com um olho vigiando o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, com calendário de prazos e apostilas">\n';
+export const ARQUIVOS_DA_ARTE = ['banner.webp'];
 const ICONE_AVISO = '<svg class="aviso-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="currentColor"/></svg>';
 
 const linhas = (campos, dados) =>
@@ -258,7 +257,7 @@ function moldura({ titulo, hoje, atalhos, interna = false, miolo }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>${titulo}</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="estilo.css">
@@ -267,9 +266,8 @@ function moldura({ titulo, hoje, atalhos, interna = false, miolo }) {
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="cabecalho${interna ? ' interno' : ''}">
 <div class="faixa">
-<div class="marca">${ICONE_MARCA}<div>${interna ? '<a class="nome" href="index.html">Vigilante TI</a>' : '<h1 class="nome">Vigilante TI</h1>'}
+${interna ? '' : BANNER}<div class="marca">${ICONE_MARCA}<div>${interna ? '<a class="nome" href="index.html">Vigilante TI</a>' : '<h1 class="nome">Vigilante TI</h1>'}
 <p class="lema">Concursos de nível superior em TI para tecnólogo no RS, SC e PR.</p></div></div>
-${GABARITO}
 <p class="atualizado">Atualizado em <time datetime="${escapar(hoje)}">${dataBr(hoje)}</time></p>
 <nav class="${interna ? 'voltar' : 'placar'}" aria-label="Atalhos">${atalhos}</nav>
 </div>
@@ -388,7 +386,13 @@ section{scroll-margin-top:1rem}
 .lema{margin:.5rem 0 0;max-width:34rem;color:var(--topo-suave);font-size:1.1rem;line-height:1.4}
 .atualizado{margin:0;color:var(--topo-suave)}
 .atualizado time{color:var(--topo-texto);font-weight:650;font-variant-numeric:tabular-nums}
-.gabarito{display:none}
+.banner{display:block;width:calc(100% + 2.5rem);max-width:none;height:auto;aspect-ratio:2/1;object-fit:cover;margin:-1.5rem -1.25rem 0}
+/* No celular a arte ocupa o alto; o cabeçalho encolhe para o primeiro prazo seguir na primeira tela. */
+@media (max-width:767px){
+.cabecalho:not(.interno) .faixa{gap:.6rem;padding-bottom:.9rem}
+.cabecalho:not(.interno) .lema,.cabecalho:not(.interno) .marca-icone{display:none}
+.cabecalho:not(.interno) + main .prazos{padding-top:.9rem}
+}
 a.nome{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 @media (hover:hover){a.nome:hover{text-decoration:underline;text-decoration-thickness:2px}}
 .interno .nome{font-size:1.75rem}
@@ -528,16 +532,18 @@ footer p{margin:.25rem 0}
 .marca{gap:1.1rem}
 .placar{max-width:52rem}
 .interno .faixa{grid-template-columns:1fr auto;align-items:start;padding-top:1.5rem;padding-bottom:.75rem}
-.interno .gabarito{display:none}
 .interno nav{grid-column:1/-1}
 .lista .cartao{display:grid;grid-template-columns:8rem 1fr auto;column-gap:1.5rem;align-items:start;padding:1.25rem 1.5rem}
 .lista .cartao>*{grid-column:2}
 .lista .topo{grid-column:1;grid-row:1;margin:0;line-height:1.5}
 .lista .fatos{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:.35rem}
 .lista .acoes{grid-column:3;grid-row:1/span 2;align-self:center;margin:0;padding:0;flex-direction:column}
+.cabecalho:not(.interno) .faixa{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto 1fr;column-gap:2rem;align-items:start}
+.banner{grid-column:2;grid-row:1/span 3;width:100%;margin:0;border-radius:1rem;align-self:center}
+.cabecalho:not(.interno) .faixa>:not(.banner){grid-column:1}
+.cabecalho:not(.interno) .placar a,.cabecalho:not(.interno) .placar .largo{flex:1 1 9rem}
 }
 @media (min-width:1024px){
-.gabarito{display:block;position:absolute;right:1.25rem;top:2.5rem;height:7.5rem;width:auto;color:var(--topo-linha)}
 .bloco{padding:2.75rem 0}
 .bloco-lado{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:0 2rem}
 .bloco-lado>h2{position:sticky;top:1.5rem;align-self:start}

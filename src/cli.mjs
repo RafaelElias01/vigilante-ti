@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { aplicarEditais, validarEditais } from './editais.mjs';
 import { gerarAviso } from './aviso.mjs';
 import { buscarComRetentativa } from './buscar.mjs';
-import { ESTILO, gerarSite } from './pagina.mjs';
+import { ARQUIVOS_DA_ARTE, ESTILO, gerarSite } from './pagina.mjs';
 import { gerarRelatorio } from './relatorio.mjs';
 import { ESTADO_VAZIO, rodar } from './vigia.mjs';
 
@@ -174,6 +174,7 @@ export async function principal(args = process.argv.slice(2)) {
     await gravarSeguro(path.join(pastaSite, nome), html);
   }
   await gravarSeguro(path.join(pastaSite, 'estilo.css'), ESTILO);
+  for (const nome of ARQUIVOS_DA_ARTE) await copyFile(path.join(RAIZ, 'src', 'arte', nome), path.join(pastaSite, nome));
   if (!soMontar) {
     await gravarSeguro(arqEstado, `${JSON.stringify(resultado.estado, null, 2)}\n`);
     await gravarSeguro(arqColeta, coleta);
