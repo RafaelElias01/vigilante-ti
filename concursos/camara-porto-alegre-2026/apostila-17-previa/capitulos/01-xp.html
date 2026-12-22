@@ -1,0 +1,152 @@
+<h2>XP (Extreme Programming): valores, práticas, papéis e Scrum</h2>
+
+<p>O edital da Câmara pede "Scrum e XP". O capítulo 3 da apostila 08 já apresenta o XP em uma lista curta, e o capítulo 14 traz as seis fases do XP. Aqui está o XP inteiro, prática por prática, e a comparação com o Scrum, que é o que a banca costuma pedir.</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa do capítulo. No centro, XP, Extreme Programming. Seis ramos. Valores: comunicação, simplicidade, feedback, coragem, respeito. Planejar: jogo do planejamento, releases curtos, cliente presente. Programar: par, TDD, refatoração, design simples. Equipe: propriedade coletiva, padrão de código, metáfora. Ritmo: integração contínua, ritmo sustentável. Papéis: cliente, desenvolvedor, tracker, coach.</title>
+<rect x="230" y="105" width="160" height="40" rx="20" fill="#455a64"/>
+<text x="310" y="131" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">XP</text>
+<g stroke="#455a64" stroke-width="2"><line x1="230" y1="115" x2="200" y2="60"/><line x1="310" y1="105" x2="310" y2="88"/><line x1="390" y1="115" x2="420" y2="60"/><line x1="230" y1="135" x2="200" y2="168"/><line x1="310" y1="145" x2="310" y2="162"/><line x1="390" y1="135" x2="420" y2="168"/></g>
+<rect x="0" y="4" width="200" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="100" y="24" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Valores (5)</text>
+<text x="100" y="44" font-size="12" fill="#17202a" text-anchor="middle">comunicação, simplicidade</text>
+<text x="100" y="62" font-size="12" fill="#17202a" text-anchor="middle">feedback, coragem</text>
+<text x="100" y="80" font-size="12" fill="#17202a" text-anchor="middle">respeito</text>
+<rect x="210" y="4" width="200" height="84" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<text x="310" y="24" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Planejar</text>
+<text x="310" y="44" font-size="12" fill="#17202a" text-anchor="middle">jogo do planejamento</text>
+<text x="310" y="62" font-size="12" fill="#17202a" text-anchor="middle">releases curtos</text>
+<text x="310" y="80" font-size="12" fill="#17202a" text-anchor="middle">cliente presente</text>
+<rect x="420" y="4" width="200" height="84" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<text x="520" y="24" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">Programar</text>
+<text x="520" y="44" font-size="12" fill="#17202a" text-anchor="middle">programação em par</text>
+<text x="520" y="62" font-size="12" fill="#17202a" text-anchor="middle">TDD, refatoração</text>
+<text x="520" y="80" font-size="12" fill="#17202a" text-anchor="middle">design simples</text>
+<rect x="0" y="162" width="200" height="84" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<text x="100" y="182" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Equipe</text>
+<text x="100" y="202" font-size="12" fill="#17202a" text-anchor="middle">propriedade coletiva</text>
+<text x="100" y="220" font-size="12" fill="#17202a" text-anchor="middle">padrão de codificação</text>
+<text x="100" y="238" font-size="12" fill="#17202a" text-anchor="middle">metáfora</text>
+<rect x="210" y="162" width="200" height="84" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<text x="310" y="182" font-size="13" font-weight="bold" fill="#00695c" text-anchor="middle">Ritmo</text>
+<text x="310" y="202" font-size="12" fill="#17202a" text-anchor="middle">integração contínua</text>
+<text x="310" y="220" font-size="12" fill="#17202a" text-anchor="middle">ritmo sustentável</text>
+<text x="310" y="238" font-size="12" fill="#17202a" text-anchor="middle">(antes: 40 horas)</text>
+<rect x="420" y="162" width="200" height="84" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<text x="520" y="182" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">Papéis</text>
+<text x="520" y="202" font-size="12" fill="#17202a" text-anchor="middle">cliente, desenvolvedor</text>
+<text x="520" y="220" font-size="12" fill="#17202a" text-anchor="middle">tracker (opcional)</text>
+<text x="520" y="238" font-size="12" fill="#17202a" text-anchor="middle">coach</text>
+</svg>
+
+<h3>O que é o XP</h3>
+<p>O XP é um <strong>framework ágil</strong> de desenvolvimento de software. Seu objetivo é produzir software de <strong>mais qualidade</strong> e dar uma vida de trabalho melhor à equipe. A Agile Alliance o chama de o mais específico dos frameworks ágeis quanto às <strong>práticas de engenharia</strong>, ou seja, ao jeito de programar, testar e integrar.</p>
+<p>Está associado a <strong>Kent Beck</strong>. Foi usado pela primeira vez no projeto <strong>C3</strong> (Chrysler Comprehensive Compensation, sistema de folha de pagamento da Chrysler), iniciado em meados dos anos 1990, do qual também participou <strong>Ron Jeffries</strong>. O livro de referência é <em>Extreme Programming Explained</em>, de Beck, que tem duas edições com listas de práticas diferentes.</p>
+
+<h3>Os cinco valores</h3>
+<table>
+<tr><th>Valor</th><th>Ideia central</th></tr>
+<tr><td>Comunicação</td><td>conversa direta entre todos, inclusive com o cliente</td></tr>
+<tr><td>Simplicidade</td><td>"qual é a coisa mais simples que vai funcionar?"</td></tr>
+<tr><td>Feedback</td><td>retorno rápido: testes, integração, entregas frequentes</td></tr>
+<tr><td>Coragem</td><td>para Beck, "ação eficaz diante do medo": mudar, refatorar, jogar fora</td></tr>
+<tr><td>Respeito</td><td>pelos colegas e pelo trabalho; é o valor novo da 2ª edição</td></tr>
+</table>
+<p>Na 2ª edição, Beck liga os valores às práticas por meio de <strong>princípios</strong>, entre eles humanidade, economia, benefício mútuo, melhoria, reflexão, fluxo, qualidade e passos de bebê (<em>baby steps</em>). Valor é o porquê; prática é o que se faz no dia a dia.</p>
+
+<h3>As práticas, uma a uma</h3>
+<p>A lista que mais cai é a das <strong>12 práticas originais</strong> (1ª edição). Os nomes em inglês ajudam a reconhecer a questão.</p>
+<table>
+<tr><th>Prática</th><th>O que é</th><th>Pegadinha</th></tr>
+<tr><td>Jogo do planejamento (<em>Planning Game</em>)</td><td>o cliente apresenta as funcionalidades desejadas e os programadores estimam a dificuldade; planeja-se a versão (release) e a iteração</td><td>quem decide a <strong>prioridade</strong> é o cliente; quem <strong>estima</strong> são os programadores</td></tr>
+<tr><td>Releases curtos (<em>Small Releases</em>)</td><td>entregar software funcionando e testado com frequência</td><td>não é "entregar só no fim"</td></tr>
+<tr><td>Metáfora (<em>Metaphor</em>)</td><td>visão comum, simples, de como o sistema funciona e de como as partes se chamam</td><td>não é documento de arquitetura detalhado</td></tr>
+<tr><td>Design simples (<em>Simple Design</em>)</td><td>o projeto mais simples que atende ao que se precisa hoje, sempre adequado</td><td>não se constrói para necessidades futuras imaginadas</td></tr>
+<tr><td>Testes (<em>Testing</em>)</td><td>testes automatizados escritos antes do código (TDD) e testes de aceitação definidos pelo cliente</td><td>teste não fica para o fim nem para outra equipe</td></tr>
+<tr><td>Refatoração (<em>Refactoring</em>)</td><td>melhorar a estrutura do código sem mudar o comportamento, com foco em remover duplicação</td><td>refatorar <strong>não</strong> acrescenta funcionalidade</td></tr>
+<tr><td>Programação em par (<em>Pair Programming</em>)</td><td>todo código de produção é escrito por duas pessoas lado a lado no mesmo computador</td><td>não são duas pessoas fazendo tarefas diferentes</td></tr>
+<tr><td>Propriedade coletiva (<em>Collective Ownership</em>)</td><td>qualquer par pode melhorar qualquer parte do código a qualquer momento</td><td>não há "dono" de módulo</td></tr>
+<tr><td>Integração contínua (<em>Continuous Integration</em>)</td><td>o sistema fica integrado o tempo todo, com build e testes várias vezes por dia</td><td>não é integrar só no fim da iteração</td></tr>
+<tr><td>Semana de 40 horas, depois ritmo sustentável</td><td>trabalhar num ritmo que se possa manter indefinidamente</td><td>hora extra constante é sinal de problema</td></tr>
+<tr><td>Cliente presente (<em>On-site Customer</em>)</td><td>um representante do negócio faz parte da equipe e responde dúvidas na hora</td><td>não basta um contato por e-mail no fim do mês</td></tr>
+<tr><td>Padrão de codificação (<em>Coding Standard</em>)</td><td>toda a equipe escreve no mesmo estilo</td><td>é o que torna viável a propriedade coletiva</td></tr>
+</table>
+
+<h3>Programação em par: piloto e navegador</h3>
+<p>Na programação em par, o <strong>piloto</strong> (<em>driver</em>) está no teclado e cuida do pequeno objetivo imediato, falando o que faz. O <strong>navegador</strong> (<em>navigator</em>) observa, revisa o código enquanto ele é escrito e pensa no quadro maior e nos próximos passos. Os papéis devem ser <strong>trocados regularmente</strong>.</p>
+<p>Ganhos: revisão de código em tempo real, conhecimento espalhado pela equipe, foco e integração mais rápida de pessoas novas. Custos: cansaço (exige pausas), choque de estilos e interrupções por reuniões.</p>
+
+<h3>TDD, refatoração e integração contínua andam juntos</h3>
+<p>O ciclo do TDD (desenvolvimento guiado por testes) é <strong>vermelho → verde → refatorar</strong>, detalhado no capítulo 9 da apostila 08. No XP, os três se apoiam:</p>
+<ul>
+<li>os <strong>testes automatizados</strong> dão segurança para <strong>refatorar</strong> sem medo de quebrar;</li>
+<li>a <strong>integração contínua</strong> roda esses testes a cada integração;</li>
+<li>a <strong>propriedade coletiva</strong> só funciona porque há testes e um padrão de codificação.</li>
+</ul>
+<p>Além dos testes de unidade escritos pelos programadores, o cliente define <strong>testes de aceitação automatizados</strong> (testes do cliente) que mostram que cada funcionalidade está pronta.</p>
+
+<h3>A 2ª edição mudou os nomes</h3>
+<p>Na 2ª edição, Beck reorganizou as práticas em <strong>primárias</strong> e <strong>corolárias</strong>. As primárias são: sentar juntos, equipe inteira (<em>Whole Team</em>), ambiente de trabalho informativo, trabalho energizado, programação em par, histórias, ciclo semanal, ciclo trimestral, folga (<em>Slack</em>), build de dez minutos, integração contínua, programação com teste antes (<em>Test-First</em>) e design incremental.</p>
+<table>
+<tr><th>1ª edição</th><th>Correspondência aproximada na 2ª edição (só a da refatoração é dita pela fonte; as outras são leitura desta apostila)</th></tr>
+<tr><td>Semana de 40 horas</td><td>Trabalho energizado (ritmo sustentável)</td></tr>
+<tr><td>Cliente presente</td><td>Equipe inteira; corolária: envolvimento real do cliente</td></tr>
+<tr><td>Refatoração e design simples</td><td>Design incremental (a refatoração foi incorporada a ele)</td></tr>
+<tr><td>Jogo do planejamento</td><td>Histórias, ciclo semanal e ciclo trimestral</td></tr>
+<tr><td>Propriedade coletiva</td><td>Corolária: código compartilhado (<em>Shared Code</em>)</td></tr>
+</table>
+<ul>
+<li><strong>Ciclo semanal</strong>: uma iteração por semana, com planejamento, testes e código.</li>
+<li><strong>Ciclo trimestral</strong>: planejar o trimestre por temas.</li>
+<li><strong>Folga</strong>: incluir no plano tarefas que podem ser descartadas se a equipe atrasar.</li>
+<li><strong>Build de dez minutos</strong>: compilar e testar tudo automaticamente, depressa.</li>
+</ul>
+<p>Duração da iteração: Ron Jeffries descreve iterações de <strong>duas semanas</strong>; a 2ª edição propõe o ciclo <strong>semanal</strong>; o capítulo 14 da apostila 08 traz a faixa de uma a quatro semanas do livro. Em qualquer versão, as iterações do XP são <strong>curtas</strong>.</p>
+
+<h3>Papéis</h3>
+<p>O XP define poucos papéis. A Agile Alliance aponta quatro comuns:</p>
+<table>
+<tr><th>Papel</th><th>Faz o quê</th></tr>
+<tr><td>Cliente (<em>Customer</em>)</td><td>toma as decisões de negócio: o que construir, critérios de aceitação, ordem de entrega</td></tr>
+<tr><td>Desenvolvedor (<em>Developer</em>)</td><td>todos os demais da equipe, que constroem as histórias</td></tr>
+<tr><td>Tracker (acompanhador)</td><td>opcional; acompanha métricas como velocidade e resultado dos testes</td></tr>
+<tr><td>Coach (treinador)</td><td>muitas vezes um consultor externo que orienta a equipe nova no XP</td></tr>
+</table>
+
+<h3>XP e Scrum: diferenças e convivência</h3>
+<p>O Guia do Scrum diz que o Scrum é "propositalmente incompleto" e que vários processos, técnicas e métodos podem ser usados dentro dele. Por isso é comum usar <strong>Scrum para gerir</strong> e <strong>práticas do XP para programar</strong>.</p>
+<table>
+<tr><th>Aspecto</th><th>Scrum (Guia 2020)</th><th>XP</th></tr>
+<tr><td>Foco</td><td>gestão do trabalho e do produto</td><td>práticas de engenharia de software</td></tr>
+<tr><td>Práticas de programação</td><td>não prescreve</td><td>prescreve: par, TDD, refatoração, integração contínua</td></tr>
+<tr><td>Ciclo</td><td>Sprint de até um mês</td><td>iterações curtas (semana ou duas)</td></tr>
+<tr><td>Papéis</td><td>Product Owner, Scrum Master, Developers</td><td>cliente, desenvolvedores, tracker, coach</td></tr>
+<tr><td>Quem prioriza</td><td>Product Owner</td><td>cliente</td></tr>
+<tr><td>Valores</td><td>compromisso, foco, abertura, respeito, coragem</td><td>comunicação, simplicidade, feedback, coragem, respeito</td></tr>
+</table>
+<p>Valores em <strong>comum</strong> aos dois: <strong>coragem</strong> e <strong>respeito</strong>. Comunicação, simplicidade e feedback são do XP; compromisso, foco e abertura são do Scrum.</p>
+
+<div class="exemplo">
+<p><strong>Uma equipe trabalha em Sprints de duas semanas, com Product Owner e Daily Scrum. Os programadores escrevem o teste antes do código e trabalham em pares. A equipe usa Scrum ou XP?</strong></p>
+<p>Os dois. O ciclo e os papéis vêm do <strong>Scrum</strong>; teste antes e programação em par são práticas do <strong>XP</strong>. A combinação é permitida, porque o Scrum não proíbe nem impõe práticas técnicas.</p>
+</div>
+
+<div class="atencao">
+<ul>
+<li>Cliente prioriza; programador estima.</li>
+<li>Refatorar não muda o comportamento nem acrescenta função.</li>
+<li>Design simples é para o que se precisa hoje, não para o futuro imaginado.</li>
+<li>Propriedade coletiva: qualquer par mexe em qualquer código.</li>
+<li>Respeito é o valor novo da 2ª edição; coragem e respeito também são valores do Scrum.</li>
+<li>Scrum não prescreve práticas de programação; XP prescreve.</li>
+</ul>
+</div>
+<div class="resumo">
+<ul>
+<li>XP: Kent Beck, projeto C3; foco em práticas de engenharia.</li>
+<li>Valores: comunicação, simplicidade, feedback, coragem, respeito.</li>
+<li>12 práticas originais: planejamento, releases curtos, metáfora, design simples, testes, refatoração, par, propriedade coletiva, integração contínua, 40 horas, cliente presente, padrão de codificação.</li>
+<li>Par: piloto no teclado, navegador revisa; trocar sempre.</li>
+<li>Papéis: cliente, desenvolvedor, tracker, coach.</li>
+</ul>
+</div>
