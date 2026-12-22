@@ -8,3 +8,116 @@ Rascunho de 17/12/2026, escrito por Claude Sonnet (o CLAUDE.md pede Opus; o dono
 - Nenhum comando foi executado (sem Windows Server nem host XCP-ng).
 - Ver os esquemas desenhados no PDF.
 - Registrar em gerar.mjs, config/concursos.json e test/apostila.test.mjs, numa branch apostila/...
+
+## Revisão Opus de 2026-12-22
+
+Revisão somente de leitura (nenhum texto da apostila foi alterado). Cada fato foi conferido nas páginas oficiais, lidas em 22/12/2026 com WebFetch. Fato sem fonte encontrada = PENDENTE.
+
+Fontes abertas nesta revisão:
+- [MS-TOP] https://learn.microsoft.com/en-us/windows-server/networking/technologies/nps/nps-top (atualizada em 22/09/2025)
+- [MS-NP] .../nps/nps-np-overview (16/02/2026)
+- [MS-CRP] .../nps/nps-crp-crpolicies (08/08/2025)
+- [MS-CLI] .../nps/nps-radius-clients (16/02/2026)
+- [MS-PLS] .../nps/nps-plan-server (22/09/2025)
+- [MS-PLP] .../nps/nps-plan-proxy (16/02/2026)
+- [RFC2865] https://www.rfc-editor.org/rfc/rfc2865.txt e [RFC2866] .../rfc2866.txt
+
+### Parte 1: capítulo 01 (NPS e RADIUS) e questões N001 a N012
+
+**Conferido e correto (com a fonte):**
+1. NPS é a implementação Microsoft do RADIUS (RFC 2865 e 2866). [MS-TOP] "NPS is the Microsoft implementation of the RADIUS standard ... RFCs 2865 and 2866".
+2. Cliente RADIUS é o equipamento de acesso, não o computador do usuário (cap. 01, N001). [MS-CLI] "Client computers, such as laptop computers ... are not RADIUS clients. RADIUS clients are network access servers - such as wireless access points, 802.1X authenticating switches, virtual private network (VPN) servers, and dial-up servers".
+3. Dados do cadastro do cliente: nome amigável, IPv4 ou nome DNS, fabricante, segredo compartilhado. [MS-CLI] "Client name ... IP address ... Client-Vendor ... Shared secret".
+4. NPS só é cliente quando atua como proxy (comentário de N001, alternativa D). [MS-CLI] "NPS acts as a RADIUS client when you configure it as a RADIUS proxy".
+5. Códigos 1, 2, 3, 4, 5 e 11 (tabela do cap. 01, N003). [RFC2865] seção 3: "1 Access-Request, 2 Access-Accept, 3 Access-Reject, 4 Accounting-Request, 5 Accounting-Response, 11 Access-Challenge".
+6. Access-Challenge pede resposta adicional do usuário (N003). [RFC2865] seção 4.4: o cliente "MAY display the text message ... and then prompt the user for a response"; menciona "smart cards or software" (token).
+7. Accounting-Request vem do cliente, Accounting-Response do servidor. [RFC2866] "The client transmits a RADIUS packet with the Code field set to 4" / "the RADIUS accounting server MUST transmit ... Code field set to 5".
+8. UDP; 1812 autenticação; 1813 contabilização; 1645 e 1646 antigas e escutadas por padrão no NPS (cap. 01, N002). [RFC2865] "UDP Destination Port field indicates 1812"; [RFC2866] "officially assigned port number for RADIUS Accounting is 1813"; [MS-PLS] "The default ports are UDP ports 1812 and 1645 for RADIUS authentication messages and ports 1813 and 1646 for RADIUS accounting messages".
+9. Ocultação do User-Password com MD5 sobre o segredo + Request Authenticator; o segredo nunca trafega (cap. 01, N004). [RFC2865] 5.2: "MD5 hash ... shared secret ... Request Authenticator ... XORed"; seção 3: segredo "never sent over the network".
+10. Message-Authenticator obrigatório com EAP. [MS-CLI] "The Message Authenticator attribute is required and enabled by default when you use Extensible Authentication Protocol (EAP) authentication."
+11. Papéis do NPS (servidor, proxy, contabilização) e destino dos registros: arquivo de texto local ou SQL Server local ou remoto (cap. 01, N010). [MS-TOP] "Text log files stored on the local computer / A SQL Server database on either the local computer or a remote computer".
+12. Usos do proxy: realm, domínios sem confiança, balanceamento (cap. 01, N005). [MS-TOP] "Based on the realm portion of the user name ..."; "accounts in untrusted domains"; "dynamically balances the load".
+13. Proxy não precisa de política de rede nem de registro no AD (cap. 01, N012). [MS-PLP] "The proxy does not need to be registered in Active Directory Domain Services (AD DS) ... you do not need to configure network policies on an NPS proxy because the proxy does not perform authorization". Os pontos de acesso continuam cadastrados como clientes no proxy (comentário de N012, alt. E): [MS-CLI] "The NPS proxy is configured by adding each network access server as a RADIUS client".
+14. Função NPAS, edições Standard e Datacenter com Desktop Experience, indisponível no Server Core (cap. 01, N009). [MS-TOP] "When you use the Server with Desktop Experience installation option, the NPAS role is available ... Standard and Datacenter editions. When you use the Server Core installation option, the NPAS role isn't available."
+15. Política de solicitação de conexão: padrão processa localmente; sem correspondência = Access-Reject (cap. 01, N011). [MS-CRP] "Forwarding Request is configured so that connection requests are authenticated and authorized on the local NPS"; "If the settings of an incoming RADIUS Access-Request message do not match at least one of the connection request policies, an Access-Reject message is sent to the RADIUS client". (Ver ressalva no achado 1-B.)
+16. Políticas de rede: lista ordenada, primeira que corresponde; desativada não é avaliada; quatro grupos (Visão geral, Condições, Restrições, Configurações) (cap. 01, N007). [MS-NP] "NPS checks each connection request against the first rule in the list, then the second, and so on, until a match is found"; "When you disable a network policy, NPS does not evaluate the policy"; "There are four categories of properties".
+17. Restrição não atendida = nega sem avaliar as demais; condição não atendida = próxima política (cap. 01, exemplo, N006). [MS-NP] "if a constraint is not matched, NPS denies the connection request without evaluating additional network policies".
+18. Propriedades de discagem (dial-in) consultadas, salvo se a política mandar ignorar. [MS-NP] "Overview properties also allow you to specify whether the dial-in properties of user accounts in AD DS are ignored".
+19. PEAP-MS-CHAP v2 = certificado só no servidor + senha; EAP-TLS = certificado nos dois lados, exige PKI, certificado do cliente pode ficar em cartão inteligente; cliente precisa confiar na AC (cap. 01, N008). [MS-PLS] "EAP-TLS uses certificates for both client and server authentication, and requires that you deploy a public key infrastructure"; "PEAP-MS-CHAP v2 uses a certificate for server authentication and password-based credentials for user authentication"; "can be stored ... on a smart card".
+20. Gabaritos N001 a N012: todos conferem com as fontes acima (B, D, A, E, C, D, A, E, B, E, C, A).
+
+**Achados (capítulo 01 e N001–N012):**
+
+- **1-A (médio) · cap. 01, "O que o segredo compartilhado protege" + N004 · risco de pegadinha da banca.** Trecho atual: "Erro comum: achar que o RADIUS cifra a mensagem inteira." O texto está certo pela RFC, mas a própria página da Microsoft diz o contrário: [MS-CLI] "When the Message Authenticator attribute is used, the shared secret is also used as the key to encrypt RADIUS messages." Uma banca que copie a página da Microsoft pode dar como certa a frase "o segredo é usado para cifrar as mensagens". Correção proposta: acrescentar um aviso curto: "A página da Microsoft afirma que, com Message-Authenticator, o segredo 'cifra' as mensagens. Tecnicamente é um resumo (hash) de integridade, não cifragem; se a questão copiar a frase da Microsoft, ela pode ser dada como certa." (O FONTES.md já registra essa divergência, mas o aluno não a vê no capítulo.)
+- **1-B (médio) · cap. 01, parágrafo "As políticas formam uma lista ordenada..." + N011 · fonte oficial se contradiz.** Trecho atual: "Se o pedido não corresponder a nenhuma política de solicitação de conexão, a resposta é Access-Reject." Confere com a regra geral de [MS-CRP], mas o exemplo da mesma página e de [MS-TOP] diz: "If the connection request does not match either policy, it is discarded." (descartado, sem resposta). Correção proposta: manter o gabarito de N011 (a alternativa "descartado" não aparece) e acrescentar no capítulo: "Atenção: em um exemplo, a própria Microsoft diz que o pedido é 'descartado'. A regra geral escrita é Access-Reject; se aparecer 'descartado', leia com cuidado."
+- **1-C (baixo) · cap. 01, mesmo trecho do segredo.** Trecho atual: "No RADIUS clássico, só o atributo da senha (User-Password) é ocultado". Vale para a RFC 2865 (o CHAP-Password é um hash, não é ocultado com o segredo), mas outras RFCs do RADIUS também ocultam atributos (ex.: Tunnel-Password, RFC 2868 — não aberta nesta revisão, PENDENTE de conferência). Correção proposta: "Na RFC 2865, só o atributo User-Password é ocultado...". O enunciado de N004 já diz "RADIUS definido pela RFC 2865": está correto.
+- **1-D (baixo) · cap. 01, "Métodos de autenticação".** Trecho atual: "O EAP-TLS é o mais forte". A fonte diz "strong security" [MS-PLS], sem comparar como "o mais forte". Correção proposta: "O EAP-TLS oferece segurança forte (a Microsoft o indica para VPN)". O comentário de N008 alt. B ("PAP ... é o mais fraco") também não foi achado nas fontes listadas: PENDENTE (sugestão: "PAP envia a senha sem proteção forte e sem certificado").
+- **1-E (baixo) · N007, alternativa D.** Trecho atual: "da mais restritiva para a menos restritiva, automaticamente." Está errada só pela palavra "automaticamente": a Microsoft recomenda essa ordem ao administrador ([MS-PLS] "plan to place your most restrictive policies first"). Correção proposta no comentário: "O NPS não reordena sozinho; colocar as mais restritivas primeiro é recomendação ao administrador." Assim o aluno não grava a ideia errada de que essa ordem é falsa.
+
+### Parte 2: capítulo 02 (XCP-ng) e questões N013 a N024
+
+Fontes abertas:
+- [XO-IDX] https://docs.xcp-ng.org/
+- [XO-ARQ] https://docs.xcp-ng.org/project/architecture/
+- [XO-GER] https://docs.xcp-ng.org/management/
+- [XO-LITE] https://docs.xcp-ng.org/management/manage-locally/xo-lite/
+- [XO-POOL] https://docs.xcp-ng.org/management/hosts-pools/ (não estava no FONTES.md; é onde estão o limite de 64 hosts e a regra Intel/AMD)
+- [XO-HA] https://docs.xcp-ng.org/management/ha/
+- [XO-UPD] https://docs.xcp-ng.org/management/updates/
+- [XO-BKP] https://docs.xcp-ng.org/management/backup/
+- [XO-STO] https://docs.xcp-ng.org/storage/
+- [XO-REQ] https://docs.xcp-ng.org/installation/requirements/
+- [XEN] https://xenbits.xen.org/docs/latest/admin-guide/introduction.html (guia oficial do Xen)
+
+**Conferido e correto (com a fonte):**
+1. Código aberto, construído sobre o Xen, apoiado pela Vates, criado como versão aberta do Citrix XenServer, sucessor do XCP; distribuído em ISO para instalar no hardware. [XO-IDX] "community-driven Open Source project, backed by Vates"; "built around the Xen Hypervisor"; "initially created as an Open Source version of Citrix XenServer"; "ISO file you can download here and install on the hardware of your choice".
+2. Xen roda direto no hardware (tipo 1 / bare metal). [XEN] "Xen is an open source, bare metal hypervisor." (A palavra "tipo 1" não aparece nessa página; "bare metal" é o mesmo conceito.)
+3. dom0 = domínio de controle, privilegiado, cuida do hardware e da E/S; domU = VMs (cap. 02, N014). [XEN] dom0 é o "control domain, responsible for creating and managing other virtual machines" e o "hardware domain, responsible for hardware and marshalling guest I/O"; "by default, has full permissions". [XO-ARQ] "Guest VM (domU)"; XAPI roda no dom0.
+4. Drivers PV em duas metades, frontend no domU e backend no dom0. [XO-ARQ] "Generally the communication is made between a front and back driver" (modelo split-driver).
+5. XAPI é a interface usada por todos os clientes. [XO-ARQ] "XCP-ng uses XAPI as main API. This API is used by all clients."
+6. Ferramentas: xe e XO Lite para um host ou pool pequeno; Xen Orchestra para vários pools e backup; XCP-ng Center descontinuado (cap. 02, N015). [XO-GER] "If you have one host or a small pool"; XCP-ng Center "deprecated and not supported". [XO-LITE] "XO Lite is embedded in XCP-ng"; backup está entre as funções que exigem o Xen Orchestra.
+7. Pool de até 64 hosts; o coordenador (pool master) expõe a XAPI; banco replicado em todos os membros (cap. 02, N016). [XO-POOL] "a group of up to 64 XCP-ng hosts managed as a single entity"; o coordenador "exposes the XAPI endpoint for the whole pool"; "All members keep a replicated copy of that database".
+8. CPUs do mesmo fabricante entram no pool com nivelamento; Intel + AMD só forçando, sem migração ao vivo entre eles (cap. 02, N018). [XO-POOL] XAPI "automatically masks the pool's CPU features down to the subset common to all hosts"; "is refused unless you force it"; "live migration between hosts of different vendors is never possible". (Ver achado 2-A.)
+9. Atualizar o master primeiro; membro nunca em versão maior (cap. 02, N017). [XO-UPD] "Always update the pool master first. Other pool members must never run a higher version than the master."; quem é atualizado antes "will lose the ability to connect to the pool master".
+10. Migração ao vivo com poucos segundos de interrupção. [XO-UPD] "live migration only causes a few seconds of downtime per VM".
+11. SR, VDI e PBD (cap. 02, N019). [XO-STO] "Storage Repository, the place for your VM disks"; "The link between a host and an SR is called the PBD".
+12. Local EXT fino; NFS compartilhado e fino, recomendado; iSCSI e HBA compartilhados e espessos; XOSTOR compartilhado e fino; NFS com suporte oficial; SR de ISO é tipo à parte (cap. 02, N022). [XO-STO] NFS "Efficient, recommended for ease of maintenance and space savings"; iSCSI e HBA "Shared, thick-provisioned storage"; XOSTOR "Shared, thin-provisioned storage". Local LVM não está marcado como "thin" na tabela, logo é espesso (dedução da tabela).
+13. Espesso pesa com snapshots. [XO-STO] "Cost of thick provisioning is relatively high when you do snapshots (used for backup)".
+14. HA: exige armazenamento compartilhado; SR de heartbeat de no mínimo 4 GiB; 3 hosts ou mais recomendados; heartbeat por rede e por armazenamento; host isolado faz desligamento forçado e reinício (fencing) para não gravar ao mesmo tempo no disco (cap. 02, N020, N021). [XO-HA] "You must have shared storage available"; "minimum size of 4 GiB for the heartbeat Storage Repository (SR)"; "we strongly recommend doing it with 3 at the minimum"; "UDP packets are exchanged over the network management interface" e "each host regularly writes some blocks in a dedicated VDI"; "hard power off and restart"; "how to ensure you will not write simultaneously on the storage and corrupt all your data".
+15. VM protegida desligada por dentro do convidado volta a ser ligada; XAPI 25.16.0 e o parâmetro ha-reboot-vm-on-internal-shutdown (cap. 02, exemplo, N024). [XO-HA] "the VM will be started automatically!"; "Starting with XAPI 25.16.0, VM restart behavior can be changed on a pool-wide basis"; com false a VM fica desligada.
+16. Modo de manutenção antes de manutenção planejada. [XO-HA] "ALWAYS put your host in maintenance mode".
+17. SR local não serve para HA (quadro "atenção"). [XO-HA] os discos das VMs protegidas devem "reside on shared storage" (dedução direta).
+18. Backup do Xen Orchestra sem agente; snapshots rotativos, completo, incremental, replicação, restauração de arquivos; destinos NFS, SMB e S3; xe pool-dump-database (cap. 02, N023). [XO-BKP] "advanced, agentless"; "Automated rolling snapshots", "Full Backup", "Incremental Backup", "Full Replication", "Incremental Replication"; "NFS, SMB, S3 compatible backup repositories"; "xe pool-dump-database file-name=pool-backup.db".
+19. Gabaritos N013 a N024: todos conferem (D, A, E, B, C, A, D, B, B, C, E, A).
+
+**Achados (capítulo 02 e N013–N024):**
+
+- **2-A (médio) · cap. 02, lista do pool, 1º item + N018 · documentação oficial se contradiz.** Trecho atual: "CPUs diferentes do mesmo fabricante podem compor o pool: o XAPI expõe só os recursos comuns a todos." Confere com [XO-POOL], mas a página de requisitos diz o oposto: [XO-REQ] "Servers in a homogeneous pool must have identical CPUs, including vendor, model, and features." (texto herdado da documentação da Citrix). Uma questão copiada dessa frase pode dar como certa "as CPUs devem ser idênticas". Correção proposta: acrescentar: "Pela página de requisitos, um pool homogêneo tem CPUs idênticas (fabricante, modelo e recursos); a página de pools explica que CPUs diferentes do mesmo fabricante também entram, com os recursos nivelados. Se a questão falar em 'pool homogêneo', a resposta é 'CPUs idênticas'." Gabarito de N018 não muda.
+- **2-B (baixo) · cap. 02, "Pool: o cluster do XCP-ng".** Trecho atual: "Um deles é o pool master (coordenador)". A documentação atual usa "pool coordinator" e diz que é o antigo nome: [XO-POOL] "the pool coordinator, previously called the pool master". Correção proposta: "o coordenador do pool (pool coordinator; nome antigo: pool master)". As questões N016 e N017 podem manter "pool master" (a banca pode usar qualquer dos dois).
+- **2-C (baixo) · cap. 02, tabela de SRs, linha "iSCSI, HBA, Fibre Channel: espesso".** iSCSI e HBA estão confirmados; para Fibre Channel a página só diz "managed as a block storage type via hardware Host Bus Adapters (HBAs)", sem dizer fino ou espesso. É coerente (o FC usa o SR do tipo HBA), mas está **PENDENTE** de texto literal. Correção proposta: escrever "iSCSI e HBA (inclui Fibre Channel)".
+
+**Itens PENDENTES (não achei na fonte oficial; não quer dizer que estejam errados):**
+- P1 · cap. 02, "Drivers paravirtualizados": as definições de PV ("o convidado sabe que é virtualizado") e de HVM ("hardware virtualizado com ajuda do processador"). O próprio FONTES.md diz que não foram relidas; o wiki do Xen (wiki.xenproject.org) bloqueou a leitura automática nesta revisão. Detalhe que vale saber: [XO-ARQ] diz "whether it is a HVM or a PV guest, it is always started as a HVM" — o texto do capítulo não contradiz, mas não fala disso.
+- P2 · cap. 01, "só o User-Password é ocultado" fora da RFC 2865 (Tunnel-Password, RFC 2868): não aberta (ver achado 1-C).
+- P3 · N008, comentário da alt. B: "PAP ... é o mais fraco": não achado nas páginas listadas.
+- P4 · N023, comentário da alt. D: "Usa snapshots, com a VM em funcionamento": [XO-BKP] não diz se a VM segue ligada durante o backup.
+- P5 · N016, comentário da alt. C: "Ele também pode hospedar VMs": não achado nas páginas lidas.
+- P6 · N013, comentário da alt. C: "ESXi é proprietário": fora das fontes listadas (fato de mercado, sem página oficial aberta).
+- P7 · cap. 02, tabela de SRs, Fibre Channel espesso (achado 2-C).
+
+### Parte 3: o conjunto das 24 questões
+
+Medição feita com script (node) sobre questoes.json, contando caracteres de cada alternativa.
+
+- **Q-1 (médio) · certa = mais longa em 8 de 24 (33%)**; no sorteio puro seria perto de 20% (1 em 5). Casos: N004 (105 contra 95), N010 (54 contra 46), N012 (64 contra 62), N013 (57 contra 56), N015 (empate 14/14), N021 (81 contra 59), N023 (69 contra 54), N024 (65 contra 53). Os que dão pista visível são **N021, N023, N024 e N004** (diferença de 10 ou mais caracteres). Correção proposta: alongar um distrator em cada um (ex.: N023 alt. A "exige um agente instalado em cada sistema convidado, configurado pelo pool master."; N021 alt. A "cifrar o tráfego de heartbeat entre os hosts do pool, para impedir que um host falso entre no pool."; N024 alt. B "mantenha a VM desligada e a remova da proteção de HA até nova ordem do administrador.") ou encurtar a certa.
+- **Q-2 (baixo) · sequência de gabaritos**: B D A E C D A E B E C A D A E B C A D B B C E A. Distribuição equilibrada (A 6, B 5, C 4, D 4, E 5). O trio "D A E" aparece 3 vezes (questões 2–4, 6–8, 13–15); não chega a ser padrão que se decore, mas dá para trocar a ordem das alternativas de N006 ou N007. Em simulado com alternativas embaralhadas isso some.
+- **Ambiguidade**: nenhuma alternativa errada depende de leitura dupla. Os dois pontos de atenção são de origem na própria fonte (achados 1-B e 2-A), e nas duas questões afetadas (N011 e N018) a alternativa que causaria dúvida não aparece.
+
+### Resumo da revisão Opus (22/12/2026)
+
+- **Gabaritos**: 24 conferidos, **24 corretos**, 0 errados.
+- **Afirmações técnicas do texto e dos comentários**: 37 conferidas na fonte e corretas (19 da parte 1 + 18 da parte 2, contando os grupos acima, sem contar a linha de gabaritos).
+- **Problemas**: 10 — nenhum crítico ou alto; 4 médios (1-A, 1-B, 2-A, Q-1) e 6 baixos (1-C, 1-D, 1-E, 2-B, 2-C, Q-2). Nenhum exige trocar gabarito; são acréscimos de aviso, troca de palavra e ajuste de tamanho de distrator.
+- **PENDENTES**: 7 (P1 a P7).
+- Fonte nova sugerida para o FONTES.md: https://docs.xcp-ng.org/management/hosts-pools/ e https://docs.xcp-ng.org/management/manage-locally/xo-lite/ (são onde estão os fatos de pool e XO Lite).
+- Não verificado: nenhum comando foi executado (sem Windows Server nem XCP-ng); os esquemas SVG não foram vistos renderizados; o PDF não foi gerado.
