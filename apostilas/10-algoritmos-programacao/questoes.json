@@ -1691,7 +1691,7 @@
       "var tem escopo de bloco, enquanto let tem escopo de função"
     ],
     "correta": 0,
-    "comentario": "Pela MDN, var é \"function-scoped or global-scoped\", e let e const criam \"block-scoped variables\". const impede nova atribuição, mas um objeto apontado por ela pode ser alterado (push em array, por exemplo). let e const usados antes da declaração dão ReferenceError (zona morta temporal), e não undefined. B é falsa: as três declarações têm escopo e regras de reatribuição diferentes; E troca os papéis, pois é o var que tem escopo de função."
+    "comentario": "Pela MDN, var é \"function-scoped or global-scoped\", e let e const criam \"block-scoped variables\". const impede nova atribuição, mas um objeto apontado por ela pode ser alterado (push em array, por exemplo). let e const usados antes da declaração dão ReferenceError (zona morta temporal), e não undefined. Dizer que as três declarações são equivalentes é falso, porque têm escopo e regras de reatribuição diferentes; dizer que var tem escopo de bloco e let de função troca os papéis, pois é o var que tem escopo de função."
   },
   {
     "id": "A122",
@@ -1887,7 +1887,7 @@
       "O eixo cruzado sempre é o horizontal"
     ],
     "correta": 2,
-    "comentario": "A MDN chama flexbox de \"a one-dimensional layout method\". justify-content \"controls where the flex items sit on the main axis\" e align-items atua no eixo cruzado. Qual eixo é horizontal depende de flex-direction. O layout em duas dimensões é o CSS Grid. A troca os papéis de justify-content e align-items; flexbox é de uma dimensão, e a de duas é o Grid; ele não depende de display: grid (usa display: flex); o eixo cruzado depende de flex-direction."
+    "comentario": "A MDN chama flexbox de \"a one-dimensional layout method\". justify-content \"controls where the flex items sit on the main axis\" e align-items atua no eixo cruzado. Qual eixo é horizontal depende de flex-direction. O layout em duas dimensões é o CSS Grid. Dizer que align-items controla o eixo principal e justify-content o cruzado troca os papéis, e flexbox é de uma dimensão (a de duas é o Grid); ele não depende de display: grid (usa display: flex); o eixo cruzado depende de flex-direction."
   },
   {
     "id": "A136",
@@ -2055,7 +2055,7 @@
       "o SAX permite voltar e alterar nós já lidos"
     ],
     "correta": 1,
-    "comentario": "DOM carrega o documento todo como árvore navegável e alterável; consome mais memória. SAX percorre o texto uma vez, avisando início e fim de cada elemento; é leve, mas não volta atrás. A inverte os dois; os dois leem XML, e não só JSON; o DOM não se limita a validar; e o SAX não volta atrás para alterar nós já lidos."
+    "comentario": "DOM carrega o documento todo como árvore navegável e alterável; consome mais memória. SAX percorre o texto uma vez, avisando início e fim de cada elemento; é leve, mas não volta atrás. Dizer que o SAX monta a árvore e o DOM dispara eventos inverte os dois; os dois leem XML, e não só JSON; o DOM não se limita a validar; e o SAX não volta atrás para alterar nós já lidos."
   },
   {
     "id": "A148",
@@ -2335,7 +2335,7 @@
       "compilação prévia para bytecode Java"
     ],
     "correta": 3,
-    "comentario": "O Node atende muitas conexões numa thread, registrando callbacks no event loop; a documentação diz que \"the process never blocks except when the I/O is performed using synchronous methods\" e que não há locks. A descreve o modelo de uma thread por conexão, que é o oposto do Node; o Node atende conexões simultâneas, e a entrada e saída é assíncrona; não há bytecode Java."
+    "comentario": "O Node atende muitas conexões numa thread, registrando callbacks no event loop; a documentação diz que \"the process never blocks except when the I/O is performed using synchronous methods\" e que não há locks. Uma thread nova por conexão, com travas, é o oposto do Node; o Node atende conexões simultâneas, e a entrada e saída é assíncrona; não há bytecode Java."
   },
   {
     "id": "A168",
