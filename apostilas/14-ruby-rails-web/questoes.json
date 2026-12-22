@@ -534,10 +534,10 @@
    "usar v-if sobre a prop",
    "declarar outra prop com o mesmo nome",
    "emitir um evento e deixar o pai alterar o valor",
-   "chamar nextTick antes do incremento"
+   "chamar nextTick para liberar a escrita na prop recebida do pai"
   ],
   "correta": 3,
-  "comentario": "Certa: \"emitir um evento e deixar o pai alterar o valor\" As props fluem em um único sentido, do pai para o filho. Sobre as demais: \"incrementar props.total no filho\": A prop é somente leitura. \"usar v-if sobre a prop\": Não altera o valor. \"declarar outra prop com o mesmo nome\": Nomes de props não se duplicam. \"chamar nextTick antes do incremento\": A prop continua somente leitura."
+  "comentario": "Certa: \"emitir um evento e deixar o pai alterar o valor\" As props fluem em um único sentido, do pai para o filho. Sobre as demais: \"incrementar props.total no filho\": A prop é somente leitura. \"usar v-if sobre a prop\": Não altera o valor. \"declarar outra prop com o mesmo nome\": Nomes de props não se duplicam. \"chamar nextTick para liberar a escrita na prop recebida do pai\": A prop continua somente leitura."
  },
  {
   "id": "W037",

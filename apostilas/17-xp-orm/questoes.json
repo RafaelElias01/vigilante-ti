@@ -560,14 +560,14 @@
     "dificuldade": "media",
     "enunciado": "Sobre os testes no XP, é correto afirmar:",
     "alternativas": [
-      "os de unidade são escritos por outra equipe depois da entrega.",
+      "os de unidade são escritos por uma equipe separada, depois da entrega do código.",
       "os de aceitação são caixa-branca e medem cobertura de linhas.",
       "código sem teste de unidade pode ser liberado se o prazo apertar.",
       "os de aceitação vêm das histórias e têm a correção verificada pelo cliente.",
       "uma história está pronta assim que o código compila sem erros."
     ],
     "correta": 3,
-    "comentario": "Certa: \"os de aceitação vêm das histórias e têm a correção verificada pelo cliente.\" São testes de sistema em caixa-preta. Sobre as demais: \"os de unidade são escritos por outra equipe depois da entrega.\": São escritos pelos programadores, antes do código. \"os de aceitação são caixa-branca e medem cobertura de linhas.\": São caixa-preta. \"código sem teste de unidade pode ser liberado se o prazo apertar.\": Código sem teste não pode ser liberado. \"uma história está pronta assim que o código compila sem erros.\": Precisa passar nos testes de aceitação."
+    "comentario": "Certa: \"os de aceitação vêm das histórias e têm a correção verificada pelo cliente.\" São testes de sistema em caixa-preta. Sobre as demais: \"os de unidade são escritos por uma equipe separada, depois da entrega do código.\": São escritos pelos programadores, antes do código. \"os de aceitação são caixa-branca e medem cobertura de linhas.\": São caixa-preta. \"código sem teste de unidade pode ser liberado se o prazo apertar.\": Código sem teste não pode ser liberado. \"uma história está pronta assim que o código compila sem erros.\": Precisa passar nos testes de aceitação."
   },
   {
     "id": "X039",

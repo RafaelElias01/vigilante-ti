@@ -592,12 +592,12 @@
     "alternativas": [
       "xe sr-create no host novo, informando o nome do pool como dispositivo.",
       "xe vm-migrate no host novo, informando a senha do usuário root.",
-      "xe pool-join no coordenador, informando o UUID de cada máquina virtual.",
+      "xe pool-join no coordenador, informando o UUID de cada máquina virtual do host.",
       "xe host-evacuate no coordenador, informando o endereço do novo host.",
       "xe pool-join no host que vai entrar, informando o endereço do coordenador."
     ],
     "correta": 4,
-    "comentario": "Certa: \"xe pool-join no host que vai entrar, informando o endereço do coordenador.\" Os parâmetros são master-address, master-username e master-password. Sobre as demais: \"xe sr-create no host novo, informando o nome do pool como dispositivo.\": sr-create cria um repositório de armazenamento. \"xe vm-migrate no host novo, informando a senha do usuário root.\": vm-migrate move máquinas virtuais. \"xe pool-join no coordenador, informando o UUID de cada máquina virtual.\": O comando instrui o host local a entrar em um pool; não recebe VMs. \"xe host-evacuate no coordenador, informando o endereço do novo host.\": Evacuar migra VMs para fora de um host."
+    "comentario": "Certa: \"xe pool-join no host que vai entrar, informando o endereço do coordenador.\" Os parâmetros são master-address, master-username e master-password. Sobre as demais: \"xe sr-create no host novo, informando o nome do pool como dispositivo.\": sr-create cria um repositório de armazenamento. \"xe vm-migrate no host novo, informando a senha do usuário root.\": vm-migrate move máquinas virtuais. \"xe pool-join no coordenador, informando o UUID de cada máquina virtual do host.\": O comando instrui o host local a entrar em um pool; não recebe VMs. \"xe host-evacuate no coordenador, informando o endereço do novo host.\": Evacuar migra VMs para fora de um host."
   },
   {
     "id": "N041",
@@ -665,14 +665,14 @@
     "dificuldade": "media",
     "enunciado": "Sobre a atualização de um pool XCP-ng, é correto afirmar:",
     "alternativas": [
-      "o Rolling Pool Update desliga todas as VMs antes de tocar no primeiro host.",
+      "o Rolling Pool Update desliga todas as VMs do pool antes de atualizar o primeiro host.",
       "atualizam-se primeiro os membros e o coordenador é sempre o último deles.",
       "atualiza-se primeiro o coordenador e nenhum membro fica em versão maior que a dele.",
       "o HA deve ficar ligado para religar as VMs durante cada reinicialização.",
       "a ordem é livre, pois cada host mantém um banco de dados independente."
     ],
     "correta": 2,
-    "comentario": "Certa: \"atualiza-se primeiro o coordenador e nenhum membro fica em versão maior que a dele.\" Um membro atualizado antes perde a conexão com o coordenador. Sobre as demais: \"o Rolling Pool Update desliga todas as VMs antes de tocar no primeiro host.\": Ele migra as VMs e não as desliga. \"atualizam-se primeiro os membros e o coordenador é sempre o último deles.\": É o contrário do exigido. \"o HA deve ficar ligado para religar as VMs durante cada reinicialização.\": A recomendação é desativar o HA para evitar fencing. \"a ordem é livre, pois cada host mantém um banco de dados independente.\": A ordem é obrigatória."
+    "comentario": "Certa: \"atualiza-se primeiro o coordenador e nenhum membro fica em versão maior que a dele.\" Um membro atualizado antes perde a conexão com o coordenador. Sobre as demais: \"o Rolling Pool Update desliga todas as VMs do pool antes de atualizar o primeiro host.\": Ele migra as VMs e não as desliga. \"atualizam-se primeiro os membros e o coordenador é sempre o último deles.\": É o contrário do exigido. \"o HA deve ficar ligado para religar as VMs durante cada reinicialização.\": A recomendação é desativar o HA para evitar fencing. \"a ordem é livre, pois cada host mantém um banco de dados independente.\": A ordem é obrigatória."
   },
   {
     "id": "N046",
