@@ -1,6 +1,7 @@
 # Padrão de conteúdo das apostilas
 
-Desde 22/12/2026. Meta: organização e profundidade de cursinho, sem copiar material de cursinho.
+Desde 22/12/2026. **Prioridade 001 do dono: o conteúdo. Nos exercícios, a ênfase é sempre na banca.**
+Meta: organização e profundidade de cursinho, sem copiar material de cursinho.
 Um capítulo só está pronto com nota 8 ou mais (de 10) em cada critério.
 
 | Critério | Pronto quando |
