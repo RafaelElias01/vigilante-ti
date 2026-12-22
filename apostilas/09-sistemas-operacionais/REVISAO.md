@@ -205,3 +205,30 @@ Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de
 
 Correções:
 - Nenhuma.
+
+## Revisão 2026-12-22 (passo 2, Sonnet)
+
+Escopo: 16 capítulos e 156 questões (O001–O156). Fontes abertas em 22/12/2026 (URLs e trechos em FONTES.md).
+
+**Conferido e correto (refeito em node):** escalonamento (FCFS 6,25/11; SJF 4,5/9,25; SRTF 3,5/8,25; RR q=2 7,25/12), banqueiro, first/next/best/worst-fit, paginação (72766 → 36 páginas), TEA e TLB, FIFO/LRU/OPT 9/8/6 e anomalia de Belady 9→10, working set, disco (FCFS 642, SSTF 208, SCAN 332, LOOK 314, C-SCAN 391, C-LOOK 341), RAID (24/20/16/12 TB), i-node (4144 KiB), cron (44 execuções), umask, segmentação, e as contas das questões O022–O026, O032, O035, O043, O046, O051–O053, O058, O059, O069, O073–O075, O077. Nenhum gabarito errado e nenhuma questão com duas respostas defensáveis. conferirCapitulo: 0 erros nos 16 capítulos (2 a 3 SVG com título em cada).
+
+**Corrigido (antes → depois):**
+- Cap. 3: exemplo CPU-bound "compactar arquivo" → "converter arquivos de vídeo" (Maziero); convenção de prioridade agora cita o nice (-20 mais favorecido, 19 menos) e o sentido de Maziero.
+- Cap. 5: "tamanho definido na inicialização" → "tamanho fixo".
+- Cap. 6: removida a glosa "(paginação excessiva)".
+- Cap. 9: renice "baixar exige root" → "exige root, salvo limite RLIMIT_NICE" (man7 renice(1)); caixa de atenção "Por padrão…". Questão O090, afirmação III: "Com a configuração padrão…" (continua falsa; gabarito D igual).
+- Cap. 13: licenciamento "2 VMs por licença" → "2 ambientes virtuais por licenciamento dos núcleos físicos (Windows Server 2025)"; regra RDP reescrita (porta 3389, mstsc /admin, 2 sessões administrativas) com aviso de que a fonte é de 2008; referência cruzada Cap. 11/14. Comentário de O125 ajustado.
+- Cap. 14: MBR "2 TB" → "cerca de 2 TB (32 bits, 512 bytes: 2,2 TB)"; GPT "zettabytes" → "até 2^64 blocos lógicos"; UEFI/GPT e Windows 11 explicados; proteção da GPT "cópia + CRC"; TRIM/retrim em SSD sem chamar de desfragmentação.
+- Cap. 16: Kotlin "linguagem preferida" → "Kotlin-first"; segurança: boletins mensais, Play Protect e sideload.
+- Questões de equilíbrio (certa = única mais longa): cap. 13 tinha 7 de 9, agora 3 (O123, O124, O127, O129 tiveram alternativas erradas alongadas); cap. 16 tinha 4, agora 2 (O153, O155). A certa de cada questão continua a mesma letra; nenhum id nem ordem mudou. Capítulos 1–12: 0 a 3 por capítulo (ok).
+
+**Acrescentado (com fonte):** cap. 12, seção "VMware, VirtualBox e XCP-ng" (tabela tipo 1/2, formatos de disco, Guest Additions, modos de rede com esquema SVG novo); cap. 15, seção "Scripts no PowerShell" (.ps1 rodado no PowerShell 5.1, esquema bash × PowerShell). Cobre os itens "Virtualização: XCP-NG, VMware e VirtualBox" e "Windows e Linux" do edital da Câmara POA.
+
+**Removido por falta de fonte:** vMotion/ESXi (páginas JavaScript, não verificadas) ficaram fora do cap. 12; "na inicialização" (cap. 5); "paginação excessiva" (cap. 6).
+
+**Não verificado:**
+- Texto do Windows Server 2025 sobre as 2 sessões administrativas do RDP (só a fonte de 2008).
+- UDP 3389; "1972" do monitor (atribuição de Maziero mantida).
+- As seções novas (PowerShell, VMware/VirtualBox) não têm questão no banco: acrescentar exigiria id novo e mexe em banco/*/classificacao.json; fica como pendência.
+- Posições das letras certas nos capítulos 13–16 seguem irregulares (13: 1/2/1/3/2; 14: 3/2/0/3/1; 15: 2/2/3/2/0; 16: 1/3/2/0/3); não mexi para não alterar gabaritos.
+- Comentários dos capítulos 13–16 são curtos; alguns não explicam cada errada (ex.: O121 alt. A).

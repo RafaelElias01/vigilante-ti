@@ -78,7 +78,7 @@
 <li>Notações: na <strong>Yourdon/DeMarco</strong> o processo é um <strong>círculo</strong>; na <strong>Gane-Sarson</strong>, um <strong>retângulo de cantos arredondados</strong>.</li>
 <li><strong>Níveis</strong>: o diagrama de contexto mostra o sistema como um único processo e as entidades externas; depois vem o nível 0 (ou 1), com os processos principais, e cada processo pode ser "explodido" em um nível mais detalhado. Atenção: alguns autores chamam o próprio diagrama de contexto de nível 0.</li>
 <li><strong>Balanceamento</strong>: os fluxos que entram e saem de um processo devem ser os mesmos que entram e saem do diagrama que o detalha.</li>
-<li>Regras: não há fluxo direto de entidade externa para entidade externa, nem de depósito para depósito, nem de entidade para depósito; sempre passa por um processo. DFD não mostra decisão nem ordem de execução (não é fluxograma).</li>
+<li>Regras: não se liga entidade externa diretamente a entidade externa, nem depósito a depósito, sem um processo no meio (regra da Unesp). Pela mesma lógica da análise estruturada clássica, a entidade externa também não grava direto no depósito: passa por um processo. DFD não tem controle de fluxo: não mostra decisão nem repetição (não é fluxograma).</li>
 </ul>
 
 <h3>Dicionário de dados</h3>
@@ -120,7 +120,7 @@
 <text x="152" y="176" font-size="12" fill="#17202a" text-anchor="start">de fluxo (externo), temporal, de controle</text>
 </svg>
 <ul>
-<li>Proposta em 1984 por <strong>Stephen McMenamin e John Palmer</strong>; também chamada de análise estruturada moderna ou análise por eventos.</li>
+<li>Proposta em 1984 por <strong>Stephen McMenamin e John Palmer</strong>; também conhecida como análise por eventos.</li>
 <li><strong>Tecnologia perfeita</strong>: imagina "a perfect memory, that is infinitely fast and big" e um processador infinitamente rápido. Assim o analista descreve só a <strong>essência</strong>, sem misturar limitações de implementação.</li>
 <li><strong>Modelo ambiental</strong> (o sistema visto de fora): <strong>declaração de objetivos</strong> ("uma declaração breve e concisa do sistema"), <strong>diagrama de contexto</strong> (limites entre o sistema e o mundo) e <strong>lista de eventos</strong> ("os estímulos que ocorrem no mundo exterior e que o sistema deve responder").</li>
 <li><strong>Tipos de evento</strong>: orientado por <strong>fluxo de dados</strong> (externo: chega um dado de uma entidade, como "contribuinte pede certidão"), <strong>temporal</strong> (passou um tempo: "fim do mês, emitir relatório") e de <strong>controle</strong> (chega um sinal de controle).</li>

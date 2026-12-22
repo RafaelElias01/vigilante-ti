@@ -154,6 +154,32 @@
 <h3>Esteganografia não é criptografia</h3>
 <p><strong>Esteganografia</strong> é esconder a <strong>existência</strong> da mensagem, embutindo dados dentro de outros dados (um texto escondido nos pixels de uma foto, por exemplo). A criptografia não esconde que a mensagem existe: ela fica visível, mas ilegível. As duas podem ser combinadas.</p>
 
+<h3>Criptografia pós-quântica</h3>
+<p>Um computador quântico grande o bastante quebraria os algoritmos de chave pública de hoje (RSA, ECC e Diffie-Hellman). Por isso o NIST publicou, em <strong>13 de agosto de 2024</strong>, os três primeiros padrões pós-quânticos:</p>
+<ul>
+<li><strong>FIPS 203, ML-KEM</strong> (derivado do CRYSTALS-Kyber): mecanismo de encapsulamento de chave, ou seja, serve para <strong>combinar a chave</strong>, o papel que hoje é do Diffie-Hellman. Níveis ML-KEM-512, 768 e 1024.</li>
+<li><strong>FIPS 204, ML-DSA</strong> (derivado do CRYSTALS-Dilithium): <strong>assinatura digital</strong> baseada em reticulados.</li>
+<li><strong>FIPS 205, SLH-DSA</strong> (derivado do SPHINCS+): <strong>assinatura digital</strong> baseada em hash.</li>
+</ul>
+<p>O plano de transição do NIST (NIST IR 8547, versão final de outubro de 2026; o rascunho era de novembro de 2024) fixa: todos os algoritmos de chave pública vulneráveis ao computador quântico (RSA, ECDSA, EdDSA e Diffie-Hellman) ficam <strong>depreciados depois de 2030</strong> e <strong>proibidos depois de 2035</strong>. Para combinar chaves, o NIST recomenda o ML-KEM-768 como parâmetro padrão; o HQC (também para combinar chaves) e uma assinatura derivada do FALCON ainda estão em padronização. Já a criptografia simétrica (AES) e o hash são menos vulneráveis, e o NIST não espera abandoná-los nessa migração.</p>
+
+<svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Criptografia pós-quântica. À esquerda, em vermelho, o que o computador quântico ameaça: RSA, ECC e Diffie-Hellman, de chave pública. À direita, em verde, os substitutos padronizados pelo NIST em agosto de 2024: FIPS 203 ML-KEM para combinar chaves; FIPS 204 ML-DSA e FIPS 205 SLH-DSA para assinar. Embaixo, em azul: AES e hash continuam; o NIST não prevê abandoná-los na migração.</title>
+<defs><marker id="seta-04-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="10" width="250" height="100" rx="8" fill="#b3261e"/>
+<text x="135" y="36" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Ameaçados pelo quântico</text>
+<text x="135" y="62" font-size="13" fill="#ffffff" text-anchor="middle">RSA, ECC, Diffie-Hellman</text>
+<text x="135" y="86" font-size="12" fill="#ffffff" text-anchor="middle">(chave pública)</text>
+<line x1="260" y1="60" x2="318" y2="60" stroke="#4a5868" stroke-width="2" marker-end="url(#seta-04-c)"/>
+<rect x="320" y="10" width="290" height="100" rx="8" fill="#2e7d32"/>
+<text x="465" y="34" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Padrões NIST (ago/2024)</text>
+<text x="465" y="58" font-size="12" fill="#ffffff" text-anchor="middle">FIPS 203 ML-KEM: combinar chave</text>
+<text x="465" y="78" font-size="12" fill="#ffffff" text-anchor="middle">FIPS 204 ML-DSA: assinatura</text>
+<text x="465" y="98" font-size="12" fill="#ffffff" text-anchor="middle">FIPS 205 SLH-DSA: assinatura (hash)</text>
+<rect x="10" y="122" width="600" height="40" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="310" y="147" font-size="13" fill="#17202a" text-anchor="middle">AES e hash continuam: o NIST não prevê abandoná-los na migração</text>
+</svg>
+
 <h3>Força bruta: a conta de 2<sup>n</sup></h3>
 <p>Força bruta é tentar todas as chaves possíveis até acertar. Uma chave de n bits tem 2<sup>n</sup> valores. Cada bit a mais <strong>dobra</strong> o trabalho. Em média, o atacante acha a chave depois de testar metade delas.</p>
 <div class="exemplo">
@@ -175,6 +201,7 @@
 <li>Sigilo: cifra com a pública do destinatário. Assinatura: privada do remetente.</li>
 <li>Híbrida (TLS 1.3): (EC)DHE combina a chave de sessão, o certificado autentica o servidor e a simétrica cifra os dados.</li>
 <li>Esteganografia esconde a existência da mensagem; criptografia a torna ilegível.</li>
+<li>Pós-quântica (NIST, ago/2024): FIPS 203 ML-KEM combina chave; FIPS 204 ML-DSA e FIPS 205 SLH-DSA assinam.</li>
 <li>Força bruta: 2<sup>n</sup> chaves; cada bit a mais dobra o trabalho.</li>
 </ul>
 </div>

@@ -1248,7 +1248,7 @@
   {
     "id": "O090",
     "capitulo": "09-linux-comandos-e-permissoes",
-    "enunciado": "Sobre administração de contas e processos no Linux, considere as afirmações.\nI. Na configuração padrão do Ubuntu, o sudo pede a senha do próprio usuário, e não a do root.\nII. O comando su, sem nome de usuário, tenta abrir um shell como root.\nIII. Um usuário comum pode usar renice para dar valor de nice negativo a um processo seu.\nEstá correto o que se afirma em",
+    "enunciado": "Sobre administração de contas e processos no Linux, considere as afirmações.\nI. Na configuração padrão do Ubuntu, o sudo pede a senha do próprio usuário, e não a do root.\nII. O comando su, sem nome de usuário, tenta abrir um shell como root.\nIII. Com a configuração padrão, um usuário comum pode usar renice para dar valor de nice negativo a um processo seu.\nEstá correto o que se afirma em",
     "alternativas": [
       "I, apenas.",
       "II, apenas.",
@@ -1257,7 +1257,7 @@
       "I, II e III."
     ],
     "correta": 3,
-    "comentario": "Certa: I e II estão corretas; a documentação do Ubuntu diz que o sudo pede a senha do usuário, e o su sem argumento usa o root como destino. As outras: só a I ou só a II deixam de fora uma afirmação verdadeira; II e III e as três juntas incluem a III, que é falsa: usuário comum só aumenta o nice (menos prioridade), e valores negativos exigem root, como mostrou o teste com Permission denied."
+    "comentario": "Certa: I e II estão corretas; a documentação do Ubuntu diz que o sudo pede a senha do usuário, e o su sem argumento usa o root como destino. As outras: só a I ou só a II deixam de fora uma afirmação verdadeira; II e III e as três juntas incluem a III, que é falsa: por padrão o usuário comum só aumenta o nice (menos prioridade), e valores negativos exigem root (salvo limite RLIMIT_NICE configurado), como mostrou o teste com Permission denied."
   },
   {
     "id": "O091",
@@ -1712,7 +1712,7 @@
     "capitulo": "13-sistemas-operacionais-de-rede-e-windows-server",
     "enunciado": "No Windows Server, o comando PowerShell usado para instalar uma função como o DHCP é:",
     "alternativas": [
-      "Get-Process.",
+      "Get-Process, que lista os processos em execução no computador.",
       "Set-ExecutionPolicy.",
       "Test-NetConnection.",
       "Install-WindowsFeature.",
@@ -1728,7 +1728,7 @@
     "alternativas": [
       "Serviços de Impressão e Documentos.",
       "AD DS (Serviços de Domínio do Active Directory).",
-      "Hyper-V.",
+      "Hyper-V, o hipervisor para criar e gerenciar máquinas virtuais.",
       "IIS.",
       "WSUS."
     ],
@@ -1747,7 +1747,7 @@
       "Standard."
     ],
     "correta": 0,
-    "comentario": "Certa: Datacenter, para ambientes muito virtualizados. A Standard dá direito a 2 VMs por licença. Home e Pro são edições do Windows cliente. Server Core é opção de instalação, não edição."
+    "comentario": "Certa: Datacenter, para ambientes muito virtualizados. A Standard dá direito a 2 ambientes virtuais por licenciamento dos núcleos físicos (Windows Server 2025). Home e Pro são edições do Windows cliente. Server Core é opção de instalação, não edição."
   },
   {
     "id": "O126",
@@ -1798,7 +1798,7 @@
     "alternativas": [
       "Escopo.",
       "Recurso (feature).",
-      "Função (role).",
+      "Função (role), o papel principal do servidor, como DNS ou AD DS.",
       "Floresta.",
       "Zona."
     ],
@@ -2132,7 +2132,7 @@
     "capitulo": "16-android",
     "enunciado": "O ambiente de execução que roda os aplicativos Android atuais, executando bytecode no formato DEX, é o:",
     "alternativas": [
-      "Node.js.",
+      "Node.js, que executa JavaScript fora do navegador.",
       "ART (Android Runtime).",
       "Hyper-V.",
       "JRE da Oracle.",
@@ -2160,10 +2160,10 @@
     "capitulo": "16-android",
     "enunciado": "Na arquitetura do Android, a camada que fornece interfaces padrão para expor recursos do hardware, como câmera e Bluetooth, ao framework de APIs é a:",
     "alternativas": [
-      "Play Store.",
+      "Play Store, a loja oficial de aplicativos do Google.",
       "Camada de apresentação do modelo OSI.",
       "HAL (camada de abstração de hardware).",
-      "Camada de aplicativos do sistema.",
+      "Camada de aplicativos do sistema, no topo da pilha do Android.",
       "Tabela de partições GPT."
     ],
     "correta": 2,

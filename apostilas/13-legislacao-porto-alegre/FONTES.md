@@ -1,67 +1,41 @@
 # Fontes da Apostila 13 — Legislação Municipal de Porto Alegre e Ética
 
 Cada regra de lei afirmada nos capítulos e nas questões aponta aqui: dispositivo, endereço oficial, data da consulta e trecho **literal** lido.
-Os textos municipais e federais foram consultados nos arquivos oficiais baixados e nas páginas oficiais da Prefeitura de Porto Alegre (SIREL — Sistema de Referência Legislativa, `legislacao.portoalegre.rs.gov.br`) e do Planalto (`planalto.gov.br`).
+Revisão de 22/12/2026 (passo 2): o texto da LOM foi baixado de novo do portal oficial e cada trecho entre aspas das seções "Cap. 01" a "Cap. 07" foi comparado por script com o texto (ver "Como foi conferido" no fim).
 
-O **Regimento Interno da Câmara Municipal de Porto Alegre (Resolução nº 1.178/1992)** não foi incluído porque o portal `legislacao.camarapoa.rs.gov.br` retornou erro 403 (Forbidden), inclusive em nova tentativa pelo proxy autorizado, em 17/12/2026. A consulta ao portal oficial de legislação municipal, `https://legislacao.portoalegre.rs.gov.br/norma/pesquisar?numero=1178&ano=1992`, não retornou norma; esse portal não é prova de inexistência ou revogação de resolução interna da Câmara. A página de legislação da Câmara também remete ao domínio privado `leismunicipais.com.br` (vedado pela política do projeto). A lacuna permanece registrada em `REVISAO.md`.
+## Estado das fontes em 22/12/2026
 
----
-
-## Cap. 04: legislação municipal de servidores e entidades públicas
-
-### Fontes usadas
-
-| Sigla | Documento | Endereço | Acesso |
-|---|---|---|---|
-| LC611 | Lei Complementar Municipal nº 611/2009 | https://legislacao.portoalegre.rs.gov.br | 17/12/2026 |
-| LC133 | Lei Complementar Municipal nº 133/1985 | https://legislacao.portoalegre.rs.gov.br | 17/12/2026 |
-| LOM | Lei Orgânica de Porto Alegre | https://legislacao.portoalegre.rs.gov.br | 17/12/2026 |
-
-### Regras e trechos
-
-- O arquivo oficial da LC 611/2009 não estava disponível em texto simples na coleta inicial; o capítulo apresenta orientação de estudo e remete ao portal oficial, sem afirmar texto que não tenha sido conferido.
-- O arquivo oficial da LC 133/1985 não estava disponível em texto simples na coleta inicial; o capítulo não atribui artigo ou conteúdo específico que não tenha sido conferido.
-- LOM, art. 8º, VI, `lom.txt`, acesso 17/12/2026: "organizar o quadro e estabelecer o regime único para seus servidores;"
-- LOM, art. 21, `lom.txt`, acesso 17/12/2026: exigência de lei específica para criação ou extinção de entidades da administração indireta.
-- LOM, art. 29, parágrafo único, `lom.txt`, acesso 17/12/2026: demonstrações financeiras anuais disponibilizadas na internet até o final do primeiro quadrimestre subsequente.
+| Norma | Fonte usada | Estado |
+|---|---|---|
+| LOM (Lei Orgânica, 3/4/1990) | PDF oficial "atualizada até Emenda nº 48, de 05.05.2022": http://legislacao.portoalegre.rs.gov.br/media/sapl/public/normajuridica/1990/25277/lei_organica_atualizada_ate_emenda_no_48_2022.pdf (texto extraído com pdftotext). A data 03/04/1990 vem da página da norma, https://legislacao.portoalegre.rs.gov.br/norma/25277 | Conferido |
+| Emendas à LOM posteriores à nº 48 | Portal oficial, busca por tipo "Emenda à Lei Orgânica": nº 49 (12/12/2022, art. 183 § 2º, escolas), nº 50 e nº 51 (28/08/2024). Textos das nº 50 e 51 baixados do site da Câmara (camarapoa.rs.gov.br/draco/processos/139596 e /140314). Busca de 2023, 2025 e 2026 no portal: nenhuma emenda | Conferido; as emendas 49, 50 e 51 não alteram nada além do que o capítulo cita (a 49 só mexe no art. 183, fora dos capítulos) |
+| LC 611/2009 | Texto em `concursos/camara-porto-alegre-2026/fontes/LC-611.txt` (do .docx oficial, https://legislacao.portoalegre.rs.gov.br/norma/35980). A página da norma no portal lista só "Revoga a LC 452/2000": nenhuma lei alteradora registrada | Conferido |
+| LC 133/1985 | Portal: https://legislacao.portoalegre.rs.gov.br/norma/23346 só oferece o PDF da REDAÇÃO ORIGINAL de 1985 ("LC 133 original.pdf"), com a nota "Texto atualizado até a LC 677/2011". O arquivo local `LC-133.txt` é OCR dessa redação original. A lista de normas relacionadas traz dezenas de leis complementares alteradoras, a última a LC 1.071/2026 (14/04/2026) | **Texto consolidado vigente NÃO obtido.** Só se afirma o que está no original e não aparece como alterado |
+| Lei 8.429/1992 (redação da Lei 14.230/2021), Lei 9.784/1999, CF art. 37, Código Penal | Planalto. O curl ao Planalto expirou (timeout) em 22/12/2026; a leitura foi feita pela ferramenta de leitura de páginas (WebFetch), que devolve resumo e trechos curtos exatos | Trechos curtos entre aspas conferidos; o restante é resumo (marcado) |
+| Regimento da Câmara (Resolução 1.178/1992) | https://legislacao.camarapoa.rs.gov.br/regimento/ devolve 403 (17/12 e 22/12/2026); a página de legislação da Câmara remete a leismunicipais.com.br (privado, vedado) | **NÃO obtido.** O capítulo 6 só afirma o que a LOM diz sobre o Regimento |
 
 ---
 
-## Cap. 06: Regimento Interno da Câmara
+## Cap. 04: servidores na LOM (arts. 30 a 49) e entidades da administração indireta
 
-### Fonte pendente
+Fonte: LOM (PDF acima), consulta de 22/12/2026. Trechos literais:
 
-O portal `legislacao.camarapoa.rs.gov.br` respondeu 403 em 17/12/2026. O projeto não usa cópia privada de domínio `leismunicipais.com.br`.
-
-Este capítulo fica em rascunho estrutural. A regra interna não é afirmada com artigo ou prazo sem texto oficial disponível. O programa do edital antigo exige o Regimento da Câmara, mas a ausência da fonte não autoriza inventar seu conteúdo.
-
----
-
-## Cap. 07: LC 611/2009 e LC 133/1985
-
-### Fontes usadas
-
-| Sigla | Documento | Endereço | Acesso |
-|---|---|---|---|
-| LC611 | Lei Complementar Municipal nº 611/2009 | https://legislacao.portoalegre.rs.gov.br/norma/35980?display | 17/12/2026 |
-| LC133 | Lei Complementar Municipal nº 133/1985 | https://legislacao.portoalegre.rs.gov.br/norma/pesquisar?format=json&tipo=6&numero=133&ano=1985 | 17/12/2026 |
-
-### Regras e trechos
-
-- LC 611/2009, art. 1º, texto oficial baixado em `concursos/camara-porto-alegre-2026/fontes/LC-611.txt`, acesso 17/12/2026: "A elaboração, a redação, a alteração e a consolidação das leis obedecerão ao disposto nesta Lei Complementar."
-- LC 611/2009, art. 2º: "A lei será estruturada em 3 (três) partes básicas: I - parte preliminar; II - parte normativa; III - parte final."
-- LC 611/2009, art. 4º: "A ementa de lei explicitará, de modo objetivo, claro e conciso, o objeto da lei."
-- LC 611/2009, art. 7º, I e IV: "cada lei tratará de um único objeto"; "o mesmo assunto não poderá ser disciplinado por mais de uma lei."
-- LC 611/2009, art. 11: "O artigo é a unidade básica de estruturação do texto legal."
-- LC 611/2009, art. 14: "São atributos da lei a concisão, a simplicidade, a uniformidade, a imperatividade e a precisão."
-- LC 611/2009, art. 15: "A alteração de lei poderá ser feita mediante nova redação, acréscimo ou revogação de dispositivos."
-- LC 611/2009, art. 19: a coletânea reúne leis ou trechos em ordem cronológica; a compilação reúne leis e alterações sem substituição nem inovação; a consolidação reúne toda a matéria em único diploma, com revogação formal.
-- LC 133/1985, art. 1º, texto oficial em `concursos/camara-porto-alegre-2026/fontes/LC-133.txt`, acesso 17/12/2026: "Este Estatuto regula o regime jurídico entre o Município e seus funcionários."
-- LC 133/1985, art. 2º: "Funcionário, para os efeitos deste Estatuto, é a pessoa legalmente investida em cargo público municipal."
-- LC 133/1985, art. 4º: "Os cargos públicos municipais são de provimento efetivo ou em comissão."
-- LC 133/1985, art. 7º: "A primeira investidura em cargo público municipal será precedida de concurso público, de provas ou de provas e títulos, salvo quanto aos cargos em comissão, de livre nomeação e exoneração."
-- LC 133/1985, art. 191: "É vedada a acumulação remunerada de cargos, funções ou empregos do Município, ou deste com os de outras entidades de administração direta ou indireta, federal, estadual ou municipal."
-- LC 133/1985, arts. 198 a 202: exercício irregular gera responsabilidade civil, penal e administrativa; as cominações podem cumular e as instâncias são independentes.
+- LOM, art. 8º, VI: "organizar o quadro e estabelecer o regime único para seus servidores;"
+- LOM, art. 21: "Dependem de Lei específica: I - a criação ou extinção de empresa pública, sociedade de economia mista, autarquia ou fundação pública;"
+- LOM, art. 24: "As instituições da administração indireta do Município terão nas respectivas diretorias, no mínimo, um representante dos empregados, eleito diretamente por estes."
+- LOM, art. 29, parágrafo único: "As empresas públicas e as sociedades de economia mista disponibilizarão as suas demonstrações financeiras anuais na internet, até o final do primeiro quadrimestre do ano subsequente, com acesso irrestrito à população."
+- LOM, art. 32, caput: "é garantida a estabilidade a partir da data do registro do candidato até um ano após o término do mandato, ou até cento e oitenta dias após a publicação dos resultados em caso de não serem eleitos."
+- LOM, art. 33: "O regime jurídico dos servidores da administração centralizada do Município, das autarquias e fundações por ele instituídas será único e estabelecido em estatuto, através de Lei complementar, observados os princípios e normas da Constituição Federal e desta Lei Orgânica."
+- LOM, art. 37, caput e parágrafo único: "Fica vedada, no Município, a instituição de gratificações, bonificações ou prêmios aos servidores a título de retribuição por execução de tarefa que constitua atribuição de cargos ou funções." / "licença-prêmio de três meses, que poderá ser gozada, contada em dobro como tempo de serviço" (a expressão "ou convertida em pecúnia" vem com a anotação de inconstitucionalidade, Acórdão de 19.11.90, ADIn nº 590034336).
+- LOM, art. 38: "Os servidores somente serão indicados a participar em cursos de especialização ou capacitação técnica profissional custeados pelo Município quando houver correlação entre o conteúdo programático de tais cursos com as atribuições do cargo exercido"
+- LOM, art. 41: "serão liquidadas com correção pelos índices que forem aplicáveis para a revisão geral da remuneração dos servidores municipais"
+- LOM, art. 43, I a III: "I – voluntariamente, quando observados, cumulativamente, os seguintes requisitos: a) 62 (sessenta e dois) anos de idade, se mulher, e 65 (sessenta e cinco) anos de idade, se homem; e b) 25 (vinte e cinco) anos de contribuição, desde que cumprido o tempo mínimo de 10 (dez) anos de efetivo exercício no serviço público e de 5 (cinco) anos no cargo efetivo em que for concedida a aposentadoria;"
+- LOM, art. 43-D: "fará jus a um abono de permanência equivalente ao valor da sua contribuição previdenciária, até completar a idade para aposentadoria compulsória."
+- LOM, art. 45: "Decorridos trinta dias da data em que tiver sido protocolado o requerimento da aposentadoria, o servidor público será considerado em licença especial"
+- LOM, art. 46: "Nenhum servidor poderá ser diretor ou integrar conselhos de empresas fornecedoras ou prestadoras de serviços ou que realizem qualquer contrato com o Município."
+- LOM, art. 47: "É assegurado aos servidores municipais da administração direta e indireta o atendimento gratuito de seus filhos de zero a seis anos de idade em creches e pré-escolas, na forma da lei."
+- LOM, art. 76, caput: "Serão objeto de Lei complementar os códigos, o estatuto dos funcionários públicos, as leis dos planos diretores"
+- Anotações de inconstitucionalidade no texto da LOM (Tribunal de Justiça/RS): art. 31, III (Acórdão de 20.05.91), VI (19.11.90) e XVI (26.11.90); art. 35 (12.09.94).
 
 ---
 
@@ -71,13 +45,89 @@ Este capítulo fica em rascunho estrutural. A regra interna não é afirmada com
 
 | Sigla | Documento | Endereço | Acesso |
 |---|---|---|---|
-| LOM | Lei Orgânica de Porto Alegre | https://legislacao.portoalegre.rs.gov.br | 17/12/2026 |
-| L8429 | Lei 8.429/1992 | https://www.planalto.gov.br/ccivil_03/leis/l8429.htm | 17/12/2026 |
+| LOM | Lei Orgânica de Porto Alegre | PDF oficial acima | 22/12/2026 |
+| CF | Constituição Federal, art. 37 | https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm | 22/12/2026 |
+| L8429 | Lei 8.429/1992 (redação da Lei 14.230/2021) | https://www.planalto.gov.br/ccivil_03/leis/l8429.htm | 22/12/2026 |
+| L9784 | Lei 9.784/1999 (federal) | https://www.planalto.gov.br/ccivil_03/leis/l9784.htm | 22/12/2026 |
+| CP | Código Penal (Decreto-Lei 2.848/1940), Título XI | https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm | 22/12/2026 |
+
+### Regras e trechos (leis federais: trecho curto exato, lido pela ferramenta WebFetch; o curl ao Planalto expirou)
+
+- LOM, art. 17: "A administração pública direta e indireta do Município observará os princípios da legalidade, da moralidade, da impessoalidade, da publicidade, da economicidade, da razoabilidade, da legitimidade e da participação popular, e o seguinte:"
+- LOM, art. 18: "apresentarão declaração de bens no dia da posse, nos finais de mandato e nos casos de exoneração ou aposentadoria."
+- LOM, art. 19-A: "Ficam proibidas a nomeação ou a designação para cargo em comissão ou função de direção, chefia ou assessoramento, na administração direta e na administração indireta, de pessoa que seja inelegível em razão de atos ilícitos, nos termos da legislação federal."
+- LOM, art. 61: "quanto à legalidade, à moralidade, à publicidade, à impessoalidade e à economicidade"
+- LOM, art. 67, V: "que se utilizar do mandato para a prática de atos de corrupção ou improbidade administrativa." e § 2º: "Nos casos dos incisos III e V, a perda do mandato será decidida pela Câmara Municipal, por maioria absoluta"
+- LOM, art. 96 (crimes de responsabilidade do Prefeito): o texto traz "Artigo suspenso devido a declaração de inconstitucionalidade em decisão definitiva do Supremo Tribunal Federal, conforme Resolução nº 47/2005, do Senado Federal".
+- CF, art. 37, caput: "obedecerá aos princípios de legalidade, impessoalidade, moralidade, publicidade e eficiência"; § 4º: "Os atos de improbidade administrativa importarão a suspensão dos direitos políticos, a perda da função pública"
+- Lei 9.784/1999, art. 2º, caput (início): "A Administração Pública obedecerá, dentre outros, aos princípios da legalidade, finalidade, motivação, razoabilidade,"; art. 50, caput e I: "Os atos administrativos deverão ser motivados, com indicação dos fatos e dos fundamentos jurídicos, quando:" / "neguem, limitem ou afetem direitos ou interesses;"
+- Lei 8.429/1992, art. 1º, § 1º: "Consideram-se atos de improbidade administrativa as condutas dolosas tipificadas nos arts. 9º, 10 e 11"; § 2º: "Considera-se dolo a vontade livre e consciente de alcançar o resultado ilícito tipificado nos arts. 9º, 10 e 11"; art. 17-C, § 1º: "A ilegalidade sem a presença de dolo que a qualifique não configura ato de improbidade."
+- Lei 8.429/1992, art. 2º: "Para os efeitos desta Lei, consideram-se agente público o agente político, o servidor público" (o restante do artigo está resumido no capítulo); art. 3º: "induza ou concorra dolosamente para a prática do ato de improbidade".
+- Lei 8.429/1992, art. 9º, caput: "auferir, mediante a prática de ato doloso, qualquer tipo de vantagem patrimonial indevida". Os exemplos dos incisos citados no capítulo (I, IV, VII, VIII) vêm de RESUMO, não de transcrição.
+- Lei 8.429/1992, art. 10, caput: "qualquer ação ou omissão dolosa, que enseje, efetiva e comprovadamente, perda patrimonial"; § 2º: "A mera perda patrimonial decorrente da atividade econômica não acarretará improbidade administrativa"
+- Lei 8.429/1992, art. 11, caput: "a ação ou omissão dolosa que viole os deveres de honestidade, de imparcialidade e de legalidade"; inc. IV: "negar publicidade aos atos oficiais, exceto em razão de sua imprescindibilidade para a segurança da sociedade e do Estado" (o inciso ressalva também "outras hipóteses instituídas em lei").
+- Lei 8.429/1992, art. 12, caput: "que podem ser aplicadas isolada ou cumulativamente, de acordo com a gravidade do fato"; I: "suspensão dos direitos políticos até 14 (catorze) anos" e "pelo prazo não superior a 14 (catorze) anos"; II: "suspensão dos direitos políticos até 12 (doze) anos" e "pelo prazo não superior a 12 (doze) anos"; III: "pagamento de multa civil de até 24 (vinte e quatro) vezes o valor da remuneração percebida pelo agente" e "pelo prazo não superior a 4 (quatro) anos". A multa equivalente ao acréscimo (inc. I) e ao dano (inc. II) vem de resumo.
+- Lei 8.429/1992, art. 23: "A ação para a aplicação das sanções previstas nesta Lei prescreve em 8 (oito) anos"
+- Código Penal: art. 312: "Apropriar-se o funcionário público de dinheiro, valor ou qualquer outro bem móvel, público ou particular," / "Pena - reclusão, de dois a doze anos, e multa."; art. 316: "Exigir, para si ou para outrem, direta ou indiretamente, ainda que fora da função" / "Pena - reclusão, de 2 (dois) a 12 (doze) anos, e multa."; art. 317: "Solicitar ou receber, para si ou para outrem, direta ou indiretamente, ainda que fora da função" / "Pena – reclusão, de 2 (dois) a 12 (doze) anos, e multa."; art. 319: "Retardar ou deixar de praticar, indevidamente, ato de ofício, ou praticá-lo contra disposição expressa de lei," / "Pena - detenção, de três meses a um ano, e multa."; art. 327: "Considera-se funcionário público, para os efeitos penais, quem, embora transitoriamente ou sem remuneração,"; art. 333: "Oferecer ou prometer vantagem indevida a funcionário público, para determiná-lo a praticar, omitir" / "Pena – reclusão, de 2 (dois) a 12 (doze) anos, e multa."
+- Não conferido: texto integral do art. 12 (perda de bens e da função, §§), dos incisos dos arts. 9º a 11 e do restante dos arts. 312, 316, 317, 319 e 333 (só o início do caput foi lido).
+
+---
+
+## Cap. 06: Regimento Interno da Câmara (o que a LOM diz sobre ele)
+
+O Regimento (Resolução 1.178/1992) NÃO foi obtido (ver quadro no topo). Todas as afirmações do capítulo vêm da LOM:
+
+- LOM, art. 57, XVI: "elaborar seu Regimento;" (no caput: "É de competência privativa da Câmara Municipal:")
+- LOM, art. 82, § 1º, II: "Dependerá de voto favorável da maioria absoluta dos membros da Câmara Municipal a aprovação das seguintes matérias: ... II - seu Regimento;"
+- LOM, art. 75, V: "à Mesa da Câmara Municipal, nos casos específicos previstos no Regimento da Câmara Municipal."
+- LOM, art. 79: "As resoluções e decretos legislativos far-se-ão na forma do Regimento."
+- LOM, art. 58, caput: "A Câmara Municipal terá comissões permanentes e temporárias, constituídas na forma e com as atribuições previstas nesta Lei Orgânica, no Regimento ou no ato de que resultar sua criação."
+- LOM, art. 58, § 2º, VI: "discutir e votar, mediante parecer, projetos que dispensem, na forma do Regimento, a apreciação do Plenário, salvo se houver requerimento de 1/6 (um sexto) dos membros da Casa."
+- LOM, art. 81: "Decorrido o prazo de 45 (quarenta e cinco) dias do recebimento de quaisquer proposições em tramitação na Câmara Municipal, seu Presidente, a requerimento de Vereador, mandará incluí-las na Ordem do Dia, para serem discutidas e votadas, independentemente de parecer, observando-se as ressalvas estabelecidas no Regimento da Câmara Municipal."
+- LOM, art. 100, § 1º: "O Regimento da Câmara Municipal disciplinará as condições de uso da Tribuna Popular em seu respectivo âmbito."
+- LOM, art. 67, § 1º: "Os casos incompatíveis com o decoro parlamentar serão definidos no Regimento"
+- Emendas à LOM nº 50 e nº 51 (PDFs oficiais da Câmara, 22/12/2026) e nº 49 (portal): "A MESA DIRETORA DA CÂMARA MUNICIPAL DE PORTO ALEGRE, no uso das atribuições que lhe confere o § 2º do art. 73 da Lei Orgânica do Município de Porto Alegre (LOMPA) e o art. 131 do Regimento da Câmara Municipal de Porto Alegre, promulga a seguinte Emenda à Lei Orgânica:" (o conteúdo do art. 131 do Regimento não foi conferido).
+- Busca na web (22/12/2026) indicou que resoluções posteriores alteraram o Regimento (ex.: Resolução 2.871/2024, que a busca descreve como alterando os arts. 69 e 179-A e revogando o art. 179). Esses PDFs NÃO foram lidos; não entram no capítulo.
+
+---
+
+## Cap. 07: LC 611/2009 e LC 133/1985
+
+### Fontes usadas
+
+| Sigla | Documento | Endereço | Acesso |
+|---|---|---|---|
+| LC611 | Lei Complementar Municipal nº 611/2009 | https://legislacao.portoalegre.rs.gov.br/norma/35980 (texto em `concursos/camara-porto-alegre-2026/fontes/LC-611.txt`) | 22/12/2026 |
+| LC133 | Lei Complementar Municipal nº 133/1985, REDAÇÃO ORIGINAL | https://legislacao.portoalegre.rs.gov.br/norma/23346 (texto em `concursos/camara-porto-alegre-2026/fontes/LC-133.txt`, OCR do PDF original) | 22/12/2026 |
+| LC957 | Lei Complementar nº 957/2022 (altera o art. 9º da LC 133) | http://legislacao.portoalegre.rs.gov.br/media/sapl/public/normajuridica/2022/44376/ (docx) | 22/12/2026 |
 
 ### Regras e trechos
 
-- LOM, art. 17, `lom.txt`, acesso 17/12/2026: "A administração pública direta e indireta do Município observará os princípios da legalidade, da moralidade, da impessoalidade, da publicidade, da economicidade, da razoabilidade, da legitimidade e da participação popular"
-- Lei 8.429/1992 é usada no capítulo como marco geral de improbidade administrativa; questões não citam artigos específicos.
+- LC 611/2009, ementa: "Dispõe sobre a elaboração, a redação, a alteração e a consolidação das leis e revoga a Lei Complementar nº 452, de 31 de julho de 2000."
+- LC 611/2009, art. 1º: "A elaboração, a redação, a alteração e a consolidação das leis obedecerão ao disposto nesta Lei Complementar." e parágrafo único: "As disposições desta Lei Complementar aplicam-se aos demais atos normativos de que trata o art. 72 da Lei Orgânica do Município de Porto Alegre."
+- LC 611/2009, art. 2º: "A lei será estruturada em 3 (três) partes básicas:" I – parte preliminar, compreendendo a epígrafe, a ementa, o preâmbulo, o enunciado do objeto e a indicação do âmbito de aplicação das disposições normativas; II – parte normativa; III – parte final, compreendendo ... "a cláusula de vigência e a cláusula de revogação, quando couber."
+- LC 611/2009, art. 3º: "A epígrafe propiciará identificação numérica singular à lei e será formada pelo título designativo da espécie normativa, pelo número respectivo e pela data de promulgação."
+- LC 611/2009, art. 4º: "A ementa de lei explicitará, de modo objetivo, claro e conciso, o objeto da lei."
+- LC 611/2009, art. 5º: "O preâmbulo indicará o órgão ou a instituição competente para a prática do ato e sua base legal."
+- LC 611/2009, art. 7º, I e IV: "cada lei tratará de um único objeto"; "o mesmo assunto não poderá ser disciplinado por mais de uma lei."; § 1º: "Excetuam-se ao disposto no inc. I do “caput” deste artigo as codificações."
+- LC 611/2009, art. 8º: "A vigência da lei será indicada de forma expressa." e § 1º: "as leis de pequena repercussão, que poderão conter cláusula com a expressão “entra em vigor na data de sua publicação”."
+- LC 611/2009, art. 9º: "essa deverá indicar expressamente as leis ou as disposições legais revogadas."
+- LC 611/2009, art. 11: "O artigo é a unidade básica de estruturação do texto legal."
+- LC 611/2009, art. 14: "São atributos da lei a concisão, a simplicidade, a uniformidade, a imperatividade e a precisão."
+- LC 611/2009, art. 15: "A alteração de lei poderá ser feita mediante nova redação, acréscimo ou revogação de dispositivos."
+- LC 611/2009, art. 16, V: "conter, ao seu final, a sigla “NR”, entre parênteses." Art. 17, I e II: "modificar a numeração dos artigos alterados e das unidades superiores a artigos" e "aproveitar número de dispositivo revogado, vetado ou declarado inconstitucional".
+- LC 611/2009, art. 19, §§ 1º a 3º: "Coletânea é a reunião de leis ou de trechos de leis, e suas alterações, ordenadas cronologicamente, que versem sobre a mesma matéria." / "Compilação é a reunião, em um só texto, de leis e de suas alterações, com o objetivo de facilitar sua consulta, sem processo legislativo, sem substituição das leis compiladas e sem inovação no ordenamento jurídico." / "Consolidação é a reunião de todas as leis pertinentes a determinada matéria em um único diploma legal, com a revogação formal das leis incorporadas à consolidação"
+- LC 611/2009, art. 24: "Leis complementares e zleis ordinárias não poderão ser consolidadas em uma mesma matriz." (a letra "z" é erro de digitação do texto salvo, não da lei). Art. 25: "Poderão apresentar projetos de consolidação: I – o Prefeito; II – a Mesa da Câmara Municipal; III – as Comissões da Câmara Municipal; e IV – o Vereador."
+- LC 611/2009, art. 26, I, III e IV: "justificar e fundamentar a edição do ato normativo"; "apontar, quando for o caso, as normas que serão afetadas ou revogadas pela proposição"; "indicar a existência de prévia dotação orçamentária, quando a proposta implicar despesas"
+- LC 133/1985, art. 1º (original): "Este Estatuto regula o regime juridico entre o Município e os seus funcionários." Art. 2º: "Funcionário, para os efeitos deste Estatuto, é a pessoa legalmente investida em cargo público municipal." Art. 3º: "Cargos públicos municipais são os criados por Lei, em número certo e com denominação própria". Art. 4º: "Os cargos públicos municipais são de provimento efetivo ou em comissão." Art. 5º: "Classe é o agrupamento de cargos da mesma profissão ou atividade e do mesmo nivel de dificuldade." Art. 6º: "Quadro é o conjunto de cargos e funções gratificadas."
+- LC 133/1985, art. 7º: "A primeira investidura em cargo público municipal será precedida de concurso público, de provas ou de provas e títulos, salvo quanto aos cargos em comissão, de livre nomeação e exoneração."
+- LC 133/1985, art. 8º (original): "São requisitos para ingresso no serviço público municipal: I - ser brasileiro; II - ter dezoito anos de idade; III - estar quite com as obrigações militares e eleitorais; IV - ter boa conduta; V - gozar de boa saúde física e mental; VI - ter atendido as condições prescritas para o cargo."
+- LC 133/1985, art. 9º, caput, redação da LC 957/2022, art. 1º: "Precederá o ingresso no serviço público municipal a inspeção de saúde realizada por órgão competente do Município ou por serviço por ele designado, à exceção dos cargos em comissão, que terão trinta (30) dias para realizá-la." Parágrafo único (original, sem alteração encontrada): "A inspeção de saúde para ingresso é válida por noventa dias". Art. 10 (original): "Além da inspeção de saúde será realizado exame psicológico para ingresso, que terá caráter informativo."
+- LC 133/1985, art. 191 (original): "É vedada a acumulação remunerada de cargos, funções ou empregos do Município, ou deste com os de outras entidades de administração direta ou indireta, federal, estadual ou municipal." Art. 192, § 2º: "As exceções à proibição de acumular, consignadas neste artigo, poderão ser ampliadas na forma que dispuser a Lei Federal." Art. 195 e parágrafo único: "o funcionário deverá optar por um dos cargos." / "perderá ambos os cargos, se a acumulação se verificar na esfera municipal"
+- LC 133/1985, arts. 198 a 202 (original): "Pelo exercício irregular de suas atribuições, o funcionário responde civil, penal e administrativamente." / "A responsabilidade civil decorre de procedimento doloso ou culposo que importe em prejuízo da Fazenda Municipal ou de terceiros." / "A responsabilidade penal abrange os crimes e contravenções imputadas ao funcionário nessa qualidade." / "A responsabilidade administrativa resulta de atos ou omissões praticados no desempenho de cargo ou função." / "As cominações civis, penais e disciplinares poderão cumular-se, sendo umas e outras independentes entre si, assim como as instâncias civil, penal e administrativa."
+- Leis que alteram a LC 133 (lista do portal, 22/12/2026), conferidas pela EMENTA: arts. 1º a 8º, 191, 192 e 198 a 202 não aparecem em nenhuma ementa; a LC 148/1986 e a LC 957/2022 alteram o art. 9º; as LCs 498/2003 e 735/2014 alteram os arts. 197, 206 e 207 (por isso esses artigos NÃO foram usados). Ementas de poucas leis (LC 233/1990, LC 385/1996, LC 478/2002) não discriminam os artigos: o risco de alteração não vista existe.
+
+---
 
 ## Cap. 01: Lei Orgânica de Porto Alegre — organização do Município e servidores
 
@@ -160,3 +210,28 @@ Este capítulo fica em rascunho estrutural. A regra interna não é afirmada com
 - LOM, arts. 94 e 95, `lom.txt`, acesso 17/12/2026: "Art. 94. (...) VIII - prestar, dentro de trinta dias, prorrogáveis, justificadamente, por mais quinze, as informações solicitadas pela Câmara Municipal (...) XXII - apresentar, em até 90 (noventa) dias após a data de sua posse, o Programa de Metas (Prometa)" / "Art. 95. O Prefeito poderá solicitar urgência nos projetos de Lei de sua iniciativa, caso em que deverão ser apreciados em quarenta e cinco dias. (...) § 3º O prazo de que trata este artigo será suspenso durante o recesso parlamentar."
 - LOM, arts. 107, 108, 109, 112, 113, 114, 115, 116 e 116-A, `lom.txt`, acesso 17/12/2026: "Art. 112. (...) é vedado ao Município cobrar pedágio pela utilização de vias por ele conservadas." / "Art. 113. Somente mediante Lei aprovada por maioria absoluta será concedida anistia, remissão, isenção (...) § 3º Os benefícios a que se refere este artigo, excluídas as imunidades, serão concedidos por prazo determinado." / "Art. 114. As rendas e disponibilidades de caixa da administração direta e indireta do Município serão depositadas em instituições financeiras oficiais, ressalvados os casos previstos em lei." / "Art. 115. É vedado iniciar a execução de obra pública nos últimos cento e oitenta dias do mandato do Prefeito, salvo se existirem recursos financeiros a ela destinados."
 - ELO51, art. 1º (inclui inc. III no parágrafo único do art. 109 da LOM), https://legislacao.portoalegre.rs.gov.br/media/sapl/public/normajuridica/2024/49145/emenda_51_loa.pdf, acesso 17/12/2026: "III – nos casos de calamidade pública decretada pelo Poder Público, de acordo com a lei concessiva do benefício ou incentivo."
+
+---
+
+## Acréscimos da revisão de 22/12/2026 (caps. 01 a 03)
+
+Fonte: LOM, PDF oficial (ver quadro no topo). Trechos literais:
+
+- LOM, art. 18: "Os ocupantes de cargos eletivos, Secretários, Presidentes e Diretores de autarquias, fundações, empresas públicas e de economia mista apresentarão declaração de bens no dia da posse, nos finais de mandato e nos casos de exoneração ou aposentadoria."
+- LOM, art. 19, caput: "A investidura em cargo ou emprego público, bem como a admissão de empregados na administração indireta e empresas subsidiárias dependerão de aprovação prévia em concurso público de provas e títulos, ressalvadas as nomeações para cargos de provimento em comissão, declarados em Lei de livre nomeação e exoneração."
+- LOM, art. 67: "Perderá o mandato o Vereador: I - que perder ou tiver suspensos os direitos políticos; II - quando o decretar a Justiça Eleitoral; III - que sofrer condenação criminal em sentença transitada em julgado nos delitos que impeçam o acesso à função pública; IV - que fixar residência fora do Município; V - que se utilizar do mandato para a prática de atos de corrupção ou improbidade administrativa." § 2º: "Nos casos dos incisos III e V, a perda do mandato será decidida pela Câmara Municipal, por maioria absoluta, mediante provocação da Mesa ou de partido político representado na Casa, assegurada ampla defesa." § 3º: "Nos casos dos incisos I, II e IV, a perda será declarada pela mesa, de ofício"
+- LOM, art. 68, I, II, IV e VII: "investido em cargo de Prefeito, Secretário Municipal, Diretor de Autarquia ou Fundação, Procurador-Geral do Município" / "licenciado por motivo de doença, devidamente comprovada" / "em licença-gestante, por 180 (cento e oitenta) dias" / "licenciado para, sem remuneração, tratar de interesses particulares."
+- LOM, art. 81 e art. 84: ver Cap. 06 (art. 81). Art. 84: "Nos cento e oitenta dias que antecedem o término do mandato do Prefeito, é vedada a apreciação de projeto de Lei que importe: I - alienação gratuita de bens municipais; II - perda do controle acionário pelo Poder Público ou privatização de atividade que venha sendo exercida por esse, direta ou indiretamente."
+- LOM, art. 82, § 1º, V e IX e § 2º, VI: "obtenção de empréstimo de particular;" / "aquisição de bens imóveis por doação com encargo;" / "alteração dos limites ou alteração de regime urbanístico que compreenda a Zona Rural do Município de Porto Alegre."
+- LOM, art. 94, XXI: "enviar à Câmara Municipal de Porto Alegre, nos 60 dias que antecederem o término de seu mandato, documento firmado contendo a relação de todos os programas e projetos aprovados e ainda não implementados"
+- LOM, art. 108, I a IV: "propriedade predial e territorial urbana;" / "transmissão "inter-vivos", a qualquer título, por ato oneroso, de bens imóveis" / "vendas a varejo de combustíveis líquidos e gasosos, exceto óleo diesel;" / "serviços de qualquer natureza não compreendidos na competência do Estado"
+- LOM, art. 116, § 4º: "sendo vedada sua suplementação nos últimos cento e oitenta dias de cada legislatura, salvo se o conteúdo da divulgação for previamente autorizado pelo Poder Legislativo."
+- LOM, art. 119, caput e §§ 3º e 5º: "O Poder Executivo publicará, até vinte e oito dias após o encerramento de cada mês, relatório de execução orçamentária" / "até sessenta dias após o início da sessão legislativa do exercício subsequente." / "As contas do Município ficarão, durante 30 (trinta) dias, anualmente, à disposição de qualquer contribuinte"
+- Emenda à LOM nº 49/2022 (12/12/2022), art. 183, § 2º (escolas públicas: transferência mínima trimestral): fora do conteúdo dos capítulos.
+- Emenda nº 50, art. 1º e 3º (texto da Câmara, 22/12/2026): "§ 1º É fixado em 35 (trinta e cinco) o número de vereadores da Câmara Municipal." / "Art. 3º Ficam revogados os incs. I e II do § 1º do art. 50". Emenda nº 51, art. 1º: "III – nos casos de calamidade pública decretada pelo Poder Público, de acordo com a lei concessiva do benefício ou incentivo."
+
+## Como foi conferido (22/12/2026)
+
+- Script (`$TEMP/lom13/chk.mjs`, não versionado): extrai todo trecho entre aspas destas seções, tira acentos e quebras de linha e procura no texto-fonte (LOM do PDF oficial; LC 611 e LC 133 dos arquivos de `fontes/`; emendas 50 e 51). Resultado: 192 trechos, 14 não achados automaticamente; os 14 foram conferidos a olho e são quebras de palavra no meio ("incorpora das", "pro posta", "investi da") ou erros de OCR da LC 133 ("do!oso", "nivel"), não diferenças de texto; os trechos da LC 133 estão com a grafia da lei.
+- LOM "Lei Orgânica nº 1, de 03 de abril de 1990": página da norma no portal (data 03/04/1990; publicação 04/04/1990).
+

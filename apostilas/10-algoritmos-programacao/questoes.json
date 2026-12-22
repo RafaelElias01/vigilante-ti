@@ -53,7 +53,7 @@
       "2"
     ],
     "correta": 3,
-    "comentario": "Certa: * e % têm a mesma precedência, maior que + e -, e são feitos da esquerda para a direita: b * c = 6, 6 % 4 = 2; depois 4 + 2 - 1 = 5. As outras: 1 surge de somar a + b antes, como em (a + b) * c % 4 - 1; 9 surge de calcular c % 4 antes da multiplicação, como em a + b * (c % 4) - 1; 2 e 3 não saem de nenhuma ordem válida de avaliação, pois a soma a + 2 já dá 6 antes de subtrair 1."
+    "comentario": "Certa: * e % têm a mesma precedência, maior que + e -, e são feitos da esquerda para a direita: b * c = 6, 6 % 4 = 2; depois 4 + 2 - 1 = 5. As outras: 1 surge de somar a + b antes, como em (a + b) * c % 4 - 1; 9 surge de calcular c % 4 antes da multiplicação, como em a + b * (c % 4) - 1; 2 e 3 são iscas sem causa: nenhuma ordem de cálculo dá esses valores."
   },
   {
     "id": "A005",
@@ -425,7 +425,7 @@
     "enunciado": "Na padronização de algoritmos da Procergs, a equipe distingue procedimento e função em pseudocódigo. Sobre esses dois tipos de módulo, assinale a afirmação correta.",
     "alternativas": [
       "O procedimento devolve sempre um valor lógico, e a função devolve sempre um valor numérico.",
-      "A função devolve um valor com retorne e por isso pode aparecer dentro de uma expressão; o procedimento não devolve valor dessa forma.",
+      "A função devolve valor com retorne e entra em expressões; o procedimento não devolve valor assim.",
       "O procedimento é obrigado a ter ao menos um parâmetro, e a função não pode ter parâmetros.",
       "A função só pode ser chamada pelo programa principal, nunca por outro módulo.",
       "Procedimento e função são sinônimos; a diferença é só a palavra usada por cada banca."
@@ -641,7 +641,7 @@
       "Θ(4n)"
     ],
     "correta": 3,
-    "comentario": "Certa: Θ(n²). Com a = 4 e b = 2, n elevado a log₂ 4 dá n²; como f(n) = n cresce menos que n², vale o caso 1: Θ(n²). Calculando a recorrência para n = 2^10, 2^15 e 2^20, a razão T(n)/n² ficou estável em 2. As outras: Θ(n log n) é o resultado de 2T(n/2) + n, caso 2; Θ(n) seria o caso 3, que exigiria f crescendo mais que n²; Θ(n² log n) seria o caso 2 com f = n²; Θ(4n) é o mesmo que Θ(n) e ignora a recursão."
+    "comentario": "Certa: Θ(n²). Com a = 4 e b = 2, n elevado a log₂ 4 dá n²; como f(n) = n cresce menos que n², vale o caso 1: Θ(n²). Calculando a recorrência para n = 2^10, 2^15 e 2^20, a razão T(n)/n² ficou estável em 2. As outras: Θ(n log n) é o resultado de 2T(n/2) + n, caso 2; Θ(n) seria o caso 3 (resultado Θ(f(n)), com f(n) = n), que exige f crescendo mais que n², o que não ocorre aqui; Θ(n² log n) seria o caso 2 com f = n²; Θ(4n) é o mesmo que Θ(n) e ignora a recursão."
   },
   {
     "id": "A047",
@@ -803,7 +803,7 @@
     "enunciado": "A Procergs precisa ordenar 5 milhões de registros pela idade do cidadão, um inteiro de 0 a 120. Sobre o uso do counting sort (ordenação por contagem) nesse caso, assinale a correta.",
     "alternativas": [
       "Ele exige que os registros estejam quase ordenados para ter custo linear.",
-      "Ele não compara elementos e roda em O(n + k), sendo k o maior valor da chave; é vantajoso porque k é pequeno perto de n.",
+      "Ele não compara elementos e roda em O(n + k); como k = 120 é pequeno perto de n, vale a pena.",
       "Ele só funciona com chaves de ponto flutuante entre 0 e 1.",
       "Ele é uma ordenação por comparação e, por isso, não pode ser melhor que O(n log n).",
       "Ele roda em O(k²), o que o torna inviável para 5 milhões de registros."
@@ -1691,7 +1691,7 @@
       "var tem escopo de bloco, enquanto let tem escopo de função"
     ],
     "correta": 0,
-    "comentario": "Pela MDN, var é \"function-scoped or global-scoped\", e let e const criam \"block-scoped variables\". const impede nova atribuição, mas um objeto apontado por ela pode ser alterado (push em array, por exemplo). let e const usados antes da declaração dão ReferenceError (zona morta temporal), e não undefined."
+    "comentario": "Pela MDN, var é \"function-scoped or global-scoped\", e let e const criam \"block-scoped variables\". const impede nova atribuição, mas um objeto apontado por ela pode ser alterado (push em array, por exemplo). let e const usados antes da declaração dão ReferenceError (zona morta temporal), e não undefined. Dizer que as três declarações são equivalentes é falso, porque têm escopo e regras de reatribuição diferentes; dizer que var tem escopo de bloco e let de função troca os papéis, pois é o var que tem escopo de função."
   },
   {
     "id": "A122",
@@ -1705,7 +1705,7 @@
       "true e true"
     ],
     "correta": 2,
-    "comentario": "O == converte os operandos para o mesmo tipo antes de comparar, então 0 == '0' é true. O === não converte e, com tipos diferentes (number e string), devolve false. Saída conferida no Node 22."
+    "comentario": "O == converte os operandos para o mesmo tipo antes de comparar, então 0 == '0' é true. O === não converte e, com tipos diferentes (number e string), devolve false. Saída conferida no Node 22. false e true inverte os dois resultados; erro de tipo não ocorre, porque o == converte; false e false ignora a conversão do ==; true e true esquece que o === exige o mesmo tipo."
   },
   {
     "id": "A123",
@@ -1719,7 +1719,7 @@
       "uma classe que não pode ser estendida"
     ],
     "correta": 1,
-    "comentario": "A MDN define closure como \"the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)\", criada \"every time a function is created\". É o que permite ao contador do capítulo guardar total entre chamadas."
+    "comentario": "A MDN define closure como \"the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)\", criada \"every time a function is created\". É o que permite ao contador do capítulo guardar total entre chamadas. As outras descrevem coisas que não são closure: fechamento de conexões, função de chamada única, bloco try/catch e classe que não pode ser estendida."
   },
   {
     "id": "A124",
@@ -1733,7 +1733,7 @@
       "3, 3 e 3"
     ],
     "correta": 4,
-    "comentario": "Com var, existe uma única variável i para todo o laço. Os callbacks só rodam depois que o laço termina, quando i já vale 3; por isso imprime 3 três vezes. Com let, cada volta tem a sua variável e a saída seria 0, 1 e 2 (testado no Node 22)."
+    "comentario": "Com var, existe uma única variável i para todo o laço. Os callbacks só rodam depois que o laço termina, quando i já vale 3; por isso imprime 3 três vezes. Com let, cada volta tem a sua variável e a saída seria 0, 1 e 2 (testado no Node 22). undefined não aparece, porque i existe e vale 3 quando os callbacks rodam; 0, 0 e 0 não corresponde a nenhum caso; 0, 1 e 2 é o resultado do let; 2, 1 e 0 supõe que o laço corre de trás para frente."
   },
   {
     "id": "A125",
@@ -1761,7 +1761,7 @@
       "imperativo para o declarativo/funcional"
     ],
     "correta": 4,
-    "comentario": "O laço diz como fazer, passo a passo, mudando variáveis: é imperativo. filter e map dizem o que se quer, compondo funções sem mudar estado externo: é declarativo e funcional."
+    "comentario": "O laço diz como fazer, passo a passo, mudando variáveis: é imperativo. filter e map dizem o que se quer, compondo funções sem mudar estado externo: é declarativo e funcional. A troca não vai do funcional para o procedural, nem do declarativo para o imperativo (seria o sentido contrário); orientado a objetos e lógico não aparecem no trecho; e \"orientado a eventos de baixo nível\" não descreve nada do exemplo."
   },
   {
     "id": "A127",
@@ -1775,7 +1775,7 @@
       "o Iterable avisa o fim da sequência com onCompleted, e o Observable avisa com hasNext falso, sempre de forma síncrona"
     ],
     "correta": 2,
-    "comentario": "Pelo ReactiveX, \"An Observable is the asynchronous/push dual to the synchronous/pull Iterable\". No Observable, a fonte chama onNext, onError e onCompleted. No Iterable, o consumidor chama next, recebe exceção e verifica hasNext."
+    "comentario": "Pelo ReactiveX, \"An Observable is the asynchronous/push “dual” to the synchronous/pull Iterable\". No Observable, a fonte chama onNext, onError e onCompleted. No Iterable, o consumidor chama next, recebe exceção e verifica hasNext. Os dois não são baseados em pull: só o Iterable é; a opção que diz Observable síncrono e Iterable assíncrono troca os dois; o Observable sinaliza erro (onError) e fim (onCompleted); a opção que atribui onCompleted ao Iterable e hasNext ao Observable troca os papéis."
   },
   {
     "id": "A128",
@@ -1789,7 +1789,7 @@
       "Escalável, transacional, relacional e normalizado"
     ],
     "correta": 1,
-    "comentario": "O Manifesto lista responsive (\"responds in a timely manner\"), resilient (\"stays responsive in the face of failure\"), elastic (\"stays responsive under varying workload\") e message driven (\"asynchronous message-passing\")."
+    "comentario": "O Manifesto lista responsive (\"responds in a timely manner\"), resilient (\"stays responsive in the face of failure\"), elastic (\"stays responsive under varying workload\") e message driven (\"asynchronous message-passing\"). As outras misturam termos que não fazem parte do Manifesto (rápido, barato, imutável, puro, relacional, normalizado) ou contrariam a sua ideia (monolítico, síncrono, acoplado)."
   },
   {
     "id": "A129",
@@ -1817,7 +1817,7 @@
       "é para o conteúdo exclusivo daquela página e deve ser usado uma única vez por página"
     ],
     "correta": 4,
-    "comentario": "A MDN diz que main \"is for content unique to this page. Use main only once per page, and put it directly inside body\". Cabeçalho e rodapé globais ficam em header e footer."
+    "comentario": "A MDN diz que main \"is for content unique to this page. Use main only once per page, and put it directly inside body\". Cabeçalho e rodapé globais ficam em header e footer. Uma vez por página, e não uma por seção; main não é obsoleto, é um elemento do HTML5; ele não substitui o body, vai dentro dele."
   },
   {
     "id": "A131",
@@ -1831,7 +1831,7 @@
       "footer"
     ],
     "correta": 0,
-    "comentario": "A MDN define article como \"a block of related content that makes sense on its own without the rest of the page (for example, a single blog post)\". aside é conteúdo relacionado indiretamente, nav é navegação e div não tem significado."
+    "comentario": "A MDN define article como \"a block of related content that makes sense on its own without the rest of the page (for example, a single blog post)\". aside é conteúdo relacionado indiretamente, nav é navegação e div não tem significado. footer é o rodapé da página ou da seção."
   },
   {
     "id": "A132",
@@ -1845,7 +1845,7 @@
       "placeholder"
     ],
     "correta": 1,
-    "comentario": "Pela MDN, required \"indicates that the user must specify a value for the input before the owning form can be submitted\". placeholder só dá uma dica e não substitui o label; novalidate faz o contrário, desliga a validação do formulário."
+    "comentario": "Pela MDN, required \"indicates that the user must specify a value for the input before the owning form can be submitted\". placeholder só dá uma dica e não substitui o label; novalidate faz o contrário, desliga a validação do formulário. autocomplete só sugere preenchimento, e readonly impede a edição do campo, mas não o envio vazio."
   },
   {
     "id": "A133",
@@ -1859,7 +1859,7 @@
       "a da última regra escrita, qualquer que seja o seletor"
     ],
     "correta": 2,
-    "comentario": "Na conta ID-CLASSE-TIPO da MDN, #aviso vale 1-0-0, .destaque 0-1-0 e p 0-0-1. O ID vence. A ordem das regras só desempata quando a especificidade é igual."
+    "comentario": "Na conta ID-CLASSE-TIPO da MDN, #aviso vale 1-0-0, .destaque 0-1-0 e p 0-0-1. O ID vence. A ordem das regras só desempata quando a especificidade é igual. Não há conflito, porque o CSS resolve pelo peso; o seletor de tipo é o menos específico, e não o mais; classe (0-1-0) perde para ID (1-0-0); a ordem das regras só desempata especificidade igual."
   },
   {
     "id": "A134",
@@ -1873,7 +1873,7 @@
       "350px"
     ],
     "correta": 3,
-    "comentario": "No modelo padrão, width vale só para o conteúdo: 350 + 25 + 25 + 5 + 5 = 410px, exatamente o exemplo da MDN. Com box-sizing: border-box, a caixa visível teria 350px."
+    "comentario": "No modelo padrão, width vale só para o conteúdo: 350 + 25 + 25 + 5 + 5 = 410px, exatamente o exemplo da MDN. Com box-sizing: border-box, a caixa visível teria 350px. 380px conta o padding e a borda de um lado só (350 + 25 + 5); 360px soma só as bordas (350 + 5 + 5); 400px esquece as bordas (350 + 25 + 25); 350px é a largura do conteúdo, igual à da caixa visível apenas com border-box."
   },
   {
     "id": "A135",
@@ -1887,7 +1887,7 @@
       "O eixo cruzado sempre é o horizontal"
     ],
     "correta": 2,
-    "comentario": "A MDN chama flexbox de \"a one-dimensional layout method\". justify-content \"controls where the flex items sit on the main axis\" e align-items atua no eixo cruzado. Qual eixo é horizontal depende de flex-direction. O layout em duas dimensões é o CSS Grid."
+    "comentario": "A MDN chama flexbox de \"a one-dimensional layout method\". justify-content \"controls where the flex items sit on the main axis\" e align-items atua no eixo cruzado. Qual eixo é horizontal depende de flex-direction. O layout em duas dimensões é o CSS Grid. Dizer que align-items controla o eixo principal e justify-content o cruzado troca os papéis, e flexbox é de uma dimensão (a de duas é o Grid); ele não depende de display: grid (usa display: flex); o eixo cruzado depende de flex-direction."
   },
   {
     "id": "A136",
@@ -1901,7 +1901,7 @@
       "ocupar 6 colunas apenas em telas menores que 768px"
     ],
     "correta": 0,
-    "comentario": "O grid tem 12 colunas por linha, e as faixas usam min-width: md começa em 768px e vale \"that breakpoint and all those above it\". 6 de 12 é metade da linha. Abaixo de 768px vale a classe sem infixo, se houver."
+    "comentario": "O grid tem 12 colunas por linha, e as faixas usam min-width: md começa em 768px e vale \"that breakpoint and all those above it\". 6 de 12 é metade da linha. Abaixo de 768px vale a classe sem infixo, se houver. col-md-6 usa colunas, e não 6% da largura; a faixa acima de 1400px é a xxl; margens vêm de classes de utilitário como m-1; abaixo de 768px vale a classe sem infixo (por exemplo, col-12)."
   },
   {
     "id": "A137",
@@ -1915,7 +1915,7 @@
       "é preciso escrever um CSS separado para cada aparelho"
     ],
     "correta": 0,
-    "comentario": "Os breakpoints do Bootstrap \"are based on min-width media queries, meaning they affect that breakpoint and all those above it\". Escreve-se primeiro o layout do celular e acrescentam-se mudanças para telas maiores."
+    "comentario": "Os breakpoints do Bootstrap \"are based on min-width media queries, meaning they affect that breakpoint and all those above it\". Escreve-se primeiro o layout do celular e acrescentam-se mudanças para telas maiores. A opção que diz \"para baixo\" inverte o sentido do min-width; o grid funciona em qualquer tela; ele é feito com media queries; o mesmo CSS se adapta aos aparelhos por meio das classes responsivas."
   },
   {
     "id": "A138",
@@ -1929,7 +1929,7 @@
       "um seletor de ID sempre vence o estilo inline, porque a especificidade do ID é a maior de todas no CSS"
     ],
     "correta": 2,
-    "comentario": "A MDN diz que estilos inline têm peso 1-0-0-0 e \"the only way to override inline styles is by using !important\"; usar !important para isso \"is considered a bad practice\"."
+    "comentario": "A MDN diz que estilos inline têm peso 1-0-0-0 e \"the only way to override inline styles is by using !important\"; usar !important para isso \"is considered a bad practice\". Uma classe (0-1-0) perde para o estilo inline; !important vence, sim; repetir o seletor aumenta o peso, mas nada comum chega a 1-0-0-0; e o ID (1-0-0) também perde para o inline."
   },
   {
     "id": "A139",
@@ -1943,7 +1943,7 @@
       "pelo menos dois elementos raiz"
     ],
     "correta": 2,
-    "comentario": "A especificação exige \"exactly one element, called the root, or document element\". A DTD (ou schema) é necessária para o documento ser válido, não para ser bem formado. XML diferencia maiúsculas de minúsculas, mas não exige maiúsculas."
+    "comentario": "A especificação exige \"exactly one element, called the root, or document element\". A DTD (ou schema) é necessária para o documento ser válido, não para ser bem formado. XML diferencia maiúsculas de minúsculas, mas não exige maiúsculas. O prólogo é opcional e não é o único elemento do documento; mais de uma raiz não é permitido."
   },
   {
     "id": "A140",
@@ -1971,7 +1971,7 @@
       "bem formado significa seguir um XML Schema"
     ],
     "correta": 3,
-    "comentario": "Bem formado é seguir as regras de sintaxe da especificação. Válido é, além disso, seguir uma DTD ou um schema associado: \"An XML document is valid if it has an associated document type declaration\" e cumpre suas restrições."
+    "comentario": "Bem formado é seguir as regras de sintaxe da especificação. Válido é, além disso, seguir uma DTD ou um schema associado: \"An XML document is valid if it has an associated document type declaration\" e cumpre suas restrições. Estar bem formado não garante validade, pois a validade exige seguir a DTD ou o schema; para ser válido o documento precisa antes estar bem formado; atributos são permitidos; seguir um XML Schema é a validade, e não a boa formação."
   },
   {
     "id": "A142",
@@ -1985,7 +1985,7 @@
       "é proibido no documento"
     ],
     "correta": 0,
-    "comentario": "O padrão de minOccurs e de maxOccurs é 1. Com minOccurs=\"0\", o elemento passa a ser opcional; como maxOccurs continua 1, aparece no máximo uma vez. Para repetir sem limite usa-se maxOccurs=\"unbounded\"."
+    "comentario": "O padrão de minOccurs e de maxOccurs é 1. Com minOccurs=\"0\", o elemento passa a ser opcional; como maxOccurs continua 1, aparece no máximo uma vez. Para repetir sem limite usa-se maxOccurs=\"unbounded\". Zero vezes ou proibido não é o que minOccurs=\"0\" diz: ele só dispensa a presença; obrigatório e sem limite seria minOccurs=\"1\" com maxOccurs=\"unbounded\"; pelo menos uma vez é o padrão (minOccurs=\"1\")."
   },
   {
     "id": "A143",
@@ -2027,7 +2027,7 @@
       "string, number, boolean e null como primitivos; objeto e array como estruturados"
     ],
     "correta": 4,
-    "comentario": "A RFC 8259 diz que o JSON tem quatro tipos primitivos, \"strings, numbers, booleans, and null\", e dois estruturados, \"objects and arrays\". Não há data, undefined nem função."
+    "comentario": "A RFC 8259 diz que o JSON tem quatro tipos primitivos, \"strings, numbers, booleans, and null\", e dois estruturados, \"objects and arrays\". Não há data, undefined nem função. A lista apenas string e objeto é curta demais; undefined, function, date e regex são conceitos de JavaScript, e não tipos do JSON; texto, data e binário, ou integer e float, são nomes de outras linguagens ou formatos."
   },
   {
     "id": "A146",
@@ -2041,7 +2041,7 @@
       "{ativo: true} // comentário"
     ],
     "correta": 3,
-    "comentario": "Em JSON, nomes e textos usam aspas duplas, e \"the literal names MUST be lowercase\". Não se admite vírgula sobrando no fim nem comentários. No Node 22, JSON.parse com aspas simples lançou SyntaxError."
+    "comentario": "Em JSON, nomes e textos usam aspas duplas, e \"the literal names MUST be lowercase\". Não se admite vírgula sobrando no fim nem comentários. No Node 22, JSON.parse com aspas simples lançou SyntaxError. A tem vírgula sobrando no fim; B escreve TRUE em maiúsculas; C usa aspas simples; E deixa o nome sem aspas e traz comentário."
   },
   {
     "id": "A147",
@@ -2055,7 +2055,7 @@
       "o SAX permite voltar e alterar nós já lidos"
     ],
     "correta": 1,
-    "comentario": "DOM carrega o documento todo como árvore navegável e alterável; consome mais memória. SAX percorre o texto uma vez, avisando início e fim de cada elemento; é leve, mas não volta atrás."
+    "comentario": "DOM carrega o documento todo como árvore navegável e alterável; consome mais memória. SAX percorre o texto uma vez, avisando início e fim de cada elemento; é leve, mas não volta atrás. Dizer que o SAX monta a árvore e o DOM dispara eventos inverte os dois; os dois leem XML, e não só JSON; o DOM não se limita a validar; e o SAX não volta atrás para alterar nós já lidos."
   },
   {
     "id": "A148",
@@ -2069,7 +2069,7 @@
       "um Envelope opcional e um Body opcional"
     ],
     "correta": 1,
-    "comentario": "O SOAP 1.2 define o Envelope como raiz; dentro dele o Header é opcional e o Body é obrigatório. Os erros vêm num Fault dentro do Body. Objeto com data e errors é a resposta do GraphQL."
+    "comentario": "O SOAP 1.2 define o Envelope como raiz; dentro dele o Header é opcional e o Body é obrigatório. Os erros vêm num Fault dentro do Body. Objeto com data e errors é a resposta do GraphQL. Objeto com data e errors é do GraphQL; Header não é obrigatório e o Body é obrigatório; por isso as opções com Header obrigatório, Body opcional ou Envelope opcional erram a obrigatoriedade."
   },
   {
     "id": "A149",
@@ -2083,7 +2083,7 @@
       "Header e Detail"
     ],
     "correta": 0,
-    "comentario": "O Fault tem Code e Reason obrigatórios; Node, Role e Detail são opcionais. Code diz o tipo do erro, e Reason traz o texto legível."
+    "comentario": "O Fault tem Code e Reason obrigatórios; Node, Role e Detail são opcionais. Code diz o tipo do erro, e Reason traz o texto legível. Node, Role e Detail são opcionais, e Header não é filho do Fault; por isso as demais combinações não servem."
   },
   {
     "id": "A150",
@@ -2097,7 +2097,7 @@
       "WSDL"
     ],
     "correta": 4,
-    "comentario": "O W3C define o WSDL 2.0 como \"an XML language for describing Web services\". O UDDI é o registro onde os serviços são publicados, e o SOAP é o protocolo das mensagens."
+    "comentario": "O W3C define o WSDL 2.0 como \"an XML language for describing Web services\". O UDDI é o registro onde os serviços são publicados, e o SOAP é o protocolo das mensagens. JSON Schema valida JSON, e o XSLT transforma XML em outro formato; o UDDI e o SOAP já foram explicados acima."
   },
   {
     "id": "A151",
@@ -2125,7 +2125,7 @@
       "É um protocolo padronizado pelo W3C que exige mensagens em XML com Envelope, Header e Body em todas as chamadas"
     ],
     "correta": 2,
-    "comentario": "REST é um estilo arquitetural (tese de Roy Fielding, 2000) com a restrição stateless. Aceita qualquer representação, embora JSON seja a mais comum. Envelope e Body são do SOAP, e um endpoint único é típico do GraphQL."
+    "comentario": "REST é um estilo arquitetural (tese de Roy Fielding, 2000) com a restrição stateless. Aceita qualquer representação, embora JSON seja a mais comum. Envelope e Body são do SOAP, e um endpoint único é típico do GraphQL. REST não exige registro UDDI, que pertence ao mundo SOAP."
   },
   {
     "id": "A153",
@@ -2153,7 +2153,7 @@
       "201 Created"
     ],
     "correta": 4,
-    "comentario": "201 Created indica que um novo recurso foi criado. 204 costuma responder a DELETE bem-sucedido, 301 indica redirecionamento e 404 recurso inexistente."
+    "comentario": "201 Created indica que um novo recurso foi criado. 204 costuma responder a DELETE bem-sucedido, 301 indica redirecionamento e 404 recurso inexistente. 200 OK também é sucesso, mas não diz que um recurso foi criado."
   },
   {
     "id": "A155",
@@ -2167,7 +2167,7 @@
       "Query"
     ],
     "correta": 4,
-    "comentario": "O schema GraphQL precisa ter o tipo Query; Mutation e Subscription são opcionais. Fault é o elemento de erro do SOAP."
+    "comentario": "O schema GraphQL precisa ter o tipo Query; Mutation e Subscription são opcionais. Fault é o elemento de erro do SOAP. Input define tipos de entrada para argumentos e não é tipo raiz."
   },
   {
     "id": "A156",
@@ -2195,7 +2195,7 @@
       "o PHP só funciona dentro de aplicativos de celular"
     ],
     "correta": 0,
-    "comentario": "A documentação do PHP diz que \"the code is executed on the server, generating HTML which is then sent to the client\". O visitante recebe o resultado, não o código."
+    "comentario": "A documentação do PHP diz que \"the code is executed on the server, generating HTML which is then sent to the client\". O visitante recebe o resultado, não o código. O usuário só recebe o HTML gerado, nunca o código PHP; o navegador não compila nem executa PHP; e o PHP roda em servidores web, não só em aplicativos de celular."
   },
   {
     "id": "A158",
@@ -2223,7 +2223,7 @@
       "$_POST"
     ],
     "correta": 4,
-    "comentario": "$_POST traz o corpo de um formulário enviado por POST. $_GET traz os parâmetros da URL, $_SERVER traz dados do servidor e da requisição, e $_ENV as variáveis de ambiente."
+    "comentario": "$_POST traz o corpo de um formulário enviado por POST. $_GET traz os parâmetros da URL, $_SERVER traz dados do servidor e da requisição, e $_ENV as variáveis de ambiente. $GLOBALS reúne as variáveis globais do script."
   },
   {
     "id": "A160",
@@ -2237,7 +2237,7 @@
       "addslashes"
     ],
     "correta": 0,
-    "comentario": "htmlspecialchars converte caracteres especiais em entidades: <script> vira &lt;script&gt; e não é executado. md5 é hash, addslashes serve a outro propósito e session_start inicia sessão."
+    "comentario": "htmlspecialchars converte caracteres especiais em entidades: <script> vira &lt;script&gt; e não é executado. md5 é hash, addslashes serve a outro propósito e session_start inicia sessão. strip_tags aplicada só ao gravar no banco não protege a exibição na página."
   },
   {
     "id": "A161",
@@ -2251,7 +2251,7 @@
       "O valor estará disponível imediatamente em $_COOKIE, porque setcookie grava direto na superglobal"
     ],
     "correta": 2,
-    "comentario": "O cookie vai para o navegador no cabeçalho Set-Cookie e só volta ao servidor na próxima requisição. Por isso $_COOKIE só o terá na próxima carga da página."
+    "comentario": "O cookie vai para o navegador no cabeçalho Set-Cookie e só volta ao servidor na próxima requisição. Por isso $_COOKIE só o terá na próxima carga da página. Não há erro fatal nem execução do cookie como JavaScript; setcookie não grava em $_SESSION nem direto em $_COOKIE."
   },
   {
     "id": "A162",
@@ -2279,7 +2279,7 @@
       "A sessão só funciona com banco de dados"
     ],
     "correta": 2,
-    "comentario": "Os dados ficam no servidor (por padrão em arquivos); o navegador recebe só o ID, no cookie PHPSESSID. session_start precisa vir antes de qualquer saída, e session_destroy encerra a sessão."
+    "comentario": "Os dados ficam no servidor (por padrão em arquivos); o navegador recebe só o ID, no cookie PHPSESSID. session_start precisa vir antes de qualquer saída, e session_destroy encerra a sessão. Os dados da sessão ficam no servidor, e não no navegador; o banco de dados é uma opção, e o padrão são arquivos."
   },
   {
     "id": "A164",
@@ -2293,7 +2293,7 @@
       "guardar a senha do usuário em $_SESSION"
     ],
     "correta": 0,
-    "comentario": "session_regenerate_id(true) troca o identificador da sessão e apaga o antigo, então um ID plantado antes do login deixa de valer. Guardar senha na sessão ou na URL é má prática."
+    "comentario": "session_regenerate_id(true) troca o identificador da sessão e apaga o antigo, então um ID plantado antes do login deixa de valer. Guardar senha na sessão ou na URL é má prática. Chamar setcookie antes de session_start não protege contra a fixação, e desligar os cookies não resolve e ainda quebra a sessão."
   },
   {
     "id": "A165",
@@ -2307,7 +2307,7 @@
       "só pode guardar o identificador PHPSESSID"
     ],
     "correta": 2,
-    "comentario": "Pela MDN, cookies sem Expires nem Max-Age são removidos quando a sessão do navegador termina. Os permanentes têm data de validade. O nome não tem relação com $_SESSION, embora o PHPSESSID seja, por padrão, um cookie de sessão."
+    "comentario": "Pela MDN, cookies sem Expires nem Max-Age são removidos quando a sessão do navegador termina. Os permanentes têm data de validade. O nome não tem relação com $_SESSION, embora o PHPSESSID seja, por padrão, um cookie de sessão. O cookie de sessão não fica guardado no servidor, não dura 24 horas e é enviado ao servidor a cada requisição; um cookie pode guardar qualquer dado, não só o PHPSESSID."
   },
   {
     "id": "A166",
@@ -2321,7 +2321,7 @@
       "uma linguagem de programação própria, derivada do JavaScript, compilada para bytecode e executada numa máquina virtual Java"
     ],
     "correta": 1,
-    "comentario": "O site define o Node.js como \"an asynchronous event-driven JavaScript runtime\", \"designed to build scalable network applications\". Ele executa JavaScript (motor V8) fora do navegador."
+    "comentario": "O site define o Node.js como \"an asynchronous event-driven JavaScript runtime\", \"designed to build scalable network applications\". Ele executa JavaScript (motor V8) fora do navegador. Ele roda no servidor, e não só no navegador; não é banco de dados nem servidor Java; e executa JavaScript pelo motor V8, sem bytecode Java."
   },
   {
     "id": "A167",
@@ -2335,7 +2335,7 @@
       "compilação prévia para bytecode Java"
     ],
     "correta": 3,
-    "comentario": "O Node atende muitas conexões numa thread, registrando callbacks no event loop; a documentação diz que \"the process never blocks except when the I/O is performed using synchronous methods\" e que não há locks."
+    "comentario": "O Node atende muitas conexões numa thread, registrando callbacks no event loop; a documentação diz que \"the process never blocks except when the I/O is performed using synchronous methods\" e que não há locks. Uma thread nova por conexão, com travas, é o oposto do Node; o Node atende conexões simultâneas, e a entrada e saída é assíncrona; não há bytecode Java."
   },
   {
     "id": "A168",
@@ -2377,7 +2377,7 @@
       "exige reescrever todo o sistema de uma vez, porque não convive com outras bibliotecas na mesma página"
     ],
     "correta": 1,
-    "comentario": "O Vue pode ser usado só num pedaço da página ou crescer até uma aplicação inteira, por isso \"progressivo\". Ele roda no navegador e é construído sobre HTML, CSS e JavaScript."
+    "comentario": "O Vue pode ser usado só num pedaço da página ou crescer até uma aplicação inteira, por isso \"progressivo\". Ele roda no navegador e é construído sobre HTML, CSS e JavaScript. Ele serve também para projetos novos, roda no navegador, usa HTML e CSS, e convive com outras bibliotecas na mesma página."
   },
   {
     "id": "A171",
@@ -2391,7 +2391,7 @@
       "hoisting"
     ],
     "correta": 2,
-    "comentario": "A documentação do Vue diz que ele \"automatically tracks JavaScript state changes and efficiently updates the DOM when changes happen\". Isso é reatividade."
+    "comentario": "A documentação do Vue diz que ele \"automatically tracks JavaScript state changes and efficiently updates the DOM when changes happen\". Isso é reatividade. Idempotência é propriedade de métodos HTTP; herança prototípica é o modelo de objetos do JavaScript; serialização converte objetos em texto; hoisting é o içamento de declarações."
   },
   {
     "id": "A172",
@@ -2419,7 +2419,7 @@
       "execução apenas no servidor"
     ],
     "correta": 3,
-    "comentario": "O Ember adota convenção sobre configuração (CoC) e DRY, como o Rails: seguindo os nomes e pastas padrão, quase nada precisa ser configurado. Ele roda no navegador."
+    "comentario": "O Ember adota convenção sobre configuração (CoC) e DRY, como o Rails: seguindo os nomes e pastas padrão, quase nada precisa ser configurado. Ele roda no navegador. O Ember não exige tipagem estática, não configura tudo em XML e não é programação lógica."
   },
   {
     "id": "A174",
@@ -2447,7 +2447,7 @@
       "um arquivo XML que contém informações do projeto e detalhes de configuração usados pelo Maven para construí-lo"
     ],
     "correta": 4,
-    "comentario": "A documentação define: \"A Project Object Model or POM is the fundamental unit of work in Maven. It is an XML file that contains information about the project and configuration details\". O arquivo do npm é o package.json."
+    "comentario": "A documentação define: \"A Project Object Model or POM is the fundamental unit of work in Maven. It is an XML file that contains information about the project and configuration details\". O arquivo do npm é o package.json. O POM não é servidor de aplicação, plugin nem repositório remoto."
   },
   {
     "id": "A176",
@@ -2475,7 +2475,7 @@
       "validate, compile, test, package, verify, install, deploy"
     ],
     "correta": 4,
-    "comentario": "A ordem documentada é validate, compile, test, package, verify, install e deploy. Ao pedir uma fase, o Maven executa também todas as que vêm antes dela."
+    "comentario": "A ordem documentada é validate, compile, test, package, verify, install e deploy. Ao pedir uma fase, o Maven executa também todas as que vêm antes dela. As demais trocam fases de lugar, como colocar package antes de compile ou deploy antes de test."
   },
   {
     "id": "A178",
@@ -2489,7 +2489,7 @@
       "a limpeza da pasta target, sem gerar nada"
     ],
     "correta": 3,
-    "comentario": "Pedir uma fase roda também as que vêm antes dela: validate, compile e test vêm antes de package, que gera o JAR ou WAR em target. Enviar ao repositório remoto é deploy; limpar é o ciclo clean; documentação é o ciclo site."
+    "comentario": "Pedir uma fase roda também as que vêm antes dela: validate, compile e test vêm antes de package, que gera o JAR ou WAR em target. Enviar ao repositório remoto é deploy; limpar é o ciclo clean; documentação é o ciclo site. Compilar sem rodar os testes nem gerar o pacote não é o que package faz: ele percorre as fases anteriores, inclusive test, e gera o pacote."
   },
   {
     "id": "A179",
@@ -2513,11 +2513,11 @@
       "é fornecida pelo servidor de aplicação",
       "só é baixada na fase deploy",
       "é ignorada pelo Maven",
-      "fica disponível apenas para compilar e executar os testes",
+      "fica disponível só para compilar e executar os testes",
       "é incluída obrigatoriamente no pacote final de produção"
     ],
     "correta": 3,
-    "comentario": "O escopo test, típico do JUnit, vale só para os testes. O escopo provided indica que o servidor fornece a biblioteca, e compile (o padrão) vale em todo lugar."
+    "comentario": "O escopo test, típico do JUnit, vale só para os testes. O escopo provided indica que o servidor fornece a biblioteca, e compile (o padrão) vale em todo lugar. Ela não é baixada só no deploy, não é ignorada pelo Maven e não vai para o pacote final de produção."
   },
   {
     "id": "A181",
@@ -2531,7 +2531,7 @@
       "a injeção de dependência é uma forma especializada de inversão de controle"
     ],
     "correta": 4,
-    "comentario": "A documentação do Spring diz que a injeção de dependência \"is a specialized form of IoC\": os objetos declaram do que precisam, e o contêiner fornece."
+    "comentario": "A documentação do Spring diz que a injeção de dependência \"is a specialized form of IoC\": os objetos declaram do que precisam, e o contêiner fornece. Os dois conceitos não são opostos: a DI é uma forma de IoC, e não o contrário; a IoC não existe só no Spring Boot; e a DI não elimina o contêiner, que é quem injeta as dependências."
   },
   {
     "id": "A182",
@@ -2559,6 +2559,6 @@
       "só funciona com configuração XML"
     ],
     "correta": 1,
-    "comentario": "O Spring Boot cria aplicações \"stand-alone, production-grade\", com servidor embutido (Tomcat ou Jetty; o Undertow, citado nas versões anteriores, saiu no Spring Boot 4.0) e \"no requirement for XML configuration\". Ele usa o Maven ou o Gradle para o build, não os substitui."
+    "comentario": "O Spring Boot cria aplicações \"stand-alone, production-grade\", com servidor embutido (Tomcat ou Jetty; o Undertow, citado nas versões anteriores, saiu no Spring Boot 4.0) e \"no requirement for XML configuration\". Ele usa o Maven ou o Gradle para o build, não os substitui. O Spring Boot permite criar APIs REST; o JAR executável dispensa o servidor de aplicação externo (o WAR é uma opção, e não uma obrigação); ele não substitui o Maven; e a configuração em XML não é obrigatória."
   }
 ]

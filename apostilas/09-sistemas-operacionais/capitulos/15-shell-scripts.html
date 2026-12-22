@@ -134,6 +134,68 @@ limpar</code></pre>
 <li>No Windows, o equivalente são os arquivos <strong>.bat</strong> (cmd) e, hoje, os scripts <strong>.ps1</strong> do PowerShell.</li>
 </ul>
 
+<h3>Scripts no PowerShell (.ps1)</h3>
+<p>O edital também pede PowerShell. Um script é um arquivo de texto com a extensão <code>.ps1</code>. No Windows cliente, a política de execução padrão (<em>Restricted</em>, capítulo 11) não deixa rodar nenhum script; é preciso mudá-la antes.</p>
+<pre><code>param([Parameter(Mandatory)][string]$Origem)
+
+$destino = "C:\Backup"
+if (-not (Test-Path $Origem -PathType Container)) {
+    Write-Host "Pasta $Origem não existe"
+    exit 2
+}
+$nome = '{0}-{1}.zip' -f (Split-Path $Origem -Leaf), (Get-Date -Format 'yyyy-MM-dd')
+Compress-Archive -Path $Origem -DestinationPath (Join-Path $destino $nome)
+Write-Host "Gerado: $nome"</code></pre>
+<p>Rodado num teste (Windows PowerShell 5.1): com uma pasta existente, imprimiu <code>Gerado: dados-2026-12-22.zip</code>; com uma pasta inexistente, imprimiu a mensagem e o código de saída foi 2.</p>
+<ul>
+<li>Variáveis começam com <code>$</code> e aceitam espaços ao redor do <code>=</code> (no bash, não). Aspas simples guardam o texto literal; aspas duplas expandem variáveis.</li>
+<li>Comparações usam operadores com hífen: <code>-eq</code>, <code>-ne</code>, <code>-gt</code>, <code>-ge</code>, <code>-lt</code>, <code>-le</code>. Nunca <code>==</code>, <code>&gt;</code> nem <code>&lt;</code>. Entre textos, a comparação ignora maiúsculas; <code>-ceq</code> diferencia.</li>
+<li>Parâmetros entram pelo bloco <code>param(...)</code>, com nome e tipo; <code>$args</code> guarda os que sobram.</li>
+<li><code>$?</code> vale <code>True</code> ou <code>False</code> (no bash é um número). Depois de <code>exit 2</code>, o código fica em <code>$LASTEXITCODE</code>.</li>
+<li>Estruturas: <code>if (...) { } elseif { } else { }</code>, <code>foreach ($x in $lista) { }</code>, <code>while (...) { }</code>, <code>switch</code> e <code>function Nome { }</code>. As chaves <code>{ }</code> fazem o papel de <code>then/fi</code> e <code>do/done</code>.</li>
+<li>O PowerShell passa objetos pelo pipeline (capítulo 11); o bash passa texto.</li>
+</ul>
+
+<svg viewBox="0 0 620 320" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mesma ideia em bash e em PowerShell, linha a linha. Variável: nome=Ana no bash e $nome = 'Ana' no PowerShell. Pasta existe: [ -d "$p" ] no bash e Test-Path $p -PathType Container no PowerShell. Números iguais: [ $a -eq $b ] no bash e $a -eq $b no PowerShell. Sucesso do último comando: no bash o $? vale 0, um número; no PowerShell o $? vale True, um valor lógico. Código de saída: exit 2 e depois $? no bash; exit 2 e depois $LASTEXITCODE no PowerShell. Laço sobre lista: for x in a b; do ... done no bash e foreach ($x in $lista) { ... } no PowerShell.</title>
+<rect x="130" y="10" width="240" height="40" rx="8" fill="#0b4f8f"/>
+<text x="250" y="36" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">bash</text>
+<rect x="380" y="10" width="238" height="40" rx="8" fill="#6a3d9a"/>
+<text x="499" y="36" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">PowerShell</text>
+<text x="10" y="84" font-size="12" font-weight="bold" fill="#17202a">variável</text>
+<rect x="130" y="64" width="240" height="30" rx="6" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="140" y="84" font-size="12.5" fill="#17202a">nome=Ana</text>
+<rect x="380" y="64" width="238" height="30" rx="6" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="390" y="84" font-size="12.5" fill="#17202a">$nome = 'Ana'</text>
+<text x="10" y="126" font-size="12" font-weight="bold" fill="#17202a">pasta existe?</text>
+<rect x="130" y="106" width="240" height="30" rx="6" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="140" y="126" font-size="12.5" fill="#17202a">[ -d "$p" ]</text>
+<rect x="380" y="106" width="238" height="30" rx="6" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="390" y="126" font-size="12.5" fill="#17202a">Test-Path $p -PathType Container</text>
+<text x="10" y="168" font-size="12" font-weight="bold" fill="#17202a">números iguais</text>
+<rect x="130" y="148" width="240" height="30" rx="6" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="140" y="168" font-size="12.5" fill="#17202a">[ $a -eq $b ]</text>
+<rect x="380" y="148" width="238" height="30" rx="6" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="390" y="168" font-size="12.5" fill="#17202a">$a -eq $b</text>
+<text x="10" y="210" font-size="12" font-weight="bold" fill="#17202a">sucesso do último</text>
+<rect x="130" y="190" width="240" height="30" rx="6" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="140" y="210" font-size="12.5" fill="#17202a">$? vale 0 (número)</text>
+<rect x="380" y="190" width="238" height="30" rx="6" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="390" y="210" font-size="12.5" fill="#17202a">$? vale True (lógico)</text>
+<text x="10" y="252" font-size="12" font-weight="bold" fill="#17202a">código de saída</text>
+<rect x="130" y="232" width="240" height="30" rx="6" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="140" y="252" font-size="12.5" fill="#17202a">exit 2  e depois  $?</text>
+<rect x="380" y="232" width="238" height="30" rx="6" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="390" y="252" font-size="12.5" fill="#17202a">exit 2  e depois  $LASTEXITCODE</text>
+<text x="10" y="294" font-size="12" font-weight="bold" fill="#17202a">laço sobre lista</text>
+<rect x="130" y="274" width="240" height="30" rx="6" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="140" y="294" font-size="12.5" fill="#17202a">for x in a b; do ... done</text>
+<rect x="380" y="274" width="238" height="30" rx="6" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="390" y="294" font-size="12.5" fill="#17202a">foreach ($x in $lista) { ... }</text>
+</svg>
+
+<p>Sobre o <strong>sh</strong> do edital: o manual do bash diz que ele "is largely compatible with sh and incorporates useful features" de outros shells. A primeira linha do script (<code>#!/bin/sh</code> ou <code>#!/bin/bash</code>) escolhe qual interpretador roda o arquivo.</p>
+
 <div class="atencao">
 <ul>
 <li>Shebang: #!/bin/bash na primeira linha; chmod +x para executar.</li>
@@ -141,6 +203,7 @@ limpar</code></pre>
 <li>-eq compara números; = compara textos; espaço obrigatório dentro de [ ].</li>
 <li>if fecha com fi; case com esac; for e while com done.</li>
 <li>Variável sem espaço no =; aspas simples não expandem variáveis.</li>
+<li>No PowerShell, comparar é com <code>-eq</code> e <code>-gt</code>; <code>$?</code> é True ou False.</li>
 </ul>
 </div>
 
@@ -149,5 +212,6 @@ limpar</code></pre>
 <li>Script é uma lista de comandos com variáveis, testes e laços.</li>
 <li>Parâmetros chegam em $1, $2..., e o código de saída sai em $?.</li>
 <li>Com cron, o script vira rotina automática.</li>
+<li>PowerShell: arquivo <code>.ps1</code>, <code>param()</code>, <code>foreach</code> e <code>$LASTEXITCODE</code>.</li>
 </ul>
 </div>

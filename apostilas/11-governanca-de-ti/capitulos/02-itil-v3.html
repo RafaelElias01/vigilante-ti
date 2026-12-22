@@ -2,18 +2,20 @@
 
 <p><strong>Objetivo do capítulo:</strong> ao terminar, você deve saber dizer, para cada um dos cinco estágios do ciclo de vida da ITIL v3, qual é o seu propósito e quais processos e funções o compõem; separar sem hesitar incidente, problema, requisição de serviço, evento e mudança; e resolver as questões de situação-problema que a banca monta com esses conceitos.</p>
 
-<p><strong>Mapa do que cai:</strong> (1) o que é a ITIL e a versão cobrada; (2) conceitos de base (serviço, utilidade e garantia, processo x função, papéis e RACI); (3) Estratégia de Serviço; (4) Desenho de Serviço; (5) Transição de Serviço, com mudança, configuração e liberação; (6) Operação de Serviço, o estágio mais cobrado, com incidente, problema, requisição, evento, acesso e as quatro funções; (7) Melhoria Contínua de Serviço; (8) um exemplo resolvido passo a passo; (9) resumo de revisão. Na análise de provas de TI de bancas gaúchas feita neste projeto (arquivo de estilo da Fundatec), a ITIL aparece em 11 questões de 8 provas, inclusive na prova da PGE/RS de 2021, geralmente pedindo nome de processo, estágio a que pertence ou definição curta.</p>
+<p><strong>Mapa do que cai:</strong> (1) o que é a ITIL e a versão cobrada; (2) conceitos de base (serviço, utilidade e garantia, processo x função, papéis e RACI); (3) Estratégia de Serviço; (4) Desenho de Serviço; (5) Transição de Serviço, com mudança, configuração e liberação; (6) Operação de Serviço, o estágio mais cobrado, com incidente, problema, requisição, evento, acesso e as quatro funções; (7) Melhoria Contínua de Serviço; (8) um exemplo resolvido passo a passo; (9) o que a banca costuma cobrar; (10) a ITIL 4 e a ITIL (Version 5); resumo de revisão. Na análise de provas de TI de bancas gaúchas feita neste projeto (arquivo de estilo da Fundatec), a ITIL aparece em 11 questões de 8 provas (contagem refeita em 22/12/2026 nos PDFs das provas), inclusive na prova da PGE/RS de 2021, geralmente pedindo nome de processo, estágio a que pertence ou definição curta; uma delas, a da IPAM Caxias 2026 (Q41), é sobre a ITIL 4.</p>
 
 <div class="atencao">
 <ul>
-<li><strong>Versão cobrada:</strong> o edital pede ITIL v3. Ela teve a edição de 2007 e a atualização chamada ITIL 2011 (o glossário oficial é de maio de 2007, atualizado em julho de 2011) e foi sucedida pela ITIL 4, lançada em fevereiro de 2019.</li>
-<li>A ITIL 4 é organizada em torno do sistema de valor de serviço e da cadeia de valor de serviço, e não do ciclo de vida em cinco estágios. Todo o conteúdo abaixo é da v3 (glossário oficial 2011). Se o enunciado não disser a versão, responda pela v3.</li>
+<li><strong>Versão cobrada:</strong> o edital pede ITIL v3. Ela teve a edição de 2007 e a atualização chamada ITIL 2011 (o glossário oficial é de maio de 2007, atualizado em julho de 2011) e foi sucedida pela ITIL 4, lançada em fevereiro de 2019, e, em 2026, pela ITIL (Version 5), da PeopleCert (seção 10).</li>
+<li>A ITIL 4 é organizada em torno do sistema de valor de serviço e da cadeia de valor de serviço, e não do ciclo de vida em cinco estágios. Todo o conteúdo abaixo é da v3 (glossário oficial 2011). Se o enunciado não disser a versão, responda pela v3; se citar a ITIL 4 (como na IPAM Caxias 2026, Q41), responda pela ITIL 4 (seção 10).</li>
 </ul>
 </div>
 
 <h3>1. O que é a ITIL</h3>
 
 <p>ITIL (Information Technology Infrastructure Library) é um conjunto de boas práticas de <strong>gerenciamento de serviços de TI</strong>. Ela descreve como a área de TI deve planejar, projetar, colocar no ar, operar e melhorar os serviços que entrega ao negócio. A v3 organiza o conteúdo em <strong>cinco estágios do ciclo de vida do serviço</strong>, cada um descrito em um volume: Estratégia, Desenho, Transição, Operação e Melhoria Contínua.</p>
+
+<p><strong>História das versões, como uma prova a contou</strong> (enunciado da IFC-SC 2023, Q25): a primeira versão da ITIL tinha 40 livros; as revisões de 2000 e 2002 reuniram as práticas em 8 volumes, e essa foi chamada de versão 2; os trabalhos da versão 3 começaram em 2004. A v3 saiu em 2007, a atualização de 2011 veio depois e a ITIL 4 é de 2019.</p>
 
 <p>Há um detalhe de certificação que costuma ser cobrado: a certificação ITIL é concedida a pessoas, e não a organizações. A certificação de organização existe na norma ISO/IEC 20000, tratada em outro capítulo.</p>
 
@@ -522,7 +524,83 @@
 <li>Tipos de mudança e as siglas RFC, CAB e ECAB.</li>
 <li>Siglas dos acordos (SLA, OLA, UC) e dos repositórios (CMDB, CMS, SKMS, DML, KEDB).</li>
 <li>Service Desk como função e ponto único de contato; as quatro funções da Operação.</li>
+<li>Versões: a história da v1 à v3 (IFC-SC 2023, Q25) e a cadeia de valor de serviço da ITIL 4 (IPAM Caxias 2026, Q41); ver a seção 10.</li>
 </ul>
+
+<h3>10. ITIL 4 e ITIL (Version 5): o que mudou</h3>
+
+<p>Esta seção não é do programa da PGE/RS, que pede a v3, mas a banca já cobrou a ITIL 4 (IPAM Caxias 2026, Q41: a alternativa "Gestão de Incidentes" não era atividade da cadeia de valor). As fontes são guias de empresas de ferramentas (Atlassian e Freshworks) para a ITIL 4 e o site e o FAQ da PeopleCert para a Version 5; os livros da ITIL 4 são pagos e não foram abertos.</p>
+
+<table>
+<thead><tr><th>Ponto</th><th>ITIL v3 (2007, 2011)</th><th>ITIL 4 (2019)</th></tr></thead>
+<tbody>
+<tr><td>Organização</td><td>Ciclo de vida em 5 estágios</td><td>Sistema de valor de serviço (SVS) com a cadeia de valor de serviço</td></tr>
+<tr><td>Unidade de gestão</td><td>Processos e funções</td><td>34 práticas</td></tr>
+<tr><td>O que se considera ao desenhar</td><td>4 Ps: pessoas, processos, produtos e parceiros</td><td>4 dimensões: organizações e pessoas; informação e tecnologia; parceiros e fornecedores; fluxos de valor e processos</td></tr>
+<tr><td>Orientação geral</td><td>Estágios e processos do ciclo de vida</td><td>7 princípios orientadores</td></tr>
+</tbody>
+</table>
+
+<p>Os 7 princípios orientadores da ITIL 4 são: foco no valor; comece de onde você está; progrida iterativamente, com feedback; colabore e promova a visibilidade; pense e trabalhe de forma holística; mantenha simples e prático; otimize e automatize. O SVS reúne princípios orientadores, governança, cadeia de valor de serviço, práticas e melhoria contínua.</p>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>ITIL 4: o sistema de valor de serviço reúne princípios orientadores, governança, cadeia de valor, práticas e melhoria contínua. A cadeia de valor de serviço tem seis atividades: planejar, melhorar, engajar, desenho e transição, obter ou construir, entrega e suporte. Gestão de incidentes não é atividade da cadeia: é uma prática.</title>
+<rect x="0" y="0" width="620" height="52" rx="8" fill="#455a64"/>
+<text x="310" y="22" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Sistema de valor de serviço (SVS)</text>
+<text x="310" y="42" font-size="12" fill="#ffffff" text-anchor="middle">princípios orientadores · governança · cadeia de valor · práticas · melhoria contínua</text>
+<text x="310" y="76" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Cadeia de valor de serviço: as 6 atividades</text>
+<rect x="0" y="86" width="100" height="106" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="86" width="100" height="42" rx="8" fill="#0b4f8f"/>
+<text x="50" y="112" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Planejar</text>
+<text x="50" y="148" font-size="12" fill="#17202a" text-anchor="middle">direção,</text>
+<text x="50" y="164" font-size="12" fill="#17202a" text-anchor="middle">políticas</text>
+<text x="50" y="180" font-size="12" fill="#17202a" text-anchor="middle">e planos</text>
+<rect x="104" y="86" width="100" height="106" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="104" y="86" width="100" height="42" rx="8" fill="#2e7d32"/>
+<text x="154" y="112" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Melhorar</text>
+<text x="154" y="148" font-size="12" fill="#17202a" text-anchor="middle">melhoria</text>
+<text x="154" y="164" font-size="12" fill="#17202a" text-anchor="middle">contínua</text>
+<text x="154" y="180" font-size="12" fill="#17202a" text-anchor="middle">de tudo</text>
+<rect x="208" y="86" width="100" height="106" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="208" y="86" width="100" height="42" rx="8" fill="#b5562b"/>
+<text x="258" y="112" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Engajar</text>
+<text x="258" y="148" font-size="12" fill="#17202a" text-anchor="middle">relação com</text>
+<text x="258" y="164" font-size="12" fill="#17202a" text-anchor="middle">as partes</text>
+<text x="258" y="180" font-size="12" fill="#17202a" text-anchor="middle">interessadas</text>
+<rect x="312" y="86" width="100" height="106" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="312" y="86" width="100" height="42" rx="8" fill="#6a3d9a"/>
+<text x="362" y="104" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Desenho e</text>
+<text x="362" y="120" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">transição</text>
+<text x="362" y="148" font-size="12" fill="#17202a" text-anchor="middle">serviços que</text>
+<text x="362" y="164" font-size="12" fill="#17202a" text-anchor="middle">atendem às</text>
+<text x="362" y="180" font-size="12" fill="#17202a" text-anchor="middle">expectativas</text>
+<rect x="416" y="86" width="100" height="106" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<rect x="416" y="86" width="100" height="42" rx="8" fill="#00695c"/>
+<text x="466" y="104" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Obter/</text>
+<text x="466" y="120" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">construir</text>
+<text x="466" y="148" font-size="12" fill="#17202a" text-anchor="middle">componentes</text>
+<text x="466" y="164" font-size="12" fill="#17202a" text-anchor="middle">disponíveis</text>
+<text x="466" y="180" font-size="12" fill="#17202a" text-anchor="middle">a tempo</text>
+<rect x="520" y="86" width="100" height="106" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="520" y="86" width="100" height="42" rx="8" fill="#b3261e"/>
+<text x="570" y="104" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Entrega e</text>
+<text x="570" y="120" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">suporte</text>
+<text x="570" y="148" font-size="12" fill="#17202a" text-anchor="middle">serviço</text>
+<text x="570" y="164" font-size="12" fill="#17202a" text-anchor="middle">entregue e</text>
+<text x="570" y="180" font-size="12" fill="#17202a" text-anchor="middle">apoiado</text>
+<rect x="0" y="200" width="620" height="28" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<text x="310" y="219" font-size="12" font-weight="bold" fill="#17202a" text-anchor="middle">Gestão de incidentes NÃO é atividade da cadeia: é uma prática (a ITIL 4 tem 34)</text>
+</svg>
+
+<p>A <strong>ITIL (Version 5)</strong>, lançada pela PeopleCert em 2026, se apresenta como evolução da ITIL 4: traz um ciclo de vida unificado de produtos e serviços digitais e orientação com IA e governança de IA. Segundo a Global Knowledge, os princípios orientadores, as quatro dimensões, o sistema de valor e as 34 práticas continuam, com pequenos ajustes de termos. O FAQ da PeopleCert diz que o plano atual é encerrar os módulos da ITIL 4 em 31/12/2027 e que os certificados da ITIL 4 valem como pré-requisito dos níveis mais altos da Version 5. O número exato de atividades do novo ciclo de vida não foi conferido em fonte oficial.</p>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> a cadeia de valor da ITIL 4 tem seis atividades: planejar, melhorar, engajar, desenho e transição, obter ou construir, e entrega e suporte.</li>
+<li>Erro comum: tratar incidente, problema ou mudança como atividade da cadeia; na ITIL 4 são práticas.</li>
+<li>Erro comum: levar os cinco estágios do ciclo de vida da v3 para a ITIL 4; eles não são a estrutura da ITIL 4.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>
@@ -545,5 +623,6 @@
 <li>A DML guarda as versões definitivas e autorizadas do software.</li>
 <li>RTO é o tempo máximo para recuperar o serviço, e RPO é a quantidade máxima de dados que pode ser perdida.</li>
 <li>A Melhoria Contínua tem o processo de sete passos e o registro de CSI.</li>
+<li>A ITIL 4 (2019) usa o sistema de valor de serviço, 7 princípios, 4 dimensões, 34 práticas e a cadeia de valor de 6 atividades; a ITIL (Version 5) é de 2026.</li>
 </ul>
 </div>

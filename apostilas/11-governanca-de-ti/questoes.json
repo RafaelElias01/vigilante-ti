@@ -1030,10 +1030,10 @@
       "DS5 – Garantir a segurança dos sistemas.",
       "PO9 – Avaliar e gerenciar os riscos de TI.",
       "DS4 – Assegurar a continuidade dos serviços.",
-      "DS13 – Gerenciar as operações."
+      "DS13 – Gerenciar as operações de processamento."
     ],
     "correta": 3,
-    "comentario": "Fato: DS4 (assegurar a continuidade dos serviços) tem foco em construir resiliência nas soluções automatizadas e em desenvolver, manter e testar planos de continuidade de TI.\nErro comum: confundir continuidade (DS4) com segurança (DS5) por ambos estarem no domínio Entregar e Suportar.\nPor que as demais estão erradas:\n- DS3 – Gerenciar desempenho e capacidade. — DS3 busca atender aos tempos de resposta dos SLAs e minimizar a indisponibilidade.\n- DS5 – Garantir a segurança dos sistemas. — DS5 define políticas e procedimentos de segurança e trata vulnerabilidades e incidentes de segurança.\n- PO9 – Avaliar e gerenciar os riscos de TI. — PO9 cria o arcabouço de riscos de TI, com avaliação, mitigação e comunicação do risco residual.\n- DS13 – Gerenciar as operações. — DS13 cumpre os níveis de serviço operacionais do processamento agendado e mantém a infraestrutura."
+    "comentario": "Fato: DS4 (assegurar a continuidade dos serviços) tem foco em construir resiliência nas soluções automatizadas e em desenvolver, manter e testar planos de continuidade de TI.\nErro comum: confundir continuidade (DS4) com segurança (DS5) por ambos estarem no domínio Entregar e Suportar.\nPor que as demais estão erradas:\n- DS3 – Gerenciar desempenho e capacidade. — DS3 busca atender aos tempos de resposta dos SLAs e minimizar a indisponibilidade.\n- DS5 – Garantir a segurança dos sistemas. — DS5 define políticas e procedimentos de segurança e trata vulnerabilidades e incidentes de segurança.\n- PO9 – Avaliar e gerenciar os riscos de TI. — PO9 cria o arcabouço de riscos de TI, com avaliação, mitigação e comunicação do risco residual.\n- DS13 – Gerenciar as operações de processamento. — DS13 cumpre os níveis de serviço operacionais do processamento agendado e mantém a infraestrutura."
   },
   {
     "id": "G314",
@@ -1066,7 +1066,7 @@
   {
     "id": "G316",
     "capitulo": "04-cobit-4-1",
-    "enunciado": "O COBIT 4.1 recomenda o uso conjunto com padrões mais detalhados. A associação correta entre o padrão e o tema é:",
+    "enunciado": "O ITGI publicou documentos de mapeamento do COBIT com padrões mais detalhados. A associação correta entre o padrão e o tema é:",
     "alternativas": [
       "PMBOK para segurança da informação e ISO 17799 para gerenciamento de projetos.",
       "ITIL para gerenciamento de projetos e CMM para segurança da informação.",
@@ -1075,7 +1075,7 @@
       "PRINCE2 para segurança da informação e PMBOK para entrega de serviços de TI."
     ],
     "correta": 2,
-    "comentario": "Fato: o COBIT 4.1 cita a ITIL para entrega de serviços, o CMM para entrega de soluções, a ISO 17799 (hoje ISO/IEC 27002, renumerada em 2007) para segurança da informação e o PMBOK ou o PRINCE2 para gerenciamento de projetos.\nPor que as demais estão erradas:\n- PMBOK para segurança da informação e ISO 17799 para gerenciamento de projetos. — PMBOK é referência de projetos e ISO 17799 é de segurança da informação; a associação está trocada.\n- ITIL para gerenciamento de projetos e CMM para segurança da informação. — ITIL é referência de serviços e o CMM de entrega de soluções; nenhuma das duas associações está certa.\n- CMM para entrega de serviços e ITIL para segurança da informação corporativa. — o CMM é indicado para entrega de soluções, e a ITIL para entrega de serviços; as associações estão trocadas.\n- PRINCE2 para segurança da informação e PMBOK para entrega de serviços de TI. — PRINCE2 e PMBOK são de gerenciamento de projetos, e não de segurança ou de serviços."
+    "comentario": "Fato: o ITGI publicou mapeamentos do COBIT com a ITIL (serviços), a ISO 17799 (hoje ISO/IEC 27002, renumerada em 2007; segurança da informação), o PMBOK e o PRINCE2 (gerenciamento de projetos) e o CMM for Software (desenvolvimento de software).\nPor que as demais estão erradas:\n- PMBOK para segurança da informação e ISO 17799 para gerenciamento de projetos. — PMBOK é referência de projetos e ISO 17799 é de segurança da informação; a associação está trocada.\n- ITIL para gerenciamento de projetos e CMM para segurança da informação. — ITIL é referência de serviços e o CMM for Software é de desenvolvimento de software; nenhuma das duas associações está certa.\n- CMM para entrega de serviços e ITIL para segurança da informação corporativa. — o CMM for Software trata de desenvolvimento de software, e a ITIL, de serviços; as associações estão trocadas.\n- PRINCE2 para segurança da informação e PMBOK para entrega de serviços de TI. — PRINCE2 e PMBOK são de gerenciamento de projetos, e não de segurança ou de serviços."
   },
   {
     "id": "G028",
@@ -1183,7 +1183,7 @@
       "VC = +15 e VPR = +20, indicando projeto abaixo do orçamento e adiantado em relação ao plano.",
       "VC = −20 e VPR = −15, porque a variação de custos compara o valor agregado com o valor planejado.",
       "VC = −15 e VPR = −20.",
-      "VC = −5 e VPR = −5, obtidas subtraindo o custo real do valor planejado nas duas fórmulas.",
+      "VC = +5 e VPR = +5, obtidas subtraindo o custo real do valor planejado nas duas fórmulas.",
       "VC = 0,80 e VPR = 0,75, porque as variações são calculadas por divisão, e não por subtração."
     ],
     "correta": 2,
@@ -1239,11 +1239,11 @@
       "transferir.",
       "explorar, estratégia usada para garantir que uma oportunidade aconteça, eliminando a incerteza associada.",
       "compartilhar, estratégia em que o ganho de uma oportunidade é dividido com um parceiro mais capaz de capturá-lo.",
-      "prevenir, estratégia que muda o plano do projeto para eliminar totalmente a ameaça ou o seu impacto.",
+      "evitar, estratégia que muda o plano do projeto para eliminar totalmente a ameaça ou o seu impacto.",
       "melhorar, estratégia que aumenta a probabilidade ou o impacto positivo de uma oportunidade identificada."
     ],
     "correta": 0,
-    "comentario": "Transferir repassa o impacto e a responsabilidade da resposta a terceiros, como no seguro; o risco não desaparece. Explorar, compartilhar e melhorar são respostas a oportunidades. Prevenir elimina a ameaça mudando o plano."
+    "comentario": "Transferir repassa o impacto e a responsabilidade da resposta a terceiros, como no seguro; o risco não desaparece. Explorar, compartilhar e melhorar são respostas a oportunidades. Evitar elimina a ameaça mudando o plano."
   },
   {
     "id": "G509",

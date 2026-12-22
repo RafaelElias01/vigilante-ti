@@ -31,7 +31,7 @@
 <li>"The foundation of the Android platform is the Linux kernel": threads, gerência de memória e drivers vêm do Linux.</li>
 <li><strong>HAL</strong>: "provides standard interfaces that expose device hardware capabilities to the higher-level Java API framework".</li>
 <li><strong>ART</strong> (Android Runtime): "each app runs in its own process and with its own instance of the Android Runtime (ART)", executando arquivos <strong>DEX</strong> (Dalvik Executable), um bytecode otimizado para pouca memória. O ART substituiu a antiga máquina virtual <strong>Dalvik</strong> a partir do Android 5.0.</li>
-<li>Os aplicativos são escritos em <strong>Kotlin</strong> (linguagem preferida pelo Google) ou <strong>Java</strong>, no <strong>Android Studio</strong>, e distribuídos como <strong>APK</strong> (instalável) ou <strong>AAB</strong> (pacote enviado à Play Store).</li>
+<li>Os aplicativos são escritos em <strong>Kotlin</strong> (as bibliotecas Jetpack e a documentação do Android são "Kotlin-first", pensadas primeiro para ele) ou <strong>Java</strong>, no <strong>Android Studio</strong>, e distribuídos como <strong>APK</strong> (instalável) ou <strong>AAB</strong> (pacote enviado à Play Store).</li>
 </ul>
 
 <h3>Os quatro componentes de um aplicativo</h3>
@@ -111,7 +111,7 @@
 <li>"The Android operating system is a multi-user Linux system in which each app is a different user." Cada app recebe um <strong>ID de usuário Linux</strong> próprio e roda no próprio processo: é a <strong>sandbox</strong> (caixa de areia).</li>
 <li>"The Android system implements the principle of least privilege": por padrão, o app só acessa o que precisa.</li>
 <li><strong>Permissões</strong>: declaradas no manifesto. As <strong>normais</strong> (internet, por exemplo) são concedidas na instalação; as <strong>perigosas</strong> ou de tempo de execução (câmera, localização, contatos, microfone) são pedidas ao usuário quando o app vai usá-las, desde o Android 6.0.</li>
-<li>Outras proteções: apps assinados digitalmente pelo desenvolvedor, Google Play Protect, criptografia do armazenamento e atualizações de segurança mensais. Instalar APK de fonte desconhecida (sideload) é o caminho comum de malware.</li>
+<li>Outras proteções: apps assinados digitalmente pelo desenvolvedor, Google Play Protect, criptografia dos dados do usuário e boletins de segurança publicados todo mês (cada fabricante entrega a correção ao aparelho). O Play Protect verifica os apps da Play Store antes do download e também apps de outras fontes; instalar APK de fora da loja (sideload) foge da checagem prévia da Play Store.</li>
 <li>Ferramenta de linha de comando: <strong>adb</strong> (Android Debug Bridge), para instalar apps, ver logs (adb logcat) e abrir um shell no aparelho.</li>
 </ul>
 

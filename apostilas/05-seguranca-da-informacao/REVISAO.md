@@ -262,7 +262,7 @@ controles com palavras próprias. Nada a retirar.
 ## Capítulos 13 a 15 (edital PGE-RS 2021, itens 4.1 e 4.3) — 15/12/2026
 
 - Escritos para cobrir ISO/IEC 27011, fatores críticos de sucesso, seleção de controles e plano de contingência (4.1), e furto de identidade, antecipação de recursos, golpes de comércio eletrônico, boato, exploração de vulnerabilidades, códigos móveis, plug-ins, links patrocinados, P2P, compartilhamento de recursos e quadro de mecanismos de segurança (4.3). 27 questões novas (S121 a S147).
-- PENDENTE: ainda sem revisão cega independente. Atenção aos itens marcados como Doutrina no FONTES.md (lista de fatores críticos tirada de fonte secundária, sete etapas do NIST SP 800-34, P2P).
+- (Resolvido em 16/12/2026, ver abaixo: a revisão cega das 27 questões foi feita. Em 22/12/2026 as sete etapas do NIST SP 800-34 e o P2P foram conferidos na fonte; a lista de fatores críticos de sucesso continua de fonte secundária, marcada como Doutrina.)
 
 
 ## Revisão cega das questões novas — 16/12/2026
@@ -273,3 +273,56 @@ Resultado: 0 divergências. Nenhum gabarito mudou e nenhuma alternativa mudou de
 
 Correções:
 - S127, comentário: o site frio tem espaço e infraestrutura (energia, comunicação e climatização), sem os equipamentos (NIST SP 800-34 Rev. 1, 3.4.3).
+
+## Revisão Opus 2026-12-22 (passo 2)
+
+(relatório parcial; em andamento)
+
+- Lidos os 15 capítulos. Corrigidos até aqui: cap. 13 e 09 (sites alternativos pelo NIST SP 800-34), cap. 10 (27701:2025 também certifica), cap. 13 (27011:2024), cap. 04 (seção pós-quântica nova).
+
+## Revisão 2026-12-22 (passo 2, Sonnet)
+
+Revisor: Sonnet, depois do relatório parcial do Opus acima (que já tinha lido os 15 capítulos e corrigido os caps. 04, 09, 10 e 13). Não refiz o que ele fez. Fontes, URLs e trechos literais: seção "Revisão 2026-12-22" no fim do FONTES.md.
+
+### O que conferi
+- Os 15 capítulos e as 147 questões, uma a uma (gabarito, outra resposta defensável, comentário que explica cada errada).
+- Contas em node: SHA-256 de "Prefeitura" e "prefeitura" (4634e3d9… × c542ab3e…, 145 bits diferentes); 62^8/10^9 = 60,65 h; 2^56/10^12 = 20,02 h; 2^128/10^12 = 1,08 × 10^19 anos; FAR 8/40.000 = 0,02% e FRR 60/2.000 = 3%; ALE 80.000 × 0,4 × 3 = 96.000; cifra de César (CASA→FDVD, PROVA→SURYD); transposição SEGREDO→SGEOERD; WPS 10^4+10^3 = 11.000; contagem 37+8+14+34 = 93 e os 11 novos. Tudo igual ao texto.
+- Fontes oficiais abertas de novo: Res. CG ICP-Brasil 211 (compilada) e 221, DOC-ICP-04 v8.3, Lei 14.063 art. 5º, LGPD art. 52 e 55-A (Planalto), OWASP Top 10:2025 A05, NIST IR 8547 final, NIST SP 800-61 rev. 3, SP 800-34 rev. 1, SP 800-83 (2005), CVSS (FIRST), Cartilha do CERT.br (livro 4.0 e fascículo Computadores: todas as citações entre aspas dos caps. 14 e 15 conferidas por script).
+- Validações: conferirCapitulo nos 15 capítulos (sem erro; todos com SVG com título; o cap. 15 passou de 1 para 2); contagem de "certa é a mais longa" por capítulo; teste apostilas/test/apostila.test.mjs.
+
+### Corrigido (antes → depois)
+1. **Cap. 06 e S054, validade do A3.** "de 1 a 5 anos" → "até 5 anos" (DOC-ICP-04 v8.3, Tabela 6: A3 "5"; o mínimo de 1 ano não está na norma). A1 passou a "1 ano (regra anterior à Res. 211)".
+2. **Cap. 06, transição da Res. 211 (antes "sem datas", pendente).** Acrescentado, com o texto oficial: cadeia V5 até 02/03/2029 (art. 13); cadeia V10, A1 e A3 só emitidos até **31/03/2027** (art. 14, redação da **Res. 221, de 11/12/2026**; a data antiga, 31/12/2026, está superada). Resumo do capítulo atualizado.
+3. **Cap. 04, pós-quântica.** "NIST IR 8547 ainda em rascunho; só RSA/ECDSA de 112 bits depreciados em 2030" → o IR 8547 foi publicado **final em outubro de 2026**: todos os algoritmos de chave pública vulneráveis ao quântico depreciados depois de 2030 e proibidos depois de 2035; ML-KEM-768 como padrão; HQC e assinatura derivada do FALCON em padronização; simétrica e hash não serão abandonados.
+4. **Cap. 15, lacuna do edital.** O item 4.3 do edital da PGE-RS lista "Outros riscos: Cookies, Códigos móveis, ..."; o capítulo não tinha **cookies**. Acrescentada seção (texto da Cartilha 6.1, conferido) e esquema SVG colorido novo; atualizados a introdução, a caixa de atenção e o resumo. Ainda sem questão de cookies (ver "Falta" abaixo).
+5. **Cap. 15, tabela de mecanismos.** "Política de segurança: Capítulo 10" → "Capítulo 1" (a política é tratada no cap. 01; o cap. 10 só cita o controle 5.1).
+6. **Cap. 13, caixa contra o corpo.** A caixa dizia "Plano de contingência começa pela BIA", mas a figura e a questão S126 (NIST SP 800-34) começam pela política de contingência → "parte da política e da BIA e só vale se for testado".
+7. **Cap. 13, tabela de planos.** PRD "Instalações e infraestrutura" → "Sistemas de informação, em local alternativo" (NIST SP 800-34, 2.2.6: "an information system-focused plan designed to restore operability of the target system, application, or computer facility infrastructure at an alternate site"). Agora concorda com o cap. 09.
+8. **Cap. 10, edital × norma.** O edital pede "organização da segurança, gestão de ativos, segurança em recursos humanos, segurança física, controle de acesso, incidentes e continuidade" (nomes da 27002 antiga) e o capítulo não listava os 14 capítulos de 2013. Acrescentada tabela "capítulo de 2013 → onde está em 2022" (correspondência aproximada, marcada assim; fonte dos nomes: Wikipedia e isms.online, secundárias).
+9. **Cap. 10 e cap. 09, edições.** Nota sobre a ISO/IEC 27000:2026 (julho de 2026, segundo a AFNOR; a página da ISO bloqueou o acesso) e sobre a ISO 22301:2019 + Amd 1:2024 (nova edição em elaboração; não conferi se já saiu).
+10. **Cap. 02.** O guia do NIST para os subtipos de vírus passou a "SP 800-83, edição de 2005" (os trechos de polimórfico/metamórfico/stealth não existem na Rev. 1 de 2013: busca por "polymorph" deu zero).
+11. **S127 (cap. 13).** O enunciado dizia que o site quente tem "dados atualizados" e o comentário dizia que o morno "precisa de dados ou ajustes": nenhuma das duas coisas está no NIST SP 800-34. → enunciado: "já dimensionado e configurado com hardware, infraestrutura e pessoal de apoio"; comentário: o morno "é parcialmente equipado, com parte ou todo o hardware".
+12. **S100 e S091.** "ISO/IEC 27000 apresenta a visão geral e o vocabulário" → "27000:2018", porque a edição de 2026 mudou o foco (visão geral); gabarito não muda.
+13. **Padrão de tamanho da alternativa certa.** Contagem por script (certa estritamente mais longa): cap. 13 = 5 de 9 e cap. 15 = 5 de 9 (limite 3). Reescritas as alternativas de S123, S125, S129 (cap. 13) e S140, S144, S146 (cap. 15); depois: cap. 13 = 2 de 9 e cap. 15 = 2 de 9. Gabarito e posição da certa não mudaram; comentários conferidos com as novas alternativas.
+
+### Contagem final de "certa é a mais longa" (estrito / com empates)
+01: 2/2 · 02: 0/2 · 03: 1/1 · 04: 2/3 · 05: 2/3 · 06: 2/3 · 07: 3/4 · 08: 3/3 · 09: 3/6 · 10: 3/7 · 11: 2/2 · 12: 2/2 · 13: 2/2 · 14: 3/3 · 15: 2/2. Os "empates" dos caps. 09 e 10 são alternativas curtas de mesmo tamanho (ex.: "diferencial" × "incremental", 11 caracteres), que não dão pista.
+Sequência das corretas nas 147 questões: sem padrão (a tabela de posição por capítulo não mudou).
+
+### Pendências antigas resolvidas
+- "Datas de transição da Res. 211 só em fonte secundária" → resolvido com o texto oficial (ver item 2).
+- "Seção 6.7 (P2P), logs e filtro antispam como doutrina" → conferidos no livro da Cartilha (FONTES.md).
+- "Sete etapas do NIST SP 800-34 como doutrina" → conferidas no guia.
+- O trecho "PENDENTE" do cap. 13 a 15 (revisão cega) já estava feito em 16/12/2026; a linha antiga foi marcada como resolvida.
+
+### Continua NÃO verificado (e por quê)
+- ISO/IEC 27000:2026, 27005, 22301 (nova edição) e 27011:2024: a página da ISO devolve bloqueio (Cloudflare) e não foi contornada; só catálogos (AFNOR, ITU) e buscas.
+- Texto das ISO/IEC 27001/27002 (normas pagas): a contagem 37/8/14/34 e os 11 novos agora batem com a lista de nomes e números do isms.online (secundária), mas não com a norma. A correspondência 2013→2022 da tabela do cap. 10 é aproximada, feita pelo revisor.
+- Lista de fatores críticos de sucesso (cap. 13): fonte secundária (artigo de 2007 sobre a ISO 17799/27002:2005), mantida como Doutrina.
+- Ano da tradução ABNT NBR ISO/IEC 27001 (não citado no capítulo).
+- Validade "1 ano" do A1 (regra anterior à Res. 211): não reaberta.
+- Não renderizei o PDF completo; olhei só os SVG do cap. 15 (Edge headless): sem texto cortado.
+
+### Falta (não alterei, por regra)
+- Cookies não têm questão: criar uma ou duas exige novos ids (S148 em diante) e classificação em `banco/pge-rs/classificacao.json`. Sugestão: 2 questões do tipo "cookie de sessão × persistente" e "cookie de terceiros e hábitos de navegação" (texto da Cartilha 6.1).
+- S054 e o cap. 06 ensinam A1 × A3 como "classificação tradicional"; a prova de 2026 em diante pode cobrar a Res. 211 (A3/A4 só pessoa física, SE e AE): há S060 e a caixa do cap. 06; uma questão sobre a Res. 221 (prazo de 31/03/2027) seria nova.

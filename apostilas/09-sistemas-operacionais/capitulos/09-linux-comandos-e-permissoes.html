@@ -223,7 +223,7 @@ u=rwx,g=rx,o=</code></pre>
 <li><code>top</code>: visão em tempo real; a coluna NI mostra o nice; a tecla <kbd>k</kbd> envia um sinal.</li>
 <li><code>kill PID</code> envia <strong>SIGTERM (15)</strong>, o padrão: pede para encerrar, e o processo pode tratar ou até ignorar. <code>kill -9 PID</code> envia <strong>SIGKILL (9)</strong>, que não pode ser capturado nem ignorado.</li>
 <li>Outros sinais: SIGHUP (1), SIGINT (2, o <kbd>Ctrl</kbd>+<kbd>C</kbd>), SIGTSTP (20, o <kbd>Ctrl</kbd>+<kbd>Z</kbd>), SIGSTOP (19) e SIGCONT (18). Números válidos no x86; <code>kill -l</code> lista.</li>
-<li><code>nice -n 10 cmd</code>: inicia com prioridade menor. O nice vai de <strong>−20</strong> (mais favorecido) a <strong>19</strong> (menos); sem <code>-n</code>, soma 10. <code>renice</code> muda um processo que já roda. Usuário comum só <strong>aumenta</strong> o nice; baixar exige root.</li>
+<li><code>nice -n 10 cmd</code>: inicia com prioridade menor. O nice vai de <strong>−20</strong> (mais favorecido) a <strong>19</strong> (menos); sem <code>-n</code>, soma 10. <code>renice</code> muda um processo que já roda. Usuário comum só <strong>aumenta</strong> o nice (baixar exige root, salvo limite <code>RLIMIT_NICE</code> configurado; man7 renice(1)).</li>
 <li><code>cmd &amp;</code> roda em segundo plano; <code>jobs</code> lista; <kbd>Ctrl</kbd>+<kbd>Z</kbd> suspende; <code>bg %1</code> continua em segundo plano; <code>fg %1</code> traz para a frente.</li>
 <li><code>nohup cmd &amp;</code>: o comando ignora o SIGHUP e continua após o logout; se a saída for o terminal, vai para <code>nohup.out</code>.</li>
 </ul>
@@ -252,7 +252,7 @@ $ renice -n 15 -p $!
 <li>s minúsculo = bit especial com x; S maiúsculo = bit especial sem x.</li>
 <li><code>usermod -G</code> sem <code>-a</code> tira o usuário dos outros grupos.</li>
 <li>kill sem número envia SIGTERM (15); SIGKILL (9) não pode ser ignorado.</li>
-<li>Usuário comum só aumenta o nice (menos prioridade); valores negativos exigem root.</li>
+<li>Por padrão, usuário comum só aumenta o nice (menos prioridade); valores negativos exigem root.</li>
 </ul>
 </div>
 

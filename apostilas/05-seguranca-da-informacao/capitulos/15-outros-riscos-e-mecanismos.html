@@ -1,6 +1,6 @@
 <h2>Outros riscos no uso da internet e mecanismos de segurança</h2>
 
-<p>A Cartilha do CERT.br separa um grupo de "outros riscos" que aparecem no uso diário do navegador e do computador: <strong>códigos móveis</strong>, janelas pop-up, <strong>plug-ins, complementos e extensões</strong>, <strong>links patrocinados</strong>, banners, <strong>programas P2P</strong> e <strong>compartilhamento de recursos</strong>. No fim, um quadro reúne os <strong>mecanismos de segurança</strong> que protegem contra esses riscos.</p>
+<p>A Cartilha do CERT.br separa um grupo de "outros riscos" que aparecem no uso diário do navegador e do computador: <strong>cookies</strong>, <strong>códigos móveis</strong>, janelas pop-up, <strong>plug-ins, complementos e extensões</strong>, <strong>links patrocinados</strong>, banners, <strong>programas P2P</strong> e <strong>compartilhamento de recursos</strong>. No fim, um quadro reúne os <strong>mecanismos de segurança</strong> que protegem contra esses riscos.</p>
 
 <svg viewBox="0 0 620 256" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Outros riscos no uso da internet. Códigos móveis: Java, JavaScript e ActiveX executados pelo navegador. Pop-ups: janelas que abrem sozinhas. Plug-ins, complementos e extensões: programas de terceiros dentro do navegador. Links patrocinados e banners: anúncios pagos que podem levar a golpes. P2P: troca de arquivos direto entre usuários. Compartilhamento de recursos: pastas e impressoras abertas na rede.</title>
@@ -57,6 +57,45 @@
 <text x="572" y="224" font-size="12" fill="#17202a" text-anchor="middle">rede</text>
 </svg>
 
+<h3>Cookies</h3>
+<ul>
+<li>"Cookies são pequenos arquivos que são gravados em seu computador quando você acessa sites na Internet e que são reenviados a estes mesmos sites quando novamente visitados." Servem para manter informações como carrinho de compras e preferências de navegação.</li>
+<li>Quanto à duração, o cookie é <strong>de sessão</strong> (temporário), apagado quando o navegador é fechado, ou <strong>persistente</strong>, que fica até expirar ou ser apagado.</li>
+<li>Quanto à origem, é <strong>primário</strong> (first-party), definido pelo site visitado, ou <strong>de terceiros</strong> (third-party), de outro domínio, em geral anúncios ou imagens incorporados à página.</li>
+<li>Riscos: compartilhamento de informações, exploração de vulnerabilidades, autenticação automática ("Lembre-se de mim" é arriscado em computador de terceiros ou infectado), coleta de informações pessoais e coleta de hábitos de navegação por cookies de terceiros de uma mesma empresa de publicidade.</li>
+<li>Prevenção: a Cartilha diz que não é indicado bloquear totalmente os cookies, porque isso pode impedir o uso de alguns sites e serviços. Prefira lista de exceções para sites confiáveis, apagar os cookies ao fechar o navegador, recusar cookies de terceiros e navegar de forma anônima em computador alheio.</li>
+<li>Mudar a configuração vale só para os novos cookies: remova os já gravados para a regra valer para todos.</li>
+</ul>
+<svg viewBox="0 0 620 226" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cookies em três colunas. Duração, em verde: de sessão, apagado ao fechar o navegador; persistente, fica até expirar ou ser apagado. Origem, em laranja: primário, definido pelo site visitado; de terceiros, de outro domínio, em geral anúncios. Riscos, em vermelho: compartilhar informações, explorar vulnerabilidades, autenticação automática, coleta de dados pessoais e coleta de hábitos de navegação.</title>
+<rect x="5" y="4" width="610" height="38" rx="8" fill="#0b4f8f"/>
+<text x="310" y="28" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Cookie: arquivo gravado pelo site e reenviado a ele nas próximas visitas</text>
+<rect x="5" y="56" width="195" height="36" rx="8" fill="#2e7d32"/>
+<text x="102" y="79" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Duração</text>
+<rect x="5" y="96" width="195" height="124" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="102" y="120" font-size="12" font-weight="bold" fill="#17202a" text-anchor="middle">De sessão (temporário)</text>
+<text x="102" y="138" font-size="12" fill="#17202a" text-anchor="middle">some ao fechar o navegador</text>
+<text x="102" y="170" font-size="12" font-weight="bold" fill="#17202a" text-anchor="middle">Persistente</text>
+<text x="102" y="188" font-size="12" fill="#17202a" text-anchor="middle">fica até expirar ou</text>
+<text x="102" y="204" font-size="12" fill="#17202a" text-anchor="middle">ser apagado</text>
+<rect x="212" y="56" width="195" height="36" rx="8" fill="#b5562b"/>
+<text x="310" y="79" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Origem</text>
+<rect x="212" y="96" width="195" height="124" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="310" y="120" font-size="12" font-weight="bold" fill="#17202a" text-anchor="middle">Primário (first-party)</text>
+<text x="310" y="138" font-size="12" fill="#17202a" text-anchor="middle">do site visitado</text>
+<text x="310" y="170" font-size="12" font-weight="bold" fill="#17202a" text-anchor="middle">De terceiros (third-party)</text>
+<text x="310" y="188" font-size="12" fill="#17202a" text-anchor="middle">outro domínio,</text>
+<text x="310" y="204" font-size="12" fill="#17202a" text-anchor="middle">em geral anúncios</text>
+<rect x="419" y="56" width="196" height="36" rx="8" fill="#b3261e"/>
+<text x="517" y="79" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Riscos</text>
+<rect x="419" y="96" width="196" height="124" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<text x="517" y="120" font-size="12" fill="#17202a" text-anchor="middle">compartilhar informações</text>
+<text x="517" y="140" font-size="12" fill="#17202a" text-anchor="middle">explorar vulnerabilidades</text>
+<text x="517" y="160" font-size="12" fill="#17202a" text-anchor="middle">autenticação automática</text>
+<text x="517" y="180" font-size="12" fill="#17202a" text-anchor="middle">coleta de dados pessoais</text>
+<text x="517" y="200" font-size="12" fill="#17202a" text-anchor="middle">coleta de hábitos de navegação</text>
+</svg>
+
 <h3>Códigos móveis</h3>
 <ul>
 <li>"Códigos móveis são utilizados por desenvolvedores para incorporar maior funcionalidade" às páginas: programas e scripts que vêm junto com o site e rodam no seu navegador.</li>
@@ -97,7 +136,7 @@
 <table>
 <thead><tr><th>Mecanismo</th><th>Para que serve</th><th>Visto em</th></tr></thead>
 <tbody>
-<tr><td>Política de segurança</td><td>Define regras, direitos e deveres de quem usa os recursos</td><td>Capítulo 10</td></tr>
+<tr><td>Política de segurança</td><td>Define regras, direitos e deveres de quem usa os recursos</td><td>Capítulo 1</td></tr>
 <tr><td>Notificação de incidentes e abusos</td><td>Avisar o responsável (CSIRT, provedor) para conter o problema</td><td>Capítulo 11</td></tr>
 <tr><td>Contas e senhas</td><td>Autenticar o usuário; senhas fortes e duas etapas</td><td>Capítulo 7</td></tr>
 <tr><td>Criptografia</td><td>Proteger sigilo e integridade dos dados</td><td>Capítulos 4 a 6</td></tr>
@@ -124,6 +163,8 @@
 
 <div class="atencao">
 <ul>
+<li>Cookie de sessão some ao fechar o navegador; o persistente fica até expirar ou ser apagado.</li>
+<li>Cookie de terceiros é de outro domínio, em geral de anúncios, e permite traçar hábitos de navegação.</li>
 <li>Códigos móveis: Java, JavaScript e ActiveX rodam a partir das páginas.</li>
 <li>ActiveX aceito roda com permissão ampla no computador.</li>
 <li>Plug-ins e extensões são programas de terceiros dentro do navegador.</li>
@@ -135,7 +176,7 @@
 
 <div class="resumo">
 <ul>
-<li>Riscos do dia a dia vêm de páginas, anúncios, extensões, P2P e pastas abertas.</li>
+<li>Riscos do dia a dia vêm de cookies, páginas, anúncios, extensões, P2P e pastas abertas.</li>
 <li>Defesas: atualizar, instalar só de fonte confiável, compartilhar o mínimo.</li>
 <li>Mecanismos de segurança se somam: política, senhas, criptografia, backup, logs, antimalware, firewall, antispam.</li>
 </ul>

@@ -748,12 +748,12 @@
     "alternativas": [
       "A1, guardado em token, com validade de 1 ano",
       "A1, com validade de até 5 anos",
-      "A3, com validade de 1 a 5 anos",
+      "A3, com validade de até 5 anos",
       "A3, guardado no computador, com validade de 1 ano",
       "S1, de sigilo, guardado em cartão"
     ],
     "correta": 2,
-    "comentario": "Certa: no A3 a chave fica em cartão inteligente, token criptográfico ou nuvem (HSM remoto), e a validade vai de 1 a 5 anos. As outras: o A1 tem validade de 1 ano; o A1 é um arquivo no computador ou celular, não fica em token; o A3 não fica como arquivo no computador; os certificados de sigilo S1 a S4 servem para cifrar, não para assinar, e foram extintos pela Resolução CG ICP-Brasil nº 211/2024."
+    "comentario": "Certa: no A3 a chave fica em cartão inteligente, token criptográfico ou nuvem (HSM remoto), e a validade máxima é de 5 anos (DOC-ICP-04, tabela 6). As outras: o A1 tem validade de 1 ano; o A1 é um arquivo no computador ou celular, não fica em token; o A3 não fica como arquivo no computador; os certificados de sigilo S1 a S4 servem para cifrar, não para assinar, e foram extintos pela Resolução CG ICP-Brasil nº 211/2024."
   },
   {
     "id": "S055",
@@ -1271,7 +1271,7 @@
       "ISO 31000:2018"
     ],
     "correta": 1,
-    "comentario": "Certa: a ISO/IEC 27001 traz os requisitos do Sistema de Gestão da Segurança da Informação (SGSI) e é a norma da família em que uma organização se certifica. As outras: a 27002 é guia de boas práticas de controles e a própria ISO informa que não se certifica nela; a 27005 orienta a gestão de riscos de segurança da informação, sem certificação; a 27000 traz visão geral e vocabulário; a ISO 31000 dá diretrizes de gestão de riscos para qualquer tipo de risco, não requisitos certificáveis de SGSI."
+    "comentario": "Certa: a ISO/IEC 27001 traz os requisitos do Sistema de Gestão da Segurança da Informação (SGSI) e é a norma da família em que uma organização se certifica. As outras: a 27002 é guia de boas práticas de controles e a própria ISO informa que não se certifica nela; a 27005 orienta a gestão de riscos de segurança da informação, sem certificação; a 27000:2018 traz visão geral e vocabulário; a ISO 31000 dá diretrizes de gestão de riscos para qualquer tipo de risco, não requisitos certificáveis de SGSI."
   },
   {
     "id": "S092",
@@ -1391,13 +1391,13 @@
     "enunciado": "Assinale a afirmativa INCORRETA sobre a família ISO/IEC 27000.",
     "alternativas": [
       "A ISO/IEC 27701:2025 só funciona como extensão da 27001, sem ser norma de gestão independente.",
-      "A ISO/IEC 27000 apresenta a visão geral e o vocabulário do SGSI.",
+      "A ISO/IEC 27000:2018 apresenta a visão geral e o vocabulário do SGSI.",
       "A família ISO/IEC 27035 trata da gestão de incidentes de segurança da informação.",
       "A ISO/IEC 27005 orienta a gestão de riscos de segurança da informação.",
       "No Brasil, a ABNT publica as traduções com o prefixo ABNT NBR."
     ],
     "correta": 0,
-    "comentario": "Certa: está incorreta, porque a 27701:2025 passou a ser uma norma de sistema de gestão independente, que pode ser usada sozinha. As outras estão corretas: a 27005 dá orientação para gerir riscos de segurança da informação; a 27000 define os termos usados pelas demais; a 27035 cobre preparar, detectar, relatar, avaliar, responder e aprender com incidentes; a ABNT publica versões como a ABNT NBR ISO/IEC 27002:2022."
+    "comentario": "Certa: está incorreta, porque a 27701:2025 passou a ser uma norma de sistema de gestão independente, que pode ser usada sozinha. As outras estão corretas: a 27005 dá orientação para gerir riscos de segurança da informação; a 27000:2018 define os termos usados pelas demais; a 27035 cobre preparar, detectar, relatar, avaliar, responder e aprender com incidentes; a ABNT publica versões como a ABNT NBR ISO/IEC 27002:2022."
   },
   {
     "id": "S101",
@@ -1712,11 +1712,11 @@
     "capitulo": "13-implantacao-controles-e-contingencia",
     "enunciado": "Segundo a lógica das normas ISO/IEC 27001 e 27002, os requisitos que orientam a seleção de controles vêm principalmente de:",
     "alternativas": [
-      "Lista de produtos do fornecedor de antivírus.",
-      "Exigência de aplicar todos os controles do Anexo A, sem exceção.",
-      "Apenas da legislação trabalhista.",
+      "Lista de produtos e serviços ofertados pelo fornecedor de antivírus contratado pelo órgão.",
+      "Exigência de aplicar todos os controles do Anexo A, um por um, sem nenhuma exceção ou justificativa.",
+      "Apenas da legislação trabalhista e das normas internas de recursos humanos do órgão, sem outras fontes de requisitos.",
       "Avaliação de riscos, requisitos legais, regulatórios e contratuais e princípios e objetivos do negócio.",
-      "Preferências pessoais do administrador de rede."
+      "Preferências pessoais do administrador de rede e da equipe que opera os equipamentos do órgão."
     ],
     "correta": 3,
     "comentario": "Certa: riscos, leis e contratos, e objetivos do negócio são as três fontes de requisitos. Gosto pessoal e catálogo de fornecedor não são critério. O Anexo A serve para conferir, e controles podem ser excluídos com justificativa. Legislação trabalhista sozinha é só uma parte dos requisitos legais."
@@ -1740,11 +1740,11 @@
     "capitulo": "13-implantacao-controles-e-contingencia",
     "enunciado": "Sobre o plano de contingência de TI, é correto afirmar:",
     "alternativas": [
-      "É o mesmo que a política de senhas.",
-      "Substitui a análise de impacto no negócio.",
-      "Dispensa testes, porque só será usado em emergências.",
+      "É o mesmo documento que a política de senhas, pois as duas tratam do acesso dos usuários aos sistemas e da autenticação.",
+      "Substitui a análise de impacto no negócio, porque já traz o tempo máximo de parada de cada sistema.",
+      "Dispensa testes e revisões, porque só será usado em emergências raras e todos já conhecem o procedimento.",
       "Descreve como manter ou restabelecer um serviço de TI durante uma falha e deve ser testado e mantido atualizado.",
-      "Só se aplica a ataques de negação de serviço."
+      "Só se aplica a ataques de negação de serviço, pois as demais falhas são tratadas pelo plano de backup."
     ],
     "correta": 3,
     "comentario": "Certa: o plano diz como manter ou restabelecer o serviço, e testes e manutenção fazem parte dele. Plano sem teste é hipótese. A BIA vem antes e alimenta o plano. Política de senhas é outra coisa. A contingência cobre qualquer falha, não só ataques."
@@ -1766,7 +1766,7 @@
   {
     "id": "S127",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "Um site alternativo que já possui equipamentos, energia, comunicação e dados atualizados, capaz de assumir a operação em pouco tempo, é classificado como:",
+    "enunciado": "Um site alternativo já dimensionado e configurado com hardware, infraestrutura (energia e comunicação) e pessoal de apoio, pronto para assumir a operação em pouco tempo, é classificado como:",
     "alternativas": [
       "Site quente.",
       "Site estático.",
@@ -1775,7 +1775,7 @@
       "Site morno."
     ],
     "correta": 0,
-    "comentario": "Certa: o site quente está pronto para assumir rapidamente. O morno tem equipamentos, mas precisa de dados ou ajustes. O frio tem espaço e infraestrutura (energia, comunicação e climatização), mas não tem os equipamentos. Espelho de DNS e site estático não são classificações de site alternativo de contingência."
+    "comentario": "Certa: o site quente está pronto para assumir rapidamente. O morno é parcialmente equipado, com parte ou todo o hardware, e leva mais tempo para assumir. O frio tem espaço e infraestrutura (energia, comunicação e climatização), mas não tem os equipamentos. Espelho de DNS e site estático não são classificações de site alternativo de contingência."
   },
   {
     "id": "S128",
@@ -1796,11 +1796,11 @@
     "capitulo": "13-implantacao-controles-e-contingencia",
     "enunciado": "A relação entre plano de continuidade de negócios (PCN) e plano de contingência de TI é que:",
     "alternativas": [
-      "O PCN só trata de ataques cibernéticos.",
-      "O plano de contingência é mais amplo que o PCN.",
-      "São sinônimos exatos.",
-      "O plano de contingência dispensa o PCN.",
-      "O PCN trata da continuidade dos processos do órgão como um todo, e o plano de contingência trata da manutenção ou retomada de um serviço de TI, sendo parte desse esforço."
+      "O PCN só trata de ataques cibernéticos, e por isso não se aplica a desastres naturais nem a falhas de equipamento.",
+      "O plano de contingência é mais amplo que o PCN, pois abrange todos os processos do órgão, e não apenas os que dependem de TI, e por isso o substitui.",
+      "São sinônimos exatos: os dois planos têm o mesmo escopo, o mesmo foco e o mesmo conteúdo, e só mudam de nome.",
+      "O plano de contingência dispensa o PCN, já que restabelecer o serviço de TI basta para garantir o negócio.",
+      "O PCN trata dos processos do órgão como um todo; o plano de contingência trata da retomada de um serviço de TI, como parte desse esforço."
     ],
     "correta": 4,
     "comentario": "Certa: o PCN olha o negócio inteiro e a contingência olha o serviço de TI, como peça da continuidade. Não são sinônimos, a contingência não é mais ampla, o PCN não se limita a ataques e um não dispensa o outro."
@@ -1950,11 +1950,11 @@
     "capitulo": "15-outros-riscos-e-mecanismos",
     "enunciado": "Sobre os componentes ActiveX, é correto afirmar:",
     "alternativas": [
-      "São usados apenas para bloquear pop-ups.",
-      "São um tipo de filtro antispam.",
-      "Depois que o usuário aceita o certificado do componente, ele é executado e pode realizar qualquer tipo de ação no computador.",
-      "Rodam sempre isolados, sem acesso ao computador.",
-      "Substituem o firewall pessoal."
+      "São componentes usados apenas para bloquear janelas de pop-up e anúncios nas páginas visitadas pelo usuário.",
+      "São um tipo de filtro antispam instalado no leitor de e-mail para separar as mensagens indesejadas.",
+      "Depois que o usuário aceita o certificado do componente, ele é executado e pode realizar qualquer ação no computador.",
+      "Rodam sempre isolados do sistema, sem permissão para acessar arquivos ou instalar programas, mesmo com o certificado aceito.",
+      "Substituem o firewall pessoal, pois já bloqueiam as conexões não autorizadas que chegam pela rede."
     ],
     "correta": 2,
     "comentario": "Certa: aceito o certificado, o ActiveX roda com permissão ampla. Ele não é isolado, não serve para bloquear pop-ups, não é filtro antispam e não substitui o firewall."
@@ -2006,11 +2006,11 @@
     "capitulo": "15-outros-riscos-e-mecanismos",
     "enunciado": "Uma recomendação de segurança para o compartilhamento de recursos (pastas e impressoras) em rede é:",
     "alternativas": [
-      "Aceitar pedidos de compartilhamento de qualquer pessoa.",
-      "Compartilhar todas as pastas com permissão total para \"Todos\".",
+      "Aceitar pedidos de compartilhamento de qualquer pessoa que ofereça ajuda ou diga ser do suporte de TI.",
+      "Compartilhar todas as pastas do computador com permissão total de leitura e gravação para o grupo Todos.",
       "Desabilitar o compartilhamento quando não for usado e compartilhar pelo tempo mínimo necessário.",
-      "Deixar os compartilhamentos sem senha para facilitar o acesso.",
-      "Desativar o antimalware para não atrapalhar a cópia."
+      "Deixar os compartilhamentos sem senha e sem prazo para facilitar o acesso de colegas de qualquer setor.",
+      "Desativar o antimalware durante a cópia dos arquivos para que a transferência na rede fique mais rápida."
     ],
     "correta": 2,
     "comentario": "Certa: desabilitar o que não se usa e compartilhar pelo tempo mínimo são recomendações da Cartilha. Permissão total para todos, ausência de senha, aceitar estranhos e desligar o antimalware aumentam o risco."
@@ -2034,11 +2034,11 @@
     "capitulo": "15-outros-riscos-e-mecanismos",
     "enunciado": "Janelas de pop-up são:",
     "alternativas": [
-      "Programas de troca de arquivos entre usuários.",
-      "Janelas abertas apenas pelo sistema operacional para instalar atualizações.",
+      "Programas de troca de arquivos entre usuários, como o BitTorrent, que abrem uma janela a cada download.",
+      "Janelas abertas apenas pelo sistema operacional, com a permissão do usuário, para instalar as atualizações.",
       "Janelas que aparecem automaticamente e sem permissão, podendo exibir propaganda ou levar a sites maliciosos.",
-      "Certificados digitais exibidos pelo navegador.",
-      "Registros de eventos do firewall."
+      "Certificados digitais exibidos pelo navegador para provar a identidade do site ao usuário, antes de abrir a página.",
+      "Registros de eventos do firewall pessoal, com data, hora e origem das conexões bloqueadas no computador."
     ],
     "correta": 2,
     "comentario": "Certa: abrem sozinhas e podem levar a propaganda ou a golpes. Não são exclusivas de atualizações do sistema, não são certificados, não são programas P2P e não são registros de firewall."

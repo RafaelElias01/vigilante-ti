@@ -118,7 +118,7 @@ pseudocódigo foi traduzido para Python e rodado.
 ### NÃO CONFERIDO
 
 - NÃO CONFERIDO: o paralelogramo como símbolo de entrada/saída de dados no fluxograma. As páginas abertas (UFU, UVV, UDESC, UFES) não nomeiam a forma; a UVV usa "entrada manual" e "display", e a UFES diz que as formas variam por dispositivo. O capítulo usa o paralelogramo como "entrada/saída de dados", que é o uso mais comum em apostilas.
-- NÃO CONFERIDO em documentação: a frase da JLS 15.21.3 sobre == entre referências e a frase do String.intern() sobre literais "interned" (a página da JLS e a do javadoc cortaram antes dessas seções). O comportamento foi conferido rodando (ver acima).
+- (antes NÃO CONFERIDO; RESOLVIDO em 22/12/2026, ver o fim do arquivo) a frase da JLS 15.21.3 sobre == entre referências e a frase do String.intern() sobre literais "interned" (a página da JLS e a do javadoc cortaram antes dessas seções). O comportamento foi conferido rodando (ver acima).
 - NÃO CONFERIDO: a ordem de precedência entre e, ou e xou no VisuAlg. O tutorial da UFPE só diz que "nao" "Tem a maior precedência entre os operadores lógicos"; o documento do IMD lista "E (3), OU (2), NAO (1)" sem explicar se 1 é a maior ou a menor. O capítulo não afirma essa ordem para o VisuAlg; a ordem não > e > ou do capítulo vem da documentação do Python.
 
 ### Onde as fontes discordam
@@ -330,7 +330,7 @@ da questão A070, rodado de propósito: o gcc avisa use-after-free e o valgrind 
 - Quadrática — https://xlinux.nist.gov/dads/HTML/quadraticprb.html — "The space between places in the sequence increases quadratically."
 - Hash duplo — https://xlinux.nist.gov/dads/HTML/doublehashng.html — "searching the table for an empty place at intervals given by a different hash function."
 - Agrupamento primário — https://xlinux.nist.gov/dads/HTML/primaryClustering.html — "The tendency for some collision resolution schemes to create long runs of filled slots" ; linearprobng.html — "Even with a moderate load factor, primary clustering tends to slow retrieval."
-- NÃO CONFERIDO: o nome "agrupamento secundário" para a sondagem quadrática (a busca da entrada do NIST bateu no limite de buscas da ferramenta). O fato em si (chaves com o mesmo h seguem a mesma sequência quadrática) decorre da fórmula e aparece na saída de code-C/c09_sondagem.py. Usado no capítulo 09 e no comentário da A090.
+- (antes NÃO CONFERIDO; já resolvido pelo revisor R2 com o NIST, ver REVISAO.md) o nome "agrupamento secundário" para a sondagem quadrática (a busca da entrada do NIST bateu no limite de buscas da ferramenta). O fato em si (chaves com o mesmo h seguem a mesma sequência quadrática) decorre da fórmula e aparece na saída de code-C/c09_sondagem.py. Usado no capítulo 09 e no comentário da A090.
 - Fator de carga — https://xlinux.nist.gov/dads/HTML/loadfactor.html — "The number of elements in a hash table divided by the number of slots." ; st-hash.html — "N/M : fator de carga (load factor)"
 - α ≤ 1/2 na sondagem linear — st-hash.html — "Convém manter α ≤ 1/2 (ou seja, N ≤ M/2)."
 - Redimensionar para cerca do dobro — hash.html — "escolhendo um novo valor de M que seja aproximadamente o dobro do anterior"
@@ -339,7 +339,7 @@ da questão A070, rodado de propósito: o gcc avisa use-after-free e o valgrind 
 - Médio O(1), pior O(n) — https://docs.python.org/3/builtins/time-complexity.html — "In the worst case, when every key hashes to the same value, each of the O(1) operations below instead takes O(n) time."
 - HashMap — https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashMap.html — "Constructs an empty HashMap with the default initial capacity (16) and the default load factor (0.75)." / "This class makes no guarantees as to the order of the map." / tabela refeita com "approximately twice the number of buckets"
 - equals/hashCode — https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html — "If two objects are equal according to the equals method, then calling the hashCode method on each of the two objects must produce the same integer result."
-- record gera equals e hashCode — NÃO CONFERIDO em fonte (a busca na página Record bateu no limite); conferido rodando code-C/C09Hash.java (a busca por um record novo e igual achou "Pelotas"). O `null` do Cpf sem hashCode é o resultado da execução; depende do hashCode de identidade e, em tese, poderia coincidir.
+- record gera equals e hashCode — (antes NÃO CONFERIDO; RESOLVIDO em 22/12/2026 pela JLS §8.10.3, ver o fim do arquivo) (a busca na página Record bateu no limite); conferido rodando code-C/C09Hash.java (a busca por um record novo e igual achou "Pelotas"). O `null` do Cpf sem hashCode é o resultado da execução; depende do hashCode de identidade e, em tese, poderia coincidir.
 - Chave hasheável — https://docs.python.org/pt-br/3/glossary.html — "Um objeto é hasheável se tem um valor de hash que nunca muda durante seu ciclo de vida" / "contêineres mutáveis (tais como listas ou dicionários) não são"
 - Chaves imutáveis e ordem de inserção do dict — https://docs.python.org/pt-br/3/tutorial/datastructures.html — "dicionários são indexados por chaves (keys), que podem ser de qualquer tipo imutável" / "na ordem de inserção"
 - hashlib — https://docs.python.org/pt-br/3/library/hashlib.html — "Estão incluídos os algoritmos de hash seguros FIPS SHA224, SHA256, SHA384 e SHA512"
@@ -392,8 +392,8 @@ Páginas abertas com WebFetch nesta sessão (15/12/2026). Os endereços www.ime.
 - Kahn e detecção de ciclo: conferido rodando code-D/10-cap-kahn.py.
 - Matriz em C (graus de entrada e saída): conferido rodando code-D/10-cap-matriz.c.
 - Questões: A092, A093, A100 conferidas rodando code-D/q-A092.c, q-A093.c, q-A100.c; A092 a A095 (alternativas erradas) com code-D/q-A09x-verifica.py; A097 com code-D/q-A097.py.
-- NÃO CONFERIDO (sem fonte externa aberta): "árvore com V vértices tem exatamente V − 1 arestas" (nenhuma das páginas abertas traz a frase; os exemplos rodados dão 5 arestas para 6 vértices). Base das questões A095 e A099.
-- NÃO CONFERIDO: equivalência O(E log E) = O(E log V) para Kruskal (dedução: E ≤ V², logo log E ≤ 2 log V).
+- (antes NÃO CONFERIDO; RESOLVIDO em 22/12/2026, ver o fim do arquivo) "árvore com V vértices tem exatamente V − 1 arestas" (nenhuma das páginas abertas traz a frase; os exemplos rodados dão 5 arestas para 6 vértices). Base das questões A095 e A099.
+- (antes NÃO CONFERIDO; RESOLVIDO em 22/12/2026, ver o fim do arquivo) equivalência O(E log E) = O(E log V) para Kruskal (dedução: E ≤ V², logo log E ≤ 2 log V).
 
 ### 11-orientacao-a-objetos-na-pratica
 
@@ -470,7 +470,7 @@ Itens do edital PGE-RS 2021 que faltavam: JavaScript e os paradigmas declarativo
   - UDDI — ajuda do Eclipse sobre UDDI (help.eclipse.org, Web Tools Platform) — páginas brancas, amarelas (NAICS, ISO 3166, UNSPSC) e verdes.
   - GraphQL — https://graphql.org/learn/ e https://graphql.org/learn/schema/ — "a query language for APIs and a runtime for fulfilling those queries with your existing data"; Query, Mutation, Subscription; Int, Float, String, Boolean, ID.
 - **Cap. 17 (PHP):**
-  - O que é PHP — https://www.php.net/manual/en/intro-whatis.php — "the code is executed on the server, generating HTML which is then sent to the client"
+  - O que é PHP — https://www.php.net/manual/en/introduction.php (a URL antiga intro-whatis.php dá 404 em 22/12/2026) — "the code is executed on the server, generating HTML which is then sent to the client"
   - Sessões — https://www.php.net/manual/en/session.examples.basic.php e https://www.php.net/manual/en/intro.session.php
   - setcookie — https://www.php.net/manual/en/function.setcookie.php — antes de qualquer saída; $_COOKIE só na próxima carga.
   - Superglobais — https://www.php.net/manual/en/language.variables.superglobals.php
@@ -486,3 +486,45 @@ Itens do edital PGE-RS 2021 que faltavam: JavaScript e os paradigmas declarativo
   - Spring Boot — https://spring.io/projects/spring-boot — "stand-alone, production-grade"; servidores embutidos; "no requirement for XML configuration".
 - **Saídas conferidas rodando:** Node 22 (closure 1 2 3; var 3 3 3 e let 0 1 2; 0=='0' true e 0==='0' false; filter/map/reduce [8,10,11] e 29; ordem A, B, C; JSON.parse com aspas simples dá SyntaxError; servidor http na porta 3000 devolvendo {"ok":true,"rota":"/teste"}); PHP 8.3 (interpolação, dobro(21)=42, comparações, htmlspecialchars, session.name = PHPSESSID); xmllint (turma.xml valida contra o XSD; "sete" falha como xs:decimal; tags cruzadas dão "Opening and ending tag mismatch").
 - NÃO CONFERIDO com fonte: lista das seis restrições do REST e definição de métodos seguros e idempotentes (resumo comum da tese de Fielding e da RFC 9110, não reabertos hoje); nomes do WSDL 1.1 (message, portType, port); detalhes do motor de templates do Ember (HTMLBars, Glimmer); exemplos de Spring e Vue não foram executados (sem Java Spring nem Vue instalados aqui).
+
+
+## Revisão 2026-12-22 (passo 2, Sonnet): pendências resolvidas e fontes novas
+
+Páginas baixadas inteiras com curl em 22/12/2026 e buscadas com grep (não só lidas por resumo). Onde a fonte é a Wikipédia, está dito: é fonte secundária.
+
+### Resolvido com fonte
+
+- JLS 17 §3.10.5 — https://docs.oracle.com/javase/specs/jls/se17/html/jls-3.html — "a string literal always refers to the same instance of class String. This is because string literals - or, more generally, strings that are the values of constant expressions (§15.29) - are "interned" so as to share unique instances, as if by execution of the method String.intern". Sustenta `a == b` verdadeiro para dois literais iguais (cap. 03, A023).
+- JLS 17 §15.21.3 — https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html — "At run time, the result of == is true if the operand values are both null or both refer to the same object or array; otherwise, the result is false."
+- String.intern — https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html — "All literal strings and string-valued constant expressions are interned."
+- JLS 17 §8.8.7 e §8.8.9 — https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html — "the constructor body implicitly begins with a superclass constructor invocation "super();", an invocation of the constructor of its direct superclass that takes no arguments" e "If a class contains no constructor declarations, then a default constructor is implicitly declared." Sustenta o cap. 11 e a A101.
+- JLS 17 §8.10.3 (record) — mesma página do §8.8 — "A method public final boolean equals(Object) that returns true if and only if the argument is an instance of R, and the current instance is equal to the argument instance at every record component of R" e "A method public final int hashCode() that returns a hash code value derived from the hash code values at every record component of R."
+- RFC 9110 §9.2.1 e §9.2.2 — https://www.rfc-editor.org/rfc/rfc9110.txt — "the GET, HEAD, OPTIONS, and TRACE methods are defined to be safe" e "PUT, DELETE, and safe request methods are idempotent". O cap. 16 não citava o TRACE; corrigido.
+- Kruskal em O(E log E) = O(E log V) — https://en.wikipedia.org/wiki/Kruskal%27s_algorithm (secundária) — "Kruskal's algorithm can be shown to run in time O(E log E) time, with simple data structures. This time bound is often written instead as O(E log V), which is equivalent for graphs with no isolated vertices".
+- Árvore tem V − 1 arestas — https://en.wikipedia.org/wiki/Tree_(graph_theory) (secundária) — "a tree is an undirected graph in which every pair of distinct vertices is connected by exactly one path, or equivalently, a connected acyclic undirected graph"; o quadro da página traz "Edges v − 1".
+- Bellman-Ford — https://en.wikipedia.org/wiki/Bellman%E2%80%93Ford_algorithm (secundária) — "|V|−1 ... iterations" e "If a graph contains a "negative cycle" ... that is reachable from the source, then there is no cheapest path".
+- REST, restrições — Fielding, tese, cap. 5, https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm — seções 5.1.2 Client-Server, 5.1.3 Stateless, 5.1.4 Cache, 5.1.5 Uniform Interface, 5.1.6 Layered System e 5.1.7 Code-On-Demand ("An optional constraint allows us to design an architecture that supports the desired behavior in the general case").
+- WSDL 1.1 — https://www.w3.org/TR/2001/NOTE-wsdl-20010315 — "portType, which is a set of abstract operations" e "port, which specifies an address for a binding, thus defining a single communication endpoint"; message, binding e service também aparecem na nota.
+- Ember — https://en.wikipedia.org/wiki/Ember.js (secundária) — "utilizes a component-service pattern"; "Ember follows convention over configuration (CoC), and the don't repeat yourself (DRY) principle"; "HTMLBars is a variation of Handlebars that builds DOM elements rather than a String"; criado por Yehuda Katz; "Release 8 December 2011". A frase sobre o motor "depois Glimmer" saiu do capítulo 18: não confirmada.
+- ReactiveX — https://reactivex.io/intro.html — "An Observable is the asynchronous/push “dual” to the synchronous/pull Iterable" (a página traz "dual" entre aspas; conferido de novo em 22/12/2026 no HTML baixado. A frase não está em documentation/observable.html).
+- Spring Boot 4 sem Undertow — https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide — "Spring Boot 4 requires a Servlet 6.1 baseline, with which Undertow is not yet compatible. As a result, Undertow support is dropped".
+- Existência da ISO 5807 — https://pt.wikipedia.org/wiki/Fluxograma (secundária) — "O padrão atual, ISO 5807, foi revisado em 1985". O site da ISO devolveu 403 (não contornado).
+- Paradigmas (cap. 12) — https://en.wikipedia.org/wiki/Programming_paradigm (secundária) — "Imperative – code directly controls execution flow and state change" e "Declarative – code declares properties of the desired result, but not how to compute it"; https://en.wikipedia.org/wiki/Structured_programming — "characterized by source code that uses block-based source code structure to encode control flow such as sequence, selection ... and iteration".
+- Aspas das fontes dos caps. 13 a 19 e das questões A121–A183 conferidas por script contra o texto baixado (67 trechos em inglês achados; os que o script não achou eram só falhas do recorte de aspas ou saída de programa, como a do xmllint).
+
+### Código executado em 22/12/2026 (por quem revisou)
+
+- Java: JDK 17.0.18 (`java T1.java`) rodou as questões A002, A011, A015, A023, A033, A050, A068, A088, A101, A103, A104, A106, A110, A112, A116 e A120: todas batem com o gabarito.
+- JavaScript: Node 24.15 rodou o código do cap. 13 (closure `1 2 3`; var `3 3 3`; let `0 1 2`; `0 == '0'` true; ordem A, B, C do event loop).
+- Porta em JavaScript de trechos em Python que não pude executar (sem Python): BFS e DFS do cap. 10 (`A B C D E F G` e `A B D G E C F`), Dijkstra (`A C B D E F`, distâncias 0, 3, 2, 8, 9, 12), Kruskal (peso 13), Shell (`1 7 5 2 9 8 6 3`), radix, contagem de chamadas de fib (15, 177, 2.692.537) e teste de estabilidade (seleção, quick com `<=` e heap invertem 2c e 2a). Todos batem com o texto.
+- Dijkstra do capítulo com aresta negativa: o código do capítulo (sem conjunto de fechados, reinsere na fila) dá B = 1 no grafo A→B (2), A→C (3), C→B (−2); a versão clássica com conjunto de fechados dá B = 2. O capítulo 10 passou a dizer isso.
+
+### Continua NÃO CONFERIDO
+
+- O paralelogramo como símbolo de entrada/saída na ISO 5807 (norma paga; site da ISO recusou a conexão). Uso comum em apostilas e sites de ensino.
+- Precedência entre e, ou e xou no VisuAlg (o capítulo não afirma).
+- `p->campo` equivale a `(*p).campo`: a cppreference (https://en.cppreference.com/w/c/language/operator_member_access) diz "a -> b access member b of struct or union pointed to by a", sem a palavra "equivalente"; confirmado por execução anterior (code-C/c07_lista.c, não reexecutada: sem compilador C nesta máquina).
+- Desfazer e botão voltar como exemplos de pilha; "Python não tem exceção verificada"; definição de forte × fraca (exemplos ilustrativos ou sem definição oficial única; os capítulos avisam).
+- WS-Security, WS-Addressing e WS-ReliableMessaging como "normas de apoio" do SOAP e SOAP por SMTP (cap. 16): nomes de especificações conhecidas, não abertos nesta revisão.
+- Exemplos de Spring (cap. 19) e de Vue (cap. 18) não executados; saídas de PHP 8.3 e xmllint do cap. 15 e 17 vieram da execução dos escritores (sem PHP nem xmllint nesta máquina).
+- Programas em C e em Python dos caps. 01 a 12: não reexecutados (sem gcc nem Python); rastreados à mão nesta revisão, e executados pelos revisores de 15/12.

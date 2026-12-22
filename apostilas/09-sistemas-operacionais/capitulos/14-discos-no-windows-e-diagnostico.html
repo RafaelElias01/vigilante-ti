@@ -7,9 +7,9 @@
 <thead><tr><th>Item</th><th>MBR</th><th>GPT</th></tr></thead>
 <tbody>
 <tr><td>Partições</td><td>Até 4 primárias, ou 3 primárias e 1 estendida com unidades lógicas</td><td>Até 128 partições primárias no Windows</td></tr>
-<tr><td>Tamanho máximo do disco</td><td>Cerca de 2 TB</td><td>Muito maior (zettabytes)</td></tr>
-<tr><td>Firmware</td><td>BIOS legado</td><td>UEFI (exigido pelo Windows 11 para o disco de inicialização)</td></tr>
-<tr><td>Proteção</td><td>Uma tabela só</td><td>Cópia de segurança da tabela no fim do disco e verificação CRC</td></tr>
+<tr><td>Tamanho máximo do disco</td><td>Cerca de 2 TB (endereço de 32 bits, setores de 512 bytes: 2,2 TB)</td><td>Muito maior: até 2<sup>64</sup> blocos lógicos</td></tr>
+<tr><td>Firmware</td><td>BIOS legado</td><td>UEFI (em PC com UEFI, o disco com o Windows precisa ser GPT; o Windows 11 exige firmware UEFI)</td></tr>
+<tr><td>Proteção</td><td>Uma tabela só</td><td>Tabela replicada (cópia) e protegida por verificação CRC</td></tr>
 </tbody>
 </table>
 <ul>
@@ -58,7 +58,7 @@
 <li><strong>Gerenciamento de Disco</strong> (diskmgmt.msc): inicializar disco (MBR ou GPT), criar, formatar, <strong>estender</strong> e <strong>diminuir</strong> volume, trocar letra, marcar partição como ativa.</li>
 <li><strong>diskpart</strong> (linha de comando): list disk, select disk 1, clean, convert gpt, create partition primary, format fs=ntfs quick, assign letter=E. O clean apaga a tabela do disco selecionado, então conferir o disco antes é essencial.</li>
 <li><strong>chkdsk</strong>: verifica o sistema de arquivos; /f corrige erros, /r procura setores defeituosos e recupera o que der.</li>
-<li><strong>Otimizar unidades</strong> (defrag): desfragmenta HD; em SSD o Windows envia o comando TRIM em vez de desfragmentar.</li>
+<li><strong>Otimizar unidades</strong> (defrag): desfragmenta HD; em SSD a otimização envia o comando TRIM (retrim) para avisar quais blocos estão livres; não é a desfragmentação de HD (a Microsoft chama o envio de "retrim").</li>
 <li>Sistemas de arquivos: <strong>NTFS</strong> (permissões, criptografia, cotas), <strong>ReFS</strong> (servidores, integridade de dados), <strong>FAT32</strong> e <strong>exFAT</strong> (pendrives e cartões). <strong>BitLocker</strong> criptografa o volume inteiro.</li>
 </ul>
 

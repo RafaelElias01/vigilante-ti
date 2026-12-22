@@ -1360,7 +1360,7 @@
   {
     "id": "E098",
     "capitulo": "10-qualidade-e-maturidade",
-    "enunciado": "Sobre os níveis de maturidade do MR-MPS-SW, segundo o Guia Geral MPS de Software:2024 da Softex, assinale a correta.",
+    "enunciado": "Sobre os níveis de maturidade do MR-MPS-SW, segundo o Guia Geral MPS de Software da Softex, assinale a correta.",
     "alternativas": [
       "O nível G, Gerenciado, é o mais alto, e o nível A, Inicial, é o mais baixo.",
       "São cinco níveis, de A a E, numerados da mesma forma que os do CMMI.",
@@ -1699,12 +1699,12 @@
     "enunciado": "Em um diagrama de fluxo de dados, é uma ligação permitida:",
     "alternativas": [
       "Fluxo direto de uma entidade externa para um depósito de dados.",
-      "Fluxo de um processo para um depósito de dados.",
-      "Fluxo direto entre duas entidades externas.",
       "Fluxo sem nome entre duas entidades externas.",
+      "Fluxo direto entre duas entidades externas.",
+      "Fluxo de um processo para um depósito de dados.",
       "Fluxo direto entre dois depósitos de dados."
     ],
-    "correta": 1,
+    "correta": 3,
     "comentario": "Certa: processo grava em depósito. As demais ligações não passam por um processo: entidade com entidade, depósito com depósito e entidade com depósito não são permitidas no DFD."
   },
   {
@@ -1810,13 +1810,13 @@
     "capitulo": "14-xp-gestao-agil-e-canvas",
     "enunciado": "No Project Model Canvas, os blocos Justificativas, Objetivo SMART e Benefícios respondem à pergunta:",
     "alternativas": [
-      "Por quê?",
-      "O quê?",
       "Como?",
+      "O quê?",
+      "Por quê?",
       "Quando e quanto?",
       "Quem?"
     ],
-    "correta": 0,
+    "correta": 2,
     "comentario": "Certa: Por quê. O quê reúne produto e requisitos. Quem reúne stakeholders, fatores externos e equipe. Como reúne premissas, entregas e restrições. Quando e quanto reúne riscos, linha do tempo e custos."
   },
   {
@@ -1966,12 +1966,12 @@
     "alternativas": [
       "Gerenciamento de Requisitos, Planejamento do Projeto e Gerência de Configuração.",
       "Verificação e Desenvolvimento de Requisitos.",
-      "Inovação Organizacional e Análise Causal.",
+      "Gestão do Desempenho Organizacional e Análise Causal.",
       "Definição do Processo Organizacional e Treinamento.",
       "Solução Técnica, Integração do Produto e Validação."
     ],
     "correta": 0,
-    "comentario": "Certa: REQM, PP e CM estão no nível 2. Solução Técnica, Integração e Validação são de Engenharia, no nível 3. Análise Causal e gestão de desempenho estão no nível 5. Definição do Processo e Treinamento são do nível 3. Verificação e Desenvolvimento de Requisitos também são do nível 3."
+    "comentario": "Certa: REQM, PP e CM estão no nível 2. Solução Técnica, Integração e Validação são de Engenharia, no nível 3. Gestão do Desempenho Organizacional (OPM, que na versão 1.2 se chamava Inovação Organizacional) e Análise Causal são do nível 5. Definição do Processo e Treinamento são do nível 3. Verificação e Desenvolvimento de Requisitos também são do nível 3."
   },
   {
     "id": "E142",
@@ -2006,11 +2006,11 @@
     "capitulo": "15-processos-testes-e-ferramentas",
     "enunciado": "No GitLab CI/CD, o arquivo que define estágios, jobs e scripts do pipeline é o:",
     "alternativas": [
-      ".gitignore.",
-      "package.json.",
-      "Dockerfile.",
-      ".gitlab-ci.yml.",
-      "README.md."
+      ".gitignore, que lista os arquivos que o Git não deve rastrear.",
+      "package.json, que descreve as dependências de um projeto Node.",
+      "Dockerfile, que descreve como montar a imagem de um contêiner.",
+      ".gitlab-ci.yml, que fica na raiz do repositório do projeto.",
+      "README.md, que traz a documentação inicial do projeto."
     ],
     "correta": 3,
     "comentario": "Certa: .gitlab-ci.yml. package.json descreve um projeto Node. Dockerfile monta a imagem de contêiner. README documenta. .gitignore lista o que o Git ignora."
@@ -2048,11 +2048,11 @@
     "capitulo": "15-processos-testes-e-ferramentas",
     "enunciado": "A ISO/IEC 15504 (SPICE) avalia processos em duas dimensões, que são:",
     "alternativas": [
-      "Custo e prazo.",
-      "Usuário e sistema.",
-      "Hardware e software.",
+      "Custo e prazo de cada projeto avaliado.",
+      "Usuário e sistema, vistos separadamente.",
+      "Hardware e software do ambiente avaliado.",
       "Processo e capacidade.",
-      "Escopo e risco."
+      "Escopo e risco de cada processo."
     ],
     "correta": 3,
     "comentario": "Certa: dimensão de processo e dimensão de capacidade. Custo, prazo, escopo e risco são variáveis de projeto. Usuário e sistema, hardware e software não são as dimensões da norma."

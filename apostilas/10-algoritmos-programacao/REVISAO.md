@@ -284,3 +284,49 @@ Correções:
 - A125, comentário: "resolvida" trocado por "assentada (cumprida ou rejeitada)" (MDN, Promise).
 - A158, comentário: aviso de que "${nome}" está obsoleta desde o PHP 8.2 (testado no PHP 8.3.6).
 - A183, comentário, e capítulo 19: o Undertow saiu dos servidores embutidos no Spring Boot 4.0 (guia de migração do Spring Boot 4.0).
+
+
+## Revisão 2026-12-22 (passo 2, Sonnet)
+
+Escopo: os 19 capítulos e as 183 questões, como prova. Máquina sem gcc e sem Python: rodei Java 17 e Node; o resto foi rastreado à mão ou portado para JavaScript (ver FONTES.md, seção "Revisão 2026-12-22").
+
+### O que conferi
+
+- Cada capítulo e cada questão lidos; cada trecho de código das questões rastreado à mão (saída esperada), e rodados em Java 17: A002, A011, A015, A023, A033, A050, A068, A088, A101, A103, A104, A106, A110, A112, A116, A120 (16 questões, 0 divergências). Código do cap. 13 rodado no Node. Algoritmos de grafos, hash, Shell, radix, fib e estabilidade portados para JavaScript: todas as saídas do texto conferem.
+- Gabarito: 183 de 183 questões com uma única resposta defensável; nenhum gabarito mudou, nenhum id nem ordem mudou.
+- Posição da certa: caps. 01 a 12 com 2 de cada letra; caps. 13 a 19 variados; nenhuma sequência de 3 iguais no banco, exceto dois "EEE" nos caps. 13 a 19; contagem total A 35, B 37, C 36, D 36, E 39.
+- Alternativa certa estritamente mais longa (script): no máximo 3 por capítulo (caps. 06, 11, 12 e 15 com 3; os demais com 0 a 2); empates só de tamanho em respostas numéricas ou de sequências.
+- Caixas atencao e resumo e tabelas-resumo comparadas com o corpo e com os comentários: 2 contradições achadas (abaixo).
+- conferirCapitulo em todos os 19 capítulos: sem erro; cada capítulo tem de 2 a 4 esquemas SVG com <title>.
+- Citações em inglês dos caps. 13 a 19 contra o texto baixado das fontes: 67 achadas; 1 inexata (abaixo).
+- `node --test apostilas/test/apostila.test.mjs`: 22 testes, todos passam.
+
+### Corrigido (antes → depois)
+
+1. Cap. 06, parágrafo da contagem e radix: "Ordenação por comparação nunca passa de Ω(n log n)" (lido como limite superior) → "Toda ordenação por comparação precisa de Ω(n log n) comparações no pior caso: não dá para ser mais rápida".
+2. Cap. 06, resumo: "Contagem ... e radix ... são estáveis" contradizia o corpo ("a versão com soma acumulada é estável") → "Contagem (com soma acumulada) ... e radix ...".
+3. Cap. 09: "O hash duplo ... evita os dois [agrupamentos]" contradizia a caixa de atenção ("reduz os dois") → "reduz os dois".
+4. Cap. 10, ordenação topológica: "é uma fila de todos os vértices" (fila é outra estrutura) → "é uma sequência".
+5. Cap. 10, Dijkstra com peso negativo: o texto dizia que a versão clássica erra, mas o código mostrado no capítulo (reinsere na fila, sem conjunto de fechados) acerta o grafo do exemplo (testado: B = 1) → texto explica a diferença e mantém a regra "Dijkstra exige pesos não negativos".
+6. Cap. 13, event loop: citava "No exemplo, a saída foi A, B e só então C" sem exemplo no capítulo → exemplo de uma linha incluído e testado no Node.
+7. Cap. 13 e A127: a citação do ReactiveX omitia as aspas de "dual" → citação literal.
+8. Cap. 16, métodos seguros: "GET, HEAD, OPTIONS" → "GET, HEAD, OPTIONS e TRACE" (RFC 9110 §9.2.1); idempotentes: "GET, PUT, DELETE" → "PUT, DELETE e todos os seguros, como o GET" (§9.2.2). Acrescentada a indicação de que SOA em geral e microsserviços estão na apostila 08, capítulo 8 (itens do edital PGE-RS E3.5 e do da Câmara).
+9. Cap. 18, Ember: "o motor do Ember se chamou HTMLBars, depois Glimmer" (Glimmer não confirmado) → só o HTMLBars, descrito pela fonte.
+10. A004, comentário: frase sem sentido sobre as alternativas 2 e 3 → "iscas sem causa: nenhuma ordem de cálculo dá esses valores".
+11. A046, comentário: justificativa confusa do Θ(n) → explicada pelo caso 3 do teorema mestre.
+12. A031, A058 e A180: alternativa certa bem mais longa que as outras (133 contra 91; 120 contra 83; 57 contra 55) → alternativa certa encurtada, mesmo sentido.
+13. Comentários ampliados em 46 questões dos caps. 13 a 19 (A121–A183): antes explicavam só a certa ou só parte das erradas; agora cada alternativa errada tem a sua razão, sem citar letras (o simulado embaralha).
+14. FONTES.md: URL do PHP corrigida (intro-whatis.php dá 404; vale introduction.php).
+
+### Pendências resolvidas com fonte
+
+JLS 15.21.3 e String.intern, construtor implícito e padrão (JLS 8.8.7 e 8.8.9), equals/hashCode do record (JLS 8.10.3), métodos seguros e idempotentes (RFC 9110), restrições do REST (Fielding), nomes do WSDL 1.1, V − 1 arestas da árvore, Kruskal O(E log E), Bellman-Ford com V − 1 passadas, Undertow fora do Spring Boot 4. Trechos literais em FONTES.md, seção "Revisão 2026-12-22".
+
+### Continua não verificado (e por quê)
+
+- Paralelogramo como símbolo de entrada/saída (ISO 5807): norma paga, site da ISO deu 403.
+- Programas em C e em Python dos caps. 01 a 12: sem gcc nem Python aqui; rastreados à mão e portados quando complexos; a execução real foi a dos revisores de 15/12.
+- Saídas de PHP 8.3 e xmllint (caps. 15 e 17), exemplos de Spring e de Vue: sem as ferramentas aqui.
+- WS-Security, WS-Addressing, WS-ReliableMessaging e SOAP por SMTP; `p->campo` como `(*p).campo`; exemplos de pilha (desfazer, botão voltar); definição de forte × fraca. Detalhes em FONTES.md.
+- Frases como "as bancas adoram", "cai em prova" e "pergunta clássica" não têm contagem de provas por trás (nenhum arquivo de contagem desta apostila): são opinião de escritor, não ranking. A ênfase para Fundatec e FCC não foi refeita aqui.
+- Os capítulos 13 a 19 seguem sem revisão cega completa dos capítulos (só das questões, em 16/12).
