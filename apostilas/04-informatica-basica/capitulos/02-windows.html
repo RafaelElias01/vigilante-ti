@@ -1,6 +1,8 @@
 <h2>Windows 10 e 11</h2>
 
-<p>O Windows é o sistema operacional da Microsoft para computadores pessoais. O Windows 11 manteve a base do Windows 10 e mudou principalmente a aparência. Este capítulo mostra as telas, os atalhos e as ferramentas do dia a dia.</p>
+<p class="marca">● Prioridade 2 · item 6.2 (edital PGE-RS 01/2021, Analista de Informática: Windows 8 ou versões superiores) · não caiu como questão de uso do Windows na prova do cargo em 2021, mas as Q42, Q43, Q44 e Q46 (cmdlets do PowerShell, WSL, WSUS e RDP na porta 3389) encostam neste capítulo e são ensinadas a fundo na apostila 09 · ordem de estudo: 6º.</p>
+
+<p>O Windows é o sistema operacional da Microsoft para computadores pessoais. O Windows 11 manteve a base do Windows 10 e mudou principalmente a aparência. Este capítulo mostra as telas, os atalhos e as ferramentas do dia a dia, o essencial do Windows 8 (o edital fala em Windows 8 ou versões superiores) e as ferramentas de administração que caíram na prova do cargo.</p>
 
 <h3>Área de trabalho e barra de tarefas</h3>
 <ul>
@@ -86,9 +88,51 @@
 <h4>Bibliotecas</h4>
 <p>Biblioteca é um <strong>contêiner virtual</strong>: reúne a exibição de várias pastas num só lugar, sem mover os arquivos. As bibliotecas padrão são Documentos, Músicas, Imagens e Vídeos.</p>
 
+<h3>Mostrar as extensões dos arquivos</h3>
+<p>Por padrão, o Explorador esconde a extensão dos tipos de arquivo que o Windows conhece (.docx, .pdf, .exe...). Há dois caminhos para mostrá-la, e a prova pode pedir qualquer um:</p>
+<svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Dois caminhos para mostrar as extensões. À esquerda, a janela Opções do Explorador de Arquivos, com as abas Geral, Modo de Exibição (selecionada) e Pesquisar; em Configurações avançadas, a caixa Ocultar as extensões dos tipos de arquivo conhecidos aparece marcada e destacada em vermelho, porque é preciso desmarcá-la e clicar em OK. À direita, dois quadros: o laranja diz que esse caminho vale no Windows 10 e no 11 (nas versões antigas a janela se chamava Opções de Pasta); o verde diz que, no Windows 11, também se pode marcar Exibir, Mostrar, Extensões de nome de arquivo.</title>
+<rect x="10" y="10" width="360" height="250" rx="6" fill="#ffffff" stroke="#4a5868"/>
+<rect x="10" y="10" width="360" height="30" rx="6" fill="#e3eef9" stroke="#4a5868"/>
+<text x="22" y="30" font-size="12" font-weight="bold" fill="#0b4f8f">Opções do Explorador de Arquivos</text>
+<rect x="20" y="50" width="60" height="24" fill="#eef1f4" stroke="#4a5868"/>
+<text x="50" y="67" font-size="12" text-anchor="middle" fill="#17202a">Geral</text>
+<rect x="80" y="50" width="130" height="24" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="145" y="67" font-size="12" font-weight="bold" text-anchor="middle" fill="#b5562b">Modo de Exibição</text>
+<rect x="210" y="50" width="80" height="24" fill="#eef1f4" stroke="#4a5868"/>
+<text x="250" y="67" font-size="12" text-anchor="middle" fill="#17202a">Pesquisar</text>
+<text x="22" y="98" font-size="12" fill="#17202a">Configurações avançadas:</text>
+<rect x="22" y="108" width="300" height="10" rx="3" fill="#d5dbe1"/>
+<rect x="22" y="126" width="260" height="10" rx="3" fill="#d5dbe1"/>
+<rect x="18" y="144" width="340" height="46" rx="4" fill="#fbe3e3" stroke="#c62828" stroke-width="2"/>
+<text x="28" y="163" font-size="12" fill="#17202a">☑ Ocultar as extensões dos tipos</text>
+<text x="45" y="181" font-size="12" fill="#17202a">de arquivo conhecidos</text>
+<text x="270" y="172" font-size="12" font-weight="bold" fill="#c62828">desmarcar</text>
+<rect x="22" y="200" width="280" height="10" rx="3" fill="#d5dbe1"/>
+<rect x="280" y="222" width="70" height="26" rx="4" fill="#0b4f8f"/>
+<text x="315" y="240" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">OK</text>
+<rect x="390" y="10" width="220" height="120" rx="8" fill="#b5562b"/>
+<text x="500" y="34" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">Windows 10 e 11</text>
+<text x="500" y="56" font-size="12" text-anchor="middle" fill="#ffffff">Opções do Explorador</text>
+<text x="500" y="74" font-size="12" text-anchor="middle" fill="#ffffff">(antes: Opções de Pasta),</text>
+<text x="500" y="92" font-size="12" text-anchor="middle" fill="#ffffff">aba Modo de Exibição:</text>
+<text x="500" y="112" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">DESMARCAR a caixa</text>
+<rect x="390" y="140" width="220" height="120" rx="8" fill="#2e7d32"/>
+<text x="500" y="164" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">Só no Windows 11</text>
+<text x="500" y="186" font-size="12" text-anchor="middle" fill="#ffffff">Exibir &gt; Mostrar &gt;</text>
+<text x="500" y="204" font-size="12" text-anchor="middle" fill="#ffffff">Extensões de nome</text>
+<text x="500" y="222" font-size="12" text-anchor="middle" fill="#ffffff">de arquivo:</text>
+<text x="500" y="242" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">MARCAR a opção</text>
+</svg>
+<ul>
+<li><strong>Opções do Explorador de Arquivos</strong> (nas versões antigas, <strong>Opções de Pasta</strong>): na aba <strong>Modo de Exibição</strong> (em algumas traduções, Exibir), desmarque <strong>Ocultar as extensões dos tipos de arquivo conhecidos</strong> e clique em OK. No Windows 10, a janela abre pela guia Exibir &gt; Opções.</li>
+<li><strong>Windows 11:</strong> no próprio Explorador, <strong>Exibir &gt; Mostrar &gt; Extensões de nome de arquivo</strong>.</li>
+<li>Atenção ao verbo: na janela de opções, a caixa fala em <strong>ocultar</strong>; para ver as extensões, ela fica <strong>desmarcada</strong>.</li>
+</ul>
+
 <h3>Lixeira</h3>
-<svg viewBox="0 0 600 210" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Fluxo da Lixeira: um arquivo do disco C excluído com Delete ou Ctrl + D vai para a Lixeira; da Lixeira ele pode ser restaurado e volta à pasta de origem, ou, ao esvaziar a Lixeira, é excluído permanentemente; com Shift + Delete o arquivo vai direto para a exclusão permanente, sem passar pela Lixeira</title>
+<svg viewBox="0 0 600 280" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fluxo da Lixeira: um arquivo do disco do computador (C:) excluído com Delete ou Ctrl + D vai para a Lixeira; da Lixeira ele pode ser restaurado e volta à pasta de origem, ou, ao esvaziar a Lixeira, é excluído permanentemente; com Shift + Delete o arquivo vai direto para a exclusão permanente, sem passar pela Lixeira; um arquivo de pen drive, cartão de memória ou pasta de rede excluído com Delete, em geral, também é excluído direto, sem Lixeira</title>
 <defs><marker id="i02seta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
 <rect x="10" y="80" width="140" height="60" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
 <text x="80" y="106" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b4f8f">Arquivo</text>
@@ -98,21 +142,27 @@
 <rect x="450" y="20" width="140" height="60" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
 <text x="520" y="46" font-size="12" text-anchor="middle" fill="#17202a">Volta à pasta</text>
 <text x="520" y="64" font-size="12" text-anchor="middle" fill="#17202a">de origem</text>
-<rect x="450" y="130" width="140" height="60" rx="8" fill="#fbe3e3" stroke="#b3261e"/>
-<text x="520" y="156" font-size="12" font-weight="bold" text-anchor="middle" fill="#b3261e">Excluído</text>
-<text x="520" y="174" font-size="12" text-anchor="middle" fill="#b3261e">permanentemente</text>
+<rect x="450" y="150" width="140" height="60" rx="8" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="520" y="176" font-size="12" font-weight="bold" text-anchor="middle" fill="#b3261e">Excluído</text>
+<text x="520" y="194" font-size="12" text-anchor="middle" fill="#b3261e">permanentemente</text>
 <line x1="150" y1="92" x2="236" y2="62" stroke="#4a5868" stroke-width="2" marker-end="url(#i02seta)"/>
 <text x="170" y="55" font-size="12" text-anchor="middle" fill="#17202a">Delete ou Ctrl + D</text>
 <line x1="380" y1="50" x2="446" y2="50" stroke="#2e7d32" stroke-width="2" marker-end="url(#i02seta)"/>
 <text x="414" y="42" font-size="12" text-anchor="middle" fill="#2e7d32">Restaurar</text>
-<line x1="350" y1="82" x2="446" y2="140" stroke="#b3261e" stroke-width="2" marker-end="url(#i02seta)"/>
-<text x="395" y="122" font-size="12" text-anchor="end" fill="#b3261e">Esvaziar</text>
-<path d="M80,142 L80,170 L446,170" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#i02seta)"/>
-<text x="250" y="162" font-size="13" font-weight="bold" text-anchor="middle" fill="#b3261e">Shift + Delete</text>
+<line x1="350" y1="82" x2="446" y2="158" stroke="#b3261e" stroke-width="2" marker-end="url(#i02seta)"/>
+<text x="392" y="128" font-size="12" text-anchor="end" fill="#b3261e">Esvaziar</text>
+<path d="M80,142 L80,176 L446,176" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#i02seta)"/>
+<text x="250" y="168" font-size="13" font-weight="bold" text-anchor="middle" fill="#b3261e">Shift + Delete</text>
+<rect x="10" y="212" width="140" height="56" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="80" y="236" font-size="12" font-weight="bold" text-anchor="middle" fill="#6a3d9a">Pen drive, cartão</text>
+<text x="80" y="254" font-size="12" text-anchor="middle" fill="#6a3d9a">ou pasta de rede</text>
+<line x1="150" y1="238" x2="446" y2="200" stroke="#6a3d9a" stroke-width="2" marker-end="url(#i02seta)"/>
+<text x="300" y="250" font-size="12" text-anchor="middle" fill="#6a3d9a">Delete: em geral, excluído direto</text>
 </svg>
 <ul>
-<li><kbd>Delete</kbd> (ou <kbd>Ctrl</kbd> + <kbd>D</kbd>) no Explorador manda o item para a <strong>Lixeira</strong>, de onde pode ser restaurado.</li>
-<li><kbd>Shift</kbd> + <kbd>Delete</kbd> exclui <strong>permanentemente</strong>, sem passar pela Lixeira.</li>
+<li>Arquivo no <strong>disco do computador</strong> (C:): <kbd>Delete</kbd> (ou <kbd>Ctrl</kbd> + <kbd>D</kbd>) no Explorador manda o item para a <strong>Lixeira</strong>, de onde pode ser restaurado.</li>
+<li>Arquivo de <strong>pen drive</strong>, cartão de memória (unidade removível) ou <strong>pasta de rede</strong>: em geral não há Lixeira para ele, e o <kbd>Delete</kbd> já exclui de vez.</li>
+<li><kbd>Shift</kbd> + <kbd>Delete</kbd> exclui <strong>permanentemente</strong>, sem passar pela Lixeira, em qualquer unidade.</li>
 <li>Esvaziar a Lixeira também apaga de vez. Antes disso, "Restaurar" devolve o item à pasta de origem.</li>
 </ul>
 
@@ -156,6 +206,44 @@
 <li><strong>Painel de Controle:</strong> ferramenta antiga, ainda presente; muitas opções estão migrando para as Configurações, e a Microsoft recomenda usar as Configurações sempre que possível.</li>
 </ul>
 
+<h3>Configurações &gt; Sistema &gt; Sobre</h3>
+<p>Para saber a edição e a versão do Windows, o processador, a memória instalada e se o sistema é de 32 ou 64 bits, o caminho é o mesmo no Windows 10 e no 11: <strong>Configurações &gt; Sistema &gt; Sobre</strong>. As Configurações abrem com <kbd>Win</kbd> + <kbd>I</kbd> ou pelo clique direito no botão Iniciar.</p>
+<svg viewBox="0 0 620 290" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tela Sobre, desenhada de forma simplificada. No alto, o caminho Configurações, Sistema, Sobre, e o nome do dispositivo com o modelo. Bloco azul Especificações do dispositivo: processador, RAM instalada e tipo de sistema, por exemplo sistema operacional de 64 bits. Bloco verde Especificações do Windows: edição, por exemplo Windows 11 Pro, e versão. À direita, um lembrete: Win + I abre as Configurações; o caminho é igual no Windows 10 e no 11.</title>
+<rect x="10" y="10" width="420" height="270" rx="6" fill="#ffffff" stroke="#4a5868"/>
+<rect x="10" y="10" width="420" height="30" rx="6" fill="#e3eef9" stroke="#4a5868"/>
+<text x="22" y="30" font-size="12" font-weight="bold" fill="#0b4f8f">Configurações &gt; Sistema &gt; Sobre</text>
+<text x="22" y="62" font-size="13" font-weight="bold" fill="#17202a">PC-PROTOCOLO-07</text>
+<text x="22" y="80" font-size="12" fill="#4a5868">nome do dispositivo e, abaixo, o modelo</text>
+<rect x="22" y="92" width="396" height="88" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="34" y="112" font-size="13" font-weight="bold" fill="#0b4f8f">Especificações do dispositivo</text>
+<text x="34" y="132" font-size="12" fill="#17202a">Processador: tipo e velocidade</text>
+<text x="34" y="150" font-size="12" fill="#17202a">RAM instalada: 16,0 GB</text>
+<text x="34" y="168" font-size="12" fill="#17202a">Tipo de sistema: sistema operacional de 64 bits</text>
+<rect x="22" y="190" width="396" height="78" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="34" y="210" font-size="13" font-weight="bold" fill="#2e7d32">Especificações do Windows</text>
+<text x="34" y="230" font-size="12" fill="#17202a">Edição: Windows 11 Pro</text>
+<text x="34" y="248" font-size="12" fill="#17202a">Versão: número da atualização instalada</text>
+<rect x="445" y="10" width="165" height="270" rx="8" fill="#6a3d9a"/>
+<text x="527" y="40" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">Lembrete</text>
+<text x="527" y="70" font-size="12" text-anchor="middle" fill="#ffffff">Win + I abre as</text>
+<text x="527" y="88" font-size="12" text-anchor="middle" fill="#ffffff">Configurações</text>
+<text x="527" y="122" font-size="12" text-anchor="middle" fill="#ffffff">depois: Sistema</text>
+<text x="527" y="140" font-size="12" text-anchor="middle" fill="#ffffff">e, em seguida, Sobre</text>
+<text x="527" y="174" font-size="12" text-anchor="middle" fill="#ffffff">igual no 10 e no 11</text>
+<text x="527" y="208" font-size="12" text-anchor="middle" fill="#ffffff">dispositivo = hardware</text>
+<text x="527" y="226" font-size="12" text-anchor="middle" fill="#ffffff">Windows = edição</text>
+<text x="527" y="244" font-size="12" text-anchor="middle" fill="#ffffff">e versão</text>
+</svg>
+<div class="exemplo">
+<p>O suporte pede a um servidor três dados antes de instalar um programa: se o Windows é de 32 ou 64 bits, quanta memória o computador tem e qual é a edição do Windows.</p>
+<ol>
+<li>Ele pressiona <kbd>Win</kbd> + <kbd>I</kbd>, entra em <strong>Sistema</strong> e clica em <strong>Sobre</strong>.</li>
+<li>Em <strong>Especificações do dispositivo</strong>, confere se o Windows é de 64 bits e quanta RAM está instalada.</li>
+<li>Em <strong>Especificações do Windows</strong>, lê a edição (por exemplo, Pro) e a versão.</li>
+</ol>
+</div>
+
 <h3>Gerenciador de Tarefas</h3>
 <ul>
 <li>Abre com <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>, pelo clique direito no Iniciar ou pela tela de <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Delete</kbd>.</li>
@@ -170,6 +258,52 @@
 <li><strong>Usuário padrão:</strong> indicado para o dia a dia; é mais seguro ter poucos administradores.</li>
 <li>Outros usuários são gerenciados em Configurações, Contas.</li>
 </ul>
+
+<h3>PowerShell, WSL, Área de Trabalho Remota e WSUS (o essencial)</h3>
+<p>Estas quatro ferramentas de administração caíram na prova de 2021 do cargo (Q42, Q43, Q44 e Q46). Aqui vai só o que se precisa reconhecer; a <strong>apostila 09 (Sistemas Operacionais)</strong> ensina cada uma a fundo.</p>
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro ferramentas de administração do Windows em quatro quadros. PowerShell: shell e linguagem de script; os comandos se chamam cmdlets e têm nome Verbo-Substantivo, como Get-Process, Get-Service e Get-Help. WSL: roda um ambiente Linux dentro do Windows, sem máquina virtual separada e sem dual boot. Área de Trabalho Remota: conecta a outro computador Windows pelo protocolo RDP, que escuta na porta 3389 por padrão. WSUS: função do Windows Server que distribui as atualizações da Microsoft na rede; o servidor que serve de fonte para outro se chama upstream.</title>
+<rect x="10" y="10" width="295" height="112" rx="8" fill="#0b4f8f"/>
+<text x="157" y="34" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">PowerShell</text>
+<text x="157" y="56" font-size="12" text-anchor="middle" fill="#ffffff">comandos = cmdlets</text>
+<text x="157" y="74" font-size="12" text-anchor="middle" fill="#ffffff">nome Verbo-Substantivo</text>
+<text x="157" y="96" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">Get-Process · Get-Service</text>
+<text x="157" y="114" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">Get-Help</text>
+<rect x="315" y="10" width="295" height="112" rx="8" fill="#2e7d32"/>
+<text x="462" y="34" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">WSL</text>
+<text x="462" y="56" font-size="12" text-anchor="middle" fill="#ffffff">Subsistema do Windows para Linux</text>
+<text x="462" y="78" font-size="12" text-anchor="middle" fill="#ffffff">ambiente Linux dentro do Windows</text>
+<text x="462" y="100" font-size="12" text-anchor="middle" fill="#ffffff">sem máquina virtual separada</text>
+<text x="462" y="116" font-size="12" text-anchor="middle" fill="#ffffff">e sem dual boot</text>
+<rect x="10" y="132" width="295" height="108" rx="8" fill="#b5562b"/>
+<text x="157" y="156" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Área de Trabalho Remota</text>
+<text x="157" y="178" font-size="12" text-anchor="middle" fill="#ffffff">usa outro computador Windows</text>
+<text x="157" y="196" font-size="12" text-anchor="middle" fill="#ffffff">a distância, pelo protocolo RDP</text>
+<text x="157" y="222" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">porta 3389 (padrão)</text>
+<rect x="315" y="132" width="295" height="108" rx="8" fill="#6a3d9a"/>
+<text x="462" y="156" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">WSUS</text>
+<text x="462" y="178" font-size="12" text-anchor="middle" fill="#ffffff">função do Windows Server que</text>
+<text x="462" y="196" font-size="12" text-anchor="middle" fill="#ffffff">distribui as atualizações na rede</text>
+<text x="462" y="218" font-size="12" text-anchor="middle" fill="#ffffff">servidor que serve de fonte</text>
+<text x="462" y="234" font-size="12" text-anchor="middle" fill="#ffffff">para outro: upstream</text>
+</svg>
+<table>
+<thead><tr><th>Ferramenta</th><th>O que reconhecer</th></tr></thead>
+<tbody>
+<tr><td>PowerShell</td><td>Os comandos se chamam <strong>cmdlets</strong> e seguem o formato <strong>Verbo-Substantivo</strong>: <code>Get-Process</code> mostra os processos em execução, <code>Get-Service</code> lista os serviços e <code>Get-Help</code> explica como usar um comando. <code>Get-Verb</code> lista os verbos aprovados.</td></tr>
+<tr><td>WSL</td><td>Recurso do Windows que roda um ambiente <strong>Linux</strong> no próprio Windows, sem precisar de uma máquina virtual separada nem de dual boot.</td></tr>
+<tr><td>Área de Trabalho Remota</td><td>Conexão a um computador Windows pelo protocolo <strong>RDP</strong>, que escuta na porta <strong>3389</strong> por padrão.</td></tr>
+<tr><td>WSUS</td><td>Permite ao administrador distribuir as atualizações da Microsoft pela rede, a partir de um servidor da própria organização. A Microsoft o declarou obsoleto (sem recursos novos), mas ele segue com suporte e atualizações de segurança.</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>Um analista precisa, de um computador com Windows, saber se o serviço de impressão está rodando e, depois, testar um script de Linux sem instalar outro sistema.</p>
+<ol>
+<li>No PowerShell, usa <code>Get-Service</code> para ver os serviços e seus estados; se não souber usar, roda <code>Get-Help Get-Service</code>.</li>
+<li>Para o script de Linux, usa o <strong>WSL</strong>, que dá um terminal Linux dentro do Windows.</li>
+<li>Se precisar abrir a tela de um servidor Windows a distância, usa a Área de Trabalho Remota (RDP, porta 3389).</li>
+</ol>
+</div>
 
 <h3>Diferenças marcantes entre 10 e 11</h3>
 <table>
@@ -189,9 +323,68 @@
 <li>Empresas e escolas: no máximo três anos depois do fim do suporte, com licença paga a cada ano.</li>
 </ul>
 
+<h3>Windows 8 e 8.1 (o essencial)</h3>
+<p>O programa do cargo fala em Windows 8 ou versões superiores, e o programa de Informática de outros cargos cita o Windows 8. O que o distingue das versões vizinhas é o jeito de abrir os programas:</p>
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Linha do tempo do jeito de abrir programas no Windows. Windows 8: a tela Iniciar, de blocos em tela cheia, substitui o Menu Iniciar, e o botão Iniciar some da barra de tarefas. Windows 8.1: o botão Iniciar volta, mas abre a tela Iniciar, e não o menu antigo; dá para iniciar direto na área de trabalho. Windows 10: Menu Iniciar com a lista de aplicativos à esquerda e blocos à direita. Windows 11: Menu Iniciar com Fixado e Recomendações, sem blocos. O suporte do Windows 8.1 terminou em 10/01/2023.</title>
+<defs><marker id="i02tempo" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<line x1="10" y1="20" x2="608" y2="20" stroke="#4a5868" stroke-width="2" marker-end="url(#i02tempo)"/>
+<rect x="10" y="32" width="145" height="130" rx="8" fill="#c62828"/>
+<text x="82" y="56" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Windows 8</text>
+<text x="82" y="80" font-size="12" text-anchor="middle" fill="#ffffff">tela Iniciar</text>
+<text x="82" y="98" font-size="12" text-anchor="middle" fill="#ffffff">de blocos, em</text>
+<text x="82" y="116" font-size="12" text-anchor="middle" fill="#ffffff">tela cheia</text>
+<text x="82" y="140" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">sem botão Iniciar</text>
+<rect x="163" y="32" width="160" height="130" rx="8" fill="#b5562b"/>
+<text x="243" y="56" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Windows 8.1</text>
+<text x="243" y="80" font-size="12" text-anchor="middle" fill="#ffffff">botão Iniciar volta,</text>
+<text x="243" y="98" font-size="12" text-anchor="middle" fill="#ffffff">mas abre a tela</text>
+<text x="243" y="116" font-size="12" text-anchor="middle" fill="#ffffff">Iniciar de blocos</text>
+<text x="243" y="140" font-size="12" text-anchor="middle" fill="#ffffff">pode abrir direto</text>
+<text x="243" y="156" font-size="12" text-anchor="middle" fill="#ffffff">na área de trabalho</text>
+<rect x="331" y="32" width="140" height="130" rx="8" fill="#0b4f8f"/>
+<text x="401" y="56" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Windows 10</text>
+<text x="401" y="80" font-size="12" text-anchor="middle" fill="#ffffff">Menu Iniciar:</text>
+<text x="401" y="98" font-size="12" text-anchor="middle" fill="#ffffff">lista à esquerda,</text>
+<text x="401" y="116" font-size="12" text-anchor="middle" fill="#ffffff">blocos à direita</text>
+<rect x="479" y="32" width="135" height="130" rx="8" fill="#2e7d32"/>
+<text x="546" y="56" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Windows 11</text>
+<text x="546" y="80" font-size="12" text-anchor="middle" fill="#ffffff">Menu Iniciar:</text>
+<text x="546" y="98" font-size="12" text-anchor="middle" fill="#ffffff">Fixado e</text>
+<text x="546" y="116" font-size="12" text-anchor="middle" fill="#ffffff">Recomendações</text>
+<text x="310" y="190" font-size="13" text-anchor="middle" fill="#17202a">Suporte do Windows 8.1: terminou em 10/01/2023</text>
+</svg>
+<ul>
+<li><strong>Windows 8:</strong> a <strong>tela Iniciar</strong> substituiu o Menu Iniciar. Os programas abrem por <strong>blocos</strong> (em vez de ícones), e um bloco pode mostrar informação sem que o programa seja aberto. O botão Iniciar saiu da barra de tarefas.</li>
+<li><strong>Windows 8.1:</strong> o <strong>botão Iniciar voltou</strong>, mas abre a tela Iniciar de blocos, e não o menu antigo. Também passou a ser possível entrar direto na área de trabalho e ganhou mais tamanhos de bloco.</li>
+<li>O suporte do Windows 8.1 terminou em <strong>10/01/2023</strong>: ele não recebe mais atualizações de segurança.</li>
+</ul>
+
+<h3>Como a Fundatec cobrou (PGE-RS 2021)</h3>
+<ul>
+<li><strong>Analista de Informática, Q42:</strong> pergunta de definição; pedia o nome dos comandos do PowerShell formados por verbo e substantivo. Gabarito: <strong>cmdlets</strong>.</li>
+<li><strong>Q43:</strong> pedia a tecnologia que roda um ambiente GNU/Linux no Windows sem máquina virtual tradicional; os distratores eram programas de virtualização e contêineres. Gabarito: <strong>WSL</strong>.</li>
+<li><strong>Q44 (INCORRETA):</strong> afirmações sobre o WSUS (uso pelo PowerShell, servidor upstream, cliente Windows Update Agent, conferência de integridade). A falsa dizia que todos os computadores da rede precisam acessar o Microsoft Update.</li>
+<li><strong>Q46:</strong> três características (canais virtuais, família T.120, porta 3389) para identificar o protocolo. Gabarito: <strong>RDP</strong>.</li>
+<li><strong>Outros cargos do mesmo concurso:</strong> o Técnico Administrativo (Q40) teve o caminho Configurações &gt; Sistema &gt; Sobre; o Técnico em Informática teve como mostrar as extensões pelas Opções do Explorador de Arquivos.</li>
+</ul>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>As linhas abaixo saem do que a Fundatec cobrou na PGE-RS 2021 (cargo e outros cargos) e do formato dela: troca de menu, de verbo ou de número.</p>
 <div class="atencao">
 <ul>
-<li><kbd>Shift</kbd> + <kbd>Delete</kbd> não passa pela Lixeira; <kbd>Delete</kbd> passa.</li>
+<li>✘ <strong>Errado:</strong> "Delete sempre manda o arquivo para a Lixeira". ✔ <strong>Certo:</strong> só no disco do computador; de pen drive ou pasta de rede, em geral, exclui direto.</li>
+<li>✘ <strong>Errado:</strong> "a edição e a RAM aparecem em Configurações &gt; Personalização &gt; Sobre". ✔ <strong>Certo:</strong> o caminho é Configurações &gt; Sistema &gt; Sobre.</li>
+<li>✘ <strong>Errado:</strong> "para ver as extensões, marque Ocultar as extensões dos tipos conhecidos". ✔ <strong>Certo:</strong> essa caixa precisa ficar desmarcada.</li>
+<li>✘ <strong>Errado:</strong> "os cmdlets seguem o formato Substantivo-Verbo, como Process-Get". ✔ <strong>Certo:</strong> o formato é Verbo-Substantivo: Get-Process.</li>
+<li>✘ <strong>Errado:</strong> "o WSL é um programa de máquina virtual, como o VirtualBox". ✔ <strong>Certo:</strong> é um recurso do Windows que roda Linux sem máquina virtual separada.</li>
+<li>✘ <strong>Errado:</strong> "o Windows 8.1 trouxe de volta o Menu Iniciar antigo". ✔ <strong>Certo:</strong> trouxe o botão Iniciar, que abre a tela Iniciar de blocos.</li>
+</ul>
+</div>
+
+<div class="atencao">
+<ul>
+<li><kbd>Shift</kbd> + <kbd>Delete</kbd> não passa pela Lixeira; <kbd>Delete</kbd> passa, quando o arquivo está no disco do computador.</li>
 <li><kbd>Win</kbd> + <kbd>V</kbd> só mostra o histórico depois de ligado; <kbd>Ctrl</kbd> + <kbd>V</kbd> cola apenas o último item copiado.</li>
 <li><kbd>Win</kbd> + <kbd>L</kbd> bloqueia; não desliga nem fecha os programas.</li>
 <li>Biblioteca não guarda arquivos: só exibe pastas que estão em outro lugar.</li>
@@ -204,7 +397,11 @@
 <li>Win + E Explorador; Win + D área de trabalho; Win + L bloqueia; Win + R Executar; Win + I Configurações.</li>
 <li>Ctrl + Shift + Esc Gerenciador de Tarefas; Alt + Tab alterna janelas; Alt + F4 fecha.</li>
 <li>Win + V histórico da área de transferência; Win + Shift + S captura de região.</li>
-<li>Delete vai para a Lixeira; Shift + Delete apaga de vez.</li>
+<li>Delete no disco do computador vai para a Lixeira; de pen drive ou pasta de rede, em geral, apaga direto; Shift + Delete apaga de vez.</li>
+<li>Configurações &gt; Sistema &gt; Sobre: edição e versão do Windows, processador, RAM, 32 ou 64 bits.</li>
+<li>Extensões: desmarcar Ocultar as extensões dos tipos de arquivo conhecidos (Opções do Explorador) ou, no 11, Exibir &gt; Mostrar.</li>
+<li>PowerShell: cmdlets Verbo-Substantivo (Get-Process, Get-Service, Get-Help); WSL: Linux no Windows; RDP: porta 3389; WSUS: atualizações na rede.</li>
+<li>Windows 8: tela Iniciar de blocos, sem botão Iniciar; 8.1: o botão volta; suporte do 8.1 acabou em 10/01/2023.</li>
 <li>Painéis do Explorador: navegação, visualização (Alt + P), detalhes (Alt + Shift + P).</li>
 <li>Windows 11: barra centralizada, Iniciar com Fixado e Recomendações, guias no Explorador, exige TPM 2.0.</li>
 </ul>

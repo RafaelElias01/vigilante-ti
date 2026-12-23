@@ -1,6 +1,8 @@
 <h2>Linux</h2>
 
-<p>Linux é um sistema operacional livre, de código aberto, muito usado em servidores. O kernel Linux é distribuído sob a licença GNU GPL versão 2. Este capítulo mostra como as pastas são organizadas, os comandos básicos do terminal e as permissões de arquivos.</p>
+<p class="marca">★ Prioridade 1 · CAIU na prova de 2021 do cargo (Fundatec, Q33: executar script no Linux) · item 6.2 (edital PGE-RS 01/2021, Analista de Informática) · ordem de estudo: 5º.</p>
+
+<p>Linux é um sistema operacional livre, de código aberto, muito usado em servidores. O kernel Linux é distribuído sob a licença GNU GPL versão 2. Este capítulo mostra como as pastas são organizadas, os comandos básicos do terminal, as permissões de arquivos e como executar um script e encadear comandos.</p>
 
 <h3>Kernel e distribuição</h3>
 <ul>
@@ -169,6 +171,115 @@
 </ol>
 </div>
 
+<h3>Executar um script</h3>
+<p>Um <strong>script</strong> é um arquivo de texto com uma lista de comandos do shell. Para rodá-lo pelo nome, são três passos, e o terceiro é o que a prova do cargo cobrou:</p>
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Como executar um script no Linux. Três passos em sequência: 1, a primeira linha do arquivo é o shebang, #!/bin/bash, que diz qual interpretador roda o script; 2, chmod +x backup.sh liga a permissão de execução; 3, ./backup.sh executa o arquivo da pasta atual. Embaixo, em vermelho: digitar só backup.sh dá comando não encontrado, porque um nome sem barra é procurado apenas nas pastas do PATH, como /usr/local/bin, /usr/bin e /bin, e a pasta atual normalmente não está nele. Em roxo, alternativas: bash backup.sh, em que o bash lê e executa o arquivo mesmo sem o x; e ponto, espaço, backup.sh, que roda o script dentro do próprio shell atual.</title>
+<defs><marker id="i03seta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="10" width="180" height="120" rx="8" fill="#0b4f8f"/>
+<text x="100" y="34" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">1. Primeira linha</text>
+<text x="100" y="64" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff" font-family="monospace">#!/bin/bash</text>
+<text x="100" y="92" font-size="12" text-anchor="middle" fill="#ffffff">shebang: diz qual</text>
+<text x="100" y="110" font-size="12" text-anchor="middle" fill="#ffffff">interpretador roda</text>
+<line x1="190" y1="70" x2="212" y2="70" stroke="#4a5868" stroke-width="2" marker-end="url(#i03seta)"/>
+<rect x="215" y="10" width="180" height="120" rx="8" fill="#2e7d32"/>
+<text x="305" y="34" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">2. Permissão</text>
+<text x="305" y="64" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff" font-family="monospace">chmod +x backup.sh</text>
+<text x="305" y="92" font-size="12" text-anchor="middle" fill="#ffffff">liga o x (execução)</text>
+<text x="305" y="110" font-size="11" text-anchor="middle" fill="#ffffff">-rw-r--r-- vira -rwxr-xr-x</text>
+<line x1="395" y1="70" x2="417" y2="70" stroke="#4a5868" stroke-width="2" marker-end="url(#i03seta)"/>
+<rect x="420" y="10" width="190" height="120" rx="8" fill="#b5562b"/>
+<text x="515" y="34" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">3. Executar</text>
+<text x="515" y="64" font-size="15" font-weight="bold" text-anchor="middle" fill="#ffffff" font-family="monospace">./backup.sh</text>
+<text x="515" y="92" font-size="12" text-anchor="middle" fill="#ffffff">./ = o arquivo que está</text>
+<text x="515" y="110" font-size="12" text-anchor="middle" fill="#ffffff">na pasta atual</text>
+<rect x="10" y="145" width="295" height="145" rx="8" fill="#fbe3e3" stroke="#c62828" stroke-width="2"/>
+<text x="157" y="168" font-size="13" font-weight="bold" text-anchor="middle" fill="#c62828">backup.sh sozinho: erro</text>
+<text x="157" y="190" font-size="12" text-anchor="middle" fill="#17202a">comando não encontrado</text>
+<text x="157" y="214" font-size="12" text-anchor="middle" fill="#17202a">nome sem barra: o shell só procura</text>
+<text x="157" y="232" font-size="12" text-anchor="middle" fill="#17202a">nas pastas do PATH</text>
+<text x="157" y="250" font-size="12" text-anchor="middle" fill="#17202a">(/usr/local/bin, /usr/bin, /bin...)</text>
+<text x="157" y="274" font-size="12" font-weight="bold" text-anchor="middle" fill="#c62828">a pasta atual não está no PATH</text>
+<rect x="315" y="145" width="295" height="145" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<text x="462" y="168" font-size="13" font-weight="bold" text-anchor="middle" fill="#6a3d9a">Alternativas</text>
+<text x="462" y="192" font-size="13" font-weight="bold" text-anchor="middle" fill="#17202a" font-family="monospace">bash backup.sh</text>
+<text x="462" y="212" font-size="12" text-anchor="middle" fill="#17202a">o bash lê e executa o arquivo,</text>
+<text x="462" y="230" font-size="12" text-anchor="middle" fill="#17202a">mesmo sem o x</text>
+<text x="462" y="256" font-size="13" font-weight="bold" text-anchor="middle" fill="#17202a" font-family="monospace">. backup.sh</text>
+<text x="462" y="276" font-size="12" text-anchor="middle" fill="#17202a">(ponto e espaço) roda no shell atual</text>
+</svg>
+<ul>
+<li><strong>Shebang</strong> é a primeira linha começando com <code>#!</code>: o resto da linha diz qual programa interpreta o script. <code>#!/bin/bash</code> garante que quem roda é o bash.</li>
+<li><code>chmod +x backup.sh</code> liga a permissão de execução (o x do <code>ls -l</code>).</li>
+<li><code>./backup.sh</code> executa. Por que o <code>./</code>? Quando o nome digitado <strong>não tem barra</strong>, o shell procura o programa só nas pastas listadas na variável <strong>PATH</strong>; a pasta atual normalmente não está lá. Com uma barra no nome (<code>./</code> é a pasta atual), o shell não procura: executa aquele arquivo.</li>
+<li><code>bash backup.sh</code> é a alternativa: o bash recebe o arquivo como argumento, lê e executa os comandos dele, mesmo sem a permissão x.</li>
+<li><code>. backup.sh</code> (ponto, espaço e o nome) lê e executa os comandos no <strong>próprio shell atual</strong>, sem abrir outro.</li>
+</ul>
+<div class="exemplo">
+<p>Ana criou o arquivo backup.sh na pasta pessoal (/home/ana), com a primeira linha <code>#!/bin/bash</code> e um comando <code>tar</code>. Veja o que acontece a cada tentativa:</p>
+<ol>
+<li><code>backup.sh</code>: erro de comando não encontrado, porque /home/ana não está no PATH.</li>
+<li><code>./backup.sh</code> antes do chmod: permissão negada, porque o arquivo ainda não tem x.</li>
+<li><code>chmod +x backup.sh</code> e depois <code>./backup.sh</code>: o script roda.</li>
+<li><code>bash backup.sh</code>: roda também, com ou sem o x.</li>
+<li><code>../backup.sh</code>: procuraria o arquivo em /home, a pasta de cima, onde ele não está.</li>
+</ol>
+</div>
+<p>Para aprofundar (variáveis, laços, <code>if</code> e o PATH), veja a <strong>apostila 09 (Sistemas Operacionais)</strong>.</p>
+
+<h3>Pipe e redirecionamento</h3>
+<p>Todo comando tem uma <strong>saída padrão</strong> (o resultado, número 1) e uma <strong>saída de erro</strong> (as mensagens de erro, número 2). Ambas vão para a tela, mas podem ser desviadas:</p>
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Pipe e redirecionamento. No alto, uma cadeia com pipe: cat log.txt envia sua saída pelo símbolo barra vertical para grep -i erro, que envia a sua para wc -l, que mostra 2 na tela, o número de linhas com erro. Embaixo, três quadros de redirecionamento: maior que, em ls /etc maior que lista.txt, cria o arquivo ou apaga o conteúdo e grava de novo; dois maiores que, em date dois maiores que log.txt, acrescenta no fim sem apagar; 2 maior que, em find barra -name maior que erros.txt com 2 antes, manda só as mensagens de erro para o arquivo.</title>
+<defs><marker id="i03pipe" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="20" width="140" height="50" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="80" y="50" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b4f8f" font-family="monospace">cat log.txt</text>
+<line x1="150" y1="45" x2="196" y2="45" stroke="#4a5868" stroke-width="2" marker-end="url(#i03pipe)"/>
+<text x="173" y="36" font-size="16" font-weight="bold" text-anchor="middle" fill="#c62828">|</text>
+<rect x="200" y="20" width="150" height="50" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="275" y="50" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b4f8f" font-family="monospace">grep -i erro</text>
+<line x1="350" y1="45" x2="396" y2="45" stroke="#4a5868" stroke-width="2" marker-end="url(#i03pipe)"/>
+<text x="373" y="36" font-size="16" font-weight="bold" text-anchor="middle" fill="#c62828">|</text>
+<rect x="400" y="20" width="100" height="50" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="450" y="50" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b4f8f" font-family="monospace">wc -l</text>
+<line x1="500" y1="45" x2="526" y2="45" stroke="#4a5868" stroke-width="2" marker-end="url(#i03pipe)"/>
+<rect x="530" y="20" width="80" height="50" rx="8" fill="#ffffff" stroke="#4a5868"/>
+<text x="570" y="52" font-size="16" font-weight="bold" text-anchor="middle" fill="#17202a">2</text>
+<text x="310" y="94" font-size="12" text-anchor="middle" fill="#17202a">pipe (|): a saída de um comando vira a entrada do seguinte</text>
+<rect x="10" y="112" width="190" height="128" rx="8" fill="#b5562b"/>
+<text x="105" y="140" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff" font-family="monospace">&gt;</text>
+<text x="105" y="164" font-size="12" text-anchor="middle" fill="#ffffff">cria o arquivo ou apaga</text>
+<text x="105" y="182" font-size="12" text-anchor="middle" fill="#ffffff">o conteúdo e grava de novo</text>
+<text x="105" y="214" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff" font-family="monospace">ls /etc &gt; lista.txt</text>
+<rect x="215" y="112" width="190" height="128" rx="8" fill="#2e7d32"/>
+<text x="310" y="140" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff" font-family="monospace">&gt;&gt;</text>
+<text x="310" y="164" font-size="12" text-anchor="middle" fill="#ffffff">acrescenta no fim,</text>
+<text x="310" y="182" font-size="12" text-anchor="middle" fill="#ffffff">sem apagar o que havia</text>
+<text x="310" y="214" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff" font-family="monospace">date &gt;&gt; log.txt</text>
+<rect x="420" y="112" width="190" height="128" rx="8" fill="#6a3d9a"/>
+<text x="515" y="140" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff" font-family="monospace">2&gt;</text>
+<text x="515" y="164" font-size="12" text-anchor="middle" fill="#ffffff">manda só as mensagens</text>
+<text x="515" y="182" font-size="12" text-anchor="middle" fill="#ffffff">de erro para o arquivo</text>
+<text x="515" y="214" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff" font-family="monospace">ls /naoexiste 2&gt; erros.txt</text>
+</svg>
+<table>
+<thead><tr><th>Símbolo</th><th>O que faz</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td><code>|</code> (pipe)</td><td>Liga a saída de um comando à entrada do próximo</td><td><code>ls -l | grep pdf</code></td></tr>
+<tr><td><code>&gt;</code></td><td>Grava a saída num arquivo; se ele existe, o conteúdo antigo é apagado</td><td><code>ls /etc &gt; lista.txt</code></td></tr>
+<tr><td><code>&gt;&gt;</code></td><td>Acrescenta a saída no fim do arquivo, sem apagar</td><td><code>date &gt;&gt; log.txt</code></td></tr>
+<tr><td><code>2&gt;</code></td><td>Grava só as mensagens de erro num arquivo</td><td><code>ls /naoexiste 2&gt; erros.txt</code></td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>O arquivo log.txt tem três linhas: <code>erro 1</code>, <code>ok</code> e <code>ERRO 2</code>.</p>
+<ol>
+<li><code>grep -i erro log.txt | wc -l</code> mostra <strong>2</strong>: o grep separa as duas linhas com erro (ignorando maiúsculas) e o <code>wc -l</code> conta as linhas que recebeu.</li>
+<li><code>echo a &gt; t.txt</code> seguido de <code>echo b &gt;&gt; t.txt</code> deixa t.txt com duas linhas, a e b. Se o segundo fosse <code>&gt;</code>, sobraria só b.</li>
+<li><code>ls /naoexiste 2&gt; erros.txt</code> não mostra nada na tela: a mensagem de erro foi para erros.txt.</li>
+</ol>
+</div>
+
 <h3>Usuário root e sudo</h3>
 <ul>
 <li><strong>root</strong> é o superusuário (administrador), de número de usuário 0. Sua pasta pessoal é /root, e não /home/root.</li>
@@ -191,6 +302,26 @@
 </tbody>
 </table>
 
+<h3>Como a Fundatec cobrou (PGE-RS 2021, Analista de Informática, Q33)</h3>
+<ul>
+<li>Situação: um script na pasta pessoal já tem permissão de execução, mas falha quando o usuário digita só o nome dele. A pergunta pede o comando que o executa sem erro.</li>
+<li>As alternativas trocavam um detalhe: <code>chmod</code> seguido do nome sem <code>./</code>, o nome com ponto colado na frente (como se fosse arquivo oculto), <code>./</code> com esse ponto colado e <code>../</code> (pasta de cima).</li>
+<li>Gabarito: <strong>./script.sh</strong>. O <code>chmod</code> não resolve, porque a permissão já existia; o problema era o PATH.</li>
+</ul>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Q33 de 2021 mostra o estilo: as alternativas diferem por um ponto ou uma barra. As linhas abaixo seguem o mesmo jeito.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "se o script não roda pelo nome, basta dar chmod +x". ✔ <strong>Certo:</strong> com o x já ligado, falta o ./ (a pasta atual não está no PATH).</li>
+<li>✘ <strong>Errado:</strong> "../script.sh roda o script da pasta atual". ✔ <strong>Certo:</strong> ../ é a pasta de cima; a pasta atual é ./.</li>
+<li>✘ <strong>Errado:</strong> "bash script.sh exige a permissão x". ✔ <strong>Certo:</strong> o bash só precisa ler o arquivo; quem exige o x é o ./script.sh.</li>
+<li>✘ <strong>Errado:</strong> "&gt;&gt; apaga o arquivo e grava de novo". ✔ <strong>Certo:</strong> &gt;&gt; acrescenta no fim; quem apaga e regrava é o &gt;.</li>
+<li>✘ <strong>Errado:</strong> "2&gt; grava a saída normal em outro arquivo". ✔ <strong>Certo:</strong> 2 é a saída de erro; 2&gt; grava só as mensagens de erro.</li>
+<li>✘ <strong>Errado:</strong> "rmdir apaga uma pasta com arquivos dentro". ✔ <strong>Certo:</strong> rmdir só apaga pasta vazia; com conteúdo, rm -r.</li>
+</ul>
+</div>
+
 <div class="atencao">
 <ul>
 <li><strong>rmdir</strong> só apaga pasta vazia; para pasta com conteúdo, <strong>rm -r</strong>.</li>
@@ -209,5 +340,7 @@
 <li>pwd, ls, cd, mkdir, rmdir, rm, cp, mv, cat, less, touch, grep, find, man, ps, kill, df, du, tar.</li>
 <li>r = 4, w = 2, x = 1; 755 = rwxr-xr-x; chmod muda permissões, chown muda o dono.</li>
 <li>root tem UID 0; sudo executa como root; apt update, upgrade, install, remove, purge.</li>
+<li>Script: shebang #!/bin/bash, chmod +x, ./script.sh (a pasta atual não está no PATH); ou bash script.sh.</li>
+<li>| liga a saída de um comando à entrada do outro; &gt; apaga e grava; &gt;&gt; acrescenta; 2&gt; grava só os erros.</li>
 </ul>
 </div>

@@ -1,12 +1,14 @@
 <h2>Segurança da informação</h2>
 
-<p>Segurança da informação é o conjunto de cuidados que protege dados contra acesso indevido, alteração e perda. Este capítulo segue as definições da Cartilha de Segurança para Internet do CERT.br e do Glossário de Segurança da Informação do Gabinete de Segurança Institucional (GSI): pilares, códigos maliciosos, golpes, senhas, ferramentas de proteção, criptografia e backup.</p>
+<p class="marca">★ Prioridade 1 · CAIU na prova de 2021 do cargo (Fundatec, Q32: serviços da assinatura digital) · itens 4.2 e 4.3 (edital PGE-RS 01/2021, Analista de Informática) · ordem de estudo: 8º; a apostila 05 aprofunda.</p>
+
+<p>Segurança da informação é o conjunto de cuidados que protege dados contra acesso indevido, alteração e perda. Este capítulo segue as definições da Cartilha de Segurança para Internet do CERT.br e do Glossário de Segurança da Informação do Gabinete de Segurança Institucional (GSI): pilares, códigos maliciosos, golpes, senhas, ferramentas de proteção, criptografia, hash, validade do certificado e backup. Quem estuda para Analista de Informática continua na apostila 05, que aprofunda cada tema sem repetir este.</p>
 
 <h3>Os pilares</h3>
-<p>Os três primeiros formam a <strong>tríade CID</strong>. Autenticidade e não repúdio completam os cinco pilares deste capítulo.</p>
+<p>Os três primeiros formam a <strong>tríade CID</strong>. Autenticidade e não repúdio completam os cinco pilares deste capítulo. <strong>Não repúdio</strong> também aparece em provas como <strong>irretratabilidade</strong>: é o mesmo serviço, o de impedir que o autor negue o que fez.</p>
 
 <svg viewBox="0 0 620 220" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Cinco pilares da segurança: confidencialidade, só quem tem autorização acessa; integridade, a informação não é alterada sem autorização; disponibilidade, está acessível quando é preciso; autenticidade, a origem e a autoria são as declaradas; não repúdio, o autor não consegue negar que enviou</title>
+<title>Cinco pilares da segurança: confidencialidade, só quem tem autorização acessa; integridade, a informação não é alterada sem autorização; disponibilidade, está acessível quando é preciso; autenticidade, a origem e a autoria são as declaradas; não repúdio, também chamado irretratabilidade, o autor não consegue negar que enviou</title>
 <rect x="10" y="10" width="170" height="34" rx="6" fill="#0b4f8f"/>
 <text x="95" y="32" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Confidencialidade</text>
 <text x="195" y="32" font-size="13" fill="#17202a">só quem tem autorização acessa a informação</text>
@@ -21,7 +23,7 @@
 <text x="195" y="158" font-size="13" fill="#17202a">a origem e a autoria são as declaradas</text>
 <rect x="10" y="178" width="170" height="34" rx="6" fill="#4a5868"/>
 <text x="95" y="200" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Não repúdio</text>
-<text x="195" y="200" font-size="13" fill="#17202a">o autor não consegue negar que enviou</text>
+<text x="195" y="200" font-size="13" fill="#17202a">o autor não consegue negar que enviou (irretratabilidade)</text>
 </svg>
 
 <div class="exemplo">
@@ -31,6 +33,7 @@
 <li>Um valor de um empenho foi trocado no sistema: <strong>integridade</strong>.</li>
 <li>O portal da prefeitura saiu do ar por excesso de acessos: <strong>disponibilidade</strong>.</li>
 <li>Um e-mail diz vir do secretário, mas foi forjado: <strong>autenticidade</strong>.</li>
+<li>Um fiscal diz que não assinou um auto de infração, mas a assinatura digital feita com o certificado dele confere: ele não pode negar, por causa do <strong>não repúdio</strong> (irretratabilidade).</li>
 </ol>
 </div>
 
@@ -145,6 +148,66 @@
 </ul>
 </div>
 
+<h3>Hash: o resumo que denuncia alteração</h3>
+<p>A <strong>função hash</strong> (função de resumo) recebe uma entrada de qualquer tamanho e devolve um <strong>resumo de tamanho fixo</strong>. No SHA-256, o resumo tem sempre 256 bits (64 dígitos hexadecimais), seja de um bilhete ou de um vídeo inteiro.</p>
+<ul>
+<li><strong>Integridade:</strong> mudou uma vírgula no arquivo, muda o resumo inteiro. Basta recalcular e comparar com o resumo original.</li>
+<li><strong>Mão única:</strong> não dá para voltar do resumo ao arquivo. Hash não é cifra: não se "decifra" e não dá sigilo.</li>
+<li><strong>Na assinatura digital:</strong> o hash do documento é o que entra na conta da assinatura; por isso qualquer alteração depois de assinar é detectada.</li>
+</ul>
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Função hash. Em cima, um edital de 3 páginas e um vídeo de 2 GB entram na função hash e saem resumos do mesmo tamanho, 64 dígitos. Embaixo, o edital original e o edital com uma vírgula a mais geram resumos totalmente diferentes; comparar os resumos mostra que houve alteração. Uma seta riscada indica que não é possível voltar do resumo ao arquivo.</title>
+<defs><marker id="seta11h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="15" width="150" height="36" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="85" y="38" font-size="13" fill="#17202a" text-anchor="middle">edital, 3 páginas</text>
+<rect x="10" y="65" width="150" height="36" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="85" y="88" font-size="13" fill="#17202a" text-anchor="middle">vídeo, 2 GB</text>
+<line x1="160" y1="33" x2="238" y2="55" stroke="#4a5868" stroke-width="2" marker-end="url(#seta11h)"/>
+<line x1="160" y1="83" x2="238" y2="62" stroke="#4a5868" stroke-width="2" marker-end="url(#seta11h)"/>
+<rect x="240" y="35" width="130" height="46" rx="8" fill="#6a3d9a"/>
+<text x="305" y="63" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">função hash</text>
+<line x1="370" y1="58" x2="438" y2="58" stroke="#4a5868" stroke-width="2" marker-end="url(#seta11h)"/>
+<rect x="440" y="25" width="170" height="66" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="525" y="50" font-size="13" fill="#2e7d32" text-anchor="middle">resumos de mesmo</text>
+<text x="525" y="70" font-size="13" fill="#2e7d32" text-anchor="middle">tamanho: 64 dígitos</text>
+<text x="305" y="110" font-size="12" fill="#b3261e" text-anchor="middle">resumo → arquivo: impossível (mão única)</text>
+<line x1="10" y1="125" x2="610" y2="125" stroke="#4a5868" stroke-dasharray="4 4"/>
+<rect x="10" y="140" width="190" height="36" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="105" y="163" font-size="13" fill="#17202a" text-anchor="middle">edital original</text>
+<rect x="10" y="195" width="190" height="36" rx="6" fill="#fbe3e3" stroke="#b3261e"/>
+<text x="105" y="218" font-size="13" fill="#17202a" text-anchor="middle">edital + 1 vírgula</text>
+<line x1="200" y1="158" x2="258" y2="158" stroke="#4a5868" stroke-width="2" marker-end="url(#seta11h)"/>
+<line x1="200" y1="213" x2="258" y2="213" stroke="#4a5868" stroke-width="2" marker-end="url(#seta11h)"/>
+<text x="265" y="163" font-size="13" fill="#2e7d32" font-family="monospace">resumo 7c2f…a91e</text>
+<text x="265" y="218" font-size="13" fill="#b3261e" font-family="monospace">resumo e04b…3d57</text>
+<rect x="440" y="150" width="170" height="70" rx="8" fill="#2e7d32"/>
+<text x="525" y="178" font-size="13" fill="#ffffff" text-anchor="middle">resumos diferentes:</text>
+<text x="525" y="198" font-size="13" fill="#ffffff" text-anchor="middle">houve alteração</text>
+</svg>
+
+<h3>Validade do certificado digital, em linhas gerais</h3>
+<p>Todo certificado tem um <strong>período de validade</strong>, com data de início e data de fim. Mas estar dentro do prazo não basta: a AC pode <strong>revogar</strong> o certificado antes do fim (por exemplo, quando o token é furtado). A AC publica periodicamente a <strong>LCR</strong> (Lista de Certificados Revogados), assinada por ela. Para confiar numa assinatura, o programa confere o prazo, a revogação e a cadeia de ACs até a raiz. A apostila 05 (cap. 06) detalha LCR, OCSP e a cadeia.</p>
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Linha do tempo de um certificado digital. Uma barra verde vai da data de início à data de fim da validade. Antes do início, ainda não vale. Depois do fim, está vencido. Um X vermelho no meio da barra marca uma revogação antes do prazo: a partir dali o certificado entra na LCR, a lista de certificados revogados publicada pela autoridade certificadora, e deixa de valer mesmo dentro do período.</title>
+<rect x="10" y="70" width="100" height="34" rx="4" fill="#eef1f4" stroke="#455a64"/>
+<text x="60" y="92" font-size="12" fill="#455a64" text-anchor="middle">ainda não vale</text>
+<rect x="110" y="70" width="400" height="34" fill="#2e7d32"/>
+<text x="230" y="92" font-size="13" fill="#ffffff" text-anchor="middle">dentro da validade</text>
+<rect x="510" y="70" width="100" height="34" rx="4" fill="#eef1f4" stroke="#455a64"/>
+<text x="560" y="92" font-size="12" fill="#455a64" text-anchor="middle">vencido</text>
+<text x="110" y="55" font-size="12" fill="#17202a" text-anchor="middle">início</text>
+<text x="510" y="55" font-size="12" fill="#17202a" text-anchor="middle">fim</text>
+<line x1="110" y1="60" x2="110" y2="114" stroke="#17202a" stroke-width="2"/>
+<line x1="510" y1="60" x2="510" y2="114" stroke="#17202a" stroke-width="2"/>
+<rect x="370" y="70" width="140" height="34" fill="#c62828"/>
+<text x="440" y="92" font-size="13" fill="#ffffff" text-anchor="middle">✗ revogado</text>
+<text x="370" y="135" font-size="12" fill="#c62828">revogação antes do fim:</text>
+<text x="370" y="153" font-size="12" fill="#c62828">entra na LCR e deixa de valer</text>
+<text x="20" y="135" font-size="12" fill="#17202a">Para validar, confira:</text>
+<text x="20" y="153" font-size="12" fill="#17202a">1. prazo  2. revogação (LCR)  3. cadeia de ACs</text>
+<text x="20" y="185" font-size="12" fill="#4a5868">detalhes na apostila 05, cap. 06</text>
+</svg>
+
 <h3>Backup contra ransomware</h3>
 <ol>
 <li>Faça cópias periódicas, de preferência automáticas.</li>
@@ -153,6 +216,27 @@
 <li>Teste as cópias de tempos em tempos: um backup que não restaura não serve.</li>
 <li>Na nuvem, escolha serviço com conexão segura (https) e verificação em duas etapas.</li>
 </ol>
+
+<h3>Como a Fundatec cobrou (PGE-RS 2021)</h3>
+<ul>
+<li>Analista de Informática, Q32, formato <strong>EXCETO</strong>: listou serviços e pediu o que a assinatura digital não oferece. Irretratabilidade e não repúdio estavam entre as opções; as duas são o mesmo serviço e a assinatura dá as duas. A exceção era a disponibilidade.</li>
+<li>Analista de Informática, Q31: quatro afirmativas, I a IV, sobre a validade de um certificado (prazo, lista de revogados, cadeia). A apostila 05 resolve a questão afirmativa por afirmativa.</li>
+<li>Analista Jurídico, Q17: ransomware e golpe por e-mail; anulada, porque spam e phishing serviam.</li>
+<li>Técnico Administrativo, Q36: prevenção de códigos maliciosos (antivírus, atualizações, cuidado com anexos).</li>
+</ul>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Cada linha sai de uma das questões da Fundatec listadas acima.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "irretratabilidade e não repúdio são serviços diferentes". ✔ <strong>Certo:</strong> são o mesmo: o autor não consegue negar a autoria.</li>
+<li>✘ <strong>Errado:</strong> "a assinatura digital garante disponibilidade e sigilo". ✔ <strong>Certo:</strong> dá autenticidade, integridade e não repúdio; não dá disponibilidade nem sigilo.</li>
+<li>✘ <strong>Errado:</strong> "o hash pode ser decifrado para recuperar o arquivo". ✔ <strong>Certo:</strong> é de mão única; serve para comparar e detectar alteração.</li>
+<li>✘ <strong>Errado:</strong> "certificado dentro do prazo está sempre válido". ✔ <strong>Certo:</strong> pode ter sido revogado; a LCR mostra isso.</li>
+<li>✘ <strong>Errado:</strong> "pagar o resgate do ransomware garante a volta dos dados". ✔ <strong>Certo:</strong> o CERT.br diz que não garante; a defesa é o backup.</li>
+<li>✘ <strong>Errado:</strong> "e-mail em massa que imita o banco só pode ser chamado de phishing". ✔ <strong>Certo:</strong> também é spam, pela forma de envio.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>
@@ -163,6 +247,9 @@
 <li>Phishing imita instituições; pharming redireciona por DNS; engenharia social explora a confiança.</li>
 <li>Senha longa, única por serviço, gerenciador de senhas e verificação em duas etapas.</li>
 <li>Simétrica: uma chave. Assimétrica: par pública/privada. Assinatura: privada do autor assina, pública verifica.</li>
+<li>Não repúdio = irretratabilidade. Assinatura digital: autenticidade, integridade e não repúdio; nem sigilo nem disponibilidade.</li>
+<li>Hash: resumo de tamanho fixo, de mão única; denuncia qualquer alteração e entra na assinatura digital.</li>
+<li>Certificado: vale entre início e fim, salvo revogação (LCR); confira prazo, revogação e cadeia.</li>
 <li>Backup periódico, desconectado e testado é a defesa contra ransomware.</li>
 </ul>
 </div>

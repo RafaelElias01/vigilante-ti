@@ -1,4 +1,5 @@
 <h2>Planilhas: Excel e Calc</h2>
+<p class="marca">○ FORA do programa do Analista de Informática (edital PGE-RS 01/2021) · está no programa de Informática de outros cargos do mesmo concurso e pode servir para prefeitura · estude por último.</p>
 
 <p>Planilha eletrônica é uma grade de células onde se guardam dados e se fazem contas que se refazem sozinhas quando um valor muda. Os dois programas principais são o <strong>Microsoft Excel</strong> e o <strong>LibreOffice Calc</strong>. Em português, os dois usam os mesmos nomes de função (SOMA, SE, PROCV...) e o <strong>ponto e vírgula</strong> para separar argumentos.</p>
 
@@ -31,11 +32,11 @@
 <svg viewBox="0 0 620 280" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Grade de planilha com colunas A a D e linhas 1 a 4. A1 vazia, B1 10, C1 20, D1 30; A2 2, A3 3, A4 4. A célula B2 contém =$A2*B$1, com resultado 20. Copiada para D4, vira =$A4*D$1, com resultado 120. Copiada para C3, vira =$A3*C$1, com resultado 60. As partes travadas com cifrão aparecem em vermelho e as partes que mudam, em azul.</title>
 <rect x="10" y="10" width="30" height="30" fill="#e3eef9" stroke="#4a5868"/>
+<rect x="10" y="40" width="30" height="40" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="65" font-size="14" fill="#0b4f8f" text-anchor="middle">1</text>
 <rect x="40" y="10" width="130" height="30" fill="#e3eef9" stroke="#4a5868"/><text x="105" y="31" font-size="14" fill="#0b4f8f" text-anchor="middle">A</text>
 <rect x="170" y="10" width="130" height="30" fill="#e3eef9" stroke="#4a5868"/><text x="235" y="31" font-size="14" fill="#0b4f8f" text-anchor="middle">B</text>
 <rect x="300" y="10" width="130" height="30" fill="#e3eef9" stroke="#4a5868"/><text x="365" y="31" font-size="14" fill="#0b4f8f" text-anchor="middle">C</text>
 <rect x="430" y="10" width="130" height="30" fill="#e3eef9" stroke="#4a5868"/><text x="495" y="31" font-size="14" fill="#0b4f8f" text-anchor="middle">D</text>
-<rect x="10" y="40" width="30" height="40" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="65" font-size="14" fill="#0b4f8f" text-anchor="middle">1</text>
 <rect x="10" y="80" width="30" height="40" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="105" font-size="14" fill="#0b4f8f" text-anchor="middle">2</text>
 <rect x="10" y="120" width="30" height="40" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="145" font-size="14" fill="#0b4f8f" text-anchor="middle">3</text>
 <rect x="10" y="160" width="30" height="40" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="185" font-size="14" fill="#0b4f8f" text-anchor="middle">4</text>
@@ -59,7 +60,7 @@
 </svg>
 
 <div class="exemplo">
-<p>A fórmula <code>=A1+$B1+C$1</code> está em D2 e é copiada para F5. Como ela fica?</p>
+<p>Em D2 está <code>=A1+$B1+C$1</code>, que será copiada para F5. Como ela fica?</p>
 <ol>
 <li>Deslocamento: de D para F são <strong>2 colunas</strong>; de 2 para 5 são <strong>3 linhas</strong>.</li>
 <li>A1 é relativa: anda 2 colunas e 3 linhas, vira <strong>C4</strong>.</li>
@@ -81,7 +82,7 @@
 <rect x="357" y="10" width="80" height="44" rx="5" fill="#2e7d32"/><text x="397" y="30" font-size="13" fill="#ffffff" text-anchor="middle">5º  + −</text><text x="397" y="47" font-size="12" fill="#ffffff" text-anchor="middle">soma/sub.</text>
 <rect x="445" y="10" width="80" height="44" rx="5" fill="#4a5868"/><text x="485" y="30" font-size="13" fill="#ffffff" text-anchor="middle">6º  &amp;</text><text x="485" y="47" font-size="12" fill="#ffffff" text-anchor="middle">junta texto</text>
 <rect x="533" y="10" width="82" height="44" rx="5" fill="#17202a"/><text x="574" y="30" font-size="13" fill="#ffffff" text-anchor="middle">7º  = &lt; &gt;</text><text x="574" y="47" font-size="12" fill="#ffffff" text-anchor="middle">compara</text>
-<text x="5" y="82" font-size="13" fill="#17202a">=2+3*2^2-4/2 → potência: 2^2 = 4 → 3*4 = 12 e 4/2 = 2 → 2+12-2 = 12</text>
+<text x="5" y="82" font-size="13" fill="#17202a">=3+2*3^2-6/3 → potência: 3^2 = 9 → 2*9 = 18 e 6/3 = 2 → 3+18-2 = 19</text>
 <text x="5" y="106" font-size="13" fill="#b3261e">Pegadinha: =-2^2 dá 4, porque a negação vem antes da potência.</text>
 </svg>
 
@@ -129,12 +130,191 @@
 <li><strong>CONCATENAR</strong> continua no Excel por compatibilidade; as versões novas têm também CONCAT. O operador <strong>&amp;</strong> faz o mesmo nos dois programas.</li>
 </ul>
 
+<h3>Contar, somar e tirar média com condição</h3>
+<p>Três funções fazem a mesma pergunta (quais linhas cumprem o critério?) e dão respostas diferentes: <strong>CONT.SE conta</strong>, <strong>SOMASE soma</strong> e <strong>MÉDIASE tira a média</strong>. A planilha abaixo é usada em todos os exemplos desta parte.</p>
+<table>
+<thead><tr><th>Função</th><th>Sintaxe (Excel e Calc em português)</th><th>Devolve</th></tr></thead>
+<tbody>
+<tr><td>CONT.SE</td><td>=CONT.SE(intervalo; critério)</td><td>quantas células cumprem o critério</td></tr>
+<tr><td>SOMASE</td><td>=SOMASE(intervalo; critério; [intervalo_soma])</td><td>a soma dos valores das linhas que cumprem</td></tr>
+<tr><td>MÉDIASE</td><td>=MÉDIASE(intervalo; critério; [intervalo_média])</td><td>a média dos valores das linhas que cumprem</td></tr>
+</tbody>
+</table>
+<ul>
+<li>O último argumento de SOMASE e de MÉDIASE é opcional: sem ele, a conta é feita no próprio intervalo do critério.</li>
+<li>Critério com comparação vai <strong>entre aspas</strong>: <code>"&gt;7"</code>, <code>"&lt;7"</code>, <code>"&gt;=8"</code>, <code>"&lt;=5"</code>, <code>"&lt;&gt;TI"</code> (diferente de TI).</li>
+<li>Para comparar com o valor de uma célula, junte o operador à célula com <strong>&amp;</strong>: <code>"&lt;="&amp;F1</code>. Se F1 tem 7, o critério vira <code>"&lt;=7"</code>.</li>
+<li>Se nenhuma linha cumpre o critério, MÉDIASE dá <strong>#DIV/0!</strong> (não há nada para dividir).</li>
+</ul>
+
+<svg viewBox="0 0 620 440" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Planilha de exemplo com colunas A a D e linhas 1 a 7. Linha 1: Nome, Setor, Nota, Turno. Linha 2: Ana, TI, 8, Manhã. Linha 3: Beto, RH, 6, Tarde. Linha 4: Caio, TI, 9, Tarde. Linha 5: Duda, RH, 4, Manhã. Linha 6: Eva, TI, 7, Manhã. Linha 7: Fábio, Jurídico, 10, Tarde. A célula F1 contém 7. As linhas de TI estão destacadas em azul. Abaixo, as contas: CONT.SE de C2:C7 maior que 7 dá 3; CONT.SE menor que 7 dá 2; CONT.SE de B2:B7 diferente de TI dá 3; CONT.SE menor ou igual a F1 dá 3; SOMASE de TI dá 8 mais 9 mais 7, igual a 24; MÉDIASE de TI dá 24 dividido por 3, igual a 8; MÉDIASE de C2:C7 menor que 9 dá 25 dividido por 4, igual a 6,25.</title>
+<rect x="10" y="10" width="30" height="26" fill="#e3eef9" stroke="#4a5868"/>
+<rect x="10" y="36" width="30" height="26" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="54" font-size="13" fill="#0b4f8f" text-anchor="middle">1</text>
+<rect x="40" y="10" width="90" height="26" fill="#e3eef9" stroke="#4a5868"/><text x="85" y="28" font-size="13" fill="#0b4f8f" text-anchor="middle">A</text>
+<rect x="130" y="10" width="100" height="26" fill="#e3eef9" stroke="#4a5868"/><text x="180" y="28" font-size="13" fill="#0b4f8f" text-anchor="middle">B</text>
+<rect x="230" y="10" width="70" height="26" fill="#e3eef9" stroke="#4a5868"/><text x="265" y="28" font-size="13" fill="#0b4f8f" text-anchor="middle">C</text>
+<rect x="300" y="10" width="80" height="26" fill="#e3eef9" stroke="#4a5868"/><text x="340" y="28" font-size="13" fill="#0b4f8f" text-anchor="middle">D</text>
+<rect x="40" y="36" width="340" height="26" fill="#455a64"/>
+<text x="85" y="54" font-size="13" fill="#ffffff" text-anchor="middle">Nome</text><text x="180" y="54" font-size="13" fill="#ffffff" text-anchor="middle">Setor</text><text x="265" y="54" font-size="13" fill="#ffffff" text-anchor="middle">Nota</text><text x="340" y="54" font-size="13" fill="#ffffff" text-anchor="middle">Turno</text>
+<rect x="10" y="62" width="30" height="26" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="80" font-size="13" fill="#0b4f8f" text-anchor="middle">2</text>
+<rect x="40" y="62" width="340" height="26" fill="#dbe9f7" stroke="#4a5868"/>
+<text x="85" y="80" font-size="13" fill="#17202a" text-anchor="middle">Ana</text><text x="180" y="80" font-size="13" fill="#0b4f8f" text-anchor="middle">TI</text><text x="265" y="80" font-size="13" fill="#17202a" text-anchor="middle">8</text><text x="340" y="80" font-size="13" fill="#17202a" text-anchor="middle">Manhã</text>
+<rect x="10" y="88" width="30" height="26" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="106" font-size="13" fill="#0b4f8f" text-anchor="middle">3</text>
+<rect x="40" y="88" width="340" height="26" fill="#ffffff" stroke="#4a5868"/>
+<text x="85" y="106" font-size="13" fill="#17202a" text-anchor="middle">Beto</text><text x="180" y="106" font-size="13" fill="#17202a" text-anchor="middle">RH</text><text x="265" y="106" font-size="13" fill="#17202a" text-anchor="middle">6</text><text x="340" y="106" font-size="13" fill="#17202a" text-anchor="middle">Tarde</text>
+<rect x="10" y="114" width="30" height="26" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="132" font-size="13" fill="#0b4f8f" text-anchor="middle">4</text>
+<rect x="40" y="114" width="340" height="26" fill="#dbe9f7" stroke="#4a5868"/>
+<text x="85" y="132" font-size="13" fill="#17202a" text-anchor="middle">Caio</text><text x="180" y="132" font-size="13" fill="#0b4f8f" text-anchor="middle">TI</text><text x="265" y="132" font-size="13" fill="#17202a" text-anchor="middle">9</text><text x="340" y="132" font-size="13" fill="#17202a" text-anchor="middle">Tarde</text>
+<rect x="10" y="140" width="30" height="26" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="158" font-size="13" fill="#0b4f8f" text-anchor="middle">5</text>
+<rect x="40" y="140" width="340" height="26" fill="#ffffff" stroke="#4a5868"/>
+<text x="85" y="158" font-size="13" fill="#17202a" text-anchor="middle">Duda</text><text x="180" y="158" font-size="13" fill="#17202a" text-anchor="middle">RH</text><text x="265" y="158" font-size="13" fill="#17202a" text-anchor="middle">4</text><text x="340" y="158" font-size="13" fill="#17202a" text-anchor="middle">Manhã</text>
+<rect x="10" y="166" width="30" height="26" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="184" font-size="13" fill="#0b4f8f" text-anchor="middle">6</text>
+<rect x="40" y="166" width="340" height="26" fill="#dbe9f7" stroke="#4a5868"/>
+<text x="85" y="184" font-size="13" fill="#17202a" text-anchor="middle">Eva</text><text x="180" y="184" font-size="13" fill="#0b4f8f" text-anchor="middle">TI</text><text x="265" y="184" font-size="13" fill="#17202a" text-anchor="middle">7</text><text x="340" y="184" font-size="13" fill="#17202a" text-anchor="middle">Manhã</text>
+<rect x="10" y="192" width="30" height="26" fill="#e3eef9" stroke="#4a5868"/><text x="25" y="210" font-size="13" fill="#0b4f8f" text-anchor="middle">7</text>
+<rect x="40" y="192" width="340" height="26" fill="#ffffff" stroke="#4a5868"/>
+<text x="85" y="210" font-size="13" fill="#17202a" text-anchor="middle">Fábio</text><text x="180" y="210" font-size="13" fill="#17202a" text-anchor="middle">Jurídico</text><text x="265" y="210" font-size="13" fill="#17202a" text-anchor="middle">10</text><text x="340" y="210" font-size="13" fill="#17202a" text-anchor="middle">Tarde</text>
+<line x1="130" y1="36" x2="130" y2="218" stroke="#4a5868"/><line x1="230" y1="36" x2="230" y2="218" stroke="#4a5868"/><line x1="300" y1="36" x2="300" y2="218" stroke="#4a5868"/>
+<rect x="410" y="36" width="90" height="26" fill="#fdecd9" stroke="#b5562b"/><text x="455" y="54" font-size="13" fill="#b5562b" text-anchor="middle">F1 = 7</text>
+<rect x="410" y="80" width="200" height="56" rx="6" fill="#dbe9f7" stroke="#0b4f8f"/>
+<text x="510" y="102" font-size="12" fill="#0b4f8f" text-anchor="middle">linhas de TI em azul:</text>
+<text x="510" y="122" font-size="12" fill="#0b4f8f" text-anchor="middle">notas 8, 9 e 7</text>
+<rect x="10" y="232" width="600" height="96" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="22" y="252" font-size="13" fill="#2e7d32">CONTA (CONT.SE)</text>
+<text x="22" y="272" font-size="13" fill="#17202a">=CONT.SE(C2:C7;"&gt;7") → 8, 9, 10 → 3</text>
+<text x="330" y="272" font-size="13" fill="#17202a">=CONT.SE(C2:C7;"&lt;7") → 6, 4 → 2</text>
+<text x="22" y="294" font-size="13" fill="#17202a">=CONT.SE(B2:B7;"&lt;&gt;TI") → RH, RH, Jurídico → 3</text>
+<text x="22" y="316" font-size="13" fill="#17202a">=CONT.SE(C2:C7;"&lt;="&amp;F1) → vira "&lt;=7" → 6, 4, 7 → 3</text>
+<rect x="10" y="338" width="600" height="92" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="22" y="358" font-size="13" fill="#6a3d9a">SOMA (SOMASE) e MÉDIA (MÉDIASE)</text>
+<text x="22" y="378" font-size="13" fill="#17202a">=SOMASE(B2:B7;"TI";C2:C7) → 8 + 9 + 7 = 24</text>
+<text x="22" y="398" font-size="13" fill="#17202a">=MÉDIASE(B2:B7;"TI";C2:C7) → 24 ÷ 3 = 8</text>
+<text x="22" y="418" font-size="13" fill="#17202a">=MÉDIASE(C2:C7;"&lt;9") → (8 + 6 + 4 + 7) ÷ 4 = 6,25</text>
+</svg>
+
+<div class="exemplo">
+<p>Prova pede: com a planilha acima, quanto dá <code>=MÉDIASE(B2:B7;"RH";C2:C7)</code>?</p>
+<ol>
+<li>Procure "RH" na coluna B: linhas 3 (Beto) e 5 (Duda).</li>
+<li>Pegue as notas dessas linhas na coluna C: 6 e 4.</li>
+<li>Média: (6 + 4) ÷ 2 = <strong>5</strong>.</li>
+<li>Armadilhas nas alternativas: 10 é a SOMASE; 2 é a CONT.SE; 7,33 é a MÉDIA de todas as notas (44 ÷ 6), sem critério.</li>
+</ol>
+</div>
+
+<h3>Vários critérios: CONT.SES, SOMASES e MÉDIASES</h3>
+<p>Com o <strong>S</strong> no fim, a função aceita vários pares de intervalo e critério, e a linha só entra se cumprir <strong>todos</strong> ao mesmo tempo (até 127 pares). Todos os intervalos precisam ter o mesmo tamanho.</p>
+<ul>
+<li><code>=CONT.SES(B2:B7;"TI";C2:C7;"&gt;=8")</code>: TI <em>e</em> nota maior ou igual a 8 → Ana (8) e Caio (9) → <strong>2</strong>.</li>
+<li><code>=SOMASES(C2:C7;B2:B7;"TI";D2:D7;"Manhã")</code>: soma as notas de TI <em>e</em> da manhã → Ana 8 + Eva 7 → <strong>15</strong>.</li>
+<li><code>=MÉDIASES(C2:C7;B2:B7;"TI";C2:C7;"&gt;7")</code>: média das notas de TI maiores que 7 → (8 + 9) ÷ 2 → <strong>8,5</strong>.</li>
+</ul>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Onde fica o intervalo que é somado. Em SOMASE, ele é o último argumento: intervalo do critério, critério, intervalo da soma. Em SOMASES e MÉDIASES, ele é o primeiro: intervalo da soma, depois os pares intervalo 1 e critério 1, intervalo 2 e critério 2. CONT.SES não tem intervalo de soma: só os pares.</title>
+<text x="10" y="24" font-size="14" fill="#17202a">SOMASE: o que se soma vem no FIM (e é opcional)</text>
+<rect x="10" y="34" width="190" height="34" rx="5" fill="#455a64"/><text x="105" y="56" font-size="13" fill="#ffffff" text-anchor="middle">intervalo do critério</text>
+<rect x="210" y="34" width="120" height="34" rx="5" fill="#455a64"/><text x="270" y="56" font-size="13" fill="#ffffff" text-anchor="middle">critério</text>
+<rect x="340" y="34" width="200" height="34" rx="5" fill="#2e7d32"/><text x="440" y="56" font-size="13" fill="#ffffff" text-anchor="middle">[intervalo_soma]</text>
+<text x="10" y="100" font-size="14" fill="#17202a">SOMASES e MÉDIASES: o que se soma ou se faz média vem no COMEÇO</text>
+<rect x="10" y="110" width="140" height="34" rx="5" fill="#2e7d32"/><text x="80" y="132" font-size="13" fill="#ffffff" text-anchor="middle">intervalo_soma</text>
+<rect x="160" y="110" width="110" height="34" rx="5" fill="#0b4f8f"/><text x="215" y="132" font-size="13" fill="#ffffff" text-anchor="middle">intervalo 1</text>
+<rect x="280" y="110" width="100" height="34" rx="5" fill="#0b4f8f"/><text x="330" y="132" font-size="13" fill="#ffffff" text-anchor="middle">critério 1</text>
+<rect x="390" y="110" width="110" height="34" rx="5" fill="#6a3d9a"/><text x="445" y="132" font-size="13" fill="#ffffff" text-anchor="middle">intervalo 2</text>
+<rect x="510" y="110" width="100" height="34" rx="5" fill="#6a3d9a"/><text x="560" y="132" font-size="13" fill="#ffffff" text-anchor="middle">critério 2</text>
+<text x="10" y="176" font-size="14" fill="#17202a">CONT.SES: só os pares (não há o que somar)</text>
+<rect x="10" y="186" width="110" height="34" rx="5" fill="#0b4f8f"/><text x="65" y="208" font-size="13" fill="#ffffff" text-anchor="middle">intervalo 1</text>
+<rect x="130" y="186" width="100" height="34" rx="5" fill="#0b4f8f"/><text x="180" y="208" font-size="13" fill="#ffffff" text-anchor="middle">critério 1</text>
+<rect x="240" y="186" width="110" height="34" rx="5" fill="#6a3d9a"/><text x="295" y="208" font-size="13" fill="#ffffff" text-anchor="middle">intervalo 2</text>
+<rect x="360" y="186" width="100" height="34" rx="5" fill="#6a3d9a"/><text x="410" y="208" font-size="13" fill="#ffffff" text-anchor="middle">critério 2</text>
+<text x="475" y="208" font-size="13" fill="#c62828">todos ao mesmo tempo</text>
+</svg>
+
+<h3>PROCH: o PROCV deitado</h3>
+<p><strong>PROCH</strong> (H de horizontal) busca o valor na <strong>primeira linha</strong> da tabela, andando da esquerda para a direita, e devolve o que está na linha indicada, na mesma coluna. O PROCV faz o mesmo de pé: procura na primeira coluna e desce.</p>
+<ul>
+<li>Sintaxe: <code>=PROCH(valor_procurado; matriz_tabela; núm_índice_linha; [procurar_intervalo])</code>.</li>
+<li>Último argumento 0 ou FALSO: só aceita valor exato; se não achar, dá <strong>#N/D</strong>.</li>
+<li>O número da linha conta a partir da primeira linha do intervalo, como no PROCV.</li>
+</ul>
+
+<svg viewBox="0 0 620 210" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>PROCH("Obras";I1:L3;3;0) numa tabela deitada; a coluna H tem os rótulos Setor, Servidores e Orçamento; linha 1 com os setores TI, RH, Obras e Saúde nas colunas I a L; linha 2 com servidores 12, 7, 20 e 15; linha 3 com orçamento 300, 90, 750 e 410. A seta anda pela linha 1 até Obras e desce até a linha 3 do intervalo, devolvendo 750.</title>
+<rect x="10" y="10" width="110" height="34" fill="#e3eef9" stroke="#4a5868"/><text x="65" y="32" font-size="13" fill="#0b4f8f" text-anchor="middle">Setor</text>
+<rect x="120" y="10" width="90" height="34" fill="#fdecd9" stroke="#b5562b"/><text x="165" y="32" font-size="13" fill="#17202a" text-anchor="middle">TI</text>
+<rect x="210" y="10" width="90" height="34" fill="#fdecd9" stroke="#b5562b"/><text x="255" y="32" font-size="13" fill="#17202a" text-anchor="middle">RH</text>
+<rect x="300" y="10" width="90" height="34" fill="#e4f4ea" stroke="#2e7d32" stroke-width="3"/><text x="345" y="32" font-size="13" fill="#2e7d32" text-anchor="middle">Obras</text>
+<rect x="390" y="10" width="90" height="34" fill="#fdecd9" stroke="#b5562b"/><text x="435" y="32" font-size="13" fill="#17202a" text-anchor="middle">Saúde</text>
+<rect x="10" y="44" width="110" height="34" fill="#e3eef9" stroke="#4a5868"/><text x="65" y="66" font-size="13" fill="#0b4f8f" text-anchor="middle">Servidores</text>
+<rect x="120" y="44" width="90" height="34" fill="#ffffff" stroke="#4a5868"/><text x="165" y="66" font-size="13" fill="#17202a" text-anchor="middle">12</text>
+<rect x="210" y="44" width="90" height="34" fill="#ffffff" stroke="#4a5868"/><text x="255" y="66" font-size="13" fill="#17202a" text-anchor="middle">7</text>
+<rect x="300" y="44" width="90" height="34" fill="#ffffff" stroke="#4a5868"/><text x="345" y="66" font-size="13" fill="#17202a" text-anchor="middle">20</text>
+<rect x="390" y="44" width="90" height="34" fill="#ffffff" stroke="#4a5868"/><text x="435" y="66" font-size="13" fill="#17202a" text-anchor="middle">15</text>
+<rect x="10" y="78" width="110" height="34" fill="#e3eef9" stroke="#4a5868"/><text x="65" y="100" font-size="13" fill="#0b4f8f" text-anchor="middle">Orçamento</text>
+<rect x="120" y="78" width="90" height="34" fill="#ffffff" stroke="#4a5868"/><text x="165" y="100" font-size="13" fill="#17202a" text-anchor="middle">300</text>
+<rect x="210" y="78" width="90" height="34" fill="#ffffff" stroke="#4a5868"/><text x="255" y="100" font-size="13" fill="#17202a" text-anchor="middle">90</text>
+<rect x="300" y="78" width="90" height="34" fill="#e4f4ea" stroke="#2e7d32" stroke-width="3"/><text x="345" y="100" font-size="13" fill="#2e7d32" text-anchor="middle">750</text>
+<rect x="390" y="78" width="90" height="34" fill="#ffffff" stroke="#4a5868"/><text x="435" y="100" font-size="13" fill="#17202a" text-anchor="middle">410</text>
+<text x="65" y="132" font-size="12" fill="#4a5868" text-anchor="middle">coluna H</text><text x="165" y="132" font-size="12" fill="#4a5868" text-anchor="middle">I</text><text x="255" y="132" font-size="12" fill="#4a5868" text-anchor="middle">J</text><text x="345" y="132" font-size="12" fill="#4a5868" text-anchor="middle">K</text><text x="435" y="132" font-size="12" fill="#4a5868" text-anchor="middle">L</text>
+<text x="495" y="32" font-size="12" fill="#b5562b">1) anda pela</text><text x="495" y="48" font-size="12" fill="#b5562b">linha 1 →</text>
+<text x="495" y="92" font-size="12" fill="#2e7d32">2) desce até a</text><text x="495" y="108" font-size="12" fill="#2e7d32">linha 3 = 750</text>
+<text x="10" y="162" font-size="13" fill="#17202a">=PROCH("Obras";I1:L3;3;0) → 750</text>
+<text x="300" y="162" font-size="13" fill="#17202a">=PROCH("RH";I1:L3;2;0) → 7</text>
+<text x="10" y="186" font-size="13" fill="#c62828">=PROCH("Cultura";I1:L3;2;0) → #N/D (não existe na linha 1)</text>
+</svg>
+
+<h3>Alça de preenchimento</h3>
+<p>A <strong>alça de preenchimento</strong> é o quadradinho no canto inferior direito da célula selecionada. Arrastada, ela continua uma sequência ou copia o conteúdo para as células vizinhas.</p>
+<ul>
+<li><strong>Duas células com padrão</strong> (1 e 2, ou 2 e 4) selecionadas juntas: os dois programas continuam o padrão (3, 4, 5... ou 6, 8, 10...).</li>
+<li><strong>Uma célula só com número:</strong> o <strong>Excel copia</strong> o número (3, 3, 3...); o <strong>Calc cria a série</strong> (3, 4, 5...).</li>
+<li><strong>Tecla Ctrl durante o arrasto</strong> inverte isso: no Excel, faz a série de números consecutivos; no Calc, copia o mesmo valor.</li>
+<li><strong>Texto comum</strong> (como "TI") é copiado. No Excel, datas e dias da semana reconhecidos continuam a sequência.</li>
+<li><strong>Fórmula:</strong> a alça copia a fórmula, e as referências relativas andam (=A2*2 na linha 2 vira =A3*2 na linha 3); o que tem $ fica parado.</li>
+</ul>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Alça de preenchimento arrastando para baixo uma célula com o número 3. No Excel, sem Ctrl, o resultado é 3, 3, 3; com Ctrl, 3, 4, 5. No Calc, sem Ctrl, 3, 4, 5; com Ctrl, 3, 3, 3. À direita, duas células com 2 e 4 viram 6, 8, 10 nos dois programas.</title>
+<text x="80" y="22" font-size="14" fill="#2e7d32" text-anchor="middle">Excel</text>
+<text x="250" y="22" font-size="14" fill="#6a3d9a" text-anchor="middle">Calc</text>
+<text x="500" y="22" font-size="14" fill="#0b4f8f" text-anchor="middle">Duas células (os dois)</text>
+<text x="45" y="44" font-size="12" fill="#17202a" text-anchor="middle">arrastar</text><text x="115" y="44" font-size="12" fill="#17202a" text-anchor="middle">com Ctrl</text>
+<text x="215" y="44" font-size="12" fill="#17202a" text-anchor="middle">arrastar</text><text x="285" y="44" font-size="12" fill="#17202a" text-anchor="middle">com Ctrl</text>
+<rect x="20" y="54" width="50" height="30" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><text x="45" y="74" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<rect x="64" y="78" width="8" height="8" fill="#2e7d32"/>
+<rect x="20" y="84" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="45" y="104" font-size="14" fill="#c62828" text-anchor="middle">3</text>
+<rect x="20" y="114" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="45" y="134" font-size="14" fill="#c62828" text-anchor="middle">3</text>
+<rect x="20" y="144" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="45" y="164" font-size="14" fill="#c62828" text-anchor="middle">3</text>
+<rect x="90" y="54" width="50" height="30" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><text x="115" y="74" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<rect x="90" y="84" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="115" y="104" font-size="14" fill="#0b4f8f" text-anchor="middle">4</text>
+<rect x="90" y="114" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="115" y="134" font-size="14" fill="#0b4f8f" text-anchor="middle">5</text>
+<rect x="90" y="144" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="115" y="164" font-size="14" fill="#0b4f8f" text-anchor="middle">6</text>
+<rect x="190" y="54" width="50" height="30" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/><text x="215" y="74" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<rect x="234" y="78" width="8" height="8" fill="#6a3d9a"/>
+<rect x="190" y="84" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="215" y="104" font-size="14" fill="#0b4f8f" text-anchor="middle">4</text>
+<rect x="190" y="114" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="215" y="134" font-size="14" fill="#0b4f8f" text-anchor="middle">5</text>
+<rect x="190" y="144" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="215" y="164" font-size="14" fill="#0b4f8f" text-anchor="middle">6</text>
+<rect x="260" y="54" width="50" height="30" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/><text x="285" y="74" font-size="14" fill="#17202a" text-anchor="middle">3</text>
+<rect x="260" y="84" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="285" y="104" font-size="14" fill="#c62828" text-anchor="middle">3</text>
+<rect x="260" y="114" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="285" y="134" font-size="14" fill="#c62828" text-anchor="middle">3</text>
+<rect x="260" y="144" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="285" y="164" font-size="14" fill="#c62828" text-anchor="middle">3</text>
+<rect x="475" y="54" width="50" height="30" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><text x="500" y="74" font-size="14" fill="#17202a" text-anchor="middle">2</text>
+<rect x="475" y="84" width="50" height="30" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/><text x="500" y="104" font-size="14" fill="#17202a" text-anchor="middle">4</text>
+<rect x="475" y="114" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="500" y="134" font-size="14" fill="#0b4f8f" text-anchor="middle">6</text>
+<rect x="475" y="144" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="500" y="164" font-size="14" fill="#0b4f8f" text-anchor="middle">8</text>
+<rect x="475" y="174" width="50" height="30" fill="#ffffff" stroke="#4a5868"/><text x="500" y="194" font-size="14" fill="#0b4f8f" text-anchor="middle">10</text>
+<text x="10" y="200" font-size="13" fill="#c62828">vermelho = copiou</text>
+<text x="10" y="220" font-size="13" fill="#0b4f8f">azul = fez série</text>
+<text x="10" y="242" font-size="13" fill="#17202a">Número sozinho: Excel copia, Calc faz série. O Ctrl troca o comportamento nos dois.</text>
+</svg>
+
 <h3>Erros de fórmula</h3>
 <p>Os nomes abaixo são os do Excel em português. O Calc usa nomes parecidos e, em alguns casos, mostra um código como Err:502.</p>
 <table>
 <thead><tr><th>Erro</th><th>Causa típica</th><th>Exemplo</th></tr></thead>
 <tbody>
-<tr><td>#DIV/0!</td><td>divisão por zero ou por célula vazia</td><td>=C2/0</td></tr>
+<tr><td>#DIV/0!</td><td>dividir por zero ou por uma célula vazia</td><td>=C2/0</td></tr>
 <tr><td>#REF!</td><td>a fórmula aponta para célula que foi excluída</td><td>apagar a coluna usada na fórmula</td></tr>
 <tr><td>#NOME?</td><td>nome de função errado ou texto sem aspas</td><td>=SOMAR(C2:C3)</td></tr>
 <tr><td>#VALOR!</td><td>tipo de dado errado na conta</td><td>=C7*2 (C7 tem "férias")</td></tr>
@@ -156,6 +336,30 @@
 <li>CONT.NÚM só conta números; CONT.VALORES conta tudo o que não está vazio, inclusive texto.</li>
 <li>No PROCV, o número da coluna conta a partir do início do intervalo, não a partir da coluna A.</li>
 <li>HOJE() traz só a data; AGORA() traz data e hora.</li>
+<li>MÉDIASE sem nenhuma linha que cumpra o critério dá #DIV/0!.</li>
+<li>Critério ligado a uma célula: o operador fica entre aspas e a célula fora, unidos por &amp; ("&gt;="&amp;F1).</li>
+</ul>
+</div>
+
+<h3>Como a Fundatec cobrou (PGE-RS 2021, outros cargos)</h3>
+<p>Planilha não está no programa do Analista de Informática, mas caiu nas provas de Informática de outros cargos do mesmo concurso:</p>
+<ul>
+<li><strong>Analista Jurídico, Q18:</strong> uma planilha mostrada em figura e uma fórmula com <strong>MÉDIASE</strong> para calcular.</li>
+<li><strong>Analista Jurídico, Q19:</strong> <strong>CONT.SE</strong> com critério de "menor que".</li>
+<li><strong>Técnico em Informática:</strong> a função <strong>PROCH</strong>.</li>
+</ul>
+<p>O caminho para essas questões é sempre o mesmo: ache as linhas que cumprem o critério, anote os valores e só depois faça a conta pedida (contar, somar ou dividir).</p>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nesse tipo de questão, a alternativa errada pode trocar a função, o separador ou o critério. Os erros abaixo partem do que caiu (MÉDIASE, CONT.SE com "menor que" e PROCH).</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "CONT.SE soma os valores que cumprem o critério". ✔ <strong>Certo:</strong> CONT.SE conta; quem soma é SOMASE e quem tira a média é MÉDIASE.</li>
+<li>✘ <strong>Errado:</strong> "=CONT.SE(C2:C7;&lt;7) funciona". ✔ <strong>Certo:</strong> critério com comparação vai entre aspas: =CONT.SE(C2:C7;"&lt;7").</li>
+<li>✘ <strong>Errado:</strong> "menor que 7 inclui o 7". ✔ <strong>Certo:</strong> "&lt;7" deixa o 7 de fora; para incluir, use "&lt;=7".</li>
+<li>✘ <strong>Errado:</strong> "em SOMASES o intervalo da soma vem por último, como em SOMASE". ✔ <strong>Certo:</strong> em SOMASES e MÉDIASES ele é o primeiro argumento.</li>
+<li>✘ <strong>Errado:</strong> "PROCH procura na primeira coluna". ✔ <strong>Certo:</strong> PROCH procura na primeira linha; quem procura na primeira coluna é o PROCV.</li>
+<li>✘ <strong>Errado:</strong> "arrastar a alça de uma célula com 3 dá 3, 4, 5 no Excel". ✔ <strong>Certo:</strong> no Excel copia o 3; a série sai com Ctrl (no Calc é o contrário).</li>
 </ul>
 </div>
 
@@ -169,5 +373,9 @@
 <li>PROCV(valor; tabela; nº_coluna; 0) procura na 1ª coluna; não achou, #N/D.</li>
 <li>Outra planilha: Excel Planilha2!B2; Calc Planilha2.B2.</li>
 <li>Erros: #DIV/0! divisão por zero, #REF! referência perdida, #NOME? nome errado, #VALOR! tipo errado.</li>
+<li>CONT.SE conta, SOMASE soma, MÉDIASE faz média; critério com comparação entre aspas ("&gt;7", "&lt;&gt;TI").</li>
+<li>CONT.SES, SOMASES e MÉDIASES: vários critérios, todos ao mesmo tempo; nas duas últimas, o intervalo da conta vem primeiro.</li>
+<li>PROCH(valor; tabela; nº_linha; 0) procura na 1ª linha e desce; PROCV procura na 1ª coluna.</li>
+<li>Alça de preenchimento: número sozinho, Excel copia e Calc faz série; Ctrl inverte; duas células continuam o padrão.</li>
 </ul>
 </div>

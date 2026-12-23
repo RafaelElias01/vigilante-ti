@@ -1,9 +1,201 @@
-<h2>Impressoras, FireWire, Bluetooth e placa de som</h2>
+<h2>Unidades de entrada e saída: monitor, mouse, impressoras e conexões</h2>
+<p class="marca">● Prioridade 2 · item 8.3 (edital PGE-RS 01/2021, Analista de Informática) · não caiu na prova do cargo em 2021 · ordem de estudo: 3º.</p>
 
-<p>Este capítulo completa o item de montagem e diagnóstico do edital: tipos de impressora, as conexões FireWire, Bluetooth e USB, a placa de som e o monitor de vídeo. Questões costumam comparar tecnologias ("qual imprime cópias carbonadas?") e pedir a causa de um defeito.</p>
+<p>O item 8.3 do edital cita pelo nome: monitor de vídeo, mouse, impressoras jato de tinta, matricial e laser, pen drive, disco rígido externo, USB, FireWire, placa de rede, wireless (sem fio), Bluetooth e placa de som. Este capítulo passa por todos, nessa ordem. Placa-mãe, processador, memória, discos internos e RAID ficam no capítulo 14; o método de diagnóstico também.</p>
+
+<h3>Monitor de vídeo: os conectores</h3>
+<p>O cabo do monitor sai da placa de vídeo (integrada à placa-mãe ou dedicada) e entra numa das entradas do monitor. Duas perguntas resolvem quase toda questão: o sinal é <strong>analógico ou digital</strong>? O cabo leva <strong>só imagem ou imagem e som</strong>?</p>
+<svg viewBox="0 0 620 236" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cinco conectores de monitor. VGA: sinal analógico, só vídeo, o som vai por outro cabo. DVI: digital; a versão DVI-I também leva analógico; só vídeo. HDMI: digital, vídeo e áudio num cabo só. DisplayPort: digital, vídeo e áudio, padrão da VESA. USB-C com modo alternativo DisplayPort: vídeo, áudio, dados e energia, mas nem toda porta USB-C dá vídeo. Analógico: VGA e o lado analógico do DVI-I. Digital: DVI, HDMI, DisplayPort e USB-C.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Conectores de vídeo: o que cada cabo leva</text>
+<rect x="0" y="32" width="116" height="160" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<rect x="0" y="32" width="116" height="32" rx="8" fill="#455a64"/>
+<text x="58" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">VGA</text>
+<text x="58" y="88" font-size="12" fill="#17202a" text-anchor="middle">analógico</text>
+<text x="58" y="108" font-size="12" fill="#17202a" text-anchor="middle">só vídeo</text>
+<text x="58" y="128" font-size="12" fill="#17202a" text-anchor="middle">som: outro</text>
+<text x="58" y="146" font-size="12" fill="#17202a" text-anchor="middle">cabo</text>
+<rect x="126" y="32" width="116" height="160" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<rect x="126" y="32" width="116" height="32" rx="8" fill="#00695c"/>
+<text x="184" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DVI</text>
+<text x="184" y="88" font-size="12" fill="#17202a" text-anchor="middle">digital</text>
+<text x="184" y="108" font-size="12" fill="#17202a" text-anchor="middle">DVI-I: também</text>
+<text x="184" y="126" font-size="12" fill="#17202a" text-anchor="middle">analógico</text>
+<text x="184" y="146" font-size="12" fill="#17202a" text-anchor="middle">só vídeo</text>
+<rect x="252" y="32" width="116" height="160" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="252" y="32" width="116" height="32" rx="8" fill="#0b4f8f"/>
+<text x="310" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">HDMI</text>
+<text x="310" y="88" font-size="12" fill="#17202a" text-anchor="middle">digital</text>
+<text x="310" y="108" font-size="12" fill="#17202a" text-anchor="middle">vídeo + áudio</text>
+<text x="310" y="128" font-size="12" fill="#17202a" text-anchor="middle">um cabo só</text>
+<rect x="378" y="32" width="116" height="160" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="378" y="32" width="116" height="32" rx="8" fill="#6a3d9a"/>
+<text x="436" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">DisplayPort</text>
+<text x="436" y="88" font-size="12" fill="#17202a" text-anchor="middle">digital</text>
+<text x="436" y="108" font-size="12" fill="#17202a" text-anchor="middle">vídeo + áudio</text>
+<text x="436" y="128" font-size="12" fill="#17202a" text-anchor="middle">padrão VESA</text>
+<rect x="504" y="32" width="116" height="160" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="504" y="32" width="116" height="32" rx="8" fill="#2e7d32"/>
+<text x="562" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">USB-C</text>
+<text x="562" y="88" font-size="12" fill="#17202a" text-anchor="middle">modo DP Alt</text>
+<text x="562" y="108" font-size="12" fill="#17202a" text-anchor="middle">vídeo + áudio</text>
+<text x="562" y="128" font-size="12" fill="#17202a" text-anchor="middle">+ dados e</text>
+<text x="562" y="146" font-size="12" fill="#17202a" text-anchor="middle">energia</text>
+<text x="562" y="174" font-size="12" font-weight="bold" fill="#2e7d32" text-anchor="middle">nem toda porta</text>
+<rect x="0" y="200" width="240" height="32" rx="8" fill="#455a64"/>
+<text x="120" y="221" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Analógico: VGA (e DVI-I)</text>
+<rect x="250" y="200" width="370" height="32" rx="8" fill="#0b4f8f"/>
+<text x="435" y="221" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Digital: DVI, HDMI, DisplayPort, USB-C</text>
+</svg>
+<table>
+<tr><th>Conector</th><th>Sinal</th><th>O que leva</th></tr>
+<tr><td>VGA</td><td>analógico</td><td>só vídeo; o som precisa de outro cabo</td></tr>
+<tr><td>DVI</td><td>digital (DVI-D); digital e analógico (DVI-I)</td><td>só vídeo</td></tr>
+<tr><td>HDMI</td><td>digital</td><td>vídeo e áudio de vários canais no mesmo cabo</td></tr>
+<tr><td>DisplayPort (padrão da VESA)</td><td>digital</td><td>vídeo e áudio</td></tr>
+<tr><td>USB-C com modo alternativo DisplayPort</td><td>digital</td><td>vídeo e áudio, junto com dados e energia</td></tr>
+</table>
+<ul>
+<li>Nem toda porta USB-C dá imagem. No notebook, procure o símbolo do DisplayPort ou do Thunderbolt ao lado da porta antes de comprar um cabo USB-C para HDMI.</li>
+<li>Com placa de vídeo dedicada instalada, ligue o monitor numa saída <strong>da placa</strong>, não nas da placa-mãe: muitos computadores desligam as saídas integradas no firmware, e a tela fica sem vídeo.</li>
+</ul>
+
+<h3>Monitor de vídeo: tela e ficha técnica</h3>
+<svg viewBox="0 0 620 214" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Dois jeitos de acender a tela. LCD: o cristal líquido não emite luz e precisa de luz de fundo, hoje de LED; por isso o monitor vendido como LED é um LCD. Tipos de painel LCD: TN, rápido e barato, cores e ângulo de visão piores; IPS, ângulo amplo, cores fiéis, o mais comum; VA, contraste alto e preto profundo. OLED: cada pixel acende sozinho, sem luz de fundo, e o preto é quase perfeito.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Dois jeitos de acender a tela</text>
+<rect x="0" y="32" width="410" height="178" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="410" height="32" rx="8" fill="#0b4f8f"/>
+<text x="205" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">LCD: cristal líquido + luz de fundo LED</text>
+<rect x="8" y="74" width="126" height="98" rx="8" fill="#b5562b"/>
+<text x="71" y="96" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">TN</text>
+<text x="71" y="120" font-size="12" fill="#ffffff" text-anchor="middle">rápido e barato</text>
+<text x="71" y="140" font-size="12" fill="#ffffff" text-anchor="middle">cores e ângulo</text>
+<text x="71" y="158" font-size="12" fill="#ffffff" text-anchor="middle">piores</text>
+<rect x="142" y="74" width="126" height="98" rx="8" fill="#2e7d32"/>
+<text x="205" y="96" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">IPS</text>
+<text x="205" y="120" font-size="12" fill="#ffffff" text-anchor="middle">ângulo amplo</text>
+<text x="205" y="140" font-size="12" fill="#ffffff" text-anchor="middle">cores fiéis</text>
+<text x="205" y="158" font-size="12" fill="#ffffff" text-anchor="middle">o mais comum</text>
+<rect x="276" y="74" width="126" height="98" rx="8" fill="#6a3d9a"/>
+<text x="339" y="96" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">VA</text>
+<text x="339" y="120" font-size="12" fill="#ffffff" text-anchor="middle">contraste alto</text>
+<text x="339" y="140" font-size="12" fill="#ffffff" text-anchor="middle">preto profundo</text>
+<text x="205" y="196" font-size="12" fill="#17202a" text-anchor="middle">o monitor vendido como LED é um LCD</text>
+<rect x="420" y="32" width="200" height="178" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#c62828"/>
+<text x="520" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">OLED</text>
+<text x="520" y="92" font-size="12" fill="#17202a" text-anchor="middle">cada pixel</text>
+<text x="520" y="112" font-size="12" fill="#17202a" text-anchor="middle">acende sozinho</text>
+<text x="520" y="136" font-size="12" fill="#17202a" text-anchor="middle">sem luz de fundo</text>
+<text x="520" y="160" font-size="12" fill="#17202a" text-anchor="middle">preto quase</text>
+<text x="520" y="180" font-size="12" fill="#17202a" text-anchor="middle">perfeito</text>
+</svg>
+<ul>
+<li><strong>LCD</strong> (tela de cristal líquido): o cristal não produz luz, só deixa passar mais ou menos luz. Atrás dele há uma luz de fundo, hoje de LED. Por isso o monitor anunciado como <em>LED</em> é um LCD com retroiluminação de LED.</li>
+<li><strong>TN</strong>: o tipo de LCD mais antigo e barato; responde rápido, mas as cores mudam quando se olha de lado (ângulo de visão pior).</li>
+<li><strong>IPS</strong>: ângulo de visão mais amplo e imagem mais estável; é o painel mais comum em monitores de escritório e de criação.</li>
+<li><strong>VA</strong>: bloqueia melhor a luz de fundo, então tem contraste mais alto e pretos mais profundos.</li>
+<li><strong>OLED</strong>: cada pixel acende sozinho, sem luz de fundo. Pixel apagado não emite nada, por isso o preto fica quase perfeito.</li>
+</ul>
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Como ler a ficha técnica de um monitor. O tamanho, como 24 polegadas, é medido na diagonal da área de imagem. A resolução é largura vezes altura em pixels, como 1920 por 1080. A proporção 16:9 é a razão entre largura e altura. Taxa de atualização em hertz: imagens por segundo. Tempo de resposta em milissegundos: quanto o pixel demora para mudar de cor. Painel: TN, IPS, VA ou OLED.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Lendo a ficha técnica de um monitor</text>
+<rect x="40" y="40" width="320" height="180" rx="4" fill="#e3eef9" stroke="#0b4f8f" stroke-width="3"/>
+<line x1="40" y1="220" x2="360" y2="40" stroke="#c62828" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="200" y="72" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">proporção 16:9</text>
+<rect x="130" y="112" width="150" height="24" rx="6" fill="#ffffff" stroke="#c62828" stroke-width="1.5"/>
+<text x="205" y="129" font-size="12" font-weight="bold" fill="#c62828" text-anchor="middle">24 pol na diagonal</text>
+<text x="20" y="126" font-size="12" fill="#17202a" text-anchor="middle">1080</text>
+<text x="20" y="142" font-size="12" fill="#17202a" text-anchor="middle">px</text>
+<text x="200" y="240" font-size="12" fill="#17202a" text-anchor="middle">1920 pixels de largura</text>
+<rect x="380" y="40" width="240" height="56" rx="8" fill="#2e7d32"/>
+<text x="500" y="62" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Taxa de atualização</text>
+<text x="500" y="84" font-size="12" fill="#ffffff" text-anchor="middle">Hz: imagens por segundo</text>
+<rect x="380" y="104" width="240" height="56" rx="8" fill="#b5562b"/>
+<text x="500" y="126" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Tempo de resposta</text>
+<text x="500" y="148" font-size="12" fill="#ffffff" text-anchor="middle">ms: pixel muda de cor</text>
+<rect x="380" y="168" width="240" height="56" rx="8" fill="#6a3d9a"/>
+<text x="500" y="190" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Painel</text>
+<text x="500" y="212" font-size="12" fill="#ffffff" text-anchor="middle">TN, IPS, VA ou OLED</text>
+</svg>
+<ul>
+<li><strong>Tamanho</strong>: medido na <strong>diagonal</strong> da área de imagem, em polegadas (1 polegada = 2,54 cm); a moldura não entra. Uma tela de 24 polegadas tem cerca de 61 cm de diagonal (24 × 2,54 = 60,96).</li>
+<li><strong>Resolução</strong>: pixels na largura × altura. Full HD é 1920 × 1080; 4K UHD é 3840 × 2160. Atenção ao apelido: em 1080p o número é a altura; em 4K, a largura (quase 4 mil pixels).</li>
+<li><strong>Proporção</strong> (razão de aspecto): largura dividida pela altura. 1920 ÷ 1080 = 1,777..., o mesmo que 16 ÷ 9, por isso a tela Full HD é 16:9 (widescreen). Monitores ultrawide usam 21:9.</li>
+<li><strong>Taxa de atualização</strong>: quantas vezes por segundo a tela inteira é redesenhada, em hertz (Hz). Uma tela de 60 Hz atualiza a imagem 60 vezes por segundo; uma de 144 Hz, 144 vezes.</li>
+<li><strong>Tempo de resposta</strong>: quanto um pixel leva para mudar de cor, em milissegundos (ms). Quanto menor, menos rastro em imagem rápida. Não confunda com a taxa de atualização: uma é da tela inteira (Hz), a outra é do pixel (ms).</li>
+<li>No Windows 11, a resolução fica em Configurações &gt; Sistema, na parte de vídeo, em Escala e layout &gt; Resolução da tela; o melhor costuma ser a marcada como "Recomendada".</li>
+</ul>
+<div class="exemplo">
+<p><strong>Caso de prova: a ficha do monitor novo.</strong> O almoxarifado recebeu um monitor com esta etiqueta: 27 polegadas · painel IPS · 2560 × 1440 · 16:9 · 165 Hz · 1 ms · entradas: 2 × HDMI, 1 × DisplayPort.</p>
+<ul>
+<li>27 polegadas é a diagonal da área de imagem, não a largura.</li>
+<li>2560 ÷ 1440 = 1,777..., igual a 16 ÷ 9: a proporção confere.</li>
+<li>165 Hz: a tela é redesenhada 165 vezes por segundo; 1 ms é o tempo de troca de cor do pixel.</li>
+<li>O computador antigo do setor só tem saída VGA: não há entrada VGA na etiqueta, então só com conversor (de analógico para digital).</li>
+<li>Para levar o som pelo mesmo cabo, HDMI ou DisplayPort servem; VGA e DVI não levam áudio.</li>
+</ul>
+</div>
+<h4>Monitor sem imagem: ordem de checagem</h4>
+<ol>
+<li>O monitor está ligado? Se ele mostra na própria tela um aviso de <em>sem sinal</em>, a tela funciona e o problema é o sinal que chega.</li>
+<li>Cabo firme nas duas pontas; teste outro cabo.</li>
+<li>Entrada escolhida no menu do monitor (HDMI 1, HDMI 2, DisplayPort) igual à porta em que o cabo está.</li>
+<li>Cabo na saída da placa de vídeo dedicada, se houver, e não na da placa-mãe.</li>
+<li>Só depois suspeite de memória ou placa de vídeo (sintoma <em>liga, mas não dá vídeo</em>, no capítulo 14).</li>
+</ol>
+
+<h3>Mouse: tipos, DPI e conexão</h3>
+<svg viewBox="0 0 620 236" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Como o mouse percebe o movimento. Mecânico: a bolinha gira dois roletes; modelo antigo. Óptico: um LED ilumina a mesa e um sensor compara imagens. Laser: diodo laser, rastreia até vidro e mesa brilhante. Conexão: com fio, por cabo USB; sem fio por radiofrequência, com receptor USB próprio; Bluetooth, sem receptor, depois de parear.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Como o mouse percebe o movimento e como se liga</text>
+<rect x="0" y="32" width="200" height="120" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#455a64"/>
+<text x="100" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Mecânico (bolinha)</text>
+<text x="100" y="88" font-size="12" fill="#17202a" text-anchor="middle">bolinha gira</text>
+<text x="100" y="108" font-size="12" fill="#17202a" text-anchor="middle">dois roletes</text>
+<text x="100" y="128" font-size="12" fill="#17202a" text-anchor="middle">modelo antigo</text>
+<rect x="210" y="32" width="200" height="120" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#0b4f8f"/>
+<text x="310" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Óptico</text>
+<text x="310" y="88" font-size="12" fill="#17202a" text-anchor="middle">LED ilumina a mesa</text>
+<text x="310" y="108" font-size="12" fill="#17202a" text-anchor="middle">sensor compara</text>
+<text x="310" y="128" font-size="12" fill="#17202a" text-anchor="middle">imagens</text>
+<rect x="420" y="32" width="200" height="120" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#c62828"/>
+<text x="520" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Laser</text>
+<text x="520" y="88" font-size="12" fill="#17202a" text-anchor="middle">diodo laser</text>
+<text x="520" y="108" font-size="12" fill="#17202a" text-anchor="middle">rastreia vidro e</text>
+<text x="520" y="128" font-size="12" fill="#17202a" text-anchor="middle">mesa brilhante</text>
+<rect x="0" y="164" width="200" height="68" rx="8" fill="#00695c"/>
+<text x="100" y="188" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Com fio</text>
+<text x="100" y="212" font-size="12" fill="#ffffff" text-anchor="middle">cabo USB</text>
+<rect x="210" y="164" width="200" height="68" rx="8" fill="#6a3d9a"/>
+<text x="310" y="188" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Sem fio (RF)</text>
+<text x="310" y="212" font-size="12" fill="#ffffff" text-anchor="middle">receptor USB próprio</text>
+<rect x="420" y="164" width="200" height="68" rx="8" fill="#2e7d32"/>
+<text x="520" y="188" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Bluetooth</text>
+<text x="520" y="212" font-size="12" fill="#ffffff" text-anchor="middle">sem receptor, pareia</text>
+</svg>
+<ul>
+<li><strong>Mecânico</strong> (de bolinha): a bolinha de baixo gira dois roletes, um para cada eixo; cada rolete move um disco furado que um sensor lê. É o modelo antigo.</li>
+<li><strong>Óptico</strong>: um LED ilumina a superfície e um sensor com chip de imagem compara as fotos sucessivas para calcular o deslocamento. Não tem bolinha.</li>
+<li><strong>Laser</strong>: troca o LED por um diodo laser e consegue rastrear em superfícies difíceis, como vidro e mesas muito brilhantes, onde o óptico comum falha.</li>
+<li><strong>DPI</strong> (pontos por polegada): resolução do sensor. Com mais DPI, o cursor anda mais na tela para o mesmo movimento da mão. Mouses comuns ficam em 400 ou 800 dpi; os de jogo passam de 1600.</li>
+<li><strong>Conexão</strong>: com fio (USB); sem fio por radiofrequência, com um receptor USB que vem com o mouse; ou por Bluetooth, que dispensa o receptor se o computador tem Bluetooth, mas exige parear antes.</li>
+</ul>
+<h4>Mouse com defeito: sintoma e causa</h4>
+<table>
+<tr><th>Sintoma</th><th>Causa provável</th><th>O que fazer</th></tr>
+<tr><td>Cursor pulando ou tremendo</td><td>sensor sujo ou superfície ruim (vidro, brilho)</td><td>limpar o sensor com ar comprimido ou cotonete; usar mouse pad</td></tr>
+<tr><td>Sem fio lento ou falhando</td><td>pilha fraca, receptor longe ou atrás do gabinete, outros aparelhos sem fio por perto</td><td>trocar a pilha; aproximar o receptor; afastar outros aparelhos</td></tr>
+<tr><td>Sem fio parou de vez</td><td>receptor ou porta USB</td><td>tirar o receptor, esperar uns 10 segundos e ligar de novo; testar outra porta USB</td></tr>
+<tr><td>Bluetooth não conecta</td><td>aparelho não pareado ou desligado</td><td>parear de novo nas configurações de Bluetooth</td></tr>
+</table>
 
 <h3>Impressoras: impacto ou não impacto</h3>
-<p>"Existem impressoras de impacto e impressoras sem impacto, estas deixam marcas sem tocar no papel." A matricial é de impacto; jato de tinta, laser e térmica são sem impacto.</p>
+<p>A impressora de <strong>impacto</strong> marca o papel batendo nele; a <strong>sem impacto</strong> deposita tinta ou toner sem golpear a folha. A matricial é de impacto; jato de tinta, laser e térmica são sem impacto.</p>
 <svg viewBox="0 0 620 168" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Três tipos de impressora. Matricial: impacto, agulhas batem numa fita com tinta; imprime formulário contínuo e várias vias; barulhenta e barata por página. Jato de tinta: sem impacto, gotas de tinta saem da cabeça de impressão, por calor ou por cristal piezoelétrico; boa para fotos coloridas, cartucho caro. Laser: sem impacto, tambor fotossensível, toner em pó e fusor que derrete o toner no papel; rápida e econômica em grande volume.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Como cada impressora põe a tinta no papel</text>
@@ -32,8 +224,8 @@
 
 <h4>Matricial</h4>
 <ul>
-<li>Imprime "usando uma matriz retangular de agulhas finas" que batem numa fita com tinta contra o papel. Cabeças comuns têm 9 ou 24 agulhas.</li>
-<li>Por ser de impacto, imprime <strong>formulários de várias vias</strong> (original e cópias carbonadas) e usa <strong>papel contínuo</strong>. Por isso ainda aparece em notas fiscais, bancos e logística.</li>
+<li>A cabeça tem uma matriz de agulhas finas que batem numa fita com tinta contra o papel, formando cada caractere por pontos. Um modelo comum, como a Epson LX-350, tem 9 agulhas.</li>
+<li>Por ser de impacto, imprime <strong>formulários de várias vias</strong> (na LX-350, um original e até quatro cópias) e usa <strong>papel contínuo</strong>. Por isso ainda aparece em notas fiscais, bancos e logística.</li>
 <li>Defeitos típicos: impressão fraca (fita gasta), linha faltando em todos os caracteres (agulha quebrada), papel enroscando no trator.</li>
 </ul>
 
@@ -45,60 +237,244 @@
 </ul>
 
 <h4>Laser</h4>
-<svg viewBox="0 0 620 148" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Etapas da impressora laser. Carga: o tambor fotossensível recebe carga elétrica. Exposição: o laser descarrega os pontos que formam a imagem. Revelação: o toner em pó gruda nesses pontos. Transferência: o papel, com carga mais forte, puxa o toner do tambor. Fusão: o fusor aquece e pressiona o toner, que derrete no papel. Limpeza: o tambor é descarregado e limpo para a próxima página.</title>
-<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Laser: do tambor ao papel, em seis etapas</text>
-<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
-<rect x="0" y="32" width="85" height="112" rx="8" fill="#0b4f8f"/>
-<text x="42" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Carga</text>
-<text x="42" y="76" font-size="12" fill="#ffffff" text-anchor="middle">tambor</text>
-<text x="42" y="92" font-size="11.5" fill="#ffffff" text-anchor="middle">fotossensível</text>
-<text x="42" y="108" font-size="12" fill="#ffffff" text-anchor="middle">carregado</text>
-<line x1="87" y1="88" x2="103" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="107" y="32" width="85" height="112" rx="8" fill="#2e7d32"/>
-<text x="150" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Laser</text>
-<text x="150" y="76" font-size="12" fill="#ffffff" text-anchor="middle">desenha a</text>
-<text x="150" y="92" font-size="12" fill="#ffffff" text-anchor="middle">imagem</text>
-<text x="150" y="108" font-size="10" fill="#ffffff" text-anchor="middle">descarregando</text>
-<text x="150" y="124" font-size="12" fill="#ffffff" text-anchor="middle">pontos</text>
-<line x1="194" y1="88" x2="210" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="214" y="32" width="85" height="112" rx="8" fill="#b5562b"/>
-<text x="256" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Toner</text>
-<text x="256" y="76" font-size="12" fill="#ffffff" text-anchor="middle">pó gruda</text>
-<text x="256" y="92" font-size="12" fill="#ffffff" text-anchor="middle">na imagem</text>
-<line x1="301" y1="88" x2="317" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="321" y="32" width="85" height="112" rx="8" fill="#6a3d9a"/>
-<text x="364" y="50" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Transfe-</text><text x="364" y="64" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">rência</text>
-<text x="364" y="82" font-size="12" fill="#ffffff" text-anchor="middle">papel puxa</text>
-<text x="364" y="98" font-size="12" fill="#ffffff" text-anchor="middle">o toner</text>
-<line x1="408" y1="88" x2="424" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="428" y="32" width="85" height="112" rx="8" fill="#b3261e"/>
-<text x="470" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Fusor</text>
-<text x="470" y="76" font-size="12" fill="#ffffff" text-anchor="middle">calor e</text>
-<text x="470" y="92" font-size="12" fill="#ffffff" text-anchor="middle">pressão</text>
-<text x="470" y="108" font-size="12" fill="#ffffff" text-anchor="middle">fixam o</text>
-<text x="470" y="124" font-size="12" fill="#ffffff" text-anchor="middle">toner</text>
-<line x1="515" y1="88" x2="531" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="535" y="32" width="85" height="112" rx="8" fill="#455a64"/>
-<text x="578" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Limpeza</text>
-<text x="578" y="76" font-size="12" fill="#ffffff" text-anchor="middle">tambor</text>
-<text x="578" y="92" font-size="12" fill="#ffffff" text-anchor="middle">pronto</text>
-<text x="578" y="108" font-size="12" fill="#ffffff" text-anchor="middle">para a</text>
-<text x="578" y="124" font-size="12" fill="#ffffff" text-anchor="middle">próxima</text>
+<svg viewBox="0 0 620 236" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>As seis etapas da impressora laser. 1, carga: o tambor recebe carga elétrica por igual. 2, exposição: o laser muda a carga onde vai haver imagem. 3, revelação: o toner em pó gruda na imagem do tambor. 4, transferência: uma carga oposta puxa o toner para o papel. 5, fusão: rolos quentes derretem o toner e o prendem à folha. 6, limpeza: a sobra de toner sai do tambor, pronto para a próxima página.</title>
+<defs><marker id="ponta15" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Laser: as seis etapas de cada página</text>
+<rect x="0" y="36" width="180" height="80" rx="8" fill="#0b4f8f"/>
+<text x="90" y="60" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">1 Carga</text>
+<text x="90" y="82" font-size="12" fill="#ffffff" text-anchor="middle">tambor recebe carga</text>
+<text x="90" y="100" font-size="12" fill="#ffffff" text-anchor="middle">elétrica por igual</text>
+<line x1="182" y1="76" x2="214" y2="76" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta15)"/>
+<rect x="220" y="36" width="180" height="80" rx="8" fill="#2e7d32"/>
+<text x="310" y="60" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">2 Exposição</text>
+<text x="310" y="82" font-size="12" fill="#ffffff" text-anchor="middle">o laser muda a carga</text>
+<text x="310" y="100" font-size="12" fill="#ffffff" text-anchor="middle">onde vai ter imagem</text>
+<line x1="402" y1="76" x2="434" y2="76" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta15)"/>
+<rect x="440" y="36" width="180" height="80" rx="8" fill="#b5562b"/>
+<text x="530" y="60" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">3 Revelação</text>
+<text x="530" y="82" font-size="12" fill="#ffffff" text-anchor="middle">o toner em pó gruda</text>
+<text x="530" y="100" font-size="12" fill="#ffffff" text-anchor="middle">na imagem do tambor</text>
+<polyline points="530,118 530,132 90,132 90,142" fill="none" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta15)"/>
+<rect x="0" y="148" width="180" height="80" rx="8" fill="#6a3d9a"/>
+<text x="90" y="172" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">4 Transferência</text>
+<text x="90" y="194" font-size="12" fill="#ffffff" text-anchor="middle">carga oposta puxa o</text>
+<text x="90" y="212" font-size="12" fill="#ffffff" text-anchor="middle">toner para o papel</text>
+<line x1="182" y1="188" x2="214" y2="188" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta15)"/>
+<rect x="220" y="148" width="180" height="80" rx="8" fill="#c62828"/>
+<text x="310" y="172" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">5 Fusão</text>
+<text x="310" y="194" font-size="12" fill="#ffffff" text-anchor="middle">rolos quentes</text>
+<text x="310" y="212" font-size="12" fill="#ffffff" text-anchor="middle">derretem o toner</text>
+<line x1="402" y1="188" x2="434" y2="188" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta15)"/>
+<rect x="440" y="148" width="180" height="80" rx="8" fill="#455a64"/>
+<text x="530" y="172" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">6 Limpeza</text>
+<text x="530" y="194" font-size="12" fill="#ffffff" text-anchor="middle">sobra de toner sai</text>
+<text x="530" y="212" font-size="12" fill="#ffffff" text-anchor="middle">do tambor</text>
 </svg>
 <ul>
-<li>O tambor é "revestido por um material que permite a aplicação de uma carga eletrostática"; o fusor é "um mecanismo formado por dois cilindros" que aplica calor e pressão.</li>
-<li>Defeitos típicos: toner que sai ao passar o dedo (fusor com defeito); marca repetida em intervalos iguais ao longo da folha (risco no tambor); impressão clara (toner acabando).</li>
+<li>O <strong>tambor</strong> (cilindro fotossensível) tem uma cobertura que aceita carga eletrostática. O <strong>toner</strong> é um pó pigmentado muito fino. O <strong>fusor</strong> é um par de rolos que aplica calor e pressão.</li>
+<li>A ordem das etapas segue a explicação da HP: carga, exposição, revelação, transferência, fusão e limpeza. Alguns livros contam uma sétima, a de apagar a carga que sobrou no tambor antes da volta seguinte.</li>
+<li>Defeitos típicos: toner que sai ao passar o dedo (fusor com defeito); marca repetida em intervalos iguais ao longo da folha (risco ou sujeira num cilindro, como o tambor); impressão clara (toner acabando).</li>
 <li>Rápida e econômica em grande volume; laser colorida usa quatro toners (ciano, magenta, amarelo e preto, o CMYK).</li>
 </ul>
 <p>A impressora <strong>térmica</strong> (de cupons e etiquetas) usa papel sensível ao calor e não tem tinta.</p>
 
-<h3>FireWire (IEEE 1394)</h3>
+<h3>USB: versões, nomes e velocidades</h3>
+<p>O USB trocou de nome várias vezes, e a prova pode usar qualquer um deles. A regra para não errar: decore a <strong>velocidade</strong>, não o número da versão. A USB-IF (associação que mantém o padrão) juntou todas as versões 3.x na especificação USB 3.2, e o mesmo 5 Gbps passou a ter três nomes.</p>
+<svg viewBox="0 0 620 256" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>USB 3.x: vários nomes, só três velocidades. USB 3.0, USB 3.1 Gen 1 e USB 3.2 Gen 1 são o mesmo 5 gigabits por segundo, rótulo USB 5Gbps. USB 3.1 Gen 2 e USB 3.2 Gen 2 são 10 gigabits por segundo, rótulo USB 10Gbps. USB 3.2 Gen 2x2 é 20 gigabits por segundo, com duas pistas de 10.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">USB 3.x: vários nomes, só três velocidades</text>
+<line x1="250" y1="50" x2="360" y2="84" stroke="#b5562b" stroke-width="2"/>
+<line x1="250" y1="84" x2="360" y2="84" stroke="#b5562b" stroke-width="2"/>
+<line x1="250" y1="118" x2="360" y2="84" stroke="#b5562b" stroke-width="2"/>
+<rect x="0" y="36" width="250" height="28" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="125" y="55" font-size="13" fill="#17202a" text-anchor="middle">USB 3.0</text>
+<rect x="0" y="70" width="250" height="28" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="125" y="89" font-size="13" fill="#17202a" text-anchor="middle">USB 3.1 Gen 1</text>
+<rect x="0" y="104" width="250" height="28" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="125" y="123" font-size="13" fill="#17202a" text-anchor="middle">USB 3.2 Gen 1</text>
+<rect x="360" y="36" width="260" height="96" rx="8" fill="#b5562b"/>
+<text x="490" y="78" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">5 Gbps</text>
+<text x="490" y="100" font-size="12" fill="#ffffff" text-anchor="middle">rótulo: USB 5Gbps</text>
+<line x1="250" y1="160" x2="360" y2="177" stroke="#0b4f8f" stroke-width="2"/>
+<line x1="250" y1="194" x2="360" y2="177" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="146" width="250" height="28" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="125" y="165" font-size="13" fill="#17202a" text-anchor="middle">USB 3.1 Gen 2</text>
+<rect x="0" y="180" width="250" height="28" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="125" y="199" font-size="13" fill="#17202a" text-anchor="middle">USB 3.2 Gen 2</text>
+<rect x="360" y="146" width="260" height="62" rx="8" fill="#0b4f8f"/>
+<text x="490" y="172" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">10 Gbps</text>
+<text x="490" y="194" font-size="12" fill="#ffffff" text-anchor="middle">rótulo: USB 10Gbps</text>
+<line x1="250" y1="236" x2="360" y2="236" stroke="#2e7d32" stroke-width="2"/>
+<rect x="0" y="222" width="250" height="28" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="125" y="241" font-size="13" fill="#17202a" text-anchor="middle">USB 3.2 Gen 2x2</text>
+<rect x="360" y="222" width="260" height="28" rx="8" fill="#2e7d32"/>
+<text x="490" y="241" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">20 Gbps (2 pistas de 10)</text>
+</svg>
+<table>
+<tr><th>Nome que aparece na prova</th><th>Velocidade máxima</th><th>Rótulo atual ou apelido</th></tr>
+<tr><td>USB 1.1</td><td>1,5 Mb/s (Low Speed) e 12 Mb/s (Full Speed)</td><td>só USB, sem apelido</td></tr>
+<tr><td>USB 2.0</td><td>480 Mb/s</td><td>Hi-Speed</td></tr>
+<tr><td>USB 3.0 = USB 3.1 Gen 1 = USB 3.2 Gen 1</td><td>5 Gbps</td><td>USB 5Gbps (antes, SuperSpeed USB)</td></tr>
+<tr><td>USB 3.1 Gen 2 = USB 3.2 Gen 2</td><td>10 Gbps</td><td>USB 10Gbps</td></tr>
+<tr><td>USB 3.2 Gen 2x2</td><td>20 Gbps (duas pistas de 10)</td><td>USB 20Gbps</td></tr>
+<tr><td>USB4</td><td>20 ou 40 Gbps</td><td>USB 20Gbps ou USB 40Gbps</td></tr>
+<tr><td>USB4 versão 2.0</td><td>80 Gbps, com cabo certificado para 80 Gbps</td><td>USB 80Gbps</td></tr>
+</table>
 <ul>
-<li>Barramento serial de alta velocidade criado pela Apple com a Texas Instruments e padronizado como <strong>IEEE 1394</strong>. A Sony o chamava de i.LINK.</li>
-<li>Velocidades de 100, 200 e 400 Mbps no padrão original (FireWire 400) e 800 Mbps no IEEE 1394b (FireWire 800).</li>
-<li>Até <strong>63 dispositivos</strong>, troca a quente e Plug and Play, ligação em cadeia de um aparelho a outro e comunicação direta entre dispositivos, sem precisar do computador no meio.</li>
-<li>Transferência <strong>isócrona</strong>: garante uma taxa constante, ideal para vídeo de câmeras. Por isso foi muito usado em câmeras de vídeo digital e áudio profissional, até ser substituído por USB e Thunderbolt.</li>
+<li><strong>Mb/s × Gbps:</strong> 1 Gbps = 1.000 Mb/s. Logo, 5 Gbps são cerca de dez vezes os 480 Mb/s do USB 2.0 (5.000 ÷ 480 ≈ 10,4).</li>
+<li>Gen 1 = 5, Gen 2 = 10, Gen 2x2 = 20. O x2 quer dizer duas pistas de 10 Gbps funcionando juntas.</li>
+<li>Hoje a USB-IF pede que embalagem e porta mostrem a velocidade (USB 5Gbps, USB 10Gbps, USB 20Gbps, USB 40Gbps, USB 80Gbps) e não recomenda nomes como SuperSpeed para o consumidor.</li>
+<li>A porta USB 3.0 costuma ser <strong>azul</strong> por dentro ou trazer o logotipo SuperSpeed.</li>
+<li>Todas as versões aceitam as anteriores, na velocidade do lado mais lento: um pen drive 3.0 numa porta 2.0 funciona a 480 Mb/s. O USB4 também conversa com aparelhos Thunderbolt 3.</li>
+</ul>
+
+<h3>USB: conectores, energia e troca a quente</h3>
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Formatos de conector USB. Tipo A: retangular grande, comum em computadores. Tipo B: feito para o lado do periférico. Mini-USB: menor, hoje legado. Micro-USB: pequeno e fino, mais frágil. USB-C: reversível, leva dados, vídeo e energia. O formato do conector não diz a velocidade.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Formatos de conector USB: o formato não diz a velocidade</text>
+<rect x="0" y="32" width="116" height="164" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<rect x="23" y="52" width="70" height="26" rx="3" fill="#455a64"/>
+<rect x="31" y="58" width="54" height="8" fill="#eceff1"/>
+<text x="58" y="112" font-size="13" font-weight="bold" fill="#455a64" text-anchor="middle">Tipo A</text>
+<text x="58" y="134" font-size="12" fill="#17202a" text-anchor="middle">retangular</text>
+<text x="58" y="154" font-size="12" fill="#17202a" text-anchor="middle">grande</text>
+<text x="58" y="174" font-size="12" fill="#17202a" text-anchor="middle">computador</text>
+<rect x="126" y="32" width="116" height="164" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+<path d="M164,86 L164,58 L172,50 L200,50 L208,58 L208,86 Z" fill="#00695c"/>
+<text x="184" y="112" font-size="13" font-weight="bold" fill="#00695c" text-anchor="middle">Tipo B</text>
+<text x="184" y="134" font-size="12" fill="#17202a" text-anchor="middle">lado do</text>
+<text x="184" y="154" font-size="12" fill="#17202a" text-anchor="middle">periférico</text>
+<rect x="252" y="32" width="116" height="164" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<path d="M290,58 L330,58 L326,74 L294,74 Z" fill="#b5562b"/>
+<text x="310" y="112" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">Mini-USB</text>
+<text x="310" y="134" font-size="12" fill="#17202a" text-anchor="middle">menor</text>
+<text x="310" y="154" font-size="12" fill="#17202a" text-anchor="middle">hoje legado</text>
+<rect x="378" y="32" width="116" height="164" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<path d="M414,62 L458,62 L454,72 L418,72 Z" fill="#6a3d9a"/>
+<text x="436" y="112" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Micro-USB</text>
+<text x="436" y="134" font-size="12" fill="#17202a" text-anchor="middle">pequeno e fino</text>
+<text x="436" y="154" font-size="12" fill="#17202a" text-anchor="middle">mais frágil</text>
+<rect x="504" y="32" width="116" height="164" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="537" y="58" width="50" height="18" rx="9" fill="#2e7d32"/>
+<text x="562" y="112" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">USB-C</text>
+<text x="562" y="134" font-size="12" fill="#17202a" text-anchor="middle">reversível</text>
+<text x="562" y="154" font-size="12" fill="#17202a" text-anchor="middle">dados, vídeo</text>
+<text x="562" y="174" font-size="12" fill="#17202a" text-anchor="middle">e energia</text>
+</svg>
+<ul>
+<li><strong>Tipo A</strong>: o retangular grande, comum em computadores e periféricos; só entra de um jeito.</li>
+<li><strong>Tipo B</strong>: pensado para o lado do periférico; também só entra de um jeito.</li>
+<li><strong>Mini-USB</strong>: menor que A e B; hoje é legado. <strong>Micro-USB</strong>: pequeno e fino, mais frágil que o USB-C.</li>
+<li><strong>USB-C</strong> (USB Type-C): <strong>reversível</strong>, entra de qualquer lado. É o formato do conector, não a velocidade nem a potência: a própria USB-IF diz que Type-C não é USB 3.2, nem USB4, nem USB Power Delivery. Um cabo USB-C pode ser lento ou rápido: confira o rótulo.</li>
+<li><strong>Energia (USB PD, USB Power Delivery)</strong>: o carregador e o aparelho negociam a potência, e o aparelho pede só o que precisa. Até a revisão 3.0 o limite era 100 W (20 V × 5 A); a revisão 3.1 trouxe 28, 36 e 48 V e chega a 240 W (48 V × 5 A), com cabo USB-C próprio para isso.</li>
+<li><strong>Troca a quente</strong> (hot swap ou hot plug): ligar e desligar o aparelho com o computador funcionando, sem reiniciar; o sistema reconhece sozinho. Com hubs, um controlador USB aceita até 127 aparelhos.</li>
+</ul>
+
+<h3>Pen drive, HD e SSD externos</h3>
+<svg viewBox="0 0 620 214" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Pen drive e HD externo: o que conferir. Sistema de arquivos: FAT32 limita cada arquivo a 4 GiB, cerca de 4,29 GB; exFAT, sucessor do FAT32, aceita arquivos grandes e funciona no Windows e no Mac; NTFS, sistema do Windows, aceita arquivos grandes. Energia: o HD portátil recebe energia pelo cabo USB; o HD de mesa usa fonte na tomada. Antes de puxar o cabo: Remover Hardware com Segurança e Ejetar Mídia.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Pen drive e HD externo: o que conferir</text>
+<rect x="0" y="32" width="200" height="96" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="30" rx="8" fill="#c62828"/>
+<text x="100" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">FAT32</text>
+<text x="100" y="80" font-size="12" fill="#17202a" text-anchor="middle">cada arquivo:</text>
+<text x="100" y="98" font-size="12" font-weight="bold" fill="#c62828" text-anchor="middle">até 4 GiB</text>
+<text x="100" y="116" font-size="12" fill="#17202a" text-anchor="middle">(cerca de 4,29 GB)</text>
+<rect x="210" y="32" width="200" height="96" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="30" rx="8" fill="#2e7d32"/>
+<text x="310" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">exFAT</text>
+<text x="310" y="80" font-size="12" fill="#17202a" text-anchor="middle">sucessor do FAT32</text>
+<text x="310" y="98" font-size="12" fill="#17202a" text-anchor="middle">arquivos grandes</text>
+<text x="310" y="116" font-size="12" fill="#17202a" text-anchor="middle">Windows e Mac</text>
+<rect x="420" y="32" width="200" height="96" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="30" rx="8" fill="#0b4f8f"/>
+<text x="520" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">NTFS</text>
+<text x="520" y="80" font-size="12" fill="#17202a" text-anchor="middle">sistema do</text>
+<text x="520" y="98" font-size="12" fill="#17202a" text-anchor="middle">Windows</text>
+<text x="520" y="116" font-size="12" fill="#17202a" text-anchor="middle">arquivos grandes</text>
+<rect x="0" y="140" width="305" height="70" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<text x="152" y="160" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Energia</text>
+<text x="152" y="180" font-size="12" fill="#17202a" text-anchor="middle">portátil: pelo cabo USB</text>
+<text x="152" y="198" font-size="12" fill="#17202a" text-anchor="middle">de mesa: fonte na tomada</text>
+<rect x="315" y="140" width="305" height="70" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<text x="467" y="160" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">Antes de puxar o cabo</text>
+<text x="467" y="180" font-size="12" fill="#17202a" text-anchor="middle">Remover Hardware com</text>
+<text x="467" y="198" font-size="12" fill="#17202a" text-anchor="middle">Segurança e Ejetar Mídia</text>
+</svg>
+<ul>
+<li><strong>Pen drive</strong>: memória flash, sem partes móveis, ligada por USB (capítulo 01). <strong>HD externo</strong>: um disco com partes móveis dentro de uma caixa com porta USB. <strong>SSD externo</strong>: memória flash na mesma ideia. As diferenças entre HD e SSD estão no capítulo 14.</li>
+<li><strong>Energia</strong>: o HD portátil recebe energia pelo próprio cabo USB, sem fonte; o HD de mesa (desktop) usa um adaptador ligado na tomada. HD de mesa sem a fonte ligada não aparece no computador.</li>
+<li><strong>Sistema de arquivos</strong>: o <strong>FAT32</strong> limita <strong>cada arquivo</strong> a 4 GiB (4 × 1.073.741.824 bytes, cerca de 4,29 GB). O <strong>exFAT</strong>, sucessor do FAT32, guarda o tamanho do arquivo em 64 bits e aceita arquivos enormes; HD externo costuma vir de fábrica em exFAT para funcionar no Windows e no Mac. O <strong>NTFS</strong>, sistema do Windows, também aceita arquivos enormes.</li>
+<li><strong>Remoção segura</strong>: antes de puxar o cabo, clique com o botão direito no ícone Remover Hardware com Segurança e Ejetar Mídia, na área de notificação, e escolha o dispositivo. A Microsoft recomenda isso para evitar perda de dados.</li>
+</ul>
+<div class="exemplo">
+<p><strong>Caso de prova: o vídeo que não cabe.</strong> Um servidor tenta copiar um vídeo de 6 GB para um pen drive de 32 GB, formatado em FAT32, com 20 GB livres. A cópia falha.</p>
+<ul>
+<li>Não falta espaço: falta tamanho por arquivo. 6 GB passa do limite de 4 GiB (cerca de 4,29 GB) do FAT32.</li>
+<li>Solução: formatar o pen drive em exFAT (ou NTFS, se só for usado no Windows). Formatar apaga tudo: copie o conteúdo antes.</li>
+<li>Compactar o vídeo em partes menores também resolve, mas é contorno, não correção.</li>
+</ul>
+</div>
+
+<h3>Placa de rede: com fio e sem fio (Wi-Fi)</h3>
+<svg viewBox="0 0 620 220" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Placa de rede. Onde fica: onboard, já vem na placa-mãe; offboard, placa extra num slot ou adaptador USB. Com fio, Ethernet: liga o cabo de rede; LED de link aceso indica sinal do outro lado, mas não garante comunicação. Sem fio, Wi-Fi: padrões IEEE 802.11; Wi-Fi 4 é 802.11n, Wi-Fi 5 é 802.11ac, Wi-Fi 6 é 802.11ax.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Placa de rede: onde fica e como liga</text>
+<rect x="0" y="32" width="305" height="56" rx="8" fill="#455a64"/>
+<text x="152" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Onboard</text>
+<text x="152" y="76" font-size="12" fill="#ffffff" text-anchor="middle">já vem na placa-mãe</text>
+<rect x="315" y="32" width="305" height="56" rx="8" fill="#00695c"/>
+<text x="467" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Offboard</text>
+<text x="467" y="76" font-size="12" fill="#ffffff" text-anchor="middle">placa extra no slot ou adaptador USB</text>
+<rect x="0" y="100" width="305" height="116" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="100" width="305" height="30" rx="8" fill="#0b4f8f"/>
+<text x="152" y="121" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Com fio (Ethernet)</text>
+<text x="152" y="150" font-size="12" fill="#17202a" text-anchor="middle">liga o cabo de rede</text>
+<text x="152" y="170" font-size="12" fill="#17202a" text-anchor="middle">LED de link aceso:</text>
+<text x="152" y="190" font-size="12" fill="#17202a" text-anchor="middle">há sinal do outro lado</text>
+<text x="152" y="208" font-size="12" fill="#17202a" text-anchor="middle">(não garante a comunicação)</text>
+<rect x="315" y="100" width="305" height="116" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="315" y="100" width="305" height="30" rx="8" fill="#2e7d32"/>
+<text x="467" y="121" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Sem fio (Wi-Fi)</text>
+<text x="467" y="150" font-size="12" fill="#17202a" text-anchor="middle">padrões IEEE 802.11</text>
+<text x="467" y="170" font-size="12" fill="#17202a" text-anchor="middle">Wi-Fi 4 = 802.11n</text>
+<text x="467" y="190" font-size="12" fill="#17202a" text-anchor="middle">Wi-Fi 5 = 802.11ac</text>
+<text x="467" y="208" font-size="12" fill="#17202a" text-anchor="middle">Wi-Fi 6 = 802.11ax</text>
+</svg>
+<ul>
+<li>A placa de rede é a interface entre o computador e a rede; cada uma tem um endereço físico, o MAC (capítulo 08).</li>
+<li><strong>Onboard</strong>: já vem soldada na placa-mãe. <strong>Offboard</strong>: placa adicional num slot de expansão, ou adaptador USB. A mesma ideia vale para vídeo e som.</li>
+<li><strong>Com fio (Ethernet)</strong>: o LED de link aceso mostra que há sinal elétrico vindo do outro lado (switch ou roteador ligado, cabo inteiro). Ele pode acender mesmo sem a comunicação estar certa. LED apagado: conferir o cabo nas duas pontas, se o switch está ligado e o driver da placa.</li>
+<li><strong>Sem fio (Wi-Fi)</strong>: segue os padrões IEEE 802.11. A Wi-Fi Alliance criou nomes por geração: Wi-Fi 4 (802.11n), Wi-Fi 5 (802.11ac) e Wi-Fi 6 (802.11ax). O <em>wireless</em> do edital cobre o Wi-Fi e o Bluetooth.</li>
+</ul>
+
+<h3>FireWire (IEEE 1394)</h3>
+<svg viewBox="0 0 620 110" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>FireWire em quatro cartões. Nome oficial IEEE 1394, criado pela Apple com a Texas Instruments. Velocidade: 400 megabits por segundo no padrão original e 800 no IEEE 1394b. Até 63 aparelhos, com troca a quente. Transferência isócrona, com taxa constante, boa para vídeo de câmera.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">FireWire em quatro cartões</text>
+<rect x="0" y="32" width="146" height="72" rx="8" fill="#455a64"/>
+<text x="73" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">IEEE 1394</text>
+<text x="73" y="74" font-size="12" fill="#ffffff" text-anchor="middle">nome oficial</text>
+<text x="73" y="92" font-size="12" fill="#ffffff" text-anchor="middle">(Apple + TI)</text>
+<rect x="158" y="32" width="146" height="72" rx="8" fill="#0b4f8f"/>
+<text x="231" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Velocidade</text>
+<text x="231" y="74" font-size="12" fill="#ffffff" text-anchor="middle">400 Mbps (1394)</text>
+<text x="231" y="92" font-size="12" fill="#ffffff" text-anchor="middle">800 Mbps (1394b)</text>
+<rect x="316" y="32" width="146" height="72" rx="8" fill="#b5562b"/>
+<text x="389" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Até 63</text>
+<text x="389" y="74" font-size="12" fill="#ffffff" text-anchor="middle">aparelhos</text>
+<text x="389" y="92" font-size="12" fill="#ffffff" text-anchor="middle">troca a quente</text>
+<rect x="474" y="32" width="146" height="72" rx="8" fill="#6a3d9a"/>
+<text x="547" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Isócrono</text>
+<text x="547" y="74" font-size="12" fill="#ffffff" text-anchor="middle">taxa constante</text>
+<text x="547" y="92" font-size="12" fill="#ffffff" text-anchor="middle">vídeo de câmera</text>
+</svg>
+<ul>
+<li>Barramento serial de alta velocidade criado pela Apple com a Texas Instruments e padronizado como <strong>IEEE 1394</strong>. Também aparece com os nomes i.LINK e Lynx.</li>
+<li>Velocidades de 100, 200 e 400 Mbps no padrão original (o FireWire 400) e 800 Mbps no IEEE 1394b (o FireWire 800); o 1394b prevê ainda 1600 e 3200 Mbps.</li>
+<li>Até <strong>63 dispositivos</strong> e troca a quente.</li>
+<li>Transferência <strong>isócrona</strong>: garante uma taxa constante, útil para dados em tempo real, como o vídeo de câmeras. Por isso foi muito usado em câmeras de vídeo digital e áudio profissional, até ser substituído por USB e Thunderbolt.</li>
 </ul>
 
 <h3>Bluetooth</h3>
@@ -123,10 +499,50 @@
 <text x="132" y="176" font-size="12" fill="#17202a" text-anchor="start">40 canais, consumo baixíssimo, malha</text>
 </svg>
 <ul>
-<li>Rede pessoal sem fio (PAN) de curto alcance. O clássico "streams data over 79 channels in the 2.4GHz" e "is mainly used to enable wireless audio streaming".</li>
-<li><strong>Piconet</strong>: um dispositivo central e até sete ativos ligados a ele no Bluetooth clássico. Várias piconets interligadas formam uma <strong>scatternet</strong>.</li>
+<li>Rede pessoal sem fio (PAN) de curto alcance. O Bluetooth clássico (BR/EDR) transmite em 79 canais da faixa de 2,4 GHz, sem licença, e é a base do áudio sem fio (fones e caixas). O Bluetooth Low Energy (LE) foi feito para consumo muito baixo e aceita ligação ponto a ponto, difusão e malha.</li>
+<li><strong>Salto de frequência</strong> (FHSS): o rádio vai trocando de canal dentro da faixa, em vez de ficar parado num só.</li>
 <li><strong>Pareamento</strong>: os aparelhos trocam uma chave na primeira conexão, às vezes com código de confirmação. Não confunda com Wi-Fi, que também usa 2,4 GHz, mas forma redes locais (WLAN).</li>
 <li>Problemas típicos: aparelho fora do alcance, não pareado, interferência na faixa de 2,4 GHz, driver desatualizado.</li>
+</ul>
+<svg viewBox="0 0 620 204" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Piconet do Bluetooth clássico: um mestre no centro e até sete escravos ativos ligados a ele, oito aparelhos no total. Quando um aparelho participa de duas ou mais piconets, servindo de ponte, elas formam uma scatternet.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Piconet: 1 mestre e até 7 escravos ativos</text>
+<line x1="310" y1="116" x2="310" y2="48" stroke="#455a64" stroke-width="2"/>
+<line x1="310" y1="116" x2="408" y2="74" stroke="#455a64" stroke-width="2"/>
+<line x1="310" y1="116" x2="432" y2="131" stroke="#455a64" stroke-width="2"/>
+<line x1="310" y1="116" x2="364" y2="177" stroke="#455a64" stroke-width="2"/>
+<line x1="310" y1="116" x2="256" y2="177" stroke="#455a64" stroke-width="2"/>
+<line x1="310" y1="116" x2="188" y2="131" stroke="#455a64" stroke-width="2"/>
+<line x1="310" y1="116" x2="212" y2="74" stroke="#455a64" stroke-width="2"/>
+<circle cx="310" cy="116" r="34" fill="#0b4f8f"/>
+<text x="310" y="121" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">mestre</text>
+<circle cx="310" cy="48" r="20" fill="#2e7d32"/>
+<text x="310" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<circle cx="408" cy="74" r="20" fill="#2e7d32"/>
+<text x="408" y="79" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<circle cx="432" cy="131" r="20" fill="#2e7d32"/>
+<text x="432" y="136" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<circle cx="364" cy="177" r="20" fill="#2e7d32"/>
+<text x="364" y="182" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<circle cx="256" cy="177" r="20" fill="#2e7d32"/>
+<text x="256" y="182" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<circle cx="188" cy="131" r="20" fill="#2e7d32"/>
+<text x="188" y="136" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<circle cx="212" cy="74" r="20" fill="#2e7d32"/>
+<text x="212" y="79" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+<rect x="0" y="70" width="150" height="76" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="75" y="92" font-size="12" font-weight="bold" fill="#0b4f8f" text-anchor="middle">piconet</text>
+<text x="75" y="112" font-size="12" fill="#17202a" text-anchor="middle">até 8 aparelhos:</text>
+<text x="75" y="132" font-size="12" fill="#17202a" text-anchor="middle">1 mestre + 7</text>
+<rect x="470" y="62" width="150" height="92" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="545" y="84" font-size="12" font-weight="bold" fill="#6a3d9a" text-anchor="middle">scatternet</text>
+<text x="545" y="104" font-size="12" fill="#17202a" text-anchor="middle">piconets ligadas</text>
+<text x="545" y="124" font-size="12" fill="#17202a" text-anchor="middle">por um aparelho</text>
+<text x="545" y="142" font-size="12" fill="#17202a" text-anchor="middle">que serve de ponte</text>
+</svg>
+<ul>
+<li><strong>Piconet</strong>: no Bluetooth clássico, até oito aparelhos; um faz o papel de mestre e os outros (até sete ativos) são escravos.</li>
+<li><strong>Scatternet</strong>: quando um aparelho participa de duas ou mais piconets, servindo de ponte, elas formam uma scatternet.</li>
 </ul>
 
 <h3>Placa de som</h3>
@@ -168,58 +584,49 @@
 <li>Sem som: conferir volume e mudo, o dispositivo de saída escolhido no sistema, o conector certo e o driver.</li>
 </ul>
 
-<h3>USB e monitor de vídeo</h3>
-<svg viewBox="0 0 620 190" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Escada de velocidades do USB, da mais lenta para a mais rápida: 1,5 e 12 megabits por segundo no USB original; 480 megabits por segundo, a Hi-Speed do USB 2.0; 5, 10 e 20 gigabits por segundo no USB 3.2; até 80 gigabits por segundo no USB4, com cabo certificado para 80 gigabits. Todas as versões são compatíveis com as anteriores, na velocidade da mais lenta.</title>
-<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">USB: velocidade máxima de cada geração</text>
-<rect x="0" y="140" width="146" height="44" rx="8" fill="#455a64"/>
-<text x="73" y="160" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">USB original</text>
-<text x="73" y="177" font-size="12" fill="#ffffff" text-anchor="middle">1,5 e 12 Mb/s</text>
-<rect x="158" y="104" width="146" height="80" rx="8" fill="#0b4f8f"/>
-<text x="231" y="126" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">USB 2.0</text>
-<text x="231" y="146" font-size="12" fill="#ffffff" text-anchor="middle">480 Mb/s</text>
-<text x="231" y="164" font-size="12" fill="#ffffff" text-anchor="middle">(Hi-Speed)</text>
-<rect x="316" y="68" width="146" height="116" rx="8" fill="#b5562b"/>
-<text x="389" y="90" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">USB 3.2</text>
-<text x="389" y="112" font-size="12" fill="#ffffff" text-anchor="middle">5, 10 ou</text>
-<text x="389" y="130" font-size="12" fill="#ffffff" text-anchor="middle">20 Gbps</text>
-<rect x="474" y="32" width="146" height="152" rx="8" fill="#2e7d32"/>
-<text x="547" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">USB4</text>
-<text x="547" y="76" font-size="12" fill="#ffffff" text-anchor="middle">até 80 Gbps</text>
-<text x="547" y="94" font-size="12" fill="#ffffff" text-anchor="middle">(cabo certificado</text>
-<text x="547" y="112" font-size="12" fill="#ffffff" text-anchor="middle">para 80 Gbps)</text>
-</svg>
+<h3>Como a Fundatec cobrou (PGE-RS 2021)</h3>
 <ul>
-<li><strong>Mb/s × Gbps:</strong> 1 Gbps = 1.000 Mb/s. O USB 2.0 chega a 480 Mb/s; o USB 3.2 define 5, 10 e 20 Gbps; o USB4 chega a 80 Gbps.</li>
-<li>Hoje a USB-IF (associação que mantém o padrão) pede que a embalagem e a porta mostrem a velocidade: "USB 5Gbps", "USB 10Gbps", "USB 20Gbps", "USB 40Gbps" ou "USB 80Gbps".</li>
-<li><strong>USB-C</strong> (USB Type-C) é o formato do conector, não a velocidade. Um cabo USB-C pode ser lento ou rápido: confira o rótulo.</li>
-<li>O USB4 é compatível com as versões anteriores; a ligação funciona na velocidade do mais lento dos dois lados.</li>
+<li>Na prova do cargo (Específicos, Q25 a Q50) não houve questão do item 8.3; nas questões de Informática do Técnico Administrativo e do Analista Jurídico, do mesmo concurso, também não.</li>
+<li>O formato que a banca usou em Informática foi o de afirmativas I, II e III com respostas como <em>apenas II e III</em>, lacunas e figura descrita (uma planilha, um ícone). As questões deste capítulo treinam esse formato com fichas técnicas de monitor e portas de notebook descritas em texto.</li>
 </ul>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nenhuma destas caiu na Fundatec em 2021: são trocas sutis do tipo que a banca usa nas afirmativas, aplicadas ao item 8.3.</p>
+<div class="atencao">
 <ul>
-<li><strong>Resolução</strong> do monitor: quantidade de pontos (pixels) da imagem, como 1920 × 1080. No Windows 11, fica em Configurações &gt; Sistema, na parte de vídeo, em Escala e layout &gt; Resolução da tela; o melhor costuma ser a marcada como "Recomendada".</li>
-<li><strong>Taxa de atualização</strong>: quantas vezes por segundo a imagem é redesenhada, em hertz (Hz). Uma tela de 60 Hz atualiza a imagem 60 vezes por segundo.</li>
-<li>Monitor sem imagem: confira cabo, entrada escolhida no próprio monitor e se ele está ligado na placa de vídeo certa (o primeiro passo do capítulo anterior).</li>
+<li>✘ <strong>Errado:</strong> "monitor LED não usa cristal líquido". ✔ <strong>Certo:</strong> é um LCD com luz de fundo de LED; quem dispensa luz de fundo é o OLED.</li>
+<li>✘ <strong>Errado:</strong> "conector USB-C garante 10 Gbps". ✔ <strong>Certo:</strong> USB-C é só o formato; um cabo USB-C pode ser de 480 Mb/s.</li>
+<li>✘ <strong>Errado:</strong> "USB 3.1 Gen 1 é mais rápido que USB 3.0". ✔ <strong>Certo:</strong> são o mesmo 5 Gbps, hoje chamado USB 3.2 Gen 1.</li>
+<li>✘ <strong>Errado:</strong> "DVI e VGA levam o som junto". ✔ <strong>Certo:</strong> só HDMI e DisplayPort (e USB-C com vídeo) levam áudio; VGA e DVI levam só vídeo.</li>
+<li>✘ <strong>Errado:</strong> "FAT32 limita o pen drive a 4 GB". ✔ <strong>Certo:</strong> limita cada arquivo a 4 GiB; o volume pode ser bem maior.</li>
+<li>✘ <strong>Errado:</strong> "toner saindo no dedo é defeito do tambor". ✔ <strong>Certo:</strong> é do fusor; mancha repetida a intervalos iguais é que aponta um cilindro, como o tambor.</li>
 </ul>
+</div>
 
 <div class="atencao">
 <ul>
+<li>Analógico: VGA (e o lado analógico do DVI-I). Digital: DVI, HDMI, DisplayPort, USB-C.</li>
+<li>Áudio junto com o vídeo: HDMI, DisplayPort e USB-C com modo DisplayPort.</li>
+<li>Tamanho do monitor: diagonal em polegadas; Hz é da tela inteira, ms é do pixel.</li>
+<li>Mouse óptico usa LED; o laser rastreia em vidro; DPI maior, cursor mais rápido.</li>
 <li>Entre as impressoras deste capítulo, a matricial é a única de impacto: imprime várias vias e papel contínuo.</li>
-<li>Laser: toner em pó, tambor fotossensível e fusor; toner saindo no dedo é fusor.</li>
-<li>Jato de tinta: térmica (bolha) ou piezoelétrica.</li>
+<li>Laser: carga, exposição, revelação, transferência, fusão e limpeza; toner saindo no dedo é fusor.</li>
+<li>USB 3.0 = 3.1 Gen 1 = 3.2 Gen 1 = 5 Gbps; Gen 2 = 10; Gen 2x2 = 20; USB4 = 20, 40 ou 80.</li>
+<li>FAT32: cada arquivo até 4 GiB; exFAT e NTFS aceitam arquivos maiores.</li>
 <li>FireWire = IEEE 1394: até 63 dispositivos, isócrono, 400 e 800 Mbps.</li>
-<li>Bluetooth: 2,4 GHz, salto de frequência, piconet com até 7 ativos.</li>
-<li>Placa de som: ADC para gravar, DAC para tocar.</li>
-<li>USB 2.0 = 480 Mb/s; USB 3.2 = 5, 10 ou 20 Gbps; USB4 = até 80 Gbps.</li>
-<li>USB-C é o formato do conector, não a velocidade.</li>
+<li>Bluetooth: 2,4 GHz, salto de frequência, piconet com até 7 escravos ativos.</li>
 </ul>
 </div>
 
 <div class="resumo">
 <ul>
-<li>Impressoras: impacto (matricial) e sem impacto (jato de tinta, laser, térmica).</li>
-<li>FireWire: barramento serial IEEE 1394, bom para vídeo.</li>
-<li>Bluetooth: rede pessoal sem fio; clássico para áudio, LE para baixo consumo.</li>
-<li>Placa de som: conversão analógico-digital e digital-analógico.</li>
-<li>USB: cada geração é mais rápida e compatível com as anteriores; monitor: resolução em pixels e taxa de atualização em Hz.</li>
+<li>Monitor: conectores VGA, DVI, HDMI, DisplayPort e USB-C; painéis TN, IPS, VA e OLED; diagonal, resolução, proporção, Hz e ms.</li>
+<li>Mouse: mecânico, óptico ou laser; DPI; com fio, receptor sem fio ou Bluetooth.</li>
+<li>Impressoras: impacto (matricial) e sem impacto (jato de tinta, laser, térmica); laser em seis etapas.</li>
+<li>USB: decore a velocidade (480 Mb/s, 5, 10, 20, 40, 80 Gbps); USB-C é formato; USB PD até 240 W; troca a quente.</li>
+<li>Pen drive e HD externo: energia, FAT32 × exFAT × NTFS, remoção segura.</li>
+<li>Placa de rede: onboard ou offboard, com fio (LED de link) ou Wi-Fi (802.11).</li>
+<li>FireWire: IEEE 1394, bom para vídeo. Bluetooth: rede pessoal, piconet e scatternet.</li>
+<li>Placa de som: ADC para gravar, DAC para tocar.</li>
 </ul>
 </div>

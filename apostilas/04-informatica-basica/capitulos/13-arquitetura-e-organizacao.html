@@ -1,7 +1,37 @@
 <h2>Arquitetura e organização de computadores</h2>
+<p class="marca">● Prioridade 2 · item 8.1 (edital PGE-RS 01/2021, Analista de Informática) · não caiu na prova do cargo em 2021 · ordem de estudo: 1º.</p>
 
-<p>O capítulo "Hardware e software" mostrou as peças. Aqui você vê como elas trabalham juntas: como o processador executa uma instrução, qual a diferença entre processadores <strong>CISC</strong> e <strong>RISC</strong> e como o computador conversa com teclado, disco e rede (<strong>entrada e saída</strong>, ou E/S).</p>
-<p>Duas palavras que parecem iguais: <strong>arquitetura</strong> é o que o programador enxerga (o conjunto de instruções, os registradores, os tipos de dados); <strong>organização</strong> é como isso é construído por dentro (circuitos, tamanho da cache, frequência). Dois processadores podem ter a mesma arquitetura e organizações diferentes, como um modelo barato e um caro da mesma família.</p>
+<p>O capítulo "Hardware e software" mostrou as peças. Aqui você vê como elas trabalham juntas: o que o computador faz e como as partes se ligam, como o processador é por dentro, como executa uma instrução, que famílias de instruções existem (<strong>CISC</strong> e <strong>RISC</strong>), como os barramentos levam os dados e como o computador conversa com teclado, disco e rede (<strong>entrada e saída</strong>, ou E/S). Esses são, um por um, os pedaços do item 8.1 do edital.</p>
+<p>Duas palavras que parecem iguais: <strong>arquitetura</strong> é o que o programador enxerga (o conjunto de instruções, os registradores, os tipos de dados); <strong>organização</strong> é como isso é construído por dentro (circuitos, tamanho da cache, frequência). Dois processadores podem ter a mesma arquitetura e organizações diferentes, como um modelo barato e um caro da mesma família: os dois rodam o mesmo programa, mas um tem mais cache e clock maior.</p>
+
+<h3>Estrutura e função</h3>
+<p><strong>Estrutura</strong> é o jeito como os componentes se ligam uns aos outros; <strong>função</strong> é o trabalho de cada componente dentro dessa estrutura. O computador tem quatro funções básicas e quatro componentes estruturais principais.</p>
+<svg viewBox="0 0 620 214" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Estrutura e função do computador. Do lado esquerdo, as quatro funções: processar dados, armazenar dados, transferir dados e controlar as outras três. Do lado direito, os quatro componentes estruturais: CPU, memória principal, entrada e saída, e a interconexão por barramentos.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">O que o computador faz e como as partes se ligam</text>
+<text x="150" y="50" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Função (o que faz)</text>
+<rect x="0" y="62" width="300" height="32" rx="8" fill="#0b4f8f"/>
+<text x="12" y="83" font-size="12" fill="#ffffff">Processar: contas e comparações</text>
+<rect x="0" y="100" width="300" height="32" rx="8" fill="#2e7d32"/>
+<text x="12" y="121" font-size="12" fill="#ffffff">Armazenar: por pouco ou muito tempo</text>
+<rect x="0" y="138" width="300" height="32" rx="8" fill="#b5562b"/>
+<text x="12" y="159" font-size="12" fill="#ffffff">Transferir: entre partes e para fora</text>
+<rect x="0" y="176" width="300" height="32" rx="8" fill="#6a3d9a"/>
+<text x="12" y="197" font-size="12" fill="#ffffff">Controlar: coordena as outras três</text>
+<text x="470" y="50" font-size="13" font-weight="bold" fill="#455a64" text-anchor="middle">Estrutura (como se liga)</text>
+<rect x="320" y="62" width="300" height="32" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="332" y="83" font-size="12" fill="#17202a">CPU: processa e controla</text>
+<rect x="320" y="100" width="300" height="32" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="332" y="121" font-size="12" fill="#17202a">Memória principal: programa e dados</text>
+<rect x="320" y="138" width="300" height="32" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<text x="332" y="159" font-size="12" fill="#17202a">E/S: troca dados com o mundo externo</text>
+<rect x="320" y="176" width="300" height="32" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<text x="332" y="197" font-size="12" fill="#17202a">Interconexão: barramentos ligam tudo</text>
+</svg>
+<ul>
+<li>Dentro da CPU a estrutura se repete em escala menor: <strong>unidade de controle</strong>, <strong>ULA</strong>, <strong>registradores</strong> e a <strong>interconexão interna</strong> que liga os três.</li>
+<li>Exemplo: quando você salva um arquivo, a CPU <strong>processa</strong> (monta os dados), a memória e o disco <strong>armazenam</strong>, o barramento <strong>transfere</strong> e a unidade de controle <strong>controla</strong> a ordem de tudo.</li>
+</ul>
 
 <h3>O modelo de von Neumann</h3>
 <svg viewBox="0 0 620 162" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -35,6 +65,58 @@
 <li>A <strong>unidade de controle</strong> comanda o ciclo; a <strong>ULA</strong> (unidade lógica e aritmética) faz contas e comparações; os <strong>registradores</strong> são a memória mais rápida, dentro da CPU.</li>
 <li>Registradores que caem: <strong>PC</strong> (contador de programa), que guarda o endereço da próxima instrução, e <strong>IR</strong> (registrador de instrução), que guarda a instrução que está sendo executada.</li>
 <li>Na arquitetura <strong>Harvard</strong>, instruções e dados ficam em memórias separadas, com caminhos separados. É comum em microcontroladores e no nível das caches L1 (uma para instruções, outra para dados).</li>
+</ul>
+
+<h3>O processador por dentro: núcleos, threads, clock e cache</h3>
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Dentro de um processador de quatro núcleos. Cada núcleo roda dois threads e tem sua própria cache L1 de instruções, L1 de dados e L2. A cache L3 é compartilhada por todos os núcleos. O controlador de memória fica dentro do processador e liga direto à memória RAM. Ao lado, o clock: 3,2 GHz são 3,2 bilhões de ciclos por segundo.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Dentro do processador: núcleos, threads e caches</text>
+<rect x="0" y="30" width="470" height="216" rx="10" fill="#f4f6f8" stroke="#455a64" stroke-width="2"/>
+<rect x="10" y="40" width="106" height="118" rx="8" fill="#0b4f8f"/>
+<text x="63" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Núcleo 1</text>
+<text x="63" y="80" font-size="12" fill="#ffffff" text-anchor="middle">2 threads</text>
+<text x="63" y="100" font-size="12" fill="#ffffff" text-anchor="middle">L1 instruções</text>
+<text x="63" y="118" font-size="12" fill="#ffffff" text-anchor="middle">L1 dados</text>
+<text x="63" y="140" font-size="12" fill="#ffffff" text-anchor="middle">L2 própria</text>
+<rect x="124" y="40" width="106" height="118" rx="8" fill="#0b4f8f"/>
+<text x="177" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Núcleo 2</text>
+<text x="177" y="80" font-size="12" fill="#ffffff" text-anchor="middle">2 threads</text>
+<text x="177" y="100" font-size="12" fill="#ffffff" text-anchor="middle">L1 instruções</text>
+<text x="177" y="118" font-size="12" fill="#ffffff" text-anchor="middle">L1 dados</text>
+<text x="177" y="140" font-size="12" fill="#ffffff" text-anchor="middle">L2 própria</text>
+<rect x="238" y="40" width="106" height="118" rx="8" fill="#0b4f8f"/>
+<text x="291" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Núcleo 3</text>
+<text x="291" y="80" font-size="12" fill="#ffffff" text-anchor="middle">2 threads</text>
+<text x="291" y="100" font-size="12" fill="#ffffff" text-anchor="middle">L1 instruções</text>
+<text x="291" y="118" font-size="12" fill="#ffffff" text-anchor="middle">L1 dados</text>
+<text x="291" y="140" font-size="12" fill="#ffffff" text-anchor="middle">L2 própria</text>
+<rect x="352" y="40" width="106" height="118" rx="8" fill="#0b4f8f"/>
+<text x="405" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Núcleo 4</text>
+<text x="405" y="80" font-size="12" fill="#ffffff" text-anchor="middle">2 threads</text>
+<text x="405" y="100" font-size="12" fill="#ffffff" text-anchor="middle">L1 instruções</text>
+<text x="405" y="118" font-size="12" fill="#ffffff" text-anchor="middle">L1 dados</text>
+<text x="405" y="140" font-size="12" fill="#ffffff" text-anchor="middle">L2 própria</text>
+<rect x="10" y="166" width="448" height="32" rx="8" fill="#2e7d32"/>
+<text x="234" y="187" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Cache L3: compartilhada por todos os núcleos</text>
+<rect x="10" y="206" width="448" height="32" rx="8" fill="#b5562b"/>
+<text x="234" y="227" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Controlador de memória (dentro do processador)</text>
+<line x1="458" y1="222" x2="488" y2="222" stroke="#455a64" stroke-width="3"/>
+<rect x="490" y="196" width="130" height="50" rx="8" fill="#6a3d9a"/>
+<text x="555" y="216" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Memória RAM</text>
+<text x="555" y="234" font-size="12" fill="#ffffff" text-anchor="middle">DDR4 ou DDR5</text>
+<rect x="490" y="40" width="130" height="118" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<text x="555" y="62" font-size="13" font-weight="bold" fill="#455a64" text-anchor="middle">Clock</text>
+<text x="555" y="84" font-size="12" fill="#17202a" text-anchor="middle">3,2 GHz =</text>
+<text x="555" y="102" font-size="12" fill="#17202a" text-anchor="middle">3,2 bilhões</text>
+<text x="555" y="120" font-size="12" fill="#17202a" text-anchor="middle">de ciclos por</text>
+<text x="555" y="138" font-size="12" fill="#17202a" text-anchor="middle">segundo</text>
+</svg>
+<ul>
+<li><strong>Núcleo</strong> (core): uma unidade de processamento completa dentro do chip. Um processador de 4 núcleos executa quatro tarefas de verdade ao mesmo tempo.</li>
+<li><strong>Thread</strong>: uma sequência de instruções que o sistema entrega a um núcleo. Com o <strong>Hyper-Threading</strong> da Intel, cada núcleo físico aparece como dois núcleos lógicos: 4 núcleos viram 8 threads. Os dois threads dividem os recursos do mesmo núcleo, então isso não equivale a ter o dobro de núcleos físicos.</li>
+<li><strong>Clock</strong> (frequência): quantos ciclos o processador executa por segundo, em GHz. A <strong>frequência base</strong> é o ritmo normal; a <strong>frequência turbo</strong> é o máximo que ele alcança por pouco tempo, quando a temperatura e a energia permitem. Clock maior não basta para comparar processadores de famílias diferentes, porque o trabalho feito em cada ciclo muda.</li>
+<li><strong>Cache</strong>: memória rápida dentro do processador, em níveis. A <strong>L1</strong> é a menor e mais rápida, separada em instruções e dados, uma em cada núcleo. A <strong>L2</strong> é maior e, em geral, também é de cada núcleo. A <strong>L3</strong> é a maior e é <strong>compartilhada</strong> por todos os núcleos.</li>
+<li>Exemplo de ficha: 6 núcleos, 12 threads, base 3,0 GHz, L3 de 18 MB. Leia assim: há Hyper-Threading (12 = 6 × 2), e os 18 MB de L3 servem aos seis núcleos juntos.</li>
 </ul>
 
 <h3>Ciclo de instrução</h3>
@@ -73,12 +155,45 @@
 <text x="567" y="108" font-size="12" fill="#ffffff" text-anchor="middle">ciclo e outro</text>
 </svg>
 <ul>
-<li>O processador "solicita a leitura da memória enviando o endereço da instrução (PC)", recebe a instrução, decodifica e executa.</li>
+<li>Na busca, o processador manda à memória o endereço que está no PC, recebe a instrução, coloca no IR e avança o PC. Depois decodifica e executa.</li>
 <li><strong>Pipeline</strong> é a linha de montagem: enquanto uma instrução executa, a seguinte já está sendo decodificada e outra está sendo buscada. Cada instrução não fica mais rápida, mas terminam mais instruções por segundo.</li>
-<li>Desvios (um "se" no programa) atrapalham o pipeline, porque o processador não sabe qual instrução buscar em seguida. Para isso existe a <strong>previsão de desvio</strong>.</li>
+<li>Desvios (uma condição no programa, que escolhe entre dois caminhos) atrapalham o pipeline, porque o processador não sabe qual instrução buscar em seguida. Para isso existe a <strong>previsão de desvio</strong>.</li>
 </ul>
 
-<h3>CISC × RISC</h3>
+<h3>Conjuntos de instruções</h3>
+<p>O <strong>conjunto de instruções</strong> (ISA, de instruction set architecture) é a lista de ordens que o processador entende. Cada instrução tem um <strong>código de operação</strong> (opcode), que diz o que fazer, e a referência aos <strong>operandos</strong> de origem e de destino. Um programa compilado para uma ISA não roda direto em outra: o executável de um PC x86 precisa ser recompilado ou emulado para rodar num processador ARM.</p>
+<svg viewBox="0 0 620 176" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três famílias de conjunto de instruções. x86 e x86-64: CISC, de Intel e AMD, em PCs e servidores; a versão de 64 bits, criada pela AMD com o nome AMD64, continua rodando programas de 32 e 16 bits. ARM: RISC, família da Arm, em celulares, tablets e parte dos notebooks. RISC-V: RISC, padrão aberto e sem royalties, que qualquer um pode implementar.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Três famílias de conjunto de instruções</text>
+<rect x="0" y="32" width="196" height="140" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="196" height="32" rx="8" fill="#0b4f8f"/>
+<text x="98" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">x86 / x86-64</text>
+<text x="98" y="84" font-size="12" font-weight="bold" fill="#0b4f8f" text-anchor="middle">CISC</text>
+<text x="98" y="104" font-size="12" fill="#17202a" text-anchor="middle">Intel e AMD</text>
+<text x="98" y="122" font-size="12" fill="#17202a" text-anchor="middle">PCs e servidores</text>
+<text x="98" y="140" font-size="12" fill="#17202a" text-anchor="middle">64 bits (AMD64) roda</text>
+<text x="98" y="158" font-size="12" fill="#17202a" text-anchor="middle">código de 32 e 16 bits</text>
+<rect x="212" y="32" width="196" height="140" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="212" y="32" width="196" height="32" rx="8" fill="#2e7d32"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ARM</text>
+<text x="310" y="84" font-size="12" font-weight="bold" fill="#2e7d32" text-anchor="middle">RISC</text>
+<text x="310" y="104" font-size="12" fill="#17202a" text-anchor="middle">família da Arm</text>
+<text x="310" y="122" font-size="12" fill="#17202a" text-anchor="middle">celulares, tablets</text>
+<text x="310" y="140" font-size="12" fill="#17202a" text-anchor="middle">e parte dos notebooks</text>
+<rect x="424" y="32" width="196" height="140" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="424" y="32" width="196" height="32" rx="8" fill="#b5562b"/>
+<text x="522" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">RISC-V</text>
+<text x="522" y="84" font-size="12" font-weight="bold" fill="#b5562b" text-anchor="middle">RISC</text>
+<text x="522" y="104" font-size="12" fill="#17202a" text-anchor="middle">padrão aberto</text>
+<text x="522" y="122" font-size="12" fill="#17202a" text-anchor="middle">sem royalties</text>
+<text x="522" y="140" font-size="12" fill="#17202a" text-anchor="middle">qualquer um implementa</text>
+</svg>
+<ul>
+<li><strong>Tipos de instrução</strong>: transferência de dados (carregar, armazenar, mover), processamento (aritméticas e lógicas), controle de fluxo (desvio, por exemplo ir para outro ponto se o resultado for zero), entrada e saída e conversão de formato.</li>
+<li><strong>Modos de endereçamento</strong> (onde está o operando): <strong>imediato</strong>, o valor vem dentro da própria instrução; <strong>direto</strong>, a instrução traz o endereço de memória do dado; <strong>indireto</strong>, a instrução traz o endereço de uma posição que guarda o endereço do dado; <strong>registrador</strong>, o dado está no registrador citado; <strong>indireto por registrador</strong>, o registrador guarda o endereço do dado; <strong>relativo</strong>, o endereço é o PC somado a um deslocamento.</li>
+<li>Exemplo: somar 5 a um registrador usa modo imediato (o 5 está na instrução). Ler uma variável na posição 1000 usa modo direto.</li>
+<li><strong>x86-64</strong> (ou AMD64) é a extensão de 64 bits do x86, compatível com os programas antigos de 32 e 16 bits; no modo de 64 bits há 16 registradores de uso geral.</li>
+</ul>
 <table>
 <thead><tr><th>Ponto</th><th>CISC</th><th>RISC</th></tr></thead>
 <tbody>
@@ -93,8 +208,71 @@
 </table>
 <p>Para memorizar: <strong>CISC</strong> faz muito com uma instrução; <strong>RISC</strong> faz pouco com cada uma, mas faz muito rápido. Hoje a fronteira é borrada: processadores x86 traduzem internamente as instruções CISC em micro-operações parecidas com RISC.</p>
 
+<h3>Interconexão e barramentos</h3>
+<p><strong>Barramento</strong> é o caminho compartilhado por onde passam os sinais. O <strong>barramento do sistema</strong> tem três partes, e a largura de cada uma tem consequência direta.</p>
+<svg viewBox="0 0 620 252" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Interconexão num computador atual. O processador tem o controlador de memória embutido e fala direto com a memória RAM pelos canais de memória. Também tem linhas PCI Express próprias: 16 linhas para a placa de vídeo e 4 linhas para o SSD NVMe. O chipset se liga ao processador e cuida dos periféricos mais lentos: portas SATA, USB, rede e áudio. Embaixo, as três partes do barramento do sistema: endereços, que só sai da CPU; dados, nos dois sentidos; e controle, com sinais de leitura, escrita e interrupção.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quem fala com quem num PC atual</text>
+<rect x="220" y="34" width="180" height="70" rx="10" fill="#0b4f8f"/>
+<text x="310" y="58" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Processador</text>
+<text x="310" y="78" font-size="12" fill="#ffffff" text-anchor="middle">controlador de memória</text>
+<text x="310" y="94" font-size="12" fill="#ffffff" text-anchor="middle">e linhas PCIe próprias</text>
+<line x1="220" y1="69" x2="160" y2="69" stroke="#6a3d9a" stroke-width="4"/>
+<rect x="0" y="40" width="160" height="58" rx="8" fill="#6a3d9a"/>
+<text x="80" y="64" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Memória RAM</text>
+<text x="80" y="84" font-size="12" fill="#ffffff" text-anchor="middle">canais de memória</text>
+<line x1="400" y1="54" x2="460" y2="54" stroke="#2e7d32" stroke-width="4"/>
+<line x1="400" y1="86" x2="460" y2="86" stroke="#2e7d32" stroke-width="2.5"/>
+<rect x="460" y="34" width="160" height="34" rx="8" fill="#2e7d32"/>
+<text x="540" y="56" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Vídeo: PCIe x16</text>
+<rect x="460" y="72" width="160" height="32" rx="8" fill="#2e7d32"/>
+<text x="540" y="93" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">SSD NVMe: PCIe x4</text>
+<line x1="310" y1="104" x2="310" y2="124" stroke="#b5562b" stroke-width="4"/>
+<rect x="160" y="124" width="300" height="50" rx="8" fill="#b5562b"/>
+<text x="310" y="146" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Chipset (periféricos mais lentos)</text>
+<text x="310" y="164" font-size="12" fill="#ffffff" text-anchor="middle">SATA, USB, rede, áudio, mais linhas PCIe</text>
+<rect x="0" y="186" width="196" height="62" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="98" y="208" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Endereços</text>
+<text x="98" y="228" font-size="12" fill="#17202a" text-anchor="middle">sai da CPU: onde ler</text>
+<text x="98" y="242" font-size="12" fill="#17202a" text-anchor="middle">ou gravar</text>
+<rect x="212" y="186" width="196" height="62" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<text x="310" y="208" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">Dados</text>
+<text x="310" y="228" font-size="12" fill="#17202a" text-anchor="middle">nos dois sentidos:</text>
+<text x="310" y="242" font-size="12" fill="#17202a" text-anchor="middle">o valor lido ou gravado</text>
+<rect x="424" y="186" width="196" height="62" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<text x="522" y="208" font-size="13" font-weight="bold" fill="#455a64" text-anchor="middle">Controle</text>
+<text x="522" y="228" font-size="12" fill="#17202a" text-anchor="middle">leitura, escrita,</text>
+<text x="522" y="242" font-size="12" fill="#17202a" text-anchor="middle">interrupção, relógio</text>
+</svg>
+<ul>
+<li><strong>Endereços</strong>: a CPU coloca ali a posição que quer acessar. Com <strong>n</strong> linhas de endereço há <strong>2<sup>n</sup></strong> endereços diferentes. Conta: 32 linhas dão 2<sup>32</sup> = 4.294.967.296 posições; se cada posição guarda 1 byte, são 4 GiB. Cada linha a mais dobra o total.</li>
+<li><strong>Dados</strong>: leva o valor nos dois sentidos. Quanto mais linhas, mais bits passam de uma vez.</li>
+<li><strong>Controle</strong>: sinais que dizem o que fazer e quando, como a direção (leitura ou escrita), a habilitação do módulo e o pedido de interrupção.</li>
+<li><strong>Serial ou paralelo</strong>: barramento serial usa uma única linha de dados por sentido; o paralelo usa várias ao mesmo tempo. O PCI antigo era paralelo e compartilhado; o <strong>PCI Express</strong> é serial e <strong>ponto a ponto</strong>: cada dispositivo tem um canal só seu, nos dois sentidos.</li>
+<li><strong>Síncrono ou assíncrono</strong>: no síncrono, um relógio central marca todas as operações; no assíncrono, cada operação avisa seu próprio início e fim por sinais de controle.</li>
+<li><strong>Arbitragem</strong>: quando dois dispositivos pedem o mesmo barramento, o árbitro escolhe quem usa primeiro.</li>
+<li><strong>Ligação CPU–memória</strong>: nos processadores atuais o <strong>controlador de memória fica dentro do processador</strong>, que acessa a RAM direto. Antes, isso passava por um chip da placa-mãe chamado ponte norte; a <strong>ponte sul</strong> cuidava dos periféricos lentos. Hoje sobrou um chip só, o <strong>chipset</strong> (na Intel, PCH).</li>
+</ul>
+<p><strong>PCI Express por linhas e gerações.</strong> Cada <strong>linha</strong> (lane) é um par de caminhos, um para ir e outro para voltar. O slot é chamado pelo número de linhas: x1, x4, x8 ou x16. A velocidade total é a da linha vezes o número de linhas. A cada geração, a taxa por linha dobra.</p>
+<table>
+<thead><tr><th>Geração</th><th>Taxa por linha</th><th>x16, por sentido (aproximado)</th></tr></thead>
+<tbody>
+<tr><td>PCIe 1.0</td><td>2,5 GT/s</td><td>4 GB/s</td></tr>
+<tr><td>PCIe 2.0</td><td>5 GT/s</td><td>8 GB/s</td></tr>
+<tr><td>PCIe 3.0</td><td>8 GT/s (cerca de 1 GB/s por linha)</td><td>16 GB/s</td></tr>
+<tr><td>PCIe 4.0</td><td>16 GT/s (cerca de 2 GB/s por linha)</td><td>32 GB/s</td></tr>
+<tr><td>PCIe 5.0</td><td>32 GT/s</td><td>64 GB/s</td></tr>
+<tr><td>PCIe 6.0</td><td>64 GT/s</td><td>128 GB/s</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Conta de prova: um SSD PCIe 4.0 x4 tem 4 × 2 = 8 GB/s, o mesmo que um link PCIe 3.0 x8 (8 × 1 = 8 GB/s).</li>
+<li>Compatibilidade: um dispositivo PCIe 4.0 num slot 3.0 funciona, mas na velocidade do 3.0. Vale a geração mais baixa entre a placa e o slot.</li>
+<li>GT/s (gigatransferências por segundo) conta transferências na linha, não bytes úteis; por isso a tabela traz o valor em GB/s ao lado.</li>
+</ul>
+
 <h3>Entrada e saída</h3>
-<p>Cada dispositivo tem um <strong>controlador</strong> (hardware que "converte sinais entre processador e dispositivo") e o sistema operacional usa um <strong>driver</strong> (software que lida com as peculiaridades de cada dispositivo). Há três jeitos de a CPU conversar com o dispositivo:</p>
+<p>Cada dispositivo tem um <strong>controlador</strong> (o hardware que traduz os sinais entre o processador e o aparelho) e o sistema operacional usa um <strong>driver</strong> (o software que conhece os detalhes de cada aparelho). Há três jeitos de a CPU conversar com o dispositivo:</p>
 <svg viewBox="0 0 620 151" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Três técnicas de entrada e saída, da que mais ocupa a CPU para a que menos ocupa. E/S programada ou polling: a CPU fica perguntando se o dispositivo está pronto. E/S por interrupção: a CPU faz outra coisa e o dispositivo avisa quando terminou. DMA, acesso direto à memória: um controlador próprio copia o bloco inteiro para a memória e só avisa no fim, por interrupção.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quem trabalha na E/S? Da CPU mais ocupada para a mais livre</text>
@@ -113,7 +291,7 @@
 </svg>
 <ul>
 <li><strong>E/S programada</strong>: a CPU espera o dispositivo ficar pronto, palavra por palavra. Simples, mas desperdiça processador (espera ocupada).</li>
-<li><strong>E/S por interrupção</strong>: a CPU "executa outro processo até ser chamado por interrupção". Bom para dispositivos lentos, como o teclado.</li>
+<li><strong>E/S por interrupção</strong>: enquanto o dispositivo trabalha, a CPU segue com outro processo e só volta quando recebe a interrupção. Bom para dispositivos lentos, como o teclado.</li>
 <li><strong>DMA</strong> (acesso direto à memória): o controlador de DMA transfere o bloco inteiro entre o dispositivo e a memória e avisa por interrupção quando termina. Ideal para grandes volumes, como disco e rede.</li>
 <li>E/S <strong>mapeada em memória</strong>: os registradores do dispositivo aparecem como endereços de memória. E/S <strong>isolada</strong>: há instruções especiais de E/S (no x86, IN e OUT).</li>
 </ul>
@@ -123,6 +301,21 @@
 <li>Teclado: cada tecla gera uma interrupção.</li>
 <li>Copiar um arquivo grande do SSD: DMA, para não prender a CPU em cada byte.</li>
 <li>Um microcontrolador simples lendo um botão em laço: E/S programada.</li>
+<li>Caso de prova: a ficha diz 8 núcleos e 16 threads, 4 linhas PCIe 4.0 para o SSD. Conclusão: há dois threads por núcleo e o SSD tem até cerca de 8 GB/s.</li>
+<li>Outro caso: um processador antigo com 32 linhas de endereço só alcança 4 GiB de memória, por mais pentes que se instalem.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na prova do cargo em 2021 não houve questão destes itens; as trocas abaixo seguem o jeito das afirmativas da Fundatec, que mudam um termo e mantêm o resto da frase.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o PC guarda a instrução que está sendo executada". ✔ <strong>Certo:</strong> o PC guarda o endereço da próxima; a instrução atual fica no IR.</li>
+<li>✘ <strong>Errado:</strong> "Hyper-Threading dobra o número de núcleos físicos". ✔ <strong>Certo:</strong> cada núcleo físico aparece como dois lógicos; os físicos continuam os mesmos.</li>
+<li>✘ <strong>Errado:</strong> "a cache L1 é compartilhada por todos os núcleos". ✔ <strong>Certo:</strong> a L1 é de cada núcleo; a compartilhada é a L3.</li>
+<li>✘ <strong>Errado:</strong> "o barramento de dados define quanta memória pode ser endereçada". ✔ <strong>Certo:</strong> quem define é o de endereços: n linhas, 2<sup>n</sup> posições.</li>
+<li>✘ <strong>Errado:</strong> "PCI Express é um barramento paralelo compartilhado". ✔ <strong>Certo:</strong> é serial e ponto a ponto, com linhas x1, x4, x8 e x16.</li>
+<li>✘ <strong>Errado:</strong> "RISC usa instruções complexas de tamanho variável". ✔ <strong>Certo:</strong> isso é CISC; RISC tem instruções simples de tamanho fixo.</li>
 </ul>
 </div>
 
@@ -131,17 +324,25 @@
 <li>PC guarda o endereço da próxima instrução; IR guarda a instrução atual.</li>
 <li>RISC: instruções simples, tamanho fixo, load/store, muitos registradores.</li>
 <li>CISC: instruções complexas, tamanho variável, microprograma.</li>
-<li>x86 é CISC; ARM é RISC.</li>
+<li>x86 é CISC; ARM e RISC-V são RISC; RISC-V é aberto.</li>
+<li>Modo imediato: o operando vem na instrução; direto: vem o endereço.</li>
 <li>DMA é a técnica que menos ocupa a CPU.</li>
 <li>Pipeline aumenta a vazão, não acelera uma instrução isolada.</li>
+<li>Controlador de memória fica no processador; o chipset cuida do que é lento.</li>
 </ul>
 </div>
 
 <div class="resumo">
 <ul>
+<li>Funções: processar, armazenar, transferir, controlar. Estrutura: CPU, memória, E/S, interconexão.</li>
 <li>Von Neumann: programa e dados na mesma memória; Harvard: separados.</li>
+<li>Núcleo é físico; thread é lógico (Hyper-Threading: 2 por núcleo); clock em GHz.</li>
+<li>Cache: L1 (instruções e dados) e L2 por núcleo; L3 compartilhada.</li>
 <li>Ciclo: busca, decodificação, execução, escrita.</li>
+<li>ISA: opcode e operandos; modos imediato, direto, indireto, registrador, relativo.</li>
 <li>CISC × RISC: complexidade da instrução contra simplicidade e velocidade.</li>
+<li>Barramento: endereços (2<sup>n</sup> posições), dados, controle.</li>
+<li>PCIe: serial, ponto a ponto, x1 a x16; cada geração dobra a taxa por linha.</li>
 <li>E/S: programada, por interrupção e por DMA.</li>
 </ul>
 </div>
