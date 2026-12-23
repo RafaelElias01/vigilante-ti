@@ -3,7 +3,7 @@
 <p>O capítulo anterior mostrou comandos e permissões, e a apostila 04 apresentou a árvore de diretórios e o <code>apt</code>. Agora o foco é o trabalho do administrador: onde cada coisa fica, como o sistema liga, como controlar serviços, ler logs, instalar pacotes, agendar tarefas e montar discos.</p>
 
 <h3>FHS: o papel de cada diretório</h3>
-<p>A FHS (<em>Filesystem Hierarchy Standard</em>, versão 3.0) é o padrão que diz o que vai em cada pasta. As bancas cobram estes:</p>
+<p>A FHS (<em>Filesystem Hierarchy Standard</em>, versão 3.0) é o padrão que diz o que vai em cada pasta. Os principais são estes:</p>
 <table>
 <thead><tr><th>Diretório</th><th>O que guarda</th></tr></thead>
 <tbody>
@@ -182,6 +182,77 @@ UUID=9b0e-12d4   /dados  xfs   defaults  0    2</code></pre>
 <li><strong>passo do fsck</strong>: 1 para a raiz, 2 para os demais, 0 para não verificar.</li>
 </ol>
 
+<h3>Disco novo: particionar, formatar e montar</h3>
+<p>Antes de montar um disco novo, é preciso criar a partição e o sistema de arquivos:</p>
+<svg viewBox="-4 0 628 237" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Sequência para usar um disco novo no Linux. Primeiro lsblk identifica o disco. Segundo, fdisk ou parted criam a tabela e a partição. Terceiro, mkfs.ext4 cria o sistema de arquivos. Quarto, mount monta em um diretório. Quinto, uma linha no /etc/fstab torna a montagem permanente.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do disco vazio à pasta em uso</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="32" width="150" height="33" rx="8" fill="#0b4f8f"/>
+<text x="75" y="53" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">1. identificar</text>
+<text x="162" y="53" font-size="12" fill="#17202a">lsblk: qual é o disco novo (ex.: /dev/sdb)</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="73" width="150" height="33" rx="8" fill="#2e7d32"/>
+<text x="75" y="94" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">2. particionar</text>
+<text x="162" y="94" font-size="12" fill="#17202a">fdisk /dev/sdb  ou  parted /dev/sdb</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="114" width="150" height="33" rx="8" fill="#b5562b"/>
+<text x="75" y="135" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">3. formatar</text>
+<text x="162" y="135" font-size="12" fill="#17202a">mkfs.ext4 /dev/sdb1</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="155" width="150" height="33" rx="8" fill="#6a3d9a"/>
+<text x="75" y="176" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">4. montar</text>
+<text x="162" y="176" font-size="12" fill="#17202a">mount /dev/sdb1 /mnt/dados</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="196" width="150" height="33" rx="8" fill="#b3261e"/>
+<text x="75" y="217" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">5. fixar no boot</text>
+<text x="162" y="217" font-size="12" fill="#17202a">linha no /etc/fstab, de preferência por UUID</text>
+</svg>
+<pre><code>fdisk -l                          # lista discos e tabelas de partição
+fdisk /dev/sdb                    # menu interativo para criar e gravar partições
+parted /dev/sdb mklabel gpt       # cria a tabela GPT
+parted /dev/sdb mkpart dados ext4 1MiB 100%
+mkfs.ext4 /dev/sdb1               # cria o sistema de arquivos (apaga o que houver)</code></pre>
+<ul>
+<li>✔ <code>fdisk</code> e <code>parted</code> mexem na <strong>tabela de partições</strong> (MBR ou GPT); <code>mkfs</code> cria o <strong>sistema de arquivos</strong> dentro da partição.</li>
+<li>⚠ Particionar e formatar apagam dados: confira com <code>lsblk</code> qual é o disco antes de começar.</li>
+</ul>
+
+<h3>Hardware e drivers</h3>
+<table>
+<thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td><code>lspci</code></td><td>lista os barramentos PCI e os dispositivos ligados a eles (placa de rede, vídeo)</td></tr>
+<tr><td><code>lsusb</code></td><td>lista os barramentos USB e os dispositivos ligados</td></tr>
+<tr><td><code>lsmod</code></td><td>mostra os módulos (drivers) carregados no kernel, lidos de <code>/proc/modules</code></td></tr>
+<tr><td><code>modprobe nome</code></td><td>carrega o módulo; <code>modprobe -r nome</code> remove</td></tr>
+<tr><td><code>dmesg</code></td><td>mensagens do kernel, inclusive as de detecção de hardware</td></tr>
+</tbody>
+</table>
+
+<h3>Configurar a rede no Ubuntu: netplan</h3>
+<p>Desde o Ubuntu 18.04, instalações novas configuram a rede pelo <strong>netplan</strong>, com arquivos YAML em <code>/etc/netplan</code>. Ele gera a configuração para o <strong>systemd-networkd</strong> (servidor) ou o <strong>NetworkManager</strong> (desktop).</p>
+<pre><code>network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses: [192.168.1.10/24]
+      gateway4: 192.168.1.1        # versões novas preferem "routes: - to: default"
+      nameservers:
+        addresses: [192.168.1.53]</code></pre>
+<ul>
+<li><code>netplan apply</code> aplica a configuração; <code>netplan try</code> aplica e volta atrás se você não confirmar.</li>
+<li>⚠ YAML depende da indentação com espaços.</li>
+</ul>
+
+<h3>Firewall no Ubuntu: ufw</h3>
+<p>O <strong>ufw</strong> é a ferramenta padrão de firewall do Ubuntu, uma forma simples de escrever regras do iptables. Vem <strong>desativado</strong>.</p>
+<pre><code>sudo ufw allow 22          # libera o SSH (faça antes de ativar, se o acesso for remoto)
+sudo ufw enable            # ativa
+sudo ufw status verbose    # mostra o estado e as regras</code></pre>
+<p>Padrão ao instalar: <strong>negar a entrada</strong> e <strong>permitir a saída</strong>.</p>
+
 <h3>Rede: o básico do administrador</h3>
 <p>A teoria de redes fica na apostila própria. Aqui, só os comandos do pacote <strong>iproute2</strong>, que substituem os antigos do <strong>net-tools</strong>:</p>
 <table>
@@ -192,7 +263,8 @@ UUID=9b0e-12d4   /dados  xfs   defaults  0    2</code></pre>
 <tr><td><code>ss -tulpn</code></td><td><code>netstat -tulpn</code></td><td>Portas abertas e processos</td></tr>
 </tbody>
 </table>
-<p>Em <code>ss -tulpn</code>: <code>-t</code> TCP, <code>-u</code> UDP, <code>-l</code> só as que escutam, <code>-p</code> mostra o processo, <code>-n</code> números em vez de nomes. O próprio manual do <code>netstat</code> diz que ele é quase obsoleto e indica o <code>ss</code>.</p>
+<p>Em <code>ss -tulpn</code>: <code>-t</code> TCP, <code>-u</code> UDP, <code>-l</code> só as que escutam, <code>-p</code> mostra o processo, <code>-n</code> números em vez de nomes. O próprio manual do <code>netstat</code> diz que ele é quase obsoleto e indica o <code>ss</code>. No <code>netstat</code>, <code>-l</code> (<code>--listening</code>) mostra só os sockets em escuta e <code>-p</code> (<code>--program</code>), o PID e o programa: <code>netstat -lp</code>.</p>
+<p>⚠ <code>ifconfig -a</code> mostra todas as interfaces, inclusive as desativadas, com endereço, máscara e contadores, mas <strong>não mostra o gateway</strong>. O gateway está na tabela de rotas: <code>ip route</code> ou <code>netstat -r</code>.</p>
 
 <h3>Compactação: tar e gzip</h3>
 <pre><code>tar -czvf backup.tar.gz relatorios   # cria e compacta
@@ -203,6 +275,15 @@ gzip -k log.txt   # compacta e mantém o original
 gunzip log.txt.gz # volta a ser log.txt</code></pre>
 <p>Letras do <code>tar</code>: <code>c</code> cria, <code>x</code> extrai, <code>t</code> lista, <code>z</code> passa pelo gzip, <code>v</code> mostra os nomes, <code>f</code> indica o arquivo. O <code>tar</code> sozinho só junta; quem compacta é o gzip. O <code>gzip</code> trabalha com um arquivo por vez, por isso se usa junto com o <code>tar</code>.</p>
 
+<h3>Pegadinhas: errado → certo</h3>
+<p>A AGERGS 2022 (Fundatec) cobrou /proc (Q25), rsyslog e /var/log (Q26), netstat -lp (Q27), o que o ifconfig -a não mostra (Q28) e o systemd (Q29).</p>
+<ul>
+<li>✘ <strong>Errado:</strong> systemctl enable inicia o serviço na hora. ✔ <strong>Certo:</strong> enable vale para o boot; start age agora.</li>
+<li>✘ <strong>Errado:</strong> /proc ocupa espaço em disco com os dados dos processos. ✔ <strong>Certo:</strong> é um sistema de arquivos virtual, gerado pelo kernel.</li>
+<li>✘ <strong>Errado:</strong> ifconfig -a mostra o gateway padrão. ✔ <strong>Certo:</strong> o gateway aparece na tabela de rotas (ip route).</li>
+<li>✘ <strong>Errado:</strong> mkfs monta o disco. ✔ <strong>Certo:</strong> mkfs formata; quem monta é o mount.</li>
+</ul>
+
 <div class="atencao">
 <ul>
 <li><code>systemctl enable</code> não inicia o serviço agora; para isso use <code>start</code> ou <code>enable --now</code>.</li>
@@ -212,6 +293,8 @@ gunzip log.txt.gz # volta a ser log.txt</code></pre>
 <li>Último campo do fstab igual a 0 significa que o fsck não verifica aquele sistema de arquivos.</li>
 <li><code>/proc</code> e <code>/sys</code> são virtuais; <code>/srv</code> guarda dados de serviços; <code>/opt</code> guarda software adicional.</li>
 <li><code>gzip arquivo</code> apaga o original; <code>tar -c</code> sem <code>-z</code> não compacta.</li>
+<li><code>fdisk</code> e <code>parted</code> particionam; <code>mkfs</code> formata; <code>mount</code> só monta o que já foi formatado.</li>
+<li><code>ufw</code> vem desativado; ativado, nega a entrada e permite a saída.</li>
 <li><code>dpkg</code> e <code>rpm</code> instalam o arquivo que você já tem; quem baixa do repositório com as dependências é <code>apt</code> ou <code>dnf</code>.</li>
 </ul>
 </div>
@@ -227,5 +310,7 @@ gunzip log.txt.gz # volta a ser log.txt</code></pre>
 <li>cron: minuto, hora, dia do mês, mês, dia da semana; crontab -e edita, -l lista.</li>
 <li>fstab: dispositivo, ponto, tipo, opções, dump, passo do fsck.</li>
 <li>ip addr, ip route e ss -tulpn substituem ifconfig, netstat -r e netstat.</li>
+<li>Disco novo: particionar (<code>fdisk</code>, <code>parted</code>), formatar (<code>mkfs</code>), montar e anotar no <code>fstab</code>.</li>
+<li>Rede no Ubuntu: netplan em <code>/etc/netplan</code>; firewall <code>ufw</code>.</li>
 </ul>
 </div>

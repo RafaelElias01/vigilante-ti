@@ -48,6 +48,14 @@
 </ul>
 <p><strong>BitLocker</strong> criptografa volumes inteiros e protege os dados se o computador for perdido ou roubado; funciona melhor com o chip TPM.</p>
 
+<h3>Windows 8 e Windows 10 no cliente</h3>
+<p>O edital pede Windows 8 ou superior. No computador do usuário, guarde o que é do cliente e o que muda conforme a edição:</p>
+<ul>
+<li><strong>Hyper-V de cliente</strong>: surgiu no Windows 8 como recurso opcional. No Windows 10 e 11, a função não pode ser instalada na edição Home.</li>
+<li><strong>Vários desktops virtuais</strong> (Windows 10 em diante): a <strong>Visão de Tarefas</strong> (<kbd>Windows</kbd> + <kbd>Tab</kbd>) cria e alterna áreas de trabalho.</li>
+<li><strong>Fim do suporte</strong>: Windows 8.1 em janeiro de 2023; Windows 10 Home e Pro em 14 de outubro de 2025. O edital de 2021 é anterior a essas datas.</li>
+</ul>
+
 <h3>Permissões NTFS</h3>
 <p>Em volumes NTFS, cada arquivo e pasta tem uma lista de controle de acesso (ACL). As permissões padrão são seis:</p>
 <table>
@@ -138,6 +146,8 @@
 <li><strong>Gerenciamento do Computador</strong> (<code>compmgmt.msc</code>): reúne discos, serviços, dispositivos, pastas compartilhadas e usuários.</li>
 <li><strong>Gerenciamento de Disco</strong> (<code>diskmgmt.msc</code>): iniciar disco novo, estender e reduzir volumes, trocar a letra da unidade.</li>
 <li><code>msconfig</code> (Configuração do Sistema): diagnosticar problemas na inicialização. <code>gpedit.msc</code>: diretivas locais (não existe no Home).</li>
+<li><strong>MMC</strong> (Console de Gerenciamento Microsoft): moldura que hospeda <strong>snap-ins</strong>. Várias ferramentas acima são snap-ins, e dá para montar um console próprio que administra o computador local e computadores remotos.</li>
+<li><strong>Gerenciador de Dispositivos</strong>: mostra cada dispositivo, o estado, o fabricante e o <em>driver</em>. Um <strong>ponto de exclamação amarelo</strong> indica problema; as Propriedades têm as guias Geral, Driver, Detalhes e Eventos.</li>
 </ul>
 
 <h3>Linha de comando (cmd)</h3>
@@ -161,6 +171,38 @@
 <li><code>gpupdate</code> sozinho aplica só o que mudou; <code>/force</code> reaplica tudo.</li>
 </ul>
 
+<h3>Rede: configurar o adaptador e o firewall</h3>
+<p>Na interface gráfica, as propriedades de IPv4 do adaptador escolhem entre receber o endereço por DHCP ou informar IP, máscara, gateway e DNS. Na linha de comando:</p>
+<pre><code>netsh interface ipv4 set address name="LAN1" source=static address=10.0.0.2 mask=255.255.255.0 gateway=10.0.0.1
+netsh interface ipv4 set address name="Wi-Fi" source=dhcp
+netsh interface ipv4 set dnsservers name="LAN1" source=static address=10.0.0.53
+
+New-NetIPAddress -InterfaceIndex 12 -IPAddress 192.168.0.10 -PrefixLength 24 -DefaultGateway 192.168.0.1</code></pre>
+<p>O <strong>Firewall do Windows</strong> vem <strong>ativado</strong> em todas as edições. O comportamento padrão é <strong>bloquear a entrada</strong> não solicitada e <strong>permitir a saída</strong>, salvo regra em contrário.</p>
+<svg viewBox="-4 0 628 162" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os três perfis do Firewall do Windows. Domínio: aplicado automaticamente quando o computador do domínio alcança um controlador de domínio. Privado: redes de confiança, como a de casa, escolhido pelo administrador. Público: mais restritivo, para locais como cafés e aeroportos, padrão das redes não identificadas.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Três perfis do Firewall do Windows</text>
+<rect x="0" y="32" width="200" height="126" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="34" rx="8" fill="#0b4f8f"/>
+<text x="100" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Domínio</text>
+<text x="100" y="88" font-size="12" fill="#17202a" text-anchor="middle">automático, quando</text>
+<text x="100" y="108" font-size="12" fill="#17202a" text-anchor="middle">alcança um</text>
+<text x="100" y="128" font-size="12" fill="#17202a" text-anchor="middle">controlador de domínio</text>
+<rect x="210" y="32" width="200" height="126" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="34" rx="8" fill="#2e7d32"/>
+<text x="310" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Privado</text>
+<text x="310" y="88" font-size="12" fill="#17202a" text-anchor="middle">rede de confiança,</text>
+<text x="310" y="108" font-size="12" fill="#17202a" text-anchor="middle">como a de casa;</text>
+<text x="310" y="128" font-size="12" fill="#17202a" text-anchor="middle">ajuste manual</text>
+<rect x="420" y="32" width="200" height="126" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="34" rx="8" fill="#b5562b"/>
+<text x="520" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Público</text>
+<text x="520" y="88" font-size="12" fill="#17202a" text-anchor="middle">café, aeroporto;</text>
+<text x="520" y="108" font-size="12" fill="#17202a" text-anchor="middle">mais restritivo;</text>
+<text x="520" y="128" font-size="12" fill="#17202a" text-anchor="middle">padrão do desconhecido</text>
+</svg>
+<p><code>Get-NetConnectionProfile</code> mostra o perfil da conexão; <code>Set-NetConnectionProfile</code> troca entre privado e público.</p>
+
 <h3>PowerShell</h3>
 <p>No PowerShell, os comandos (cmdlets) têm nome <strong>Verbo-Substantivo</strong>: <code>Get-Process</code>, <code>Get-Service</code>, <code>Stop-Process</code>. A grande diferença para o cmd: o PowerShell passa <strong>objetos .NET</strong> pelo pipeline, e não texto. Por isso dá para filtrar por propriedade:</p>
 <pre><code>Get-Help Get-Service       # ajuda do cmdlet
@@ -169,6 +211,7 @@ Get-Service | Where-Object {$_.Status -eq "Running"}
 Get-Process | Get-Member   # propriedades do objeto
 Stop-Process -Name notepad -Force
 Get-ExecutionPolicy</code></pre>
+<p><strong>Módulos</strong> são pacotes de comandos. O PowerShell importa <strong>automaticamente</strong> um módulo instalado na primeira vez que você usa um comando dele, desde que esteja numa das pastas da variável <code>$Env:PSModulePath</code>. <code>Get-Module</code> lista os carregados; <code>Import-Module</code> carrega à mão.</p>
 <p><strong>Política de execução</strong> controla se scripts rodam:</p>
 <ul>
 <li><em>Restricted</em>: não roda scripts; padrão nos Windows clientes.</li>
@@ -208,8 +251,87 @@ Get-ExecutionPolicy</code></pre>
 <text x="310" y="128" font-size="13" fill="#b3261e" text-anchor="middle">em conflito vence a ÚLTIMA aplicada: a da UO</text>
 </svg>
 
+<h3>WSL: Linux dentro do Windows</h3>
+<p>O <strong>WSL</strong> (<em>Windows Subsystem for Linux</em>, Subsistema do Windows para Linux) é um recurso do Windows que roda um ambiente GNU/Linux <strong>sem máquina virtual à parte e sem dual boot</strong>. Instalam-se distribuições como Ubuntu, Debian e Kali, com bash, <code>grep</code>, <code>sed</code>, <code>awk</code> e programas Linux comuns.</p>
+<svg viewBox="-4 0 628 162" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação entre WSL 1 e WSL 2. WSL 1 traduz as chamadas de sistema do Linux para o Windows. WSL 2 é o padrão atual e roda um kernel Linux de verdade dentro de uma máquina virtual leve administrada pelo próprio Windows, com compatibilidade completa de chamadas de sistema.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">WSL 1 x WSL 2</text>
+<rect x="0" y="32" width="305" height="126" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="305" height="34" rx="8" fill="#0b4f8f"/>
+<text x="152.5" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">WSL 1</text>
+<text x="152.5" y="88" font-size="12" fill="#17202a" text-anchor="middle">camada que traduz</text>
+<text x="152.5" y="108" font-size="12" fill="#17202a" text-anchor="middle">as chamadas de</text>
+<text x="152.5" y="128" font-size="12" fill="#17202a" text-anchor="middle">sistema do Linux</text>
+<rect x="315" y="32" width="305" height="126" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="315" y="32" width="305" height="34" rx="8" fill="#2e7d32"/>
+<text x="467.5" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">WSL 2 (padrão)</text>
+<text x="467.5" y="88" font-size="12" fill="#17202a" text-anchor="middle">kernel Linux real,</text>
+<text x="467.5" y="108" font-size="12" fill="#17202a" text-anchor="middle">em VM leve gerida</text>
+<text x="467.5" y="128" font-size="12" fill="#17202a" text-anchor="middle">pelo próprio Windows</text>
+</svg>
+<pre><code>wsl --install                  # habilita o WSL e instala o Ubuntu (reiniciar depois)
+wsl --list --online            # distribuições disponíveis
+wsl --install -d Debian        # instala outra distribuição
+wsl --set-version Ubuntu 2     # passa a distribuição para o WSL 2</code></pre>
+<ul>
+<li>✔ Para o usuário não há VM a criar, ligar ou instalar sistema nela: isso é o que separa o WSL do Hyper-V e do VirtualBox.</li>
+<li>⚠ O WSL 2 usa virtualização por baixo e a rede dele é <strong>NAT</strong> por padrão.</li>
+</ul>
+
 <h3>Windows Update</h3>
-<p>Atualizações de <strong>qualidade</strong> trazem correções de segurança e confiabilidade, todo mês, na segunda terça-feira (o "Patch Tuesday"). Atualizações de <strong>recursos</strong> (feature updates) saem uma vez por ano. Em empresas, o <strong>WSUS</strong> do Windows Server permite aprovar e adiar atualizações.</p>
+<p>Atualizações de <strong>qualidade</strong> trazem correções de segurança e confiabilidade, todo mês, na segunda terça-feira (o "Patch Tuesday"). Atualizações de <strong>recursos</strong> (feature updates) saem uma vez por ano. Em empresas, quem controla isso é o <strong>WSUS</strong>.</p>
+
+<h3>WSUS: atualizações controladas pela empresa</h3>
+<p>O <strong>WSUS</strong> (<em>Windows Server Update Services</em>) é uma função do Windows Server para distribuir na rede local as atualizações que a Microsoft publica no <em>Microsoft Update</em>. O administrador escolhe o que aprovar e para quais grupos de computadores.</p>
+<svg viewBox="-4 0 628 162" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Caminho das atualizações com WSUS. O Microsoft Update publica as atualizações. O servidor WSUS upstream, conectado à internet, sincroniza com ele. Servidores WSUS downstream sincronizam com o upstream. Os computadores clientes, com o Windows Update Agent, baixam do WSUS local as atualizações aprovadas, sem precisar de acesso ao Microsoft Update.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">WSUS: quem fala com quem</text>
+<rect x="0" y="32" width="147" height="126" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="147" height="34" rx="8" fill="#0b4f8f"/>
+<text x="73.5" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Microsoft Update</text>
+<text x="73.5" y="88" font-size="12" fill="#17202a" text-anchor="middle">na internet:</text>
+<text x="73.5" y="108" font-size="12" fill="#17202a" text-anchor="middle">publica as</text>
+<text x="73.5" y="128" font-size="12" fill="#17202a" text-anchor="middle">atualizações</text>
+<rect x="157" y="32" width="147" height="126" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="157" y="32" width="147" height="34" rx="8" fill="#2e7d32"/>
+<text x="230.5" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">WSUS upstream</text>
+<text x="230.5" y="88" font-size="12" fill="#17202a" text-anchor="middle">sincroniza com</text>
+<text x="230.5" y="108" font-size="12" fill="#17202a" text-anchor="middle">a Microsoft;</text>
+<text x="230.5" y="128" font-size="12" fill="#17202a" text-anchor="middle">é a fonte dos outros</text>
+<rect x="314" y="32" width="147" height="126" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="314" y="32" width="147" height="34" rx="8" fill="#b5562b"/>
+<text x="387.5" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">WSUS downstream</text>
+<text x="387.5" y="88" font-size="12" fill="#17202a" text-anchor="middle">sincroniza com</text>
+<text x="387.5" y="108" font-size="12" fill="#17202a" text-anchor="middle">o upstream;</text>
+<text x="387.5" y="128" font-size="12" fill="#17202a" text-anchor="middle">não precisa da internet</text>
+<rect x="471" y="32" width="147" height="126" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="471" y="32" width="147" height="34" rx="8" fill="#6a3d9a"/>
+<text x="544.5" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Clientes (WUA)</text>
+<text x="544.5" y="88" font-size="12" fill="#17202a" text-anchor="middle">baixam do WSUS</text>
+<text x="544.5" y="108" font-size="12" fill="#17202a" text-anchor="middle">local o que foi</text>
+<text x="544.5" y="128" font-size="12" fill="#17202a" text-anchor="middle">aprovado</text>
+</svg>
+<ul>
+<li>✔ Basta <strong>um</strong> servidor WSUS com acesso ao Microsoft Update. Os demais servidores e os clientes podem usar só a rede interna.</li>
+<li><strong>Upstream</strong> é o servidor que serve de fonte; <strong>downstream</strong> é o que sincroniza a partir dele.</li>
+<li><strong>Modo autônomo</strong> (padrão): cada downstream aprova as suas atualizações e cria os seus grupos. <strong>Modo réplica</strong>: herda do upstream as aprovações e os grupos.</li>
+<li>No cliente, quem busca e instala é o <strong>Windows Update Agent</strong> (WUA), separado do servidor.</li>
+<li>Por padrão os arquivos ficam no próprio WSUS; dá para configurar os clientes para baixar os aprovados direto do Microsoft Update.</li>
+<li><strong>Servidor desconectado</strong>: as atualizações são exportadas para uma mídia e importadas na rede isolada.</li>
+<li>Há verificação por <strong>SHA-256</strong>, administração por console e por <strong>cmdlets do PowerShell</strong>, e banco <strong>WID</strong> (interno) ou SQL Server.</li>
+<li>Portas padrão: os clientes usam 8530 (HTTP) e 8531 (HTTPS); a sincronização com a Microsoft usa 80 e 443.</li>
+<li>⚠ A Microsoft não desenvolve mais recursos novos para o WSUS (continua suportado) e avisa que o Windows Server 2028 remove a função.</li>
+</ul>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A PGE-RS 2021 (Fundatec) cobrou cmdlets e o nome Verbo-Substantivo (Q42), o WSL (Q43) e o WSUS (Q44).</p>
+<ul>
+<li>✘ <strong>Errado:</strong> para rodar GNU/Linux no Windows 10 é obrigatório criar uma máquina virtual ou dual boot. ✔ <strong>Certo:</strong> o WSL é um recurso do próprio Windows.</li>
+<li>✘ <strong>Errado:</strong> com WSUS, cada computador precisa acessar o Microsoft Update. ✔ <strong>Certo:</strong> basta um servidor WSUS conectado; os clientes baixam dele.</li>
+<li>✘ <strong>Errado:</strong> o pipeline do PowerShell passa texto, como o do bash. ✔ <strong>Certo:</strong> passa objetos .NET.</li>
+<li>✘ <strong>Errado:</strong> é preciso importar à mão todo módulo antes de usar um cmdlet. ✔ <strong>Certo:</strong> módulos instalados são importados sozinhos no primeiro uso.</li>
+<li>✘ <strong>Errado:</strong> pela rede vale a permissão mais ampla entre compartilhamento e NTFS. ✔ <strong>Certo:</strong> vale a mais restritiva.</li>
+</ul>
 
 <div class="atencao">
 <ul>
@@ -235,5 +357,8 @@ Get-ExecutionPolicy</code></pre>
 <li>sfc /scannow repara arquivos do sistema; chkdsk /f corrige o disco; gpupdate /force reaplica GPOs.</li>
 <li>PowerShell: Verbo-Substantivo e pipeline de objetos.</li>
 <li>AD: floresta contém árvores, árvores contêm domínios, domínios contêm UOs; GPO em ordem LSDOU.</li>
+<li>WSL: Linux dentro do Windows, sem VM à parte nem dual boot; o WSL 2 é o padrão.</li>
+<li>WSUS: um servidor upstream fala com o Microsoft Update; os clientes baixam do WSUS local.</li>
+<li>Firewall do Windows: perfis domínio, privado e público; bloqueia a entrada e permite a saída.</li>
 </ul>
 </div>

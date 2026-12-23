@@ -17,7 +17,7 @@
 </ul>
 
 <h3>Disco básico × disco dinâmico</h3>
-<svg viewBox="0 0 620 164" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-4 0 628 164" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Volumes de disco dinâmico no Windows. Simples: espaço de um só disco. Estendido: junta espaço de vários discos em sequência, sem desempenho extra nem tolerância a falha. Distribuído, striped: grava em faixas em vários discos, mais rápido, sem tolerância, equivale ao RAID 0. Espelhado: cópia em dois discos, RAID 1. RAID-5: faixas com paridade, pelo menos três discos.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Volumes dinâmicos: do simples ao RAID-5</text>
 <rect x="0" y="32" width="148" height="128" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
@@ -63,7 +63,7 @@
 </ul>
 
 <h3>Diagnóstico no Windows</h3>
-<svg viewBox="0 0 620 188" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-4 0 628 188" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Ferramentas de diagnóstico no Windows. Eventos: Visualizador de Eventos com logs de Aplicativo, Segurança e Sistema. Desempenho: Gerenciador de Tarefas, Monitor de Recursos e Monitor de Desempenho. Integridade: sfc scannow, DISM e chkdsk. Inicialização: modo de segurança e msconfig. Rede: ipconfig, ping, tracert, nslookup e netstat.</title>
 <rect x="130" y="4" width="360" height="34" rx="22" fill="#455a64"/>
 <text x="310" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Diagnóstico no Windows: onde olhar</text>
@@ -71,9 +71,9 @@
 <rect x="0" y="72" width="116" height="30" rx="8" fill="#0b4f8f"/>
 <text x="58" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Eventos</text>
 <rect x="0" y="108" width="116" height="76" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
-<text x="58" y="128" font-size="12" fill="#17202a" text-anchor="middle">eventvwr</text>
-<text x="58" y="150" font-size="12" fill="#17202a" text-anchor="middle">Sistema,</text>
-<text x="58" y="172" font-size="12" fill="#17202a" text-anchor="middle">Aplicativo</text>
+<text x="58" y="128" font-size="12" fill="#17202a" text-anchor="middle">Aplicativo</text>
+<text x="58" y="150" font-size="12" fill="#17202a" text-anchor="middle">Segurança</text>
+<text x="58" y="172" font-size="12" fill="#17202a" text-anchor="middle">Sistema</text>
 <line x1="310" y1="38" x2="184" y2="72" stroke="#2e7d32" stroke-width="3"/>
 <rect x="126" y="72" width="116" height="30" rx="8" fill="#2e7d32"/>
 <text x="184" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Desempenho</text>
@@ -101,7 +101,7 @@
 <rect x="504" y="108" width="116" height="76" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
 <text x="562" y="128" font-size="12" fill="#17202a" text-anchor="middle">ipconfig</text>
 <text x="562" y="150" font-size="12" fill="#17202a" text-anchor="middle">ping, tracert</text>
-<text x="562" y="172" font-size="12" fill="#17202a" text-anchor="middle">nslookup</text>
+<text x="562" y="172" font-size="12" fill="#17202a" text-anchor="middle">nslookup, netstat</text>
 </svg>
 <ul>
 <li><strong>Visualizador de Eventos</strong> (eventvwr.msc): logs <strong>Aplicativo</strong>, <strong>Segurança</strong> (logons e auditoria) e <strong>Sistema</strong> (drivers e serviços); níveis informação, aviso, erro e crítico.</li>
@@ -124,6 +124,15 @@
 </table>
 <ul>
 <li>Roteiro: identificar o sintoma e o que mudou; ver os logs; isolar (só esta máquina? só este serviço?); testar a hipótese; corrigir; documentar. Na rede, seguir as camadas de baixo para cima (apostila 07, capítulo 14).</li>
+</ul>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A AGERGS 2022 (Fundatec), Q30, cobrou Espaços de Armazenamento, ReFS e pool de discos; a PGE-RS 2021 não tem questão só deste capítulo.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> o MBR aceita 128 partições primárias. ✔ <strong>Certo:</strong> aceita 4; 128 é o limite da GPT no Windows.</li>
+<li>✘ <strong>Errado:</strong> volume distribuído (striped) protege contra falha de disco. ✔ <strong>Certo:</strong> não protege: é o equivalente ao RAID 0.</li>
+<li>✘ <strong>Errado:</strong> sfc repara o sistema de arquivos do disco. ✔ <strong>Certo:</strong> sfc repara arquivos protegidos do Windows; quem verifica o volume é o chkdsk.</li>
+<li>✘ <strong>Errado:</strong> logon com falha aparece no log Sistema. ✔ <strong>Certo:</strong> aparece no log Segurança.</li>
 </ul>
 
 <div class="atencao">

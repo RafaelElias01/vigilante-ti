@@ -60,7 +60,7 @@
 <tr><td>Round Robin (RR)</td><td>fila circular; cada um roda no máximo um quantum e volta ao fim da fila</td><td>sim</td></tr>
 </tbody>
 </table>
-<p>Os nomes variam: SJF (Shortest Job First) também aparece como SPN (Shortest Process Next). A versão preemptiva aparece como SRTF, SRT, PSJF ou STCF. Na prova, guie-se pela regra descrita.</p>
+<p>Os nomes variam: SJF (Shortest Job First) também aparece como SPN (Shortest Process Next). A versão preemptiva aparece como SRTF, SRT, PSJF ou STCF. Guie-se pela regra descrita, não pela sigla.</p>
 <ul>
 <li><strong>FCFS</strong>: simples e justo na ordem, mas sofre efeito comboio.</li>
 <li><strong>SJF</strong>: quando todos chegam juntos, é ótimo (dá a menor espera média possível). Problema: o SO não sabe a duração antes; precisa estimar.</li>
@@ -185,6 +185,15 @@
 <li><strong>Taxa monotônica</strong> (rate monotonic): prioridades fixas para tarefas periódicas; menor período = maior prioridade.</li>
 <li><strong>EDF</strong> (Earliest Deadline First): prioridade dinâmica; roda quem tem o prazo mais próximo. O Linux tem a classe <code>SCHED_DEADLINE</code>, baseada em EDF.</li>
 <li><strong>Linux</strong>: por muitos anos o escalonador padrão foi o <strong>CFS</strong> (Completely Fair Scheduler), que guarda os prontos numa árvore rubro-negra ordenada pelo tempo virtual de execução (vruntime). A partir do núcleo 6.6 ele passou a dar lugar ao <strong>EEVDF</strong>.</li>
+</ul>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>Nas provas Fundatec levantadas (PGE-RS 2021, AGERGS 2022 e BRDE 2025) não há questão só sobre este capítulo. As trocas abaixo são as que um enunciado de múltipla escolha costuma permitir; não são ranking.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> Round Robin não é preemptivo porque respeita a fila. ✔ <strong>Certo:</strong> é preemptivo: o fim do quantum tira a CPU.</li>
+<li>✘ <strong>Errado:</strong> quanto menor o quantum, melhor. ✔ <strong>Certo:</strong> quantum muito pequeno gasta a CPU em troca de contexto.</li>
+<li>✘ <strong>Errado:</strong> tempo de resposta e tempo de retorno são iguais. ✔ <strong>Certo:</strong> resposta vai até a primeira vez na CPU; retorno vai até o término.</li>
+<li>✘ <strong>Errado:</strong> SJF sempre toma a CPU quando chega um processo menor. ✔ <strong>Certo:</strong> quem faz isso é a versão preemptiva (SRTF).</li>
 </ul>
 
 <div class="atencao">

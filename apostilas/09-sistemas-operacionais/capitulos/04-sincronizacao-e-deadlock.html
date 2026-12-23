@@ -1,6 +1,6 @@
 <h2>Sincronização e deadlock</h2>
 
-<p>No capítulo 02 vimos que as threads de um processo compartilham a mesma memória. Isso é rápido, mas cria um risco: duas tarefas mexendo no mesmo dado ao mesmo tempo. Este capítulo mostra o problema (condição de corrida), as ferramentas para evitá-lo (trava, semáforo, monitor) e o efeito colateral mais cobrado em prova: o impasse, ou <strong>deadlock</strong>.</p>
+<p>No capítulo 02 vimos que as threads de um processo compartilham a mesma memória. Isso é rápido, mas cria um risco: duas tarefas mexendo no mesmo dado ao mesmo tempo. Este capítulo mostra o problema (condição de corrida), as ferramentas para evitá-lo (trava, semáforo, monitor) e o efeito colateral: o impasse, ou <strong>deadlock</strong>.</p>
 
 <h3>Condição de corrida</h3>
 <p>Há <strong>condição de corrida</strong> (ou condição de disputa, <em>race condition</em>) quando o resultado depende da ordem em que as tarefas executam. A mesma entrada pode dar resultados diferentes a cada execução.</p>
@@ -217,6 +217,15 @@ ocupado = 0</code></pre>
 <li><strong>Deadlock:</strong> todas as tarefas do grupo estão <strong>bloqueadas</strong>, esperando umas às outras. Ninguém usa CPU.</li>
 <li><strong>Livelock:</strong> as tarefas estão <strong>rodando</strong>, mudando de estado o tempo todo (por exemplo, cada uma solta a trava e tenta de novo, sempre ao mesmo tempo), mas nenhuma progride.</li>
 <li><strong>Inanição</strong> (<em>starvation</em>): o sistema anda, as outras tarefas progridem, mas uma delas é sempre preterida e espera indefinidamente.</li>
+</ul>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>Nas provas Fundatec levantadas (PGE-RS 2021, AGERGS 2022 e BRDE 2025) não há questão só sobre este capítulo. As trocas abaixo são as que um enunciado de múltipla escolha costuma permitir; não são ranking.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> um ciclo no grafo de alocação é sempre impasse. ✔ <strong>Certo:</strong> só com uma instância por recurso; com várias, é possibilidade.</li>
+<li>✘ <strong>Errado:</strong> estado inseguro é o mesmo que impasse. ✔ <strong>Certo:</strong> inseguro significa que o impasse pode acontecer, não que já aconteceu.</li>
+<li>✘ <strong>Errado:</strong> livelock deixa as tarefas bloqueadas. ✔ <strong>Certo:</strong> elas continuam executando, sem progredir.</li>
+<li>✘ <strong>Errado:</strong> o up de um semáforo pode bloquear quem chama. ✔ <strong>Certo:</strong> quem pode bloquear é o down.</li>
 </ul>
 
 <div class="atencao">
