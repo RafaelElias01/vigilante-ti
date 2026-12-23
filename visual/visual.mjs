@@ -86,10 +86,16 @@ try {
       // Ação: o atalho de estado leva até a seção.
       await pagina.goto(pathToFileURL(path.join(PASTA, 'index.html')).href);
       const rotulo = `${largura}px ${tema}`;
-      // O banner carrega e aparece grande na primeira tela.
-      const banner = await pagina.locator('.banner').evaluate((el) => ({ natural: el.naturalWidth, largura: el.getBoundingClientRect().width, topo: el.getBoundingClientRect().top }));
-      if (!banner.natural) falhas.push(`${rotulo}: banner não carregou`);
-      if (banner.largura < Math.min(largura * 0.45, 500) || banner.topo > 400) falhas.push(`${rotulo}: banner pouco evidente (${Math.round(banner.largura)}px)`);
+      // A arte é o fundo da tela inteira, e o arquivo carrega.
+      const fundo = await pagina.evaluate(async () => {
+        const estilo = getComputedStyle(document.body, '::before');
+        const url = estilo.backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
+        const carregou = url && await new Promise((ok) => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = url; });
+        return { carregou, posicao: estilo.position, largura: parseFloat(estilo.width), altura: parseFloat(estilo.height), telaL: innerWidth, telaA: innerHeight };
+      });
+      if (!fundo.carregou) falhas.push(`${rotulo}: arte de fundo não carregou`);
+      if (fundo.posicao !== 'fixed' || fundo.largura < fundo.telaL - 1 || fundo.altura < fundo.telaA - 1) falhas.push(`${rotulo}: arte não cobre a tela inteira`);
+      await pagina.screenshot({ path: path.join(PASTA, `tela-${largura}-${tema}.png`) });
       await pagina.click('nav a[href="#PR"]');
       if (!pagina.url().endsWith('#PR')) falhas.push(`${rotulo}: atalho PR não funcionou`);
       // O primeiro prazo aparece sem rolar a tela, e é o que encerra antes.
@@ -97,10 +103,6 @@ try {
       const primeiro = await pagina.locator('.prazos li').first().evaluate((el) => ({ fim: el.querySelector('.linha-prazo').getBoundingClientRect().bottom, texto: el.textContent }));
       if (primeiro.fim > 800) falhas.push(`${rotulo}: primeiro prazo fora da primeira tela (${Math.round(primeiro.fim)}px)`);
       if (!primeiro.texto.includes('faltam 3 dias')) falhas.push(`${rotulo}: prazo mais curto não é o primeiro`);
-      await pagina.setViewportSize({ width: largura, height: 360 });
-      const alturaBanner = await pagina.locator('.banner').evaluate((el) => el.getBoundingClientRect().height);
-      if (alturaBanner > 270) falhas.push(`${rotulo}: banner toma a tela baixa (${Math.round(alturaBanner)}px)`);
-      await pagina.setViewportSize({ width: largura, height: 800 });
       // Teclado: o primeiro Tab mostra o atalho para o conteúdo, e ele funciona.
       const topoDoPular = () => pagina.locator('.pular').evaluate((el) => el.getBoundingClientRect().top);
       if (await topoDoPular() >= 0) falhas.push(`${rotulo}: "Pular para o conteúdo" aparece sem foco`);

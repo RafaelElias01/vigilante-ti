@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { statSync } from 'node:fs';
 import { test } from 'node:test';
-import { ARQUIVOS_DA_ARTE, diasAte, gerarSite } from '../src/pagina.mjs';
+import { ARQUIVOS_DA_ARTE, ESTILO, diasAte, gerarSite } from '../src/pagina.mjs';
 
 const HOJE = '2026-12-22';
 const vaga = (situacao, nome = 'Analista de TI') => ({ nome, situacao });
@@ -79,10 +79,10 @@ test('cada página tem um só h1, e nas internas ele é o assunto da página', (
   assert.equal(comBanco.split('a senha das').length - 1, 1, 'com banco, também uma vez só');
 });
 
-test('banner da arte 3D: só na página inicial, liberado pela CSP e com o arquivo no repositório', () => {
+test('arte 3D: fundo de todas as páginas, liberado pela CSP e com o arquivo no repositório', () => {
   const todas = site([concurso('Alfa', '11/01/2027')]);
   assert.match(todas['index.html'], /img-src 'self' data:/);
-  assert.match(todas['index.html'], /<img class="banner" src="banner\.webp"[^>]*alt="[^"]{20,}"/);
-  assert.doesNotMatch(todas['concurso-alfa.html'], /class="banner"/);
+  assert.match(ESTILO, /body::before\{[^}]*position:fixed[^}]*url\(fundo\.webp\) center\/cover/);
+  for (const html of Object.values(todas)) assert.doesNotMatch(html, /class="banner"/);
   for (const nome of ARQUIVOS_DA_ARTE) assert.ok(statSync(new URL(`../src/arte/${nome}`, import.meta.url)).size > 10000, nome);
 });
