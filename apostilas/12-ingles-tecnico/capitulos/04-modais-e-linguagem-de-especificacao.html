@@ -1,6 +1,6 @@
 <h2>Verbos modais e linguagem de especificação</h2>
 
-<p>Especificação é contrato: diz o que é obrigatório, o que é proibido e o que é opcional. Em inglês, quem carrega essa diferença são os <strong>verbos modais</strong> (must, should, may, can...). Trocar "must" por "may" muda a resposta da questão, e é exatamente isso que a banca faz.</p>
+<p>Especificação é contrato: diz o que é obrigatório, o que é proibido e o que é opcional. Em inglês, quem carrega essa diferença são os <strong>verbos modais</strong> (must, should, may, can...). Trocar "must" por "may" muda o sentido da frase e, com ele, a resposta.</p>
 
 <h3>Os modais e o grau de força</h3>
 <svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -40,7 +40,7 @@
 </tbody>
 </table>
 <ul>
-<li>A pegadinha clássica: <strong>must not</strong> é proibido; <strong>don't have to</strong> é desnecessário. "You must not delete the log" e "You don't have to delete the log" dizem coisas muito diferentes.</li>
+<li>Compare: <strong>must not</strong> é proibido; <strong>don't have to</strong> é desnecessário. "You must not delete the log" e "You don't have to delete the log" dizem coisas muito diferentes.</li>
 <li>O modal não leva -s nem "to" depois: "it must be", "she can run", nunca "it musts" ou "can to run". (A exceção é ought to, que mantém o "to".)</li>
 </ul>
 
@@ -48,7 +48,7 @@
 <p>As especificações da internet (RFCs) e muitas outras usam palavras em maiúsculas com sentido fixo, definido na RFC 2119. A RFC 8174 esclarece que só a forma em MAIÚSCULAS tem esse sentido especial: "must" em minúsculas é o modal comum.</p>
 <svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Palavras-chave da RFC 2119 em três grupos. Exigência: MUST, REQUIRED, SHALL; proibição: MUST NOT, SHALL NOT. Recomendação: SHOULD, RECOMMENDED, SHOULD NOT, NOT RECOMMENDED. Opção: MAY, OPTIONAL.</title>
-<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">RFC 2119: sinônimos que caem em prova</text>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">RFC 2119: três grupos de palavras</text>
 <rect x="0" y="32" width="200" height="110" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
 <rect x="0" y="32" width="200" height="32" rx="8" fill="#b3261e"/>
 <text x="100" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Exigência absoluta</text>
@@ -82,10 +82,19 @@
 <li><strong>backward compatible</strong>: a versão nova continua aceitando o que funcionava na antiga; <strong>breaking change</strong>: mudança que quebra quem usava a versão anterior.</li>
 </ul>
 
+<h3>Pegadinhas (errado → certo)</h3>
+<p>A prova da PGE-RS 2021 não teve questão de compreensão em inglês. A ligação abaixo usa outro órgão: BRDE, Analista de Sistemas, banca Fundatec. A prova de 2023 pediu três afirmativas sobre "can" numa frase (questão 15): o passado é "could"; não se troca por "must" sem mudar o sentido; ali não expressava permissão.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> "You don't have to" proíbe. ✔ <strong>Certo:</strong> Dispensa a obrigação; quem proíbe é "must not".</li>
+<li>✘ <strong>Errado:</strong> "SHOULD" obriga como "MUST". ✔ <strong>Certo:</strong> "SHOULD" recomenda e admite exceção justificada.</li>
+<li>✘ <strong>Errado:</strong> "can" pode ser trocado por "must". ✔ <strong>Certo:</strong> "can" é capacidade ou permissão; "must" é obrigação.</li>
+<li>✘ <strong>Errado:</strong> "deprecated" já parou de funcionar. ✔ <strong>Certo:</strong> Ainda funciona, mas vai sair.</li>
+</ul>
+
 <div class="atencao">
 <ul>
 <li>MUST e SHALL são sinônimos na RFC 2119; SHOULD é recomendação, não obrigação.</li>
-<li>Must not = proibido; don't have to = não precisa. A banca adora trocar um pelo outro.</li>
+<li>Must not = proibido; don't have to = não precisa. Trocar um pelo outro inverte a regra.</li>
 <li>Deprecated não é "removido": ainda funciona, mas está marcado para sair.</li>
 </ul>
 </div>

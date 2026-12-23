@@ -43,6 +43,7 @@
 <table>
 <thead><tr><th>Mensagem</th><th>Significado</th><th>O que costuma resolver</th></tr></thead>
 <tbody>
+<tr><td>command not found</td><td>o interpretador de comandos (shell) não achou o programa digitado (no Bash, o código de saída é 127)</td><td>conferir a digitação, instalar o programa ou ajustar o PATH</td></tr>
 <tr><td>Access denied / Permission denied</td><td>falta de permissão</td><td>pedir acesso, usar outra conta ou ajustar permissões</td></tr>
 <tr><td>File not found / No such file or directory</td><td>caminho ou nome errado</td><td>conferir o caminho e o nome</td></tr>
 <tr><td>Connection refused</td><td>o destino recusou: serviço parado ou porta errada</td><td>verificar se o serviço está rodando e a porta</td></tr>
@@ -53,8 +54,30 @@
 <tr><td>Session expired</td><td>a sessão acabou por tempo</td><td>entrar de novo</td></tr>
 </tbody>
 </table>
-<p>Na web, a mensagem vem com o código HTTP: <strong>400 Bad Request</strong> (pedido malformado), <strong>401 Unauthorized</strong> (falta autenticar), <strong>403 Forbidden</strong> (autenticado, mas sem permissão), <strong>404 Not Found</strong>, <strong>500 Internal Server Error</strong> e <strong>503 Service Unavailable</strong> (fora do ar ou sobrecarregado).</p>
+<p>Na web, a mensagem vem com o código HTTP: <strong>400 Bad Request</strong> (pedido malformado), <strong>401 Unauthorized</strong> (falta autenticar), <strong>403 Forbidden</strong> (o servidor entendeu e se recusa a atender), <strong>404 Not Found</strong>, <strong>500 Internal Server Error</strong> e <strong>503 Service Unavailable</strong> (fora do ar ou sobrecarregado).</p>
 
+<p><strong>401 ou 403:</strong> pela RFC 9110, se o pedido levava credenciais e veio 403, elas foram consideradas insuficientes; o cliente pode tentar outras, e a recusa também pode não ter relação com credenciais. No 401 faltam credenciais de autenticação válidas.</p>
+
+<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três códigos HTTP. 401: faltam credenciais de autenticação válidas. 403: o servidor entendeu o pedido e se recusa; o cliente pode tentar outras credenciais. 404: o recurso não foi achado.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">401, 403 ou 404?</text>
+<rect x="0" y="32" width="200" height="110" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="32" rx="8" fill="#b5562b"/>
+<text x="100" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">401</text>
+<text x="100" y="84" font-size="12" fill="#17202a" text-anchor="middle">faltam credenciais</text>
+<text x="100" y="106" font-size="12" fill="#17202a" text-anchor="middle">válidas</text>
+<rect x="210" y="32" width="200" height="110" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="32" rx="8" fill="#6a3d9a"/>
+<text x="310" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">403</text>
+<text x="310" y="84" font-size="12" fill="#17202a" text-anchor="middle">entendido e recusado;</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">outras credenciais</text>
+<text x="310" y="128" font-size="12" fill="#17202a" text-anchor="middle">podem ser tentadas</text>
+<rect x="420" y="32" width="200" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="32" rx="8" fill="#0b4f8f"/>
+<text x="520" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">404</text>
+<text x="520" y="84" font-size="12" fill="#17202a" text-anchor="middle">recurso não</text>
+<text x="520" y="106" font-size="12" fill="#17202a" text-anchor="middle">encontrado</text>
+</svg>
 <h3>Níveis de log</h3>
 <svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Níveis de log do menos ao mais grave: DEBUG, detalhe técnico; INFO, evento normal; WARN, alerta mas segue; ERROR, operação falhou; FATAL, sistema não consegue continuar.</title>
@@ -97,9 +120,18 @@ Options:
 <li><strong>Exit status / exit code:</strong> 0 costuma significar sucesso; diferente de 0, erro.</li>
 </ul>
 
+<h3>Pegadinhas (errado → certo)</h3>
+<p>A prova da PGE-RS 2021 não teve questão de compreensão em inglês. A ligação abaixo usa outro órgão: BRDE, Analista de Sistemas, banca Fundatec. Na PGE-RS 2021, a questão 33, de Linux, trazia a mensagem "command not found"; na tela, leia a mensagem inteira antes de escolher a causa.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> 403 sempre quer dizer que o login funcionou. ✔ <strong>Certo:</strong> 403 é recusa; pode ou não ter a ver com credenciais.</li>
+<li>✘ <strong>Errado:</strong> "Connection refused" e "timed out" são o mesmo erro. ✔ <strong>Certo:</strong> Refused: houve recusa. Timed out: não houve resposta a tempo.</li>
+<li>✘ <strong>Errado:</strong> [-v] é obrigatório. ✔ <strong>Certo:</strong> Entre colchetes é opcional.</li>
+<li>✘ <strong>Errado:</strong> "command not found" é falta de permissão. ✔ <strong>Certo:</strong> O programa não foi achado; falta de permissão é "Permission denied".</li>
+</ul>
+
 <div class="atencao">
 <ul>
-<li>401 Unauthorized pede autenticação; 403 Forbidden nega mesmo autenticado.</li>
+<li>401: faltam credenciais válidas. 403: pedido entendido e recusado.</li>
 <li>Connection refused: o destino respondeu "não"; timed out: ninguém respondeu a tempo.</li>
 <li>Em usage, colchetes [ ] marcam o que é opcional.</li>
 </ul>
@@ -107,6 +139,7 @@ Options:
 
 <div class="resumo">
 <ul>
+<li>command not found: programa não achado.</li>
 <li>Botões: Apply aplica sem fechar; Discard descarta; Overwrite grava por cima; Retry tenta de novo; Abort interrompe.</li>
 <li>Erros: denied (permissão), not found (caminho), refused (serviço), timed out (sem resposta), out of (esgotado).</li>
 <li>Log: DEBUG &lt; INFO &lt; WARN &lt; ERROR &lt; FATAL.</li>

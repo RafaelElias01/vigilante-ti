@@ -30,4 +30,29 @@ Todos os textos em inglês das explicações e das questões (notas de versão, 
 | back up (verbo, duas palavras) e backup (substantivo ou adjetivo, uma palavra); set up e setup; shut down e shutdown | https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/ (páginas back-up-backup, set-up-setup, shut-down-shutdown) | "Two words as a verb, one word as an adjective or a noun" |
 | Terceira condicional: if + past perfect, would + have + particípio | https://www.perfect-english-grammar.com/third-conditional.html (site didático, fonte secundária) | "if + past perfect, ...would + have + past participle" |
 
-Não conferido: os sites da Cambridge, Merriam-Webster, Collins e Wikipedia recusaram a conexão (403/429) e o British Council não respondeu (22/12/2026); por isso não há citação deles. Regras de gramática sem fonte aberta nesta rodada (conhecimento de gramática escolar): voz passiva (be + particípio, agente com by), comparativo e superlativo, verbos irregulares, prefixos e sufixos, lista de phrasal verbs, níveis de log, textos dos botões e das mensagens de erro (convenção de uso, não norma).
+## Conferido em 23/12/2026 (auditoria 12)
+
+Páginas baixadas com curl e texto lido.
+
+| Item | Fonte | O que sustenta |
+|---|---|---|
+| Voz passiva (be + particípio; agente opcional com by) | https://www.perfect-english-grammar.com/passive.html | "putting the verb 'to be' into whatever tense we need and then adding the past participle" |
+| Present perfect (since, for, just, yet, already) | https://www.perfect-english-grammar.com/present-perfect-use.html | usos do tempo |
+| Comparativo e superlativo | https://www.perfect-english-grammar.com/comparatives.html e superlatives.html | as ... as, than, the + superlativo |
+| Verbos irregulares | https://www.perfect-english-grammar.com/irregular-verbs.html | lista (write, wrote, written) |
+| Preposições de tempo (at, on, in) | https://www.perfect-english-grammar.com/prepositions-of-time.html | at + hora, on + dia e data |
+| Artigos a, an, the | https://www.ldoceonline.com/dictionary/a, /an, /the | "before a vowel sound"; "already been mentioned, is already known about, or is the only one" |
+| depend on, consist of, responsible for | https://www.ldoceonline.com/dictionary/depend, /consist, /responsible | padrões de uso |
+| yet, despite, however, moreover, whereas | https://www.ldoceonline.com/dictionary/ (uma página por palavra) | yet = "but"; "despite he was" é erro |
+| Phrasal verbs: set up, log in, sign up, back up, roll back, shut down, run out, look up, fall back, carry out, figure out, go off, phase out, turn off | https://www.ldoceonline.com/dictionary/ (uma página por verbo, baixada em 23/12/2026) | páginas abertas; sentidos como na tabela |
+| Prefixos (re-, mis- e outros) | https://en.wikipedia.org/wiki/English_prefix | fonte secundária |
+| Imperativo em docstring | https://peps.python.org/pep-0257/ | "as a command (\"Do this\", \"Return that\")" |
+| Presente e futuro em documentação | https://developers.google.com/style/tense | "Use present tense for statements that describe general behavior" |
+| 401 e 403 | https://www.rfc-editor.org/rfc/rfc9110.txt, 15.5.2 e 15.5.4 | "The client MAY repeat the request with new or different credentials. However, a request might be forbidden for reasons unrelated to the credentials." |
+| command not found, código 127 | https://man7.org/linux/man-pages/man1/bash.1.html | exit status 127 |
+| Mensagens de erro do sistema | https://man7.org/linux/man-pages/man3/errno.3.html | EACCES, ENOSPC, ENOENT, ECONNREFUSED, ETIMEDOUT |
+| Níveis de log | https://docs.python.org/3/library/logging.html | DEBUG, INFO, WARNING, ERROR, CRITICAL |
+| Cancel e botões de diálogo | https://learn.microsoft.com/en-us/windows/win32/uxguide/win-dialog-box | Cancel volta ao estado anterior |
+| Formato BRDE 2023, questões 13 a 19 | prova no manifest.tsv (branch pge-codigo), lida com pdftotext | NOT answered, superlativo, "can", preposições, however EXCEPT, artigos, present perfect |
+
+Sem fonte aberta nesta rodada (gramática escolar ou convenção): sufixos (a página tentada não abriu), rótulos de botões além de Cancel, nome FATAL para o nível mais grave. Purdue OWL, Cambridge e Merriam-Webster recusaram o acesso.

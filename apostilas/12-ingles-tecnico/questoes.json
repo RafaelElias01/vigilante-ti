@@ -1,1010 +1,1010 @@
 [
-  {
-    "id": "I001",
-    "capitulo": "01-estrategias-de-leitura",
-    "enunciado": "Upgrade notes: \"Version 3.0 requires Python 3.10 or later. The way user passwords are stored has changed: hashes now use Argon2 instead of SHA-1. Existing passwords are not converted automatically; each user must log in once so that the new hash can be generated. Accounts that never log in will eventually be locked.\" According to the text, what happens to existing passwords?",
-    "alternativas": [
-      "They are converted to the new hash only after each user logs in once.",
-      "They are converted automatically during the upgrade, so users notice no change at all.",
-      "They are copied to a separate SHA-1 file and stay valid until the next major version.",
-      "They are deleted, and every user has to ask the administrator for a brand-new password.",
-      "They keep using SHA-1 forever, because the new hash only applies to accounts created later."
-    ],
-    "correta": 0,
-    "comentario": "O texto diz que as senhas existentes \"are not converted automatically\" e que cada usuário \"must log in once\" para gerar o novo hash. Repare no \"not\": a alternativa que fala em conversão automática inverte o sentido."
-  },
-  {
-    "id": "I002",
-    "capitulo": "01-estrategias-de-leitura",
-    "enunciado": "Upgrade notes: \"Version 3.0 requires Python 3.10 or later. The way user passwords are stored has changed: hashes now use Argon2 instead of SHA-1. Existing passwords are not converted automatically; each user must log in once so that the new hash can be generated. Accounts that never log in will eventually be locked.\" In this text, the word \"eventually\" means:",
-    "alternativas": [
-      "immediately, at the very moment the upgrade finishes.",
-      "never, because locked accounts are a rare exception.",
-      "in the end; after some time.",
-      "possibly, depending on a setting chosen by the user.",
-      "occasionally; from time to time, without a fixed rule."
-    ],
-    "correta": 2,
-    "comentario": "\"Eventually\" é falso cognato: significa \"por fim, depois de algum tempo\". As contas que nunca entrarem acabarão bloqueadas. \"Eventualmente\", no sentido de \"de vez em quando\", seria occasionally."
-  },
-  {
-    "id": "I003",
-    "capitulo": "01-estrategias-de-leitura",
-    "enunciado": "A candidate reads a long installation guide only to find the default port number used by the service. This reading strategy is called:",
-    "alternativas": [
-      "scanning.",
-      "skimming, which means reading quickly to get the general idea of the whole text.",
-      "translation, which means rewriting the whole guide in Portuguese before answering.",
-      "prediction, which uses the title and the layout to guess the topic before reading.",
-      "detailed reading, which means reading every sentence of the guide carefully."
-    ],
-    "correta": 0,
-    "comentario": "Procurar uma informação específica (um número de porta, uma data, uma versão) sem ler tudo é scanning. Skimming é passar os olhos para a ideia geral."
-  },
-  {
-    "id": "I004",
-    "capitulo": "01-estrategias-de-leitura",
-    "enunciado": "Qual é a melhor tradução de \"Actually, the library does not support JSON files\" ?",
-    "alternativas": [
-      "Na verdade, a livraria não vende arquivos JSON.",
-      "Na verdade, a biblioteca não aceita arquivos JSON.",
-      "Atualmente, a biblioteca não aguenta arquivos JSON grandes.",
-      "Atualmente, a livraria não suporta arquivos JSON.",
-      "De fato, a biblioteca ainda não suporta datas no JSON."
-    ],
-    "correta": 1,
-    "comentario": "Três armadilhas: \"actually\" é \"na verdade\" (não \"atualmente\"), \"library\" é \"biblioteca\" (não \"livraria\") e \"support\", em software, é \"aceitar, dar suporte a\" um formato."
-  },
-  {
-    "id": "I005",
-    "capitulo": "01-estrategias-de-leitura",
-    "enunciado": "In which sentence is the word \"data\" used with its correct meaning in computing?",
-    "alternativas": [
-      "The report shows the data collected by the sensors last week.",
-      "The data of the meeting was moved from Monday to Friday.",
-      "We need to change the data on the calendar to next month.",
-      "Please write the data of your birthday in the form below.",
-      "The project data is 15 March, so we have to hurry."
-    ],
-    "correta": 0,
-    "comentario": "\"Data\" é \"dados\". Para data do calendário, o inglês usa \"date\". Só a frase sobre o relatório dos sensores usa a palavra no sentido de dados."
-  },
-  {
-    "id": "I006",
-    "capitulo": "01-estrategias-de-leitura",
-    "enunciado": "\"Users who pretend to be administrators will be reported.\" The verb \"pretend\" means:",
-    "alternativas": [
-      "preferir, escolher entre opções.",
-      "pedir, solicitar formalmente.",
-      "fingir.",
-      "tentar, fazer um esforço para conseguir.",
-      "pretender, ter a intenção de."
-    ],
-    "correta": 2,
-    "comentario": "\"Pretend\" é falso cognato: significa \"fingir\". \"Pretender\" (ter intenção) é intend ou plan. A frase fala de usuários que fingem ser administradores."
-  },
-  {
-    "id": "I007",
-    "capitulo": "01-estrategias-de-leitura",
-    "enunciado": "Release note: \"Backups run every night at 02:00. Only the last seven backups are kept, unless the retention period is changed in settings.yaml. Restoring a backup requires at least 2 GB of free disk space.\" Which statement is TRUE according to the note?",
-    "alternativas": [
-      "Restoring a backup works with less than 1 GB of free disk space.",
-      "Backups run every hour, but only during the night, from 02:00 on.",
-      "More than seven backups can be kept if the retention period is changed.",
-      "All backups are kept forever, whatever the configuration in settings.yaml.",
-      "The retention period can only be changed by reinstalling the system."
-    ],
-    "correta": 2,
-    "comentario": "\"Only the last seven ... unless the retention period is changed\": só sete, a menos que se mude a retenção. Então dá para guardar mais. \"At least 2 GB\" exige pelo menos 2 GB, e o backup roda uma vez por noite."
-  },
-  {
-    "id": "I008",
-    "capitulo": "01-estrategias-de-leitura",
-    "enunciado": "Release note: \"Backups run every night at 02:00. Only the last seven backups are kept, unless the retention period is changed in settings.yaml. Restoring a backup requires at least 2 GB of free disk space.\" In the note, \"unless\" can be replaced, without changing the meaning, by:",
-    "alternativas": [
-      "because.",
-      "as soon as.",
-      "in order to.",
-      "except if.",
-      "even though."
-    ],
-    "correta": 3,
-    "comentario": "\"Unless\" significa \"a menos que, exceto se\". \"Because\" é causa, \"as soon as\" é tempo, \"even though\" é concessão e \"in order to\" é finalidade."
-  },
-  {
-    "id": "I009",
-    "capitulo": "01-estrategias-de-leitura",
-    "enunciado": "Before reading a text, a student looks at the title \"Troubleshooting\", the headings \"Symptoms\", \"Causes\" and \"Solutions\", and a screenshot of an error window. The student is using:",
-    "alternativas": [
-      "detailed reading, because the student is reading each sentence slowly.",
-      "skimming the conclusion, because the student only read the last paragraph.",
-      "prediction.",
-      "scanning, because the student is searching for one specific number in the text.",
-      "translation, because the student is converting the headings into Portuguese."
-    ],
-    "correta": 2,
-    "comentario": "Usar título, subtítulos e figuras para antecipar o assunto antes de ler é prediction. Aqui, os títulos já mostram um guia de solução de problemas."
-  },
-  {
-    "id": "I010",
-    "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
-    "enunciado": "Qual é a tradução correta do grupo nominal \"network security policy\"?",
-    "alternativas": [
-      "política de rede segura e protegida.",
-      "rede de política de segurança.",
-      "segurança da política de rede.",
-      "política de segurança de rede.",
-      "segurança de rede política."
-    ],
-    "correta": 3,
-    "comentario": "No grupo nominal, o núcleo é o último substantivo (policy, política). Lendo da direita para a esquerda: política de segurança de rede."
-  },
-  {
-    "id": "I011",
-    "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
-    "enunciado": "In the word \"stateless\", as in \"HTTP is a stateless protocol\", the suffix \"-less\" means:",
-    "alternativas": [
-      "again, one more time.",
-      "without.",
-      "the person who does something.",
-      "able to be.",
-      "full of."
-    ],
-    "correta": 1,
-    "comentario": "\"-less\" indica ausência: stateless é \"sem estado\", wireless é \"sem fio\". \"Full of\" seria -ful; \"able to be\" seria -able; quem faz seria -er."
-  },
-  {
-    "id": "I012",
-    "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
-    "enunciado": "Which word contains a prefix that means \"again\"?",
-    "alternativas": [
-      "misconfigure",
-      "overwrite",
-      "preinstall",
-      "uninstall",
-      "reinstall"
-    ],
-    "correta": 4,
-    "comentario": "\"re-\" é \"de novo\": reinstall é reinstalar. \"un-\" desfaz (desinstalar), \"pre-\" é antes, \"mis-\" é errado e \"over-\" é por cima, em excesso."
-  },
-  {
-    "id": "I013",
-    "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
-    "enunciado": "\"The new storage layer is highly scalable.\" The word \"scalable\" is:",
-    "alternativas": [
-      "an adjective meaning that the system can grow to handle more load.",
-      "a verb meaning to climb a wall or a ladder with special equipment.",
-      "a noun meaning the person who measures the size of the storage.",
-      "a noun meaning a table of prices used to compare storage plans.",
-      "an adverb meaning that something was done quickly and without errors."
-    ],
-    "correta": 0,
-    "comentario": "O sufixo \"-able\" forma adjetivo com a ideia de \"que pode ser\": scalable é escalável, capaz de crescer para atender mais carga."
-  },
-  {
-    "id": "I014",
-    "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
-    "enunciado": "In \"Run the tests before deploying the application\", the form \"deploying\" is used because:",
-    "alternativas": [
-      "it describes an action that happened in the past and is finished.",
-      "it comes right after a preposition.",
-      "it is the plural form of the noun \"deploy\" used in reports.",
-      "it is an adjective that describes the type of application.",
-      "it shows a future action that will happen after the tests."
-    ],
-    "correta": 1,
-    "comentario": "Depois de preposição (before, after, without, by, for), o verbo vai para a forma -ing: \"before deploying\" é \"antes de implantar\"."
-  },
-  {
-    "id": "I015",
-    "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
-    "enunciado": "\"The administrator disabled the guest account.\" The prefix in \"disabled\" shows that the account was:",
-    "alternativas": [
-      "renamed with a new user name.",
-      "copied to another server.",
-      "turned on again after a failure.",
-      "created for the first time.",
-      "turned off."
-    ],
-    "correta": 4,
-    "comentario": "\"dis-\" indica negação ou reversão: enable é ativar, disable é desativar. A conta de convidado foi desativada."
-  },
-  {
-    "id": "I016",
-    "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
-    "enunciado": "Choose the correct meaning of \"the users' home directories\".",
-    "alternativas": [
-      "os diretórios pessoais dos usuários.",
-      "o diretório pessoal do usuário.",
-      "o diretório dos usuários da casa.",
-      "os diretórios iniciais de um usuário.",
-      "os usuários do diretório pessoal."
-    ],
-    "correta": 0,
-    "comentario": "O apóstrofo depois do s (\"users'\") indica posse no plural: dos usuários. \"Home directory\" é o diretório pessoal. Núcleo no fim: directories."
-  },
-  {
-    "id": "I017",
-    "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
-    "enunciado": "\"Logging is disabled by default.\" In this sentence, \"logging\" is:",
-    "alternativas": [
-      "an adverb that shows how the system was disabled.",
-      "a verb in the continuous tense meaning \"is logging now\".",
-      "a verb in the past tense that describes a finished action.",
-      "a noun that names the activity of recording events.",
-      "an adjective that describes the default configuration."
-    ],
-    "correta": 3,
-    "comentario": "Aqui \"logging\" é sujeito da frase, portanto um substantivo (gerúndio): o registro de eventos está desativado por padrão."
-  },
-  {
-    "id": "I018",
-    "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
-    "enunciado": "Which word is formed by a negative prefix plus an adjective?",
-    "alternativas": [
-      "validity",
-      "invalid",
-      "validate",
-      "validated",
-      "validation"
-    ],
-    "correta": 1,
-    "comentario": "\"in-\" + valid = inválido. As outras formas derivam de valid por sufixos: validate (verbo), validation e validity (substantivos), validated (particípio)."
-  },
-  {
-    "id": "I019",
-    "capitulo": "03-tempos-verbais-e-voz-passiva",
-    "enunciado": "\"Your password has been changed successfully.\" This sentence is in the:",
-    "alternativas": [
-      "simple future, passive voice.",
-      "imperative, used to give an instruction.",
-      "simple past, active voice.",
-      "present continuous, active voice.",
-      "present perfect, passive voice."
-    ],
-    "correta": 4,
-    "comentario": "\"Has been + particípio (changed)\" é o present perfect na voz passiva: a senha foi alterada e a mudança vale agora."
-  },
-  {
-    "id": "I020",
-    "capitulo": "03-tempos-verbais-e-voz-passiva",
-    "enunciado": "Which sentence gives an instruction to the reader, as in a tutorial?",
-    "alternativas": [
-      "The command was typed in the terminal by the user.",
-      "The terminal opens when the user types the command.",
-      "The user is typing the command in the terminal now.",
-      "Open the terminal and type the command below.",
-      "The terminal will open after the command is typed."
-    ],
-    "correta": 3,
-    "comentario": "Instrução usa o imperativo: verbo no início, sem sujeito (\"Open\", \"type\"). As outras frases descrevem ou narram."
-  },
-  {
-    "id": "I021",
-    "capitulo": "03-tempos-verbais-e-voz-passiva",
-    "enunciado": "Choose the passive form of \"The firewall blocks the connection.\"",
-    "alternativas": [
-      "The connection blocked the firewall.",
-      "The firewall is blocking by the connection.",
-      "The firewall has blocked the connection.",
-      "The connection was blocking the firewall.",
-      "The connection is blocked by the firewall."
-    ],
-    "correta": 4,
-    "comentario": "Passiva = be no mesmo tempo da ativa (presente: is) + particípio (blocked), com o agente introduzido por by."
-  },
-  {
-    "id": "I022",
-    "capitulo": "03-tempos-verbais-e-voz-passiva",
-    "enunciado": "Release notes: \"In version 4.2 we removed the legacy API and added two new endpoints.\" Which verb tense is used, and why?",
-    "alternativas": [
-      "Future, because the changes will only appear in the next version of the API.",
-      "Simple present, because it describes how the API always behaves for users.",
-      "Simple past, because it reports finished actions done in that version.",
-      "Present perfect, because the actions have no relation with a specific moment.",
-      "Present continuous, because the team is still removing the legacy API."
-    ],
-    "correta": 2,
-    "comentario": "\"Removed\" e \"added\" são simple past de verbos regulares e contam o que se fez num momento terminado (a versão 4.2)."
-  },
-  {
-    "id": "I023",
-    "capitulo": "03-tempos-verbais-e-voz-passiva",
-    "enunciado": "\"The report will be generated at midnight.\" The meaning is:",
-    "alternativas": [
-      "O relatório deve ser gerado à meia-noite.",
-      "O relatório gera o arquivo da meia-noite.",
-      "O relatório foi gerado à meia-noite.",
-      "O relatório será gerado à meia-noite.",
-      "O relatório está sendo gerado à meia-noite."
-    ],
-    "correta": 3,
-    "comentario": "\"Will be + particípio\" é futuro na voz passiva: será gerado."
-  },
-  {
-    "id": "I024",
-    "capitulo": "03-tempos-verbais-e-voz-passiva",
-    "enunciado": "Which sentence describes a fixed behaviour of a function, as in API reference pages?",
-    "alternativas": [
-      "The method returned an empty list yesterday during the failed test.",
-      "The method returns an empty list when no record matches the filter.",
-      "Return an empty list when no record matches the filter of the method.",
-      "The method is returning an empty list because the database is offline.",
-      "The method will return an empty list in the next version of the library."
-    ],
-    "correta": 1,
-    "comentario": "Comportamento fixo, que vale sempre, é descrito no simple present (\"returns\", com -s da 3ª pessoa). A frase que começa com \"Return\" é uma ordem (imperativo)."
-  },
-  {
-    "id": "I025",
-    "capitulo": "03-tempos-verbais-e-voz-passiva",
-    "enunciado": "Complete: \"The update has not been installed ____.\"",
-    "alternativas": [
-      "last week",
-      "yet",
-      "ago",
-      "tomorrow",
-      "in 2020"
-    ],
-    "correta": 1,
-    "comentario": "\"Yet\" vai com present perfect em frases negativas e perguntas: \"ainda não foi instalada\". \"Ago\", \"last week\" e \"in 2020\" pedem simple past; \"tomorrow\", futuro."
-  },
-  {
-    "id": "I026",
-    "capitulo": "03-tempos-verbais-e-voz-passiva",
-    "enunciado": "The past participle of \"write\", used in \"The data has been ____ to disk\", is:",
-    "alternativas": [
-      "written",
-      "writing",
-      "wrote",
-      "writes",
-      "writed"
-    ],
-    "correta": 0,
-    "comentario": "Write é irregular: write, wrote, written. A terceira forma (particípio) entra no present perfect e na passiva: \"has been written\"."
-  },
-  {
-    "id": "I027",
-    "capitulo": "03-tempos-verbais-e-voz-passiva",
-    "enunciado": "\"Your request is being processed. Please wait.\" The request is:",
-    "alternativas": [
-      "cancelled because it took too much time.",
-      "rejected by the server for lack of permissions.",
-      "still in progress at this moment.",
-      "already finished and stored in the history.",
-      "waiting to start only after the user logs in again."
-    ],
-    "correta": 2,
-    "comentario": "\"Is being + particípio\" é o presente contínuo na passiva: está sendo processado agora, ainda não terminou."
-  },
-  {
-    "id": "I028",
-    "capitulo": "04-modais-e-linguagem-de-especificacao",
-    "enunciado": "Specification: \"Clients MUST send the Host header. Servers SHOULD compress responses larger than 1 KB. Clients MAY cache responses for up to 60 seconds. Servers MUST NOT store passwords in plain text.\" According to the specification, compressing large responses is:",
-    "alternativas": [
-      "an absolute requirement that every server must follow in all cases.",
-      "truly optional, with no reason to weigh before choosing.",
-      "recommended, but a server may have valid reasons not to do it.",
-      "completely forbidden for servers that send responses larger than 1 KB.",
-      "required only for clients that cache responses for 60 seconds."
-    ],
-    "correta": 2,
-    "comentario": "SHOULD, pela RFC 2119, é recomendação: pode haver razões válidas para não seguir, desde que as consequências sejam pesadas. Obrigação seria MUST; opção pura seria MAY."
-  },
-  {
-    "id": "I029",
-    "capitulo": "04-modais-e-linguagem-de-especificacao",
-    "enunciado": "Specification: \"Clients MUST send the Host header. Servers SHOULD compress responses larger than 1 KB. Clients MAY cache responses for up to 60 seconds. Servers MUST NOT store passwords in plain text.\" Which behaviour is FORBIDDEN by the specification?",
-    "alternativas": [
-      "A server that compresses a 500-byte response.",
-      "A client that caches a response for 30 seconds.",
-      "A server that does not compress a 2 KB response.",
-      "A server that keeps passwords in plain text.",
-      "A client that does not cache responses at all."
-    ],
-    "correta": 3,
-    "comentario": "MUST NOT é proibição absoluta: guardar senha em texto puro. Não usar cache é permitido (MAY é opcional), e não comprimir é só contrariar uma recomendação (SHOULD)."
-  },
-  {
-    "id": "I030",
-    "capitulo": "04-modais-e-linguagem-de-especificacao",
-    "enunciado": "According to RFC 2119, which word has the SAME meaning as \"SHALL\"?",
-    "alternativas": [
-      "RECOMMENDED",
-      "MAY",
-      "MUST",
-      "OPTIONAL",
-      "SHOULD"
-    ],
-    "correta": 2,
-    "comentario": "Na RFC 2119, MUST, REQUIRED e SHALL indicam exigência absoluta. SHOULD e RECOMMENDED são recomendação; MAY e OPTIONAL, opção."
-  },
-  {
-    "id": "I031",
-    "capitulo": "04-modais-e-linguagem-de-especificacao",
-    "enunciado": "\"You don't have to restart the computer after the update.\" This means that restarting is:",
-    "alternativas": [
-      "mandatory, because the update needs it to finish.",
-      "recommended, but only for administrators.",
-      "impossible, because the button is disabled.",
-      "not necessary, although it is allowed.",
-      "forbidden, because it can damage the update."
-    ],
-    "correta": 3,
-    "comentario": "\"Don't have to\" indica ausência de obrigação: não é preciso, mas pode. Proibição seria \"must not\"."
-  },
-  {
-    "id": "I032",
-    "capitulo": "04-modais-e-linguagem-de-especificacao",
-    "enunciado": "\"The --force option is deprecated and will be removed in version 6.\" This means that the option:",
-    "alternativas": [
-      "works only for administrators and is hidden from other users.",
-      "was already removed and no longer works in the current version of the tool.",
-      "is required in every command until version 6 is released.",
-      "is new and experimental, so it may change without any warning.",
-      "still works now, but users should stop using it because it will disappear."
-    ],
-    "correta": 4,
-    "comentario": "\"Deprecated\" é obsoleto: ainda funciona, mas está marcado para sair (\"will be removed\"). Removido seria \"removed\" ou \"no longer supported\"."
-  },
-  {
-    "id": "I033",
-    "capitulo": "04-modais-e-linguagem-de-especificacao",
-    "enunciado": "Which sentence expresses a POSSIBILITY, not an obligation?",
-    "alternativas": [
-      "All tables shall be locked during the migration.",
-      "The migration has to finish before the system is opened.",
-      "You must not interrupt the migration once it has started.",
-      "The migration must be executed by a database administrator.",
-      "The migration may take several hours on large databases."
-    ],
-    "correta": 4,
-    "comentario": "\"May\" indica possibilidade (pode levar horas). Must, has to e shall indicam obrigação; must not, proibição."
-  },
-  {
-    "id": "I034",
-    "capitulo": "04-modais-e-linguagem-de-especificacao",
-    "enunciado": "\"Field 'email' is required. Field 'phone' is optional.\" Which statement is correct?",
-    "alternativas": [
-      "The form cannot be submitted without an e-mail address.",
-      "The e-mail field is hidden unless the phone field is filled in.",
-      "The form cannot be submitted without a phone number.",
-      "Both fields must be filled in, otherwise the form is rejected.",
-      "Neither field is needed, because both have default values."
-    ],
-    "correta": 0,
-    "comentario": "\"Required\" é obrigatório; \"optional\" é opcional. Sem e-mail o formulário não segue; o telefone pode ficar vazio."
-  },
-  {
-    "id": "I035",
-    "capitulo": "04-modais-e-linguagem-de-especificacao",
-    "enunciado": "Choose the grammatically correct sentence.",
-    "alternativas": [
-      "The service must to be restarted after the change.",
-      "The service must be restarted after the change.",
-      "The service must been restarted after the change.",
-      "The service must restarting after the change.",
-      "The service musts be restarted after the change."
-    ],
-    "correta": 1,
-    "comentario": "Modal não leva -s nem \"to\", e é seguido do verbo na forma base: \"must be restarted\" (passiva com modal)."
-  },
-  {
-    "id": "I036",
-    "capitulo": "04-modais-e-linguagem-de-especificacao",
-    "enunciado": "\"This release introduces a breaking change in the authentication API.\" For a developer who uses the old API, this means that:",
-    "alternativas": [
-      "existing code may stop working and probably needs to be changed.",
-      "nothing changes, because the new release is backward compatible.",
-      "the authentication API was removed from the documentation only.",
-      "only the user interface changes, while the API stays the same.",
-      "the old API becomes faster, without any change in the existing code."
-    ],
-    "correta": 0,
-    "comentario": "\"Breaking change\" é mudança que quebra compatibilidade: código que usava a versão anterior pode parar de funcionar. O oposto é \"backward compatible\"."
-  },
-  {
-    "id": "I037",
-    "capitulo": "05-conectivos-referencia-e-condicionais",
-    "enunciado": "Text: \"The new cache layer reduced response times by 40%. However, it increased memory usage, which forced the team to add two servers. Therefore, the total cost of the project grew, although users were satisfied with the speed.\" In the text, \"However\" introduces:",
-    "alternativas": [
-      "a contrast with the previous sentence.",
-      "a condition for adding the two servers.",
-      "an example of how the cache layer works.",
-      "a conclusion based on the user satisfaction.",
-      "a cause for the reduction of response times."
-    ],
-    "correta": 0,
-    "comentario": "\"However\" é conectivo de contraste (porém, no entanto): a frase anterior traz um ganho, e esta traz um efeito negativo."
-  },
-  {
-    "id": "I038",
-    "capitulo": "05-conectivos-referencia-e-condicionais",
-    "enunciado": "Text: \"The new cache layer reduced response times by 40%. However, it increased memory usage, which forced the team to add two servers. Therefore, the total cost of the project grew, although users were satisfied with the speed.\" The pronoun \"it\" in \"it increased memory usage\" refers to:",
-    "alternativas": [
-      "the response times.",
-      "the total cost of the project.",
-      "the team.",
-      "the two servers.",
-      "the new cache layer."
-    ],
-    "correta": 4,
-    "comentario": "\"It\" é singular e retoma o sujeito da frase anterior: a nova camada de cache aumentou o uso de memória. \"Response times\" é plural e não combina."
-  },
-  {
-    "id": "I039",
-    "capitulo": "05-conectivos-referencia-e-condicionais",
-    "enunciado": "Text: \"The new cache layer reduced response times by 40%. However, it increased memory usage, which forced the team to add two servers. Therefore, the total cost of the project grew, although users were satisfied with the speed.\" \"Therefore\" could be replaced, without changing the meaning, by:",
-    "alternativas": [
-      "unless.",
-      "as a result.",
-      "for example.",
-      "because.",
-      "although."
-    ],
-    "correta": 1,
-    "comentario": "\"Therefore\" indica conclusão ou consequência (portanto). \"As a result\" tem o mesmo valor. \"Although\" é concessão, \"because\" causa, \"unless\" condição negativa."
-  },
-  {
-    "id": "I040",
-    "capitulo": "05-conectivos-referencia-e-condicionais",
-    "enunciado": "\"If you click Cancel, the changes will be lost.\" This is an example of:",
-    "alternativas": [
-      "first conditional: a real and possible situation in the future.",
-      "second conditional: an imaginary situation in the present.",
-      "third conditional: a situation in the past that did not happen.",
-      "a sentence in the passive voice without any condition.",
-      "zero conditional: a general truth that is always valid."
-    ],
-    "correta": 0,
-    "comentario": "If + presente (click) e will + verbo (will be lost) formam a primeira condicional: situação real e provável."
-  },
-  {
-    "id": "I041",
-    "capitulo": "05-conectivos-referencia-e-condicionais",
-    "enunciado": "\"If the backup had worked, we would have recovered the customer data.\" What does the sentence tell us?",
-    "alternativas": [
-      "The backup works only if the customer data is recovered first.",
-      "The backup worked, and the data was recovered without problems.",
-      "The backup is working now, but the data recovery has not started yet.",
-      "The backup will probably work tomorrow, so the data will be recovered.",
-      "The backup did not work, and the data was not recovered."
-    ],
-    "correta": 4,
-    "comentario": "Terceira condicional (had worked / would have recovered) fala de um passado que não aconteceu: o backup não funcionou, e os dados não foram recuperados."
-  },
-  {
-    "id": "I042",
-    "capitulo": "05-conectivos-referencia-e-condicionais",
-    "enunciado": "\"The deployment will fail unless all tests pass.\" The sentence means that the deployment will fail:",
-    "alternativas": [
-      "only after all tests pass.",
-      "while all tests are passing.",
-      "even if all tests pass.",
-      "if not all tests pass.",
-      "because all tests pass."
-    ],
-    "correta": 3,
-    "comentario": "\"Unless\" equivale a \"if not\": a implantação falha se nem todos os testes passarem."
-  },
-  {
-    "id": "I043",
-    "capitulo": "05-conectivos-referencia-e-condicionais",
-    "enunciado": "Choose the sentence in which \"since\" expresses CAUSE, not time.",
-    "alternativas": [
-      "Since the file is too large, it cannot be sent by e-mail.",
-      "She has worked with Linux since 2015.",
-      "The server has been running since last Monday.",
-      "Nothing has changed since the last update.",
-      "Since version 3, the tool supports plugins."
-    ],
-    "correta": 0,
-    "comentario": "Na frase sobre o arquivo grande, \"since\" é \"já que, como\": o arquivo não pode ser enviado porque é grande demais. Nas outras, \"since\" é \"desde\", com marco de tempo."
-  },
-  {
-    "id": "I044",
-    "capitulo": "05-conectivos-referencia-e-condicionais",
-    "enunciado": "Which sentence uses a superlative form?",
-    "alternativas": [
-      "This option is less secure than the new protocol.",
-      "This option is as secure as the default setting.",
-      "This is the most secure option available in the menu.",
-      "This option is more secure than the previous one.",
-      "This option became more and more secure over time."
-    ],
-    "correta": 2,
-    "comentario": "Superlativo é \"the most + adjetivo longo\" (ou the + -est). \"More ... than\" é comparativo de superioridade; \"as ... as\", de igualdade; \"less ... than\", de inferioridade."
-  },
-  {
-    "id": "I045",
-    "capitulo": "05-conectivos-referencia-e-condicionais",
-    "enunciado": "\"The library, whose documentation is outdated, is still widely used.\" The word \"whose\" indicates:",
-    "alternativas": [
-      "a place where the library is stored and used.",
-      "a person who wrote the documentation of the library.",
-      "a reason why the library is still widely used.",
-      "a time when the documentation was updated.",
-      "possession: the documentation belongs to the library."
-    ],
-    "correta": 4,
-    "comentario": "\"Whose\" é pronome relativo de posse: a biblioteca cuja documentação está desatualizada. Who seria pessoa; where, lugar."
-  },
-  {
-    "id": "I046",
-    "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
-    "enunciado": "\"The process ran out of memory and was terminated.\" The expression \"ran out of\" means:",
-    "alternativas": [
-      "moved a file from memory to the hard disk.",
-      "used all of something, so nothing was left.",
-      "received more resources from the operating system.",
-      "left a building in a hurry because of an alarm.",
-      "started a new process to replace the old one."
-    ],
-    "correta": 1,
-    "comentario": "\"Run out of\" é esgotar, ficar sem: o processo usou toda a memória e foi encerrado."
-  },
-  {
-    "id": "I047",
-    "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
-    "enunciado": "\"If the new version causes errors, roll back to the previous release.\" In Portuguese, \"roll back\" means:",
-    "alternativas": [
-      "reverter.",
-      "arquivar.",
-      "compilar.",
-      "atualizar.",
-      "reiniciar."
-    ],
-    "correta": 0,
-    "comentario": "\"Roll back\" é desfazer uma mudança e voltar ao estado anterior (reverter). O substantivo é \"rollback\"."
-  },
-  {
-    "id": "I048",
-    "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
-    "enunciado": "Choose the sentence in which the word is used as a VERB.",
-    "alternativas": [
-      "The backup is stored in another data center.",
-      "Please back up the database before the migration.",
-      "We restored the system from last night's backup.",
-      "The backup policy keeps copies for thirty days.",
-      "A daily backup is required by the audit team."
-    ],
-    "correta": 1,
-    "comentario": "Separado (\"back up\") é o verbo: faça backup. \"Backup\", junto, é substantivo (a cópia) ou adjetivo (backup policy)."
-  },
-  {
-    "id": "I049",
-    "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
-    "enunciado": "\"If the primary DNS server does not answer, the client falls back on a secondary server.\" This means the client:",
-    "alternativas": [
-      "asks the user to type the server address again.",
-      "uses the secondary server as an alternative.",
-      "sends an error message to the administrator.",
-      "deletes the address of the secondary server.",
-      "stops working until the primary server answers."
-    ],
-    "correta": 1,
-    "comentario": "\"Fall back on\" é recorrer a uma alternativa quando o recurso principal falha. O substantivo é \"fallback\"."
-  },
-  {
-    "id": "I050",
-    "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
-    "enunciado": "\"The administrator revoked the user's access to the shared folder.\" What happened?",
-    "alternativas": [
-      "The access was renewed for one more year.",
-      "The access was copied to another folder.",
-      "The access was granted for the first time.",
-      "The access was reviewed and kept as it was.",
-      "The access was taken away."
-    ],
-    "correta": 4,
-    "comentario": "\"Revoke\" é revogar, retirar. O contrário é \"grant\", conceder."
-  },
-  {
-    "id": "I051",
-    "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
-    "enunciado": "\"You must sign up before you can post comments.\" To \"sign up\" means to:",
-    "alternativas": [
-      "enter an account that already exists.",
-      "leave the website and close the browser.",
-      "send a signature by e-mail to the moderator.",
-      "sign a printed contract on paper.",
-      "create an account or register."
-    ],
-    "correta": 4,
-    "comentario": "\"Sign up\" é cadastrar-se, criar conta. Entrar numa conta existente é \"sign in\" ou \"log in\"."
-  },
-  {
-    "id": "I052",
-    "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
-    "enunciado": "In \"The request failed because of a timeout\", \"timeout\" means that:",
-    "alternativas": [
-      "the user typed the wrong password too many times.",
-      "the waiting time ran out before an answer arrived.",
-      "the request was blocked by the firewall rules.",
-      "the time of the server was set to a wrong time zone.",
-      "the server answered with a page that does not exist."
-    ],
-    "correta": 1,
-    "comentario": "\"Timeout\" é tempo esgotado: o limite de espera acabou antes da resposta chegar."
-  },
-  {
-    "id": "I053",
-    "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
-    "enunciado": "\"The audit was carried out by an external company.\" The expression \"carried out\" means:",
-    "alternativas": [
-      "cancelled.",
-      "criticized.",
-      "performed.",
-      "postponed.",
-      "paid for."
-    ],
-    "correta": 2,
-    "comentario": "\"Carry out\" é realizar, executar: a auditoria foi realizada por uma empresa externa."
-  },
-  {
-    "id": "I054",
-    "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
-    "enunciado": "Which word means \"to obtain data from a place where it is stored\"?",
-    "alternativas": [
-      "retrieve",
-      "deny",
-      "skip",
-      "wipe",
-      "override"
-    ],
-    "correta": 0,
-    "comentario": "\"Retrieve\" é obter, recuperar dados. Override é sobrepor; skip, pular; wipe, apagar tudo; deny, negar."
-  },
-  {
-    "id": "I055",
-    "capitulo": "07-telas-mensagens-e-linha-de-comando",
-    "enunciado": "Dialog box: \"Do you want to save the changes you made to report.docx? Your changes will be lost if you don't save them.\" Buttons: Save, Don't Save, Cancel. A user who wants to keep editing the document, without closing it, should click:",
-    "alternativas": [
-      "Don't Save",
-      "none of them, because the document is closed anyway",
-      "Cancel",
-      "Save",
-      "Save, then Don't Save"
-    ],
-    "correta": 2,
-    "comentario": "Cancel desiste da ação de fechar e volta ao documento. Save salva e fecha; Don't Save fecha e perde as alterações."
-  },
-  {
-    "id": "I056",
-    "capitulo": "07-telas-mensagens-e-linha-de-comando",
-    "enunciado": "Dialog box: \"Do you want to save the changes you made to report.docx? Your changes will be lost if you don't save them.\" Buttons: Save, Don't Save, Cancel. What happens if the user clicks \"Don't Save\"?",
-    "alternativas": [
-      "The document stays open and the changes are kept in memory.",
-      "The document closes and the recent changes are lost.",
-      "The dialog box opens again until the user chooses Save.",
-      "The document is saved with a new name chosen by the system.",
-      "The changes are saved automatically in a temporary copy."
-    ],
-    "correta": 1,
-    "comentario": "O próprio aviso diz: \"Your changes will be lost if you don't save them\". Don't Save fecha sem gravar."
-  },
-  {
-    "id": "I057",
-    "capitulo": "07-telas-mensagens-e-linha-de-comando",
-    "enunciado": "A web application shows \"403 Forbidden\" to a user who is already logged in. The most likely meaning is:",
-    "alternativas": [
-      "the server is temporarily down for maintenance.",
-      "the requested page does not exist on the server.",
-      "the request was sent with a syntax error in the URL.",
-      "the user is authenticated but has no permission for that resource.",
-      "the user must log in, because no credentials were sent."
-    ],
-    "correta": 3,
-    "comentario": "403 Forbidden: o servidor entendeu o pedido, mas se recusa a atendê-lo; autenticar de novo não muda a resposta. Falta de autenticação seria 401; página inexistente, 404; fora do ar, 503."
-  },
-  {
-    "id": "I058",
-    "capitulo": "07-telas-mensagens-e-linha-de-comando",
-    "enunciado": "The message \"Connection timed out\" usually means that:",
-    "alternativas": [
-      "no answer arrived within the waiting time limit.",
-      "the password is wrong and the account was locked.",
-      "the file was found, but it is empty and cannot be read.",
-      "the destination answered immediately and refused the connection.",
-      "the user does not have permission to open the file."
-    ],
-    "correta": 0,
-    "comentario": "\"Timed out\": o tempo de espera esgotou sem resposta. Quando o destino responde \"não\", a mensagem é \"Connection refused\"."
-  },
-  {
-    "id": "I059",
-    "capitulo": "07-telas-mensagens-e-linha-de-comando",
-    "enunciado": "Command help: \"Usage: backup [-v] [-o <file>] <source>...  Options: -v, --verbose show each file as it is copied; -o, --output FILE write the archive to FILE (default: backup.tar).\" Which statement is correct?",
-    "alternativas": [
-      "The option --output prints each file name on the screen.",
-      "If -o is not used, the archive is written to backup.tar.",
-      "The command does not work without both -v and -o.",
-      "The option -v is required in every call of the command.",
-      "Only one source can be given in each call of the command."
-    ],
-    "correta": 1,
-    "comentario": "\"(default: backup.tar)\" diz o valor padrão quando -o não é informado. [-v] e [-o] estão entre colchetes, portanto são opcionais; \"<source>...\" indica que se pode repetir a origem."
-  },
-  {
-    "id": "I060",
-    "capitulo": "07-telas-mensagens-e-linha-de-comando",
-    "enunciado": "Command help: \"Usage: backup [-v] [-o <file>] <source>...  Options: -v, --verbose show each file as it is copied; -o, --output FILE write the archive to FILE (default: backup.tar).\" In the usage line, the square brackets [ ] indicate that:",
-    "alternativas": [
-      "the item is required and must come first.",
-      "the item must be typed in capital letters.",
-      "the item is optional.",
-      "the item is a comment ignored by the program.",
-      "the item can only be used by the administrator."
-    ],
-    "correta": 2,
-    "comentario": "Na convenção das páginas de manual, colchetes cercam argumentos opcionais; | separa escolhas e ... indica repetição."
-  },
-  {
-    "id": "I061",
-    "capitulo": "07-telas-mensagens-e-linha-de-comando",
-    "enunciado": "A log line reads: \"WARN Disk usage at 85% on /var\". What does it mean?",
-    "alternativas": [
-      "Something deserves attention, but the system keeps working.",
-      "An operation failed and the data on /var was lost.",
-      "The disk was removed and /var no longer exists.",
-      "The system stopped because the disk is completely full.",
-      "This is only a technical detail for developers, with no risk."
-    ],
-    "correta": 0,
-    "comentario": "WARN é alerta: algo merece atenção (85% de uso), mas o sistema continua. Falha seria ERROR; parada, FATAL; detalhe técnico, DEBUG."
-  },
-  {
-    "id": "I062",
-    "capitulo": "07-telas-mensagens-e-linha-de-comando",
-    "enunciado": "\"Error: No space left on device.\" The best action is to:",
-    "alternativas": [
-      "reinstall the web browser.",
-      "check the network cable.",
-      "ask for read permission on the folder.",
-      "reset the user password.",
-      "free some disk space."
-    ],
-    "correta": 4,
-    "comentario": "\"No space left on device\" é disco cheio. A solução é liberar espaço; senha, rede e permissão não têm relação com a mensagem."
-  },
-  {
-    "id": "I063",
-    "capitulo": "07-telas-mensagens-e-linha-de-comando",
-    "enunciado": "When a file with the same name already exists, a program offers \"Replace\", \"Skip\" and \"Keep both\". Choosing \"Keep both\" will:",
-    "alternativas": [
-      "delete the existing file and save the new one in its place.",
-      "save the new file without deleting the existing one.",
-      "cancel the copy of this file and continue with the next ones.",
-      "merge the contents of the two files into a single file.",
-      "move the existing file to the recycle bin automatically."
-    ],
-    "correta": 1,
-    "comentario": "\"Keep both\" mantém os dois arquivos (o novo costuma ganhar outro nome). Replace grava por cima; Skip pula este arquivo."
-  },
-  {
-    "id": "I064",
-    "capitulo": "08-generos-de-documentacao",
-    "enunciado": "Release 5.0: \"Added: support for PostgreSQL 16; a new export to CSV. Deprecated: the 'timeout' parameter. Use 'connect_timeout' instead; 'timeout' will be removed in 6.0. Removed: support for Windows Server 2012. Fixed: reports no longer show duplicated rows when filters are combined. Security: session cookies are now sent only over HTTPS. Upgrading is strongly recommended.\" A company still uses the 'timeout' parameter. After upgrading to 5.0:",
-    "alternativas": [
-      "the parameter becomes required, and every connection must define it.",
-      "the parameter only works on Windows Server 2012, which is no longer supported.",
-      "the parameter stops working immediately, and the system refuses to start.",
-      "the parameter is renamed automatically to connect_timeout by the installer.",
-      "the parameter still works, but it should be replaced by connect_timeout before 6.0."
-    ],
-    "correta": 4,
-    "comentario": "\"Deprecated\" significa que ainda funciona, mas vai sair: \"'timeout' will be removed in 6.0\". Por isso a troca deve ser feita antes da versão 6."
-  },
-  {
-    "id": "I065",
-    "capitulo": "08-generos-de-documentacao",
-    "enunciado": "Release 5.0: \"Added: support for PostgreSQL 16; a new export to CSV. Deprecated: the 'timeout' parameter. Use 'connect_timeout' instead; 'timeout' will be removed in 6.0. Removed: support for Windows Server 2012. Fixed: reports no longer show duplicated rows when filters are combined. Security: session cookies are now sent only over HTTPS. Upgrading is strongly recommended.\" Which problem was solved in this release?",
-    "alternativas": [
-      "Duplicated rows in reports with combined filters.",
-      "PostgreSQL 16 databases that lost data during backups.",
-      "Lack of support for Windows Server 2012 in the installer.",
-      "Exports to CSV that were sent without encryption.",
-      "Session cookies that were blocked by the HTTPS protocol."
-    ],
-    "correta": 0,
-    "comentario": "A seção \"Fixed\" traz correções: os relatórios não mostram mais linhas duplicadas quando os filtros são combinados (\"no longer\" = não mais)."
-  },
-  {
-    "id": "I066",
-    "capitulo": "08-generos-de-documentacao",
-    "enunciado": "Release 5.0: \"Added: support for PostgreSQL 16; a new export to CSV. Deprecated: the 'timeout' parameter. Use 'connect_timeout' instead; 'timeout' will be removed in 6.0. Removed: support for Windows Server 2012. Fixed: reports no longer show duplicated rows when filters are combined. Security: session cookies are now sent only over HTTPS. Upgrading is strongly recommended.\" According to the text, the change in session cookies is classified as:",
-    "alternativas": [
-      "a deprecated feature that will be removed.",
-      "a security change.",
-      "a bug fix in the reports module.",
-      "a change in the system requirements.",
-      "a new feature for PostgreSQL users."
-    ],
-    "correta": 1,
-    "comentario": "A mudança está na seção \"Security\": os cookies de sessão passam a trafegar só por HTTPS, e a atualização é fortemente recomendada."
-  },
-  {
-    "id": "I067",
-    "capitulo": "08-generos-de-documentacao",
-    "enunciado": "API reference: \"search(query, limit=20, include_archived=False). Parameters: query (str) Required. limit (int) Optional. Must be between 1 and 100. Default: 20. include_archived (bool) Optional. Default: False. Returns: list[Document], an empty list if nothing matches. Raises: ValueError if limit is outside the allowed range.\" What happens when search(\"contract\", limit=500) is called?",
-    "alternativas": [
-      "A ValueError is raised.",
-      "It returns 100 documents, the maximum value.",
-      "It returns an empty list without any error.",
-      "It returns up to 500 documents.",
-      "It ignores the limit and uses the default of 20."
-    ],
-    "correta": 0,
-    "comentario": "\"Must be between 1 and 100\" e \"Raises: ValueError if limit is outside the allowed range\": 500 está fora do intervalo, então a função lança ValueError."
-  },
-  {
-    "id": "I068",
-    "capitulo": "08-generos-de-documentacao",
-    "enunciado": "API reference: \"search(query, limit=20, include_archived=False). Parameters: query (str) Required. limit (int) Optional. Must be between 1 and 100. Default: 20. include_archived (bool) Optional. Default: False. Returns: list[Document], an empty list if nothing matches. Raises: ValueError if limit is outside the allowed range.\" If a call finds no matching document, the function:",
-    "alternativas": [
-      "returns the 20 most recent documents instead.",
-      "returns None and prints a warning.",
-      "raises a ValueError.",
-      "searches the archived documents automatically.",
-      "returns an empty list."
-    ],
-    "correta": 4,
-    "comentario": "\"Returns: list[Document], an empty list if nothing matches\": sem resultado, volta uma lista vazia, sem erro."
-  },
-  {
-    "id": "I069",
-    "capitulo": "08-generos-de-documentacao",
-    "enunciado": "API reference: \"search(query, limit=20, include_archived=False). Parameters: query (str) Required. limit (int) Optional. Must be between 1 and 100. Default: 20. include_archived (bool) Optional. Default: False. Returns: list[Document], an empty list if nothing matches. Raises: ValueError if limit is outside the allowed range.\" Which parameter must ALWAYS be informed?",
-    "alternativas": [
-      "query",
-      "none, because all parameters have default values",
-      "limit",
-      "include_archived",
-      "limit and include_archived"
-    ],
-    "correta": 0,
-    "comentario": "Só \"query\" é \"Required\". Os outros são \"Optional\" e têm valor padrão (Default: 20 e Default: False)."
-  },
-  {
-    "id": "I070",
-    "capitulo": "08-generos-de-documentacao",
-    "enunciado": "In a README file, the section that lists what must already be installed before installing the project is usually called:",
-    "alternativas": [
-      "License, which explains the legal terms for using the code.",
-      "Requirements (or Prerequisites).",
-      "Contributing, which explains how to send changes to the project.",
-      "Changelog, which lists what changed in each version of the project.",
-      "Usage, which shows examples of commands after the installation."
-    ],
-    "correta": 1,
-    "comentario": "Requirements ou Prerequisites lista o que precisa existir antes (versão de linguagem, banco, sistema). Usage é como usar; License, termos; Contributing, como colaborar."
-  },
-  {
-    "id": "I071",
-    "capitulo": "08-generos-de-documentacao",
-    "enunciado": "According to the Linux man-pages conventions, manual section 8 contains:",
-    "alternativas": [
-      "system administration commands, many of which only root can run.",
-      "games and other programs written just for fun.",
-      "file formats and configuration files used by the system.",
-      "library functions, mostly from the C standard library.",
-      "user commands that any user can run from a shell."
-    ],
-    "correta": 0,
-    "comentario": "Na convenção das man pages, a seção 1 é de comandos de usuário, a 3 de funções de biblioteca, a 5 de formatos de arquivo, a 6 de jogos e a 8 de administração do sistema."
-  },
-  {
-    "id": "I072",
-    "capitulo": "08-generos-de-documentacao",
-    "enunciado": "A license says: \"The software is provided 'as is', without warranty of any kind.\" This means that:",
-    "alternativas": [
-      "the authors do not guarantee that the software works or fits a purpose.",
-      "the software is free only for non-commercial users.",
-      "the software can only be used after paying for a warranty.",
-      "the authors promise to fix every bug within a fixed period.",
-      "the license expires if the software is changed by the user."
-    ],
-    "correta": 0,
-    "comentario": "\"As is, without warranty\" é cláusula de isenção: o software é entregue como está, sem garantia de funcionamento ou adequação."
-  }
+ {
+  "id": "I001",
+  "capitulo": "01-estrategias-de-leitura",
+  "enunciado": "Read the excerpt from a user manual.\n\n\"HELPDESK PORTAL - USER GUIDE\n\nChapter 3: Opening and following a ticket\n\nThe portal is where employees report problems with computers, printers, software and network access. To open a ticket, sign in using your work credentials and click 'New ticket' in the upper right corner. Choose a category, write a short title and describe what happened. A good description tells the technician what you were doing, what you expected and what you saw instead. If an error window appeared, attach a picture of it. Files larger than 10 MB are rejected, so crop large screenshots before uploading them.\n\nAfter you submit the form, the system gives the ticket a number and sends it to the team that handles the chosen category. You can follow the progress on the 'My tickets' page. A ticket marked 'Waiting for user' means that the technician has asked you a question; answer it in the comment box, otherwise the work stops. Tickets that stay in this status for five working days are closed automatically, yet they can be reopened within thirty days.\n\nPriority is set by the support team, not by the person who opens the ticket. Problems that stop a whole department are handled first, whereas requests for new equipment may wait longer. Do not open a second ticket for the same problem. Duplicates slow everyone down and will be merged into the oldest one.\n\nFor urgent security incidents, such as a lost laptop or a suspicious message asking for your password, do not use the portal. Call the security desk at extension 4400, which is staffed day and night. Never include passwords in a ticket, even if a colleague asks you to. Technicians can help you without knowing them.\n\nWhen a problem is solved, the technician marks the ticket as 'Resolved' and writes down what was done. You then have three working days to check the result. If the problem is still there, press 'Not solved' and explain what you observed. If you say nothing, the system assumes that the answer was good and closes the ticket. At the end of each month, the support team reads these notes to find faults that keep coming back, so that they can be fixed for everyone rather than one desk at a time.\"\n\nWhich of the following questions is NOT answered by this excerpt?",
+  "alternativas": [
+   "What is the largest size accepted for an attached file?",
+   "Who decides the priority of a ticket?",
+   "Whom should you call about a lost laptop?",
+   "What happens to a second ticket about one problem?",
+   "How long does it usually take to solve a printer problem?"
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"How long does it usually take to solve a printer problem?\" o manual não informa prazo de solução.\n\"What is the largest size accepted for an attached file?\": respondida: arquivos acima de 10 MB são recusados.\n\"Who decides the priority of a ticket?\": respondida: a equipe de suporte.\n\"Whom should you call about a lost laptop?\": respondida: o ramal 4400, da segurança.\n\"What happens to a second ticket about one problem?\": respondida: é fundido no mais antigo."
+ },
+ {
+  "id": "I002",
+  "capitulo": "01-estrategias-de-leitura",
+  "enunciado": "Read the excerpt from a user manual.\n\n\"HELPDESK PORTAL - USER GUIDE\n\nChapter 3: Opening and following a ticket\n\nThe portal is where employees report problems with computers, printers, software and network access. To open a ticket, sign in using your work credentials and click 'New ticket' in the upper right corner. Choose a category, write a short title and describe what happened. A good description tells the technician what you were doing, what you expected and what you saw instead. If an error window appeared, attach a picture of it. Files larger than 10 MB are rejected, so crop large screenshots before uploading them.\n\nAfter you submit the form, the system gives the ticket a number and sends it to the team that handles the chosen category. You can follow the progress on the 'My tickets' page. A ticket marked 'Waiting for user' means that the technician has asked you a question; answer it in the comment box, otherwise the work stops. Tickets that stay in this status for five working days are closed automatically, yet they can be reopened within thirty days.\n\nPriority is set by the support team, not by the person who opens the ticket. Problems that stop a whole department are handled first, whereas requests for new equipment may wait longer. Do not open a second ticket for the same problem. Duplicates slow everyone down and will be merged into the oldest one.\n\nFor urgent security incidents, such as a lost laptop or a suspicious message asking for your password, do not use the portal. Call the security desk at extension 4400, which is staffed day and night. Never include passwords in a ticket, even if a colleague asks you to. Technicians can help you without knowing them.\n\nWhen a problem is solved, the technician marks the ticket as 'Resolved' and writes down what was done. You then have three working days to check the result. If the problem is still there, press 'Not solved' and explain what you observed. If you say nothing, the system assumes that the answer was good and closes the ticket. At the end of each month, the support team reads these notes to find faults that keep coming back, so that they can be fixed for everyone rather than one desk at a time.\"\n\nConsider the statements.\nI. A ticket closed after waiting for the user may be opened again for some time.\nII. The person who opens a ticket chooses how urgent it is.\nIII. A suspicious message requesting a password should be reported by phone.\nWhich statements are correct according to the text?",
+  "alternativas": [
+   "Only II.",
+   "Only I.",
+   "I, II and III.",
+   "Only I and III.",
+   "Only II and III."
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"Only I and III.\" I está em \"can be reopened within thirty days\"; III, em \"do not use the portal. Call\"; II é falsa, pois a prioridade é da equipe.\n\"Only II.\": a II é negada: \"set by the support team\".\n\"Only I.\": deixa de fora a III, que o texto confirma.\n\"I, II and III.\": a II é falsa.\n\"Only II and III.\": inclui a II, que é falsa, e exclui a I."
+ },
+ {
+  "id": "I003",
+  "capitulo": "01-estrategias-de-leitura",
+  "enunciado": "Read the excerpt from a user manual.\n\n\"HELPDESK PORTAL - USER GUIDE\n\nChapter 3: Opening and following a ticket\n\nThe portal is where employees report problems with computers, printers, software and network access. To open a ticket, sign in using your work credentials and click 'New ticket' in the upper right corner. Choose a category, write a short title and describe what happened. A good description tells the technician what you were doing, what you expected and what you saw instead. If an error window appeared, attach a picture of it. Files larger than 10 MB are rejected, so crop large screenshots before uploading them.\n\nAfter you submit the form, the system gives the ticket a number and sends it to the team that handles the chosen category. You can follow the progress on the 'My tickets' page. A ticket marked 'Waiting for user' means that the technician has asked you a question; answer it in the comment box, otherwise the work stops. Tickets that stay in this status for five working days are closed automatically, yet they can be reopened within thirty days.\n\nPriority is set by the support team, not by the person who opens the ticket. Problems that stop a whole department are handled first, whereas requests for new equipment may wait longer. Do not open a second ticket for the same problem. Duplicates slow everyone down and will be merged into the oldest one.\n\nFor urgent security incidents, such as a lost laptop or a suspicious message asking for your password, do not use the portal. Call the security desk at extension 4400, which is staffed day and night. Never include passwords in a ticket, even if a colleague asks you to. Technicians can help you without knowing them.\n\nWhen a problem is solved, the technician marks the ticket as 'Resolved' and writes down what was done. You then have three working days to check the result. If the problem is still there, press 'Not solved' and explain what you observed. If you say nothing, the system assumes that the answer was good and closes the ticket. At the end of each month, the support team reads these notes to find faults that keep coming back, so that they can be fixed for everyone rather than one desk at a time.\"\n\nJudge each statement as true (T) or false (F), according to the text, and mark the correct order from top to bottom.\n( ) Users describe the problem after picking a category.\n( ) Requests for new hardware are treated before problems that stop a department.\n( ) A technician's unanswered question can lead to the closing of the ticket.",
+  "alternativas": [
+   "T – T – T",
+   "F – F – T",
+   "F – T – F",
+   "T – T – F",
+   "T – F – T"
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"T – F – T\" a 1ª segue a ordem do formulário; a 2ª inverte \"whereas requests for new equipment may wait longer\"; a 3ª decorre dos cinco dias úteis em \"Waiting for user\".\n\"T – T – T\": o equipamento novo não passa na frente.\n\"F – F – T\": a primeira é verdadeira.\n\"F – T – F\": troca as três: a descrição vem depois da categoria e o equipamento novo espera.\n\"T – T – F\": a segunda é falsa e a terceira é verdadeira."
+ },
+ {
+  "id": "I004",
+  "capitulo": "01-estrategias-de-leitura",
+  "enunciado": "Read the excerpt from a user manual.\n\n\"HELPDESK PORTAL - USER GUIDE\n\nChapter 3: Opening and following a ticket\n\nThe portal is where employees report problems with computers, printers, software and network access. To open a ticket, sign in using your work credentials and click 'New ticket' in the upper right corner. Choose a category, write a short title and describe what happened. A good description tells the technician what you were doing, what you expected and what you saw instead. If an error window appeared, attach a picture of it. Files larger than 10 MB are rejected, so crop large screenshots before uploading them.\n\nAfter you submit the form, the system gives the ticket a number and sends it to the team that handles the chosen category. You can follow the progress on the 'My tickets' page. A ticket marked 'Waiting for user' means that the technician has asked you a question; answer it in the comment box, otherwise the work stops. Tickets that stay in this status for five working days are closed automatically, yet they can be reopened within thirty days.\n\nPriority is set by the support team, not by the person who opens the ticket. Problems that stop a whole department are handled first, whereas requests for new equipment may wait longer. Do not open a second ticket for the same problem. Duplicates slow everyone down and will be merged into the oldest one.\n\nFor urgent security incidents, such as a lost laptop or a suspicious message asking for your password, do not use the portal. Call the security desk at extension 4400, which is staffed day and night. Never include passwords in a ticket, even if a colleague asks you to. Technicians can help you without knowing them.\n\nWhen a problem is solved, the technician marks the ticket as 'Resolved' and writes down what was done. You then have three working days to check the result. If the problem is still there, press 'Not solved' and explain what you observed. If you say nothing, the system assumes that the answer was good and closes the ticket. At the end of each month, the support team reads these notes to find faults that keep coming back, so that they can be fixed for everyone rather than one desk at a time.\"\n\nIn the second paragraph, the word \"it\" in \"answer it in the comment box\" refers to:",
+  "alternativas": [
+   "the number that the system gives a ticket.",
+   "the team that handles the chosen category.",
+   "the question asked by the technician.",
+   "the picture of the error window on screen.",
+   "the page that lists the tickets of the user."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"the question asked by the technician.\" \"has asked you a question; answer it\": retoma \"a question\".\n\"the number that the system gives a ticket.\": o número não é algo que se responda.\n\"the team that handles the chosen category.\": a equipe aparece antes e não é o objeto de \"answer\".\n\"the picture of the error window on screen.\": a imagem é do primeiro parágrafo.\n\"the page that lists the tickets of the user.\": \"My tickets\" está na frase anterior e não se responde."
+ },
+ {
+  "id": "I005",
+  "capitulo": "01-estrategias-de-leitura",
+  "enunciado": "To find out which room a training session will be held in, a clerk runs her eyes down a long notice, looking just for the word \"Room\". This reading strategy is called:",
+  "alternativas": [
+   "skimming.",
+   "scanning.",
+   "translation.",
+   "prediction.",
+   "inference."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"scanning.\" procurar um dado específico sem ler tudo é scanning.\n\"skimming.\": skimming é a passada rápida pela ideia geral.\n\"translation.\": ela não passa o texto para outra língua.\n\"prediction.\": prediction é antecipar o assunto antes de ler.\n\"inference.\": inferir é concluir o que o texto não diz de forma direta."
+ },
+ {
+  "id": "I006",
+  "capitulo": "01-estrategias-de-leitura",
+  "enunciado": "A person opens an unknown page and, before reading any sentence, guesses its subject from the headings and pictures. This is:",
+  "alternativas": [
+   "skimming.",
+   "prediction.",
+   "proofreading.",
+   "paraphrasing.",
+   "scanning."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"prediction.\" usar títulos e figuras para antecipar o assunto é prediction.\n\"skimming.\": skimming já é leitura rápida das frases.\n\"proofreading.\": proofreading é revisar erros de um texto.\n\"paraphrasing.\": parafrasear é redizer com outras palavras.\n\"scanning.\": scanning caça um dado específico."
+ },
+ {
+  "id": "I007",
+  "capitulo": "01-estrategias-de-leitura",
+  "enunciado": "Qual é a melhor tradução de \"Currently the bookstore does not support digital payments\"?",
+  "alternativas": [
+   "Na verdade, a biblioteca não tolera pagamentos digitais.",
+   "Na verdade, a livraria não aceita pagamentos digitais.",
+   "No momento, a livraria não aceita pagamentos digitais.",
+   "Eventualmente, a livraria recusa pagamentos digitais.",
+   "No momento, a biblioteca não apoia projetos digitais."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"No momento, a livraria não aceita pagamentos digitais.\" \"currently\" é \"no momento\", \"bookstore\" é \"livraria\" e \"support\" é \"aceitar\".\n\"Na verdade, a biblioteca não tolera pagamentos digitais.\": biblioteca é \"library\", e \"support\" aqui não é tolerar.\n\"Na verdade, a livraria não aceita pagamentos digitais.\": \"na verdade\" seria \"actually\".\n\"Eventualmente, a livraria recusa pagamentos digitais.\": \"currently\" não tem sentido de \"de vez em quando\".\n\"No momento, a biblioteca não apoia projetos digitais.\": não há projetos na frase, e a loja é livraria."
+ },
+ {
+  "id": "I008",
+  "capitulo": "01-estrategias-de-leitura",
+  "enunciado": "\"The committee realized that the old contract was still valid.\" The verb \"realized\" means that the committee:",
+  "alternativas": [
+   "intended to keep it valid.",
+   "admitted a mistake in it.",
+   "became aware of that fact.",
+   "pretended that it was so.",
+   "carried out the old contract."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"became aware of that fact.\" \"realize\" é perceber, dar-se conta.\n\"intended to keep it valid.\": pretender é \"intend\".\n\"admitted a mistake in it.\": admitir é \"admit\".\n\"pretended that it was so.\": fingir é \"pretend\".\n\"carried out the old contract.\": executar seria \"carry out\" ou \"perform\"."
+ },
+ {
+  "id": "I009",
+  "capitulo": "01-estrategias-de-leitura",
+  "enunciado": "Notice on an intranet: \"All staff may read the reports, but few can edit them, and no one outside the finance team can delete them.\" Which statement agrees with the notice?",
+  "alternativas": [
+   "A finance employee may be allowed to erase a report.",
+   "Most employees are able to change the reports.",
+   "Nobody in the company is able to delete a report.",
+   "Reading the reports is restricted to the finance team.",
+   "People from any team can remove reports."
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"A finance employee may be allowed to erase a report.\" \"no one outside the finance team\" deixa a exclusão possível apenas dentro do time.\n\"Most employees are able to change the reports.\": \"few can edit\" diz que são poucos.\n\"Nobody in the company is able to delete a report.\": a restrição vale para quem está fora do financeiro.\n\"Reading the reports is restricted to the finance team.\": \"All staff may read\": todos leem.\n\"People from any team can remove reports.\": a exclusão fica restrita ao time financeiro."
+ },
+ {
+  "id": "I010",
+  "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
+  "enunciado": "Qual é a tradução correta do grupo nominal \"user access report\"?",
+  "alternativas": [
+   "usuário do relatório de acesso.",
+   "usuário com acesso a relatórios.",
+   "acesso do usuário relator.",
+   "acesso ao relatório do usuário.",
+   "relatório de acesso de usuários."
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"relatório de acesso de usuários.\" o núcleo é o último nome, \"report\"; o resto o qualifica.\n\"usuário do relatório de acesso.\": põe o núcleo no primeiro nome.\n\"usuário com acesso a relatórios.\": de novo o núcleo fica errado.\n\"acesso do usuário relator.\": inventa um \"relator\" e perde o relatório.\n\"acesso ao relatório do usuário.\": trata \"access\" como núcleo."
+ },
+ {
+  "id": "I011",
+  "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
+  "enunciado": "In \"The kiosk runs in an unattended mode\", the prefix in \"unattended\" shows that the mode works:",
+  "alternativas": [
+   "with the wrong person watching.",
+   "with no person watching it.",
+   "with too many people watching.",
+   "with a person watching twice.",
+   "before a person arrives."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"with no person watching it.\" \"un-\" nega: não assistido.\n\"with the wrong person watching.\": \"errado\" seria \"mis-\".\n\"with too many people watching.\": \"excesso\" seria \"over-\".\n\"with a person watching twice.\": não há ideia de repetição.\n\"before a person arrives.\": \"antes\" seria \"pre-\"."
+ },
+ {
+  "id": "I012",
+  "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
+  "enunciado": "Which word has a prefix that means \"in an excessive amount\"?",
+  "alternativas": [
+   "undervalued",
+   "overheating",
+   "rebuilt",
+   "preloaded",
+   "mismatched"
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"overheating\" \"over-\" é demais: aquecimento excessivo.\n\"undervalued\": \"under-\" é de menos.\n\"rebuilt\": \"re-\" é de novo.\n\"preloaded\": \"pre-\" é antes.\n\"mismatched\": \"mis-\" é errado."
+ },
+ {
+  "id": "I013",
+  "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
+  "enunciado": "\"The dashboard shows a readable summary.\" The word \"readable\" is:",
+  "alternativas": [
+   "an adjective: something that can be read.",
+   "a noun: a person who reads the summary.",
+   "an adverb: the way the summary is shown.",
+   "a verb: the action of reading the summary.",
+   "a noun: the act of recording what was read."
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"an adjective: something that can be read.\" \"-able\" forma adjetivo com a ideia de \"que pode ser\".\n\"a noun: a person who reads the summary.\": quem lê seria \"reader\", com \"-er\".\n\"an adverb: the way the summary is shown.\": advérbio terminaria em \"-ly\".\n\"a verb: the action of reading the summary.\": a ação seria \"read\"; aqui a palavra qualifica \"summary\".\n\"a noun: the act of recording what was read.\": não nomeia uma ação."
+ },
+ {
+  "id": "I014",
+  "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
+  "enunciado": "Complete: \"Save your work before ____ the program.\"",
+  "alternativas": [
+   "closing",
+   "to close",
+   "closed",
+   "will close",
+   "closes"
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"closing\" depois de preposição (\"before\"), o verbo vai para -ing.\n\"to close\": \"before to close\" não existe.\n\"closed\": particípio não cabe aqui.\n\"will close\": não há sujeito para o futuro.\n\"closes\": \"closes\" pede sujeito de 3ª pessoa."
+ },
+ {
+  "id": "I015",
+  "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
+  "enunciado": "Choose the correct meaning of \"the printer's drivers\".",
+  "alternativas": [
+   "os motoristas da gráfica.",
+   "a impressora dos drivers.",
+   "os drivers da impressora.",
+   "o driver das impressoras.",
+   "os drivers de todas as impressoras."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"os drivers da impressora.\" 's antes do s indica posse no singular: de uma impressora; o núcleo é \"drivers\".\n\"os motoristas da gráfica.\": aqui \"driver\" é o programa de controle, e não há gráfica.\n\"a impressora dos drivers.\": troca o núcleo.\n\"o driver das impressoras.\": inverte o número dos dois nomes.\n\"os drivers de todas as impressoras.\": o plural do possuidor seria printers'."
+ },
+ {
+  "id": "I016",
+  "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
+  "enunciado": "Mark the option that best completes the sentence: \"____ administrator sent us ____ urgent message about ____ server we installed yesterday.\"",
+  "alternativas": [
+   "A – an – the",
+   "An – an – a",
+   "An – a – the",
+   "An – an – the",
+   "The – a – an"
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"An – an – the\" som de vogal em \"administrator\" e \"urgent\" pede \"an\"; o servidor já é identificado (\"we installed\"), então \"the\".\n\"A – an – the\": \"a administrator\" está errado: som de vogal.\n\"An – an – a\": o servidor é um específico, já conhecido.\n\"An – a – the\": \"a urgent\" está errado.\n\"The – a – an\": \"an server\" começa com som de consoante."
+ },
+ {
+  "id": "I017",
+  "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
+  "enunciado": "Mark the option that best completes the blanks: \"The exam platform is available ____ Monday, and results depend ____ the grades sent ____ the teachers.\"",
+  "alternativas": [
+   "in – of – by",
+   "on – of – for",
+   "on – on – by",
+   "at – on – with",
+   "in – on – from"
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"on – on – by\" \"on\" com dia; \"depend on\"; \"by\" apresenta o agente.\n\"in – of – by\": \"in Monday\" e \"depend of\" estão errados.\n\"on – of – for\": \"depend of\" não existe, e \"for\" não marca o agente.\n\"at – on – with\": \"at\" é para hora, e o agente vem com \"by\".\n\"in – on – from\": dia pede \"on\"."
+ },
+ {
+  "id": "I018",
+  "capitulo": "02-formacao-de-palavras-e-grupos-nominais",
+  "enunciado": "\"Caching improves page speed.\" In this sentence, \"Caching\" is:",
+  "alternativas": [
+   "an adverb telling how quickly the improvement happens.",
+   "a past form of the verb \"cache\", used for finished facts.",
+   "an adjective that qualifies the word \"speed\" further on.",
+   "a noun naming an activity, the subject of the sentence.",
+   "a verb telling what the page is doing at this very moment."
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"a noun naming an activity, the subject of the sentence.\" a forma -ing ocupa o lugar de sujeito: é substantivo.\n\"an adverb telling how quickly the improvement happens.\": advérbio terminaria em \"-ly\".\n\"a past form of the verb \"cache\", used for finished facts.\": o passado seria \"cached\".\n\"an adjective that qualifies the word \"speed\" further on.\": o que vem antes de \"speed\" é \"page\".\n\"a verb telling what the page is doing at this very moment.\": o contínuo teria \"is caching\"."
+ },
+ {
+  "id": "I019",
+  "capitulo": "03-tempos-verbais-e-voz-passiva",
+  "enunciado": "\"Three new reports have been added to the menu.\" This sentence is in the:",
+  "alternativas": [
+   "simple past, passive voice.",
+   "future, passive voice.",
+   "present perfect, active voice.",
+   "present perfect, passive voice.",
+   "present continuous, passive voice."
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"present perfect, passive voice.\" \"have been\" + particípio: present perfect na passiva.\n\"simple past, passive voice.\": o passado seria \"were added\".\n\"future, passive voice.\": o futuro seria \"will be added\".\n\"present perfect, active voice.\": quem sofre a ação é o sujeito: é passiva.\n\"present continuous, passive voice.\": o contínuo seria \"are being added\"."
+ },
+ {
+  "id": "I020",
+  "capitulo": "03-tempos-verbais-e-voz-passiva",
+  "enunciado": "Which sentence is an instruction, like a step in a tutorial?",
+  "alternativas": [
+   "Select the folder and press Enter.",
+   "The folder will be selected later.",
+   "The folder is selected by the user.",
+   "The program selects the folder itself.",
+   "She selected the folder and pressed Enter."
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"Select the folder and press Enter.\" imperativo: verbo no início, sem sujeito.\n\"The folder will be selected later.\": prevê, no futuro.\n\"The folder is selected by the user.\": descreve, na passiva.\n\"The program selects the folder itself.\": descreve um comportamento.\n\"She selected the folder and pressed Enter.\": narra no passado."
+ },
+ {
+  "id": "I021",
+  "capitulo": "03-tempos-verbais-e-voz-passiva",
+  "enunciado": "Choose the passive form of \"The script deletes old logs.\"",
+  "alternativas": [
+   "The script is deleted by old logs.",
+   "Old logs were deleting the script.",
+   "The script has deleted old logs.",
+   "Old logs delete the script by themselves.",
+   "Old logs are deleted by the script."
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"Old logs are deleted by the script.\" presente: \"are\" + particípio, agente com \"by\".\n\"The script is deleted by old logs.\": troca o sujeito e o agente.\n\"Old logs were deleting the script.\": não é passiva e muda o tempo.\n\"The script has deleted old logs.\": continua ativa, em outro tempo.\n\"Old logs delete the script by themselves.\": inverte quem faz a ação."
+ },
+ {
+  "id": "I022",
+  "capitulo": "03-tempos-verbais-e-voz-passiva",
+  "enunciado": "Project diary: \"Last Friday the team moved the site to a new host and tested the forms.\" Why are \"moved\" and \"tested\" in the simple past?",
+  "alternativas": [
+   "They announce plans for the coming weeks.",
+   "They report actions finished at a stated time.",
+   "They describe how the site behaves every day.",
+   "They show actions that are still going on.",
+   "They give orders that the whole team must follow."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"They report actions finished at a stated time.\" \"Last Friday\" fecha o momento: simple past.\n\"They announce plans for the coming weeks.\": plano futuro usa \"will\" ou \"be going to\".\n\"They describe how the site behaves every day.\": hábito pede o simple present.\n\"They show actions that are still going on.\": ação em andamento usa \"be\" + -ing.\n\"They give orders that the whole team must follow.\": ordem usa o imperativo."
+ },
+ {
+  "id": "I023",
+  "capitulo": "03-tempos-verbais-e-voz-passiva",
+  "enunciado": "\"A copy of the invoice will be sent to you tomorrow.\" The meaning is:",
+  "alternativas": [
+   "Uma cópia da fatura já deve ter chegado até você.",
+   "Você enviará amanhã uma cópia da fatura.",
+   "Uma cópia da fatura será enviada a você amanhã.",
+   "Uma cópia da fatura está sendo enviada a você.",
+   "Uma cópia da fatura foi enviada a você ontem."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"Uma cópia da fatura será enviada a você amanhã.\" \"will be\" + particípio é futuro na passiva.\n\"Uma cópia da fatura já deve ter chegado até você.\": não há modal de suposição.\n\"Você enviará amanhã uma cópia da fatura.\": inverte quem envia.\n\"Uma cópia da fatura está sendo enviada a você.\": seria \"is being sent\".\n\"Uma cópia da fatura foi enviada a você ontem.\": muda o tempo."
+ },
+ {
+  "id": "I024",
+  "capitulo": "03-tempos-verbais-e-voz-passiva",
+  "enunciado": "Docstring in a Python file: \"Return the total price of the cart.\" According to the convention of PEP 257, this line:",
+  "alternativas": [
+   "warns that the function may return nothing in the future.",
+   "sums up what the function does, phrased as a command.",
+   "is a mistake, as a docstring cannot start with a verb.",
+   "asks the customer of the shop to give the total price back.",
+   "reports that the function returned a price in the past."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"sums up what the function does, phrased as a command.\" a PEP 257 pede o efeito descrito como ordem (\"Do this\", \"Return that\").\n\"warns that the function may return nothing in the future.\": não há modal nem futuro.\n\"is a mistake, as a docstring cannot start with a verb.\": a PEP recomenda justamente o verbo no imperativo.\n\"asks the customer of the shop to give the total price back.\": a docstring fala do código, não manda o cliente agir.\n\"reports that the function returned a price in the past.\": \"Return\" não é passado."
+ },
+ {
+  "id": "I025",
+  "capitulo": "03-tempos-verbais-e-voz-passiva",
+  "enunciado": "Complete: \"We have ____ finished the migration, so you can use the system now.\"",
+  "alternativas": [
+   "already",
+   "last night",
+   "ago",
+   "yet",
+   "tomorrow"
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"already\" \"already\" (já) combina com o present perfect em frase afirmativa.\n\"last night\": momento terminado pede simple past.\n\"ago\": \"ago\" pede simple past.\n\"yet\": \"yet\" vai em negativas e perguntas.\n\"tomorrow\": futuro não combina com \"have finished\"."
+ },
+ {
+  "id": "I026",
+  "capitulo": "03-tempos-verbais-e-voz-passiva",
+  "enunciado": "Mark the option with the correct past participles of \"send\", \"choose\" and \"break\".",
+  "alternativas": [
+   "sent – chosen – broken",
+   "send – choosed – broken",
+   "sent – chose – broken",
+   "sent – chosen – broke",
+   "sended – chosen – broke"
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"sent – chosen – broken\" são três irregulares: send/sent/sent; choose/chose/chosen; break/broke/broken.\n\"send – choosed – broken\": \"choosed\" não existe.\n\"sent – chose – broken\": \"chose\" é o passado, não o particípio.\n\"sent – chosen – broke\": \"broke\" é o passado.\n\"sended – chosen – broke\": \"sended\" não existe e \"broke\" é o passado."
+ },
+ {
+  "id": "I027",
+  "capitulo": "03-tempos-verbais-e-voz-passiva",
+  "enunciado": "A screen reads: \"The archive has been scanned, and two files are being repaired.\" Which statement is correct?",
+  "alternativas": [
+   "The check and the fixing have both come to an end.",
+   "The check will start after the files are repaired.",
+   "The check is over, but the fixing is still under way.",
+   "The check failed, so two files were left damaged.",
+   "The check is under way, and the fixing has not begun."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"The check is over, but the fixing is still under way.\" \"has been scanned\": já feito; \"are being repaired\": em andamento.\n\"The check and the fixing have both come to an end.\": o contínuo mostra que o conserto não acabou.\n\"The check will start after the files are repaired.\": não há futuro.\n\"The check failed, so two files were left damaged.\": nada no texto fala em falha.\n\"The check is under way, and the fixing has not begun.\": inverte os dois tempos."
+ },
+ {
+  "id": "I028",
+  "capitulo": "04-modais-e-linguagem-de-especificacao",
+  "enunciado": "Read the requirements of a delivery system: \"Couriers MUST confirm each drop-off with a code. The app SHOULD warn the customer ten minutes before arrival. Customers MAY leave a note for the courier. The app MUST NOT show the customer's phone number on screen.\"\n\nA version of the app gives no warning before arrival, after its team weighed the consequences and found a valid reason. This version:",
+  "alternativas": [
+   "drops an item that was truly optional.",
+   "can still follow the requirements.",
+   "commits a forbidden action.",
+   "breaks an absolute requirement.",
+   "has to remove the courier notes too."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"can still follow the requirements.\" SHOULD admite razão válida, com as consequências pesadas.\n\"drops an item that was truly optional.\": opcional é MAY; aqui é recomendação.\n\"commits a forbidden action.\": proibição é MUST NOT.\n\"breaks an absolute requirement.\": exigência absoluta é MUST.\n\"has to remove the courier notes too.\": uma regra não depende da outra."
+ },
+ {
+  "id": "I029",
+  "capitulo": "04-modais-e-linguagem-de-especificacao",
+  "enunciado": "Read the requirements of a delivery system: \"Couriers MUST confirm each drop-off with a code. The app SHOULD warn the customer ten minutes before arrival. Customers MAY leave a note for the courier. The app MUST NOT show the customer's phone number on screen.\"\n\nWhich situation is FORBIDDEN?",
+  "alternativas": [
+   "The courier types the code at the door.",
+   "The customer writes nothing for the courier.",
+   "The app warns the customer a bit earlier.",
+   "The customer writes a very long note for the courier.",
+   "The screen displays the number of the customer."
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"The screen displays the number of the customer.\" \"MUST NOT show\" proíbe.\n\"The courier types the code at the door.\": é o que o MUST pede.\n\"The customer writes nothing for the courier.\": MAY: a nota é opcional.\n\"The app warns the customer a bit earlier.\": o texto não proíbe; a recomendação é sobre avisar antes.\n\"The customer writes a very long note for the courier.\": permitido pelo MAY."
+ },
+ {
+  "id": "I030",
+  "capitulo": "04-modais-e-linguagem-de-especificacao",
+  "enunciado": "According to RFC 2119, which word expresses the same level as \"RECOMMENDED\"?",
+  "alternativas": [
+   "MAY",
+   "SHALL",
+   "REQUIRED",
+   "SHOULD",
+   "MUST"
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"SHOULD\" SHOULD e RECOMMENDED são recomendação.\n\"MAY\": opção.\n\"SHALL\": sinônimo de MUST.\n\"REQUIRED\": sinônimo de MUST.\n\"MUST\": exigência absoluta."
+ },
+ {
+  "id": "I031",
+  "capitulo": "04-modais-e-linguagem-de-especificacao",
+  "enunciado": "\"Visitors need not print the ticket.\" This means that printing the ticket is:",
+  "alternativas": [
+   "advisable in case of doubt.",
+   "prohibited at the entrance.",
+   "unnecessary, though still allowed.",
+   "impossible with this kind of ticket.",
+   "compulsory for each visitor."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"unnecessary, though still allowed.\" \"need not\" dispensa a obrigação, sem proibir.\n\"advisable in case of doubt.\": recomendação seria \"should\".\n\"prohibited at the entrance.\": proibição seria \"must not\".\n\"impossible with this kind of ticket.\": impossibilidade seria \"cannot\".\n\"compulsory for each visitor.\": obrigação seria \"must\"."
+ },
+ {
+  "id": "I032",
+  "capitulo": "04-modais-e-linguagem-de-especificacao",
+  "enunciado": "\"The old report screen is deprecated in this release.\" For the users, this means that the screen:",
+  "alternativas": [
+   "still opens, but is scheduled to disappear.",
+   "is broken and returns wrong totals.",
+   "was created in this release as a test.",
+   "is now mandatory for monthly reports.",
+   "has been taken out of the system."
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"still opens, but is scheduled to disappear.\" \"deprecated\": funciona, mas está marcada para sair.\n\"is broken and returns wrong totals.\": obsoleto não quer dizer com defeito.\n\"was created in this release as a test.\": teste seria \"experimental\".\n\"is now mandatory for monthly reports.\": nada fala em obrigação.\n\"has been taken out of the system.\": isso seria \"removed\"."
+ },
+ {
+  "id": "I033",
+  "capitulo": "04-modais-e-linguagem-de-especificacao",
+  "enunciado": "Which sentence expresses PERMISSION?",
+  "alternativas": [
+   "Guests may connect to the lobby network.",
+   "Guests must not share the network key.",
+   "Guests should change the initial password.",
+   "Guests will receive the key by e-mail.",
+   "Guests must show a document at the desk."
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"Guests may connect to the lobby network.\" \"may\" aqui dá permissão.\n\"Guests must not share the network key.\": proibição.\n\"Guests should change the initial password.\": recomendação.\n\"Guests will receive the key by e-mail.\": previsão.\n\"Guests must show a document at the desk.\": obrigação."
+ },
+ {
+  "id": "I034",
+  "capitulo": "04-modais-e-linguagem-de-especificacao",
+  "enunciado": "Consider the word \"can\" in \"The new editor can open very large files.\"\nI. Its past form is \"could\".\nII. It could be replaced by \"must\" with no significant change in meaning.\nIII. In this sentence it expresses permission.\nWhich statements are correct?",
+  "alternativas": [
+   "I, II and III.",
+   "Only I and III.",
+   "Only II.",
+   "Only I.",
+   "Only II and III."
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"Only I.\" \"could\" é o passado; trocar por \"must\" viraria obrigação; aqui \"can\" é capacidade, não permissão.\n\"I, II and III.\": só a I se sustenta.\n\"Only I and III.\": a III é falsa: a frase fala do que o editor consegue fazer.\n\"Only II.\": \"must\" muda o sentido.\n\"Only II and III.\": as duas são falsas."
+ },
+ {
+  "id": "I035",
+  "capitulo": "04-modais-e-linguagem-de-especificacao",
+  "enunciado": "Choose the grammatically correct sentence.",
+  "alternativas": [
+   "The token can to expiring after one hour.",
+   "The token oughts to expire after one hour.",
+   "The token should to expire after one hour.",
+   "The token may expires after one hour.",
+   "The token ought to expire after one hour."
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"The token ought to expire after one hour.\" \"ought\" mantém o \"to\" e não leva -s.\n\"The token can to expiring after one hour.\": \"can\" não leva \"to\" nem -ing.\n\"The token oughts to expire after one hour.\": modal não leva -s.\n\"The token should to expire after one hour.\": \"should\" não leva \"to\".\n\"The token may expires after one hour.\": depois do modal vem a forma base."
+ },
+ {
+  "id": "I036",
+  "capitulo": "04-modais-e-linguagem-de-especificacao",
+  "enunciado": "\"Plugin API 3.0 is not backward compatible with 2.x.\" A plugin written for 2.x:",
+  "alternativas": [
+   "may stop working and need changes under 3.0.",
+   "can be installed in 2.x but not uninstalled.",
+   "keeps working, as old plugins are still accepted.",
+   "will run faster under 3.0 with no changes.",
+   "is converted to the 3.0 format by the system."
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"may stop working and need changes under 3.0.\" sem compatibilidade retroativa, o que funcionava pode quebrar.\n\"can be installed in 2.x but not uninstalled.\": o texto não trata de instalação.\n\"keeps working, as old plugins are still accepted.\": isso seria \"backward compatible\".\n\"will run faster under 3.0 with no changes.\": nada promete velocidade, e mudanças podem ser precisas.\n\"is converted to the 3.0 format by the system.\": não há conversão citada."
+ },
+ {
+  "id": "I037",
+  "capitulo": "05-conectivos-referencia-e-condicionais",
+  "enunciado": "Read: \"The library moved its catalogue to a web system last spring. Searching is now much quicker; however, the old printed cards are no longer updated, which worries some older readers. The staff therefore offers a short class every week.\"\n\nAll of the options below could replace \"however\" with no significant change in meaning, EXCEPT:",
+  "alternativas": [
+   "yet.",
+   "nevertheless.",
+   "moreover.",
+   "but.",
+   "despite that."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"moreover.\" \"moreover\" acrescenta informação; não opõe.\n\"yet.\": \"yet\" no meio da frase é \"mas\": serve.\n\"nevertheless.\": contraste: serve.\n\"but.\": contraste: serve.\n\"despite that.\": \"apesar disso\": serve."
+ },
+ {
+  "id": "I038",
+  "capitulo": "05-conectivos-referencia-e-condicionais",
+  "enunciado": "Read: \"The library moved its catalogue to a web system last spring. Searching is now much quicker; however, the old printed cards are no longer updated, which worries some older readers. The staff therefore offers a short class every week.\"\n\nThe word \"which\" in \"which worries some older readers\" refers to:",
+  "alternativas": [
+   "the season of the year in which the change was made.",
+   "the web system bought by the library last spring.",
+   "the fact that the cards are not being updated.",
+   "the weekly class that the staff offers to readers.",
+   "the speed of the searches in the new catalogue."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"the fact that the cards are not being updated.\" retoma a oração anterior: as fichas deixaram de ser atualizadas, e isso preocupa.\n\"the season of the year in which the change was made.\": a data não preocupa ninguém.\n\"the web system bought by the library last spring.\": a preocupação é com as fichas, não com o sistema.\n\"the weekly class that the staff offers to readers.\": a aula vem depois e é a resposta ao problema.\n\"the speed of the searches in the new catalogue.\": a rapidez é o ganho, antes do contraste."
+ },
+ {
+  "id": "I039",
+  "capitulo": "05-conectivos-referencia-e-condicionais",
+  "enunciado": "Read: \"The library moved its catalogue to a web system last spring. Searching is now much quicker; however, the old printed cards are no longer updated, which worries some older readers. The staff therefore offers a short class every week.\"\n\n\"Therefore\" introduces:",
+  "alternativas": [
+   "the time when the class takes place.",
+   "a consequence of what was said before.",
+   "an example of the new catalogue.",
+   "a contrast with what was said just before.",
+   "a condition for offering the class."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"a consequence of what was said before.\" \"therefore\" é \"portanto\".\n\"the time when the class takes place.\": tempo seria \"when\" ou \"every\".\n\"an example of the new catalogue.\": exemplo seria \"for example\".\n\"a contrast with what was said just before.\": contraste seria \"however\".\n\"a condition for offering the class.\": condição seria \"if\" ou \"unless\"."
+ },
+ {
+  "id": "I040",
+  "capitulo": "05-conectivos-referencia-e-condicionais",
+  "enunciado": "\"If it rains, we will move the event indoors.\" This is:",
+  "alternativas": [
+   "a sentence with no condition at all.",
+   "a zero conditional, about a general law.",
+   "a first conditional, about a real possibility.",
+   "a third conditional, about the unreal past.",
+   "a second conditional, about an unlikely idea."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"a first conditional, about a real possibility.\" if + presente, will: primeira condicional.\n\"a sentence with no condition at all.\": há \"if\".\n\"a zero conditional, about a general law.\": pediria presente nas duas orações.\n\"a third conditional, about the unreal past.\": pediria \"had\" + particípio.\n\"a second conditional, about an unlikely idea.\": pediria passado e \"would\"."
+ },
+ {
+  "id": "I041",
+  "capitulo": "05-conectivos-referencia-e-condicionais",
+  "enunciado": "\"If the guard had locked the door, the laptops would not have been stolen.\" What does the sentence tell us?",
+  "alternativas": [
+   "The door was locked and the laptops stayed safe inside.",
+   "The door may be locked soon to protect the laptops.",
+   "The guard would lock the door if there were laptops.",
+   "The guard locks the door when laptops are inside.",
+   "The door was left open and the laptops were taken."
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"The door was left open and the laptops were taken.\" terceira condicional: o contrário do que se diz aconteceu.\n\"The door was locked and the laptops stayed safe inside.\": inverte os fatos.\n\"The door may be locked soon to protect the laptops.\": não fala do futuro.\n\"The guard would lock the door if there were laptops.\": isso seria segunda condicional.\n\"The guard locks the door when laptops are inside.\": não é hábito."
+ },
+ {
+  "id": "I042",
+  "capitulo": "05-conectivos-referencia-e-condicionais",
+  "enunciado": "\"You cannot enter the lab unless you wear a badge.\" The sentence means that you can enter:",
+  "alternativas": [
+   "before receiving a badge.",
+   "as soon as someone else wears one.",
+   "if you are wearing a badge.",
+   "even if you have no badge.",
+   "if you leave your badge outside."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"if you are wearing a badge.\" \"unless\" = \"if not\": sem crachá, não entra.\n\"before receiving a badge.\": a condição é usá-lo.\n\"as soon as someone else wears one.\": o crachá é o seu.\n\"even if you have no badge.\": nega a condição.\n\"if you leave your badge outside.\": é o contrário."
+ },
+ {
+  "id": "I043",
+  "capitulo": "05-conectivos-referencia-e-condicionais",
+  "enunciado": "Choose the sentence in which \"since\" means \"from that time\", not \"because\".",
+  "alternativas": [
+   "Since the lift is broken, use the stairs.",
+   "We waited, since the doors were locked.",
+   "The office has been closed since Monday.",
+   "Since nobody objected, the plan passed.",
+   "Since you are here, please sign the form."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"The office has been closed since Monday.\" marco de tempo com present perfect: \"desde\".\n\"Since the lift is broken, use the stairs.\": \"como\": causa.\n\"We waited, since the doors were locked.\": \"porque\": causa.\n\"Since nobody objected, the plan passed.\": \"já que\": causa.\n\"Since you are here, please sign the form.\": \"já que\": causa."
+ },
+ {
+  "id": "I044",
+  "capitulo": "05-conectivos-referencia-e-condicionais",
+  "enunciado": "Which sentence uses a superlative?",
+  "alternativas": [
+   "This plan is less cheap than it looks.",
+   "This plan is as cheap as the old one.",
+   "This plan is cheaper than the other one.",
+   "This is the cheapest plan on the list.",
+   "This plan is getting cheaper each year."
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"This is the cheapest plan on the list.\" \"the\" + -est: superlativo.\n\"This plan is less cheap than it looks.\": comparativo de inferioridade.\n\"This plan is as cheap as the old one.\": igualdade.\n\"This plan is cheaper than the other one.\": comparativo.\n\"This plan is getting cheaper each year.\": comparativo."
+ },
+ {
+  "id": "I045",
+  "capitulo": "05-conectivos-referencia-e-condicionais",
+  "enunciado": "Complete: \"____ the heavy traffic, the technician arrived on time.\"",
+  "alternativas": [
+   "Despite",
+   "Although",
+   "Unless",
+   "Moreover",
+   "Because of"
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"Despite\" \"despite\" (apesar de) vem antes de um nome.\n\"Although\": \"although\" pede sujeito e verbo.\n\"Unless\": \"a menos que\" não faz sentido.\n\"Moreover\": \"além disso\" não liga nome a oração.\n\"Because of\": o trânsito não seria causa de pontualidade."
+ },
+ {
+  "id": "I046",
+  "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
+  "enunciado": "\"We are running out of toner.\" The office:",
+  "alternativas": [
+   "is testing a new kind of toner.",
+   "has just received more toner.",
+   "is throwing old toner away.",
+   "has very little toner left.",
+   "is moving the toner to another room."
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"has very little toner left.\" \"run out of\": estar ficando sem.\n\"is testing a new kind of toner.\": testar seria \"try out\".\n\"has just received more toner.\": é o contrário.\n\"is throwing old toner away.\": jogar fora seria \"throw out\".\n\"is moving the toner to another room.\": não há ideia de mudança."
+ },
+ {
+  "id": "I047",
+  "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
+  "enunciado": "\"Management decided to phase out the fax machines.\" This means the fax machines will:",
+  "alternativas": [
+   "be switched off this afternoon.",
+   "be repaired one at a time.",
+   "be retired little by little.",
+   "be moved to the management floor.",
+   "be bought in larger numbers."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"be retired little by little.\" \"phase out\": retirar aos poucos.\n\"be switched off this afternoon.\": desligar seria \"turn off\".\n\"be repaired one at a time.\": não se fala em conserto.\n\"be moved to the management floor.\": não há mudança de lugar.\n\"be bought in larger numbers.\": é o contrário."
+ },
+ {
+  "id": "I048",
+  "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
+  "enunciado": "Choose the sentence in which the word is used as a VERB.",
+  "alternativas": [
+   "Their login page looks outdated.",
+   "Remember to set up the projector early.",
+   "Run the setup file from the desktop.",
+   "The setup of the meeting room took an hour.",
+   "The nightly shutdown is at ten."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"Remember to set up the projector early.\" separado, \"set up\" é verbo.\n\"Their login page looks outdated.\": qualifica \"page\".\n\"Run the setup file from the desktop.\": qualifica \"file\".\n\"The setup of the meeting room took an hour.\": substantivo.\n\"The nightly shutdown is at ten.\": substantivo."
+ },
+ {
+  "id": "I049",
+  "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
+  "enunciado": "\"The assistant looks up the price in a table.\" To \"look up\" means to:",
+  "alternativas": [
+   "raise one's eyes to look at the ceiling.",
+   "search for a piece of information.",
+   "admire someone very much.",
+   "take care of a customer.",
+   "raise the value of something."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"search for a piece of information.\" \"look up\" é consultar.\n\"raise one's eyes to look at the ceiling.\": sentido literal, que não cabe em \"the price\".\n\"admire someone very much.\": isso é \"look up to\".\n\"take care of a customer.\": cuidar é \"look after\".\n\"raise the value of something.\": aumentar seria \"raise\" ou \"put up\"."
+ },
+ {
+  "id": "I050",
+  "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
+  "enunciado": "Mark the option that correctly completes the blanks: \"Please ____ your settings before the upgrade; if something breaks, we can ____ to this ____.\"",
+  "alternativas": [
+   "sign up – roll back – backup",
+   "back up – turn off – backup",
+   "back up – rollback – backup",
+   "backup – roll back – back up",
+   "back up – roll back – backup"
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"back up – roll back – backup\" verbo separado, verbo de reverter e substantivo junto.\n\"sign up – roll back – backup\": \"sign up\" é cadastrar-se.\n\"back up – turn off – backup\": \"turn off\" é desligar, e não voltar.\n\"back up – rollback – backup\": \"can rollback\": o verbo se escreve separado.\n\"backup – roll back – back up\": troca verbo e substantivo."
+ },
+ {
+  "id": "I051",
+  "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
+  "enunciado": "\"The school will grant teachers access to the archive.\" The teachers will:",
+  "alternativas": [
+   "receive permission to use it.",
+   "be refused whenever they try to open it.",
+   "be asked to organise it.",
+   "have to pay to use it.",
+   "lose permission to use it."
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"receive permission to use it.\" \"grant\" é conceder.\n\"be refused whenever they try to open it.\": isso é \"deny\".\n\"be asked to organise it.\": não há tarefa.\n\"have to pay to use it.\": não há pagamento.\n\"lose permission to use it.\": isso é \"revoke\"."
+ },
+ {
+  "id": "I052",
+  "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
+  "enunciado": "Which verb means \"to analyse text following the rules of a format, so that a program can use it\"?",
+  "alternativas": [
+   "skip",
+   "parse",
+   "wipe",
+   "fetch",
+   "trigger"
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"parse\" \"parse\" é analisar sintaticamente.\n\"skip\": pular.\n\"wipe\": apagar tudo.\n\"fetch\": buscar.\n\"trigger\": disparar."
+ },
+ {
+  "id": "I053",
+  "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
+  "enunciado": "\"The smoke alarm goes off at random.\" This means the alarm:",
+  "alternativas": [
+   "was removed by the fire brigade.",
+   "is switched off by any passer-by.",
+   "stops working for some minutes now and then.",
+   "needs a new battery every week.",
+   "starts ringing with no clear pattern."
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"starts ringing with no clear pattern.\" \"go off\": disparar.\n\"was removed by the fire brigade.\": não há remoção.\n\"is switched off by any passer-by.\": ninguém desliga na frase.\n\"stops working for some minutes now and then.\": \"off\" aqui não é desligar.\n\"needs a new battery every week.\": não se fala em bateria."
+ },
+ {
+  "id": "I054",
+  "capitulo": "06-phrasal-verbs-e-vocabulario-de-ti",
+  "enunciado": "\"When the card reader fails, staff fall back on a paper list.\" The paper list is:",
+  "alternativas": [
+   "the cause of the reader's failure.",
+   "the alternative used in case of failure.",
+   "a record that the reader rejects.",
+   "a report that is printed after each failure.",
+   "the main way of recording entries."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"the alternative used in case of failure.\" \"fall back on\": recorrer a.\n\"the cause of the reader's failure.\": a lista não causa nada.\n\"a record that the reader rejects.\": não há rejeição de registro.\n\"a report that is printed after each failure.\": não é relatório.\n\"the main way of recording entries.\": o principal é o leitor."
+ },
+ {
+  "id": "I055",
+  "capitulo": "07-telas-mensagens-e-linha-de-comando",
+  "enunciado": "Dialog box: \"A file called budget.ods already exists in this folder. Replacing it will overwrite its contents.\" Buttons: Replace, Keep both, Cancel.\n\nThe user wants the old file untouched and the new one saved too. The button is:",
+  "alternativas": [
+   "Cancel, then Replace",
+   "Replace",
+   "Cancel",
+   "Keep both",
+   "Replace, then Cancel"
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"Keep both\" mantém os dois.\n\"Cancel, then Replace\": cancelar fecha o aviso, e \"Replace\" apagaria o antigo.\n\"Replace\": grava por cima do antigo.\n\"Cancel\": desiste: o novo não é salvo.\n\"Replace, then Cancel\": depois de gravar por cima, o antigo já se perdeu."
+ },
+ {
+  "id": "I056",
+  "capitulo": "07-telas-mensagens-e-linha-de-comando",
+  "enunciado": "Dialog box: \"A file called budget.ods already exists in this folder. Replacing it will overwrite its contents.\" Buttons: Replace, Keep both, Cancel.\n\nWhat is the effect of \"Cancel\"?",
+  "alternativas": [
+   "Both files are stored, the new one under another name.",
+   "The old file is erased and the new one is kept for later.",
+   "The new file is written over the previous version.",
+   "The operation is given up and the old file stays as it was.",
+   "The folder is closed and the new file is sent to the bin."
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"The operation is given up and the old file stays as it was.\" desistir: nada é gravado.\n\"Both files are stored, the new one under another name.\": isso é \"Keep both\".\n\"The old file is erased and the new one is kept for later.\": cancelar não apaga.\n\"The new file is written over the previous version.\": isso é \"Replace\".\n\"The folder is closed and the new file is sent to the bin.\": nada disso é dito."
+ },
+ {
+  "id": "I057",
+  "capitulo": "07-telas-mensagens-e-linha-de-comando",
+  "enunciado": "A request with a valid token receives \"403 Forbidden\". Which statement is in line with RFC 9110?",
+  "alternativas": [
+   "The server did not understand the request, which has to be typed and sent again.",
+   "The server understood the request and refuses it; other credentials may be tried.",
+   "The server is overloaded and asks the client to come back later on.",
+   "The server lacks the page, and a new token cannot create it for the client.",
+   "The server got no credentials at all, which is the meaning of this code."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"The server understood the request and refuses it; other credentials may be tried.\" o 403 é recusa; o cliente pode tentar credenciais novas ou diferentes.\n\"The server did not understand the request, which has to be typed and sent again.\": o 403 supõe que o pedido foi entendido.\n\"The server is overloaded and asks the client to come back later on.\": isso é 503.\n\"The server lacks the page, and a new token cannot create it for the client.\": página não encontrada é 404.\n\"The server got no credentials at all, which is the meaning of this code.\": falta de credenciais válidas é 401."
+ },
+ {
+  "id": "I058",
+  "capitulo": "07-telas-mensagens-e-linha-de-comando",
+  "enunciado": "Terminal: \"bash: gti: command not found\". The most likely fix is to:",
+  "alternativas": [
+   "check the spelling of the program typed.",
+   "restart the network service.",
+   "free some space on the disk.",
+   "type the password once more.",
+   "ask for permission to read the folder."
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"check the spelling of the program typed.\" o shell não achou \"gti\": provavelmente era \"git\".\n\"restart the network service.\": a rede não participa.\n\"free some space on the disk.\": falta de espaço dá outra mensagem.\n\"type the password once more.\": não há autenticação.\n\"ask for permission to read the folder.\": permissão daria \"Permission denied\"."
+ },
+ {
+  "id": "I059",
+  "capitulo": "07-telas-mensagens-e-linha-de-comando",
+  "enunciado": "An application reports \"Connection refused\" when it reaches a database. The first thing to check is whether:",
+  "alternativas": [
+   "the query has a syntax error in it.",
+   "the disk of the client has enough free space.",
+   "the screen resolution is supported.",
+   "the password of the user has expired.",
+   "the database service is running on that port."
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"the database service is running on that port.\" recusa indica serviço parado ou porta errada.\n\"the query has a syntax error in it.\": a consulta nem chegou a ser enviada.\n\"the disk of the client has enough free space.\": espaço não gera recusa de conexão.\n\"the screen resolution is supported.\": não tem relação.\n\"the password of the user has expired.\": senha daria erro de autenticação."
+ },
+ {
+  "id": "I060",
+  "capitulo": "07-telas-mensagens-e-linha-de-comando",
+  "enunciado": "Command help: \"Usage: resize [-q] [-w <pixels>] <image>...  Options: -q, --quiet  print nothing while working; -w, --width N  new width in pixels (default: 800).\"\n\nWhich statement is correct about \"resize photo.png\"?",
+  "alternativas": [
+   "The command accepts this single image per call.",
+   "The new width of the image will be 800 pixels.",
+   "The image keeps its current width, with no resizing.",
+   "The command fails, since the width was not given.",
+   "The command prints nothing while it works."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"The new width of the image will be 800 pixels.\" sem -w, vale o padrão.\n\"The command accepts this single image per call.\": \"...\" permite repetir.\n\"The image keeps its current width, with no resizing.\": o padrão é 800.\n\"The command fails, since the width was not given.\": -w está entre colchetes: é opcional.\n\"The command prints nothing while it works.\": isso exige -q."
+ },
+ {
+  "id": "I061",
+  "capitulo": "07-telas-mensagens-e-linha-de-comando",
+  "enunciado": "Command help: \"Usage: resize [-q] [-w <pixels>] <image>...  Options: -q, --quiet  print nothing while working; -w, --width N  new width in pixels (default: 800).\"\n\nIn the usage line, \"<image>...\" means that:",
+  "alternativas": [
+   "one or more image names can be given.",
+   "the rest of the help text was cut off.",
+   "the word \"image\" must be typed as it is.",
+   "the image name is optional.",
+   "the choice is between image and pixels."
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"one or more image names can be given.\" \"...\" indica repetição.\n\"the rest of the help text was cut off.\": as reticências não são corte.\n\"the word \"image\" must be typed as it is.\": < > marca um valor a trocar.\n\"the image name is optional.\": opcional viria entre colchetes.\n\"the choice is between image and pixels.\": escolha seria marcada com |."
+ },
+ {
+  "id": "I062",
+  "capitulo": "07-telas-mensagens-e-linha-de-comando",
+  "enunciado": "A log line reads \"ERROR Payment gateway did not reply; order 512 was not charged\". It reports that:",
+  "alternativas": [
+   "the whole system has shut down.",
+   "a developer left a note for testing.",
+   "an operation failed.",
+   "something is odd, yet the charge went through.",
+   "an ordinary event took place."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"an operation failed.\" ERROR: uma operação falhou.\n\"the whole system has shut down.\": isso seria FATAL ou CRITICAL.\n\"a developer left a note for testing.\": detalhe de desenvolvimento é DEBUG.\n\"something is odd, yet the charge went through.\": o texto diz que não houve cobrança.\n\"an ordinary event took place.\": evento normal é INFO."
+ },
+ {
+  "id": "I063",
+  "capitulo": "07-telas-mensagens-e-linha-de-comando",
+  "enunciado": "Installer warning: \"This package is not signed. Proceed anyway?\" Choosing \"Proceed\" means that the user:",
+  "alternativas": [
+   "skips the signature and checks it later.",
+   "stops the installation safely.",
+   "asks the installer to sign the package.",
+   "goes on and accepts the risk.",
+   "removes the package from the computer."
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"goes on and accepts the risk.\" prosseguir mesmo sem assinatura é assumir o risco.\n\"skips the signature and checks it later.\": não há verificação posterior.\n\"stops the installation safely.\": parar seria \"Cancel\" ou \"Abort\".\n\"asks the installer to sign the package.\": o instalador não assina nada.\n\"removes the package from the computer.\": não há remoção."
+ },
+ {
+  "id": "I064",
+  "capitulo": "08-generos-de-documentacao",
+  "enunciado": "Read the tutorial.\n\n\"TUTORIAL: YOUR FIRST SCHEDULED REPORT\n\nThis short guide shows how to make the reporting tool deliver a sales summary to your team every Monday morning. It takes about fifteen minutes and assumes that you already have an account with the Editor role. Readers who just view dashboards cannot create schedules.\n\nStep 1: Build the report. Open the Reports tab, click Create and pick the 'Sales by region' template. Templates save time, but you can also start from a blank page if you know which columns you need. Set the period to 'Previous week' so that the figures change by themselves.\n\nStep 2: Check the data. Before scheduling anything, press Preview. If a region is missing, the most common reason is a filter left over from an earlier session. Remove it and preview again. Do not continue while the totals differ from the ones in your finance system, or you will mail wrong numbers to everyone.\n\nStep 3: Create the schedule. Click Schedule, choose Weekly and select Monday at 07:00. The time follows the time zone of your profile, not the time zone of each recipient. A colleague in another country may therefore receive the message in the middle of the night.\n\nStep 4: Add recipients. Type the e-mail addresses or choose a group. People outside your company can receive the report only if an administrator has allowed external sharing. Attachments are limited to 5 MB; larger reports are sent as a link that expires after seven days.\n\nTroubleshooting. If nothing arrives on Monday, open the History tab. A status of 'Failed' usually means that the data source was offline at the scheduled time. The tool tries again twice, thirty minutes apart, and then gives up until the following week. You can also press 'Run now' to send the report by hand.\n\nBefore you leave this tutorial, give the schedule a clear name, such as the team and the day of delivery. Colleagues who share the workspace will see it in the list, and a vague title like 'report 2' helps no one. If you move to another team, transfer the schedule to a new owner. Schedules that belong to a disabled account stop running without any notice.\"\n\nWhich question is NOT answered by the tutorial?",
+  "alternativas": [
+   "How much does the Editor role cost per month?",
+   "How many new attempts follow a failure?",
+   "Which time zone is used for the schedule?",
+   "Who can allow sharing with outsiders?",
+   "What happens to attachments above 5 MB?"
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"How much does the Editor role cost per month?\" o texto cita a função, sem preço.\n\"How many new attempts follow a failure?\": respondida: duas.\n\"Which time zone is used for the schedule?\": respondida: a do perfil de quem agenda.\n\"Who can allow sharing with outsiders?\": respondida: um administrador.\n\"What happens to attachments above 5 MB?\": respondida: vira link."
+ },
+ {
+  "id": "I065",
+  "capitulo": "08-generos-de-documentacao",
+  "enunciado": "Read the tutorial.\n\n\"TUTORIAL: YOUR FIRST SCHEDULED REPORT\n\nThis short guide shows how to make the reporting tool deliver a sales summary to your team every Monday morning. It takes about fifteen minutes and assumes that you already have an account with the Editor role. Readers who just view dashboards cannot create schedules.\n\nStep 1: Build the report. Open the Reports tab, click Create and pick the 'Sales by region' template. Templates save time, but you can also start from a blank page if you know which columns you need. Set the period to 'Previous week' so that the figures change by themselves.\n\nStep 2: Check the data. Before scheduling anything, press Preview. If a region is missing, the most common reason is a filter left over from an earlier session. Remove it and preview again. Do not continue while the totals differ from the ones in your finance system, or you will mail wrong numbers to everyone.\n\nStep 3: Create the schedule. Click Schedule, choose Weekly and select Monday at 07:00. The time follows the time zone of your profile, not the time zone of each recipient. A colleague in another country may therefore receive the message in the middle of the night.\n\nStep 4: Add recipients. Type the e-mail addresses or choose a group. People outside your company can receive the report only if an administrator has allowed external sharing. Attachments are limited to 5 MB; larger reports are sent as a link that expires after seven days.\n\nTroubleshooting. If nothing arrives on Monday, open the History tab. A status of 'Failed' usually means that the data source was offline at the scheduled time. The tool tries again twice, thirty minutes apart, and then gives up until the following week. You can also press 'Run now' to send the report by hand.\n\nBefore you leave this tutorial, give the schedule a clear name, such as the team and the day of delivery. Colleagues who share the workspace will see it in the list, and a vague title like 'report 2' helps no one. If you move to another team, transfer the schedule to a new owner. Schedules that belong to a disabled account stop running without any notice.\"\n\nAll of the statements below agree with the text, EXCEPT:",
+  "alternativas": [
+   "A viewer can set up the weekly delivery.",
+   "A report can be sent manually when the schedule fails.",
+   "The link to a large report stops working after one week.",
+   "An old filter may hide the data of a region.",
+   "A template is a shortcut, and a blank page is another option."
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"A viewer can set up the weekly delivery.\" \"Readers who just view dashboards cannot create schedules\".\n\"A report can be sent manually when the schedule fails.\": confirmado: \"Run now\".\n\"The link to a large report stops working after one week.\": confirmado: expira em sete dias.\n\"An old filter may hide the data of a region.\": confirmado no passo 2.\n\"A template is a shortcut, and a blank page is another option.\": confirmado no passo 1."
+ },
+ {
+  "id": "I066",
+  "capitulo": "08-generos-de-documentacao",
+  "enunciado": "Read the tutorial.\n\n\"TUTORIAL: YOUR FIRST SCHEDULED REPORT\n\nThis short guide shows how to make the reporting tool deliver a sales summary to your team every Monday morning. It takes about fifteen minutes and assumes that you already have an account with the Editor role. Readers who just view dashboards cannot create schedules.\n\nStep 1: Build the report. Open the Reports tab, click Create and pick the 'Sales by region' template. Templates save time, but you can also start from a blank page if you know which columns you need. Set the period to 'Previous week' so that the figures change by themselves.\n\nStep 2: Check the data. Before scheduling anything, press Preview. If a region is missing, the most common reason is a filter left over from an earlier session. Remove it and preview again. Do not continue while the totals differ from the ones in your finance system, or you will mail wrong numbers to everyone.\n\nStep 3: Create the schedule. Click Schedule, choose Weekly and select Monday at 07:00. The time follows the time zone of your profile, not the time zone of each recipient. A colleague in another country may therefore receive the message in the middle of the night.\n\nStep 4: Add recipients. Type the e-mail addresses or choose a group. People outside your company can receive the report only if an administrator has allowed external sharing. Attachments are limited to 5 MB; larger reports are sent as a link that expires after seven days.\n\nTroubleshooting. If nothing arrives on Monday, open the History tab. A status of 'Failed' usually means that the data source was offline at the scheduled time. The tool tries again twice, thirty minutes apart, and then gives up until the following week. You can also press 'Run now' to send the report by hand.\n\nBefore you leave this tutorial, give the schedule a clear name, such as the team and the day of delivery. Colleagues who share the workspace will see it in the list, and a vague title like 'report 2' helps no one. If you move to another team, transfer the schedule to a new owner. Schedules that belong to a disabled account stop running without any notice.\"\n\nConsider the statements.\nI. Recipients abroad get the message at 07:00 of their own local time.\nII. The tutorial advises comparing the totals before creating the schedule.\nIII. After the automatic retries fail, the next scheduled attempt is in the following week.\nWhich statements are correct?",
+  "alternativas": [
+   "Only II.",
+   "I, II and III.",
+   "Only II and III.",
+   "Only I and III.",
+   "Only I."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"Only II and III.\" II e III estão no texto; a I é negada pelo passo 3.\n\"Only II.\": a III também está certa.\n\"I, II and III.\": a I é falsa.\n\"Only I and III.\": inclui a I, falsa.\n\"Only I.\": a I é falsa: vale o fuso do perfil."
+ },
+ {
+  "id": "I067",
+  "capitulo": "08-generos-de-documentacao",
+  "enunciado": "Read the tutorial.\n\n\"TUTORIAL: YOUR FIRST SCHEDULED REPORT\n\nThis short guide shows how to make the reporting tool deliver a sales summary to your team every Monday morning. It takes about fifteen minutes and assumes that you already have an account with the Editor role. Readers who just view dashboards cannot create schedules.\n\nStep 1: Build the report. Open the Reports tab, click Create and pick the 'Sales by region' template. Templates save time, but you can also start from a blank page if you know which columns you need. Set the period to 'Previous week' so that the figures change by themselves.\n\nStep 2: Check the data. Before scheduling anything, press Preview. If a region is missing, the most common reason is a filter left over from an earlier session. Remove it and preview again. Do not continue while the totals differ from the ones in your finance system, or you will mail wrong numbers to everyone.\n\nStep 3: Create the schedule. Click Schedule, choose Weekly and select Monday at 07:00. The time follows the time zone of your profile, not the time zone of each recipient. A colleague in another country may therefore receive the message in the middle of the night.\n\nStep 4: Add recipients. Type the e-mail addresses or choose a group. People outside your company can receive the report only if an administrator has allowed external sharing. Attachments are limited to 5 MB; larger reports are sent as a link that expires after seven days.\n\nTroubleshooting. If nothing arrives on Monday, open the History tab. A status of 'Failed' usually means that the data source was offline at the scheduled time. The tool tries again twice, thirty minutes apart, and then gives up until the following week. You can also press 'Run now' to send the report by hand.\n\nBefore you leave this tutorial, give the schedule a clear name, such as the team and the day of delivery. Colleagues who share the workspace will see it in the list, and a vague title like 'report 2' helps no one. If you move to another team, transfer the schedule to a new owner. Schedules that belong to a disabled account stop running without any notice.\"\n\nJudge each statement as true (T) or false (F) and mark the correct order from top to bottom.\n( ) Outsiders can receive the report as long as their address is typed.\n( ) The period \"Previous week\" keeps the figures current with no manual change.\n( ) The History tab helps to find out why a message did not arrive.",
+  "alternativas": [
+   "T – F – F",
+   "F – F – T",
+   "T – F – T",
+   "F – T – T",
+   "T – T – F"
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"F – T – T\" a 1ª ignora a autorização do administrador; a 2ª está no passo 1; a 3ª está em Troubleshooting.\n\"T – F – F\": erra as três.\n\"F – F – T\": a segunda é verdadeira.\n\"T – F – T\": troca a primeira e a segunda.\n\"T – T – F\": a primeira é falsa e a terceira, verdadeira."
+ },
+ {
+  "id": "I068",
+  "capitulo": "08-generos-de-documentacao",
+  "enunciado": "Read the tutorial.\n\n\"TUTORIAL: YOUR FIRST SCHEDULED REPORT\n\nThis short guide shows how to make the reporting tool deliver a sales summary to your team every Monday morning. It takes about fifteen minutes and assumes that you already have an account with the Editor role. Readers who just view dashboards cannot create schedules.\n\nStep 1: Build the report. Open the Reports tab, click Create and pick the 'Sales by region' template. Templates save time, but you can also start from a blank page if you know which columns you need. Set the period to 'Previous week' so that the figures change by themselves.\n\nStep 2: Check the data. Before scheduling anything, press Preview. If a region is missing, the most common reason is a filter left over from an earlier session. Remove it and preview again. Do not continue while the totals differ from the ones in your finance system, or you will mail wrong numbers to everyone.\n\nStep 3: Create the schedule. Click Schedule, choose Weekly and select Monday at 07:00. The time follows the time zone of your profile, not the time zone of each recipient. A colleague in another country may therefore receive the message in the middle of the night.\n\nStep 4: Add recipients. Type the e-mail addresses or choose a group. People outside your company can receive the report only if an administrator has allowed external sharing. Attachments are limited to 5 MB; larger reports are sent as a link that expires after seven days.\n\nTroubleshooting. If nothing arrives on Monday, open the History tab. A status of 'Failed' usually means that the data source was offline at the scheduled time. The tool tries again twice, thirty minutes apart, and then gives up until the following week. You can also press 'Run now' to send the report by hand.\n\nBefore you leave this tutorial, give the schedule a clear name, such as the team and the day of delivery. Colleagues who share the workspace will see it in the list, and a vague title like 'report 2' helps no one. If you move to another team, transfer the schedule to a new owner. Schedules that belong to a disabled account stop running without any notice.\"\n\nIn \"or you will mail wrong numbers to everyone\", the word \"or\" is closest in meaning to:",
+  "alternativas": [
+   "instead.",
+   "even so.",
+   "otherwise.",
+   "for instance.",
+   "besides."
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"otherwise.\" aqui \"or\" avisa a consequência: senão.\n\"instead.\": \"em vez disso\" não liga aviso e consequência.\n\"even so.\": \"mesmo assim\" opõe.\n\"for instance.\": não há exemplo.\n\"besides.\": \"além disso\" soma."
+ },
+ {
+  "id": "I069",
+  "capitulo": "08-generos-de-documentacao",
+  "enunciado": "Read the tutorial.\n\n\"TUTORIAL: YOUR FIRST SCHEDULED REPORT\n\nThis short guide shows how to make the reporting tool deliver a sales summary to your team every Monday morning. It takes about fifteen minutes and assumes that you already have an account with the Editor role. Readers who just view dashboards cannot create schedules.\n\nStep 1: Build the report. Open the Reports tab, click Create and pick the 'Sales by region' template. Templates save time, but you can also start from a blank page if you know which columns you need. Set the period to 'Previous week' so that the figures change by themselves.\n\nStep 2: Check the data. Before scheduling anything, press Preview. If a region is missing, the most common reason is a filter left over from an earlier session. Remove it and preview again. Do not continue while the totals differ from the ones in your finance system, or you will mail wrong numbers to everyone.\n\nStep 3: Create the schedule. Click Schedule, choose Weekly and select Monday at 07:00. The time follows the time zone of your profile, not the time zone of each recipient. A colleague in another country may therefore receive the message in the middle of the night.\n\nStep 4: Add recipients. Type the e-mail addresses or choose a group. People outside your company can receive the report only if an administrator has allowed external sharing. Attachments are limited to 5 MB; larger reports are sent as a link that expires after seven days.\n\nTroubleshooting. If nothing arrives on Monday, open the History tab. A status of 'Failed' usually means that the data source was offline at the scheduled time. The tool tries again twice, thirty minutes apart, and then gives up until the following week. You can also press 'Run now' to send the report by hand.\n\nBefore you leave this tutorial, give the schedule a clear name, such as the team and the day of delivery. Colleagues who share the workspace will see it in the list, and a vague title like 'report 2' helps no one. If you move to another team, transfer the schedule to a new owner. Schedules that belong to a disabled account stop running without any notice.\"\n\nThe main purpose of the text is to:",
+  "alternativas": [
+   "warn administrators about attacks on external sharing.",
+   "teach a reader how to automate the delivery of a report.",
+   "compare the figures of the reporting tool with those of a finance system.",
+   "announce the new features found in the latest version of the tool.",
+   "explain the licence and the price of the Editor role."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"teach a reader how to automate the delivery of a report.\" guia passo a passo de agendamento.\n\"warn administrators about attacks on external sharing.\": não há ataque citado.\n\"compare the figures of the reporting tool with those of a finance system.\": o sistema financeiro serve para conferir os totais.\n\"announce the new features found in the latest version of the tool.\": não são notas de versão.\n\"explain the licence and the price of the Editor role.\": não há licença nem preço."
+ },
+ {
+  "id": "I070",
+  "capitulo": "08-generos-de-documentacao",
+  "enunciado": "Changelog entry: \"2.7.0 - Changed: the search box now ignores accents. Deprecated: the XML export; it is going to disappear in 3.0. Fixed: dates were shown one day early for some users.\"\n\nA school still depends on the XML export. After installing 2.7.0, it:",
+  "alternativas": [
+   "receives a new XML format with accents removed.",
+   "must wait for 3.0 to export any data again.",
+   "has to convert the old files before searching.",
+   "loses the XML export on the very day of the installation.",
+   "can go on exporting, but should plan another format."
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"can go on exporting, but should plan another format.\" \"deprecated\": funciona, com saída anunciada para a 3.0.\n\"receives a new XML format with accents removed.\": quem ignora acentos é a busca.\n\"must wait for 3.0 to export any data again.\": é na 3.0 que o XML some.\n\"has to convert the old files before searching.\": a busca não tem relação com a exportação.\n\"loses the XML export on the very day of the installation.\": isso estaria em \"Removed\"."
+ },
+ {
+  "id": "I071",
+  "capitulo": "08-generos-de-documentacao",
+  "enunciado": "According to the conventions of Linux man pages, in which section would you look for the format of a configuration file?",
+  "alternativas": [
+   "Section 8.",
+   "Section 5.",
+   "Section 3.",
+   "Section 1.",
+   "Section 6."
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"Section 5.\" a 5 é de formatos de arquivo.\n\"Section 8.\": administração do sistema.\n\"Section 3.\": funções de biblioteca.\n\"Section 1.\": comandos de usuário.\n\"Section 6.\": jogos."
+ },
+ {
+  "id": "I072",
+  "capitulo": "08-generos-de-documentacao",
+  "enunciado": "A licence states: \"In no event shall the authors be liable for any damages.\" This sentence:",
+  "alternativas": [
+   "limits the responsibility of the authors for losses.",
+   "forbids the use of the program in companies.",
+   "promises a refund to users who suffer losses.",
+   "guarantees that the program causes no harm.",
+   "obliges users to report any damages to the authors in writing."
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"limits the responsibility of the authors for losses.\" \"liable\" é responsável juridicamente: os autores não respondem pelos danos.\n\"forbids the use of the program in companies.\": não restringe o uso.\n\"promises a refund to users who suffer losses.\": não há promessa de reembolso.\n\"guarantees that the program causes no harm.\": ela não garante; apenas afasta a responsabilidade.\n\"obliges users to report any damages to the authors in writing.\": não cria dever de avisar."
+ }
 ]
