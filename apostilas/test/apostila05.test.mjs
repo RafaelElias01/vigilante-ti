@@ -74,3 +74,46 @@ test('formatos da banca: afirmativas com IV, todas corretas, EXCETO e lacunas', 
   assert.ok(com((q) => q.enunciado.includes('EXCETO')) >= 6);
   assert.ok(com((q) => q.enunciado.includes('lacunas') || q.enunciado.startsWith('Preencha')) >= 8);
 });
+
+// Revisão do PR 81: em 16 de 18 questões com I a IV a certa era a única "Apenas" com três itens.
+const itens = (a) => (/^Todas/.test(a) ? ['I', 'II', 'III', 'IV'] : a.replace(/^Apenas /, '').split(/, | e /));
+const comQuatro = questoes.filter((q) => /\nIV\. /.test(q.enunciado));
+
+test('I a IV: o tamanho da alternativa certa não a denuncia', () => {
+  const porTamanho = [0, 0, 0, 0, 0];
+  for (const q of comQuatro) {
+    const tamanhos = q.alternativas.map((a) => itens(a).length);
+    const certa = tamanhos[q.correta];
+    porTamanho[certa]++;
+    const trios = tamanhos.filter((t) => t === 3).length;
+    assert.notEqual(trios, 1, `${q.id}: um trio só`);
+    if (certa === 4) assert.ok(trios >= 2, `${q.id}: "Todas" certa precisa de trios entre as erradas`);
+    else assert.ok(tamanhos.filter((t) => t === certa).length >= 2, `${q.id}: a certa é a única com ${certa} itens`);
+  }
+  for (let t = 1; t <= 4; t++) {
+    assert.ok(porTamanho[t] >= 2, `quase nunca há ${t} afirmativas verdadeiras`);
+    assert.ok(porTamanho[t] / comQuatro.length <= 0.4, `${porTamanho[t]} de ${comQuatro.length} com ${t} verdadeiras`);
+  }
+});
+
+test('I a IV: nem "Todas" nem a votação das afirmativas entregam o gabarito', () => {
+  const comTodas = comQuatro.filter((q) => q.alternativas.some((a) => /^Todas/.test(a)));
+  const certaTodas = comTodas.filter((q) => /^Todas/.test(q.alternativas[q.correta])).length;
+  assert.ok(certaTodas * 2 <= comTodas.length, `"Todas" certa em ${certaTodas} de ${comTodas.length}`);
+  // Quem não sabe nada e escolhe a alternativa com as afirmativas mais repetidas não pode passar de 40%.
+  const acertos = comQuatro.reduce((soma, q) => {
+    const sets = q.alternativas.map(itens);
+    const votos = (s) => s.reduce((v, i) => v + sets.filter((o) => o.includes(i)).length, 0) / s.length;
+    const notas = sets.map(votos);
+    const melhores = notas.filter((n) => n === Math.max(...notas)).length;
+    return soma + (notas[q.correta] === Math.max(...notas) ? 1 / melhores : 0);
+  }, 0);
+  assert.ok(acertos / comQuatro.length <= 0.4, `votação acerta ${acertos.toFixed(1)} de ${comQuatro.length}`);
+});
+
+test('blocos novos têm desenho', () => {
+  for (const [cap, titulo] of [['01', 'Serviços de segurança'], ['02', 'Prevenção contra códigos maliciosos'], ['03', 'Prevenção contra phishing'], ['03', 'Prevenção contra os ataques'], ['14', 'Treino discursivo']]) {
+    const bloco = caps[cap].slice(caps[cap].indexOf(`<h3>${titulo}`)).split('<h3>')[1];
+    assert.match(bloco, /<svg[\s\S]*?<title>/, `${cap}: ${titulo}`);
+  }
+});

@@ -240,16 +240,16 @@
   {
     "id": "S018",
     "capitulo": "02-codigos-maliciosos",
-    "enunciado": "Sobre a prevenção contra códigos maliciosos (malware), considere as afirmativas:\nI. Manter programas com as correções aplicadas reduz a infecção por exploração de vulnerabilidades.\nII. Como o antimalware atualizado detecta todos os códigos novos, o usuário pode abrir qualquer anexo examinado por ele.\nIII. Desligar a auto-execução de mídias removíveis fecha uma das vias de infecção.\nIV. O firewall pessoal ajuda a barrar ataques que chegam pela rede, mas não substitui o antimalware.\nQuais estão corretas?",
+    "enunciado": "Sobre a prevenção contra códigos maliciosos (malware), considere as afirmativas:\nI. Aplicar as correções dos programas fecha uma via usada por worms e outros códigos maliciosos.\nII. Com antimalware atualizado e firewall pessoal ligado, anexos de remetentes conhecidos podem ser abertos sem outro cuidado.\nIII. Desligar a auto-execução de mídias removíveis fecha uma das vias de infecção.\nIV. Contra ransomware, o backup mais seguro é o que fica sempre conectado ao computador, por estar mais atualizado.\nQuais estão corretas?",
     "alternativas": [
-      "Apenas I e II",
+      "Apenas I, II e IV",
+      "Apenas II, III e IV",
+      "Apenas I e III",
       "Apenas II e IV",
-      "Todas estão corretas",
-      "Apenas I, III e IV",
-      "Apenas III"
+      "Todas estão corretas"
     ],
-    "correta": 3,
-    "comentario": "Certa: I, III e IV. I fecha a via das vulnerabilidades; III fecha a da mídia removível; IV descreve o papel do firewall. II é falsa: a Cartilha do CERT.br avisa que códigos novos podem surgir mais rápido que a atualização dos mecanismos, então antimalware não dispensa cuidado. As combinações com II ou que deixam de fora uma das verdadeiras estão erradas."
+    "correta": 2,
+    "comentario": "Certa: I e III. I fecha a via das vulnerabilidades e III a da mídia removível. II é falsa: a conta do remetente pode ter sido invadida e códigos novos podem passar pelo antimalware. IV é falsa: a cópia sempre conectada pode ser cifrada junto; o indicado é o backup offline, testado. Os conjuntos com II ou IV estão errados."
   },
   {
     "id": "S019",
@@ -296,16 +296,16 @@
   {
     "id": "S022",
     "capitulo": "03-ataques-e-golpes",
-    "enunciado": "Sobre a prevenção de ataques na internet, considere as afirmativas:\nI. Desconfiar quando, ao digitar o endereço correto, o navegador é levado a outra página que pede uma ação suspeita é um cuidado contra pharming.\nII. A varredura de redes (scan) é sempre ilegal, por isso não existe uso legítimo dela.\nIII. Cifrar o que trafega, com HTTPS, SSH ou VPN, deixa ilegível o conteúdo capturado por um sniffer.\nIV. Senha longa e única, bloqueio após várias falhas e dois fatores dificultam o ataque de força bruta.\nQuais estão corretas?",
+    "enunciado": "Sobre a prevenção de ataques na internet, considere as afirmativas:\nI. Desconfiar quando, ao digitar o endereço correto, o navegador é levado a outra página que pede uma ação suspeita é um cuidado contra pharming.\nII. Uma varredura (scan) que só identifica computadores ativos e serviços é legítima mesmo sem autorização, porque não altera nada.\nIII. Cifrar o que trafega, com HTTPS, SSH ou VPN, deixa ilegível o conteúdo capturado por um sniffer.\nIV. Senha longa e única, bloqueio após várias falhas e dois fatores dificultam o ataque de força bruta.\nQuais estão corretas?",
     "alternativas": [
-      "Apenas I e II",
-      "Apenas II e III",
-      "Todas estão corretas",
       "Apenas I, III e IV",
-      "Apenas IV"
+      "Apenas I, II e III",
+      "Apenas II, III e IV",
+      "Apenas III e IV",
+      "Todas estão corretas"
     ],
-    "correta": 3,
-    "comentario": "Certa: I, III e IV. I é o sinal de pharming que a Cartilha descreve; III: a criptografia não impede a captura, mas impede a leitura; IV são barreiras contra tentativa e erro. II é falsa: o scan também é usado por pessoas autorizadas, para conferir a segurança da rede. Qualquer conjunto com II está errado."
+    "correta": 0,
+    "comentario": "Certa: I, III e IV. I é o sinal de pharming que a Cartilha descreve; III: a criptografia não impede a captura, mas impede a leitura; IV são barreiras contra tentativa e erro. II é falsa: o uso legítimo da varredura é o de quem está autorizado; sem autorização, ela serve para preparar ataques. Os conjuntos com II estão errados e \"III e IV\" deixa o pharming de fora."
   },
   {
     "id": "S023",
@@ -520,16 +520,16 @@
   {
     "id": "S038",
     "capitulo": "04-criptografia",
-    "enunciado": "Sobre a troca de chaves e a criptografia híbrida, considere as afirmativas:\nI. O Diffie-Hellman permite que duas partes combinem uma chave secreta por um canal inseguro.\nII. Sem um mecanismo que autentique as partes, o Diffie-Hellman pode ser vulnerável a um atacante no meio da comunicação.\nIII. No TLS 1.3, o certificado e a assinatura do servidor servem para autenticá-lo na negociação.\nIV. Por ser assimétrico, o Diffie-Hellman é usado para cifrar diretamente os arquivos grandes transferidos.\nQuais estão corretas?",
+    "enunciado": "Sobre a troca de chaves e a criptografia híbrida, considere as afirmativas:\nI. No Diffie-Hellman, uma parte cifra a chave secreta com a chave pública da outra e a envia pela rede.\nII. Sem um mecanismo que autentique as partes, o Diffie-Hellman pode ser vulnerável a um atacante no meio da comunicação.\nIII. No TLS 1.3, o certificado e a assinatura do servidor servem para autenticá-lo na negociação.\nIV. No TLS 1.3, a chave de sessão que cifra os dados é a própria chave privada do certificado do servidor.\nQuais estão corretas?",
     "alternativas": [
+      "Apenas I, III e IV",
+      "Apenas I, II e IV",
+      "Apenas I e II",
       "Apenas I e IV",
-      "Apenas II e IV",
-      "Todas estão corretas",
-      "Apenas III",
-      "Apenas I, II e III"
+      "Apenas II e III"
     ],
     "correta": 4,
-    "comentario": "Certa: I, II e III. I é o papel do DH; II: sem autenticação, o atacante pode combinar uma chave com cada lado (RFC 4949); III: é o que o TLS faz. IV é falsa: o DH só combina a chave; quem cifra os dados é o algoritmo simétrico, mais rápido. Os conjuntos com IV erram por isso."
+    "comentario": "Certa: II e III. II: sem autenticação, o atacante pode combinar uma chave com cada lado (RFC 4949); III é o papel do certificado no TLS. I é falsa: no Diffie-Hellman o segredo não viaja, as duas partes o calculam; cifrar e enviar a chave é transporte de chave, como se fazia com RSA. IV é falsa: a chave de sessão é nova, combinada com (EC)DHE, e a chave privada nunca é usada para cifrar o tráfego."
   },
   {
     "id": "S039",
@@ -618,16 +618,16 @@
   {
     "id": "S045",
     "capitulo": "05-hash-e-assinatura-digital",
-    "enunciado": "Sobre a assinatura digital, considere as afirmativas:\nI. O autor assina com a sua chave privada e a verificação usa a chave pública dele.\nII. Ela dá integridade, autenticidade e não repúdio ao documento.\nIII. Por usar criptografia assimétrica, ela torna o conteúdo do documento sigiloso.\nIV. Quem tem a chave pública do autor consegue gerar assinaturas em nome dele.\nQuais estão corretas?",
+    "enunciado": "Sobre a assinatura digital, considere as afirmativas:\nI. O autor assina com a chave pública do destinatário, que confere a assinatura com a própria chave privada.\nII. Ela dá integridade, autenticidade e não repúdio ao documento.\nIII. Assinar um documento também o cifra, porque o resumo cifrado passa a proteger o conteúdo.\nIV. Inserir a imagem escaneada da assinatura manuscrita equivale a assinar digitalmente.\nQuais estão corretas?",
     "alternativas": [
+      "Apenas I",
+      "Apenas II",
       "Apenas I e III",
-      "Apenas II e IV",
-      "Apenas I e II",
-      "Todas estão corretas",
-      "Apenas III e IV"
+      "Apenas III e IV",
+      "Apenas I e IV"
     ],
-    "correta": 2,
-    "comentario": "Certa: I e II. III é falsa: assinar não esconde o documento; para sigilo é preciso cifrar com a chave pública do destinatário. IV é falsa: a chave pública só verifica; gerar assinatura exige a privada. Os conjuntos que incluem III ou IV estão errados."
+    "correta": 1,
+    "comentario": "Certa: só a II. I é falsa: assina-se com a chave privada do autor e confere-se com a pública dele. III é falsa: o que se cifra é o resumo; o documento continua legível. IV é falsa: assinatura digitalizada é só uma imagem, sem as garantias da assinatura digital."
   },
   {
     "id": "S046",
@@ -744,16 +744,16 @@
   {
     "id": "S054",
     "capitulo": "06-certificado-digital-e-icp-brasil",
-    "enunciado": "Uma servidora perdeu o token A3 em 10/03 e pediu a revogação no mesmo dia. Sobre a validade do certificado, considere as afirmativas:\nI. Mesmo dentro do período de validade, o certificado revogado não deve ser aceito para assinaturas novas.\nII. A consulta à LCR ou ao OCSP permite saber que ele foi revogado.\nIII. Basta verificar as datas de início e fim do certificado para saber se está válido.\nIV. A verificação precisa validar também a cadeia de certificação até uma raiz confiável.\nQuais estão corretas?",
+    "enunciado": "Uma servidora perdeu o token A3 em 10/03 e pediu a revogação no mesmo dia. Considere as afirmativas:\nI. Mesmo dentro do período de validade, o certificado revogado não deve ser aceito para assinaturas novas.\nII. A consulta à LCR ou ao OCSP permite saber que ele foi revogado.\nIII. Uma assinatura feita antes da revogação, com carimbo do tempo anterior a ela, pode continuar comprovada.\nIV. A verificação precisa validar também a cadeia de certificação até uma raiz confiável.\nQuais estão corretas?",
     "alternativas": [
-      "Apenas I e III",
       "Apenas I, II e IV",
-      "Apenas II e III",
+      "Apenas I, II e III",
+      "Apenas II, III e IV",
       "Todas estão corretas",
-      "Apenas III"
+      "Apenas II e IV"
     ],
-    "correta": 1,
-    "comentario": "Certa: I, II e IV. Revogado é cancelado antes do vencimento; a LCR (lista periódica) e o OCSP (consulta online) informam a situação; e a validação sobe a cadeia até a raiz. III é falsa: as datas não mostram a revogação. Os conjuntos com III estão errados."
+    "correta": 3,
+    "comentario": "Certa: todas. Revogado é cancelado antes do vencimento; a LCR (lista periódica) e o OCSP (consulta online) informam a situação; o carimbo do tempo mostra que o documento já existia assinado antes da revogação; e a validação sobe a cadeia até a raiz. Quem marca só três deixa de fora uma frase verdadeira."
   },
   {
     "id": "S055",
@@ -1164,16 +1164,16 @@
   {
     "id": "S084",
     "capitulo": "09-backup-e-continuidade",
-    "enunciado": "Um analista apagou por engano uma pasta num servidor com RAID 1. Considere as afirmativas:\nI. O espelhamento replica a exclusão no outro disco, por isso o RAID 1 não recupera a pasta.\nII. O RAID 1 protege contra a falha de um disco do par.\nIII. O RAID dispensa backup, pois mantém duas cópias dos dados.\nIV. Um backup separado e anterior ao erro permite restaurar a pasta.\nQuais estão corretas?",
+    "enunciado": "Um analista apagou por engano uma pasta num servidor com RAID 1. Considere as afirmativas:\nI. O espelhamento mantém no segundo disco a versão anterior por algum tempo, o que permite recuperar a pasta.\nII. O RAID 1 protege contra a falha de um disco do par.\nIII. Sincronizar a pasta com a nuvem equivale a backup, porque a cópia fica fora do equipamento.\nIV. Um backup separado e anterior ao erro permite restaurar a pasta.\nQuais estão corretas?",
     "alternativas": [
+      "Apenas I, II e III",
+      "Apenas I, III e IV",
       "Apenas I e III",
-      "Apenas II e III",
-      "Todas estão corretas",
-      "Apenas IV",
-      "Apenas I, II e IV"
+      "Apenas II e IV",
+      "Apenas I e II"
     ],
-    "correta": 4,
-    "comentario": "Certa: I, II e IV. O espelho copia tudo, inclusive o erro; protege contra disco queimado; e só uma cópia separada de um momento anterior desfaz a exclusão. III é falsa: redundância não é backup. Os conjuntos com III estão errados."
+    "correta": 3,
+    "comentario": "Certa: II e IV. O RAID 1 protege contra disco queimado, e só uma cópia separada de um momento anterior desfaz a exclusão. I é falsa: o espelho replica a exclusão na mesma hora. III é falsa: a sincronização também leva a exclusão para a nuvem. Os conjuntos com I ou III estão errados."
   },
   {
     "id": "S085",
@@ -1262,16 +1262,16 @@
   {
     "id": "S091",
     "capitulo": "10-normas-iso-27001-e-27002",
-    "enunciado": "Sobre a seção de segurança em recursos humanos da ISO/IEC 27002 (versão 2005), conforme o resumo do TCU, considere as afirmativas:\nI. Orienta a definição de papéis e responsabilidades, a seleção de pessoal e os termos e condições de contratação.\nII. Inclui conscientização, educação e treinamento, além de processo disciplinar.\nIII. No encerramento ou mudança da contratação, trata de devolução de ativos e retirada de direitos de acesso.\nIV. Não alcança fornecedores nem terceiros, apenas servidores efetivos.\nQuais estão corretas?",
+    "enunciado": "Sobre a seção de segurança em recursos humanos da ISO/IEC 27002 (versão 2005), conforme o resumo do TCU, considere as afirmativas:\nI. Orienta a definição de papéis e responsabilidades, a seleção de pessoal e os termos e condições de contratação.\nII. Inclui conscientização, educação e treinamento, além de processo disciplinar.\nIII. No encerramento da contratação, trata de devolução de ativos e retirada de direitos de acesso.\nIV. A mudança de função fica fora da seção, que cuida apenas da admissão e do desligamento.\nQuais estão corretas?",
     "alternativas": [
-      "Apenas I e IV",
+      "Apenas I, II e IV",
       "Apenas I, II e III",
-      "Apenas III",
-      "Todas estão corretas",
-      "Apenas II e IV"
+      "Apenas I, III e IV",
+      "Apenas II e III",
+      "Todas estão corretas"
     ],
     "correta": 1,
-    "comentario": "Certa: I, II e III descrevem o antes, o durante e a saída ou mudança. IV é falsa: a seção busca que funcionários, fornecedores e terceiros entendam suas responsabilidades. Os conjuntos com IV estão errados e os que omitem I, II ou III ficam incompletos."
+    "comentario": "Certa: I, II e III descrevem o antes, o durante e a saída. IV é falsa: a seção abrange também a nomeação e a mudança de funções. Os conjuntos com IV estão errados e \"II e III\" deixa o antes da contratação de fora."
   },
   {
     "id": "S092",
@@ -1304,16 +1304,16 @@
   {
     "id": "S094",
     "capitulo": "10-normas-iso-27001-e-27002",
-    "enunciado": "Sobre a gestão de ativos na ISO/IEC 27002 (versão 2005), conforme o resumo do TCU, considere as afirmativas:\nI. Prevê o inventário dos ativos e a definição de seus proprietários.\nII. Inclui regras para o uso dos ativos.\nIII. Trata da classificação da informação e de procedimentos de rotulação e tratamento.\nIV. Dispensa a definição de proprietário quando o ativo já está no inventário.\nQuais estão corretas?",
+    "enunciado": "Sobre a gestão de ativos na ISO/IEC 27002 (versão 2005), conforme o resumo do TCU, considere as afirmativas:\nI. Prevê o inventário dos ativos e a definição de seus proprietários.\nII. Inclui regras para o uso dos ativos.\nIII. Faz recomendações sobre rotulação e tratamento da informação.\nIV. Busca assegurar que a informação seja classificada conforme o nível adequado de proteção.\nQuais estão corretas?",
     "alternativas": [
-      "Apenas I e IV",
       "Apenas I, II e III",
-      "Apenas II e IV",
-      "Todas estão corretas",
-      "Apenas III"
+      "Apenas I, III e IV",
+      "Apenas II, III e IV",
+      "Apenas I e III",
+      "Todas estão corretas"
     ],
-    "correta": 1,
-    "comentario": "Certa: I, II e III. O inventário vem junto com o proprietário e as regras de uso; a classificação orienta rótulo e tratamento. IV é falsa: estar listado não basta, o ativo precisa de um responsável. Os conjuntos com IV estão errados."
+    "correta": 4,
+    "comentario": "Certa: todas. A seção junta duas coisas: a responsabilidade pelos ativos (inventário, proprietário e regras de uso) e a classificação da informação (nível de proteção, rótulo e tratamento). Marcar só três deixa de fora uma frase verdadeira."
   },
   {
     "id": "S095",
@@ -1444,16 +1444,16 @@
   {
     "id": "S104",
     "capitulo": "11-gestao-de-riscos-e-incidentes",
-    "enunciado": "Ransomware numa prefeitura, pelo ciclo do NIST SP 800-61 revisão 2, considere as afirmativas:\nI. Manter backups offline testados e um plano escrito é parte da preparação.\nII. Isolar as máquinas infectadas da rede é parte da contenção.\nIII. A reunião de lições aprendidas é a atividade pós-incidente.\nIV. A detecção e análise só começa depois de concluída a recuperação.\nQuais estão corretas?",
+    "enunciado": "Ransomware numa prefeitura, pelo ciclo do NIST SP 800-61 revisão 2, considere as afirmativas:\nI. Escrever o plano de resposta e testar os backups são atividades da fase de contenção.\nII. Isolar as máquinas infectadas da rede é parte da contenção.\nIII. A reunião de lições aprendidas é a atividade pós-incidente.\nIV. A equipe erradica o malware antes de confirmar o incidente e medir o alcance na detecção e análise.\nQuais estão corretas?",
     "alternativas": [
+      "Apenas II e III",
+      "Apenas I, II e IV",
+      "Apenas I, III e IV",
       "Apenas I e IV",
-      "Apenas II e IV",
-      "Apenas I, II e III",
-      "Todas estão corretas",
-      "Apenas III"
+      "Todas estão corretas"
     ],
-    "correta": 2,
-    "comentario": "Certa: I, II e III. IV é falsa: a sequência é preparação; detecção e análise; contenção, erradicação e recuperação; e atividade pós-incidente, que realimenta a preparação. Os conjuntos com IV estão errados."
+    "correta": 0,
+    "comentario": "Certa: II e III. I é falsa: plano e backups testados são preparação, feita antes do incidente. IV é falsa: primeiro se detecta e analisa, depois vêm contenção, erradicação e recuperação. Os conjuntos com I ou IV estão errados."
   },
   {
     "id": "S105",
@@ -1682,16 +1682,16 @@
   {
     "id": "S121",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "Sobre a ISO/IEC 27011, considere as afirmativas:\nI. É um código de prática de controles de segurança baseados na ISO/IEC 27002 para organizações de telecomunicações.\nII. É publicada em conjunto com a UIT, onde recebe o nome ITU-T X.1051.\nIII. Estabelece os requisitos certificáveis de um sistema de gestão que substitui a ISO/IEC 27001 nas telecomunicações.\nIV. A segurança da informação no setor de saúde é objeto da ISO 27799, não da 27011.\nQuais estão corretas?",
+    "enunciado": "Sobre a ISO/IEC 27011, considere as afirmativas:\nI. Estabelece requisitos certificáveis de um sistema de gestão que substitui a ISO/IEC 27001 nas operadoras.\nII. É o código de prática baseado na ISO/IEC 27002 para organizações que usam serviços em nuvem.\nIII. É publicada em conjunto com a UIT, onde recebe o nome ITU-T X.1051.\nIV. A edição de 2024 continua organizada pelos controles da ISO/IEC 27002:2013.\nQuais estão corretas?",
     "alternativas": [
-      "Apenas I, II e IV",
-      "Apenas I e III",
-      "Apenas III e IV",
-      "Todas estão corretas",
-      "Apenas II"
+      "Apenas I",
+      "Apenas I e II",
+      "Apenas II e IV",
+      "Apenas III",
+      "Apenas I e IV"
     ],
-    "correta": 0,
-    "comentario": "Certa: I, II e IV. A 27011 adapta os controles da 27002 à telecom (ITU-T X.1051) e não cria um sistema de gestão novo nem substitui a 27001, por isso III é falsa. IV é verdadeira: saúde é a 27799. Os conjuntos com III estão errados e os outros ficam incompletos. Para guardar: 27011 = 27002 aplicada a telecom; 27017 é nuvem e 27018 é dado pessoal em nuvem."
+    "correta": 3,
+    "comentario": "Certa: só a III. I é falsa: a 27011 é código de prática e não substitui a 27001. II é falsa: o público são as organizações de telecomunicações; nuvem é a 27017. IV é falsa: a edição de 2024 já se alinha à 27002:2022. Para guardar: 27011 = 27002 aplicada a telecom."
   },
   {
     "id": "S122",
@@ -1710,16 +1710,16 @@
   {
     "id": "S123",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "Sobre a seleção de controles de segurança, considere as afirmativas:\nI. Os requisitos vêm da avaliação de riscos, de obrigações legais, regulatórias e contratuais e dos objetivos do negócio.\nII. Todos os controles do Anexo A da ISO/IEC 27001 devem ser implantados, sem exceção.\nIII. A exclusão de um controle do Anexo A precisa ser justificada na Declaração de Aplicabilidade.\nIV. A organização pode adotar controles de outras fontes ou criados por ela.\nQuais estão corretas?",
+    "enunciado": "Sobre a seleção de controles de segurança, considere as afirmativas:\nI. Os requisitos vêm da avaliação de riscos, de obrigações legais, regulatórias e contratuais e dos objetivos do negócio.\nII. Um controle do Anexo A pode ser excluído sem justificativa quando o seu custo for alto.\nIII. A exclusão de um controle do Anexo A precisa ser justificada na Declaração de Aplicabilidade.\nIV. A organização pode adotar controles de outras fontes ou criados por ela.\nQuais estão corretas?",
     "alternativas": [
-      "Apenas I e II",
-      "Apenas II e III",
-      "Todas estão corretas",
-      "Apenas IV",
-      "Apenas I, III e IV"
+      "Apenas I, II e IV",
+      "Apenas I, III e IV",
+      "Apenas II, III e IV",
+      "Apenas I e IV",
+      "Todas estão corretas"
     ],
-    "correta": 4,
-    "comentario": "Certa: I, III e IV. São as três fontes de requisitos, a justificativa de exclusão na SoA e a liberdade de usar outras fontes. II é falsa: o Anexo A serve para conferir se nada necessário ficou de fora, não para obrigar item por item. Conjuntos com II estão errados. Na prova, desconfie de \"todos\", \"sem exceção\" e \"somente\": a seleção de controles é guiada por risco."
+    "correta": 1,
+    "comentario": "Certa: I, III e IV. São as três fontes de requisitos, a justificativa de exclusão na SoA e a liberdade de usar outras fontes. II é falsa: o custo pode motivar a decisão, mas a exclusão continua precisando de justificativa. Na prova, desconfie de \"sem justificativa\", \"todos\" e \"somente\"."
   },
   {
     "id": "S124",
@@ -1738,16 +1738,16 @@
   {
     "id": "S125",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "Sobre o plano de contingência de TI, considere as afirmativas:\nI. Descreve como manter ou restabelecer um serviço de TI durante uma falha.\nII. A análise de impacto no negócio (BIA) é feita depois do plano, que a alimenta.\nIII. Testes, treinamentos e exercícios fazem parte do trabalho com o plano.\nIV. Aplica-se somente a ataques de negação de serviço.\nQuais estão corretas?",
+    "enunciado": "Sobre o plano de contingência de TI, considere as afirmativas:\nI. Descreve como manter ou restabelecer um serviço de TI durante uma falha.\nII. A análise de impacto no negócio (BIA) vem depois dos testes, porque mede o impacto observado nos exercícios.\nIII. Testes, treinamentos e exercícios fazem parte do trabalho com o plano.\nIV. Depois de aprovado, o plano só precisa ser revisto quando ocorre um desastre real.\nQuais estão corretas?",
     "alternativas": [
+      "Apenas I, II e IV",
+      "Apenas II, III e IV",
       "Apenas II e IV",
       "Apenas I e II",
-      "Apenas I e III",
-      "Todas estão corretas",
-      "Apenas III e IV"
+      "Apenas I e III"
     ],
-    "correta": 2,
-    "comentario": "Certa: I e III. II é falsa: a BIA vem antes e define prioridades e tempos que o plano usa. IV é falsa: queima de servidor, alagamento e queda de energia também são contingências. Os conjuntos com II ou IV estão errados. Ordem útil: a BIA diz o que é crítico e em quanto tempo volta; o plano diz como voltar; o teste prova que funciona."
+    "correta": 4,
+    "comentario": "Certa: I e III. II é falsa: a BIA vem antes e define o que é crítico e em quanto tempo precisa voltar. IV é falsa: a manutenção do plano é etapa permanente. Ordem útil: a BIA diz o que é crítico; o plano diz como voltar; o teste prova que funciona."
   },
   {
     "id": "S126",
@@ -1766,16 +1766,16 @@
   {
     "id": "S127",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "Sobre os sites alternativos, considere as afirmativas:\nI. O site quente está dimensionado e configurado com hardware, infraestrutura e pessoal de apoio.\nII. O site morno não tem nenhum equipamento instalado.\nIII. O site frio tem espaço e infraestrutura, como energia e comunicação, sem os equipamentos de TI.\nIV. O site espelhado é totalmente redundante, com espelhamento automático em tempo real.\nQuais estão corretas?",
+    "enunciado": "Sobre os sites alternativos, considere as afirmativas:\nI. O site quente está dimensionado e configurado com hardware, infraestrutura e pessoal de apoio.\nII. O site morno é parcialmente equipado, com parte ou todo o hardware necessário.\nIII. O site frio tem espaço e infraestrutura, como energia e comunicação, sem os equipamentos de TI.\nIV. O site espelhado é totalmente redundante, com espelhamento automático em tempo real.\nQuais estão corretas?",
     "alternativas": [
       "Apenas I, III e IV",
-      "Apenas I e II",
-      "Apenas II e III",
+      "Apenas I, II e III",
       "Todas estão corretas",
-      "Apenas IV"
+      "Apenas II, III e IV",
+      "Apenas I e III"
     ],
-    "correta": 0,
-    "comentario": "Certa: I, III e IV. II é falsa: o morno é parcialmente equipado, com parte ou todo o hardware; sem equipamento é o frio. Os conjuntos com II estão errados. Escada para memorizar, do mais lento ao mais rápido: frio, morno, quente, espelhado; o custo sobe junto."
+    "correta": 2,
+    "comentario": "Certa: todas. Escada para memorizar, do mais lento ao mais rápido: frio (só o ambiente), morno (parte dos equipamentos), quente (pronto para assumir) e espelhado (tempo real); o custo sobe junto. Marcar só três deixa de fora um degrau."
   },
   {
     "id": "S128",
@@ -1808,16 +1808,16 @@
   {
     "id": "S130",
     "capitulo": "14-golpes-na-internet",
-    "enunciado": "Sobre o furto de identidade, considere as afirmativas:\nI. É o ato pelo qual uma pessoa tenta se passar por outra, para obter vantagem.\nII. Os dados podem vir de vazamentos, phishing, códigos maliciosos ou do que a própria pessoa publica.\nIII. A melhor forma de prevenção é evitar que o impostor tenha acesso aos seus dados e contas.\nIV. É o mesmo que redirecionar o DNS para levar a vítima a um site falso.\nQuais estão corretas?",
+    "enunciado": "Sobre o furto de identidade, considere as afirmativas:\nI. É o ato pelo qual uma pessoa tenta se passar por outra, para obter vantagem.\nII. Só ocorre quando o criminoso obtém fisicamente um documento da vítima.\nIII. Não há como preveni-lo dificultando o acesso do impostor aos dados; resta agir depois do golpe.\nIV. Consiste em redirecionar a navegação da vítima por uma alteração no DNS.\nQuais estão corretas?",
     "alternativas": [
-      "Apenas I e IV",
-      "Apenas II e IV",
-      "Todas estão corretas",
-      "Apenas I, II e III",
-      "Apenas III"
+      "Apenas I",
+      "Apenas III",
+      "Apenas I e II",
+      "Apenas I e III",
+      "Apenas II e IV"
     ],
-    "correta": 3,
-    "comentario": "Certa: I, II e III seguem a Cartilha do CERT.br. IV é falsa: redirecionar o DNS é pharming, um meio que pode servir ao golpe, mas não é o furto de identidade. Os conjuntos com IV estão errados e os demais deixam de fora afirmativa verdadeira. Sinais de alerta: cobrança de compra que você não fez, conta que não abriu e amigos recebendo pedidos de dinheiro do seu perfil."
+    "correta": 0,
+    "comentario": "Certa: só a I. II é falsa: os dados também vêm de vazamentos, phishing, códigos maliciosos e do que a pessoa publica. III é falsa: a melhor forma de impedir é justamente evitar que o impostor tenha acesso aos dados e às contas. IV é falsa: isso é pharming."
   },
   {
     "id": "S131",
@@ -1906,16 +1906,16 @@
   {
     "id": "S137",
     "capitulo": "14-golpes-na-internet",
-    "enunciado": "Sobre a exploração de vulnerabilidades e outros ataques, considere as afirmativas:\nI. Manter programas atualizados e desativar o que não é usado reduz a exposição a falhas conhecidas.\nII. Uma vulnerabilidade pode estar no projeto, na implementação ou na configuração de um programa.\nIII. Depois que o fabricante publica a correção, o computador que não a instalou fica protegido do mesmo jeito.\nIV. Varredura em redes pode ser feita por pessoa autorizada para descobrir falhas e corrigi-las.\nQuais estão corretas?",
+    "enunciado": "Sobre a exploração de vulnerabilidades e outros ataques, considere as afirmativas:\nI. Manter programas atualizados e desativar o que não é usado reduz a exposição a falhas conhecidas.\nII. Uma vulnerabilidade pode estar no projeto, na implementação ou na configuração de um programa.\nIII. Publicada a correção, a falha deixa de ser explorável mesmo nos computadores que ainda não a instalaram.\nIV. Varredura em redes pode ser feita por pessoa autorizada para descobrir falhas e corrigi-las.\nQuais estão corretas?",
     "alternativas": [
+      "Apenas I, II e III",
+      "Apenas II, III e IV",
+      "Apenas I e II",
       "Apenas I, II e IV",
-      "Apenas I e III",
-      "Apenas II e III",
-      "Todas estão corretas",
-      "Apenas III e IV"
+      "Todas estão corretas"
     ],
-    "correta": 0,
-    "comentario": "Certa: I, II e IV. III é falsa: a correção só protege quem a instala, e a falha publicada atrai atacantes. Os conjuntos com III estão errados. Repare na diferença: publicar a correção não protege ninguém, instalar protege."
+    "correta": 3,
+    "comentario": "Certa: I, II e IV. III é falsa: publicar a correção não protege ninguém, instalar protege; e a falha divulgada ainda atrai atacantes. Os conjuntos com III estão errados e \"I e II\" deixa a varredura legítima de fora."
   },
   {
     "id": "S138",
@@ -1950,7 +1950,7 @@
     "capitulo": "15-outros-riscos-e-mecanismos",
     "enunciado": "Sobre cuidados com códigos móveis, são recomendações adequadas, EXCETO:",
     "alternativas": [
-      "manter o navegador atualizado",
+      "manter o navegador atualizado, com as correções de segurança publicadas pelo fabricante aplicadas",
       "bloquear o que não for necessário",
       "aceitar qualquer pedido de instalação de componente, desde que venha com um certificado",
       "desconfiar de páginas que pedem a instalação de componentes",
@@ -1962,16 +1962,16 @@
   {
     "id": "S141",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "Uma extensão de \"cupom de desconto\" pede permissão para ler e alterar os dados de todos os sites visitados. Considere as afirmativas:\nI. Extensões são programas, em geral de terceiros, instalados no navegador para acrescentar funções.\nII. Como roda com as permissões do navegador, uma extensão maliciosa pode ler o que o usuário digita.\nIII. Instalar da loja oficial elimina por completo o risco, sem necessidade de conferir permissões.\nIV. Remover as extensões que não se usam reduz a exposição.\nQuais estão corretas?",
+    "enunciado": "Uma extensão de \"cupom de desconto\" pede permissão para ler e alterar os dados de todos os sites visitados. Considere as afirmativas:\nI. Extensões são partes do próprio navegador, desenvolvidas pelo mesmo fabricante dele.\nII. Como roda com as permissões do navegador, uma extensão maliciosa pode ler o que o usuário digita.\nIII. Uma extensão baixada da loja oficial dispensa a conferência das permissões pedidas.\nIV. Remover as extensões que não se usam reduz a exposição.\nQuais estão corretas?",
     "alternativas": [
+      "Apenas I, II e III",
+      "Apenas I, III e IV",
+      "Apenas II e IV",
       "Apenas I e III",
-      "Apenas III",
-      "Todas estão corretas",
-      "Apenas I, II e IV",
-      "Apenas II e III"
+      "Apenas I e II"
     ],
-    "correta": 3,
-    "comentario": "Certa: I, II e IV. III é falsa: a loja oficial reduz o risco, mas é preciso conferir as permissões pedidas. Os conjuntos com III estão errados. Regra prática: instalar da loja oficial, ler as permissões e remover o que não usa."
+    "correta": 2,
+    "comentario": "Certa: II e IV. I é falsa: extensões são, em geral, programas de terceiros. III é falsa: a loja oficial reduz o risco, mas as permissões precisam ser conferidas. Regra prática: instalar de fonte confiável, ler as permissões e remover o que não usa."
   },
   {
     "id": "S142",
@@ -1999,35 +1999,35 @@
       "consumir a banda da rede do órgão"
     ],
     "correta": 0,
-    "comentario": "Certa a exceção: o P2P não garante autenticidade nem ausência de malware, por isso isso não é um risco e sim uma garantia que não existe. As outras são riscos reais do compartilhamento ponto a ponto. Em órgão público, a política de segurança costuma proibir esses programas."
+    "comentario": "Certa a exceção: ter a garantia de que o arquivo é autêntico e sem malware não é um risco, e o P2P nem oferece essa garantia, porque os arquivos vêm de computadores desconhecidos. As outras quatro são riscos reais: código malicioso disfarçado, violação de direitos autorais, pastas expostas e consumo de banda. Em órgão público, a política de segurança costuma proibir esses programas."
   },
   {
     "id": "S144",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "Sobre o compartilhamento de recursos na rede, considere as afirmativas:\nI. Desabilitar o compartilhamento quando não for usado é recomendado.\nII. Compartilhar pelo tempo mínimo necessário e com permissão somente a quem precisa reduz o risco.\nIII. Dar permissão de gravação ao grupo \"Todos\" é o padrão seguro, porque evita senhas esquecidas.\nIV. Preferir somente leitura, quando basta, limita o estrago de um invasor ou de um malware.\nQuais estão corretas?",
+    "enunciado": "Sobre o compartilhamento de recursos na rede, considere as afirmativas:\nI. Desabilitar o compartilhamento quando não for usado é recomendado.\nII. Compartilhar apenas pelo tempo mínimo necessário reduz o risco.\nIII. Proteger com senha e dar permissão somente a quem precisa são cuidados recomendados.\nIV. Preferir somente leitura, quando basta, limita o estrago de um invasor ou de um malware.\nQuais estão corretas?",
     "alternativas": [
-      "Apenas I e III",
-      "Apenas III",
       "Apenas I, II e IV",
       "Todas estão corretas",
-      "Apenas II e III"
+      "Apenas I, III e IV",
+      "Apenas II, III e IV",
+      "Apenas I e II"
     ],
-    "correta": 2,
-    "comentario": "Certa: I, II e IV. III é falsa: acesso total a qualquer um permite apagar e alterar arquivos e espalhar código malicioso. Os conjuntos com III estão errados. Ideia central: menor privilégio também vale para pastas e impressoras."
+    "correta": 1,
+    "comentario": "Certa: todas. A ideia é a do menor privilégio aplicada a pastas e impressoras: ligar só quando precisa, pelo tempo necessário, para quem precisa e com o menor tipo de permissão. Marcar só três deixa de fora um cuidado válido."
   },
   {
     "id": "S145",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "Sobre o registro de eventos (logs), considere as afirmativas:\nI. Registra data, hora, origem e ação realizada.\nII. Relógio sincronizado ajuda a correlacionar eventos de máquinas diferentes.\nIII. Precisa ser protegido contra alteração, para servir na investigação.\nIV. Impede o ataque, como faz o firewall ao filtrar conexões.\nQuais estão corretas?",
+    "enunciado": "Sobre o registro de eventos (logs), considere as afirmativas:\nI. Registra data, hora, origem e ação realizada.\nII. Relógio sincronizado ajuda a correlacionar eventos de máquinas diferentes.\nIII. Precisa ser protegido contra alteração, para servir na investigação.\nIV. Por registrar o que já aconteceu, serve para investigar, mas não para detectar uso indevido.\nQuais estão corretas?",
     "alternativas": [
-      "Apenas I e IV",
-      "Apenas I, II e III",
-      "Apenas IV",
+      "Apenas I, II e IV",
+      "Apenas I, III e IV",
+      "Apenas III e IV",
       "Todas estão corretas",
-      "Apenas II e IV"
+      "Apenas I, II e III"
     ],
-    "correta": 1,
-    "comentario": "Certa: I, II e III. IV é falsa: log registra, para detectar e investigar; quem filtra conexões é o firewall. Os conjuntos com IV estão errados. Junto dos logs, guarde a ideia de auditoria: eles permitem saber quem fez o quê e quando."
+    "correta": 4,
+    "comentario": "Certa: I, II e III. IV é falsa: a análise dos registros serve tanto para detectar uso indevido quanto para investigar incidentes. Junto dos logs, guarde a ideia de auditoria: eles permitem saber quem fez o quê e quando."
   },
   {
     "id": "S146",

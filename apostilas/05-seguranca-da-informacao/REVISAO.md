@@ -340,3 +340,11 @@ caps. 2, 8, 12, 13 e 14; 47 questões reescritas (20 nos caps. 1 a 11 e 27 nos c
 `apostilas/test/apostila05.test.mjs`.
 
 Limite: as 47 questões foram relidas sem a marca da certa **por quem as escreveu**; não houve revisor independente.
+
+## Revisão do PR 81 (22/12/2026)
+
+Em 16 de 18 questões com afirmativas I a IV a certa era a única alternativa "Apenas" com três itens. As 18 foram
+refeitas: 1, 2, 3 ou 4 verdadeiras, falsas mais plausíveis e distratores do mesmo tamanho da certa; o teste
+`apostilas/test/apostila05.test.mjs` falha se o padrão voltar. Entraram desenhos nos blocos Serviços de segurança,
+Prevenção (caps. 2 e 3) e Treino discursivo, e o comentário da S143 foi reescrito. Sem resolução por revisor
+independente depois desta mudança.
