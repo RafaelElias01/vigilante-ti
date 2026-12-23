@@ -58,3 +58,28 @@ test('capítulos 13 a 22 cobram no formato da banca (afirmativas I, II, III)', (
     assert.ok(afirmativas.length >= 3, `${nome}: só ${afirmativas.length} questões de afirmativas`);
   }
 });
+
+// Achados da revisão do PR 79.
+const questao = (id) => questoes.find((q) => q.id === id);
+
+test('Lei 15.612, art. 20, II: parentesco sozinho não é impedimento', () => {
+  assert.ok(!cap('21-processo-administrativo-do-rs').includes('Impedimento inclui parente até o terceiro grau'));
+  tem('21-processo-administrativo-do-rs', 'não o parentesco sozinho');
+  assert.match(questao('D199').enunciado, /parente em terceiro grau que atuou como testemunha/);
+  assert.doesNotMatch(questao('D199').enunciado, /impedimento do servidor parente/);
+});
+
+test('sindicalizado: proteção a partir do registro; veto: Vice-Presidente do Senado', () => {
+  tem('14-principios-e-direitos-fundamentais', 'dispensado a partir do registro da candidatura');
+  tem('16-organizacao-dos-poderes', 'o Vice-Presidente do Senado (§§ 5º e 7º)');
+});
+
+test('comentários de D133 e D197 sem as frases confusas', () => {
+  assert.doesNotMatch(questao('D133').comentario, /por isso não é a resposta/);
+  assert.doesNotMatch(questao('D197').comentario, /como ocorre com a fórmula/);
+});
+
+test('nepotismo do Executivo é o da administração direta; licença especial exige tempos averbados', () => {
+  assert.ok(questao('D161').enunciado.includes('administração direta do Poder Executivo'));
+  tem('19-estatuto-dos-servidores-do-rs', 'averbados todos os tempos computáveis');
+});
