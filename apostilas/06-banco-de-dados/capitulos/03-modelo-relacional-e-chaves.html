@@ -1,5 +1,7 @@
 <h2>Modelo relacional e chaves</h2>
 
+<p><strong>○ Não caiu na prova do cargo de 2021.</strong> Ordem de estudo: 7º.</p>
+
 <p>O modelo relacional foi proposto por <strong>Edgar F. Codd</strong>, da IBM, em <strong>1970</strong> ("A Relational Model of Data for Large Shared Data Banks"). Tudo vira <strong>relação</strong> (tabela). É o modelo do <strong>projeto lógico</strong>.</p>
 
 <svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -160,7 +162,7 @@ INSERT INTO servidor
 );</code></pre>
 
 <h3>As 12 regras de Codd (só de passagem)</h3>
-<p>Em 1985, Codd publicou na revista Computerworld uma lista de regras para dizer se um SGBD é de fato relacional. Algumas fontes contam 13 (de 0 a 12). As que mais caem: regra 1, <strong>da informação</strong> (tudo é guardado como valor em tabela); regra 2, <strong>acesso garantido</strong> (tabela + chave primária + coluna chegam a qualquer valor); regra 3, <strong>tratamento sistemático de nulos</strong>; regra 4, <strong>catálogo on-line</strong> relacional; regras 8 e 9, <strong>independência física e lógica</strong>.</p>
+<p>Em 1985, Codd publicou na revista Computerworld uma lista de regras para dizer se um SGBD é de fato relacional. Algumas fontes contam 13 (de 0 a 12). Vale gravar estas: regra 1, <strong>da informação</strong> (tudo é guardado como valor em tabela); regra 2, <strong>acesso garantido</strong> (tabela + chave primária + coluna chegam a qualquer valor); regra 3, <strong>tratamento sistemático de nulos</strong>; regra 4, <strong>catálogo on-line</strong> relacional; regras 8 e 9, <strong>independência física e lógica</strong>.</p>
 
 <div class="atencao">
 <ul>
@@ -171,6 +173,16 @@ INSERT INTO servidor
 <li>No 1:N, a FK vai para o lado N, nunca para o lado 1.</li>
 <li>N:M gera tabela nova; multivalorado também.</li>
 <li>FK pode apontar para a própria tabela (autorrelacionamento: chefe de um servidor).</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ grau é o número de linhas → ✓ grau é o de <strong>colunas</strong>; linhas são a cardinalidade.</li>
+<li>✗ chave estrangeira não aceita NULL → ✓ aceita, salvo NOT NULL.</li>
+<li>✗ no 1:N a FK fica no lado 1 → ✓ fica no lado <strong>N</strong>.</li>
 </ul>
 </div>
 

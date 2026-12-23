@@ -977,3 +977,38 @@ Ainda NÃO CONFERIDO depois desta rodada: ver a seção "Revisão 2026-12-22" em
 ## Questões novas e complemento (22/12/2026)
 
 - Cap. 12, ROLAP/MOLAP/HOLAP (e B151 a B155): Microsoft, Analysis Services, "Partition storage modes and processing" — https://learn.microsoft.com/en-us/analysis-services/multidimensional-models-olap-logical-cube-objects/partitions-partition-storage-modes-and-processing — "The MOLAP storage mode causes the aggregations of the partition and a copy of its source data to be stored in a multidimensional structure"; "ROLAP does not cause a copy of the source data to be stored"; "Query response is generally slower with ROLAP storage"; "ROLAP enables users to view data in real time and can save storage space"; "HOLAP does not cause a copy of the source data to be stored". Descreve o produto da Microsoft; a classificação geral continua apoiada na Wikipédia (acima).
+
+## Correções da auditoria 06 (22/12/2026)
+
+Páginas baixadas inteiras com `curl` e buscadas por termo (acesso em 22/12/2026), salvo onde dito.
+
+### O que a prova do cargo cobrou (`prova-pge-rs-2021.json`)
+
+Caderno (cópia em agregador) e gabarito definitivo (site da PGE-RS), questões 25 a 28, 34, 36 e 38, gabarito D, C, B, E, A, B, A. O texto das questões não entra no repositório.
+
+### CAP e NoSQL (cap. 12)
+
+- Brewer, palestra PODC, 19/07/2000 — https://people.eecs.berkeley.edu/~brewer/cs262b-2004/PODC-keynote.pdf — "Forfeit Partitions ... Examples: Single-site databases, Cluster databases" (C e A); "Forfeit Availability ... Distributed databases, Distributed locking, Majority protocols". A frase "relacionais tradicionais priorizam C e A" é a resposta oficial da questão 38; o slide de Brewer é o apoio técnico (fala em banco de um só local, não usa a palavra "relacional").
+- Elastic, 8.7 — https://www.elastic.co/guide/en/elasticsearch/reference/8.7/documents-indices.html — "Elasticsearch is a distributed document store". A página avisa que não é mais atualizada.
+- Cassandra, garantias — https://cassandra.apache.org/doc/latest/cassandra/architecture/guarantees.html — "Cassandra chooses Availability and Partition Tolerance".
+- Cassandra, arquitetura — https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html — "Multi-master replication using versioned data and tunable consistency", "consistent hashing"; CQL em .../architecture/overview.html.
+- MongoDB — https://www.mongodb.com/docs/manual/replication/ ("The primary node receives all write operations"), .../core/transactions/ ("an operation on a single document is atomic", "multi-document ACID transactions"), .../introduction/ (failover automático, sharding).
+- Redis — https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/ (RDB, AOF), https://redis.io/docs/latest/commands/expire/ ("the key will automatically be deleted"), .../management/replication/ ("asynchronous replication" por padrão), https://redis.io/docs/latest/develop/data-types/.
+- A posição de MongoDB, Redis e Elasticsearch no CAP não é afirmada: não há fonte oficial conferida.
+
+### DROP, ORDER BY, funções e versões (caps. 06, 07, 11)
+
+- PostgreSQL 16, DROP TABLE — https://www.postgresql.org/docs/16/sql-droptable.html — CASCADE, no caso de chave estrangeira, remove só a restrição.
+- PostgreSQL 16, ORDER BY — https://www.postgresql.org/docs/16/queries-order.html — "label or number of an output column".
+- MySQL 8.0 (via WebFetch) — drop-table.html ("RESTRICT and CASCADE keywords do nothing"), create-table-foreign-keys.html ("A referenced table can only be dropped after foreign_key_checks is disabled"), select.html ("Use of column positions is deprecated").
+- PostgreSQL 11, notas — https://www.postgresql.org/docs/release/11.0/ (procedimentos SQL); 9.6, CREATE TRIGGER — `EXECUTE PROCEDURE`.
+- PostgreSQL 16, funções de texto, data e condicionais — functions-string.html, functions-datetime.html, functions-conditional.html.
+- Executado no PostgreSQL 16.4 (PGlite): CHECK com IN, ordens de DROP, DROP CASCADE, ORDER BY por posição, CASE, funções de texto e data, `EXECUTE PROCEDURE`, e as alternativas SQL das questões B156 a B188.
+
+### Oracle (caps. 06, 07, 11, 14) — só documentação, nada executado
+
+- 11gR2 SQL Reference — tipos (sql_elements001.htm: VARCHAR2, NUMBER, DATE com hora, CLOB), DUAL (queries009.htm), SYSDATE (functions191.htm), CREATE SEQUENCE (statements_6015.htm), ROWNUM (pseudocolumns009.htm), CREATE SESSION (statements_9013.htm).
+- 19c, NVL — https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/NVL.html.
+- 11gR2: índices bitmap (e40540/indexiot.htm), nested loops (e41573/optimops.htm), modos do Data Guard (e41134/protection.htm), Flashback Database (e10642/flashdb.htm), ARCHIVELOG (e25494/archredo.htm), rollforward (e40540/startup.htm), V$LOCK (e40402/dynviews_2027.htm), autenticação e autorização (e36292).
+- Auditoria unificada no 12c — CREATE AUDIT POLICY (19c) e guia de segurança 12.1; a página "New Features" do 12.1 não foi aberta.
+- BRDE 2025 (Fundatec, DBA): só os assuntos dos enunciados; gabarito não conferido.

@@ -1,5 +1,7 @@
 <h2>NoSQL e data warehouse</h2>
 
+<p><strong>● CAIU na prova do cargo de 2021: questões 36 e 38.</strong> Ordem de estudo: 2º.</p>
+
 <p>Dois caminhos além do banco relacional do dia a dia: o <strong>NoSQL</strong>, para escalar e aceitar dados variados, e o <strong>data warehouse</strong>, para análise.</p>
 
 <svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -26,7 +28,7 @@
 <h3>Os quatro tipos de NoSQL</h3>
 
 <svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Quatro tipos de NoSQL com exemplo. Chave-valor (Redis, DynamoDB): chave protocolo:2025-881, valor em análise. Documento (MongoDB): nome Ana, cargo analista, lista de lotações. Família de colunas (Cassandra, HBase): linhas da partição Pelotas com data e chamados. Grafo (Neo4j): nó Ana ligado por TRABALHA_EM ao nó Procergs.</title>
+<title>Quatro tipos de NoSQL com exemplo. Chave-valor (Redis, DynamoDB): chave protocolo:2025-881, valor em análise. Documento (MongoDB e Elasticsearch): nome Ana, cargo analista, lista de lotações. Família de colunas (Cassandra, HBase): linhas da partição Pelotas com data e chamados. Grafo (Neo4j): nó Ana ligado por TRABALHA_EM ao nó Procergs.</title>
 <rect x="15" y="15" width="290" height="130" rx="10" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
 <text x="30" y="40" font-size="14" fill="#0b4f8f" font-weight="bold">Chave-valor</text>
 <text x="30" y="60" font-size="12" fill="#4a5868">Redis, DynamoDB</text>
@@ -37,7 +39,7 @@
 <text x="30" y="132" font-size="12" fill="#17202a">busca só pela chave</text>
 <rect x="315" y="15" width="290" height="130" rx="10" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
 <text x="330" y="40" font-size="14" fill="#2e7d32" font-weight="bold">Documento</text>
-<text x="330" y="60" font-size="12" fill="#4a5868">MongoDB</text>
+<text x="330" y="60" font-size="12" fill="#4a5868">MongoDB, Elasticsearch</text>
 <text x="330" y="82" font-size="12" fill="#17202a">{ nome: "Ana", cargo: "analista",</text>
 <text x="330" y="100" font-size="12" fill="#17202a">  lotacoes: ["SMF", "SMS"] }</text>
 <text x="330" y="132" font-size="12" fill="#17202a">JSON/BSON aninhado, esquema livre</text>
@@ -68,7 +70,7 @@
 <thead><tr><th>Tipo</th><th>Exemplos</th><th>Como guarda</th></tr></thead>
 <tbody>
 <tr><td>Chave-valor</td><td>Redis, DynamoDB</td><td>um valor achado pela chave</td></tr>
-<tr><td>Documento</td><td>MongoDB</td><td>documentos BSON (JSON binário) com pares campo-valor</td></tr>
+<tr><td>Documento</td><td>MongoDB, Elasticsearch</td><td>documentos (BSON no MongoDB, JSON no Elasticsearch)</td></tr>
 <tr><td>Família de colunas (colunar largo)</td><td>Cassandra, HBase</td><td>linhas e colunas divididas pela chave de partição</td></tr>
 <tr><td>Grafo</td><td>Neo4j</td><td>nós, relações e propriedades</td></tr>
 </tbody>
@@ -79,7 +81,7 @@
 <p>O edital cobra quatro produtos. Cada um pertence a uma família. Grave a cor de cada um.</p>
 
 <svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Família de cada um dos quatro NoSQL do edital. Cassandra, em laranja: família de colunas; linhas e colunas divididas entre os nós pela chave de partição. MongoDB, em verde: documento; documentos BSON, que é JSON binário, em coleções com esquema flexível. Redis, em azul: chave-valor em memória; o valor é achado pela chave; uso típico: cache. Elasticsearch, em roxo: motor de busca e análise que guarda documentos JSON em índices; usa índice invertido e devolve resultados com nota de relevância; uso típico: logs, na pilha ELK.</title>
+<title>Família de cada um dos quatro NoSQL do edital. Cassandra, em laranja: família de colunas; linhas e colunas divididas entre os nós pela chave de partição. MongoDB, em verde: documento; documentos BSON, que é JSON binário, em coleções com esquema flexível. Redis, em azul: chave-valor em memória; o valor é achado pela chave; uso típico: cache. Elasticsearch, em roxo: banco orientado a documentos e motor de busca, que guarda documentos JSON em índices; usa índice invertido e devolve resultados com nota de relevância; uso típico: logs, na pilha ELK.</title>
 <rect x="10" y="10" width="295" height="135" rx="10" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
 <rect x="10" y="10" width="295" height="34" rx="10" fill="#b5562b"/>
 <text x="157" y="33" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">Cassandra</text>
@@ -104,13 +106,14 @@
 <rect x="315" y="155" width="295" height="135" rx="10" fill="#ffffff" stroke="#6a3d9a" stroke-width="2"/>
 <rect x="315" y="155" width="295" height="34" rx="10" fill="#6a3d9a"/>
 <text x="462" y="178" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">Elasticsearch</text>
-<text x="330" y="213" font-size="13" fill="#6a3d9a" font-weight="bold">busca (documentos JSON)</text>
+<text x="330" y="213" font-size="13" fill="#6a3d9a" font-weight="bold">documento (e motor de busca)</text>
 <text x="330" y="237" font-size="13" fill="#17202a">índice invertido</text>
 <text x="330" y="257" font-size="13" fill="#17202a">resultado com nota de relevância</text>
 <text x="330" y="277" font-size="13" fill="#17202a">uso típico: logs (pilha ELK)</text>
 </svg>
 
-<h4>Elasticsearch: o motor de busca</h4>
+<h4>Elasticsearch: orientado a documentos e motor de busca</h4>
+<p><strong>Grave (questão 36 de 2021):</strong> quanto ao modelo de dados, o Elasticsearch é <strong>orientado a documentos</strong>. A própria documentação da Elastic o chama de repositório distribuído de documentos (<em>distributed document store</em>).</p>
 <ul>
 <li>É um motor de <strong>busca e análise distribuído</strong>, construído sobre a biblioteca <strong>Apache Lucene</strong>.</li>
 <li>Guarda os dados como <strong>documentos JSON</strong>. Os documentos ficam em <strong>índices</strong>: o índice é a unidade básica de armazenamento, onde se grava e se consulta.</li>
@@ -137,6 +140,37 @@
 <li>O doc 1 tem os dois termos: ganha a maior nota e aparece primeiro.</li>
 </ol>
 </div>
+
+<h4>Cassandra, MongoDB e Redis: o que os diferencia</h4>
+<p><strong>Cassandra</strong></p>
+<ul>
+<li>Consulta pela <strong>CQL</strong> (Cassandra Query Language), parecida com SQL.</li>
+<li>Espalha as partições pelos nós com <em>consistent hashing</em>; a replicação é <em>multi-master</em> (várias réplicas aceitam escrita, sem um primário único).</li>
+<li>A consistência é <strong>regulável por operação</strong> (tunable consistency).</li>
+<li>A documentação diz que ele escolhe <strong>disponibilidade e tolerância à partição (AP)</strong>, abrindo mão de parte da consistência.</li>
+</ul>
+<p><strong>MongoDB</strong></p>
+<ul>
+<li><em>Replica set</em>: um nó primário recebe as escritas; se cair, há troca automática (failover).</li>
+<li>Escala horizontal por <strong>sharding</strong>.</li>
+<li>Operação em <strong>um documento</strong> é atômica; também há transações ACID em vários documentos.</li>
+</ul>
+<p><strong>Redis</strong></p>
+<ul>
+<li>Guarda os dados na memória. Valores podem ser strings, listas, conjuntos, hashes e conjuntos ordenados.</li>
+<li><strong>Persistência</strong> em disco: <strong>RDB</strong> (fotos do banco de tempos em tempos) e <strong>AOF</strong> (registra cada escrita).</li>
+<li><strong>Expiração:</strong> <code>EXPIRE chave 60</code> apaga a chave depois de 60 segundos.</li>
+<li>Replicação líder e seguidor, <strong>assíncrona</strong> por padrão.</li>
+</ul>
+<table>
+<thead><tr><th>Produto</th><th>Modelo</th><th>Para que se usa</th></tr></thead>
+<tbody>
+<tr><td>Cassandra</td><td>família de colunas</td><td>muito volume de escrita, vários nós e sempre no ar</td></tr>
+<tr><td>MongoDB</td><td>documento</td><td>dados da aplicação com formato variável</td></tr>
+<tr><td>Redis</td><td>chave-valor em memória</td><td>cache e acesso muito rápido pela chave</td></tr>
+<tr><td>Elasticsearch</td><td>documento</td><td>busca em texto e análise de logs</td></tr>
+</tbody>
+</table>
 
 <h3>Teorema CAP</h3>
 <p>Formulado por <strong>Eric Brewer</strong> (a ideia surgiu em 1998 e ficou famosa na palestra dele no simpósio PODC de 2000): um sistema distribuído que compartilha dados pode ter no máximo duas de três propriedades.</p>
@@ -170,6 +204,24 @@
 <text x="492" y="206" font-size="13" fill="#17202a" text-anchor="middle">acerta depois</text>
 </svg>
 <p>O próprio Brewer escreveu, em 2012, que a fórmula "2 de 3" engana. Partições são raras. Enquanto não há partição, dá para ter C e A. <strong>Na partição</strong>, o projetista escolhe entre C e A.</p>
+
+<h4>O que a Fundatec cobrou: o relacional fica com C e A</h4>
+<p>A questão 38 de 2021 pediu o que o banco relacional tradicional prioriza no CAP. Resposta oficial: <strong>consistência e disponibilidade</strong>.</p>
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Triângulo do teorema CAP. Vértices C consistência, A disponibilidade e P tolerância à partição. Lado CA: banco relacional tradicional, em um único servidor, resposta da banca. Lado CP: bancos distribuídos com travas e protocolos de maioria. Lado AP: Cassandra.</title>
+<polygon points="310,40 120,200 500,200" fill="#f3f6fa" stroke="#4a5868" stroke-width="2"/>
+<circle cx="310" cy="40" r="26" fill="#0b4f8f"/><text x="310" y="47" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">C</text>
+<circle cx="120" cy="200" r="26" fill="#2e7d32"/><text x="120" y="207" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">A</text>
+<circle cx="500" cy="200" r="26" fill="#6a3d9a"/><text x="500" y="207" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">P</text>
+<rect x="20" y="70" width="180" height="50" rx="8" fill="#b3261e"/><text x="110" y="92" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">CA: relacional</text><text x="110" y="110" font-size="13" fill="#ffffff" text-anchor="middle">tradicional (a banca)</text>
+<rect x="420" y="70" width="180" height="50" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/><text x="510" y="92" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">CP: travas e</text><text x="510" y="110" font-size="13" fill="#17202a" text-anchor="middle">voto da maioria</text>
+<rect x="220" y="208" width="180" height="34" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/><text x="310" y="230" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">AP: Cassandra</text>
+</svg>
+<ul>
+<li>O relacional tradicional roda num servidor (ou num grupo muito unido), onde a rede não se parte: ele <strong>fica com C e A</strong> e abre mão de P. Brewer, em 2000, deu o banco de um só local como exemplo desse caso.</li>
+<li>A regra "na partição, escolhe-se entre C e A" vale para sistema <strong>distribuído</strong>. As duas frases não se contradizem.</li>
+<li>Se o enunciado falar em <strong>relacional tradicional</strong>, marque C e A. Não marque C e tolerância à partição.</li>
+</ul>
 
 <h4>BASE × ACID</h4>
 <ul>
@@ -302,22 +354,35 @@ ORDER BY u.cidade, t.ano;</code></pre>
 
 <div class="atencao">
 <ul>
-<li>CAP não manda "escolher 2 de 3" sempre: na partição de rede, escolhe-se entre C e A.</li>
+<li>CAP não manda "escolher 2 de 3" sempre: num sistema distribuído, na partição de rede, escolhe-se entre C e A.</li>
+<li>Banco relacional tradicional: consistência e disponibilidade (questão 38 de 2021).</li>
 <li>BASE troca consistência imediata por consistência eventual.</li>
 <li>Sharding divide os dados; replicação copia os mesmos dados.</li>
 <li>Não volátil quer dizer que o dado do DW não é alterado no dia a dia, não que fica em memória.</li>
 <li>Estrela tem dimensões desnormalizadas; floco de neve, normalizadas.</li>
 <li>Roll-up resume (mês para ano); drill-down detalha (ano para mês).</li>
 <li>Redis é chave-valor (em memória); MongoDB, documento; Cassandra, família de colunas; Neo4j, grafo.</li>
-<li>Elasticsearch é motor de busca: documentos JSON em índices, índice invertido e nota de relevância; não é chave-valor.</li>
+<li>Elasticsearch é orientado a documentos e é motor de busca: documentos JSON em índices, índice invertido e nota de relevância.</li>
 <li>No Elasticsearch, shards dividem o índice e réplicas copiam os shards.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ relacional tradicional prioriza C e P → ✓ prioriza <strong>C e A</strong> (questão 38 de 2021).</li>
+<li>✗ Elasticsearch é orientado a colunas → ✓ é orientado a <strong>documentos</strong> (questão 36 de 2021).</li>
+<li>✗ Cassandra é orientado a documentos → ✓ família de colunas.</li>
+<li>✗ replicação divide os dados → ✓ quem divide é o sharding.</li>
 </ul>
 </div>
 
 <div class="resumo">
 <ul>
 <li>NoSQL: escala horizontal e esquema flexível.</li>
-<li>Tipos: chave-valor (Redis), documento (MongoDB), família de colunas (Cassandra) e grafo; Elasticsearch é busca sobre documentos JSON.</li>
+<li>Tipos: chave-valor (Redis), documento (MongoDB e Elasticsearch), família de colunas (Cassandra) e grafo.</li>
+<li>Relacional tradicional: C e A. Cassandra: A e P.</li>
 <li>CAP (Brewer): consistência, disponibilidade, tolerância a partição; na partição, C ou A.</li>
 <li>BASE: basicamente disponível, estado flexível, consistência eventual.</li>
 <li>OLTP opera o negócio; OLAP analisa o histórico.</li>

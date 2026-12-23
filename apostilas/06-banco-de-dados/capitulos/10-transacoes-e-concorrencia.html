@@ -1,5 +1,7 @@
 <h2>Transações e concorrência</h2>
 
+<p><strong>○ Não caiu na prova do cargo de 2021.</strong> Ordem de estudo: 9º.</p>
+
 <p>Uma <strong>transação</strong> é um grupo de operações tratado como unidade: ou tudo acontece, ou nada acontece. Exemplo: numa transferência, tirar R$ 100 de uma conta e pôr na outra são dois comandos, e não pode ficar só um feito.</p>
 
 <svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -17,7 +19,7 @@
 
 
 <h3>Propriedades ACID</h3>
-<p>Toda transação deve ter quatro propriedades. A banca gosta de perguntar <strong>quem garante cada uma</strong> dentro do SGBD.</p>
+<p>Toda transação deve ter quatro propriedades. Saiba também <strong>quem garante cada uma</strong> dentro do SGBD.</p>
 <table>
 <thead><tr><th>Propriedade</th><th>O que quer dizer</th><th>Quem garante</th></tr></thead>
 <tbody>
@@ -27,7 +29,7 @@
 <tr><td><strong>D</strong>urabilidade</td><td>o confirmado não se perde, nem com queda de luz</td><td>subsistema de recuperação (log)</td></tr>
 </tbody>
 </table>
-<p>Há material que credita a consistência também ao controle de concorrência. A visão mais cobrada é a da tabela.</p>
+<p>Há material que credita a consistência também ao controle de concorrência. A apostila adota a visão da tabela.</p>
 
 <h3>Estados de uma transação</h3>
 <p>Do começo ao fim, a transação passa por estes estados:</p>
@@ -201,6 +203,16 @@ COMMIT;</code></pre>
 <li>2PL garante serializabilidade, mas não impede deadlock.</li>
 <li>ROLLBACK TO SAVEPOINT desfaz só depois da marca e não encerra a transação.</li>
 <li>Em autocommit, um ROLLBACK depois do UPDATE não desfaz nada: o UPDATE já foi confirmado.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ COMMIT e ROLLBACK são DCL → ✓ são <strong>TCL</strong>, a DTL do edital (questão 34 de 2021).</li>
+<li>✗ 2PL evita deadlock → ✓ garante serializabilidade, mas permite deadlock.</li>
+<li>✗ leitura fantasma muda o valor de uma linha → ✓ muda o <strong>conjunto</strong> de linhas.</li>
 </ul>
 </div>
 

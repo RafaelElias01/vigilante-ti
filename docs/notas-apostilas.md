@@ -19,6 +19,7 @@ a fonte de cada fato está no `FONTES.md` da pasta e a história das revisões n
 |---|---|---|
 | 05 Segurança | Contagens da ISO 27002:2022 (37/8/14/34, 11 novos) | só há fonte secundária: a norma é paga; não citar cópia integral |
 | 06 Banco de Dados | DTL e TCL | são o mesmo grupo de comandos |
+| 06 Banco de Dados | CAP dos relacionais tradicionais | a banca (2021, q. 38) marcou C e A; "na partição, C ou A" vale para sistema distribuído: o cap. 12 ensina os dois |
 | 06 Banco de Dados | Backup "diferencial" | tem sentido oposto no RMAN (Oracle); explicado no cap. 14 |
 | 07 Redes | Camadas do TCP/IP, sub-rede zero, janela inicial | topo do `FONTES.md` |
 | 09 Sistemas Operacionais | KVM: tipo 1 (Red Hat) ou tipo II (Maziero) | ensina os dois; nenhuma questão depende |
