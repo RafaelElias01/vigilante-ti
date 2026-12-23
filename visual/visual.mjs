@@ -49,7 +49,62 @@ const paginas = Object.keys(site);
 await writeFile(path.join(PASTA, 'estilo.css'), ESTILO);
 for (const nome of ARQUIVOS_DA_ARTE) await copyFile(new URL(`../src/arte/${nome}`, import.meta.url), path.join(PASTA, nome));
 
+// Contraste medido nos pontos da tela: tira o texto, fotografa e compara a cor de cada texto com
+// o pior ponto atrás dele. O axe não faz essa conta quando há imagem ou degradê no fundo.
+async function contrasteReal(pagina) {
+  const textos = await pagina.evaluate(() => {
+    const achados = [];
+    const andar = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (andar.nextNode()) {
+      const no = andar.currentNode;
+      if (!no.textContent.trim() || !no.parentElement.checkVisibility() || no.parentElement.closest('.oculto,.pular,script,style')) continue;
+      const estilo = getComputedStyle(no.parentElement);
+      const trecho = document.createRange();
+      trecho.selectNodeContents(no);
+      const grande = parseFloat(estilo.fontSize) >= 24 || (parseFloat(estilo.fontSize) >= 18.66 && estilo.fontWeight >= 700);
+      for (const c of trecho.getClientRects()) {
+        if (c.width >= 1 && c.top >= 0 && c.bottom <= innerHeight) achados.push({ texto: no.textContent.trim().slice(0, 30), cor: estilo.color, minimo: grande ? 3 : 4.5, x: c.left, y: c.top, l: c.width, a: c.height });
+      }
+    }
+    const folha = new CSSStyleSheet();
+    folha.replaceSync('*{color:transparent!important;text-decoration-color:transparent!important;transition:none!important}');
+    document.adoptedStyleSheets = [folha];
+    return achados;
+  });
+  const foto = (await pagina.screenshot()).toString('base64');
+  return pagina.evaluate(async ({ textos, foto }) => {
+    document.adoptedStyleSheets = [];
+    const imagem = new Image();
+    imagem.src = `data:image/png;base64,${foto}`;
+    await imagem.decode();
+    const tela = document.createElement('canvas');
+    tela.width = imagem.width;
+    tela.height = imagem.height;
+    const pincel = tela.getContext('2d', { willReadFrequently: true });
+    pincel.drawImage(imagem, 0, 0);
+    const luz = (cor) => {
+      const [r, g, b] = cor.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ruins = [];
+    let pior = 21;
+    for (const t of textos) {
+      const doTexto = luz(t.cor.match(/[\d.]+/g).slice(0, 3).map(Number));
+      const pontos = pincel.getImageData(Math.ceil(t.x), Math.ceil(t.y), Math.max(1, Math.floor(t.l) - 1), Math.max(1, Math.floor(t.a) - 1)).data;
+      let razao = 21;
+      for (let i = 0; i < pontos.length; i += 4) {
+        const fundo = luz([pontos[i], pontos[i + 1], pontos[i + 2]]);
+        razao = Math.min(razao, (Math.max(doTexto, fundo) + 0.05) / (Math.min(doTexto, fundo) + 0.05));
+      }
+      pior = Math.min(pior, razao);
+      if (razao < t.minimo) ruins.push(`${razao.toFixed(2)}:1 em "${t.texto}"`);
+    }
+    return { ruins, pior, medidos: textos.length };
+  }, { textos, foto });
+}
+
 const navegador = await chromium.launch();
+let piorContraste = 21;
 const falhas = [];
 try {
   for (const tema of ['light', 'dark']) {
@@ -97,6 +152,10 @@ try {
       if (fundo.posicao !== 'fixed' || fundo.largura < fundo.telaL - 1 || fundo.altura < fundo.telaA - 1) falhas.push(`${rotulo}: arte não cobre a tela inteira`);
       if (fundo.camada !== '-1' || fundo.raiz !== 'rgba(0, 0, 0, 0)') falhas.push(`${rotulo}: arte encobre o texto ou fica escondida`);
       await pagina.screenshot({ path: path.join(PASTA, `tela-${largura}-${tema}.png`) });
+      const contraste = await contrasteReal(pagina);
+      piorContraste = Math.min(piorContraste, contraste.pior);
+      if (!contraste.medidos) falhas.push(`${rotulo}: nenhum texto medido no contraste`);
+      falhas.push(...contraste.ruins.map((r) => `${rotulo}: contraste ${r}`));
       await pagina.click('nav a[href="#PR"]');
       if (!pagina.url().endsWith('#PR')) falhas.push(`${rotulo}: atalho PR não funcionou`);
       // O primeiro prazo aparece sem rolar a tela, e é o que encerra antes.
@@ -124,5 +183,5 @@ if (falhas.length) {
   console.error(falhas.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('Visual OK: 7 larguras x 2 temas, sem falhas. Prints em saida/prints/');
+  console.log(`Visual OK: 7 larguras x 2 temas, sem falhas. Pior contraste de texto na primeira tela: ${piorContraste.toFixed(2)}:1. Prints em saida/prints/`);
 }
