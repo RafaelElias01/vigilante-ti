@@ -1,6 +1,6 @@
 <h2>MAN e WAN, modem, Frame Relay, Ethernet rápida e RARP</h2>
 
-<p>Este capítulo completa os itens do edital que tratam de tecnologias de longa distância e de velocidade da rede local: <strong>MAN</strong> e <strong>WAN</strong>, o <strong>modem</strong>, o <strong>Frame Relay</strong>, a <strong>Fast Ethernet</strong> e a <strong>Gigabit Ethernet</strong>, além do <strong>RARP</strong>, protocolo antigo que ainda aparece em prova.</p>
+<p>Este capítulo completa os itens do edital que tratam de tecnologias de longa distância e de velocidade da rede local: <strong>MAN</strong> e <strong>WAN</strong>, o <strong>modem</strong>, o <strong>Frame Relay</strong>, a <strong>Fast Ethernet</strong> e a <strong>Gigabit Ethernet</strong>, além do <strong>RARP</strong>, protocolo antigo que o edital do PGE-RS ainda lista.</p>
 
 <h3>LAN, MAN e WAN</h3>
 <svg viewBox="0 0 620 151" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -21,7 +21,7 @@
 </svg>
 <ul>
 <li>Na <strong>WAN</strong>, o órgão costuma contratar enlaces de uma operadora (links dedicados, MPLS, internet com VPN). A internet é a maior WAN que existe.</li>
-<li>Tecnologias de WAN que caem em prova: linha dedicada, X.25, <strong>Frame Relay</strong>, ATM, MPLS e Metro Ethernet.</li>
+<li>Tecnologias de WAN: linha dedicada, X.25, <strong>Frame Relay</strong>, ATM, MPLS e Metro Ethernet.</li>
 </ul>
 
 <h3>Modem</h3>
@@ -85,7 +85,7 @@
 </table>
 <ul>
 <li>Leitura do nome: o número é a velocidade em Mbps, <strong>BASE</strong> indica banda base e o final indica o meio (T de par trançado; F, S e L de fibra).</li>
-<li>Diferença que cai: a 100BASE-TX usa <strong>2 pares</strong>; a 1000BASE-T usa os <strong>4 pares</strong>, nos dois sentidos ao mesmo tempo.</li>
+<li>Diferença principal: a 100BASE-TX usa <strong>2 pares</strong>; a 1000BASE-T usa os <strong>4 pares</strong>, nos dois sentidos ao mesmo tempo.</li>
 <li><strong>Autonegociação</strong>: as duas pontas combinam a melhor velocidade e o modo duplex que ambas suportam. Erro de duplex (uma ponta em full, outra em half) causa lentidão e colisões.</li>
 </ul>
 
@@ -122,6 +122,17 @@
 <li>Limitações: só entrega o IP (nem máscara, nem gateway) e não atravessa roteadores. Por isso foi substituído pelo BOOTP e depois pelo <strong>DHCP</strong>.</li>
 </ul>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas 16 questões de redes de provas da Fundatec levantadas (PGE-RS 2021, AGERGS 2022 e BRDE 2025) não há questão própria deste assunto. As trocas abaixo são as que o formato de assertivas da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "MAN interliga países". ✔ <strong>Certo:</strong> MAN cobre uma cidade ou região metropolitana; WAN, longas distâncias.</li>
+<li>✘ <strong>Errado:</strong> "o CIR é o máximo que se pode transmitir". ✔ <strong>Certo:</strong> é a taxa garantida; o excedente pode passar marcado com DE.</li>
+<li>✘ <strong>Errado:</strong> "o DLCI vale de ponta a ponta". ✔ <strong>Certo:</strong> identifica o circuito no acesso local.</li>
+<li>✘ <strong>Errado:</strong> "o RARP entrega IP, máscara e gateway". ✔ <strong>Certo:</strong> entrega só o IP; DHCP entrega o conjunto.</li>
+</ul>
+</div>
+
 <div class="atencao">
 <ul>
 <li>Modem = modulador e demodulador.</li>
@@ -134,10 +145,13 @@
 
 <div class="resumo">
 <ul>
-<li>LAN, MAN e WAN se diferenciam pelo alcance.</li>
-<li>Modem converte sinal digital para o meio e de volta.</li>
-<li>Frame Relay usa circuitos virtuais (PVC e SVC) e controle por CIR.</li>
-<li>Fast Ethernet 100 Mbps; Gigabit 1000 Mbps em cobre e fibra.</li>
-<li>RARP deu lugar ao BOOTP e ao DHCP.</li>
+<li>Alcance: LAN (prédio), MAN (cidade), WAN (longas distâncias).</li>
+<li>Modem: modula na ida e demodula na volta; ADSL desce mais rápido do que sobe.</li>
+<li>Frame Relay: enlace, comutação de pacotes; PVC fixo, SVC sob demanda; DLCI local.</li>
+<li>CIR garantido; DE descartável; FECN no sentido dos dados, BECN no contrário.</li>
+<li>100BASE-TX: 2 pares; 1000BASE-T: 4 pares; 10GBASE-T: Cat 6A; todos até 100 m.</li>
+<li>1000BASE-SX: multimodo até 550 m; 1000BASE-LX: distâncias maiores.</li>
+<li>Autonegociação combina velocidade e duplex; duplex errado causa colisões.</li>
+<li>RARP (MAC para IP) deu lugar ao BOOTP e ao DHCP.</li>
 </ul>
 </div>

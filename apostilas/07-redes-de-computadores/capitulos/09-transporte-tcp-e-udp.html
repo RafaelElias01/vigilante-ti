@@ -190,6 +190,39 @@
 </table>
 <p><strong>QUIC</strong> (RFC 9000) roda sobre <strong>UDP</strong>, já embute o TLS 1.3 e leva vários fluxos numa conexão. É a base do HTTP/3.</p>
 
+<h3>SYN flood: o ataque ao aperto de mão</h3>
+<p>O atacante envia uma rajada de SYN, em geral com origem falsa, e nunca responde ao SYN+ACK. O servidor fica cheio de conexões <strong>meio abertas</strong> na fila daquela porta e passa a recusar clientes legítimos (RFC 4987).</p>
+<svg viewBox="0 0 620 216" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>SYN flood: o atacante envia muitos SYN com origem falsa; o servidor responde SYN+ACK e guarda a conexão meio aberta; a fila enche e o cliente legítimo é recusado. Defesas: SYN cookies e SYN cache.</title>
+<rect x="10" y="8" width="185" height="44" rx="6" fill="#0b4f8f"/>
+<text x="102" y="35" font-size="13" fill="#ffffff" text-anchor="middle">1. Muitos SYN</text>
+<rect x="200" y="8" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#0b4f8f"/>
+<text x="212" y="35" font-size="13" fill="#17202a">origem falsa: ninguém vai responder</text>
+<rect x="10" y="60" width="185" height="44" rx="6" fill="#2e7d32"/>
+<text x="102" y="87" font-size="13" fill="#ffffff" text-anchor="middle">2. Meio abertas</text>
+<rect x="200" y="60" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#2e7d32"/>
+<text x="212" y="87" font-size="13" fill="#17202a">o servidor envia SYN+ACK, reserva lugar na fila e espera</text>
+<rect x="10" y="112" width="185" height="44" rx="6" fill="#b5562b"/>
+<text x="102" y="139" font-size="13" fill="#ffffff" text-anchor="middle">3. Fila cheia</text>
+<rect x="200" y="112" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#b5562b"/>
+<text x="212" y="139" font-size="13" fill="#17202a">o cliente legítimo não consegue conectar (negação de serviço)</text>
+<rect x="10" y="164" width="185" height="44" rx="6" fill="#6a3d9a"/>
+<text x="102" y="191" font-size="13" fill="#ffffff" text-anchor="middle">Defesas</text>
+<rect x="200" y="164" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#6a3d9a"/>
+<text x="212" y="191" font-size="13" fill="#17202a">SYN cookies e SYN cache, entre outras da RFC 4987</text>
+</svg>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec já cobrou a porta como endereço de transporte e o SYN flood (AGERGS 2022, Q65 e Q64, outro cargo).</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "a porta identifica a máquina na internet". ✔ <strong>Certo:</strong> o IP identifica a máquina; a porta, o processo (endereço de transporte).</li>
+<li>✘ <strong>Errado:</strong> "SYN flood quebra a criptografia do servidor". ✔ <strong>Certo:</strong> ele esgota a fila de conexões meio abertas.</li>
+<li>✘ <strong>Errado:</strong> "o UDP numera e retransmite segmentos". ✔ <strong>Certo:</strong> isso é TCP; o UDP não garante entrega nem ordem.</li>
+<li>✘ <strong>Errado:</strong> "o ACK traz o número do último byte recebido". ✔ <strong>Certo:</strong> traz o número do próximo byte esperado.</li>
+</ul>
+</div>
+
 <div class="atencao">
 <ul>
 <li>ACK = número do próximo byte esperado, não o do último recebido.</li>

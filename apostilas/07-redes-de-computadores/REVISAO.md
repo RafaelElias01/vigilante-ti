@@ -199,3 +199,12 @@ Revisor independente, capítulo por capítulo e questão por questão (147 quest
 ### Riscos
 - Resultados de busca resumidos (V.90, ADSL, Frame Relay, 1000BASE-LX, 10GBASE-T) vêm de resumo de ferramenta, não do texto integral da norma.
 - Ranking de frequência por banca: esta apostila não tem; a priorização segue o programa dos editais (PGE-RS 2021 e Câmara de Porto Alegre 2026), sem prova da banca contada aqui.
+
+## Correções da auditoria (22/12/2026)
+
+- Cap. 12: o exemplo iptables ganhou o ACCEPT da LAN em FORWARD e o DNAT para a DMZ.
+- Entraram: taxa de dados (1), sintaxe/semântica/temporização (2), VLAN 1 (4), SYN flood (9), DHCP 0.0.0.0, sufixos DNS, SASL, Telnet e SSH (10), netstat -lp e RTP (11), LDAP/AD/Samba, servidores de comunicação e de banco (15).
+- Pegadinhas errado → certo nos 15 capítulos; saíram as frases de frequência sem contagem; resumos de 13 a 15 ampliados.
+- 65 questões reescritas (inéditas), com I a IV, relacione, V/F, lacunas, INCORRETA e EXCETO; os ids foram mantidos. Capítulos 13 a 15 refeitos por inteiro.
+- Testes: `apostilas/test/apostila07.test.mjs`.
+- Fica de fora: questões só do banco para os blocos novos; criptografia, hash e SSL/TLS (item 5.8) seguem na apostila 05; o exemplo iptables não foi executado.

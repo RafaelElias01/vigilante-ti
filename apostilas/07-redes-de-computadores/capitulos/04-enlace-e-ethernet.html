@@ -221,6 +221,7 @@
 <li><strong>Porta de acesso</strong>: pertence a uma VLAN e liga um equipamento final. O quadro sai <strong>sem tag</strong>.</li>
 <li><strong>Porta tronco</strong> (<em>trunk</em>): leva <strong>várias VLANs</strong> num só enlace, entre switches ou até o roteador. Os quadros levam a <strong>tag</strong> de 4 bytes com o VID (menos os da VLAN nativa, que vão sem tag).</li>
 <li><strong>VLAN nativa</strong>: no tronco, o quadro que chega sem tag vai para ela. Nos switches Cisco, o padrão é a VLAN 1.</li>
+<li><strong>VLAN 1</strong> (Cisco): é a VLAN padrão. Todas as portas do switch começam nela, e ela não pode ser apagada nem renomeada.</li>
 <li>O VID tem 12 bits: 4096 valores, com 0 e 4095 reservados. Sobram <strong>4094 VLANs</strong> usáveis.</li>
 </ul>
 
@@ -248,6 +249,17 @@ Interface: 192.168.1.10 --- 0x7
   Endereço IP     Endereço físico     Tipo
   192.168.1.1     00-1a-2b-3c-4d-5e   dinâmico
   192.168.1.255   ff-ff-ff-ff-ff-ff   estático</code></pre>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec já cobrou VLANs, com a VLAN 1 padrão da Cisco, e a diferença entre switch, switch PoE, roteador e firewall (BRDE 2025, Q55 e Q51, outro cargo).</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "porta sem configuração não pertence a VLAN nenhuma". ✔ <strong>Certo:</strong> nos switches Cisco ela começa na VLAN 1.</li>
+<li>✘ <strong>Errado:</strong> "criar VLAN só separa domínios de colisão". ✔ <strong>Certo:</strong> cada VLAN é um domínio de broadcast próprio.</li>
+<li>✘ <strong>Errado:</strong> "o switch descarta o quadro de destino desconhecido". ✔ <strong>Certo:</strong> ele inunda as outras portas da mesma VLAN.</li>
+<li>✘ <strong>Errado:</strong> "o ARP busca o MAC do servidor em outra rede". ✔ <strong>Certo:</strong> o host busca o MAC do gateway.</li>
+</ul>
+</div>
 
 <div class="atencao">
 <ul>

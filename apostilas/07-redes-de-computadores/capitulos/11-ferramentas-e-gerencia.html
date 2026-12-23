@@ -16,7 +16,7 @@
 </tbody>
 </table>
 
-<h4>Windows: as opções que caem</h4>
+<h4>Windows: opções principais</h4>
 <table>
 <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
 <tbody>
@@ -42,12 +42,13 @@
 $ ip route              # tabela de rotas
 $ ip neigh              # cache ARP / vizinhos IPv6
 $ ss -tlnp              # TCP em escuta, numérico, PID
+$ netstat -lp           # sockets em escuta, com o programa
 $ dig -x 203.0.113.10   # consulta reversa (PTR)
 $ dig +trace exemplo.gov.br   # da raiz até a resposta
 $ traceroute -I 203.0.113.10  # sondas ICMP
 $ traceroute -T 203.0.113.10  # sondas TCP SYN</code></pre>
 <ul>
-<li>O manual do <code>netstat</code> no Linux o chama de "quase obsoleto": use <code>ss</code> e <code>ip route</code>.</li>
+<li>O manual do <code>netstat</code> no Linux o chama de "quase obsoleto": o substituto é o <code>ss</code> (e <code>ip route</code>). Mesmo assim, saiba ler o <code>netstat</code>: <code>-l</code> (<code>--listening</code>) mostra só quem está escutando, <code>-p</code> (<code>--program</code>) mostra PID e nome do programa, <code>-n</code> não resolve nomes e <code>-a</code> mostra tudo.</li>
 <li><code>ss</code>: <code>-t</code> TCP, <code>-u</code> UDP, <code>-l</code> só em escuta, <code>-n</code> sem resolver nomes, <code>-p</code> mostra o processo, <code>-a</code> todos.</li>
 <li><code>traceroute</code>: sondas <strong>UDP</strong> a partir da porta 33434, 3 por salto, até 30 saltos; <code>*</code> = sem resposta. A lógica do TTL está no capítulo 8.</li>
 </ul>
@@ -225,6 +226,39 @@ $ traceroute -T 203.0.113.10  # sondas TCP SYN</code></pre>
 <li><strong>AF</strong> (Assured Forwarding): 4 classes × 3 níveis de descarte. AF<em>xy</em>: x é a classe, y o descarte (1 baixo, 3 alto).</li>
 <li><strong>VoIP e SIP</strong> (de passagem): o SIP (RFC 3261) é a <strong>sinalização</strong> que cria, altera e encerra a chamada, na porta 5060 (5061 com TLS). A voz em si viaja por outro caminho, fora do SIP. Voz sofre com atraso e jitter: por isso recebe EF.</li>
 </ul>
+
+<h3>VoIP: SIP sinaliza, RTP carrega a voz</h3>
+<p>O <strong>RTP</strong> (Real-time Transport Protocol, RFC 3550) transporta dados em tempo real, como áudio e vídeo. Ele vem com o <strong>RTCP</strong>, que acompanha a qualidade da entrega. O RTP <strong>não reserva recursos nem garante qualidade</strong>: isso fica com a rede (QoS).</p>
+<svg viewBox="0 0 620 216" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Chamada VoIP: o SIP cria, altera e encerra a sessão; o RTP transporta o áudio e o vídeo; o RTCP informa a qualidade; o QoS da rede, com marca EF, dá prioridade à voz.</title>
+<rect x="10" y="8" width="185" height="44" rx="6" fill="#0b4f8f"/>
+<text x="102" y="35" font-size="13" fill="#ffffff" text-anchor="middle">SIP</text>
+<rect x="200" y="8" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#0b4f8f"/>
+<text x="212" y="35" font-size="13" fill="#17202a">cria, altera e encerra a chamada (portas 5060 e 5061)</text>
+<rect x="10" y="60" width="185" height="44" rx="6" fill="#2e7d32"/>
+<text x="102" y="87" font-size="13" fill="#ffffff" text-anchor="middle">RTP</text>
+<rect x="200" y="60" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#2e7d32"/>
+<text x="212" y="87" font-size="13" fill="#17202a">leva o áudio e o vídeo, por caminho próprio</text>
+<rect x="10" y="112" width="185" height="44" rx="6" fill="#b5562b"/>
+<text x="102" y="139" font-size="13" fill="#ffffff" text-anchor="middle">RTCP</text>
+<rect x="200" y="112" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#b5562b"/>
+<text x="212" y="139" font-size="13" fill="#17202a">relata a qualidade e identifica os participantes</text>
+<rect x="10" y="164" width="185" height="44" rx="6" fill="#6a3d9a"/>
+<text x="102" y="191" font-size="13" fill="#ffffff" text-anchor="middle">QoS da rede</text>
+<rect x="200" y="164" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#6a3d9a"/>
+<text x="212" y="191" font-size="13" fill="#17202a">prioriza a voz (EF); o RTP sozinho não garante nada</text>
+</svg>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec já cobrou <code>netstat -lp</code> (AGERGS 2022, Q27), a função do SNMP, <code>ipconfig /release</code> e <code>/renew</code> e a dupla SIP e RTP (BRDE 2025, Q32, Q43 e Q46).</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "netstat -l mostra as conexões estabelecidas". ✔ <strong>Certo:</strong> mostra só os sockets em escuta; -p acrescenta o programa.</li>
+<li>✘ <strong>Errado:</strong> "o RTP garante a entrega da voz no prazo". ✔ <strong>Certo:</strong> não garante prazo, entrega nem ordem.</li>
+<li>✘ <strong>Errado:</strong> "o Trap espera confirmação do gerente". ✔ <strong>Certo:</strong> quem tem confirmação é o Inform.</li>
+<li>✘ <strong>Errado:</strong> "ipconfig /renew apaga o cache DNS". ✔ <strong>Certo:</strong> /renew pede o IP de novo; quem limpa o cache é /flushdns.</li>
+</ul>
+</div>
 
 <div class="atencao">
 <ul>

@@ -395,7 +395,7 @@ Todas conferidas com WebFetch em 15/12/2026. Formato: item conferido — URL —
 - SIP — https://www.rfc-editor.org/rfc/rfc3261.html — "an application-layer control (signaling) protocol for creating, modifying, and terminating sessions" / "the end-to-end media packets take a different path from the SIP signaling messages"
 - SIP 5060/5061 — IANA ?search=sip — "sip 5060 udp SIP" / "sips 5061 tcp SIP-TLS"
 - Comandos iptables -A/-P/-L conferidos no terminal: `iptables -h` (v1.8.10) — "--policy  -P chain target   Change policy on chain to target"
-- NÃO CONFERIDO: RTP como protocolo de mídia do VoIP (RFC 3550 não buscada). No texto ficou só "mídia vai por outro caminho, em geral RTP" — trocado para não afirmar o nome; ver capítulo.
+- RTP como protocolo de mídia: conferido em 22/12/2026 na RFC 3550 (ver o bloco da auditoria no fim deste arquivo). O capítulo 11 voltou a citar o nome.
 
 ### 12-nat-firewall-e-vpn
 
@@ -508,3 +508,30 @@ Textos integrais baixados com curl e pesquisados com grep em 22/12/2026. Trechos
 - 1000BASE-LX — IEEE 802.3z: 550 m em fibra multimodo e 5 km em monomodo; 1000BASE-LX10 (IEEE 802.3ah-2004): 10 km. Fontes: resumos de busca da Cisco (a Cisco diz que o seu GBIC LX/LH chega a 10 km contra os 5 km do padrão), do kb.wisc.edu/7829 e do itwissen.info. A tabela do capítulo 13 dizia "até 10 km" (fonte TechTarget); corrigida.
 - 10GBASE-T em Cat 6: o IEEE 802.3an trabalhou com "55 m a 100 m" em cabeamento Cat 6; 55 m é o valor típico de projeto e depende do ruído entre cabos vizinhos (resumo de busca; o texto do padrão é pago). O capítulo 3 passou a dizer "cerca de 55 m".
 - Wi-Fi 7 — ver a linha de 22/12/2026 no grupo B (Wi-Fi Alliance: 2,4, 5 e 6 GHz).
+
+## Correções da auditoria (22/12/2026)
+
+Textos baixados em 22/12/2026. Contas feitas à mão e revistas.
+
+- RTP e RTCP (caps. 11) — https://www.rfc-editor.org/rfc/rfc3550.txt — "the real-time transport protocol (RTP), to carry data that has real-time properties" / "the RTP control protocol (RTCP), to monitor the quality of service" / "RTP itself does not provide any mechanism to ensure timely delivery or provide other quality-of-service guarantees"
+- DHCP sem endereço (cap. 10) — https://www.rfc-editor.org/rfc/rfc2131.txt §4.1 — "DHCP messages broadcast by a client prior to that client obtaining its IP address must have the source address field in the IP header set to 0."; destino 0xffffffff no mesmo parágrafo
+- Endereço de enlace local (cap. 10) — https://www.rfc-editor.org/rfc/rfc3927.txt — autoconfiguração em 169.254/16, válida só no mesmo enlace ("APIPA" é o nome do recurso no Windows)
+- netstat -l e -p (cap. 11) — https://man7.org/linux/man-pages/man8/netstat.8.html — "-l , --listening Show only listening sockets."; "-p , --program Show the PID and name of the program"; "This program is mostly obsolete."
+- Lista de sufixos (cap. 10) — https://man7.org/linux/man-pages/man5/resolv.conf.5.html — "Search list for host-name lookup."; https://learn.microsoft.com/en-us/powershell/module/dnsclient/set-dnsclientglobalsetting — "These suffixes are appended in the specified order"
+- Sintaxe, semântica e temporização (cap. 2) — UFRGS, A. Carissimi, http://www.inf.ufrgs.br/~asc/redes/pdf/aula02.pdf — "Estrutura ou formato dos dados e a ordem com que são apresentados"; "Como deve ser interpretado um determinado conjunto de bits"; "Determinação de quando que os dados podem ser enviados" (material universitário)
+- Taxa de dados (cap. 1): aritmética (bits por amostra × amostras por segundo × fontes); sem fonte externa
+- SASL (cap. 10) — https://www.rfc-editor.org/rfc/rfc4422.txt — "a framework for providing authentication and data security services in connection-oriented protocols via replaceable mechanisms"; https://www.rfc-editor.org/rfc/rfc4954.txt — extensão AUTH do SMTP
+- Telnet e SSH (cap. 10) — https://www.rfc-editor.org/rfc/rfc854.txt ("Network Virtual Terminal", negociação de opções); https://www.rfc-editor.org/rfc/rfc4251.txt — "three major components: Transport Layer Protocol, User Authentication Protocol, Connection Protocol"
+- SYN flood (cap. 9) — https://www.rfc-editor.org/rfc/rfc4987.txt — esgotar a fila (backlog) de conexões meio abertas; defesas SYN cache e SYN cookies
+- VLAN 1 (cap. 4) — https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan.html — "All switch ports are initially members of VLAN 1." / "You cannot delete or rename VLAN 1."
+- DNAT e MASQUERADE (cap. 12) — https://man7.org/linux/man-pages/man8/iptables-extensions.8.html — DNAT "is only valid in the nat table, in the PREROUTING and OUTPUT chains"; MASQUERADE só em POSTROUTING. O exemplo não foi executado num firewall real
+- LDAP (cap. 15) — https://www.rfc-editor.org/rfc/rfc4511.txt (Bind é a operação de autenticação); https://www.openldap.org/doc/admin26/intro.html — entradas em árvore, DN e RDN
+- Active Directory (cap. 15) — https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups (segurança × distribuição; escopos universal, global e local de domínio); https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview (controladores e replicação)
+- Ordem das GPOs (cap. 15) — https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing — local, site, domínio, OU
+- XMPP (cap. 15) — https://www.rfc-editor.org/rfc/rfc6120.txt
+- PostgreSQL (cap. 15) — https://www.postgresql.org/docs/current/runtime-config-connection.html (listen_addresses, padrão localhost; port) e https://www.postgresql.org/docs/current/auth-pg-hba-conf.html
+- CSR (questão do cap. 15) — https://www.rfc-editor.org/rfc/rfc2986.txt — "A certification request consists of a distinguished name, a public key, and optionally a set of attributes, collectively signed by the entity requesting certification."
+- NFS (cap. 15) — https://www.rfc-editor.org/rfc/rfc7530.txt
+- O que as provas cobraram: `provas-fundatec.json` (só assunto e número da questão, levantados na auditoria)
+
+Continuam em doutrina ou fonte secundária: tipos de modem e NBR 14565 (norma paga), ferramentas e medidas de montagem, "servidor de comunicação" como categoria, material universitário dos capítulos 1 a 3.

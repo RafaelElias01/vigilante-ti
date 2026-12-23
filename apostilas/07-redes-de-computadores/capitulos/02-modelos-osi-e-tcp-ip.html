@@ -1,6 +1,6 @@
 <h2>Modelos OSI e TCP/IP</h2>
 
-<p>Uma rede tem muitas tarefas: gerar o sinal, achar o caminho, recuperar perdas, entregar à aplicação certa. Para não virar bagunça, as tarefas são divididas em <strong>camadas</strong>. Cada camada resolve uma parte e usa o serviço da camada de baixo. Este capítulo compara os dois modelos de camadas que caem em toda prova.</p>
+<p>Uma rede tem muitas tarefas: gerar o sinal, achar o caminho, recuperar perdas, entregar à aplicação certa. Para não virar bagunça, as tarefas são divididas em <strong>camadas</strong>. Cada camada resolve uma parte e usa o serviço da camada de baixo. Este capítulo compara os dois modelos de camadas pedidos no edital.</p>
 
 <h3>Serviço, protocolo e interface</h3>
 <ul>
@@ -145,6 +145,38 @@
 <li>A placa monta o quadro para o próximo vizinho, o roteador da rede local (enlace).</li>
 <li>Os bits saem como sinais no cabo (física). Cada roteador do caminho sobe até a camada 3, escolhe a saída e monta um quadro novo.</li>
 </ol>
+</div>
+
+<h3>Os três elementos de um protocolo</h3>
+<p>Para duas máquinas se entenderem, um protocolo define três coisas.</p>
+<svg viewBox="0 0 620 164" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três elementos de um protocolo: sintaxe é o formato e a ordem dos dados; semântica é o significado dos bits e a ação a tomar; temporização (timing) é quando enviar e com que velocidade.</title>
+<rect x="10" y="8" width="185" height="44" rx="6" fill="#0b4f8f"/>
+<text x="102" y="35" font-size="13" fill="#ffffff" text-anchor="middle">Sintaxe</text>
+<rect x="200" y="8" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#0b4f8f"/>
+<text x="212" y="26.5" font-size="13" fill="#17202a">estrutura ou formato dos dados e a ordem em que aparecem</text>
+<text x="212" y="43.5" font-size="13" fill="#17202a">ex.: primeiro o destino, depois a origem, depois a mensagem</text>
+<rect x="10" y="60" width="185" height="44" rx="6" fill="#2e7d32"/>
+<text x="102" y="87" font-size="13" fill="#ffffff" text-anchor="middle">Semântica</text>
+<rect x="200" y="60" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#2e7d32"/>
+<text x="212" y="78.5" font-size="13" fill="#17202a">como interpretar um conjunto de bits e qual ação executar</text>
+<text x="212" y="95.5" font-size="13" fill="#17202a">ex.: o valor 1 no bit SYN pede abertura de conexão</text>
+<rect x="10" y="112" width="185" height="44" rx="6" fill="#b5562b"/>
+<text x="102" y="139" font-size="13" fill="#ffffff" text-anchor="middle">Temporização (timing)</text>
+<rect x="200" y="112" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#b5562b"/>
+<text x="212" y="130.5" font-size="13" fill="#17202a">quando os dados podem ser enviados e quão rápido</text>
+<text x="212" y="147.5" font-size="13" fill="#17202a">ex.: o receptor lento pede que o emissor reduza o ritmo</text>
+</svg>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec já cobrou semântica, sintaxe e temporização (AGERGS 2022, Q61, outro cargo): o enunciado dá a descrição e pede o nome.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "sintaxe diz o que fazer ao receber o dado". ✔ <strong>Certo:</strong> isso é semântica; sintaxe é formato e ordem.</li>
+<li>✘ <strong>Errado:</strong> "temporização trata só do relógio do computador". ✔ <strong>Certo:</strong> trata de quando enviar e da velocidade de envio.</li>
+<li>✘ <strong>Errado:</strong> "a camada Internet monta os quadros". ✔ <strong>Certo:</strong> ela trata de pacotes IP; quadro é da camada de enlace.</li>
+<li>✘ <strong>Errado:</strong> "o TCP/IP da RFC 1122 tem sete camadas". ✔ <strong>Certo:</strong> tem quatro: Aplicação, Transporte, Internet e Enlace.</li>
+</ul>
 </div>
 
 <div class="atencao">

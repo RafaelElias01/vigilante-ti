@@ -58,16 +58,16 @@
   {
     "id": "N005",
     "capitulo": "01-conceitos-e-topologias",
-    "enunciado": "Sobre técnicas de comutação, analise as afirmações.\nI. Na comutação de circuitos, os recursos são reservados durante o estabelecimento da chamada e ficam dedicados à conversa.\nII. Na comutação de pacotes por datagrama, os pacotes de uma mesma mensagem podem seguir rotas diferentes e chegar fora de ordem.\nIII. No circuito virtual, o caminho é definido antes do envio dos dados, e os pacotes chegam na ordem em que foram enviados.\nEstá correto o que se afirma em:",
+    "enunciado": "Sobre as técnicas de comutação, analise as afirmativas.\nI. Na comutação de circuitos, os recursos só são reservados quando cada pacote chega a um comutador.\nII. Na comutação por datagrama, dois pacotes da mesma mensagem podem seguir caminhos diferentes.\nIII. No circuito virtual, cada pacote escolhe a própria rota, sem caminho definido antes do envio.\nIV. Na comutação de pacotes com armazena-e-encaminha, o comutador recebe o pacote inteiro antes de retransmiti-lo.\nQuais estão corretas?",
     "alternativas": [
-      "I, apenas",
-      "II, apenas",
-      "I e II, apenas",
-      "I, II e III",
-      "II e III, apenas"
+      "Apenas I e II.",
+      "Todas estão corretas.",
+      "Apenas I, II e IV.",
+      "Apenas II e IV.",
+      "Apenas II, III e IV."
     ],
     "correta": 3,
-    "comentario": "Certa: as três estão corretas. I descreve a comutação de circuitos (rede telefônica); II descreve o datagrama, em que cada pacote é tratado de forma independente; III descreve o circuito virtual, que também é comutação de pacotes, mas com caminho estabelecido antes e entrega ordenada. As outras combinações deixam de fora ao menos uma afirmação verdadeira."
+    "comentario": "II e IV estão certas. I está errada: no circuito, os recursos são reservados no estabelecimento da chamada e ficam dedicados. III está errada: o circuito virtual define o caminho antes do envio, e por isso os pacotes chegam em ordem."
   },
   {
     "id": "N006",
@@ -86,44 +86,44 @@
   {
     "id": "N007",
     "capitulo": "01-conceitos-e-topologias",
-    "enunciado": "Um provedor publica o mesmo endereço IP em servidores DNS de várias cidades. Cada consulta é entregue a apenas um desses servidores, o mais próximo segundo a métrica de roteamento. Esse tipo de entrega é chamado de:",
+    "enunciado": "Relacione o tipo de entrega (coluna 1) à situação (coluna 2).\n1. Unicast  2. Multicast  3. Broadcast  4. Anycast\n( ) Um pedido ARP chega a todas as estações do segmento.\n( ) Um navegador troca dados com um único servidor web.\n( ) Uma aula ao vivo é entregue só às estações inscritas no grupo.\n( ) A consulta vai ao mais próximo de vários servidores com o mesmo endereço.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "broadcast, pois todos os servidores com o endereço recebem a consulta",
-      "multicast, pois o grupo inteiro de servidores recebe cada consulta",
-      "unicast com balanceamento feito pelo próprio cliente",
-      "simplex, pois a consulta segue em um único sentido",
-      "anycast"
+      "4 – 2 – 1 – 3",
+      "4 – 3 – 2 – 1",
+      "4 – 1 – 2 – 3",
+      "3 – 2 – 1 – 4",
+      "3 – 1 – 2 – 4"
     ],
     "correta": 4,
-    "comentario": "Certa: anycast entrega o pacote a uma das interfaces que compartilham o endereço, a mais próxima pela medida de distância do roteamento (RFC 4291). As outras: broadcast entrega a todos da rede local; multicast entrega a todos os membros do grupo; unicast tem um único destinatário, sem servidores compartilhando o endereço; simplex é sentido de transmissão, não tipo de destino."
+    "comentario": "ARP vai a todos do segmento (broadcast); a sessão web é entre dois pontos (unicast); o grupo inscrito é multicast; o mais próximo entre vários com o mesmo endereço é anycast. Qualquer outra ordem troca \"um só\", \"um grupo\", \"todos\" ou \"o mais próximo\" entre si."
   },
   {
     "id": "N008",
     "capitulo": "01-conceitos-e-topologias",
-    "enunciado": "Um analista do Ciasc compara arquiteturas de aplicação. Assinale a alternativa correta.",
+    "enunciado": "Sobre as topologias de rede, assinale a alternativa INCORRETA.",
     "alternativas": [
-      "No P2P existe um servidor sempre ligado que coordena toda troca de dados entre os pares",
-      "Na arquitetura cliente-servidor, os clientes trocam dados diretamente entre si, sem passar pelo servidor",
-      "O P2P depende de endereço IP fixo em todos os pares para funcionar",
-      "Na arquitetura cliente-servidor, o servidor fica sempre ligado e tem endereço IP permanente",
-      "A arquitetura cliente-servidor escala sozinha: cada novo cliente acrescenta capacidade de atendimento"
+      "Na estrela, a falha do equipamento central paralisa a rede ligada a ele.",
+      "Na malha completa, há um enlace dedicado entre cada par de nós da rede.",
+      "No barramento, um problema no cabo principal pode parar a rede inteira.",
+      "Na estrela, a falha do cabo de uma estação derruba a comunicação de todas as outras.",
+      "A topologia em árvore une várias estrelas em níveis hierárquicos."
     ],
     "correta": 3,
-    "comentario": "Certa: o servidor fica sempre on-line e com IP permanente para ser encontrado pelos clientes. As outras: o P2P puro não tem servidor sempre ligado; na arquitetura cliente-servidor os clientes não se comunicam diretamente; o P2P não exige IP fixo nos pares; quem ganha capacidade a cada novo participante é o P2P, porque cada par também serve dados."
+    "comentario": "A afirmativa incorreta é a do cabo de uma estação: na estrela, só a estação ligada por aquele cabo para. As outras são verdadeiras: o centro é ponto único de falha, a malha completa liga cada par, o barramento depende do cabo único e a árvore é uma estrela estendida em níveis."
   },
   {
     "id": "N009",
     "capitulo": "01-conceitos-e-topologias",
-    "enunciado": "Durante chamadas de VoIP no Badesul, os pacotes chegam com atrasos de 40 ms, 55 ms e 42 ms, e a voz fica picotada. A métrica que mede esse problema é:",
+    "enunciado": "Um sistema de telemetria recebe leituras de 40 sensores. Cada sensor produz 50 leituras por segundo, de 16 bits cada. Sem contar cabeçalhos, qual taxa de dados o enlace precisa sustentar?",
     "alternativas": [
-      "a largura de banda, que é a capacidade nominal do enlace",
-      "o jitter, que é a variação do atraso entre pacotes",
-      "o atraso de propagação, que depende só da distância",
-      "a vazão média, que é a taxa real de recebimento de dados",
-      "o atraso de transmissão, que depende do tamanho do pacote"
+      "4 kbit/s",
+      "32 kbit/s",
+      "800 bit/s",
+      "256 kbit/s",
+      "2 kbit/s"
     ],
     "correta": 1,
-    "comentario": "Certa: jitter é a variação do atraso entre pacotes (aqui, +15 ms e −13 ms), o que prejudica voz e vídeo. As outras: largura de banda é a capacidade nominal; o atraso de propagação seria quase constante no mesmo caminho; vazão mede a taxa real de dados, não a oscilação do atraso; o atraso de transmissão também seria igual para pacotes de mesmo tamanho."
+    "comentario": "Taxa = sensores × leituras por segundo × bits por leitura = 40 × 50 × 16 = 32 000 bit/s = 32 kbit/s. 4 kbit/s divide por 8 como se o resultado pedido fosse em bytes; 800 bit/s considera um só sensor; 256 kbit/s multiplica por 8 sem necessidade; 2 kbit/s conta as 2 000 leituras por segundo e esquece que cada uma tem 16 bits."
   },
   {
     "id": "N010",
@@ -156,30 +156,30 @@
   {
     "id": "N012",
     "capitulo": "02-modelos-osi-e-tcp-ip",
-    "enunciado": "Na nomenclatura usual de PDUs, a unidade de dados da camada de enlace, que recebe um cabeçalho e uma cauda (trailer), chama-se:",
+    "enunciado": "Sobre o encapsulamento na pilha TCP/IP, assinale a alternativa INCORRETA.",
     "alternativas": [
-      "segmento",
-      "quadro",
-      "pacote",
-      "mensagem",
-      "bit"
+      "A unidade de dados da camada de enlace é o quadro, que tem cabeçalho e cauda.",
+      "O roteador monta o segmento TCP de novo a cada salto, trocando os números de porta.",
+      "O pacote IP leva o segmento TCP ou o datagrama UDP na sua área de dados.",
+      "No receptor, cada camada retira o próprio cabeçalho e entrega o resto acima.",
+      "O quadro é refeito a cada enlace, enquanto os endereços IP, sem NAT, seguem até o destino."
     ],
     "correta": 1,
-    "comentario": "Certa: a PDU do enlace é o quadro; o enlace encapsula o pacote acrescentando cabeçalho e cauda. As outras: segmento é a PDU do TCP na camada de transporte; pacote (ou datagrama IP) é a da camada de rede; mensagem é a da aplicação; bit é a unidade da camada física."
+    "comentario": "A incorreta é a do roteador remontando o segmento: o roteador trabalha até a camada de rede e não altera as portas (quem faz isso é um NAT com tradução de portas, função à parte). As demais descrevem corretamente o quadro, o pacote, o desencapsulamento e a troca do quadro a cada enlace."
   },
   {
     "id": "N013",
     "capitulo": "02-modelos-osi-e-tcp-ip",
-    "enunciado": "Segundo a RFC 1122, a arquitetura da internet (modelo TCP/IP) é organizada nas seguintes camadas:",
+    "enunciado": "Relacione o elemento de um protocolo (coluna 1) à decisão de projeto (coluna 2).\n1. Sintaxe  2. Semântica  3. Temporização\n( ) O campo de origem ocupa os primeiros 2 bytes e é seguido pelo campo de destino.\n( ) O valor 3 no campo de código significa que o pedido foi recusado.\n( ) O leitor de cartões só pode transmitir de novo depois de 200 ms.\n( ) Ao receber o código de erro, o cliente deve encerrar a sessão.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "Aplicação, Apresentação, Sessão e Transporte",
-      "Aplicação, Transporte, Rede, Enlace e Física",
-      "Aplicação, Transporte, Internet e Enlace",
-      "Física, Enlace, Rede, Transporte, Sessão, Apresentação e Aplicação",
-      "Aplicação, Sessão, Internet e Física"
+      "1 – 3 – 2 – 2",
+      "1 – 2 – 1 – 3",
+      "1 – 2 – 3 – 2",
+      "1 – 2 – 3 – 3",
+      "1 – 2 – 2 – 3"
     ],
     "correta": 2,
-    "comentario": "Certa: a RFC 1122 descreve 4 camadas: Aplicação, Transporte, Internet e Enlace (Link). As outras: Apresentação e Sessão não são camadas do TCP/IP; o conjunto de 5 camadas com a Física separada é o modelo híbrido de Kurose e Tanenbaum, não o da RFC; a lista de 7 camadas é o OSI; a combinação com Sessão e Física mistura modelos."
+    "comentario": "Formato e ordem dos campos são sintaxe; o significado de um valor e a ação a tomar são semântica; quando e com que ritmo transmitir é temporização. Por isso o intervalo de 200 ms é 3, e a reação ao código de erro é 2. As outras sequências trocam formato com significado, ou tratam uma ação como questão de tempo."
   },
   {
     "id": "N014",
@@ -204,7 +204,7 @@
       "Switch: camada de transporte, pois lê as portas TCP",
       "Roteador: camada de rede; switch: camada de enlace; hub: camada física",
       "Repetidor: camada de enlace, pois confere o endereço MAC",
-      "Roteador: camada de aplicação, pois lê o conteúdo das mensagens"
+      "Roteador: camada de aplicação, pois lê e interpreta o conteúdo das mensagens"
     ],
     "correta": 2,
     "comentario": "Certa: o roteador encaminha pacotes entre redes (camada 3); o switch e a bridge trabalham com quadros (camada 2); hub e repetidor só regeneram bits (camada 1). As outras: o hub não decide porta nenhuma, repete para todas; o switch comum não lê portas TCP; o repetidor não lê endereço MAC; o roteador comum não precisa abrir a mensagem da aplicação para encaminhar."
@@ -229,7 +229,7 @@
     "enunciado": "Sobre os conceitos de serviço, protocolo e interface em arquiteturas de camadas, assinale a alternativa correta.",
     "alternativas": [
       "Protocolo é a fronteira entre duas camadas vizinhas da mesma máquina",
-      "Interface é o conjunto de regras que camadas iguais de máquinas distintas usam para trocar mensagens",
+      "Interface é o conjunto de regras que camadas iguais, em máquinas distintas, usam para trocar mensagens entre si durante a comunicação",
       "Serviço e protocolo são sinônimos no modelo OSI",
       "Serviço é o que uma camada oferece à camada de cima; protocolo são as regras da conversa entre camadas iguais de máquinas diferentes",
       "O ponto de acesso ao serviço (SAP) fica dentro do meio físico, entre duas máquinas"
@@ -240,16 +240,16 @@
   {
     "id": "N018",
     "capitulo": "02-modelos-osi-e-tcp-ip",
-    "enunciado": "Analise as afirmações sobre os modelos OSI e TCP/IP.\nI. O TCP/IP não tem camadas próprias de Sessão e Apresentação; essas funções ficam a cargo da aplicação.\nII. A camada de Transporte é a primeira camada fim a fim do modelo OSI.\nIII. No modelo da RFC 1122, a camada Internet é a responsável por montar os quadros entregues ao meio físico.\nEstá correto o que se afirma em:",
+    "enunciado": "Sobre os modelos OSI e TCP/IP, analise as afirmativas.\nI. O modelo TCP/IP da RFC 1122 não tem camadas próprias de Sessão e Apresentação.\nII. No modelo OSI, a camada de Transporte é a primeira que trabalha fim a fim.\nIII. Na RFC 1122, a camada Internet monta os quadros que vão para o meio físico.\nIV. No encapsulamento, cada camada acrescenta suas informações de controle ao que recebe da camada de cima.\nQuais estão corretas?",
     "alternativas": [
-      "I e II, apenas",
-      "I, apenas",
-      "II e III, apenas",
-      "III, apenas",
-      "I, II e III"
+      "Apenas I, II e IV.",
+      "Apenas I, II e III.",
+      "Apenas II, III e IV.",
+      "Apenas I e III.",
+      "Apenas II e IV."
     ],
     "correta": 0,
-    "comentario": "Certa: I e II são verdadeiras. I: o TCP/IP não define Sessão e Apresentação como camadas, e a aplicação trata disso; II: o Transporte é a primeira camada fim a fim, entre processos nos hosts. III é falsa: na RFC 1122 a camada Internet é a do IP (datagramas); quem monta quadros é a camada de Enlace (Link). Por isso as combinações que incluem III ou que excluem II estão erradas."
+    "comentario": "I, II e IV estão certas. III está errada: a camada Internet trata de datagramas IP; montar quadros é da camada de Enlace."
   },
   {
     "id": "N019",
@@ -268,10 +268,10 @@
   {
     "id": "N020",
     "capitulo": "02-modelos-osi-e-tcp-ip",
-    "enunciado": "Em provas, o termo \"datagrama\" aparece em mais de uma camada. Assinale a alternativa correta.",
+    "enunciado": "O termo \"datagrama\" aparece em mais de uma camada da pilha. Assinale a alternativa correta.",
     "alternativas": [
       "Datagrama é exclusivamente o nome do quadro Ethernet",
-      "No TCP, a PDU de transporte é chamada de datagrama, e no UDP, de segmento",
+      "No TCP, a unidade de dados de transporte é chamada de datagrama, e no UDP, ela é chamada de segmento",
       "Datagrama é a PDU da camada de Sessão do OSI",
       "Datagrama é o sinal elétrico transmitido pela camada física",
       "\"Datagrama\" nomeia tanto a PDU do UDP, na camada de transporte, quanto o pacote IP, na camada de rede"
@@ -324,16 +324,16 @@
   {
     "id": "N024",
     "capitulo": "03-camada-fisica-e-cabeamento",
-    "enunciado": "Em um laboratório da UFPel, dois computadores antigos, sem Auto-MDIX, precisam ser ligados diretamente por cabo de par trançado, sem switch. O cabo indicado e a forma de montá-lo são:",
+    "enunciado": "Complete: para ligar diretamente dois computadores sem Auto-MDIX, usa-se um cabo ______, montado com o padrão ______ em uma ponta e ______ na outra.",
     "alternativas": [
-      "cabo cruzado, com T568A em uma ponta e T568B na outra",
-      "cabo direto, com T568B nas duas pontas",
-      "cabo direto, com T568A nas duas pontas",
-      "cabo cruzado, com T568B nas duas pontas e o par azul invertido",
-      "cabo coaxial, já que par trançado não liga dois computadores"
+      "cruzado – T568A – T568B",
+      "cruzado – T568A – T568A",
+      "direto – T568A – T568A",
+      "direto – T568B – T568A",
+      "direto – T568A – T568B"
     ],
     "correta": 0,
-    "comentario": "Certa: para ligar dois equipamentos iguais sem Auto-MDIX usa-se o cabo cruzado, montado com T568A numa ponta e T568B na outra, o que troca os pares verde e laranja. As outras: cabo direto, com o mesmo padrão nas duas pontas, serve para computador ao switch; usar o mesmo padrão nas duas pontas não cruza nada, e inverter o par azul não cria o cruzamento correto; o par trançado liga dois computadores sem problema com o cabo certo."
+    "comentario": "O cabo cruzado troca os pares de transmissão e recepção, o que se obtém com T568A numa ponta e T568B na outra. Com o mesmo padrão nas duas pontas o cabo é direto, mesmo que se chame de cruzado; e cabo direto não tem padrões diferentes nas pontas."
   },
   {
     "id": "N025",
@@ -394,30 +394,30 @@
   {
     "id": "N029",
     "capitulo": "03-camada-fisica-e-cabeamento",
-    "enunciado": "No cabeamento estruturado, o subsistema que interliga as salas de telecomunicações dos andares de um mesmo prédio, a sala de equipamentos e a entrada de facilidades é o:",
+    "enunciado": "São elementos ou subsistemas do cabeamento estruturado, EXCETO:",
     "alternativas": [
       "cabeamento horizontal",
+      "backbone de edifício",
       "área de trabalho",
-      "patch cord da estação",
-      "backbone",
-      "ponto de demarcação da operadora"
+      "tabela de roteamento",
+      "sala de telecomunicações"
     ],
     "correta": 3,
-    "comentario": "Certa: o backbone interliga salas de telecomunicações, andares, a sala de equipamentos e a entrada de facilidades. As outras: o cabeamento horizontal vai do rack do andar até a tomada (até 90 m); a área de trabalho é onde o usuário liga seus equipamentos; o patch cord é só o cordão de conexão; o ponto de demarcação é a entrada de facilidades, onde chega a rede da operadora."
+    "comentario": "Tabela de roteamento é estrutura lógica de um roteador, na camada de rede, e não parte da instalação física. Cabeamento horizontal (do distribuidor do andar à tomada), backbone de edifício (entre andares), área de trabalho (onde fica o usuário) e sala de telecomunicações são do cabeamento estruturado."
   },
   {
     "id": "N030",
     "capitulo": "03-camada-fisica-e-cabeamento",
-    "enunciado": "Analise as afirmações sobre equipamentos da camada física.\nI. O repetidor regenera o sinal para vencer distâncias maiores.\nII. O hub é um repetidor multiporta: o que entra em uma porta sai em todas as outras.\nIII. O hub consulta uma tabela de endereços MAC para enviar cada quadro só à porta de destino.\nEstá correto o que se afirma em:",
+    "enunciado": "Sobre equipamentos e meios da camada física, analise as afirmativas.\nI. O hub consulta uma tabela de endereços MAC para enviar o sinal só à porta de destino.\nII. A fibra multimodo tem núcleo menor que o da monomodo e alcança distâncias maiores.\nIII. O repetidor regenera o sinal, permitindo vencer uma distância maior.\nIV. No canal de par trançado de 100 m, os 100 m inteiros podem ser de cabo horizontal fixo.\nQuais estão corretas?",
     "alternativas": [
-      "I, apenas",
-      "III, apenas",
-      "II e III, apenas",
-      "I, II e III",
-      "I e II, apenas"
+      "Apenas I.",
+      "Apenas I e III.",
+      "Apenas III e IV.",
+      "Todas estão corretas.",
+      "Apenas III."
     ],
     "correta": 4,
-    "comentario": "Certa: I e II são verdadeiras. O repetidor regenera o sinal (camada 1), e o hub é um repetidor multiporta que repete o sinal para todas as portas. III é falsa: consultar tabela de MAC e enviar só à porta de destino é o que faz o switch (camada 2); o hub não lê endereços. Por isso as combinações com III estão erradas, e a que deixa II de fora também."
+    "comentario": "Só III está certa. I descreve um switch, não um hub. II inverte as fibras: a monomodo tem o núcleo menor e vai mais longe. IV está errada: o cabo horizontal fixo vai até 90 m; o restante do canal são cordões."
   },
   {
     "id": "N031",
@@ -520,44 +520,44 @@
   {
     "id": "N038",
     "capitulo": "04-enlace-e-ethernet",
-    "enunciado": "Sobre o CSMA/CD do Ethernet, considere: I. Em enlace full-duplex com switch, o CSMA/CD não é usado. II. Depois de uma colisão, a estação espera um tempo aleatório cuja faixa cresce a cada nova colisão. III. O quadro mínimo de 64 bytes existe para que o emissor perceba a colisão enquanto ainda transmite. Está correto o que se afirma em:",
+    "enunciado": "Sobre Ethernet, switches e VLANs, analise as afirmativas.\nI. Um enlace full-duplex entre estação e switch precisa do CSMA/CD para evitar colisões.\nII. Depois de uma colisão, a estação espera um tempo aleatório antes de tentar de novo.\nIII. Nos switches Cisco, as portas começam como membros da VLAN 1.\nIV. Cada VLAN forma um domínio de broadcast separado.\nQuais estão corretas?",
     "alternativas": [
-      "I, apenas.",
-      "II, apenas.",
-      "I e III, apenas.",
-      "II e III, apenas.",
-      "I, II e III."
+      "Apenas I, II e III.",
+      "Apenas I, III e IV.",
+      "Apenas II e IV.",
+      "Apenas I e III.",
+      "Apenas II, III e IV."
     ],
     "correta": 4,
-    "comentario": "Certa: as três estão corretas. Em full-duplex não há colisão, então o CSMA/CD fica desligado; o recuo exponencial binário dobra a faixa de espera a cada colisão; os 64 bytes (512 bits, o slot time) garantem que a notícia da colisão volte antes de o emissor terminar. As outras: cada combinação menor deixa de fora pelo menos uma afirmação verdadeira."
+    "comentario": "II, III e IV estão certas. I está errada: em full-duplex há um par para cada sentido, não há colisão e o CSMA/CD não é usado."
   },
   {
     "id": "N039",
     "capitulo": "04-enlace-e-ethernet",
-    "enunciado": "Sobre detecção de erros na camada de enlace, assinale a afirmativa correta.",
+    "enunciado": "Julgue os itens como verdadeiros (V) ou falsos (F) sobre switches Cisco sem configuração de VLAN.\n( ) Todas as portas do switch pertencem à VLAN 1.\n( ) A VLAN 1 pode ser apagada quando não for usada.\n( ) Um broadcast recebido numa porta é repetido nas outras portas da mesma VLAN.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "O CRC do Ethernet detecta e também corrige o bit errado, dispensando qualquer retransmissão.",
-      "O FCS do quadro Ethernet fica logo depois do MAC de origem e confere apenas o cabeçalho.",
-      "A paridade simples detecta qualquer quantidade de bits trocados dentro do mesmo bloco de dados.",
-      "Um bit de paridade simples não detecta a troca de dois bits no mesmo bloco, pois a paridade não muda.",
-      "O CRC é calculado só pelo switch e só quando o quadro vai sair por uma porta tronco."
+      "F – V – V",
+      "F – F – V",
+      "V – V – F",
+      "V – F – V",
+      "V – V – V"
     ],
     "correta": 3,
-    "comentario": "Certa: com dois bits trocados, a quantidade de bits 1 continua par (ou ímpar) e a paridade não acusa nada. As outras: o CRC só detecta; o quadro com erro é descartado; o FCS fica no fim do quadro e cobre o quadro, não só o cabeçalho; a paridade simples falha com número par de bits trocados; o FCS é gerado pelo emissor em todo quadro, não só em tronco."
+    "comentario": "Sem configuração, todas as portas estão na VLAN 1, e ela não pode ser apagada nem renomeada. O broadcast é repetido nas demais portas da mesma VLAN. As sequências com o segundo item verdadeiro erram porque a VLAN 1 é permanente."
   },
   {
     "id": "N040",
     "capitulo": "04-enlace-e-ethernet",
-    "enunciado": "Assinale a afirmativa correta sobre a camada de enlace no IEEE 802 e o quadro Ethernet.",
+    "enunciado": "Complete: no padrão IEEE 802, a camada de enlace se divide em duas subcamadas. A ______ fica junto da camada de rede, e a ______ cuida do acesso ao meio e do endereçamento físico.",
     "alternativas": [
-      "A subcamada MAC fica acima da LLC e faz a ligação com a camada de rede.",
-      "A MTU padrão do Ethernet é 1518 bytes, o tamanho do quadro inteiro.",
-      "A subcamada LLC fica acima da MAC e faz a ligação com a camada de rede.",
-      "O valor 0x0800 no campo tipo indica que o quadro leva uma mensagem ARP.",
-      "Um valor até 1500 no campo tipo indica IPv6 no formato Ethernet II."
+      "ARP – STP",
+      "ARP – MAC",
+      "LLC – MAC",
+      "LLC – PHY",
+      "ARP – LLC"
     ],
     "correta": 2,
-    "comentario": "Certa: a LLC (IEEE 802.2) é a subcamada de cima do enlace e conversa com a camada de rede; a MAC fica embaixo, junto da física. As outras: inverte as subcamadas; a MTU é 1500 bytes, e 1518 é o quadro com cabeçalho e FCS; 0x0800 é IPv4 e o ARP é 0x0806; valor até 1500 indica comprimento (formato 802.3), e IPv6 é o tipo 0x86DD."
+    "comentario": "A subcamada LLC (controle do enlace lógico) faz a ligação com a rede; a MAC controla o acesso ao meio e usa o endereço físico. PHY é a camada física, ARP resolve IP em MAC e STP evita laços: nenhum deles é subcamada do enlace nesse modelo."
   },
   {
     "id": "N041",
@@ -592,7 +592,7 @@
     "capitulo": "05-redes-sem-fio",
     "enunciado": "Por que o IEEE 802.11 usa CSMA/CA em vez do CSMA/CD do Ethernet antigo?",
     "alternativas": [
-      "Porque o rádio do Wi-Fi é full-duplex e por isso nunca há colisão entre estações do mesmo BSS.",
+      "Porque o rádio do Wi-Fi é full-duplex e por isso nunca há colisão entre as estações do mesmo BSS.",
       "Porque o CSMA/CD exige cabo coaxial e o 802.11 usa apenas fibra no sistema de distribuição.",
       "Porque o CSMA/CA detecta a colisão mais rápido, ouvindo o meio durante toda a transmissão.",
       "Porque no Wi-Fi o AP sorteia a ordem de fala e dispensa as estações de escutar o meio.",
@@ -618,30 +618,30 @@
   {
     "id": "N045",
     "capitulo": "05-redes-sem-fio",
-    "enunciado": "Assinale a afirmativa correta sobre a arquitetura do IEEE 802.11.",
+    "enunciado": "Sobre a arquitetura do IEEE 802.11, assinale a alternativa INCORRETA.",
     "alternativas": [
-      "O SSID é o endereço MAC do ponto de acesso; o BSSID é o nome da rede que aparece para o usuário.",
-      "O BSSID é um endereço MAC que identifica um BSS; o SSID é o nome da rede anunciado nos beacons.",
-      "O ESS é formado por estações que se falam sem AP, arranjo também chamado de modo infraestrutura.",
-      "O IBSS é o conjunto de vários APs ligados entre si que formam uma única rede lógica para o usuário.",
-      "O BSS é a rede cabeada que liga os APs entre si, também chamada de sistema de distribuição."
+      "Um IBSS é formado por estações que se comunicam diretamente, sem usar nenhum ponto de acesso.",
+      "No modo infraestrutura, as estações trocam quadros entre si sem passar pelo ponto de acesso.",
+      "Um ESS reúne vários BSS ligados por um sistema de distribuição.",
+      "O BSSID identifica um BSS e tem o formato de um endereço MAC.",
+      "O SSID é o nome de rede que o ponto de acesso anuncia nos beacons."
     ],
     "correta": 1,
-    "comentario": "Certa: BSSID é o MAC que identifica cada BSS (cada SSID em cada AP tem o seu) e SSID é o nome anunciado. As outras: inverte SSID e BSSID; estações sem AP formam um IBSS (ad hoc), não um ESS de infraestrutura; vários APs como uma rede formam o ESS; o BSS é um AP com seus clientes, e a rede cabeada é o sistema de distribuição."
+    "comentario": "No modo infraestrutura, a comunicação passa pelo ponto de acesso; falar direto, sem AP, é o modo ad hoc (IBSS). As demais afirmativas definem corretamente IBSS, ESS, BSSID e SSID."
   },
   {
     "id": "N046",
     "capitulo": "05-redes-sem-fio",
-    "enunciado": "Qual associação entre protocolo de segurança do Wi-Fi e mecanismo está correta?",
+    "enunciado": "Relacione o padrão de segurança (coluna 1) à característica (coluna 2).\n1. WEP  2. WPA  3. WPA2  4. WPA3\n( ) Trouxe o CCMP com AES.\n( ) Usa RC4 com vetor de inicialização de 24 bits, hoje considerado quebrado.\n( ) No modo pessoal, usa o SAE.\n( ) Solução de transição, com TKIP.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "WEP – SAE com sigilo futuro",
-      "WPA3 – RC4 com IV de 24 bits",
-      "WPA2 – CCMP baseado em AES",
-      "WPA – CCMP com AES obrigatório",
-      "WEP – TKIP com 802.1X"
+      "4 – 1 – 3 – 2",
+      "3 – 2 – 4 – 1",
+      "3 – 1 – 4 – 2",
+      "4 – 2 – 3 – 1",
+      "4 – 3 – 2 – 1"
     ],
     "correta": 2,
-    "comentario": "Certa: o WPA2 segue o IEEE 802.11i e usa CCMP, baseado em AES. As outras: SAE com sigilo futuro é do WPA3-Personal; RC4 com IV de 24 bits é o WEP; o WPA usa TKIP e não exige AES; TKIP é do WPA, e o WEP usa RC4."
+    "comentario": "CCMP com AES veio com o WPA2; RC4 com IV curto é o WEP; SAE é do WPA3; TKIP é o WPA, criado para substituir o WEP em equipamentos antigos. Qualquer outra ordem atribui o mecanismo à geração errada."
   },
   {
     "id": "N047",
@@ -664,7 +664,7 @@
     "alternativas": [
       "suplicante, que apresenta a credencial do usuário para entrar na rede",
       "servidor de autenticação, que guarda as contas e decide quem entra",
-      "controlador de domínio, que emite o certificado digital de cada usuário",
+      "controlador de domínio, que emite um certificado digital para cada usuário",
       "autenticador, que bloqueia o tráfego até o servidor aceitar a credencial",
       "servidor DHCP, que só entrega endereço IP a quem digitou a senha"
     ],
@@ -674,16 +674,16 @@
   {
     "id": "N049",
     "capitulo": "05-redes-sem-fio",
-    "enunciado": "Sobre o WPA3, considere: I. O SAE do WPA3-Personal resiste a ataques de dicionário offline. II. No WPA3-Personal, o tráfego capturado no passado continua protegido mesmo que a senha vaze depois. III. O Wi-Fi Enhanced Open exige um servidor RADIUS para cifrar a rede aberta. Está correto o que se afirma em:",
+    "enunciado": "Sobre redes Wi-Fi, analise as afirmativas.\nI. O SAE, do WPA3-Personal, resiste a ataques de dicionário feitos fora da rede.\nII. O WPA2 usa o CCMP, baseado no algoritmo AES.\nIII. No CSMA/CA, o RTS/CTS ajuda quando há estações que não se escutam.\nIV. O SSID é o nome da rede, e o BSSID é um endereço MAC que identifica um BSS.\nQuais estão corretas?",
     "alternativas": [
-      "I, apenas.",
-      "III, apenas.",
-      "I e II, apenas.",
-      "I e III, apenas.",
-      "II e III, apenas."
+      "Apenas I, II e III.",
+      "Apenas I, II e IV.",
+      "Todas estão corretas.",
+      "Apenas II e III.",
+      "Apenas I e IV."
     ],
     "correta": 2,
-    "comentario": "Certa: segundo a Wi-Fi Alliance, o SAE resiste a dicionário offline e dá sigilo futuro (I e II). As outras: só I deixa de fora o sigilo futuro, que é verdadeiro; III é falsa porque o Enhanced Open cifra sem autenticação e sem RADIUS; as combinações com III incluem uma afirmação falsa."
+    "comentario": "As quatro estão certas: o SAE protege a senha contra dicionário offline; o WPA2 usa CCMP com AES; o CTS faz os demais esperarem, o que trata o problema da estação oculta; SSID é nome e BSSID é endereço."
   },
   {
     "id": "N050",
@@ -744,16 +744,16 @@
   {
     "id": "N054",
     "capitulo": "06-enderecamento-ipv4-e-sub-redes",
-    "enunciado": "Qual dos endereços abaixo pertence a uma faixa privada definida na RFC 1918?",
+    "enunciado": "São endereços de faixas privadas da RFC 1918, EXCETO:",
     "alternativas": [
-      "172.32.0.10",
-      "172.31.200.10",
+      "10.200.3.4",
       "100.64.10.1",
-      "169.254.20.5",
-      "192.169.1.1"
+      "172.20.0.8",
+      "192.168.100.1",
+      "172.31.255.10"
     ],
     "correta": 1,
-    "comentario": "Certa: 172.16.0.0/12 vai de 172.16.0.0 a 172.31.255.255, e 172.31.200.10 está dentro. As outras: 172.32 já fica fora da faixa 172.16/12; 100.64.0.0/10 é o espaço compartilhado da RFC 6598 (CGNAT); 169.254/16 é link-local da RFC 3927; 192.169 não é 192.168."
+    "comentario": "100.64.0.0/10 é o espaço compartilhado para CGNAT (RFC 6598), e não faz parte da RFC 1918. As faixas privadas são 10/8, 172.16/12 (até 172.31) e 192.168/16, onde estão os outros quatro."
   },
   {
     "id": "N055",
@@ -800,16 +800,16 @@
   {
     "id": "N058",
     "capitulo": "06-enderecamento-ipv4-e-sub-redes",
-    "enunciado": "Assinale a afirmativa correta sobre faixas especiais do IPv4.",
+    "enunciado": "Complete: na máscara 255.255.255.192, o prefixo é /______ e cada sub-rede tem ______ endereços, dos quais ______ são para hosts.",
     "alternativas": [
-      "169.254.0.0/16 é uma faixa privada da RFC 1918, roteada normalmente entre as filiais do órgão.",
-      "127.0.0.0/8 é a faixa de documentação reservada para exemplos em livros e manuais técnicos.",
-      "255.255.255.255 é o broadcast dirigido, que o roteador repassa até a rede de destino indicada.",
-      "100.64.0.0/10 é o espaço compartilhado das operadoras para CGNAT e não pertence à RFC 1918.",
-      "0.0.0.0 é o endereço de loopback que todo host usa para testar a própria pilha TCP/IP."
+      "26 – 128 – 126",
+      "27 – 128 – 62",
+      "26 – 128 – 62",
+      "26 – 64 – 62",
+      "25 – 64 – 62"
     ],
     "correta": 3,
-    "comentario": "Certa: a RFC 6598 reserva 100.64.0.0/10 como espaço compartilhado para o CGN dos provedores. As outras: 169.254/16 é link-local (RFC 3927) e não é roteado; 127/8 é loopback, e documentação é, por exemplo, 192.0.2.0/24; 255.255.255.255 é o broadcast limitado, que não sai da rede local; 0.0.0.0 significa \"este host\" e só aparece como origem na inicialização."
+    "comentario": "192 em binário é 11000000: 24 + 2 = 26 bits de rede. Sobram 6 bits de host, 2⁶ = 64 endereços, menos o de rede e o de broadcast, 62. Os outros trios erram o prefixo, o total de endereços da sub-rede ou a conta de hosts."
   },
   {
     "id": "N059",
@@ -828,16 +828,16 @@
   {
     "id": "N060",
     "capitulo": "06-enderecamento-ipv4-e-sub-redes",
-    "enunciado": "Sobre o cabeçalho IPv4, considere: I. O checksum do cabeçalho cobre só o cabeçalho e é recalculado a cada roteador, pois o TTL muda. II. O valor 6 no campo protocolo indica que os dados levam UDP. III. O valor 5 no campo IHL indica cabeçalho de 20 bytes, sem opções. Está correto o que se afirma em:",
+    "enunciado": "Sobre endereçamento IPv4, analise as afirmativas.\nI. Uma sub-rede /29 tem 6 endereços utilizáveis por hosts.\nII. O endereço 172.32.0.1 pertence à faixa privada da RFC 1918.\nIII. A classe D começa pelos bits 1110 e é usada para multicast.\nIV. O endereço 127.0.0.1 é roteado normalmente entre duas redes.\nQuais estão corretas?",
     "alternativas": [
-      "I e III, apenas.",
-      "I, apenas.",
-      "II, apenas.",
-      "II e III, apenas.",
-      "I, II e III."
+      "Apenas I e III.",
+      "Apenas I e II.",
+      "Apenas II e IV.",
+      "Apenas I, III e IV.",
+      "Apenas II, III e IV."
     ],
     "correta": 0,
-    "comentario": "Certa: I é verdadeira (RFC 791: o checksum é só do cabeçalho e é refeito a cada ponto, porque campos como o TTL mudam); III é verdadeira, pois 5 palavras de 32 bits = 20 bytes. II é falsa: 6 é TCP e 17 é UDP. As outras: só I deixa de fora a III, que é verdadeira; só II e as combinações com II incluem a afirmação falsa."
+    "comentario": "I e III estão certas: /29 deixa 3 bits de host (8 − 2 = 6); a classe D vai de 224 a 239. II está errada: o bloco privado 172.16/12 termina em 172.31.255.255. IV está errada: 127/8 é de loopback e não sai do próprio host."
   },
   {
     "id": "N061",
@@ -856,16 +856,16 @@
   {
     "id": "N062",
     "capitulo": "07-ipv6",
-    "enunciado": "Na rede da Prefeitura de Pelotas, um técnico encontra numa estação o endereço fd3a:41c2:9b07:10::25/64. Esse endereço é do tipo",
+    "enunciado": "Complete: endereços que começam por fe80 são ______; os que começam por ff são de ______; e os que começam por fd são ______.",
     "alternativas": [
-      "link-local, válido só no enlace, dentro de fe80::/10",
-      "unicast global, roteável na internet, dentro de 2000::/3",
-      "multicast de escopo de enlace, dentro de ff00::/8",
-      "site-local, ainda recomendado para redes internas, dentro de fec0::/10",
-      "ULA (unique local), de uso interno e não roteável na internet, dentro de fc00::/7"
+      "link-local – broadcast – ULA (uso interno)",
+      "unicast global – multicast – ULA (uso interno)",
+      "unicast global – broadcast – ULA (uso interno)",
+      "unicast global – anycast – ULA (uso interno)",
+      "link-local – multicast – ULA (uso interno)"
     ],
     "correta": 4,
-    "comentario": "Certa: endereços que começam com fd estão em fc00::/7 com o bit L = 1, isto é, ULA (RFC 4193), para uso interno e não roteável na internet. As outras: link-local começa em fe80 a febf; unicast global começa com 2 ou 3 (2000::/3); multicast começa com ff; site-local (fec0::/10) foi declarado obsoleto e não é recomendado."
+    "comentario": "fe80::/10 é link-local; ff00::/8 é multicast; fc00::/7, na prática fd, é o unique local (ULA). IPv6 não tem broadcast, e o unicast global atual está em 2000::/3."
   },
   {
     "id": "N063",
@@ -898,16 +898,16 @@
   {
     "id": "N065",
     "capitulo": "07-ipv6",
-    "enunciado": "Num host IPv6 do TRE-RS, qual mensagem do NDP cumpre o papel que o ARP Request cumpria no IPv4, isto é, perguntar o endereço de enlace (MAC) de um vizinho?",
+    "enunciado": "Relacione a mensagem do NDP (coluna 1) à função (coluna 2).\n1. Router Solicitation  2. Router Advertisement  3. Neighbor Solicitation  4. Neighbor Advertisement\n( ) Perguntar o endereço de enlace de um vizinho.\n( ) Responder informando o próprio endereço de enlace.\n( ) Anunciar prefixo e a presença do roteador.\n( ) Pedir que os roteadores se anunciem logo.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "Neighbor Solicitation (ICMPv6 tipo 135)",
-      "Router Solicitation (ICMPv6 tipo 133)",
-      "Router Advertisement (ICMPv6 tipo 134)",
-      "Neighbor Advertisement (ICMPv6 tipo 136)",
-      "Redirect (ICMPv6 tipo 137)"
+      "3 – 4 – 2 – 1",
+      "4 – 1 – 3 – 2",
+      "2 – 1 – 3 – 4",
+      "3 – 1 – 2 – 4",
+      "2 – 4 – 3 – 1"
     ],
     "correta": 0,
-    "comentario": "Certa: o Neighbor Solicitation pede o endereço de enlace de um vizinho, enviado ao multicast solicited-node do alvo; é o equivalente do ARP Request. As outras: Router Solicitation pede que um roteador se anuncie; Router Advertisement é o anúncio do roteador com prefixo e flags; Neighbor Advertisement é a resposta, equivalente ao ARP Reply; Redirect indica um primeiro salto melhor."
+    "comentario": "Neighbor Solicitation faz o papel da pergunta do ARP; Neighbor Advertisement responde; Router Advertisement anuncia prefixos e o roteador; Router Solicitation é o host pedindo o anúncio sem esperar o próximo. As outras sequências trocam pergunta com resposta ou roteador com vizinho."
   },
   {
     "id": "N066",
@@ -940,16 +940,16 @@
   {
     "id": "N068",
     "capitulo": "07-ipv6",
-    "enunciado": "Analise as afirmações sobre autoconfiguração IPv6.\nI. A flag M ligada no Router Advertisement indica que há endereços disponíveis por DHCPv6.\nII. O servidor DHCPv6 escuta na porta UDP 547, e o cliente, na 546.\nIII. No SLAAC, o gateway padrão é informado ao host por um servidor DHCPv6.\nEstá correto o que se afirma em",
+    "enunciado": "Sobre IPv6, analise as afirmativas.\nI. O endereço pode trazer o símbolo :: em dois pontos diferentes.\nII. No SLAAC, o host aprende o prefixo da rede por um Router Advertisement.\nIII. O cabeçalho base tem tamanho variável, como o do IPv4.\nIV. Os roteadores fragmentam no caminho o pacote maior que a MTU do próximo enlace.\nQuais estão corretas?",
     "alternativas": [
-      "I, apenas",
-      "II e III, apenas",
-      "I e II, apenas",
-      "I e III, apenas",
-      "I, II e III"
+      "Apenas I e II.",
+      "Apenas III.",
+      "Apenas II.",
+      "Apenas II e IV.",
+      "Todas estão corretas."
     ],
     "correta": 2,
-    "comentario": "Certa: I está correta, a flag M (Managed) indica que há endereços disponíveis via DHCPv6 (RFC 4861); II está correta, portas 547 (servidor e relay) e 546 (cliente), RFC 8415. III está errada: o gateway vem do próprio Router Advertisement, e o DHCPv6 não tem opção padronizada de gateway. As outras: I apenas omite a II, também correta; II e III e I e III incluem a III, errada; I, II e III também inclui a III."
+    "comentario": "Só II está certa. I: o :: só pode aparecer uma vez. III: o cabeçalho base é fixo, de 40 bytes. IV: o roteador IPv6 descarta e envia Packet Too Big; quem fragmenta é a origem."
   },
   {
     "id": "N069",
@@ -1024,30 +1024,30 @@
   {
     "id": "N074",
     "capitulo": "08-roteamento-e-icmp",
-    "enunciado": "Analise as afirmações sobre o RIP (RFC 2453).\nI. Uma rota com métrica 16 é considerada inalcançável.\nII. O split horizon evita anunciar uma rota pela interface onde ela foi aprendida.\nIII. Cada roteador calcula os caminhos com o algoritmo de Dijkstra sobre o mapa completo da rede.\nEstá correto o que se afirma em",
+    "enunciado": "Sobre roteamento, analise as afirmativas.\nI. No RIP, a métrica 16 indica destino inalcançável.\nII. No OSPF, a métrica é o número de saltos, limitada a 15.\nIII. Entre rotas para prefixos diferentes que contêm o destino, vence a de prefixo mais longo.\nIV. O BGP-4 troca rotas entre sistemas autônomos usando TCP na porta 179.\nQuais estão corretas?",
     "alternativas": [
-      "I, apenas",
-      "II, apenas",
-      "I e III, apenas",
-      "II e III, apenas",
-      "I e II, apenas"
+      "Apenas I, II e III.",
+      "Apenas II, III e IV.",
+      "Apenas I e III.",
+      "Apenas II e IV.",
+      "Apenas I, III e IV."
     ],
     "correta": 4,
-    "comentario": "Certa: I está correta, 16 é o infinito do RIP (o máximo alcançável é 15); II está correta, é a definição de split horizon. III está errada: o RIP é vetor de distância (Bellman-Ford) e não conhece o mapa inteiro; Dijkstra é do OSPF, de estado de enlace. As outras: I apenas e II apenas deixam de fora uma afirmação correta; I e III e II e III incluem a III, que está errada."
+    "comentario": "I, III e IV estão certas. II está errada: saltos com limite de 15 é o RIP; o OSPF usa custo, em um protocolo de estado de enlace."
   },
   {
     "id": "N075",
     "capitulo": "08-roteamento-e-icmp",
-    "enunciado": "Sobre o OSPF (RFC 2328), assinale a afirmativa correta.",
+    "enunciado": "Sobre o OSPF, assinale a alternativa INCORRETA.",
     "alternativas": [
-      "É de estado de enlace, roda direto sobre o IP (protocolo 89) e tem a área 0 como backbone",
-      "É de vetor de distância, limitado a 15 saltos e transportado em UDP na porta 520",
-      "Troca rotas entre sistemas autônomos por sessões TCP na porta 179",
-      "Usa o número de saltos como métrica e anuncia a tabela inteira a cada 30 segundos",
-      "Dispensa a área 0 quando há mais de duas áreas, pois elas se ligam entre si"
+      "É de vetor de distância e envia a tabela inteira aos vizinhos a cada 30 segundos.",
+      "Roda diretamente sobre o IP, com o número de protocolo 89.",
+      "Divide a rede em áreas, e a área 0 funciona como backbone.",
+      "Cada roteador calcula os caminhos sobre o mapa da sua área.",
+      "É um protocolo interno ao sistema autônomo, um IGP."
     ],
     "correta": 0,
-    "comentario": "Certa: o OSPF é de estado de enlace, usa o protocolo IP 89 e organiza as áreas em torno do backbone, a área 0. As outras: vetor de distância, 15 saltos e UDP 520 descrevem o RIP; sessões TCP 179 entre sistemas autônomos descrevem o BGP; saltos como métrica e tabela a cada 30 s também são do RIP, pois o OSPF usa custo; toda área precisa se ligar à área 0."
+    "comentario": "A incorreta descreve o RIP (vetor de distância, anúncios a cada 30 s). O OSPF é de estado de enlace, usa o protocolo IP 89, organiza-se em áreas com a área 0 no centro e roda dentro de um sistema autônomo."
   },
   {
     "id": "N076",
@@ -1094,16 +1094,16 @@
   {
     "id": "N079",
     "capitulo": "08-roteamento-e-icmp",
-    "enunciado": "No roteador, a ação de consultar a tabela e mandar cada pacote que chega pela interface de saída correta é chamada de",
+    "enunciado": "Julgue os itens como verdadeiros (V) ou falsos (F).\n( ) Encaminhamento é a ação de mandar o pacote que chegou pela interface de saída escolhida.\n( ) Roteamento é o processo que monta e atualiza a tabela de rotas.\n( ) Uma rota estática se ajusta sozinha quando um enlace cai.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "encaminhamento (forwarding)",
-      "roteamento (routing)",
-      "convergência da tabela de rotas",
-      "sumarização de rotas",
-      "comutação de circuitos"
+      "V – V – F",
+      "V – F – V",
+      "F – V – F",
+      "F – V – V",
+      "V – V – V"
     ],
     "correta": 0,
-    "comentario": "Certa: encaminhamento é a ação local, pacote a pacote, de consultar a tabela e escolher a saída. As outras: roteamento é o processo de montar a tabela, manualmente ou por protocolos; convergência é o momento em que todos os roteadores chegam a tabelas coerentes; sumarização junta várias redes num prefixo menor; comutação de circuitos reserva um caminho dedicado e não se aplica ao IP."
+    "comentario": "Encaminhar é usar a tabela pacote a pacote; rotear é construí-la. A rota estática é digitada pelo administrador e não muda sozinha como as aprendidas por protocolos dinâmicos (ela pode sumir se a interface de saída cair, mas não descobre outro caminho). Por isso o terceiro item é falso."
   },
   {
     "id": "N080",
@@ -1122,16 +1122,16 @@
   {
     "id": "N081",
     "capitulo": "09-transporte-tcp-e-udp",
-    "enunciado": "Um navegador num computador da Prefeitura de Canoas abre uma conexão HTTPS usando a porta de origem 51234. Pela RFC 6335, essa porta está na faixa",
+    "enunciado": "O monitoramento de um servidor web mostra milhares de conexões no estado SYN-RECEIVED, vindas de endereços variados que nunca completam o handshake, enquanto usuários legítimos não conseguem conectar. Qual é o ataque e uma contramedida adequada?",
     "alternativas": [
-      "das portas de sistema (bem conhecidas), de 0 a 1023",
-      "das portas de usuário (registradas), de 1024 a 49151",
-      "das portas registradas, de 1024 a 65535",
-      "das portas reservadas pela IANA aos serviços HTTPS, de 50000 a 59999",
-      "das portas dinâmicas (privadas ou efêmeras), de 49152 a 65535"
+      "ARP spoofing; usar SYN cookies",
+      "SYN flood; aumentar a janela do TCP",
+      "DNS spoofing; ativar DNSSEC",
+      "Smurf; trocar a porta de origem",
+      "SYN flood; usar SYN cookies"
     ],
     "correta": 4,
-    "comentario": "Certa: 51234 está entre 49152 e 65535, a faixa dinâmica, nunca atribuída pela IANA e usada pelo cliente como porta de origem. As outras: 0 a 1023 são as bem conhecidas, como 443; 1024 a 49151 são as registradas, e 51234 passa de 49151; a faixa registrada não vai até 65535; não existe faixa de 50000 a 59999 reservada ao HTTPS."
+    "comentario": "Conexões meio abertas que enchem a fila da porta caracterizam o SYN flood, e os SYN cookies permitem responder sem guardar estado (RFC 4987). ARP spoofing falsifica o MAC na rede local; aumentar a janela não libera a fila; DNS spoofing falsifica respostas de nome; Smurf usa ICMP em broadcast."
   },
   {
     "id": "N082",
@@ -1164,16 +1164,16 @@
   {
     "id": "N084",
     "capitulo": "09-transporte-tcp-e-udp",
-    "enunciado": "Uma aplicação de monitoramento envia, por UDP, um datagrama com 120 bytes de dados. Qual valor aparece no campo Comprimento do cabeçalho UDP?",
+    "enunciado": "Relacione o protocolo (coluna 1) à característica (coluna 2).\n1. TCP  2. UDP\n( ) Estabelece conexão com três mensagens antes de enviar dados.\n( ) Tem cabeçalho de 8 bytes.\n( ) Controla o fluxo com a janela anunciada pelo receptor.\n( ) Não garante entrega nem ordem.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "120",
-      "140",
-      "128",
-      "148",
-      "8"
+      "1 – 2 – 2 – 1",
+      "1 – 2 – 2 – 2",
+      "1 – 2 – 1 – 2",
+      "2 – 2 – 2 – 2",
+      "2 – 2 – 1 – 2"
     ],
     "correta": 2,
-    "comentario": "Certa: o campo Comprimento do UDP conta cabeçalho (8 bytes) mais dados: 8 + 120 = 128 (RFC 768). As outras: 120 esquece o cabeçalho UDP; 140 somaria um cabeçalho TCP mínimo de 20 bytes; 148 soma também o cabeçalho IPv4 de 20 bytes, que não entra no campo UDP; 8 é só o cabeçalho, valor mínimo do campo."
+    "comentario": "O handshake de três vias e a janela de recepção são do TCP; o cabeçalho de 8 bytes e a falta de garantia são do UDP (o do TCP tem no mínimo 20 bytes). As outras sequências atribuem ao UDP recursos do TCP, ou o contrário."
   },
   {
     "id": "N085",
@@ -1248,16 +1248,16 @@
   {
     "id": "N090",
     "capitulo": "09-transporte-tcp-e-udp",
-    "enunciado": "Analise as afirmações sobre a camada de transporte.\nI. Quem encerra a conexão TCP primeiro passa pelo estado TIME-WAIT.\nII. O encerramento normal de uma conexão TCP é feito com o flag RST, em um único segmento.\nIII. O QUIC, base do HTTP/3, é transportado em datagramas UDP.\nEstá correto o que se afirma em",
+    "enunciado": "Sobre TCP, UDP e portas, analise as afirmativas.\nI. O UDP numera os datagramas e retransmite os que se perdem.\nII. O encerramento normal de uma conexão TCP é feito com um único segmento RST.\nIII. A porta identifica o processo na máquina e é chamada de endereço de transporte.\nIV. O QUIC, usado pelo HTTP/3, é transportado em datagramas UDP.\nQuais estão corretas?",
     "alternativas": [
-      "I e II, apenas",
-      "II, apenas",
-      "III, apenas",
-      "I e III, apenas",
-      "I, II e III"
+      "Apenas I e III.",
+      "Todas estão corretas.",
+      "Apenas I, III e IV.",
+      "Apenas III e IV.",
+      "Apenas I, II e IV."
     ],
     "correta": 3,
-    "comentario": "Certa: I está correta, o fechamento ativo termina em TIME-WAIT por 2 × MSL; III está correta, os pacotes QUIC vão em datagramas UDP (RFC 9000). II está errada: o encerramento normal usa FIN e ACK em cada sentido; o RST derruba a conexão de forma abrupta. As outras: I e II e I, II e III incluem a II, errada; II apenas é só a errada; III apenas omite a I, que também está correta."
+    "comentario": "III e IV estão certas. I descreve o TCP, não o UDP. II está errada: o encerramento normal usa FIN e ACK nos dois sentidos; RST aborta a conexão."
   },
   {
     "id": "N091",
@@ -1276,16 +1276,16 @@
   {
     "id": "N092",
     "capitulo": "10-servicos-de-aplicacao",
-    "enunciado": "Na zona DNS da Prefeitura de Pelotas, o administrador precisa indicar qual servidor recebe as mensagens de e-mail enviadas ao domínio. Que tipo de registro deve ser criado?",
+    "enunciado": "Numa estação, o comando que acessa o nome curto \"protocolo\" falha, mas o nome completo \"protocolo.pge.exemplo\" funciona. O DNS responde às consultas normalmente. O que deve ser ajustado?",
     "alternativas": [
-      "CNAME",
-      "PTR",
-      "NS",
-      "MX",
-      "SOA"
+      "O registro MX da zona pge.exemplo",
+      "A concessão DHCP do servidor protocolo",
+      "A porta UDP 53 no firewall do servidor DNS",
+      "A lista de sufixos DNS de pesquisa do cliente",
+      "O cache ARP da estação e do servidor"
     ],
     "correta": 3,
-    "comentario": "Certa: o registro MX (mail exchange) aponta o servidor de e-mail do domínio, com um número de preferência. As outras: CNAME cria um apelido para outro nome; PTR serve à consulta reversa (endereço para nome); NS indica os servidores autoritativos da zona; SOA marca o início da zona, com serial e temporizadores."
+    "comentario": "O nome curto é completado com os sufixos da lista de pesquisa (no Linux, a linha search do resolv.conf); sem o sufixo certo, a consulta falha, embora o nome completo resolva. MX é para e-mail; a concessão DHCP e o ARP não interferem, já que o nome completo funciona; a porta 53 bloqueada derrubaria também o nome completo."
   },
   {
     "id": "N093",
@@ -1304,16 +1304,16 @@
   {
     "id": "N094",
     "capitulo": "10-servicos-de-aplicacao",
-    "enunciado": "Sobre o DHCP (RFC 2131), analise as afirmativas.\nI. O cliente envia o DHCPDISCOVER por broadcast na sua sub-rede física.\nII. O servidor escuta na porta UDP 68, e o cliente, na porta UDP 67.\nIII. Com o servidor em outra sub-rede, um agente relay repassa as mensagens e informa a sub-rede de origem no campo giaddr.\nEstá correto o que se afirma em",
+    "enunciado": "Sobre DHCP, DNS e e-mail, analise as afirmativas.\nI. O cliente DHCP sem endereço usa como origem o IP 169.254.0.1 no DHCPDISCOVER.\nII. O relay DHCP preenche o campo giaddr para informar a sub-rede de origem.\nIII. No registro MX, o servidor com o menor número de preferência é tentado primeiro.\nIV. SASL acrescenta autenticação a protocolos como o SMTP, e a cifra do canal fica com o TLS.\nQuais estão corretas?",
     "alternativas": [
-      "I, apenas.",
-      "II e III, apenas.",
-      "I e II, apenas.",
-      "I e III, apenas.",
-      "I, II e III."
+      "Apenas I, II e III.",
+      "Apenas I, III e IV.",
+      "Apenas II e IV.",
+      "Apenas II, III e IV.",
+      "Apenas I e II."
     ],
     "correta": 3,
-    "comentario": "Certa: I está correta, o DISCOVER é broadcast local; III está correta, o relay repassa e preenche o giaddr. As outras: II inverte as portas (servidor 67, cliente 68), por isso qualquer combinação com II está errada, e I, apenas deixa de fora a III, que é verdadeira."
+    "comentario": "II, III e IV estão certas. I está errada: antes de ter endereço, o cliente usa a origem 0.0.0.0; 169.254 é o endereço automático de enlace local, adotado quando o DHCP não responde."
   },
   {
     "id": "N095",
@@ -1346,16 +1346,16 @@
   {
     "id": "N097",
     "capitulo": "10-servicos-de-aplicacao",
-    "enunciado": "Um usuário já autenticado no portal do Badesul tenta abrir um relatório restrito à diretoria. O servidor sabe quem ele é, mas recusa o acesso. Qual código de status HTTP é o mais adequado?",
+    "enunciado": "Numa captura na rede local aparece um datagrama UDP da porta 68 para a 67, com IP de origem 0.0.0.0 e IP de destino 255.255.255.255. O que se pode concluir?",
     "alternativas": [
-      "401 Unauthorized",
-      "404 Not Found",
-      "403 Forbidden",
-      "502 Bad Gateway",
-      "304 Not Modified"
+      "Um servidor DHCP está renovando em unicast a concessão de um cliente conhecido",
+      "Um roteador está repassando para outra rede o pedido com o mesmo IP de destino",
+      "Um cliente DHCP que ainda não tem endereço está se dirigindo a toda a rede local",
+      "O cliente recebeu o endereço APIPA e o está anunciando ao servidor DHCP",
+      "Um servidor DNS está difundindo a lista de sufixos para as estações da rede"
     ],
     "correta": 2,
-    "comentario": "Certa: 403 indica que o cliente não tem direito ao recurso, e a identidade dele é conhecida. As outras: 401 pede que o cliente se autentique, o que ele já fez; 404 diz que o recurso não foi encontrado; 502 é erro de um gateway que recebeu resposta inválida; 304 é resposta de cache, sem erro."
+    "comentario": "Porta 68 para 67 é cliente falando com servidor; origem 0.0.0.0 e destino de broadcast limitado mostram que o cliente ainda não tem endereço (RFC 2131). O servidor usa a porta 67 como origem; o broadcast limitado não é repassado por roteadores (o relay reenvia em unicast); APIPA começa por 169.254; DNS não usa essas portas."
   },
   {
     "id": "N098",
@@ -1388,16 +1388,16 @@
   {
     "id": "N100",
     "capitulo": "10-servicos-de-aplicacao",
-    "enunciado": "Assinale a associação correta entre serviço e porta padrão.",
+    "enunciado": "Relacione o serviço (coluna 1) à porta padrão (coluna 2).\n1. SSH  2. Telnet  3. IMAP com TLS implícito  4. Submissão de e-mail\n( ) 587  ( ) 23  ( ) 22  ( ) 993\nA sequência correta é:",
     "alternativas": [
-      "SSH: 23/TCP",
-      "Telnet: 22/TCP",
-      "SNMP (traps): 161/UDP",
-      "LDAP: 143/TCP",
-      "NTP: 123/UDP"
+      "1 – 2 – 4 – 3",
+      "1 – 3 – 2 – 4",
+      "1 – 3 – 4 – 2",
+      "4 – 3 – 1 – 2",
+      "4 – 2 – 1 – 3"
     ],
     "correta": 4,
-    "comentario": "Certa: o NTP usa a porta 123 em UDP. As outras: SSH é a 22 e Telnet a 23, estão trocados; as traps SNMP chegam ao gerente na 162, a 161 é a do agente; LDAP é a 389, e a 143 é do IMAP."
+    "comentario": "Submissão usa 587, Telnet 23, SSH 22 e IMAP sobre TLS 993. As outras sequências trocam 587 com 993, 22 com 23 ou misturam SSH com as portas de e-mail."
   },
   {
     "id": "N101",
@@ -1416,16 +1416,16 @@
   {
     "id": "N102",
     "capitulo": "11-ferramentas-e-gerencia",
-    "enunciado": "Num servidor Linux do TRE-RS, um técnico precisa listar as portas TCP em escuta, com o processo responsável, sem resolver nomes. Qual comando atende?",
+    "enunciado": "Relacione a opção do netstat no Linux (coluna 1) ao efeito (coluna 2).\n1. -l  2. -p  3. -n  4. -a\n( ) Mostra endereços e portas em números.\n( ) Mostra o PID e o nome do programa de cada socket.\n( ) Mostra somente os sockets que estão escutando.\n( ) Mostra os sockets em escuta e também os demais.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "ip route",
-      "ip neigh",
-      "dig -x",
-      "ss -u",
-      "ss -tlnp"
+      "3 – 1 – 2 – 4",
+      "4 – 2 – 1 – 3",
+      "4 – 1 – 2 – 3",
+      "4 – 3 – 1 – 2",
+      "3 – 2 – 1 – 4"
     ],
     "correta": 4,
-    "comentario": "Certa: no ss, -t mostra TCP, -l só sockets em escuta, -n não resolve nomes e -p mostra o processo. As outras: ip route mostra a tabela de rotas; ip neigh mostra o cache ARP/vizinhos; dig -x faz consulta DNS reversa; ss -u lista sockets UDP, sem filtrar os em escuta nem mostrar processo."
+    "comentario": "-n (numérico) não resolve nomes; -p (program) mostra PID e programa; -l (listening) só os que escutam; -a (all) todos, escutando ou não. O netstat é considerado quase obsoleto, e o ss aceita opções parecidas. Qualquer outra ordem troca o papel de uma opção: a confusão mais fácil é entre -l (só em escuta) e -a (todos)."
   },
   {
     "id": "N103",
@@ -1514,30 +1514,30 @@
   {
     "id": "N109",
     "capitulo": "11-ferramentas-e-gerencia",
-    "enunciado": "Na política de QoS da rede de voz de um tribunal, os pacotes de telefonia recebem o PHB Expedited Forwarding (EF), de código binário 101110. Qual é o valor decimal do DSCP, e quantos bits ele ocupa no campo DS?",
+    "enunciado": "Complete: numa chamada VoIP, o ______ estabelece e encerra a sessão, o ______ transporta o áudio e o ______ relata a qualidade da entrega.",
     "alternativas": [
-      "46, em 8 bits",
-      "184, em 8 bits",
-      "23, em 6 bits",
-      "40, em 6 bits",
-      "46, em 6 bits"
+      "SIP – RTCP – RTP",
+      "SNMP – RTCP – SIP",
+      "SNMP – RTP – SIP",
+      "SNMP – RTP – RTCP",
+      "SIP – RTP – RTCP"
     ],
     "correta": 4,
-    "comentario": "Certa: 101110 = 32 + 8 + 4 + 2 = 46, e o DSCP usa 6 dos 8 bits do campo DS. As outras: o DSCP não ocupa 8 bits; 184 é o byte DS inteiro com os 2 bits finais zerados (10111000), não o DSCP; 23 é o valor sem o último bit (10111); 40 é o CS5 (101000)."
+    "comentario": "O SIP é a sinalização; o RTP leva a mídia em tempo real; o RTCP acompanha a qualidade e os participantes (RFC 3550). SNMP é protocolo de gerência de equipamentos, e as outras ordens trocam sinalização, mídia e controle."
   },
   {
     "id": "N110",
     "capitulo": "11-ferramentas-e-gerencia",
-    "enunciado": "Analise as afirmativas.\nI. No modelo FCAPS, medir quanto cada setor usou de banda, para rateio de custos, é tarefa da gerência de contabilização.\nII. O IntServ reserva recursos por fluxo com o RSVP e exige que os roteadores guardem estado de cada fluxo.\nIII. No DiffServ, cada roteador consulta o RSVP para decidir o tratamento de cada pacote.\nEstá correto o que se afirma em",
+    "enunciado": "Sobre gerência e voz sobre IP, analise as afirmativas.\nI. No SNMP, o Trap é um aviso que o gerente sempre confirma com uma resposta.\nII. O RTP garante que os pacotes de voz cheguem dentro do prazo.\nIII. O SIP transporta o áudio da chamada dentro das mensagens de sinalização.\nIV. No FCAPS, medir o consumo de banda de cada setor para rateio é contabilização.\nQuais estão corretas?",
     "alternativas": [
-      "I, apenas.",
-      "I e II, apenas.",
-      "II e III, apenas.",
-      "I e III, apenas.",
-      "I, II e III."
+      "Apenas I.",
+      "Apenas IV.",
+      "Apenas II e III.",
+      "Apenas III e IV.",
+      "Todas estão corretas."
     ],
     "correta": 1,
-    "comentario": "Certa: I está correta, contabilização (o A do FCAPS) mede o uso por usuário ou setor; II está correta, o IntServ reserva por fluxo com RSVP e mantém estado por fluxo. As outras: III está errada, porque o DiffServ trata por classe, lendo o DSCP marcado no pacote, sem RSVP; logo, qualquer combinação com III é falsa, e I, apenas deixa de fora a II, que é verdadeira."
+    "comentario": "Só IV está certa. I: quem tem confirmação é o Inform. II: o RTP não garante prazo nem qualidade; isso depende da rede. III: o SIP sinaliza, e a mídia vai por outro caminho, pelo RTP."
   },
   {
     "id": "N111",
@@ -1570,16 +1570,16 @@
   {
     "id": "N113",
     "capitulo": "12-nat-firewall-e-vpn",
-    "enunciado": "Assinale a afirmativa correta sobre os tipos de firewall.",
+    "enunciado": "Um firewall Linux tem política DROP em FORWARD, aceita em FORWARD só conexões ESTABLISHED,RELATED e aplica MASQUERADE à LAN na interface externa. As estações da LAN não conseguem abrir sites. Qual ajuste resolve?",
     "alternativas": [
-      "O firewall stateful mantém uma tabela de estados e deixa passar as respostas das conexões já abertas.",
-      "O filtro de pacotes sem estado inspeciona o conteúdo da camada de aplicação, como os comandos do HTTP.",
-      "O proxy de aplicação expõe os IPs internos, pois apenas repassa os pacotes sem alterar nada neles.",
-      "O NGFW dispensa a inspeção com estado e decide apenas pelos endereços IP de origem e de destino.",
-      "O WAF é instalado na estação de cada usuário para filtrar os sites que ele pode acessar na web."
+      "Aceitar em FORWARD as conexões novas da LAN com saída pela interface externa",
+      "Trocar o alvo MASQUERADE por DNAT na cadeia POSTROUTING da tabela nat",
+      "Aceitar em INPUT as conexões novas da LAN destinadas ao próprio firewall",
+      "Mudar a política padrão da cadeia OUTPUT do firewall para DROP",
+      "Repetir a regra MASQUERADE antes das regras de FORWARD no arquivo"
     ],
     "correta": 0,
-    "comentario": "Certa: o stateful registra cada conexão numa tabela de estados, e o tráfego que casa com uma entrada passa sem regra própria. As outras: o filtro sem estado olha só cabeçalhos de rede e transporte; no proxy o lado de fora só fala com o proxy, o que esconde os IPs internos; o NGFW soma ao stateful a visão de aplicação, de usuário e o IPS; o WAF fica na frente do servidor web."
+    "comentario": "O pacote que atravessa o firewall passa pela cadeia FORWARD; a primeira conexão é nova, não é ESTABLISHED, e cai na política DROP antes de chegar ao NAT de saída. DNAT troca destino e não se usa em POSTROUTING; INPUT trata só o que é destinado ao firewall; OUTPUT trata o que ele gera; a ordem entre tabelas diferentes não depende da posição no arquivo."
   },
   {
     "id": "N114",
@@ -1598,16 +1598,16 @@
   {
     "id": "N115",
     "capitulo": "12-nat-firewall-e-vpn",
-    "enunciado": "Numa arquitetura com DMZ entre dois firewalls, adotada por uma autarquia estadual, qual política é a mais adequada?",
+    "enunciado": "Numa arquitetura com DMZ, são políticas adequadas, EXCETO:",
     "alternativas": [
-      "Da internet, só as portas dos serviços publicados na DMZ; da internet para a rede interna, nada.",
-      "Servidores públicos ficam na rede interna, e a DMZ abriga as estações dos usuários para isolá-las.",
-      "Da DMZ para a rede interna, tudo liberado, já que os servidores da DMZ são de confiança do órgão.",
-      "Da internet para a rede interna, tudo liberado, pois o firewall externo já filtrou os ataques.",
-      "A DMZ dispensa firewall, pois basta separar os servidores numa VLAN própria, sem regra nenhuma."
+      "Liberar todo o tráfego da DMZ para a rede interna, porque a DMZ é confiável",
+      "Liberar da internet para a DMZ somente as portas dos serviços publicados",
+      "Bloquear as conexões iniciadas na internet com destino à rede interna",
+      "Permitir da DMZ para a rede interna apenas o estritamente necessário",
+      "Registrar os acessos negados para análise posterior da equipe"
     ],
     "correta": 0,
-    "comentario": "Certa: a DMZ recebe os servidores acessados pelo público, e a internet só alcança as portas desses serviços; a rede interna fica fechada para fora. As outras: é o contrário, a DMZ é que abriga os servidores públicos; um servidor da DMZ pode ser invadido, por isso o acesso dele à rede interna deve ser o mínimo; liberar tudo da internet para dentro anula a política padrão negar; a DMZ existe justamente porque há firewall controlando o que entra e sai dela."
+    "comentario": "A DMZ existe justamente porque seus servidores estão expostos e podem ser invadidos; liberar tudo dali para dentro anula a proteção. As demais práticas seguem o princípio de negar por padrão e liberar só o necessário, com registro."
   },
   {
     "id": "N116",
@@ -1668,393 +1668,393 @@
   {
     "id": "N120",
     "capitulo": "12-nat-firewall-e-vpn",
-    "enunciado": "Analise as afirmativas.\nI. No SDN, o plano de controle é separado do plano de encaminhamento, e um controlador programa os equipamentos por interfaces padronizadas.\nII. No MPLS, cada roteador do caminho relê o cabeçalho IP completo para decidir o próximo salto, ignorando o rótulo.\nIII. Na VPN SSL de portal, o usuário acessa vários serviços internos por meio de um site, usando o navegador.\nEstá correto o que se afirma em",
+    "enunciado": "Sobre redes definidas por software, VPN e NAT, analise as afirmativas.\nI. No SDN, o plano de controle é separado do plano de encaminhamento.\nII. No MPLS, os roteadores intermediários encaminham o pacote pelo rótulo.\nIII. O ESP, do IPsec, pode oferecer confidencialidade, integridade e autenticação da origem.\nIV. O NAPT permite que vários hosts internos usem um mesmo endereço público.\nQuais estão corretas?",
     "alternativas": [
-      "I, apenas.",
-      "I e III, apenas.",
-      "II, apenas.",
-      "II e III, apenas.",
-      "I, II e III."
+      "Apenas I, III e IV.",
+      "Todas estão corretas.",
+      "Apenas II, III e IV.",
+      "Apenas I e II.",
+      "Apenas III."
     ],
     "correta": 1,
-    "comentario": "Certa: I está correta, é a definição de SDN da RFC 7426; III está correta, é a VPN de portal do NIST SP 800-113. As outras: II está errada, porque no MPLS os roteadores seguintes encaminham só pelo rótulo, sem nova análise do cabeçalho IP; por isso toda combinação com II é falsa, e I, apenas deixa de fora a III, que é verdadeira."
+    "comentario": "As quatro estão certas: o SDN separa quem decide de quem repassa; no MPLS a decisão é pelo rótulo; o ESP cifra e protege a integridade; o NAPT distingue os hosts pela porta."
   },
   {
     "id": "N121",
     "capitulo": "13-wan-modem-e-ethernet-rapida",
-    "enunciado": "O protocolo que permite a uma estação descobrir o seu próprio endereço IP a partir do seu endereço físico (MAC), consultando um servidor na rede local, é o:",
+    "enunciado": "Sobre o Frame Relay, analise as afirmativas.\nI. O DLCI é um endereço global, igual nas duas pontas do circuito.\nII. O tráfego acima do CIR pode ser aceito, marcado como elegível para descarte.\nIII. O BECN avisa o congestionamento no sentido contrário ao dos dados.\nIV. O SVC é configurado de forma permanente pela operadora.\nQuais estão corretas?",
     "alternativas": [
-      "ARP.",
-      "ICMP.",
-      "DNS.",
-      "SNMP.",
-      "RARP."
+      "Apenas I e II.",
+      "Apenas II e III.",
+      "Apenas III e IV.",
+      "Apenas I, II e III.",
+      "Apenas II, III e IV."
     ],
-    "correta": 4,
-    "comentario": "Certa: o RARP faz o caminho do MAC para o IP, com um servidor RARP. O ARP faz o inverso, do IP para o MAC. ICMP leva mensagens de erro e controle. DNS traduz nomes. SNMP gerencia equipamentos."
+    "correta": 1,
+    "comentario": "II e III estão certas. I: o DLCI identifica o circuito só no acesso local. IV: o permanente é o PVC; o SVC é estabelecido sob demanda e desfeito ao final. As demais combinações incluem I ou IV e, por isso, trocam alcance local com global ou circuito sob demanda com permanente."
   },
   {
     "id": "N122",
     "capitulo": "13-wan-modem-e-ethernet-rapida",
-    "enunciado": "No Frame Relay, o número que identifica um circuito virtual no acesso local entre o equipamento do cliente e a rede é o:",
+    "enunciado": "Sobre padrões Ethernet, analise as afirmativas.\nI. O 100BASE-TX usa dois pares do cabo de par trançado.\nII. O 1000BASE-T usa os quatro pares, nos dois sentidos ao mesmo tempo.\nIII. O 1000BASE-SX transmite em par trançado Cat 5e a até 100 m.\nIV. O 10GBASE-T pode chegar a 100 m em cabo Cat 6A.\nQuais estão corretas?",
     "alternativas": [
-      "DLCI.",
-      "MAC.",
-      "VLAN ID.",
-      "CIR.",
-      "TTL."
+      "Apenas I, II e III.",
+      "Apenas II, III e IV.",
+      "Apenas I e III.",
+      "Apenas II e IV.",
+      "Apenas I, II e IV."
     ],
-    "correta": 0,
-    "comentario": "Certa: DLCI identifica o circuito e vale no acesso local. CIR é a taxa garantida. VLAN ID identifica a VLAN no 802.1Q. MAC é o endereço físico. TTL limita a vida do pacote IP."
+    "correta": 4,
+    "comentario": "I, II e IV estão certas. III está errada: o S de 1000BASE-SX é de fibra com laser de onda curta (multimodo), não de par trançado. No 1000BASE-T os quatro pares transmitem e recebem ao mesmo tempo; a categoria 6A é a indicada para 10 Gigabit em 100 m."
   },
   {
     "id": "N123",
     "capitulo": "13-wan-modem-e-ethernet-rapida",
-    "enunciado": "No Frame Relay, CIR (Committed Information Rate) é:",
+    "enunciado": "Relacione o termo do Frame Relay (coluna 1) ao significado (coluna 2).\n1. CIR  2. DE  3. FECN  4. LMI\n( ) Bit que marca o quadro que pode ser descartado primeiro.\n( ) Taxa que a rede se compromete a transportar em condições normais.\n( ) Troca de informações de estado entre o equipamento do cliente e a rede.\n( ) Aviso de congestionamento no mesmo sentido dos dados.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "A taxa que a rede se compromete a transferir em condições normais.",
-      "O identificador do circuito virtual.",
-      "O tamanho máximo do quadro.",
-      "O bit que indica congestionamento no sentido contrário ao fluxo.",
-      "O protocolo de roteamento usado entre os comutadores."
+      "2 – 1 – 4 – 3",
+      "2 – 3 – 4 – 1",
+      "4 – 3 – 2 – 1",
+      "1 – 3 – 2 – 4",
+      "4 – 1 – 2 – 3"
     ],
     "correta": 0,
-    "comentario": "Certa: CIR é a taxa garantida. O identificador é o DLCI. Congestionamento no sentido contrário é o BECN. Frame Relay não define protocolo de roteamento com esse nome. Tamanho máximo do quadro não é o CIR."
+    "comentario": "DE é o bit de elegibilidade para descarte; CIR é a taxa comprometida; LMI é a interface de gerência local; FECN avisa no sentido dos dados (BECN, no contrário). As outras sequências trocam a marca de descarte com a taxa, ou o aviso de congestionamento com o protocolo de estado. Vale fixar o par: CIR é o que a rede garante, DE é o que ela pode jogar fora primeiro."
   },
   {
     "id": "N124",
     "capitulo": "13-wan-modem-e-ethernet-rapida",
-    "enunciado": "Sobre os padrões Ethernet em par trançado, é correto afirmar:",
+    "enunciado": "Um switch e um servidor estão ligados por par trançado. Uma ponta foi fixada em full-duplex e a outra ficou em half. O resultado esperado é:",
     "alternativas": [
-      "O 100BASE-TX usa os quatro pares do cabo.",
-      "O 1000BASE-T exige cabo coaxial.",
-      "O 1000BASE-T só funciona em fibra óptica.",
-      "O 100BASE-TX alcança 2 km em cabo Cat 5.",
-      "O 1000BASE-T usa os quatro pares do cabo e alcança até 100 metros."
+      "O enlace não acende, porque os modos precisam ser iguais para haver sinal",
+      "O enlace dobra a taxa, somando a transmissão de uma ponta e a de outra",
+      "As duas pontas passam para half sozinhas, sem perda de desempenho algum",
+      "O enlace fica ativo, mas lento, com colisões e erros na ponta em half",
+      "O switch cria uma VLAN separada para isolar a porta com o erro de modo"
     ],
-    "correta": 4,
-    "comentario": "Certa: 1000BASE-T usa os 4 pares, até 100 m. O 100BASE-TX usa 2 pares e também vai até 100 m; os 2 km são da versão em fibra (100BASE-FX). O 1000BASE-T é de par trançado, não de fibra nem coaxial."
+    "correta": 3,
+    "comentario": "Na incompatibilidade de duplex, o link continua aceso, mas a ponta em half detecta colisões enquanto a outra transmite sem esperar, e a vazão despenca. A autonegociação evita isso quando as duas pontas a usam. Não há soma de taxa, correção automática nem criação de VLAN. O sintoma típico é a rede que \"funciona, mas arrasta\" nas transferências grandes, com contadores de erro subindo na porta."
   },
   {
     "id": "N125",
     "capitulo": "13-wan-modem-e-ethernet-rapida",
-    "enunciado": "O termo modem deriva de:",
+    "enunciado": "Sobre o modem, assinale a alternativa correta.",
     "alternativas": [
-      "Modelo de dados em memória.",
-      "Modo de emergência.",
-      "Módulo de memória.",
-      "Modulador e demodulador.",
-      "Monitor de desempenho."
+      "Escolhe a rota dos pacotes entre redes com endereços IP diferentes",
+      "Modula o sinal digital para o meio e demodula o sinal recebido",
+      "Repete em todas as portas o sinal elétrico que chega em uma delas",
+      "Guarda uma tabela de MAC e envia o quadro só à porta de destino",
+      "Traduz nomes de domínio em endereços IP para as estações da rede"
     ],
-    "correta": 3,
-    "comentario": "Certa: modulador e demodulador, porque o modem converte o sinal digital para o meio de transmissão e de volta. As outras expansões não existem com esse sentido."
+    "correta": 1,
+    "comentario": "Modem vem de modulador e demodulador. Escolher rota é função do roteador; repetir o sinal, do hub; tabela de MAC, do switch; traduzir nomes, do DNS. O aparelho doméstico pode juntar várias funções, mas cada uma tem seu nome. Na volta, o modem do outro lado faz o caminho inverso e entrega o sinal digital ao computador."
   },
   {
     "id": "N126",
     "capitulo": "13-wan-modem-e-ethernet-rapida",
-    "enunciado": "Uma rede que interliga as sedes de um órgão espalhadas por uma mesma cidade é classificada, quanto ao alcance, como:",
+    "enunciado": "Complete: a rede de um único prédio é uma ______; a que liga unidades dentro de uma mesma cidade é uma ______; e a que liga cidades distantes é uma ______.",
     "alternativas": [
-      "LAN.",
-      "PAN.",
-      "MAN.",
-      "WAN global.",
-      "SAN."
+      "PAN – MAN – LAN",
+      "PAN – MAN – WAN",
+      "LAN – MAN – WAN",
+      "PAN – WAN – LAN",
+      "LAN – WAN – MAN"
     ],
     "correta": 2,
-    "comentario": "Certa: rede metropolitana, MAN. PAN é a rede pessoal. LAN é a de um prédio. WAN cobre cidades, estados ou países. SAN é a rede de armazenamento."
+    "comentario": "A classificação é pelo alcance: LAN é local, MAN é metropolitana e WAN é de longa distância. PAN é a rede pessoal, de poucos metros. As outras ordens invertem o alcance. Uma prefeitura que interliga secretarias pela cidade monta uma MAN."
   },
   {
     "id": "N127",
     "capitulo": "13-wan-modem-e-ethernet-rapida",
-    "enunciado": "Os circuitos virtuais do Frame Relay estabelecidos dinamicamente sob demanda e desfeitos ao final da transmissão são chamados:",
+    "enunciado": "Sobre os circuitos virtuais e o Frame Relay, assinale a alternativa INCORRETA.",
     "alternativas": [
-      "VLAN.",
-      "DLCI.",
-      "VPN.",
-      "SVC.",
-      "PVC."
+      "O PVC é um circuito lógico definido de antemão pela operadora do serviço",
+      "O SVC é estabelecido sob demanda e desfeito quando a transmissão termina",
+      "O DLCI identifica o circuito no acesso entre o cliente e a rede da operadora",
+      "O CIR é a taxa comprometida pela rede em condições normais de operação",
+      "O Frame Relay trabalha na camada de transporte e retransmite os quadros perdidos"
     ],
-    "correta": 3,
-    "comentario": "Certa: SVC, circuito virtual comutado. O PVC é permanente, definido pela operadora. VPN é rede privada virtual. VLAN é rede local virtual. DLCI é o identificador do circuito."
+    "correta": 4,
+    "comentario": "O Frame Relay é de camada de enlace e deixa a recuperação de erros para as pontas, sem retransmitir. PVC, SVC, DLCI e CIR estão descritos corretamente."
   },
   {
     "id": "N128",
     "capitulo": "13-wan-modem-e-ethernet-rapida",
-    "enunciado": "O padrão IEEE 802.3u corresponde a:",
+    "enunciado": "Um projeto exige Gigabit entre dois prédios separados por 3 km, por fibra. Entre os padrões abaixo, o adequado é:",
     "alternativas": [
-      "VLAN com marcação de quadros.",
-      "Ethernet a 10 Mbps em cabo coaxial.",
-      "Fast Ethernet, a 100 Mbps.",
-      "Gigabit Ethernet em par trançado.",
-      "Wi-Fi a 2,4 GHz."
+      "1000BASE-LX em fibra monomodo",
+      "1000BASE-SX em fibra multimodo",
+      "1000BASE-T em cabo Cat 6",
+      "100BASE-FX em fibra multimodo",
+      "10GBASE-T em cabo Cat 6A"
     ],
-    "correta": 2,
-    "comentario": "Certa: 802.3u é a Fast Ethernet (100 Mbps). Gigabit em par trançado é o 802.3ab. Wi-Fi é a família 802.11. VLAN com marcação é o 802.1Q. Ethernet coaxial a 10 Mbps é 10BASE2 ou 10BASE5."
+    "correta": 0,
+    "comentario": "Para quilômetros em Gigabit usa-se onda longa em monomodo (1000BASE-LX, até 5 km no 802.3z). O SX é de multimodo e alcança centenas de metros; 1000BASE-T e 10GBASE-T são par trançado, até 100 m; o 100BASE-FX é Fast Ethernet, sem a taxa pedida. A distância é o que decide: primeiro veja quantos metros o enlace precisa vencer, depois a taxa pedida."
   },
   {
     "id": "N129",
     "capitulo": "13-wan-modem-e-ethernet-rapida",
-    "enunciado": "Uma limitação do RARP que levou à sua substituição pelo BOOTP e pelo DHCP é que ele:",
+    "enunciado": "Uma estação sem disco usa RARP e o administrador quer atendê-la a partir de um único servidor em outra sub-rede. Por que o RARP não serve para isso?",
     "alternativas": [
-      "Não usa difusão.",
-      "Entrega apenas o endereço IP, sem máscara ou gateway, e não atravessa roteadores.",
-      "Só funciona em redes sem fio.",
-      "Exige DNS para funcionar.",
-      "Criptografa os dados, tornando a rede lenta."
+      "O pedido usa TCP, e a estação sem disco não sabe abrir conexão",
+      "O servidor responde só a pedidos que tragam o IP de origem pronto",
+      "O pacote usa o formato do DNS, que não atravessa sub-redes IPv4",
+      "O pedido é um broadcast de enlace, que o roteador não repassa",
+      "O roteador descarta pedidos cujo endereço físico seja desconhecido"
     ],
-    "correta": 1,
-    "comentario": "Certa: o RARP só informa o IP e fica preso ao segmento local. Ele usa difusão, funciona em Ethernet cabeada, não depende de DNS e não criptografa nada."
+    "correta": 3,
+    "comentario": "O RARP opera sobre o enlace, em difusão, e não passa pelo roteador; além disso entrega só o IP. Não usa TCP nem exige IP de origem (a estação ainda não o conhece), e o formato é o do ARP. O BOOTP e o DHCP, com relay, resolvem o problema."
   },
   {
     "id": "N130",
     "capitulo": "14-montagem-e-manutencao-de-redes",
-    "enunciado": "Segundo a ABNT NBR 14565, o elemento que distribui os cabos em um único pavimento, alimentando as tomadas de telecomunicações, é o:",
+    "enunciado": "Sobre a estrutura do cabeamento estruturado, analise as afirmativas.\nI. O distribuidor de piso (FD) alimenta as tomadas de telecomunicações de um pavimento.\nII. O backbone de edifício liga o distribuidor de edifício aos distribuidores de piso.\nIII. O enlace permanente vai até 90 m, e o canal até 100 m com os cordões.\nIV. O ponto de consolidação é opcional e útil quando o layout muda com frequência.\nQuais estão corretas?",
     "alternativas": [
-      "Distribuidor de piso (FD).",
-      "Distribuidor de edifício (BD).",
-      "Distribuidor de campus (CD).",
-      "Entrada de facilidades.",
-      "Ponto de consolidação (CP)."
+      "Apenas I, II e IV.",
+      "Apenas I, III e IV.",
+      "Apenas II e III.",
+      "Todas estão corretas.",
+      "Apenas I."
     ],
-    "correta": 0,
-    "comentario": "Certa: o FD atende o andar e alimenta as tomadas. O CD atende o campus inteiro. O BD distribui dentro do prédio, alimentando os andares. O CP é ponto opcional no cabeamento horizontal. A entrada de facilidades é onde chega a operadora."
+    "correta": 3,
+    "comentario": "As quatro estão certas, conforme os nomes e limites da hierarquia CD, BD, FD, CP e tomada. O ponto de consolidação fica entre o distribuidor de piso e a tomada e não é obrigatório. As demais combinações deixam de fora ao menos uma afirmativa verdadeira: nenhuma das quatro contraria a hierarquia."
   },
   {
     "id": "N131",
     "capitulo": "14-montagem-e-manutencao-de-redes",
-    "enunciado": "No cabeamento estruturado em par trançado, os limites de comprimento do enlace permanente e do canal completo são, respectivamente:",
+    "enunciado": "Sobre montagem de cabos, analise as afirmativas.\nI. Destrançar o par além do necessário junto ao conector aumenta a diafonia.\nII. O raio de curvatura mínimo é exigência da fibra óptica e não se aplica ao par trançado.\nIII. Um cabo aprovado no teste de mapa de fios está certificado para a sua categoria.\nIV. O mesmo cabo pode usar T568A numa ponta e T568B na outra e ainda ser chamado de direto.\nQuais estão corretas?",
     "alternativas": [
-      "100 m e 150 m.",
-      "90 m e 100 m.",
-      "185 m e 500 m.",
-      "10 m e 90 m.",
-      "50 m e 60 m."
+      "Apenas I.",
+      "Apenas I e II.",
+      "Apenas III e IV.",
+      "Apenas II.",
+      "Apenas I e IV."
     ],
-    "correta": 1,
-    "comentario": "Certa: enlace permanente até 90 m e canal até 100 m, somando os cordões. 185 m e 500 m eram limites do cabo coaxial fino e grosso. Os demais pares não correspondem à norma."
+    "correta": 0,
+    "comentario": "Só I está certa. II: o par trançado também tem raio de curvatura mínimo; dobrar demais deforma os pares. III: o mapa de fios só confere continuidade e ordem; certificar exige medir atenuação, diafonia e outros parâmetros da categoria. IV: padrões diferentes nas pontas formam um cabo cruzado, não direto."
   },
   {
     "id": "N132",
     "capitulo": "14-montagem-e-manutencao-de-redes",
-    "enunciado": "Um técnico precisa entregar a obra de cabeamento com um laudo que comprove que cada ponto atende aos parâmetros da categoria (comprimento, atenuação, diafonia). O equipamento indicado é o:",
+    "enunciado": "Relacione o equipamento (coluna 1) ao uso (coluna 2).\n1. Testador de continuidade  2. Qualificador  3. Certificador  4. Ferramenta punch down\n( ) Inserir os fios nos contatos do patch panel.\n( ) Conferir fios abertos, em curto ou trocados.\n( ) Emitir laudo dos parâmetros da categoria na entrega da obra.\n( ) Verificar se o enlace suporta determinada velocidade.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "Testador de continuidade, que confere o mapa de fios.",
-      "Ferramenta punch down, que insere os fios no patch panel.",
-      "Multímetro comum.",
-      "Alicate de crimpar, que prende o conector RJ-45.",
-      "Certificador de cabeamento."
+      "2 – 3 – 1 – 4",
+      "4 – 3 – 1 – 2",
+      "4 – 1 – 3 – 2",
+      "1 – 2 – 3 – 4",
+      "2 – 1 – 3 – 4"
     ],
-    "correta": 4,
-    "comentario": "Certa: o certificador mede os parâmetros e emite laudo pela norma. O testador de continuidade só confere a sequência dos fios. Alicate e punch down montam o cabo. Multímetro comum não mede diafonia nem atenuação da categoria."
+    "correta": 2,
+    "comentario": "A punch down fixa os fios; o testador confere o mapa de fios; o certificador mede comprimento, atenuação e diafonia e gera o laudo; o qualificador diz se a velocidade é suportada. As outras sequências confundem conferir a ordem dos fios com medir o desempenho."
   },
   {
     "id": "N133",
     "capitulo": "14-montagem-e-manutencao-de-redes",
-    "enunciado": "Durante a montagem de um cabo de rede, destrançar os pares além do necessário perto do conector tende a:",
+    "enunciado": "Após a crimpagem, o testador acusa os fios 3 e 6 trocados entre si em uma ponta. A providência correta é:",
     "alternativas": [
-      "Aumentar a velocidade do link.",
-      "Aumentar a diafonia (NEXT).",
-      "Transformar o cabo UTP em STP.",
-      "Eliminar a necessidade de teste.",
-      "Converter o cabo direto em cruzado."
+      "Trocar os mesmos fios na outra ponta para o cabo voltar a ser direto",
+      "Manter o cabo, pois o Auto-MDIX corrige qualquer troca entre os fios",
+      "Emendar os dois fios no meio do cabo para desfazer a troca de posição",
+      "Substituir a placa de rede, porque a falha apontada é do equipamento",
+      "Cortar o conector defeituoso e crimpar outro, na ordem certa de cores"
     ],
-    "correta": 1,
-    "comentario": "Certa: a trança reduz a interferência; destrançar demais aumenta a diafonia, a interferência de um par no outro (NEXT). Não aumenta a velocidade, não muda a pinagem, não dispensa teste e não acrescenta blindagem."
+    "correta": 4,
+    "comentario": "O defeito é no conector: corta-se a ponta e crimpa-se de novo, seguindo T568A ou T568B. Repetir o erro na outra ponta quebra os pares; o Auto-MDIX só trata cruzamento de transmissão e recepção, não fios fora do padrão; não se emenda cabo; a placa não tem relação com o mapa de fios."
   },
   {
     "id": "N134",
     "capitulo": "14-montagem-e-manutencao-de-redes",
-    "enunciado": "Um computador com Windows mostra o endereço IP 169.254.10.20 e não acessa a rede. A causa mais provável é:",
+    "enunciado": "Duas estações ligadas ao mesmo switch mostram endereços 169.254.x.x, pingam uma à outra, mas não acessam o servidor de arquivos, que está em outra sub-rede. O que explica o quadro?",
     "alternativas": [
-      "Falha no DNS.",
-      "Não obteve endereço do DHCP.",
-      "Servidor de e-mail da empresa fora do ar.",
-      "Navegador desatualizado.",
-      "Excesso de memória RAM."
+      "O servidor DNS caiu, e por isso só o ping entre estações ainda funciona",
+      "Nenhuma obteve endereço do DHCP, e o endereço automático só vale no enlace",
+      "O cabo do switch está cruzado, o que bloqueia tráfego entre sub-redes",
+      "As estações estão em VLANs diferentes e o switch descarta o ping delas",
+      "O gateway está configurado, mas o servidor exige um endereço da classe A"
     ],
     "correta": 1,
-    "comentario": "Certa: 169.254.x.x é endereço automático (APIPA) usado quando o DHCP não responde. Falha de DNS não muda o IP. Navegador, servidor de e-mail e memória não explicam esse endereço."
+    "comentario": "169.254/16 é o endereço de enlace local, adotado quando o DHCP não responde: comunica apenas no próprio enlace, e sem gateway não se chega a outra sub-rede. DNS não impede o acesso por IP; um cabo não bloqueia só o que é de fora; em VLANs diferentes não haveria ping; não existe exigência de classe."
   },
   {
     "id": "N135",
     "capitulo": "14-montagem-e-manutencao-de-redes",
-    "enunciado": "Um usuário consegue acessar um servidor pelo endereço IP, mas não pelo nome. O serviço a ser verificado primeiro é o:",
+    "enunciado": "Um usuário acessa o sistema pelo endereço IP, mas não pelo nome. O serviço a verificar primeiro é:",
     "alternativas": [
-      "SMTP.",
-      "DHCP.",
-      "SNMP.",
-      "DNS.",
-      "NTP."
+      "DNS",
+      "DHCP",
+      "NTP",
+      "SMTP",
+      "SNMP"
     ],
-    "correta": 3,
-    "comentario": "Certa: tradução de nome para IP é papel do DNS. DHCP entrega a configuração de rede. SMTP envia e-mail. SNMP gerencia equipamentos. NTP sincroniza relógios."
+    "correta": 0,
+    "comentario": "Se o IP funciona, o caminho está bom e falta a tradução do nome, que é do DNS. O DHCP entrega endereços e já funcionou; o NTP acerta relógios; o SMTP envia e-mail; o SNMP gerencia equipamentos. Para confirmar, use nslookup com o nome: se não houver resposta, confira o servidor DNS configurado na estação."
   },
   {
     "id": "N136",
     "capitulo": "14-montagem-e-manutencao-de-redes",
-    "enunciado": "A ferramenta usada para inserir os fios do cabo nos contatos do patch panel e da tomada de telecomunicações é:",
+    "enunciado": "São cuidados corretos ao instalar cabo de par trançado, EXCETO:",
     "alternativas": [
-      "O alicate de crimpar.",
-      "O decapador.",
-      "O testador de continuidade.",
-      "A ferramenta punch down.",
-      "O certificador."
+      "Respeitar o raio de curvatura do cabo",
+      "Manter o mesmo padrão de cores na obra",
+      "Identificar os pontos e o mapa do rack",
+      "Testar o cabeamento após a instalação",
+      "Emendar o lance fixo quando faltar comprimento"
     ],
-    "correta": 3,
-    "comentario": "Certa: a punch down insere os fios nos contatos do patch panel e da tomada. O alicate crimpa o conector RJ-45. O certificador mede o desempenho. O decapador tira a capa. O testador confere a sequência."
+    "correta": 4,
+    "comentario": "Lance fixo não se emenda: troca-se o cabo por um do comprimento certo. Respeitar o raio de curvatura, manter um só padrão (T568A ou T568B), identificar os pontos e testar são boas práticas."
   },
   {
     "id": "N137",
     "capitulo": "14-montagem-e-manutencao-de-redes",
-    "enunciado": "Pela ABNT NBR 14565, o componente opcional do cabeamento horizontal, útil quando o layout do ambiente muda com frequência, é o:",
+    "enunciado": "Complete: na hierarquia da NBR 14565, o ______ alimenta o backbone de campus, o ______ fica no pavimento e a ______ é o ponto do usuário.",
     "alternativas": [
-      "Ponto de consolidação (CP).",
-      "Entrada de facilidades.",
-      "Backbone de edifício.",
-      "Distribuidor de campus.",
-      "Distribuidor de edifício."
+      "BD – FD – tomada de telecomunicações",
+      "BD – FD – entrada de facilidades",
+      "CD – FD – tomada de telecomunicações",
+      "BD – CD – entrada de facilidades",
+      "CD – FD – entrada de facilidades"
     ],
-    "correta": 0,
-    "comentario": "Certa: o CP é opcional e facilita mudanças de layout. O CD e o BD são distribuidores do campus e do prédio. O backbone de edifício liga BD e FD. A entrada de facilidades recebe a operadora."
+    "correta": 2,
+    "comentario": "CD é o distribuidor de campus, FD o distribuidor de piso, e o usuário se conecta à tomada de telecomunicações. BD é o distribuidor do edifício; entrada de facilidades é por onde chegam os serviços externos; sala de equipamentos abriga os equipamentos centrais."
   },
   {
     "id": "N138",
     "capitulo": "14-montagem-e-manutencao-de-redes",
-    "enunciado": "Ao seguir um método de solução de problemas pelas camadas, de baixo para cima, a primeira verificação é:",
+    "enunciado": "Numa queixa de \"sem internet\" em um só computador, ao seguir o método das camadas de baixo para cima, a ordem mais adequada de verificação é:",
     "alternativas": [
-      "A versão do navegador.",
-      "A configuração do servidor DNS.",
-      "O cabo, a porta e a luz de link da interface.",
-      "As credenciais do usuário no sistema.",
-      "As regras do firewall da aplicação."
+      "DNS; gateway; endereço IP; cabo e luz de link",
+      "cabo e luz de link; endereço IP; gateway; DNS",
+      "endereço IP; DNS; cabo e luz de link; gateway",
+      "gateway; cabo e luz de link; DNS; endereço IP",
+      "DNS; cabo e luz de link; gateway; endereço IP"
     ],
-    "correta": 2,
-    "comentario": "Certa: de baixo para cima começa pela camada física, com cabo, porta e luz de link. DNS e credenciais estão na aplicação. Navegador é aplicação. Firewall de aplicação fica nas camadas de cima."
+    "correta": 1,
+    "comentario": "De baixo para cima: primeiro a camada física (cabo, porta, link), depois a configuração IP, o alcance do gateway e por fim a resolução de nomes. As outras ordens começam por camadas de cima, o que pode levar a mexer no DNS quando o problema é um cabo solto."
   },
   {
     "id": "N139",
     "capitulo": "15-servidores-de-rede",
-    "enunciado": "O software livre que implementa os protocolos SMB e do Active Directory, permitindo que servidores Linux ofereçam compartilhamento de arquivos e impressoras a clientes Windows e até atuem como controladores de domínio, é o:",
+    "enunciado": "Sobre diretório e controle de acesso, analise as afirmativas.\nI. No LDAP, o DN identifica uma entrada de forma única na árvore do diretório.\nII. No Active Directory, o grupo de distribuição é usado para dar permissão em pastas.\nIII. O Samba pode atuar como controlador de domínio Active Directory.\nIV. Sem bloqueio nem imposição, as GPOs são aplicadas na ordem local, site, domínio e OU.\nQuais estão corretas?",
     "alternativas": [
-      "CUPS.",
-      "Samba.",
-      "Apache.",
-      "Bind.",
-      "Squid."
+      "Apenas I, II e III.",
+      "Apenas II, III e IV.",
+      "Apenas I, III e IV.",
+      "Apenas I e III.",
+      "Todas estão corretas."
     ],
-    "correta": 1,
-    "comentario": "Certa: Samba. Squid é proxy. Apache é servidor web. Bind é servidor DNS. CUPS é o sistema de impressão do Linux e do macOS, que usa IPP, e não implementa o Active Directory."
+    "correta": 2,
+    "comentario": "I, III e IV estão certas. II está errada: grupo de distribuição serve só para listas de e-mail; permissão se dá a grupo de segurança."
   },
   {
     "id": "N140",
     "capitulo": "15-servidores-de-rede",
-    "enunciado": "Em um servidor Windows, uma pasta compartilhada tem permissão de compartilhamento \"Controle total\" para Todos e permissão NTFS \"Leitura\" para o grupo Usuários. Um membro do grupo Usuários que acesse a pasta pela rede terá:",
+    "enunciado": "Sobre permissões e compartilhamento no Windows e no Samba, analise as afirmativas.\nI. Quando se aplicam permissão de compartilhamento e NTFS, vale a mais restritiva.\nII. Dar permissão a grupos facilita a entrada e a saída de pessoas do setor.\nIII. No Samba, os compartilhamentos são definidos no arquivo smb.conf.\nIV. O SMB é o protocolo de compartilhamento usado pelo Windows.\nQuais estão corretas?",
     "alternativas": [
-      "Permissão de modificar, mas não excluir.",
-      "Apenas leitura.",
-      "Permissão de excluir, mas não ler.",
-      "Nenhum acesso.",
-      "Controle total."
+      "Apenas I, II e III.",
+      "Apenas I, III e IV.",
+      "Apenas II e IV.",
+      "Apenas III.",
+      "Todas estão corretas."
     ],
-    "correta": 1,
-    "comentario": "Certa: quando as duas permissões se aplicam, vale a mais restritiva, que é a leitura do NTFS. Controle total ignora o NTFS. Nenhum acesso, modificar ou excluir não correspondem à combinação descrita."
+    "correta": 4,
+    "comentario": "As quatro estão certas. Com as duas permissões, o usuário fica com a menor; o grupo concentra a permissão; o smb.conf tem a seção global e uma por compartilhamento; e o Windows usa SMB. Na prática, muitos administradores liberam o compartilhamento de forma ampla e restringem no NTFS, justamente porque a mais restritiva prevalece."
   },
   {
     "id": "N141",
     "capitulo": "15-servidores-de-rede",
-    "enunciado": "No IIS, o recurso que separa aplicações em processos distintos, evitando que uma aplicação com problema afete as demais, é o:",
+    "enunciado": "Relacione o serviço (coluna 1) ao item de configuração (coluna 2).\n1. IIS  2. DHCP  3. PostgreSQL  4. Proxy Squid\n( ) listen_addresses e pg_hba.conf\n( ) Listas de controle de acesso (ACL)\n( ) Pool de aplicativos e ligações do site\n( ) Escopo, reservas e exclusões\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "Spooler de impressão.",
-      "Escopo do servidor DHCP.",
-      "Arquivo smb.conf.",
-      "Pool de aplicativos.",
-      "Registro MX do DNS."
+      "1 – 3 – 4 – 2",
+      "3 – 4 – 1 – 2",
+      "3 – 1 – 4 – 2",
+      "2 – 4 – 1 – 3",
+      "2 – 1 – 4 – 3"
     ],
-    "correta": 3,
-    "comentario": "Certa: o pool de aplicativos isola as aplicações em processos. Registro MX é do DNS de e-mail. Escopo é do DHCP. Spooler é a fila de impressão. smb.conf é a configuração do Samba."
+    "correta": 1,
+    "comentario": "listen_addresses e pg_hba.conf são do PostgreSQL; ACL é a base do Squid; pool de aplicativos e ligações são do IIS; escopo, reserva e exclusão são do DHCP. As outras sequências trocam banco com proxy ou web com DHCP. Saber onde cada serviço se configura ajuda a localizar o problema quando um deles para de responder."
   },
   {
     "id": "N142",
     "capitulo": "15-servidores-de-rede",
-    "enunciado": "Um servidor proxy instalado na rede de um órgão pode oferecer, EXCETO:",
+    "enunciado": "Um proxy de rede pode oferecer os recursos a seguir, EXCETO:",
     "alternativas": [
-      "Filtragem de conteúdo por categoria ou lista de endereços.",
-      "Registro dos acessos dos usuários.",
-      "Controle de quem pode acessar a internet.",
-      "Cache de páginas, reduzindo o consumo de banda.",
-      "Distribuição automática de endereços IP aos computadores."
+      "Filtrar o conteúdo por categoria ou lista de sites",
+      "Registrar quem acessou cada endereço e quando",
+      "Controlar quais usuários podem sair para a web",
+      "Entregar endereços IP automaticamente às estações",
+      "Guardar em cache páginas já acessadas"
     ],
-    "correta": 4,
-    "comentario": "Certa a exceção: \"Distribuição automática de endereços IP aos computadores.\" Isso é papel do DHCP. Cache, filtragem, registro de acessos e controle de acesso são funções típicas do proxy."
+    "correta": 3,
+    "comentario": "Entregar endereços é função do DHCP. O proxy intermedeia o acesso e pode filtrar, registrar, controlar usuários e guardar páginas em cache, economizando banda. Por isso a questão pede a exceção: os outros quatro itens são funções usuais de um proxy de saída."
   },
   {
     "id": "N143",
     "capitulo": "15-servidores-de-rede",
-    "enunciado": "Para obter um certificado digital TLS para o site do órgão, o administrador gera no servidor o par de chaves e envia à autoridade certificadora:",
+    "enunciado": "O administrador vai pedir um certificado TLS para o portal. O que ele gera no servidor e envia à autoridade certificadora?",
     "alternativas": [
-      "A chave privada.",
-      "A requisição de assinatura de certificado (CSR), que contém a chave pública e os dados do site.",
-      "O certificado raiz da própria autoridade.",
-      "A senha do administrador do servidor.",
-      "O arquivo de log do servidor web."
+      "Uma CSR, com a chave pública e os dados de identificação, assinada",
+      "O par de chaves completo, para a autoridade guardar uma cópia privada",
+      "A chave privada cifrada com a senha do administrador do servidor web",
+      "O certificado raiz da autoridade, assinado com a chave do portal",
+      "Um arquivo de log com os acessos, para comprovar a posse do domínio"
     ],
-    "correta": 1,
-    "comentario": "Certa: vai a CSR, com a chave pública e o nome do site. A chave privada nunca sai do servidor. Senha e logs não fazem parte do pedido. O certificado raiz é da autoridade, não do administrador."
+    "correta": 0,
+    "comentario": "A requisição de assinatura (CSR, formato PKCS#10) leva o nome distinto, a chave pública e a assinatura de quem pede. A chave privada nunca sai do servidor; o certificado raiz é da autoridade; logs não comprovam posse. A autoridade confere a identidade do pedinte e devolve o certificado, que é instalado junto da chave que ficou no servidor."
   },
   {
     "id": "N144",
     "capitulo": "15-servidores-de-rede",
-    "enunciado": "No Linux e no macOS, o sistema de impressão padrão, que utiliza o protocolo IPP, é o:",
+    "enunciado": "No Linux, qual é o sistema de impressão que usa o protocolo IPP e mantém as filas?",
     "alternativas": [
-      "NFS.",
-      "Postfix.",
-      "CUPS.",
-      "Samba.",
-      "Squid."
+      "NFS",
+      "CUPS",
+      "Samba",
+      "Squid",
+      "Postfix"
     ],
-    "correta": 2,
-    "comentario": "Certa: CUPS, com IPP. Samba compartilha por SMB. NFS compartilha arquivos. Postfix é servidor de e-mail. Squid é proxy."
+    "correta": 1,
+    "comentario": "O CUPS é o sistema de impressão que usa IPP. NFS compartilha arquivos; Samba fala SMB e pode compartilhar impressoras para Windows, mas o sistema de impressão citado é o CUPS; Squid é proxy; Postfix é servidor de e-mail. No Windows, o papel equivalente é do serviço de spooler de impressão."
   },
   {
     "id": "N145",
     "capitulo": "15-servidores-de-rede",
-    "enunciado": "Na configuração de um servidor DHCP, o recurso que garante que uma impressora de rede receba sempre o mesmo endereço IP, vinculado ao seu endereço MAC, é a:",
+    "enunciado": "Uma impressora precisa receber sempre o mesmo endereço, sem configuração manual nela. No servidor DHCP, usa-se:",
     "alternativas": [
-      "Reserva.",
-      "Zona reversa.",
-      "Concessão infinita para todos.",
-      "Ligação (binding) do IIS.",
-      "Exclusão."
+      "uma exclusão do endereço no escopo",
+      "um registro PTR com o nome dela",
+      "um prazo de concessão de um minuto",
+      "um segundo escopo com a mesma faixa",
+      "uma reserva ligada ao endereço MAC"
     ],
-    "correta": 0,
-    "comentario": "Certa: a reserva associa o MAC a um IP fixo dentro do escopo. Exclusão retira endereços da faixa. Zona reversa é do DNS. Concessão infinita para todos não é a prática recomendada. Binding é configuração de site no IIS."
+    "correta": 4,
+    "comentario": "A reserva associa o MAC ao IP, e o DHCP sempre entrega o mesmo. A exclusão apenas impede o DHCP de entregar o endereço; PTR é consulta reversa no DNS; prazo curto só aumenta o tráfego; dois escopos na mesma faixa geram conflito. É o caso comum de impressoras e outros equipamentos que os usuários precisam achar sempre no mesmo lugar."
   },
   {
     "id": "N146",
     "capitulo": "15-servidores-de-rede",
-    "enunciado": "Um servidor de e-mail que aceita retransmitir mensagens de qualquer remetente para qualquer destino, sem autenticação, apresenta a falha de configuração conhecida como:",
+    "enunciado": "Complete: no servidor de e-mail, o envio entre servidores usa ______, a leitura que mantém pastas no servidor usa ______, e aceitar retransmissão de qualquer um é a falha chamada ______.",
     "alternativas": [
-      "Open relay (retransmissão aberta).",
-      "Pool de aplicativos.",
-      "Reserva de DHCP.",
-      "Zona de transferência segura.",
-      "Proxy reverso."
+      "SMTP – IMAP – open relay",
+      "SMTP – IMAP – spoofing",
+      "SMTP – SNMP – spoofing",
+      "SMTP – SNMP – open relay",
+      "SMTP – SNMP – SYN flood"
     ],
     "correta": 0,
-    "comentario": "Certa: open relay, que spammers usam para enviar mensagens. Proxy reverso fica na frente de servidores web. Pool de aplicativos é do IIS. Transferência de zona é do DNS. Reserva é do DHCP."
+    "comentario": "SMTP transfere mensagens; IMAP mantém as pastas no servidor; o servidor que retransmite para qualquer destino sem autenticação é um open relay. POP3 em geral baixa e apaga; spoofing é falsificação de remetente; SNMP é gerência; SYN flood é ataque ao TCP."
   },
   {
     "id": "N147",
     "capitulo": "15-servidores-de-rede",
-    "enunciado": "Na filtragem de conteúdo de acessos HTTPS por um proxy, sem inspeção TLS, o proxy normalmente consegue enxergar:",
+    "enunciado": "Sem inspeção TLS, um filtro de conteúdo diante de um acesso HTTPS costuma enxergar:",
     "alternativas": [
-      "Somente arquivos de imagem.",
-      "Nada, nem o nome do site.",
-      "O conteúdo das mensagens de e-mail do usuário.",
-      "Todo o conteúdo das páginas, inclusive senhas.",
-      "Apenas o nome do site acessado, mas não o conteúdo cifrado."
+      "o conteúdo, mas não o nome do site",
+      "o conteúdo inteiro, inclusive senhas",
+      "o nome do site, mas não o conteúdo",
+      "somente os arquivos de imagem da página",
+      "nada, nem mesmo o endereço de destino"
     ],
-    "correta": 4,
-    "comentario": "Certa: sem inspeção TLS, o conteúdo vai cifrado e o filtro vê o nome do site. Para ver o conteúdo é preciso inspeção TLS com o certificado do proxy instalado nas máquinas. Nada, só imagens ou e-mails do usuário não correspondem ao funcionamento."
+    "correta": 2,
+    "comentario": "O HTTPS cifra o conteúdo; o nome do site (e o endereço IP de destino) continua visível ao filtro. Ver o conteúdo exigiria inspeção TLS, com o certificado do proxy instalado nas máquinas. Com o proxy vendo só o nome, dá para bloquear um site inteiro, mas não uma página específica dele."
   }
 ]
