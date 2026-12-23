@@ -330,3 +330,10 @@ JLS 15.21.3 e String.intern, construtor implícito e padrão (JLS 8.8.7 e 8.8.9)
 - WS-Security, WS-Addressing, WS-ReliableMessaging e SOAP por SMTP; `p->campo` como `(*p).campo`; exemplos de pilha (desfazer, botão voltar); definição de forte × fraca. Detalhes em FONTES.md.
 - Frases como "as bancas adoram", "cai em prova" e "pergunta clássica" não têm contagem de provas por trás (nenhum arquivo de contagem desta apostila): são opinião de escritor, não ranking. A ênfase para Fundatec e FCC não foi refeita aqui.
 - Os capítulos 13 a 19 seguem sem revisão cega completa dos capítulos (só das questões, em 16/12).
+
+## Auditoria de 23/12/2026: correções
+
+- Ensinados `json.loads`, exceções e orientação a objetos em PHP 5, `%` e comentários em JavaScript, métodos de array, Ember com código, flex e colapso de margem, depuração.
+- Esquema da Promise refeito. Pegadinhas em todos os capítulos. Exemplos em C marcados como fora do edital.
+- Questões em C, repetidas e de afirmativas antigas saíram; entraram novas (ids A184 em diante).
+- Gabarito sorteado sem cota por capítulo e sem proibir repetição. A regra antiga deste arquivo ("nunca repetir letra") deixou de valer. Testes em `apostilas/test/apostila10.test.mjs`.

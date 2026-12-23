@@ -1,6 +1,6 @@
 <h2>Listas, pilhas e filas</h2>
 
-<p>Até aqui os dados ficaram em vetores. Agora vamos organizar os dados de outros jeitos. Cada jeito tem regras próprias de onde entra e de onde sai um elemento. As bancas cobram três coisas: o desenho da estrutura, o custo de cada operação e o rastreio de um código.</p>
+<p>Até aqui os dados ficaram em vetores. Agora vamos organizar os dados de outros jeitos. Cada jeito tem regras próprias de onde entra e de onde sai um elemento. Três pontos pedem atenção: o desenho da estrutura, o custo de cada operação e o rastreio de um código.</p>
 
 <h3>Tipo abstrato de dados (TAD)</h3>
 <p>Um <strong>tipo abstrato de dados</strong> é um conjunto de valores mais as operações sobre eles. Ele diz <em>o que</em> cada operação faz. Ele não diz <em>como</em> ela é feita.</p>
@@ -20,6 +20,7 @@
 <li><code>p-&gt;campo</code> é atalho para <code>(*p).campo</code>, quando <code>p</code> aponta para uma struct.</li>
 </ul>
 <p>Em C:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>int x = 10;
 int *p = &amp;x;          /* p guarda o endereco de x */
 printf("x = %d, *p = %d\n", x, *p);
@@ -84,6 +85,7 @@ printf("x = %d\n", x);</code></pre>
 
 <h4>Lista encadeada em C, completa</h4>
 <p>Em C (insere no início, remove por valor, imprime e libera tudo):</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>typedef struct no {
     int valor;
     struct no *prox;
@@ -133,7 +135,7 @@ void libera(No *lista) {
 <li>Com vetor: um índice <code>t</code> marca a primeira posição livre. Vazia se <code>t == 0</code>; cheia se <code>t == N</code>.</li>
 <li>Desempilhar pilha vazia é erro (<em>underflow</em>); empilhar em pilha cheia é <em>overflow</em>.</li>
 </ul>
-<p>Aplicações que caem em prova:</p>
+<p>Aplicações:</p>
 <ul>
 <li><strong>Pilha de chamadas</strong>: cada função chamada empilha seu registro de ativação (capítulo 04).</li>
 <li><strong>Desfazer</strong> (Ctrl+Z) e o botão <strong>voltar</strong> do navegador.</li>
@@ -262,6 +264,7 @@ print('resultado:', avalia('5 3 2 * + 4 -'))</code></pre>
 </svg>
 
 <p>Em C (sem o <code>main</code>):</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>#define N 5
 int fila[N];
 int ini = 0, fim = 0;    /* fim = 1a posicao livre */
@@ -337,6 +340,17 @@ System.out.println(fila.poll() + " " + fila.peek());</code></pre>
 <tr><td>Push, pop, enqueue, dequeue</td><td>O(1) (fila circular)</td><td>O(1)</td></tr>
 </tbody>
 </table>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas questões da Fundatec levantadas para este cargo (PGE-RS 2021), este assunto não apareceu; os erros abaixo são os que o formato da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "pilha é FIFO". ✔ <strong>Certo:</strong> pilha é LIFO; fila é FIFO.</li>
+<li>✘ <strong>Errado:</strong> "lista encadeada tem acesso direto por índice". ✔ <strong>Certo:</strong> é preciso percorrer os nós: O(n).</li>
+<li>✘ <strong>Errado:</strong> "fila de prioridade atende pela ordem de chegada". ✔ <strong>Certo:</strong> sai primeiro o de maior prioridade.</li>
+<li>✘ <strong>Errado:</strong> "o deque só insere nas pontas de um lado". ✔ <strong>Certo:</strong> insere e remove nas duas pontas.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>

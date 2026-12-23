@@ -100,6 +100,7 @@
 </table>
 
 <p>Em C, a matriz é um vetor bidimensional. O programa abaixo soma linhas e colunas do grafo da figura:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>#include &lt;stdio.h&gt;
 #define N 4
 
@@ -222,7 +223,7 @@ print('ordem:', ' '.join(dfs(grafo, 'A', set(), [])))</code></pre>
 
 <div class="atencao">
 <ul>
-<li>Largura usa FILA; profundidade usa PILHA (ou recursão). Bancas trocam as duas.</li>
+<li>Largura usa FILA; profundidade usa PILHA (ou recursão). Não troque as duas.</li>
 <li>A ordem de visita depende da ordem dos vizinhos nas listas; a questão precisa dizer qual é (em geral, crescente ou alfabética).</li>
 <li>BFS dá o menor caminho em número de arestas só em grafo sem peso.</li>
 <li>Com listas de adjacência, BFS e DFS custam O(V + E); com matriz, O(V²).</li>
@@ -354,7 +355,7 @@ def dijkstra(g, s):
 <text x="465" y="284" font-size="12" fill="#17202a" text-anchor="middle">peso total = 1+2+2+3+5 = 13</text>
 </svg>
 
-<p><strong>Peso negativo quebra o Dijkstra.</strong> Ele fecha um vértice confiando que nenhum caminho futuro será mais barato. Com aresta negativa, isso falha. No grafo A→B (2), A→C (3), C→B (−2), a versão clássica, que fecha cada vértice uma só vez, deixa B com 2, mas o certo é A→C→B = 1 (conferido rodando as duas versões). O código acima não trava vértice fechado: ele reinsere B na fila e acertaria este caso, mas pode repetir trabalho; na prova vale a regra: Dijkstra exige pesos não negativos.</p>
+<p><strong>Peso negativo quebra o Dijkstra.</strong> Ele fecha um vértice confiando que nenhum caminho futuro será mais barato. Com aresta negativa, isso falha. No grafo A→B (2), A→C (3), C→B (−2), a versão clássica, que fecha cada vértice uma só vez, deixa B com 2, mas o certo é A→C→B = 1. O código acima não trava vértice fechado: ele reinsere B na fila e acertaria este caso, mas pode repetir trabalho; na prova vale a regra: Dijkstra exige pesos não negativos.</p>
 <p><strong>Bellman-Ford</strong> aceita pesos negativos. Ele faz V − 1 passadas relaxando <strong>todas</strong> as arestas. Uma passada extra que ainda consiga melhorar alguma distância revela um <strong>ciclo negativo</strong> (aí não existe caminho mínimo). Custo: O(V · E), mais lento que o Dijkstra.</p>
 
 <h3>Árvore geradora mínima (AGM)</h3>
@@ -363,7 +364,7 @@ def dijkstra(g, s):
 <li><strong>Kruskal</strong>: ordena as arestas por peso e vai pegando da mais leve para a mais pesada, <strong>pulando a que fecharia ciclo</strong>. Usa conjuntos disjuntos (<em>union-find</em>). No exemplo: B–C 1, A–C 2, D–E 2, E–F 3; A–B 4 é pulada (ciclo A–B–C); B–D 5 entra e completa as 5 arestas.</li>
 <li><strong>Prim</strong>: começa em um vértice e, a cada passo, acrescenta a aresta mais leve que liga a árvore a um vértice de fora. Partindo de A: A–C 2, C–B 1, B–D 5, D–E 2, E–F 3.</li>
 </ul>
-<p>Os dois chegam ao mesmo peso, 13 (conferido rodando os dois). Se houver pesos repetidos, pode haver mais de uma AGM, todas com o mesmo peso.</p>
+<p>Os dois chegam ao mesmo peso, 13. Se houver pesos repetidos, pode haver mais de uma AGM, todas com o mesmo peso.</p>
 
 <div class="atencao">
 <ul>
@@ -373,7 +374,7 @@ def dijkstra(g, s):
 </ul>
 </div>
 
-<h3>Complexidades que caem</h3>
+<h3>Complexidades</h3>
 <table>
 <thead><tr><th>Algoritmo</th><th>Estrutura principal</th><th>Tempo</th></tr></thead>
 <tbody>
@@ -385,6 +386,17 @@ def dijkstra(g, s):
 <tr><td>Prim</td><td>heap</td><td>O((V + E) log V); O(V²) com vetor</td></tr>
 </tbody>
 </table>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas questões da Fundatec levantadas para este cargo (PGE-RS 2021), este assunto não apareceu; os erros abaixo são os que o formato da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "busca em largura usa pilha". ✔ <strong>Certo:</strong> usa fila; a profundidade usa pilha ou recursão.</li>
+<li>✘ <strong>Errado:</strong> "Dijkstra aceita peso negativo". ✔ <strong>Certo:</strong> exige pesos não negativos.</li>
+<li>✘ <strong>Errado:</strong> "árvore geradora de V vértices tem V arestas". ✔ <strong>Certo:</strong> tem V - 1.</li>
+<li>✘ <strong>Errado:</strong> "qualquer grafo dirigido tem ordenação topológica". ✔ <strong>Certo:</strong> só se não tiver ciclo.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>

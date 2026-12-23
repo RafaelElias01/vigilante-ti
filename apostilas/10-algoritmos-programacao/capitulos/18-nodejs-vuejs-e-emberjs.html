@@ -34,7 +34,7 @@ http.createServer((req, res) =&gt; {
   res.end(JSON.stringify({ ok: true, rota: req.url }));
 }).listen(3000);</code></pre>
 <ul>
-<li>Teste local: o servidor acima, na porta 3000, respondeu {"ok":true,"rota":"/teste"} para GET /teste.</li>
+<li>Exemplo: o servidor acima, na porta 3000, responde {"ok":true,"rota":"/teste"} para GET /teste.</li>
 <li>É um <strong>ambiente de execução</strong> (runtime), não uma linguagem nem um framework. Usa o motor V8, o mesmo do Chrome.</li>
 <li>Modelo de <strong>thread única com event loop</strong>: em vez de abrir uma thread por conexão, o Node registra callbacks e segue atendendo. A documentação diz que "the process never blocks except when the I/O is performed using synchronous methods" e que não há travas (locks).</li>
 <li>Por isso vai bem em aplicações com muita entrada e saída (APIs, chat, streaming) e mal em cálculo pesado que ocupa a CPU, que trava o event loop.</li>
@@ -133,6 +133,92 @@ const count = ref(0)
 <li>Criado por Yehuda Katz, com primeira versão em 2011. É mais "opinativo" que o Vue: traz as decisões prontas.</li>
 </ul>
 
+<h4>Ember no código: rota, model e template</h4>
+<p>Três arquivos de uma lista de alunos (formato clássico, com o template <code>.hbs</code>):</p>
+<pre><code>// app/router.js  - liga a URL ao nome da rota
+Router.map(function () {
+  this.route('alunos', { path: '/alunos' });
+});</code></pre>
+<pre><code>// app/routes/alunos.js  - busca os dados
+import Route from '@ember/routing/route';
+export default class AlunosRoute extends Route {
+  model() {
+    return [{ nome: 'Ana' }, { nome: 'Caio' }];
+  }
+}</code></pre>
+<pre><code>{{!-- app/templates/alunos.hbs  - o retorno de model() chega em @model --}}
+&lt;ul&gt;
+  {{#each @model as |aluno|}}
+    &lt;li&gt;{{aluno.nome}}&lt;/li&gt;
+  {{/each}}
+&lt;/ul&gt;
+&lt;LinkTo @route="index"&gt;Voltar&lt;/LinkTo&gt;</code></pre>
+<svg viewBox="0 0 620 120" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>No Ember, o router.js liga a URL /alunos à rota; o model da rota busca os dados; o template recebe esses dados em @model e monta a lista.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do endereço até a tela</text>
+<rect x="0" y="32" width="192" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="192" height="30" rx="8" fill="#0b4f8f"/>
+<text x="96" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">app/router.js</text>
+<text x="96" y="82" font-size="12" fill="#17202a" text-anchor="middle">a URL /alunos</text>
+<text x="96" y="102" font-size="12" fill="#17202a" text-anchor="middle">escolhe a rota</text>
+<text x="203" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="214" y="32" width="192" height="84" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="214" y="32" width="192" height="30" rx="8" fill="#2e7d32"/>
+<text x="310" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">app/routes/alunos.js</text>
+<text x="310" y="82" font-size="12" fill="#17202a" text-anchor="middle">model() busca</text>
+<text x="310" y="102" font-size="12" fill="#17202a" text-anchor="middle">os dados</text>
+<text x="417" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="428" y="32" width="192" height="84" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="428" y="32" width="192" height="30" rx="8" fill="#b5562b"/>
+<text x="524" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">templates/alunos.hbs</text>
+<text x="524" y="82" font-size="12" fill="#17202a" text-anchor="middle">recebe @model</text>
+<text x="524" y="102" font-size="12" fill="#17202a" text-anchor="middle">e mostra a lista</text>
+</svg>
+
+<h4>Componente com estado e ação</h4>
+<pre><code>// app/components/contador.js
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
+import { action } from '@ember/object';
+export default class ContadorComponent extends Component {
+  @tracked total = 0;                 // mudou, a tela atualiza
+  @action somar() { this.total += 1; }
+}</code></pre>
+<pre><code>{{!-- app/components/contador.hbs --}}
+&lt;button {{on "click" this.somar}}&gt;{{@rotulo}}: {{this.total}}&lt;/button&gt;
+{{#if this.total}} &lt;p&gt;Já clicou&lt;/p&gt; {{/if}}
+
+{{!-- uso em outro template --}}
+&lt;Contador @rotulo="Votos" /&gt;</code></pre>
+<svg viewBox="0 0 620 120" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>No template do Ember, arroba é argumento recebido de fora, this é propriedade da classe do componente, {{#each}} e {{#if}} são blocos, e o modificador on liga um evento a uma ação.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">O que significa cada marca</text>
+<rect x="0" y="32" width="147" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="147" height="30" rx="8" fill="#0b4f8f"/>
+<text x="73.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">@rotulo</text>
+<text x="73.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">argumento</text>
+<text x="73.5" y="102" font-size="12" fill="#17202a" text-anchor="middle">vindo de fora</text>
+<rect x="157" y="32" width="147" height="84" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="157" y="32" width="147" height="30" rx="8" fill="#2e7d32"/>
+<text x="230.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">this.total</text>
+<text x="230.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">propriedade</text>
+<text x="230.5" y="102" font-size="12" fill="#17202a" text-anchor="middle">da classe</text>
+<rect x="314" y="32" width="147" height="84" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="314" y="32" width="147" height="30" rx="8" fill="#b5562b"/>
+<text x="387.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">{{#each}}</text>
+<text x="387.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">bloco que</text>
+<text x="387.5" y="102" font-size="12" fill="#17202a" text-anchor="middle">repete</text>
+<rect x="471" y="32" width="147" height="84" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="471" y="32" width="147" height="30" rx="8" fill="#6a3d9a"/>
+<text x="544.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">{{on}}</text>
+<text x="544.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">liga evento</text>
+<text x="544.5" y="102" font-size="12" fill="#17202a" text-anchor="middle">a uma ação</text>
+</svg>
+<ul>
+<li>Nas versões recentes, o template pode ficar dentro do próprio arquivo <code>.gjs</code>, na marca <code>&lt;template&gt;</code>.</li>
+<li>Gerar a rota com <code>ember generate route alunos</code> já cria os arquivos e a linha no router.</li>
+</ul>
+
 <table>
 <thead><tr><th>Ponto</th><th>Vue.js</th><th>Ember.js</th></tr></thead>
 <tbody>
@@ -154,11 +240,23 @@ const count = ref(0)
 </ul>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas questões da Fundatec levantadas para este cargo (PGE-RS 2021), este assunto não apareceu; os erros abaixo são os que o formato da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "Node.js cria uma thread para cada conexão". ✔ <strong>Certo:</strong> usa um event loop numa thread principal.</li>
+<li>✘ <strong>Errado:</strong> "no Ember, a URL é ligada à tela pelo Ember Data". ✔ <strong>Certo:</strong> quem liga é o router.</li>
+<li>✘ <strong>Errado:</strong> "@nome é propriedade da própria classe do componente". ✔ <strong>Certo:</strong> é argumento recebido; a propriedade é this.nome.</li>
+<li>✘ <strong>Errado:</strong> "Vue exige reescrever o sistema inteiro". ✔ <strong>Certo:</strong> é progressivo: entra aos poucos.</li>
+</ul>
+</div>
+
 <div class="resumo">
 <ul>
 <li>Node: V8 fora do navegador; npm e package.json.</li>
 <li>Vue: templates com {{ }}, diretivas e componentes .vue.</li>
 <li>Options API e Composition API.</li>
 <li>Ember: rotas por URL, Handlebars, CoC e DRY.</li>
+<li>Ember: router.js, model() da rota, template com @model, @argumento e this.</li>
 </ul>
 </div>

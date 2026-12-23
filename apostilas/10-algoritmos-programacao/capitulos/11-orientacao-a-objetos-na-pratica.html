@@ -1,6 +1,6 @@
 <h2>Orientação a objetos na prática</h2>
 
-<p>Classe, objeto, encapsulamento, herança, polimorfismo, sobrecarga × sobrescrita, classe abstrata × interface, SOLID e padrões de projeto estão na apostila 08 (Engenharia de Software), capítulo 7. Aqui o foco é o <strong>código</strong>: em que ordem as coisas rodam, o que o compilador aceita e qual é a saída. A banca adora pedir a saída de um programa com herança. Exemplos em Java 17 e Python 3.</p>
+<p>Classe, objeto, encapsulamento, herança, polimorfismo, sobrecarga × sobrescrita, classe abstrata × interface, SOLID e padrões de projeto estão na apostila 08 (Engenharia de Software), capítulo 7. Aqui o foco é o <strong>código</strong>: em que ordem as coisas rodam, o que o compilador aceita e qual é a saída. Treine dizer a saída de um programa com herança. Exemplos em Java 17 e Python 3.</p>
 
 <h3>Construtores, this e super</h3>
 <p>O <strong>construtor</strong> tem o nome da classe, não tem tipo de retorno e roda quando o objeto é criado com <code>new</code>. Se você não escreve nenhum, o Java cria um construtor padrão, sem parâmetros.</p>
@@ -134,7 +134,7 @@ public class Posse {
 </g>
 </svg>
 
-<p>Truque para decorar: cada linha "perde" uma coluna da direita para a esquerda. Duas pegadinhas: <code>protected</code> também libera o <strong>mesmo pacote</strong>, mesmo sem herança; e uma subclasse de outro pacote <strong>não</strong> enxerga membro sem modificador (o compilador acusa "is not public in Base; cannot be accessed from outside package", conferido compilando). A subclasse também não herda o que é <code>private</code>; ela usa os métodos públicos ou protegidos do pai.</p>
+<p>Truque para decorar: cada linha "perde" uma coluna da direita para a esquerda. Duas pegadinhas: <code>protected</code> também libera o <strong>mesmo pacote</strong>, mesmo sem herança; e uma subclasse de outro pacote <strong>não</strong> enxerga membro sem modificador (o compilador acusa "is not public in Base; cannot be accessed from outside package"). A subclasse também não herda o que é <code>private</code>; ela usa os métodos públicos ou protegidos do pai.</p>
 <p><strong>Python não tem private de verdade.</strong> Há duas convenções:</p>
 <ul>
 <li><code>_setor</code> (um sublinhado): aviso de "uso interno". Nada impede o acesso.</li>
@@ -205,7 +205,7 @@ TRE-RS: 3 processos
 <p><strong>Ligação dinâmica</strong> (<em>dynamic dispatch</em>): em uma chamada de método de instância, quem decide qual versão roda é o <strong>objeto real</strong>, em tempo de execução, e não o tipo da variável. Mas isso vale só para métodos de instância. Atributos e métodos <code>static</code> são escolhidos pelo <strong>tipo da variável</strong>, na compilação.</p>
 <ul>
 <li><strong>Upcast</strong>: guardar o filho numa variável do tipo pai. É automático e sempre seguro.</li>
-<li><strong>Downcast</strong>: converter de volta para o tipo filho, com <code>(Filho) x</code>. Compila, mas é conferido na execução: se o objeto não for daquele tipo, sai <code>ClassCastException</code>.</li>
+<li><strong>Downcast</strong>: converter de volta para o tipo filho, com <code>(Filho) x</code>. Compila, mas é verificado na execução: se o objeto não for daquele tipo, sai <code>ClassCastException</code>.</li>
 <li><code>x instanceof T</code> testa o tipo antes. Desde o Java 16, <code>if (x instanceof T t)</code> já declara a variável convertida.</li>
 </ul>
 <pre><code>class Documento {
@@ -303,6 +303,35 @@ Social 40.0
   com desconto</code></pre>
 <p>Repare: <code>desconto()</code> em <code>Social</code> precisa ser <code>public</code>, porque método de interface sem modificador é implicitamente público, e quem implementa não pode reduzir a visibilidade.</p>
 
+<h3>sealed: escolher quem pode herdar (Java 17)</h3>
+<p><code>final</code> proíbe qualquer subclasse. <code>sealed</code> libera só as classes listadas em <code>permits</code>.</p>
+<pre><code>sealed interface Pagamento permits Pix, Boleto {}
+record Pix() implements Pagamento {}
+final class Boleto implements Pagamento {}</code></pre>
+<ul>
+<li>Uma terceira classe que tente implementar <code>Pagamento</code> não compila.</li>
+<li>Cada subtipo permitido é <code>final</code>, <code>sealed</code> ou <code>non-sealed</code> (record já é final).</li>
+</ul>
+<svg viewBox="0 0 620 120" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três níveis de abertura para herança em Java. Classe comum: qualquer classe herda. sealed: herdam as listadas em permits. final: ninguém herda.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quem pode herdar?</text>
+<rect x="0" y="32" width="200" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="30" rx="8" fill="#0b4f8f"/>
+<text x="100" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">classe comum</text>
+<text x="100" y="82" font-size="12" fill="#17202a" text-anchor="middle">qualquer classe</text>
+<text x="100" y="102" font-size="12" fill="#17202a" text-anchor="middle">pode herdar</text>
+<rect x="210" y="32" width="200" height="84" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="30" rx="8" fill="#2e7d32"/>
+<text x="310" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">sealed</text>
+<text x="310" y="82" font-size="12" fill="#17202a" text-anchor="middle">quem está em</text>
+<text x="310" y="102" font-size="12" fill="#17202a" text-anchor="middle">permits</text>
+<rect x="420" y="32" width="200" height="84" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="30" rx="8" fill="#b5562b"/>
+<text x="520" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">final</text>
+<text x="520" y="82" font-size="12" fill="#17202a" text-anchor="middle">ninguém</text>
+<text x="520" y="102" font-size="12" fill="#17202a" text-anchor="middle">herda</text>
+</svg>
+
 <h3>equals, hashCode e toString</h3>
 <ul>
 <li><code>==</code> entre objetos compara <strong>referências</strong>: é o mesmo objeto?</li>
@@ -334,7 +363,7 @@ Set&lt;Matricula&gt; s = new HashSet&lt;&gt;();
 s.add(m);
 s.add(n);
 System.out.println(s.size() + " " + s);   // 1 [Mat-7]</code></pre>
-<p>Sem o <code>hashCode</code>, o mesmo teste deixa os dois objetos no conjunto (tamanho 2), apesar de <code>equals</code> dar <code>true</code> (conferido rodando).</p>
+<p>Sem o <code>hashCode</code>, o mesmo teste deixa os dois objetos no conjunto (tamanho 2), apesar de <code>equals</code> dar <code>true</code>.</p>
 
 <h3>Java passa a referência por valor</h3>
 <p>Em Java, <strong>toda passagem é por valor</strong>. Para tipo primitivo, vai uma cópia do número. Para objeto, vai uma <strong>cópia da referência</strong>: o método consegue mudar o objeto apontado, mas não consegue fazer a variável de quem chamou apontar para outro objeto.</p>
@@ -443,6 +472,17 @@ print(isinstance(a, Servidor))</code></pre>
 AttributeError
 ValueError: salário negativo
 True</code></pre>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec cobrou isto na PGE-RS 2021, Q49 e Q50: classe <code>final</code> com subclasse e classe <code>abstract</code> com <code>new</code>, perguntando em qual arquivo dá o erro.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o erro da classe final aparece no arquivo dela". ✔ <strong>Certo:</strong> aparece no arquivo da subclasse que tentou herdar.</li>
+<li>✘ <strong>Errado:</strong> "o erro da classe abstrata aparece onde ela é declarada". ✔ <strong>Certo:</strong> aparece no arquivo que faz o new.</li>
+<li>✘ <strong>Errado:</strong> "classe abstrata não pode ter construtor". ✔ <strong>Certo:</strong> pode; ele é chamado pela subclasse com super.</li>
+<li>✘ <strong>Errado:</strong> "final impede alterar o objeto apontado". ✔ <strong>Certo:</strong> impede trocar a referência.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>
