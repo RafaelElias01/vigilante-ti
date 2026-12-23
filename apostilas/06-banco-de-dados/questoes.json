@@ -298,11 +298,11 @@
   "capitulo": "03-modelo-relacional-e-chaves",
   "enunciado": "A relação ELEITOR(titulo, cpf, nome, zona) do TRE-SC tem as seguintes regras: não existem dois eleitores com o mesmo título, nem dois com o mesmo CPF; nome e zona podem se repetir. Sobre as chaves dessa relação, é correto afirmar que",
   "alternativas": [
-   "{titulo, nome} é chave candidata",
+   "{titulo, nome} é chave candidata, e {cpf} é apenas uma superchave",
    "{titulo} e {cpf} são chaves candidatas, e {titulo, nome} é superchave",
-   "{nome, zona} é superchave da relação",
-   "só pode existir uma chave candidata, a chave primária",
-   "{cpf} é chave estrangeira para a Receita Federal"
+   "{nome, zona} é superchave, e {titulo} é a única chave candidata",
+   "{titulo} é chave primária, o que impede o {cpf} de ser chave candidata",
+   "{cpf} é chave estrangeira, e {titulo, nome} é chave candidata"
   ],
   "correta": 1,
   "comentario": "Certa: título e CPF, cada um sozinho, não se repetem e são mínimos, então são chaves candidatas; {titulo, nome} também não se repete, por isso é superchave, mas não é mínima. As outras: {titulo, nome} não é candidata, pois tirando nome continua identificando; nome e zona podem se repetir juntos, então não formam superchave; uma relação pode ter várias candidatas, e uma delas é escolhida como primária; chave estrangeira é a que referencia outra tabela do banco, e não a origem do dado."
@@ -791,7 +791,7 @@
    "um erro no TRUNCATE, por estar depois de BEGIN",
    "0, com COMMIT implícito no TRUNCATE",
    "0, sem efeito do ROLLBACK sobre o TRUNCATE",
-   "5",
+   "5, com o TRUNCATE desfeito pelo ROLLBACK",
    "um erro no SELECT, por a tabela não existir mais"
   ],
   "correta": 3,
@@ -887,10 +887,10 @@
   "enunciado": "Na Prefeitura de Canoas, a tabela FISCAL tem (nome, idade): (Marta, 30), (Paulo, 45), (Laura, 29), (Davi, 45), (Saulo, 46), (Mauro, 35). Quantas linhas devolve SELECT nome FROM fiscal WHERE idade BETWEEN 30 AND 45 AND nome LIKE '_a%'; ?",
   "alternativas": [
    "4 linhas: Marta, Paulo, Davi e Mauro",
-   "2 linhas",
-   "6 linhas",
-   "nenhuma linha",
-   "3 linhas"
+   "1 linha: apenas Mauro, de 35 anos",
+   "6 linhas: todos os fiscais cadastrados",
+   "0 linha: nenhum nome tem sublinhado",
+   "5 linhas: os de 30 a 46 anos, com Saulo"
   ],
   "correta": 0,
   "comentario": "Certa: BETWEEN inclui as pontas, então valem as idades de 30 a 45 (Marta, Paulo, Davi e Mauro); e '_a%' quer qualquer primeira letra, depois a, depois qualquer coisa, o que todos esses nomes cumprem. As outras: BETWEEN não exclui as pontas; Laura (29) e Saulo (46) ficam fora pela idade, embora tenham a na segunda letra; o _ é curinga de um caractere, não um sublinhado literal; Davi tem a na segunda posição."
@@ -1180,10 +1180,10 @@
   "capitulo": "09-sql-dml-e-visoes",
   "enunciado": "No Badesul, ORGAO tem só a sigla SEFA, e SERVIDOR (mat PRIMARY KEY, sigla com FOREIGN KEY para ORGAO, salario com CHECK (salario > 0)) começa vazia. Cada comando abaixo roda separado, em autocommit: (1, 'SEFA', 5000); (1, 'SEFA', 6000); (2, 'SEMA', 4000); (3, 'SEFA', 0); (4, NULL, 3000). Quantas linhas ficam em SERVIDOR?",
   "alternativas": [
-   "5 linhas",
-   "4 linhas",
-   "1 linha",
-   "3 linhas",
+   "5 linhas: todos os comandos são aceitos",
+   "4 linhas: só a matrícula repetida é recusada",
+   "1 linha: apenas a primeira matrícula 1",
+   "3 linhas: a matrícula 1 com 5000, a 2 e a matrícula 4",
    "2 linhas: a matrícula 1 com 5000 e a matrícula 4"
   ],
   "correta": 4,
@@ -2172,57 +2172,57 @@
  {
   "id": "B156",
   "capitulo": "06-sql-ddl-e-dcl",
-  "enunciado": "Considere o script (PostgreSQL):\nCREATE TABLE secretaria (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE contrato (id INT PRIMARY KEY, id_sec INT REFERENCES secretaria (id), valor NUMERIC, ativo VARCHAR(1));\nCREATE TABLE fiscal (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE fiscal_contrato (id_contrato INT NOT NULL REFERENCES contrato (id), id_fiscal INT NOT NULL REFERENCES fiscal (id));\nQual comando faz a coluna ativo, de contrato, aceitar somente os valores 'S' e 'N'?",
+  "enunciado": "No Detran, a tabela VEICULO(placa, combustivel) tem três linhas, com combustivel igual a 'flex', NULL e 'eletrico'. Um analista executa no PostgreSQL:\nALTER TABLE veiculo ADD CONSTRAINT ck_comb CHECK (combustivel IN ('flex','diesel'));\nO que acontece?",
   "alternativas": [
-   "ALTER TABLE contrato ADD CONSTRAINT ck CHECK (IN ('S','N'));",
-   "ALTER TABLE contrato ADD CONSTRAINT ck UNIQUE (ativo IN ('S','N'));",
-   "ALTER TABLE contrato ADD CONSTRAINT ck CHECK (ativo IN ('S','N'));",
-   "ALTER COLUMN contrato.ativo ADD (ativo IN ('S','N'));",
-   "ALTER TABLE contrato COLUMN ativo ADD CHECK ('S','N');"
+   "a restrição é criada e vale só para linhas novas",
+   "o comando falha e a restrição não é criada",
+   "a restrição é criada e a linha com eletrico é apagada",
+   "a restrição é criada e eletrico passa a ser NULL",
+   "o comando falha apenas pela linha com NULL"
   ],
-  "correta": 2,
-  "comentario": "Certa: a restrição é criada com ALTER TABLE ... ADD CONSTRAINT nome CHECK (condição), e a condição traz a coluna. As outras: CHECK (IN ...) não diz qual coluna testar; UNIQUE proíbe repetição e não recebe condição; não existe ALTER COLUMN como comando inicial; não há a forma COLUMN ativo ADD CHECK com uma lista solta."
+  "correta": 1,
+  "comentario": "Certa: ADD CONSTRAINT confere as linhas existentes, e a linha com eletrico viola o teste, então o comando inteiro falha. As outras: a conferência não se limita às linhas novas; uma restrição não apaga nem altera dados; NULL passa no CHECK, porque o teste dá desconhecido e não falso."
  },
  {
   "id": "B157",
   "capitulo": "06-sql-ddl-e-dcl",
-  "enunciado": "Considere o script (PostgreSQL):\nCREATE TABLE secretaria (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE contrato (id INT PRIMARY KEY, id_sec INT REFERENCES secretaria (id), valor NUMERIC, ativo VARCHAR(1));\nCREATE TABLE fiscal (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE fiscal_contrato (id_contrato INT NOT NULL REFERENCES contrato (id), id_fiscal INT NOT NULL REFERENCES fiscal (id));\nEm qual ordem os comandos abaixo apagam as quatro tabelas sem erro?\n1. DROP TABLE secretaria;\n2. DROP TABLE contrato;\n3. DROP TABLE fiscal;\n4. DROP TABLE fiscal_contrato;",
+  "enunciado": "Uma biblioteca tem este banco, recém-criado no PostgreSQL:\nCREATE TABLE autor (id INT PRIMARY KEY);\nCREATE TABLE livro (id INT PRIMARY KEY, id_autor INT REFERENCES autor (id));\nCREATE TABLE exemplar (id INT PRIMARY KEY, id_livro INT REFERENCES livro (id));\nCREATE TABLE leitor (id INT PRIMARY KEY);\nCREATE TABLE emprestimo (id_exemplar INT REFERENCES exemplar (id), id_leitor INT REFERENCES leitor (id));\nExecutado sozinho, qual comando roda sem erro?",
   "alternativas": [
-   "1, 2, 3, 4",
-   "2, 4, 3, 1",
-   "4, 1, 2, 3",
-   "3, 4, 2, 1",
-   "4, 2, 1, 3"
+   "DROP TABLE autor;",
+   "DROP TABLE livro;",
+   "DROP TABLE exemplar;",
+   "DROP TABLE emprestimo;",
+   "DROP TABLE leitor;"
   ],
-  "correta": 4,
-  "comentario": "Certa: fiscal_contrato (4) não é referenciada por ninguém e cai primeiro; depois contrato (2), que libera secretaria (1); fiscal (3) já está livre. As outras: 1, 2, 3, 4 começa por secretaria, referenciada por contrato; 2, 4, 3, 1 apaga contrato antes de fiscal_contrato; 4, 1, 2, 3 apaga secretaria antes de contrato; 3, 4, 2, 1 apaga fiscal antes de fiscal_contrato."
+  "correta": 3,
+  "comentario": "Certa: nenhuma chave estrangeira aponta para emprestimo; é ela que referencia as outras, e pode cair primeiro. As outras: autor é referenciada por livro; livro, por exemplar; exemplar e leitor, por emprestimo, e o padrão RESTRICT recusa o DROP de tabela referenciada."
  },
  {
   "id": "B158",
   "capitulo": "06-sql-ddl-e-dcl",
-  "enunciado": "Sobre os grupos de comandos da SQL, na classificação usada pela prova de 2021:\nAnalise as afirmativas:\nI. Restrições que evitam dados incorretos são criadas com comandos DDL.\nII. INSERT, UPDATE e DELETE são comandos DML.\nIII. TRUNCATE é comando DML.\nIV. COMMIT e ROLLBACK são comandos DCL.\nQuais estão corretas?",
+  "enunciado": "Sobre os grupos de comandos da SQL:\nAnalise as afirmativas:\nI. Como tira linhas, o TRUNCATE conta como DML na classificação adotada pela Fundatec.\nII. ALTER TABLE pertence à DDL.\nIII. SAVEPOINT é comando de controle de transação.\nIV. SELECT é chamado de DQL por quem separa a consulta.\nQuais estão corretas?",
   "alternativas": [
+   "Apenas II, III e IV.",
    "Apenas I e II.",
    "Apenas II e III.",
-   "Apenas I e IV.",
-   "Apenas I, II e III.",
+   "Apenas III e IV.",
    "I, II, III e IV."
   ],
   "correta": 0,
-  "comentario": "Certa: I e II. Restrição faz parte da definição da estrutura (DDL) e os três comandos de linha são DML. III está errada: a Fundatec não aceitou TRUNCATE como DML. IV está errada: COMMIT e ROLLBACK são TCL (DTL), e a DCL é GRANT e REVOKE. Por isso caem as outras combinações."
+  "comentario": "Certa: Apenas II, III e IV. I está errada: a banca não o aceitou como DML. II está certa: muda a estrutura. III está certa: é TCL, a DTL do edital. IV está certa: DQL é a consulta de dados."
  },
  {
   "id": "B159",
   "capitulo": "06-sql-ddl-e-dcl",
   "enunciado": "Considere o script (PostgreSQL):\nCREATE TABLE secretaria (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE contrato (id INT PRIMARY KEY, id_sec INT REFERENCES secretaria (id), valor NUMERIC, ativo VARCHAR(1));\nCREATE TABLE fiscal (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE fiscal_contrato (id_contrato INT NOT NULL REFERENCES contrato (id), id_fiscal INT NOT NULL REFERENCES fiscal (id));\nINSERT INTO secretaria VALUES (1,'Saúde'), (2,'Obras'), (3,'Cultura');\nINSERT INTO contrato VALUES (10,1,500,'S'), (11,1,800,'N'), (12,2,900,'S'), (13,2,100,'S'), (14,2,200,'S');\nINSERT INTO fiscal VALUES (1,'Ana'), (2,'Bia');\nINSERT INTO fiscal_contrato VALUES (10,1), (11,2), (12,1), (12,2);\nO que acontece ao executar DROP TABLE secretaria CASCADE;?",
   "alternativas": [
+   "secretaria é apagada e contrato perde só a chave estrangeira, mantendo as linhas",
    "secretaria e contrato são apagadas, com todos os dados",
    "o comando falha, pois contrato ainda referencia secretaria",
    "secretaria é apagada e id_sec de contrato fica nulo",
-   "secretaria é apagada e contrato perde só a chave estrangeira, mantendo as linhas",
    "as quatro tabelas são apagadas em cadeia"
   ],
-  "correta": 3,
+  "correta": 0,
   "comentario": "Certa: no PostgreSQL, CASCADE remove a restrição de chave estrangeira que dependia da tabela; contrato continua, com as mesmas linhas e valores. As outras: a tabela filha não é apagada; a falha acontece sem CASCADE, que é o padrão RESTRICT; os valores de id_sec não mudam, pois ON DELETE SET NULL é outra coisa; a cadeia não apaga tabelas filhas."
  },
  {
@@ -2231,27 +2231,27 @@
   "enunciado": "No Oracle 11g, um analista precisa de uma coluna para guardar data e hora e de um gerador de números para a chave primária. Ele pode usar",
   "alternativas": [
    "TIME e AUTO_INCREMENT",
-   "DATE e uma sequência",
    "DATE e uma coluna SERIAL",
+   "DATE e uma sequência",
    "DATETIME e IDENTITY",
    "VARCHAR2 e ROWNUM"
   ],
-  "correta": 1,
+  "correta": 2,
   "comentario": "Certa: no Oracle, DATE guarda ano, mês, dia, hora, minuto e segundo, e a numeração no 11g usa CREATE SEQUENCE com NEXTVAL. As outras: AUTO_INCREMENT é do MySQL; SERIAL é do PostgreSQL; DATETIME é nome de outros SGBDs; VARCHAR2 guarda texto e ROWNUM numera linhas do resultado, não gera chave."
  },
  {
   "id": "B161",
   "capitulo": "07-sql-consultas-e-agregacao",
-  "enunciado": "Considere o script (PostgreSQL):\nCREATE TABLE secretaria (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE contrato (id INT PRIMARY KEY, id_sec INT REFERENCES secretaria (id), valor NUMERIC, ativo VARCHAR(1));\nCREATE TABLE fiscal (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE fiscal_contrato (id_contrato INT NOT NULL REFERENCES contrato (id), id_fiscal INT NOT NULL REFERENCES fiscal (id));\nINSERT INTO secretaria VALUES (1,'Saúde'), (2,'Obras'), (3,'Cultura');\nINSERT INTO contrato VALUES (10,1,500,'S'), (11,1,800,'N'), (12,2,900,'S'), (13,2,100,'S'), (14,2,200,'S');\nINSERT INTO fiscal VALUES (1,'Ana'), (2,'Bia');\nINSERT INTO fiscal_contrato VALUES (10,1), (11,2), (12,1), (12,2);\nQual comando devolve o id_sec, a quantidade de contratos e o valor total da secretaria com o maior valor total?",
+  "enunciado": "Considere no PostgreSQL:\nCREATE TABLE multa (id INT PRIMARY KEY, orgao VARCHAR(5), valor NUMERIC);\nINSERT INTO multa VALUES (1,'EPTC',100), (2,'EPTC',150), (3,'DAER',400), (4,'DAER',500), (5,'PRF',90);\nO que devolve a consulta abaixo?\nSELECT orgao, COUNT(*), SUM(valor) FROM multa\nGROUP BY orgao HAVING COUNT(*) >= 2\nORDER BY 3 LIMIT 1;",
   "alternativas": [
-   "SELECT id_sec, COUNT(*), SUM(valor) FROM contrato GROUP BY id_sec, id ORDER BY 3 DESC LIMIT 1;",
-   "SELECT id_sec, COUNT(*), MAX(valor) FROM contrato GROUP BY id_sec ORDER BY 3 DESC LIMIT 1;",
-   "SELECT id_sec, COUNT(*), SUM(valor) FROM contrato GROUP BY id_sec ORDER BY 3 DESC LIMIT 1;",
-   "SELECT id_sec, COUNT(*), valor FROM contrato GROUP BY id_sec HAVING valor = MAX(valor);",
-   "SELECT id_sec, COUNT(*), SUM(valor) FROM contrato GROUP BY id_sec ORDER BY 2 DESC LIMIT 1;"
+   "PRF, 1, 90",
+   "DAER, 2, 900",
+   "EPTC, 2, 150",
+   "DAER, 2, 500",
+   "EPTC, 2, 250"
   ],
-  "correta": 2,
-  "comentario": "Certa: agrupa por secretaria, ordena pela 3ª coluna (a soma) em ordem decrescente e fica com a primeira: secretaria 1, com 2 contratos e total 1300, acima dos 1200 da secretaria 2. As outras: agrupar também por id cria um grupo por contrato; MAX traz o maior contrato, não o total; valor solto no SELECT dá erro; ORDER BY 2 ordena pela quantidade."
+  "correta": 4,
+  "comentario": "Certa: o HAVING tira o grupo PRF, que tem uma multa só; ORDER BY 3 ordena pela soma, em ordem crescente por falta de DESC, e o LIMIT fica com EPTC (250). As outras: PRF não passa no HAVING; DAER (900) seria a primeira com DESC; 150 e 500 são o maior valor do grupo, não a soma."
  },
  {
   "id": "B162",
@@ -2259,12 +2259,12 @@
   "enunciado": "Considere o script (PostgreSQL):\nCREATE TABLE secretaria (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE contrato (id INT PRIMARY KEY, id_sec INT REFERENCES secretaria (id), valor NUMERIC, ativo VARCHAR(1));\nCREATE TABLE fiscal (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE fiscal_contrato (id_contrato INT NOT NULL REFERENCES contrato (id), id_fiscal INT NOT NULL REFERENCES fiscal (id));\nINSERT INTO secretaria VALUES (1,'Saúde'), (2,'Obras'), (3,'Cultura');\nINSERT INTO contrato VALUES (10,1,500,'S'), (11,1,800,'N'), (12,2,900,'S'), (13,2,100,'S'), (14,2,200,'S');\nINSERT INTO fiscal VALUES (1,'Ana'), (2,'Bia');\nINSERT INTO fiscal_contrato VALUES (10,1), (11,2), (12,1), (12,2);\nQuantas linhas e em que ordem devolve SELECT id, valor, ativo FROM contrato WHERE ativo = 'S' ORDER BY 2 DESC LIMIT 2;?",
   "alternativas": [
    "ids 12 e 11",
+   "ids 12 e 10",
    "ids 13 e 14",
    "ids 14 e 13",
-   "ids 10 e 12",
-   "ids 12 e 10"
+   "ids 10 e 12"
   ],
-  "correta": 4,
+  "correta": 1,
   "comentario": "Certa: os ativos são 10 (500), 12 (900), 13 (100) e 14 (200); a 2ª coluna do SELECT é valor, e em ordem decrescente vêm 900 (id 12) e 500 (id 10). As outras: o 11 (800) tem ativo N; 13 e 14, ou 14 e 13, são os menores valores; 10 antes de 12 seria ordem crescente."
  },
  {
@@ -2272,13 +2272,13 @@
   "capitulo": "07-sql-consultas-e-agregacao",
   "enunciado": "Considere o script (PostgreSQL):\nCREATE TABLE secretaria (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE contrato (id INT PRIMARY KEY, id_sec INT REFERENCES secretaria (id), valor NUMERIC, ativo VARCHAR(1));\nCREATE TABLE fiscal (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE fiscal_contrato (id_contrato INT NOT NULL REFERENCES contrato (id), id_fiscal INT NOT NULL REFERENCES fiscal (id));\nINSERT INTO secretaria VALUES (1,'Saúde'), (2,'Obras'), (3,'Cultura');\nINSERT INTO contrato VALUES (10,1,500,'S'), (11,1,800,'N'), (12,2,900,'S'), (13,2,100,'S'), (14,2,200,'S');\nINSERT INTO fiscal VALUES (1,'Ana'), (2,'Bia');\nINSERT INTO fiscal_contrato VALUES (10,1), (11,2), (12,1), (12,2);\nQual é o resultado da consulta?\nSELECT COUNT(*) FROM contrato\nWHERE CASE WHEN valor >= 700 THEN 'alto'\n           WHEN valor >= 200 THEN 'medio'\n           ELSE 'baixo' END = 'medio';",
   "alternativas": [
-   "2",
    "1",
    "3",
    "4",
-   "5"
+   "5",
+   "2"
   ],
-  "correta": 0,
+  "correta": 4,
   "comentario": "Certa: o CASE para na primeira condição verdadeira. 900 e 800 são alto; 500 e 200 são medio; 100 é baixo. São 2 linhas. As outras contagens somam faixas diferentes ou contam os 5 contratos."
  },
  {
@@ -2298,85 +2298,85 @@
  {
   "id": "B165",
   "capitulo": "08-sql-juncoes-e-subconsultas",
-  "enunciado": "Considere o script (PostgreSQL):\nCREATE TABLE secretaria (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE contrato (id INT PRIMARY KEY, id_sec INT REFERENCES secretaria (id), valor NUMERIC, ativo VARCHAR(1));\nCREATE TABLE fiscal (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE fiscal_contrato (id_contrato INT NOT NULL REFERENCES contrato (id), id_fiscal INT NOT NULL REFERENCES fiscal (id));\nINSERT INTO secretaria VALUES (1,'Saúde'), (2,'Obras'), (3,'Cultura');\nINSERT INTO contrato VALUES (10,1,500,'S'), (11,1,800,'N'), (12,2,900,'S'), (13,2,100,'S'), (14,2,200,'S');\nINSERT INTO fiscal VALUES (1,'Ana'), (2,'Bia');\nINSERT INTO fiscal_contrato VALUES (10,1), (11,2), (12,1), (12,2);\nQual comando devolve os ids dos contratos sem nenhum fiscal?",
+  "enunciado": "Considere no PostgreSQL:\nCREATE TABLE curso (id INT PRIMARY KEY, nome VARCHAR(20));\nCREATE TABLE inscricao (id_curso INT REFERENCES curso (id), situacao VARCHAR(10));\nINSERT INTO curso VALUES (1,'Excel'), (2,'Libras'), (3,'Redação');\nINSERT INTO inscricao VALUES (1,'ativa'), (2,'cancelada');\nQuais cursos a consulta devolve?\nSELECT c.nome FROM curso c\nLEFT JOIN inscricao i ON i.id_curso = c.id AND i.situacao = 'ativa'\nWHERE i.id_curso IS NULL;",
   "alternativas": [
-   "SELECT id FROM contrato WHERE id NOT IN (SELECT id FROM fiscal);",
-   "SELECT c.id FROM contrato c LEFT JOIN fiscal_contrato f ON c.id = f.id_contrato WHERE f.id_contrato IS NULL;",
-   "SELECT id FROM contrato WHERE id IN (SELECT id_contrato FROM fiscal_contrato);",
-   "SELECT f.id_contrato FROM fiscal_contrato f WHERE f.id_contrato NOT IN (SELECT id FROM contrato);",
-   "SELECT c.id FROM contrato c INNER JOIN fiscal_contrato f ON c.id = f.id_contrato WHERE f.id_contrato IS NULL;"
+   "apenas Redação",
+   "apenas Excel",
+   "Libras e Redação",
+   "Excel e Libras",
+   "os três cursos"
   ],
-  "correta": 1,
-  "comentario": "Certa: o LEFT JOIN mantém todo contrato e o IS NULL fica com os que não acharam par (13 e 14). As outras: NOT IN contra fiscal compara o id do contrato com o id do fiscal; IN devolve os que TÊM fiscal; a quarta procura vínculos sem contrato; o INNER JOIN já descarta quem não tem par e devolve zero linhas."
+  "correta": 2,
+  "comentario": "Certa: a condição no ON só deixa casar inscrição ativa; Libras, que tem só uma cancelada, e Redação, sem inscrição, ficam com NULL e passam no WHERE. As outras: apenas Redação ignora o filtro de situação no ON; Excel tem inscrição ativa e é descartado, o que derruba as respostas que o incluem."
  },
  {
   "id": "B166",
   "capitulo": "08-sql-juncoes-e-subconsultas",
-  "enunciado": "Considere o script (PostgreSQL):\nCREATE TABLE secretaria (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE contrato (id INT PRIMARY KEY, id_sec INT REFERENCES secretaria (id), valor NUMERIC, ativo VARCHAR(1));\nCREATE TABLE fiscal (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE fiscal_contrato (id_contrato INT NOT NULL REFERENCES contrato (id), id_fiscal INT NOT NULL REFERENCES fiscal (id));\nINSERT INTO secretaria VALUES (1,'Saúde'), (2,'Obras'), (3,'Cultura');\nINSERT INTO contrato VALUES (10,1,500,'S'), (11,1,800,'N'), (12,2,900,'S'), (13,2,100,'S'), (14,2,200,'S');\nINSERT INTO fiscal VALUES (1,'Ana'), (2,'Bia');\nINSERT INTO fiscal_contrato VALUES (10,1), (11,2), (12,1), (12,2);\nAnalise as afirmativas:\nI. SELECT c.id FROM contrato c WHERE NOT EXISTS (SELECT 1 FROM fiscal_contrato f WHERE f.id_contrato = c.id); devolve 2 linhas.\nII. Um INNER JOIN de contrato com fiscal_contrato devolve 4 linhas.\nIII. Um LEFT JOIN de contrato com fiscal_contrato devolve 5 linhas.\nIV. Um CROSS JOIN de secretaria com fiscal devolve 6 linhas.\nQuais estão corretas?",
+  "enunciado": "Considere o script (PostgreSQL):\nCREATE TABLE secretaria (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE contrato (id INT PRIMARY KEY, id_sec INT REFERENCES secretaria (id), valor NUMERIC, ativo VARCHAR(1));\nCREATE TABLE fiscal (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE fiscal_contrato (id_contrato INT NOT NULL REFERENCES contrato (id), id_fiscal INT NOT NULL REFERENCES fiscal (id));\nINSERT INTO secretaria VALUES (1,'Saúde'), (2,'Obras'), (3,'Cultura');\nINSERT INTO contrato VALUES (10,1,500,'S'), (11,1,800,'N'), (12,2,900,'S'), (13,2,100,'S'), (14,2,200,'S');\nINSERT INTO fiscal VALUES (1,'Ana'), (2,'Bia');\nINSERT INTO fiscal_contrato VALUES (10,1), (11,2), (12,1), (12,2);\nSobre junções e subconsultas nessas tabelas:\nAnalise as afirmativas:\nI. Um LEFT JOIN de contrato com fiscal_contrato devolve 5 linhas.\nII. Um INNER JOIN de contrato com fiscal_contrato devolve 4 linhas.\nIII. Há 2 contratos sem nenhum fiscal.\nIV. Um CROSS JOIN de secretaria com fiscal devolve 5 linhas.\nQuais estão corretas?",
   "alternativas": [
-   "Apenas I e III.",
    "Apenas II e III.",
+   "Apenas I e II.",
+   "Apenas I e III.",
    "Apenas II, III e IV.",
-   "I, II, III e IV.",
-   "Apenas I, II e IV."
+   "Apenas III e IV."
   ],
-  "correta": 4,
-  "comentario": "Certa: I, II e IV. Os contratos 13 e 14 não têm fiscal (2 linhas); o INNER JOIN casa as 4 linhas de vínculo; o CROSS JOIN dá 3 x 2 = 6. III está errada: o LEFT JOIN devolve as 4 linhas casadas mais os contratos 13 e 14, ou seja, 6. Por isso caem as combinações com III ou sem I, II e IV juntas."
+  "correta": 0,
+  "comentario": "Certa: Apenas II e III. I está errada: são 4 linhas casadas mais os contratos 13 e 14, ou seja, 6. II está certa: há 4 vínculos, todos com contrato. III está certa: são os de id 13 e 14. IV está errada: o produto é 3 x 2 = 6."
  },
  {
   "id": "B167",
   "capitulo": "09-sql-dml-e-visoes",
-  "enunciado": "Sobre comandos de manipulação de dados e visões:\nAnalise as afirmativas:\nI. UPDATE sem WHERE altera todas as linhas da tabela.\nII. TRUNCATE aceita WHERE para escolher as linhas.\nIII. Uma visão comum guarda a consulta, não os dados.\nIV. DELETE sem WHERE remove também a definição da tabela.\nQuais estão corretas?",
+  "enunciado": "Sobre comandos de manipulação de dados e visões:\nAnalise as afirmativas:\nI. TRUNCATE aceita WHERE para escolher as linhas.\nII. UPDATE sem WHERE altera todas as linhas da tabela.\nIII. DELETE sem WHERE remove também a definição da tabela.\nIV. Uma visão comum guarda uma cópia dos dados.\nQuais estão corretas?",
   "alternativas": [
    "Apenas I e II.",
+   "Apenas II e III.",
    "Apenas II e IV.",
-   "Apenas I e III.",
-   "Apenas III e IV.",
+   "Apenas II.",
    "Apenas I, III e IV."
   ],
-  "correta": 2,
-  "comentario": "Certa: I e III. II está errada: TRUNCATE não aceita WHERE e esvazia tudo. IV está errada: o DELETE apaga linhas, e a tabela continua; quem remove a definição é o DROP TABLE. Por isso caem as combinações com II ou IV."
+  "correta": 3,
+  "comentario": "Certa: Apenas II. I está errada: ele esvazia a tabela inteira. II está certa: sem filtro, toda linha é atingida. III está errada: quem remove a definição é o DROP TABLE. IV está errada: ela guarda a consulta."
  },
  {
   "id": "B168",
   "capitulo": "12-nosql-e-data-warehouse",
-  "enunciado": "Os bancos relacionais tradicionais, em sua maioria, priorizam, no teorema CAP,",
+  "enunciado": "O sistema de folha de uma autarquia roda num único servidor de banco relacional, sem réplicas. Na leitura de Brewer sobre o teorema CAP, esse é um caso de sistema que abre mão de",
   "alternativas": [
-   "consistência e tolerância à partição",
-   "disponibilidade e tolerância à partição",
-   "apenas a disponibilidade",
-   "consistência e disponibilidade",
-   "apenas a tolerância à partição"
+   "consistência dos dados",
+   "tolerância à partição",
+   "disponibilidade do serviço",
+   "durabilidade das transações",
+   "atomicidade das transações"
   ],
-  "correta": 3,
-  "comentario": "Certa: o relacional tradicional, em um servidor, fica com C e A; foi a resposta oficial de 2021 e é o exemplo de Brewer. As outras: C e P descreve sistemas distribuídos que param a minoria; A e P é a escolha do Cassandra; o teorema fala em até duas, e o relacional não abre mão da consistência."
+  "correta": 1,
+  "comentario": "Certa: num banco de um só local não há rede para se partir entre réplicas, e ele fica com consistência e disponibilidade; foi o exemplo dado por Brewer em 2000. As outras: consistência e disponibilidade são justamente o que ele mantém; durabilidade e atomicidade são propriedades ACID e não entram no CAP."
  },
  {
   "id": "B169",
   "capitulo": "12-nosql-e-data-warehouse",
-  "enunciado": "Qual par é formado só por bancos orientados a documentos?",
+  "enunciado": "Uma ouvidoria vai gravar cada manifestação como um registro JSON de campos variáveis e precisa de busca no texto, com os resultados por relevância. O produto adequado e o seu modelo de dados são",
   "alternativas": [
-   "Redis e MongoDB",
-   "MongoDB e Elasticsearch",
-   "Cassandra e Elasticsearch",
-   "Neo4j e Cassandra",
-   "Redis e Neo4j"
+   "Elasticsearch, de colunas",
+   "Cassandra, de documentos",
+   "Elasticsearch, de documentos",
+   "Redis, de grafos",
+   "Neo4j, de chave e valor"
   ],
-  "correta": 1,
-  "comentario": "Certa: MongoDB e Elasticsearch guardam documentos. As outras: Redis é chave-valor; Cassandra é família de colunas; Neo4j é de grafo."
+  "correta": 2,
+  "comentario": "Certa: o Elasticsearch guarda documentos JSON e ordena a busca textual por relevância. As outras: ele não é orientado a colunas; o Cassandra é família de colunas; o Redis é chave-valor; o Neo4j é de grafo."
  },
  {
   "id": "B170",
   "capitulo": "12-nosql-e-data-warehouse",
   "enunciado": "Uma aplicação precisa que cada chave de sessão seja apagada sozinha 30 minutos depois de criada, com leitura muito rápida em memória. O recurso adequado é",
   "alternativas": [
-   "a expiração de chaves do Redis",
    "o índice invertido do Elasticsearch",
    "a chave de partição do Cassandra",
    "a chave de shard do MongoDB",
-   "o esquema floco de neve"
+   "o esquema floco de neve",
+   "a expiração de chaves do Redis"
   ],
-  "correta": 0,
+  "correta": 4,
   "comentario": "Certa: o Redis guarda os dados na memória e o comando EXPIRE apaga a chave depois do tempo definido. As outras: índice invertido serve à busca em texto; chave de partição e chave de shard decidem onde o dado fica; floco de neve é modelagem de data warehouse."
  },
  {
@@ -2385,27 +2385,27 @@
   "enunciado": "Sobre o Apache Cassandra, assinale a correta.",
   "alternativas": [
    "Tem um único nó primário que recebe todas as escritas",
+   "Usa a CQL e permite regular a consistência em cada operação",
    "É um banco orientado a grafos consultado por SQL",
    "Recusa escritas sempre que um nó do grupo cai",
-   "Guarda documentos JSON em índices invertidos",
-   "Usa a CQL e permite regular a consistência em cada operação"
+   "Guarda documentos JSON em índices invertidos"
   ],
-  "correta": 4,
+  "correta": 1,
   "comentario": "Certa: a consulta é pela CQL e o nível de consistência é escolhido por operação. As outras: a replicação é multi-master, sem primário único (primário é o replica set do MongoDB); é família de colunas, não grafo; ele prioriza disponibilidade; índices invertidos são do Elasticsearch."
  },
  {
   "id": "B172",
   "capitulo": "12-nosql-e-data-warehouse",
-  "enunciado": "Sobre os NoSQL citados no edital:\nAnalise as afirmativas:\nI. O Redis oferece persistência por RDB e por AOF.\nII. No MongoDB, a operação sobre um único documento é atômica.\nIII. O Elasticsearch é orientado a colunas.\nIV. A documentação do Cassandra o descreve como um sistema que prioriza disponibilidade e tolerância à partição.\nQuais estão corretas?",
+  "enunciado": "Sobre os NoSQL citados no edital:\nAnalise as afirmativas:\nI. O Redis oferece persistência por RDB e por AOF.\nII. No MongoDB, a operação sobre um único documento é atômica.\nIII. A documentação do Cassandra o descreve como AP.\nIV. O Elasticsearch distribui cada índice em shards.\nQuais estão corretas?",
   "alternativas": [
+   "I, II, III e IV.",
    "Apenas I e II.",
    "Apenas II e III.",
-   "Apenas II, III e IV.",
    "Apenas I, II e IV.",
-   "I, II, III e IV."
+   "Apenas II, III e IV."
   ],
-  "correta": 3,
-  "comentario": "Certa: I, II e IV. III está errada: o Elasticsearch é orientado a documentos. Por isso caem as combinações com III, e a que traz apenas I e II esquece a IV, que é o que a documentação do Cassandra diz."
+  "correta": 0,
+  "comentario": "Certa: I, II, III e IV. I está certa: são as duas formas documentadas. II está certa: é o que diz a documentação. III está certa: ele prioriza disponibilidade e tolerância à partição. IV está certa: é assim que ele escala."
  },
  {
   "id": "B173",
@@ -2414,26 +2414,26 @@
   "alternativas": [
    "atender todos os pedidos e corrigir os saldos depois",
    "ignorar a partição e manter as três propriedades",
-   "deixar de atender parte dos pedidos para manter a consistência",
    "trocar a replicação por sharding durante a falha",
-   "aceitar escritas nos dois lados com consistência eventual"
+   "aceitar escritas nos dois lados com consistência eventual",
+   "deixar de atender parte dos pedidos para manter a consistência"
   ],
-  "correta": 2,
+  "correta": 4,
   "comentario": "Certa: com a rede partida, exigir dado atual (C) obriga a recusar ou atrasar pedidos, perdendo disponibilidade. As outras: atender tudo e corrigir depois, ou aceitar escrita nos dois lados, é a escolha AP, que mostra dado velho; o CAP diz que não dá para ter as três na partição; sharding divide dados e não resolve a falta de comunicação."
  },
  {
   "id": "B174",
   "capitulo": "01-conceitos-e-sgbd",
-  "enunciado": "Sobre a arquitetura de três esquemas e a independência de dados:\nAnalise as afirmativas:\nI. Acrescentar um campo ao esquema conceitual sem mudar as visões existentes é independência lógica.\nII. Trocar a organização dos arquivos sem mudar o esquema conceitual é independência física.\nIII. O nível interno descreve as visões de cada grupo de usuários.\nIV. Há um único esquema conceitual e pode haver várias visões externas.\nQuais estão corretas?",
+  "enunciado": "Sobre a arquitetura de três esquemas e a independência de dados:\nAnalise as afirmativas:\nI. O nível interno descreve as visões de cada grupo de usuários.\nII. Trocar a organização dos arquivos sem mudar o esquema conceitual é independência física.\nIII. Há vários esquemas conceituais, um para cada usuário.\nIV. Acrescentar um campo ao conceitual sem mudar as visões é independência lógica.\nQuais estão corretas?",
   "alternativas": [
    "Apenas I e II.",
-   "Apenas I, II e IV.",
-   "Apenas I e III.",
    "Apenas II e III.",
-   "I, II, III e IV."
+   "Apenas I, II e IV.",
+   "Apenas II e IV.",
+   "Apenas III e IV."
   ],
-  "correta": 1,
-  "comentario": "Certa: I, II e IV. III está errada: as visões dos usuários são o nível externo; o interno descreve o armazenamento físico. Por isso caem as combinações com III, e a que traz apenas I e II esquece a IV."
+  "correta": 3,
+  "comentario": "Certa: Apenas II e IV. I está errada: as visões são o nível externo. II está certa: só o esquema interno mudou. III está errada: o conceitual é um só. IV está certa: os esquemas externos ficaram iguais."
  },
  {
   "id": "B175",
@@ -2443,109 +2443,109 @@
    "as duas mudanças são físicas e não afetam visões",
    "a primeira é lógica e a segunda é física",
    "as duas mostram independência lógica completa, pois nenhuma visão precisou de qualquer ajuste no banco",
-   "a segunda mudança só altera a instância do banco",
-   "a primeira mudança é física; a segunda atingiu uma visão, e a independência lógica não a protegeu"
+   "a primeira mudança é física; a segunda atingiu uma visão, e a independência lógica não a protegeu",
+   "a segunda mudança só altera a instância do banco"
   ],
-  "correta": 4,
+  "correta": 3,
   "comentario": "Certa: particionar em discos mexe no esquema interno; remover do conceitual uma coluna que a visão usa obriga a mudar a visão, caso em que a independência lógica não protege. As outras: a remoção de coluna não é física; particionar não é mudança lógica; houve visão reescrita, logo a independência não foi completa; instância são os dados, e a mudança foi de esquema."
  },
  {
   "id": "B176",
   "capitulo": "02-modelo-entidade-relacionamento",
-  "enunciado": "Sobre o modelo entidade-relacionamento:\nAnalise as afirmativas:\nI. Entidade fraca participa totalmente do relacionamento que a identifica.\nII. Atributo derivado é desenhado com elipse tracejada.\nIII. A razão de cardinalidade informa o número mínimo de participações obrigatórias.\nIV. Um relacionamento pode ter atributos próprios.\nQuais estão corretas?",
+  "enunciado": "Sobre o modelo entidade-relacionamento:\nAnalise as afirmativas:\nI. A razão de cardinalidade informa o mínimo de participações obrigatórias.\nII. Atributo derivado é desenhado com elipse dupla.\nIII. Entidade fraca participa totalmente do relacionamento que a identifica.\nIV. Um relacionamento pode ter atributos próprios.\nQuais estão corretas?",
   "alternativas": [
-   "Apenas I, II e IV.",
+   "Apenas I e III.",
    "Apenas I e II.",
-   "Apenas II e III.",
-   "Apenas II, III e IV.",
-   "I, II, III e IV."
+   "Apenas III e IV.",
+   "Apenas II e IV.",
+   "Apenas II, III e IV."
   ],
-  "correta": 0,
-  "comentario": "Certa: I, II e IV. III está errada: a razão de cardinalidade trata do máximo; o mínimo obrigatório é a participação. Por isso caem as combinações com III, e a que traz apenas I e II esquece a IV."
+  "correta": 2,
+  "comentario": "Certa: Apenas III e IV. I está errada: ela trata do máximo; o mínimo é a participação. II está errada: elipse dupla é o multivalorado; o derivado é tracejado. III está certa: ela não existe sem a forte. IV está certa: como a data de uma distribuição."
  },
  {
   "id": "B177",
   "capitulo": "02-modelo-entidade-relacionamento",
   "enunciado": "Em um tribunal, cada PROCESSO tem exatamente um relator, um magistrado pode relatar vários processos ou nenhum, e o sistema guarda a data da distribuição de cada processo ao relator. Ao mapear para tabelas, a data deve ficar",
   "alternativas": [
+   "em PROCESSO, junto da chave estrangeira do relator",
    "em MAGISTRADO, junto da chave estrangeira do processo",
    "numa terceira tabela obrigatória, como num N:M",
    "em MAGISTRADO, como atributo multivalorado",
-   "em PROCESSO, junto da chave estrangeira do relator",
    "no catálogo do banco, como metadado"
   ],
-  "correta": 3,
+  "correta": 0,
   "comentario": "Certa: o relacionamento é 1:N, a chave estrangeira vai para o lado N (PROCESSO) e o atributo do relacionamento acompanha a chave. As outras: MAGISTRADO teria de guardar vários processos e várias datas na mesma linha; a terceira tabela é obrigatória só no N:M; multivalorado perde a ligação entre processo e data; o catálogo guarda a estrutura, não os dados."
  },
  {
   "id": "B178",
   "capitulo": "03-modelo-relacional-e-chaves",
-  "enunciado": "Sobre chaves no modelo relacional:\nAnalise as afirmativas:\nI. Toda chave candidata é uma superchave.\nII. A chave primária não aceita NULL.\nIII. Uma chave estrangeira pode referenciar a própria tabela.\nIV. Toda superchave é chave candidata.\nQuais estão corretas?",
+  "enunciado": "Sobre chaves no modelo relacional:\nAnalise as afirmativas:\nI. Toda superchave é chave candidata.\nII. A chave primária não aceita NULL.\nIII. Uma chave estrangeira pode referenciar a própria tabela.\nIV. Toda chave candidata é uma superchave.\nQuais estão corretas?",
   "alternativas": [
    "Apenas I e II.",
-   "Apenas II e IV.",
-   "Apenas I, II e III.",
    "Apenas II, III e IV.",
-   "I, II, III e IV."
+   "Apenas II e IV.",
+   "Apenas III e IV.",
+   "Apenas I, II e IV."
   ],
-  "correta": 2,
-  "comentario": "Certa: I, II e III. IV está errada: superchave pode ter colunas sobrando, e a candidata é a superchave mínima. Por isso caem as combinações com IV, e a que traz apenas I e II esquece a III."
+  "correta": 1,
+  "comentario": "Certa: Apenas II, III e IV. I está errada: a candidata é a superchave mínima. II está certa: é a integridade de entidade. III está certa: como o chefe de um servidor. IV está certa: ela identifica cada linha."
  },
  {
   "id": "B179",
   "capitulo": "04-algebra-relacional",
-  "enunciado": "Sobre a álgebra relacional:\nAnalise as afirmativas:\nI. A seleção escolhe linhas.\nII. A projeção elimina linhas repetidas.\nIII. A união exige relações compatíveis.\nIV. A − B é sempre igual a B − A.\nQuais estão corretas?",
+  "enunciado": "Sobre a álgebra relacional:\nAnalise as afirmativas:\nI. A seleção escolhe linhas.\nII. A − B é sempre igual a B − A.\nIII. A união exige relações compatíveis.\nIV. A projeção elimina as linhas repetidas.\nQuais estão corretas?",
   "alternativas": [
+   "Apenas I e II.",
+   "Apenas II e III.",
    "Apenas I e III.",
-   "Apenas II e IV.",
-   "Apenas II, III e IV.",
    "I, II, III e IV.",
-   "Apenas I, II e III."
+   "Apenas I, III e IV."
   ],
   "correta": 4,
-  "comentario": "Certa: I, II e III. IV está errada: a diferença não é comutativa. Por isso caem as combinações com IV, e a que traz apenas I e III esquece a II, pois o resultado da álgebra é um conjunto."
+  "comentario": "Certa: Apenas I, III e IV. I está certa: é o filtro do WHERE. II está errada: a diferença não é comutativa. III está certa: mesmo grau e domínios. IV está certa: o resultado é um conjunto, sem repetição."
  },
  {
   "id": "B180",
   "capitulo": "05-normalizacao",
-  "enunciado": "Sobre as formas normais:\nAnalise as afirmativas:\nI. A 1FN exige valores atômicos.\nII. A 2FN elimina dependências parciais da chave.\nIII. A 3FN trata dependências transitivas.\nIV. A 4FN trata dependências parciais da chave.\nQuais estão corretas?",
+  "enunciado": "Sobre as formas normais:\nAnalise as afirmativas:\nI. A 4FN trata dependências parciais da chave.\nII. A 2FN trata dependências transitivas.\nIII. A 1FN exige valores atômicos.\nIV. A FNBC exige que todo determinante seja atributo não chave.\nQuais estão corretas?",
   "alternativas": [
-   "Apenas I e II.",
-   "Apenas I, II e III.",
-   "Apenas II e IV.",
-   "Apenas II, III e IV.",
-   "I, II, III e IV."
+   "Apenas I e III.",
+   "Apenas II e III.",
+   "Apenas III e IV.",
+   "Apenas III.",
+   "Apenas I, II e IV."
   ],
-  "correta": 1,
-  "comentario": "Certa: I, II e III. IV está errada: a 4FN trata a dependência multivalorada; a parcial é assunto da 2FN. Por isso caem as combinações com IV, e a que traz apenas I e II esquece a III."
+  "correta": 3,
+  "comentario": "Certa: Apenas III. I está errada: trata a multivalorada; a parcial é da 2FN. II está errada: a transitiva é da 3FN. III está certa: uma célula guarda um valor. IV está errada: exige que todo determinante seja chave candidata."
  },
  {
   "id": "B181",
   "capitulo": "10-transacoes-e-concorrencia",
-  "enunciado": "Sobre transações:\nAnalise as afirmativas:\nI. COMMIT e ROLLBACK são comandos de controle de transação.\nII. O isolamento é garantido pelo controle de concorrência.\nIII. O bloqueio em duas fases impede qualquer deadlock.\nIV. A durabilidade garante que o efeito confirmado sobrevive a falhas.\nQuais estão corretas?",
+  "enunciado": "Sobre transações:\nAnalise as afirmativas:\nI. O isolamento é garantido pelo controle de concorrência.\nII. O bloqueio em duas fases impede qualquer deadlock.\nIII. ROLLBACK confirma as mudanças da transação.\nIV. A durabilidade garante que o confirmado sobrevive a falhas.\nQuais estão corretas?",
   "alternativas": [
+   "Apenas I e IV.",
    "Apenas I e II.",
    "Apenas II e III.",
-   "Apenas II, III e IV.",
-   "Apenas I, II e IV.",
-   "I, II, III e IV."
+   "Apenas I, III e IV.",
+   "Apenas II e IV."
   ],
-  "correta": 3,
-  "comentario": "Certa: I, II e IV. III está errada: o 2PL garante serializabilidade, mas pode haver deadlock. Por isso caem as combinações com III, e a que traz apenas I e II esquece a IV."
+  "correta": 0,
+  "comentario": "Certa: Apenas I e IV. I está certa: com bloqueios ou versões. II está errada: garante serializabilidade, mas pode haver deadlock. III está errada: quem confirma é o COMMIT. IV está certa: é o D de ACID."
  },
  {
   "id": "B182",
   "capitulo": "11-indices-procedimentos-e-gatilhos",
-  "enunciado": "Sobre índices, rotinas e gatilhos no PostgreSQL:\nAnalise as afirmativas:\nI. Um índice pode tornar o INSERT mais lento.\nII. O índice hash atende consultas por faixa de valores.\nIII. CREATE PROCEDURE só existe a partir do PostgreSQL 11.\nIV. Um gatilho por comando dispara mesmo sem linhas afetadas.\nQuais estão corretas?",
+  "enunciado": "Sobre índices, rotinas e gatilhos no PostgreSQL:\nAnalise as afirmativas:\nI. O índice hash atende consultas por faixa de valores.\nII. Um índice pode tornar o INSERT mais lento.\nIII. CREATE PROCEDURE só existe a partir do PostgreSQL 11.\nIV. Um gatilho por comando dispara mesmo sem linhas afetadas.\nQuais estão corretas?",
   "alternativas": [
-   "Apenas I, III e IV.",
    "Apenas I e II.",
    "Apenas II e III.",
-   "Apenas II e IV.",
+   "Apenas II, III e IV.",
+   "Apenas I, III e IV.",
    "I, II, III e IV."
   ],
-  "correta": 0,
-  "comentario": "Certa: I, III e IV. II está errada: hash serve só para igualdade; faixa pede árvore B. Por isso caem as combinações com II."
+  "correta": 2,
+  "comentario": "Certa: Apenas II, III e IV. I está errada: só serve para igualdade. II está certa: precisa ser atualizado a cada gravação. III está certa: antes havia só funções. IV está certa: ele reage ao comando."
  },
  {
   "id": "B183",
@@ -2554,40 +2554,40 @@
   "alternativas": [
    "hash",
    "agrupado",
-   "bitmap",
    "único",
+   "bitmap",
    "invertido"
   ],
-  "correta": 2,
+  "correta": 3,
   "comentario": "Certa: o bitmap aponta várias linhas por valor e é indicado para poucos valores distintos em data warehouse. As outras: hash serve à igualdade em chaves; agrupado ordena fisicamente as linhas; único proíbe repetição; invertido é o do Elasticsearch, para texto."
  },
  {
   "id": "B184",
   "capitulo": "13-plsql-cursores-e-excecoes",
-  "enunciado": "Sobre PL/SQL:\nAnalise as afirmativas:\nI. A parte EXCEPTION é opcional.\nII. %ROWTYPE declara um registro com as colunas de uma linha.\nIII. SELECT COUNT(*) INTO gera NO_DATA_FOUND se a tabela está vazia.\nIV. ELSIF é a forma de encadear condições.\nQuais estão corretas?",
+  "enunciado": "Sobre PL/SQL:\nAnalise as afirmativas:\nI. A parte EXCEPTION é obrigatória.\nII. ELSEIF é a forma de encadear condições.\nIII. SELECT COUNT(*) INTO gera NO_DATA_FOUND se a tabela está vazia.\nIV. %ROWTYPE declara um registro com as colunas de uma linha.\nQuais estão corretas?",
   "alternativas": [
    "Apenas I e II.",
-   "Apenas II e III.",
-   "Apenas II, III e IV.",
-   "I, II, III e IV.",
-   "Apenas I, II e IV."
+   "Apenas IV.",
+   "Apenas II e IV.",
+   "Apenas III e IV.",
+   "Apenas I e III."
   ],
-  "correta": 4,
-  "comentario": "Certa: I, II e IV. III está errada: COUNT sempre devolve uma linha, com o valor 0. Por isso caem as combinações com III, e a que traz apenas I e II esquece a IV."
+  "correta": 1,
+  "comentario": "Certa: Apenas IV. I está errada: só BEGIN e END são obrigatórios. II está errada: a palavra é ELSIF. III está errada: devolve uma linha com 0. IV está certa: copia a estrutura da linha."
  },
  {
   "id": "B185",
   "capitulo": "14-administracao-organizacao-e-seguranca",
-  "enunciado": "Sobre administração e segurança no Oracle:\nAnalise as afirmativas:\nI. O modo ARCHIVELOG permite guardar cópia do redo antes de ele ser reutilizado.\nII. CREATE SESSION permite ao usuário conectar ao banco.\nIII. Autenticação define quais dados o usuário pode alterar.\nIV. A visão V$LOCK mostra bloqueios em uso.\nQuais estão corretas?",
+  "enunciado": "Sobre administração e segurança no Oracle:\nAnalise as afirmativas:\nI. Autenticação define quais dados o usuário pode alterar.\nII. CREATE SESSION permite ao usuário conectar ao banco.\nIII. O modo NOARCHIVELOG guarda cópia de todo redo antigo.\nIV. A visão V$LOCK mostra bloqueios em uso.\nQuais estão corretas?",
   "alternativas": [
    "Apenas I e II.",
-   "Apenas I, II e IV.",
    "Apenas II e III.",
-   "Apenas II, III e IV.",
-   "I, II, III e IV."
+   "Apenas I, II e IV.",
+   "Apenas III e IV.",
+   "Apenas II e IV."
   ],
-  "correta": 1,
-  "comentario": "Certa: I, II e IV. III está errada: autenticação confere a identidade; o que o usuário pode fazer é autorização. Por isso caem as combinações com III, e a que traz apenas I e II esquece a IV."
+  "correta": 4,
+  "comentario": "Certa: Apenas II e IV. I está errada: isso é autorização. II está certa: é o privilégio de conexão. III está errada: quem guarda é o ARCHIVELOG. IV está certa: lista bloqueios e pedidos."
  },
  {
   "id": "B186",
@@ -2596,39 +2596,39 @@
   "alternativas": [
    "Maximum Protection",
    "Maximum Availability",
-   "ARCHIVELOG sem reserva",
    "Maximum Performance",
+   "ARCHIVELOG sem reserva",
    "Flashback Database"
   ],
-  "correta": 3,
+  "correta": 2,
   "comentario": "Certa: no Maximum Performance o COMMIT não espera o reserva, pois o envio do redo é assíncrono; é o modo padrão. As outras: Maximum Protection e Maximum Availability esperam o redo chegar ao reserva; ARCHIVELOG é o arquivamento local do redo; Flashback volta o banco no tempo e não replica."
  },
  {
   "id": "B187",
   "capitulo": "15-big-data-mineracao-e-aprendizado-de-maquina",
-  "enunciado": "Sobre mineração de dados e aprendizado de máquina:\nAnalise as afirmativas:\nI. A mineração de dados é uma etapa do KDD.\nII. O k-means é um algoritmo não supervisionado.\nIII. A regressão logística é usada para classificar.\nIV. O k-NN agrupa dados sem usar rótulos.\nQuais estão corretas?",
+  "enunciado": "Sobre mineração de dados e aprendizado de máquina:\nAnalise as afirmativas:\nI. A mineração de dados é uma etapa do KDD.\nII. O k-means é um algoritmo não supervisionado.\nIII. A regressão logística é usada para classificar.\nIV. O k-NN é um algoritmo supervisionado.\nQuais estão corretas?",
   "alternativas": [
+   "I, II, III e IV.",
    "Apenas I e II.",
-   "Apenas II e IV.",
-   "Apenas I, II e III.",
+   "Apenas I e III.",
    "Apenas II, III e IV.",
-   "I, II, III e IV."
+   "Apenas I, II e IV."
   ],
-  "correta": 2,
-  "comentario": "Certa: I, II e III. IV está errada: o k-NN é supervisionado e usa os rótulos dos vizinhos. Por isso caem as combinações com IV, e a que traz apenas I e II esquece a III."
+  "correta": 0,
+  "comentario": "Certa: I, II, III e IV. I está certa: o KDD é o processo inteiro. II está certa: agrupa sem rótulos. III está certa: apesar do nome. IV está certa: usa os rótulos dos vizinhos."
  },
  {
   "id": "B188",
   "capitulo": "07-sql-consultas-e-agregacao",
-  "enunciado": "Considere o script (PostgreSQL):\nCREATE TABLE secretaria (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE contrato (id INT PRIMARY KEY, id_sec INT REFERENCES secretaria (id), valor NUMERIC, ativo VARCHAR(1));\nCREATE TABLE fiscal (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE fiscal_contrato (id_contrato INT NOT NULL REFERENCES contrato (id), id_fiscal INT NOT NULL REFERENCES fiscal (id));\nINSERT INTO secretaria VALUES (1,'Saúde'), (2,'Obras'), (3,'Cultura');\nINSERT INTO contrato VALUES (10,1,500,'S'), (11,1,800,'N'), (12,2,900,'S'), (13,2,100,'S'), (14,2,200,'S');\nINSERT INTO fiscal VALUES (1,'Ana'), (2,'Bia');\nINSERT INTO fiscal_contrato VALUES (10,1), (11,2), (12,1), (12,2);\nAnalise as afirmativas:\nI. SELECT COUNT(*) FROM contrato; devolve 5.\nII. SELECT COUNT(DISTINCT id_sec) FROM contrato; devolve 2.\nIII. SELECT SUM(valor) FROM contrato WHERE id_sec = 3; devolve 0.\nIV. Em ORDER BY 2, o número 2 indica a segunda coluna do SELECT.\nQuais estão corretas?",
+  "enunciado": "Considere o script (PostgreSQL):\nCREATE TABLE secretaria (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE contrato (id INT PRIMARY KEY, id_sec INT REFERENCES secretaria (id), valor NUMERIC, ativo VARCHAR(1));\nCREATE TABLE fiscal (id INT PRIMARY KEY, nome VARCHAR(30));\nCREATE TABLE fiscal_contrato (id_contrato INT NOT NULL REFERENCES contrato (id), id_fiscal INT NOT NULL REFERENCES fiscal (id));\nINSERT INTO secretaria VALUES (1,'Saúde'), (2,'Obras'), (3,'Cultura');\nINSERT INTO contrato VALUES (10,1,500,'S'), (11,1,800,'N'), (12,2,900,'S'), (13,2,100,'S'), (14,2,200,'S');\nINSERT INTO fiscal VALUES (1,'Ana'), (2,'Bia');\nINSERT INTO fiscal_contrato VALUES (10,1), (11,2), (12,1), (12,2);\nSobre consultas a essas tabelas:\nAnalise as afirmativas:\nI. SELECT SUM(valor) FROM contrato WHERE id_sec = 3; devolve 0.\nII. SELECT COUNT(DISTINCT id_sec) FROM contrato; devolve 2.\nIII. SELECT COUNT(*) FROM contrato; devolve 5.\nIV. Em ORDER BY 2, o número indica a segunda linha do resultado.\nQuais estão corretas?",
   "alternativas": [
-   "Apenas I, II e IV.",
    "Apenas I e II.",
+   "Apenas III e IV.",
+   "Apenas I, II e III.",
    "Apenas II e III.",
-   "Apenas II, III e IV.",
-   "I, II, III e IV."
+   "Apenas II, III e IV."
   ],
-  "correta": 0,
-  "comentario": "Certa: I, II e IV. São 5 contratos, de 2 secretarias diferentes (1 e 2), e o número no ORDER BY é a posição no SELECT. III está errada: a soma de nenhuma linha é NULL, não 0. Por isso caem as combinações com III, e a que traz apenas I e II esquece a IV."
+  "correta": 3,
+  "comentario": "Certa: Apenas II e III. I está errada: a soma de nenhuma linha é NULL. II está certa: só há contratos das secretarias 1 e 2. III está certa: são cinco contratos. IV está errada: indica a segunda coluna do SELECT."
  }
 ]

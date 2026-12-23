@@ -14,15 +14,16 @@ const classes = JSON.parse(readFileSync(`${raiz}/banco/pge-rs/classificacao.json
 const texto = (c) => cap.get(c).replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
 
 test('o que caiu na prova do cargo é ensinado', () => {
-  assert.match(texto('12'), /relacionais tradicionais[^.]*priorizam[\s\S]{0,120}consistência e disponibilidade/);
+  assert.match(texto('12'), /relacional tradicional prioriza no CAP[\s\S]{0,60}consistência e disponibilidade/);
   assert.match(texto('12'), /Elasticsearch é orientado a documentos/);
   assert.match(cap.get('12'), /<tr><td>Documento<\/td><td>[^<]*Elasticsearch/);
   assert.match(texto('06'), /primeiro quem referencia \(filha\), depois quem é referenciada \(pai\)/);
   assert.match(texto('07'), /ORDER BY 3/);
   assert.match(texto('06'), /TRUNCATE é DML → ✓ a banca não aceitou/);
-  assert.match(cap.get('06'), /CHECK \(ativo IN \('S','N'\)\)/);
+  assert.match(cap.get('06'), /CHECK \(situacao IN \('A','E'\)\)/);
+  assert.match(texto('06'), /CONSTRAINT nome é opcional/);
   const enunciados = questoes.map((q) => `${q.enunciado} ${q.alternativas.join(' ')}`);
-  for (const termo of [/DROP TABLE secretaria/, /ORDER BY 3/, /TRUNCATE é comando DML/, /relacionais tradicionais/, /orientados a documentos/]) {
+  for (const termo of [/DROP TABLE emprestimo/, /ORDER BY 3/, /TRUNCATE/, /teorema CAP/, /Elasticsearch, de documentos/]) {
     assert.ok(enunciados.some((e) => termo.test(e)), `sem questão sobre ${termo}`);
   }
 });
@@ -83,4 +84,41 @@ test('cada capítulo tem questão de afirmativas e há difíceis nos capítulos 
 test('alternativas não se explicam com porque ou pois', () => {
   const ruins = questoes.filter((q) => q.alternativas.filter((a) => /\b(porque|pois)\b/i.test(a)).length >= 3);
   assert.deepEqual(ruins.map((q) => q.id), []);
+});
+
+const afirmativas = questoes.filter((q) => /\nIV\. /.test(q.enunciado));
+const certasDe = (q) => q.alternativas[q.correta].match(/\b(IV|I{1,3})\b/g);
+
+test('nas questões de afirmativas variam quais e quantas são verdadeiras', () => {
+  const porTamanho = Map.groupBy(afirmativas, (q) => certasDe(q).length);
+  assert.ok(porTamanho.size >= 3, 'quase sempre a mesma quantidade de verdadeiras');
+  for (const [n, grupo] of porTamanho) assert.ok(grupo.length / afirmativas.length <= 0.45, `${grupo.length} com ${n} verdadeiras`);
+  const combinacoes = Map.groupBy(afirmativas, (q) => certasDe(q).join());
+  for (const [c, grupo] of combinacoes) assert.ok(grupo.length / afirmativas.length <= 0.25, `combinação ${c} em ${grupo.length}`);
+});
+
+test('a afirmativa I não é sempre verdadeira (nem sempre falsa)', () => {
+  for (const item of ['I', 'II', 'III', 'IV']) {
+    const fatia = afirmativas.filter((q) => certasDe(q).includes(item)).length / afirmativas.length;
+    assert.ok(fatia >= 0.25 && fatia <= 0.75, `${item} verdadeira em ${Math.round(fatia * 100)}%`);
+  }
+});
+
+// Ciclo na posição da certa (ex.: C, E, A, D, B repetido): em 10 seguidas, quase tudo igual a k posições depois.
+function ciclos(lista) {
+  const achados = [];
+  for (let ini = 0; ini + 10 <= lista.length; ini++) {
+    const j = lista.slice(ini, ini + 10);
+    for (let k = 1; k <= 5; k++) {
+      const iguais = j.slice(k).filter((x, i) => x.correta === j[i].correta).length;
+      if (iguais >= Math.ceil((10 - k) * 0.8)) achados.push(`${j[0].id} passo ${k}`);
+    }
+  }
+  return achados;
+}
+
+test('a posição da certa não segue ciclo', () => {
+  assert.deepEqual(ciclos(questoes), []);
+  const plantado = 'CEADBCEADB'.split('').map((correta, i) => ({ id: `X${i}`, correta }));
+  assert.ok(ciclos(plantado).length > 0);
 });

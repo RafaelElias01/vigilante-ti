@@ -330,3 +330,9 @@ Criadas e classificadas em `banco/pge-rs/classificacao.json`: ROLAP/MOLAP/HOLAP:
 - Questões: 34 tiveram as alternativas encurtadas (mesma ordem e mesma certa); entraram B156 a B188 (script comum, afirmativas I a IV, conceito direto).
 - Testes: `apostilas/test/banco-de-dados.test.mjs`.
 - Falta revisão independente: B156 a B188 foram escritas e conferidas pelo mesmo autor (SQL do PostgreSQL executado).
+
+## Revisão do PR 83
+
+- Sete questões que seguiam de perto a prova de 2021 foram reescritas com cenário, alternativas e ângulo próprios (B156, B157, B161, B165, B168, B169 e, nas afirmativas, B158).
+- Afirmativas: variam quais e quantas são verdadeiras. Posição da certa de B156 em diante reembaralhada. Alternativas de B022, B057, B064 e B085 igualadas.
+- Cap. 6: o nome do CONSTRAINT é opcional.

@@ -120,12 +120,12 @@ CREATE TABLE servidor (
 <p>Para mudar esse comportamento, declara-se na FK: <code>ON DELETE CASCADE</code> (apaga os filhos), <code>ON DELETE SET NULL</code> (põe NULL na FK do filho) ou <code>ON DELETE RESTRICT</code> (impede). O MySQL só passou a respeitar CHECK na versão 8.0.16; antes, aceitava e ignorava.</p>
 
 <h3>ALTER TABLE</h3>
-<p>Lista de valores permitidos se faz com <code>CHECK (coluna IN (...))</code>, o formato pedido na questão 25 de 2021 (campo que só aceita S ou N):</p>
+<p>Lista de valores permitidos se faz com <code>CHECK (coluna IN (...))</code>, assunto da questão 25 de 2021:</p>
 <pre><code>ALTER TABLE contrato
-  ADD CONSTRAINT ck_ativo CHECK (ativo IN ('S','N'));
--- no PostgreSQL 16: 'X' dá erro; NULL entra</code></pre>
+  ADD CONSTRAINT ck_situacao CHECK (situacao IN ('A','E'));
+-- A = aberto, E = encerrado: 'X' dá erro; NULL entra</code></pre>
 <ul>
-<li>A forma é sempre <code>ALTER TABLE tabela ADD CONSTRAINT nome CHECK (condição)</code>.</li>
+<li>A forma é <code>ALTER TABLE tabela ADD CONSTRAINT nome CHECK (condição)</code>. O trecho <code>CONSTRAINT nome</code> é opcional: <code>ADD CHECK (condição)</code> também vale, e o banco cria o nome.</li>
 <li>Não existe <code>ALTER COLUMN ... ADD (...)</code> para criar restrição, e UNIQUE não recebe condição.</li>
 </ul>
 <pre><code>ALTER TABLE servidor ADD COLUMN email VARCHAR(100);
@@ -253,7 +253,7 @@ REVOKE SELECT ON contrato FROM ana CASCADE;</code></pre>
 <li>✗ restrição é criada por DCL → ✓ por <strong>DDL</strong>.</li>
 <li>✗ TRUNCATE é DML → ✓ a Fundatec não aceitou (questão 34 de 2021).</li>
 <li>✗ DROP da tabela pai primeiro → ✓ primeiro a filha, que tem o REFERENCES.</li>
-<li>✗ CHECK (IN ('S','N')) → ✓ <code>CHECK (ativo IN ('S','N'))</code>: a coluna vem dentro da condição.</li>
+<li>✗ CHECK (IN ('A','E')) → ✓ <code>CHECK (situacao IN ('A','E'))</code>: a coluna vem dentro da condição.</li>
 </ul>
 </div>
 
