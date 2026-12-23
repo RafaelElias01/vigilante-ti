@@ -1,5 +1,7 @@
 <h2>SQL: junções e subconsultas</h2>
 
+<p><strong>● CAIU na prova do cargo de 2021: questão 26.</strong> Ordem de estudo: 3º.</p>
+
 <p>Junção (JOIN) monta linhas com colunas de duas tabelas. Subconsulta é um SELECT dentro de outro. Seguimos com SERVIDOR (6 linhas) e SETOR (4 linhas) do capítulo anterior. Lembre: Elisa não tem setor e o setor Turismo não tem servidor.</p>
 
 <svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -202,6 +204,16 @@ WHERE d.folha &gt; 5000;      -- setores 10 e 20</code></pre>
 <li>NOT IN com um NULL na subconsulta devolve 0 linhas; NOT EXISTS não tem esse problema.</li>
 <li>UNION tira repetidas; UNION ALL mantém todas.</li>
 <li>EXCEPT do padrão SQL se chama MINUS no Oracle.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ <code>id NOT IN (SELECT id FROM outra_tabela)</code> acha quem não tem vínculo → ✓ compare a chave com a <strong>chave estrangeira</strong> certa.</li>
+<li>✗ <code>id EXISTS (...)</code> → ✓ EXISTS não vem depois de coluna: <code>WHERE EXISTS (...)</code>.</li>
+<li>✗ INNER JOIN com IS NULL acha quem não tem par → ✓ use <strong>LEFT JOIN</strong>.</li>
 </ul>
 </div>
 

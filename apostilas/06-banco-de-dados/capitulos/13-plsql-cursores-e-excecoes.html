@@ -1,5 +1,7 @@
 <h2>PL/SQL, cursores e tratamento de exceções</h2>
 
+<p><strong>○ Não caiu na prova do cargo de 2021.</strong> Ordem de estudo: 11º.</p>
+
 <p>A SQL pura não tem variável, IF nem laço. O Oracle resolve isso com a <strong>PL/SQL</strong>: uma linguagem de programação que mistura comandos SQL com lógica (decisão, repetição, tratamento de erro). O PostgreSQL tem a parecida <strong>PL/pgSQL</strong>, e o MySQL tem programas armazenados. O edital da PGE-RS (item 7.4) cobra PL/SQL, cursores e tratamento de exceções.</p>
 
 <svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -350,7 +352,6 @@ END $$;
 
 <div class="atencao">
 <ul>
-<li>O que mais cai: partes do bloco, %TYPE × %ROWTYPE, atributos de cursor e faixa do RAISE_APPLICATION_ERROR.</li>
 <li>Só BEGIN ... END é obrigatório; DECLARE e EXCEPTION são opcionais.</li>
 <li>O bloco usa ELSIF, não ELSEIF nem ELSE IF.</li>
 <li>SQL%ISOPEN é sempre FALSE no cursor implícito.</li>
@@ -359,6 +360,16 @@ END $$;
 <li>RAISE_APPLICATION_ERROR aceita só de -20000 a -20999.</li>
 <li>SQLCODE de NO_DATA_FOUND é +100, de exceção do usuário é +1.</li>
 <li>WHEN OTHERS vem por último; pacote tem spec (pública) e body (implementação).</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ ELSEIF → ✓ <code>ELSIF</code>.</li>
+<li>✗ SELECT COUNT(*) INTO gera NO_DATA_FOUND → ✓ nunca; devolve 0.</li>
+<li>✗ DECLARE e EXCEPTION são obrigatórios → ✓ só BEGIN ... END.</li>
 </ul>
 </div>
 

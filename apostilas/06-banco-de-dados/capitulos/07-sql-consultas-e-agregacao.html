@@ -1,5 +1,7 @@
 <h2>SQL: consultas e agregação</h2>
 
+<p><strong>● CAIU na prova do cargo de 2021: questão 27.</strong> Ordem de estudo: 4º.</p>
+
 <p>O <code>SELECT</code> é o comando que <strong>lê</strong> dados. Ele não altera nada no banco. Neste capítulo e nos dois seguintes usamos o mesmo banco pequeno de uma prefeitura. Repare nos <strong>NULL</strong>: eles são a fonte das pegadinhas.</p>
 
 <svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -117,6 +119,22 @@ WHERE gratificacao IS NULL  -- Bruno, Elisa, Fábio</code></pre>
 </table>
 <p>No PostgreSQL dá para escolher com <code>NULLS FIRST</code> ou <code>NULLS LAST</code>.</p>
 
+<h4>ORDER BY pela posição da coluna</h4>
+<p>O número no ORDER BY é a <strong>posição da coluna no SELECT</strong>, contando de 1. A questão 27 de 2021 usou <code>ORDER BY 3</code>.</p>
+<pre><code>SELECT id_setor, COUNT(*), SUM(salario)
+FROM servidor
+WHERE id_setor IS NOT NULL
+GROUP BY id_setor
+ORDER BY 3 DESC      -- 3ª coluna: a soma
+LIMIT 1;             -- o setor de maior folha: 20, 2, 10000</code></pre>
+<ul>
+<li><code>ORDER BY 3</code> não quer dizer "três linhas" nem "a coluna 3 da tabela".</li>
+<li>Posição que não existe no SELECT dá erro.</li>
+<li>Para o "maior grupo": agrupe só pela coluna do grupo, ordene pela soma em DESC e use LIMIT 1.</li>
+<li>Agrupar também pela chave primária (<code>GROUP BY id_setor, matricula</code>) desfaz o grupo: uma linha por servidor.</li>
+<li>O MySQL aceita a posição, mas a documentação a marca como obsoleta, porque saiu do padrão SQL.</li>
+</ul>
+
 <h3>Funções de agregação</h3>
 <p>Agregação resume várias linhas em um valor: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>. Todas, menos <code>COUNT(*)</code>, <strong>ignoram NULL</strong>. Resultado real no PostgreSQL 16:</p>
 
@@ -201,6 +219,44 @@ FROM servidor WHERE anual &gt; 50000;
 SELECT nome, salario * 12 AS anual
 FROM servidor ORDER BY anual DESC;  -- funciona</code></pre>
 
+<h3>CASE, texto e data no SELECT</h3>
+<pre><code>SELECT nome,
+       CASE WHEN salario >= 6000 THEN 'alto'
+            WHEN salario >= 3500 THEN 'médio'
+            ELSE 'baixo' END AS faixa
+FROM servidor;</code></pre>
+<ul>
+<li>O <code>CASE</code> testa as condições na ordem e para na primeira verdadeira. Ana: alto; Bruno: médio; Elisa: baixo.</li>
+<li>Sem <code>ELSE</code> e sem condição verdadeira, o resultado é NULL.</li>
+</ul>
+<table>
+<thead><tr><th>Função (PostgreSQL)</th><th>Faz</th><th>Exemplo → resultado</th></tr></thead>
+<tbody>
+<tr><td>UPPER, LOWER</td><td>maiúsculas e minúsculas</td><td>UPPER('Saude') → SAUDE</td></tr>
+<tr><td>LENGTH</td><td>conta caracteres</td><td>LENGTH('Saude') → 5</td></tr>
+<tr><td>SUBSTRING</td><td>corta um pedaço</td><td>SUBSTRING('Saude' FROM 1 FOR 3) → Sau</td></tr>
+<tr><td>||</td><td>concatena</td><td>'Saude' || '/RS' → Saude/RS</td></tr>
+<tr><td>CURRENT_DATE</td><td>data de hoje</td><td>sem parênteses</td></tr>
+<tr><td>EXTRACT</td><td>tira um campo da data</td><td>EXTRACT(YEAR FROM DATE '2021-12-10') → 2021</td></tr>
+</tbody>
+</table>
+
+<h3>O básico do Oracle 11g</h3>
+<table>
+<thead><tr><th>No Oracle</th><th>Para quê</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>NVL(x, y)</td><td>troca NULL por y (como o COALESCE com 2 valores)</td><td>NVL(gratificacao, 0)</td></tr>
+<tr><td>DUAL</td><td>tabela de 1 linha, para calcular sem tabela</td><td>SELECT 2+3 FROM DUAL</td></tr>
+<tr><td>SYSDATE</td><td>data e hora do servidor</td><td>SELECT SYSDATE FROM DUAL</td></tr>
+<tr><td>ROWNUM</td><td>numera as linhas conforme saem</td><td>WHERE ROWNUM &lt;= 3</td></tr>
+</tbody>
+</table>
+<p>O <code>ROWNUM</code> é atribuído <strong>antes</strong> do ORDER BY. Para os 3 maiores salários, ordene numa subconsulta:</p>
+<pre><code>SELECT * FROM (
+  SELECT nome, salario FROM servidor ORDER BY salario DESC
+) WHERE ROWNUM &lt;= 3;</code></pre>
+<p>E <code>WHERE ROWNUM &gt; 1</code> nunca devolve linha: a primeira candidata recebe o número 1, é recusada, e a seguinte volta a receber 1. Fonte: documentação da Oracle (esta parte não foi executada).</p>
+
 <h3>Limitando linhas</h3>
 <table>
 <thead><tr><th>SGBD</th><th>Sintaxe</th><th>Exemplo (2 maiores salários)</th></tr></thead>
@@ -222,6 +278,16 @@ FROM servidor ORDER BY anual DESC;  -- funciona</code></pre>
 <li>SUM de zero linhas é NULL, não 0.</li>
 <li>Agregação no WHERE dá erro: filtro de grupo vai no HAVING.</li>
 <li>Apelido do SELECT não vale no WHERE, mas vale no ORDER BY.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ ORDER BY 3 traz 3 linhas → ✓ ordena pela 3ª coluna do SELECT.</li>
+<li>✗ agrupar por classe e id para somar por classe → ✓ agrupe só pela <strong>classe</strong>.</li>
+<li>✗ HAVING valor = MAX(valor) acha o maior → ✓ a coluna solta dá erro; use ORDER BY e LIMIT 1.</li>
 </ul>
 </div>
 

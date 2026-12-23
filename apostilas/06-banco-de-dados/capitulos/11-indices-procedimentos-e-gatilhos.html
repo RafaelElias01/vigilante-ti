@@ -1,5 +1,7 @@
 <h2>Índices, procedimentos e gatilhos</h2>
 
+<p><strong>○ Não caiu na prova do cargo de 2021.</strong> Ordem de estudo: 8º.</p>
+
 <p>Três recursos do SGBD: o <strong>índice</strong> acelera buscas; o <strong>procedimento armazenado</strong> guarda lógica no banco; o <strong>gatilho</strong> roda sozinho quando a tabela muda.</p>
 
 <svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -32,7 +34,7 @@ DROP INDEX ix_cpf;  -- PostgreSQL</code></pre>
 <ul>
 <li>Fica sempre <strong>balanceada</strong>: todas as folhas na mesma altura.</li>
 <li>Guarda as chaves <strong>em ordem</strong>. Por isso serve para <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>, <code>ORDER BY</code> e <code>LIKE 'abc%'</code>.</li>
-<li>Na B+, os dados (ou ponteiros para as linhas) ficam <strong>só nas folhas</strong>, e cada folha aponta para a próxima. Na B+, os nós internos só guiam a busca. Na árvore B no sentido estrito, as chaves também ficam nos nós internos.</li>
+<li>Na B+, os dados (ou ponteiros para as linhas) ficam <strong>só nas folhas</strong>, e cada folha aponta para a próxima; os nós internos só guiam a busca. Na árvore B no sentido estrito, as chaves também ficam nos nós internos.</li>
 </ul>
 
 <svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -126,6 +128,17 @@ EXPLAIN SELECT * FROM contribuinte
 -- Parallel Seq Scan (sem índice de expressão)
 -- Index Scan using ix_upper (depois de criá-lo)</code></pre>
 
+<h4>Dois assuntos que a banca cobrou em outra prova (BRDE 2025, cargo de DBA)</h4>
+<p>Peso menor para você: é outro cargo, de especialista em banco. Vale conhecer o nome.</p>
+<ul>
+<li><strong>Índice bitmap</strong> (Oracle): para cada valor da coluna, um mapa de bits aponta várias linhas. Serve para poucos valores distintos e para data warehouse.</li>
+<li>No índice de árvore B comum, cada entrada aponta para uma linha.</li>
+<li><strong>Junção por laços aninhados</strong> (nested loops): para cada linha da tabela externa, o banco procura as linhas da tabela interna. O outro nome que aparece nos planos é hash join.</li>
+</ul>
+<div class="exemplo">
+<p>Coluna <code>sexo</code> numa tabela de 1 milhão de linhas tem poucos valores distintos: é candidata a bitmap no data warehouse. Coluna <code>cpf</code>, quase sem repetição, fica melhor na árvore B.</p>
+</div>
+
 <h3>Procedimentos armazenados × funções</h3>
 <p>Os dois são blocos de código guardados no banco (no PostgreSQL, em PL/pgSQL). Juntos, são chamados de rotinas.</p>
 <table>
@@ -136,6 +149,13 @@ EXPLAIN SELECT * FROM contribuinte
 <tr><td>COMMIT dentro</td><td>pode, no PostgreSQL, se o CALL não estiver dentro de um bloco de transação (BEGIN ... COMMIT)</td><td>não pode</td></tr>
 </tbody>
 </table>
+
+<div class="atencao">
+<ul>
+<li>O edital e a prova de 2021 falam em PostgreSQL 9. <code>CREATE PROCEDURE</code> e <code>CALL</code> só existem a partir do PostgreSQL 11.</li>
+<li>No PostgreSQL 9, o gatilho se escreve com <code>EXECUTE PROCEDURE nome_da_funcao()</code>. <code>EXECUTE FUNCTION</code> é a forma nova.</li>
+</ul>
+</div>
 
 <h3>Gatilhos (triggers)</h3>
 <p>Gatilho é uma rotina que o SGBD dispara <strong>sozinho</strong> quando acontece um evento na tabela: <code>INSERT</code>, <code>UPDATE</code> ou <code>DELETE</code> (no PostgreSQL, também <code>TRUNCATE</code>).</p>
@@ -216,6 +236,16 @@ CREATE TRIGGER tg_audita
 <li>EXPLAIN ANALYZE executa o comando de verdade.</li>
 <li>FOR EACH STATEMENT dispara uma vez por comando, mesmo com zero linhas afetadas.</li>
 <li>Em DELETE só existe OLD; em INSERT só existe NEW.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ índice acelera também o INSERT → ✓ o INSERT fica mais caro.</li>
+<li>✗ hash serve para faixa e ORDER BY → ✓ só igualdade.</li>
+<li>✗ procedimento é chamado dentro do SELECT → ✓ é chamado com CALL; a <strong>função</strong> vai no SELECT.</li>
 </ul>
 </div>
 

@@ -1,5 +1,7 @@
 <h2>SQL: DDL e DCL</h2>
 
+<p><strong>● CAIU na prova do cargo de 2021: questões 25, 28 e 34.</strong> Ordem de estudo: 1º.</p>
+
 <p>A SQL é a linguagem padrão dos bancos relacionais. Os comandos costumam ser divididos em grupos. Este capítulo trata de dois deles: a <strong>DDL</strong>, que cria e altera a estrutura (tabelas, restrições), e a <strong>DCL</strong>, que dá e tira permissões.</p>
 
 <svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -19,7 +21,7 @@
 <h3>Os subconjuntos da SQL</h3>
 
 <svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Mapa dos subconjuntos da SQL em cinco colunas. DDL, definição de dados: CREATE, ALTER, DROP e TRUNCATE com asterisco. DML, manipulação de dados: INSERT, UPDATE e DELETE. DQL, consulta: SELECT. DCL, controle de acesso: GRANT e REVOKE. DTL, também chamada TCL, controle de transação: COMMIT, ROLLBACK e SAVEPOINT. Nota: a classificação varia entre autores e bancas; o Oracle põe GRANT, REVOKE e TRUNCATE na DDL e SELECT na DML; há quem chame a TCL de DTL; o asterisco indica que TRUNCATE é DDL no MySQL e no Oracle.</title>
+<title>Mapa dos subconjuntos da SQL em cinco colunas. DDL, definição de dados: CREATE, ALTER, DROP e TRUNCATE com asterisco. DML, manipulação de dados: INSERT, UPDATE e DELETE. DQL, consulta: SELECT. DCL, controle de acesso: GRANT e REVOKE. DTL, também chamada TCL, controle de transação: COMMIT, ROLLBACK e SAVEPOINT. Nota: a classificação varia entre autores e bancas; o Oracle põe GRANT, REVOKE e TRUNCATE na DDL e SELECT na DML; há quem chame a TCL de DTL; o asterisco indica que TRUNCATE é DDL no MySQL e no Oracle e que a Fundatec 2021 não o aceitou como DML.</title>
 <rect x="10" y="10" width="116" height="46" fill="#0b4f8f"/><rect x="130" y="10" width="116" height="46" fill="#2e7d32"/><rect x="250" y="10" width="116" height="46" fill="#6a3d9a"/><rect x="370" y="10" width="116" height="46" fill="#b3261e"/><rect x="490" y="10" width="116" height="46" fill="#b5562b"/>
 <rect x="10" y="56" width="116" height="110" fill="#e3eef9" stroke="#0b4f8f"/><rect x="130" y="56" width="116" height="110" fill="#e4f4ea" stroke="#2e7d32"/><rect x="250" y="56" width="116" height="110" fill="#ffffff" stroke="#6a3d9a"/><rect x="370" y="56" width="116" height="110" fill="#ffffff" stroke="#b3261e"/><rect x="490" y="56" width="116" height="110" fill="#fdecd9" stroke="#b5562b"/>
 <g fill="#ffffff" text-anchor="middle"><g font-size="15"><text x="68" y="30">DDL</text><text x="188" y="30">DML</text><text x="308" y="30">DQL</text><text x="428" y="30">DCL</text><text x="548" y="30">DTL = TCL</text></g>
@@ -29,7 +31,7 @@
 <text x="428" y="80">GRANT</text><text x="428" y="102">REVOKE</text><text x="548" y="80">COMMIT</text><text x="548" y="102">ROLLBACK</text><text x="548" y="124">SAVEPOINT</text></g>
 <g font-size="13"><text x="10" y="192" fill="#b3261e">A classificação varia entre autores e bancas:</text>
 <text x="10" y="212" fill="#17202a">Oracle: GRANT, REVOKE e TRUNCATE na DDL; SELECT na DML.</text>
-<text x="10" y="232" fill="#17202a">Há quem chame a TCL de DTL. *TRUNCATE é DDL no MySQL e no Oracle.</text></g>
+<text x="10" y="232" fill="#17202a">*TRUNCATE: DDL no MySQL e no Oracle; a Fundatec 2021 não o aceitou como DML.</text></g>
 </svg>
 
 <ul>
@@ -37,6 +39,14 @@
 <li>Editais como o da PGE-RS usam as siglas DML, DDL, DCL, <strong>DTL</strong> e <strong>DQL</strong>. A DTL (transação de dados) é o mesmo grupo chamado de <strong>TCL</strong>: COMMIT, ROLLBACK e SAVEPOINT. A DQL (consulta de dados) é o SELECT.</li>
 <li>Se a questão disser "segundo a classificação usual", use o mapa acima.</li>
 <li>Se citar um SGBD, vale a regra dele. No Oracle, todo comando DDL faz <strong>COMMIT implícito</strong> antes e depois.</li>
+</ul>
+
+<h4>Como a Fundatec cobrou os grupos (questão 34 de 2021)</h4>
+<p>Quatro afirmativas, e só a da DML (INSERT, UPDATE e DELETE) foi dada como correta. As outras três trocavam o grupo:</p>
+<ul>
+<li>✗ restrições para evitar dado incorreto são <strong>DCL</strong> → ✓ são <strong>DDL</strong> (estrutura).</li>
+<li>✗ <strong>TRUNCATE</strong> é DML → ✓ a banca <strong>não</strong> aceitou. Marque TRUNCATE fora da DML.</li>
+<li>✗ <strong>COMMIT e ROLLBACK</strong> são DCL → ✓ são <strong>TCL</strong> (a DTL do edital).</li>
 </ul>
 
 <h3>CREATE TABLE e tipos de dados</h3>
@@ -57,6 +67,22 @@
 <li>NUMERIC(6,2): 6 dígitos ao todo, 2 decimais. Maior valor: <strong>9999,99</strong>. Use NUMERIC para dinheiro, pois é exato.</li>
 <li>No SQL Server, o verdadeiro/falso é guardado em BIT (1, 0 ou NULL).</li>
 </ul>
+
+<h4>Oracle 11g: os tipos que mudam de nome</h4>
+<table>
+<thead><tr><th>Oracle</th><th>Guarda</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>VARCHAR2(n)</td><td>texto variável, até 4000 bytes no SQL</td><td>nome VARCHAR2(80)</td></tr>
+<tr><td>NUMBER(p,s)</td><td>número, p de 1 a 38</td><td>salario NUMBER(9,2)</td></tr>
+<tr><td>DATE</td><td>data <strong>e hora</strong> (até o segundo)</td><td>admissao DATE</td></tr>
+<tr><td>CLOB</td><td>texto muito grande</td><td>parecer CLOB</td></tr>
+</tbody>
+</table>
+<p>Numeração automática no Oracle 11g usa <strong>sequência</strong>:</p>
+<pre><code>CREATE SEQUENCE seq_servidor;
+INSERT INTO servidor (matricula, nome)
+VALUES (seq_servidor.NEXTVAL, 'Ana');</code></pre>
+<p>Os números de uma sequência podem ter buracos: o ROLLBACK não devolve o número gasto.</p>
 
 <h3>Restrições (constraints)</h3>
 <ul>
@@ -94,6 +120,14 @@ CREATE TABLE servidor (
 <p>Para mudar esse comportamento, declara-se na FK: <code>ON DELETE CASCADE</code> (apaga os filhos), <code>ON DELETE SET NULL</code> (põe NULL na FK do filho) ou <code>ON DELETE RESTRICT</code> (impede). O MySQL só passou a respeitar CHECK na versão 8.0.16; antes, aceitava e ignorava.</p>
 
 <h3>ALTER TABLE</h3>
+<p>Lista de valores permitidos se faz com <code>CHECK (coluna IN (...))</code>, o formato pedido na questão 25 de 2021 (campo que só aceita S ou N):</p>
+<pre><code>ALTER TABLE contrato
+  ADD CONSTRAINT ck_ativo CHECK (ativo IN ('S','N'));
+-- no PostgreSQL 16: 'X' dá erro; NULL entra</code></pre>
+<ul>
+<li>A forma é sempre <code>ALTER TABLE tabela ADD CONSTRAINT nome CHECK (condição)</code>.</li>
+<li>Não existe <code>ALTER COLUMN ... ADD (...)</code> para criar restrição, e UNIQUE não recebe condição.</li>
+</ul>
 <pre><code>ALTER TABLE servidor ADD COLUMN email VARCHAR(100);
 ALTER TABLE servidor DROP COLUMN ativo;
 ALTER TABLE servidor
@@ -143,6 +177,34 @@ ALTER TABLE servidor
 <li><strong>CREATE INDEX</strong>: cria índice para acelerar buscas. PRIMARY KEY e UNIQUE já criam índice sozinhos. Detalhes no capítulo 11.</li>
 </ul>
 
+<h3>Ordem para apagar tabelas com chave estrangeira</h3>
+<p>Questão 28 de 2021: qual ordem de <code>DROP TABLE</code> roda sem erro. A regra: <strong>primeiro quem referencia (filha), depois quem é referenciada (pai)</strong>.</p>
+<svg viewBox="0 0 620 210" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro tabelas ligadas por chave estrangeira. fiscal_contrato referencia contrato e fiscal; contrato referencia secretaria. Ordem de exclusão sem erro: primeiro fiscal_contrato, depois contrato ou fiscal, e secretaria só depois de contrato. A seta vai de quem referencia para quem é referenciado.</title>
+<defs><marker id="d6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="40" width="170" height="44" rx="8" fill="#b3261e"/><text x="95" y="67" font-size="13" fill="#ffffff" text-anchor="middle">fiscal_contrato</text>
+<rect x="240" y="10" width="150" height="44" rx="8" fill="#0b4f8f"/><text x="315" y="37" font-size="13" fill="#ffffff" text-anchor="middle">contrato</text>
+<rect x="240" y="80" width="150" height="44" rx="8" fill="#6a3d9a"/><text x="315" y="107" font-size="13" fill="#ffffff" text-anchor="middle">fiscal</text>
+<rect x="460" y="10" width="150" height="44" rx="8" fill="#2e7d32"/><text x="535" y="37" font-size="13" fill="#ffffff" text-anchor="middle">secretaria</text>
+<path d="M180 56L238 36" stroke="#4a5868" stroke-width="2" marker-end="url(#d6b)"/><path d="M180 70L238 98" stroke="#4a5868" stroke-width="2" marker-end="url(#d6b)"/><path d="M390 32H458" stroke="#4a5868" stroke-width="2" marker-end="url(#d6b)"/>
+<text x="10" y="155" font-size="13" fill="#17202a">Seta: de quem referencia para quem é referenciado.</text>
+<text x="10" y="177" font-size="13" fill="#2e7d32">Sem erro: fiscal_contrato, contrato, fiscal, secretaria.</text>
+<text x="10" y="199" font-size="13" fill="#b3261e">Erro: apagar secretaria antes de contrato.</text>
+</svg>
+<pre><code>DROP TABLE secretaria;
+-- ERRO: cannot drop table secretaria because
+--       other objects depend on it
+DROP TABLE fiscal_contrato;
+DROP TABLE contrato;
+DROP TABLE fiscal;
+DROP TABLE secretaria;    -- as quatro caem sem erro</code></pre>
+<ul>
+<li>Como resolver na prova: ache a tabela que ninguém referencia; ela cai primeiro. Risque e repita.</li>
+<li>Pode haver mais de uma ordem certa: fiscal pode cair antes ou depois de contrato.</li>
+<li>No PostgreSQL, o padrão do DROP é <code>RESTRICT</code>. Com <code>CASCADE</code>, ele remove a <strong>restrição</strong> de chave estrangeira da outra tabela, mas não a apaga.</li>
+<li>No MySQL, a tabela referenciada só cai com a checagem <code>foreign_key_checks</code> desligada; as palavras CASCADE e RESTRICT do DROP não fazem nada.</li>
+</ul>
+
 <h3>DCL: GRANT e REVOKE</h3>
 <pre><code>GRANT SELECT, INSERT ON servidor TO ana;
 GRANT SELECT ON contrato TO ana WITH GRANT OPTION;
@@ -181,6 +243,17 @@ REVOKE SELECT ON contrato FROM ana CASCADE;</code></pre>
 <li>WITH GRANT OPTION deixa repassar; PUBLIC significa todos.</li>
 <li>DTL e TCL são o mesmo grupo: COMMIT, ROLLBACK e SAVEPOINT.</li>
 <li>DQL é o SELECT; quem não separa a DQL põe o SELECT na DML.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ restrição é criada por DCL → ✓ por <strong>DDL</strong>.</li>
+<li>✗ TRUNCATE é DML → ✓ a Fundatec não aceitou (questão 34 de 2021).</li>
+<li>✗ DROP da tabela pai primeiro → ✓ primeiro a filha, que tem o REFERENCES.</li>
+<li>✗ CHECK (IN ('S','N')) → ✓ <code>CHECK (ativo IN ('S','N'))</code>: a coluna vem dentro da condição.</li>
 </ul>
 </div>
 

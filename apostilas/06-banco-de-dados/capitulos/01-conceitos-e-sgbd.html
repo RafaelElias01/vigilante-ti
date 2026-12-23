@@ -1,5 +1,20 @@
 <h2>Conceitos de banco de dados e SGBD</h2>
 
+<p><strong>○ Não caiu na prova do cargo de 2021.</strong> Ordem de estudo: 13º.</p>
+
+<h3>Por onde começar: a ordem de estudo da apostila</h3>
+<p>Banco de Dados teve 7 das 26 questões de Específicos na prova de Analista de Informática de 2021 (Fundatec). É uma prova só: serve para ordenar o estudo, não para prometer o que vem.</p>
+<table>
+<thead><tr><th>Ordem</th><th>Capítulo</th><th>Na prova de 2021</th></tr></thead>
+<tbody>
+<tr><td>1º</td><td>6, DDL e DCL</td><td>● questões 25, 28 e 34</td></tr>
+<tr><td>2º</td><td>12, NoSQL e data warehouse</td><td>● questões 36 e 38</td></tr>
+<tr><td>3º a 5º (empate)</td><td>8, junções; 7, consultas; 9, DML</td><td>● uma cada: 26, 27 e 34</td></tr>
+<tr><td>6º a 15º</td><td>5, 3, 11, 10, 14, 13, 15, 1, 2 e 4</td><td>○ nenhuma; ordem sugerida, sem contagem</td></tr>
+</tbody>
+</table>
+<p>A questão 34 conta para os capítulos 6 e 9, por isso a soma da tabela dá 8 e não 7.</p>
+
 <p>Este capítulo é a base da apostila. Ele mostra o que é um banco de dados, o que o SGBD faz, como o sistema se organiza em níveis e em máquinas, e quem trabalha com ele.</p>
 
 <svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -64,7 +79,7 @@
 <text x="465" y="262" font-size="12" fill="#17202a" text-anchor="middle">e recuperação após falhas</text>
 </svg>
 
-<p>O SGBD resolve isso centralizando o controle. Suas <strong>funções e vantagens</strong> mais cobradas:</p>
+<p>O SGBD resolve isso centralizando o controle. Suas principais <strong>funções e vantagens</strong>:</p>
 <ul>
 <li><strong>Controle de redundância</strong>: o dado fica num lugar só (ou as cópias são controladas pelo próprio SGBD).</li>
 <li><strong>Integridade</strong>: regras como "salário não pode ser negativo" são checadas pelo SGBD, não por cada programa.</li>
@@ -260,6 +275,16 @@ SELECT nome FROM servidor WHERE matricula = 101;</code></pre>
 <li>Projeto conceitual não depende de SGBD; projeto físico depende.</li>
 <li>Três camadas: as regras de negócio ficam no servidor de aplicação, e o cliente não acessa o banco direto.</li>
 <li>Estado vazio: esquema pronto e zero linhas. Estado inicial: a primeira carga.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ criar um índice é independência lógica → ✓ é mudança no esquema interno (independência <strong>física</strong>).</li>
+<li>✗ instância é a definição das tabelas → ✓ isso é o <strong>esquema</strong>; instância são os dados de um momento.</li>
+<li>✗ em três camadas o navegador acessa o banco → ✓ só o servidor de aplicação acessa.</li>
 </ul>
 </div>
 
