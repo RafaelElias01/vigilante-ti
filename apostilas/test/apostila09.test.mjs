@@ -150,3 +150,22 @@ test('erros da auditoria não voltam: distratores que se desmentem, absurdos e r
   assert.doesNotMatch(Q.O063.enunciado, /nome inexistente/);
   assert.doesNotMatch(Q.O167.enunciado, /NAT|padrão/);
 });
+
+// Revisão do PR 89.
+test('comentário e enunciado sem nota interna de conferência', () => {
+  for (const q of questoes) assert.doesNotMatch(`${q.enunciado} ${q.comentario}`, /simulador|[Nn]o teste\b|nos testes|[Cc]onferid[oa]|compilando e rodando|como mostrou/, q.id);
+});
+
+test('"Todas estão corretas" também aparece como errada', () => {
+  const erradas = questoes.filter((q) => q.alternativas.some((a, i) => /^Todas/.test(a) && i !== q.correta));
+  assert.ok(erradas.length >= 2, `${erradas.length}`);
+});
+
+test('erros da revisão do PR 89 não voltam', () => {
+  assert.doesNotMatch(Q.O086.comentario, /diretório de trabalho/);
+  assert.doesNotMatch(certa(Q.O168), /MMU/);
+  assert.doesNotMatch(certa(Q.O169), /falta de página/);
+  assert.doesNotMatch(certa(Q.O187), /nome do arquivo/);
+  assert.equal(Q.O150.alternativas.filter((a) => /activit/i.test(a)).length, 1);
+  assert.match(caps["06"], /paginação sob demanda/i);
+});

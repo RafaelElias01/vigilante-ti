@@ -207,7 +207,7 @@
       "2"
     ],
     "correta": 1,
-    "comentario": "Certa: o primeiro fork gera 2 processos; cada um executa o segundo fork, e ficam 4 processos, cada um imprimindo uma linha (conferido compilando e rodando o programa). As outras: 1 ignoraria que o filho continua a partir do ponto do fork; 2 contaria só o primeiro fork; 3 somaria os forks em vez de dobrar os processos; 8 seria o resultado com três forks seguidos."
+    "comentario": "Certa: o primeiro fork gera 2 processos; cada um executa o segundo fork, e ficam 4 processos, cada um imprimindo uma linha. As outras: 1 ignoraria que o filho continua a partir do ponto do fork; 2 contaria só o primeiro fork; 3 somaria os forks em vez de dobrar os processos; 8 seria o resultado com três forks seguidos."
   },
   {
     "id": "O016",
@@ -273,7 +273,7 @@
       "Apenas I e IV.",
       "Apenas I, II e III.",
       "Apenas I, III e IV.",
-      "Apenas I e II.",
+      "Todas estão corretas.",
       "Apenas II, III e IV."
     ],
     "correta": 4,
@@ -319,7 +319,7 @@
       "4,75 ms"
     ],
     "correta": 3,
-    "comentario": "Certa: no FCFS a ordem é A (0 a 8), B (8 a 12), C (12 a 14), D (14 a 19); as esperas são 0, 7, 10 e 9, total 26, média 6,5 ms (conferido em simulador). As outras: 6 ms é a média do SJF não preemptivo para a mesma carga; 11,25 ms é o tempo médio de retorno do FCFS, não de espera; 4,75 ms e 7,25 ms não saem de nenhuma ordem de execução válida do FCFS para esses dados."
+    "comentario": "Certa: no FCFS a ordem é A (0 a 8), B (8 a 12), C (12 a 14), D (14 a 19); as esperas são 0, 7, 10 e 9, total 26, média 6,5 ms. As outras: 6 ms é a média do SJF não preemptivo para a mesma carga; 11,25 ms é o tempo médio de retorno do FCFS, não de espera; 4,75 ms e 7,25 ms não saem de nenhuma ordem de execução válida do FCFS para esses dados."
   },
   {
     "id": "O023",
@@ -333,7 +333,7 @@
       "8 ms"
     ],
     "correta": 4,
-    "comentario": "Certa: A roda de 0 a 5 sozinha; em 5, escolhe-se o mais curto entre os que já chegaram: C (5 a 7), depois D (7 a 10) e B (10 a 16); retornos 5, 15, 5 e 7, total 32, média 8 ms (conferido em simulador). As outras: 4 ms é o tempo médio de espera, não de retorno; 9,75 ms é o retorno médio do FCFS; 7,75 ms é o retorno médio do SRTF, que é preemptivo; 10 ms não corresponde a nenhuma ordem válida do SJF para esses dados."
+    "comentario": "Certa: A roda de 0 a 5 sozinha; em 5, escolhe-se o mais curto entre os que já chegaram: C (5 a 7), depois D (7 a 10) e B (10 a 16); retornos 5, 15, 5 e 7, total 32, média 8 ms. As outras: 4 ms é o tempo médio de espera, não de retorno; 9,75 ms é o retorno médio do FCFS; 7,75 ms é o retorno médio do SRTF, que é preemptivo; 10 ms não corresponde a nenhuma ordem válida do SJF para esses dados."
   },
   {
     "id": "O024",
@@ -347,7 +347,7 @@
       "7,25 ms"
     ],
     "correta": 2,
-    "comentario": "Certa: A roda de 0 a 2; B chega com 3, menor que os 7 restantes de A, e roda de 2 a 5; D (1) roda de 5 a 6; C (6) roda de 6 a 12; A termina de 12 a 19. Esperas: A 10, B 0, C 3, D 0, total 13, média 3,25 ms (conferido em simulador). As outras: 5,5 ms é a espera média do SJF não preemptivo; 7,25 ms é a do FCFS; 8 ms é o tempo médio de retorno do próprio SRTF; 4,75 ms não sai da simulação."
+    "comentario": "Certa: A roda de 0 a 2; B chega com 3, menor que os 7 restantes de A, e roda de 2 a 5; D (1) roda de 5 a 6; C (6) roda de 6 a 12; A termina de 12 a 19. Esperas: A 10, B 0, C 3, D 0, total 13, média 3,25 ms. As outras: 5,5 ms é a espera média do SJF não preemptivo; 7,25 ms é a do FCFS; 8 ms é o tempo médio de retorno do próprio SRTF; 4,75 ms não sai da simulação."
   },
   {
     "id": "O025",
@@ -361,7 +361,7 @@
       "11, 13 e 14"
     ],
     "correta": 3,
-    "comentario": "Certa: A roda de 0 a 3 e vai para o fim (fila B, C, A); B de 3 a 6 (fila C, A, B); C de 6 a 9; A de 9 a 11 e termina; B de 11 a 12 e termina; C de 12 a 15 e termina (conferido em simulador). As outras: A não termina em 9, pois nesse instante apenas volta à CPU e ainda precisa de 2 ms; B não termina em 13, pois só lhe resta 1 ms quando volta em 11; e o último término é 15, a soma das três durações, nunca 14."
+    "comentario": "Certa: A roda de 0 a 3 e vai para o fim (fila B, C, A); B de 3 a 6 (fila C, A, B); C de 6 a 9; A de 9 a 11 e termina; B de 11 a 12 e termina; C de 12 a 15 e termina. As outras: A não termina em 9, pois nesse instante apenas volta à CPU e ainda precisa de 2 ms; B não termina em 13, pois só lhe resta 1 ms quando volta em 11; e o último término é 15, a soma das três durações, nunca 14."
   },
   {
     "id": "O026",
@@ -375,7 +375,7 @@
       "4 e 3,25 ms"
     ],
     "correta": 2,
-    "comentario": "Certa: A roda de 0 a 1; B (prioridade 2) toma a CPU de 1 a 2; C (prioridade 1) de 2 a 4; B volta de 4 a 6; A de 6 a 9; D de 9 a 12. Esperas: A 5, B 2, C 0, D 6, total 13, média 3,25 ms (conferido em simulador). As outras: A terminar em 4 ignora a preempção, pois B chega em 1 com prioridade maior e toma a CPU; 2,75 ms e 4,25 ms não saem da soma das esperas 5, 2, 0 e 6."
+    "comentario": "Certa: A roda de 0 a 1; B (prioridade 2) toma a CPU de 1 a 2; C (prioridade 1) de 2 a 4; B volta de 4 a 6; A de 6 a 9; D de 9 a 12. Esperas: A 5, B 2, C 0, D 6, total 13, média 3,25 ms. As outras: A terminar em 4 ignora a preempção, pois B chega em 1 com prioridade maior e toma a CPU; 2,75 ms e 4,25 ms não saem da soma das esperas 5, 2, 0 e 6."
   },
   {
     "id": "O027",
@@ -716,16 +716,16 @@
   {
     "id": "O168",
     "capitulo": "05-gerencia-de-memoria",
-    "enunciado": "O componente de hardware que converte, a cada acesso, o endereço lógico gerado pelo processo em endereço físico da RAM é a",
+    "enunciado": "Para liberar memória, o sistema operacional retira um processo inteiro da RAM, guarda-o no disco e o traz de volta mais tarde. Essa técnica é chamada de",
     "alternativas": [
-      "GPU",
-      "BIOS",
-      "DMA",
-      "MMU",
-      "ULA"
+      "compactação",
+      "segmentação",
+      "relocação",
+      "swapping",
+      "spooling"
     ],
     "correta": 3,
-    "comentario": "Certa: a MMU (unidade de gerência de memória) faz a tradução em tempo de execução. As outras: a ULA faz contas e operações lógicas; o DMA transfere dados entre dispositivos e memória sem ocupar a CPU a cada byte; a BIOS é o firmware que inicia a máquina; a GPU processa gráficos."
+    "comentario": "Certa: swapping é a troca de um processo inteiro entre a RAM e a área de troca no disco. As outras: compactação move processos dentro da RAM para juntar buracos; segmentação divide o processo em partes lógicas; relocação é o ajuste dos endereços quando o programa muda de posição; spooling enfileira em disco trabalhos como os de impressão."
   },
   {
     "id": "O051",
@@ -870,16 +870,16 @@
   {
     "id": "O169",
     "capitulo": "06-memoria-virtual",
-    "enunciado": "Quando um processo acessa uma página que faz parte do seu espaço de endereçamento, mas não está na RAM, ocorre",
+    "enunciado": "Um sistema só carrega na RAM cada página de um programa quando ela é acessada pela primeira vez, em vez de carregar o programa todo no início. Essa estratégia é a",
     "alternativas": [
-      "um impasse",
-      "uma fragmentação interna",
-      "uma falta de página",
-      "uma troca de contexto voluntária",
-      "um estouro de pilha"
+      "alocação contígua",
+      "pré-carga completa",
+      "paginação sob demanda",
+      "segmentação pura",
+      "compactação periódica"
     ],
     "correta": 2,
-    "comentario": "Certa: a falta de página faz o núcleo trazer a página e repetir a instrução. As outras: impasse é espera circular por recursos; troca de contexto é a mudança do processo na CPU, que pode vir depois, mas não é o nome do evento; estouro de pilha é crescimento além do limite; fragmentação interna é sobra dentro de um bloco alocado."
+    "comentario": "Certa: na paginação sob demanda a página só vem do disco quando é usada. As outras: a alocação contígua põe o processo inteiro num bloco único; a pré-carga completa traz tudo antes de executar, o oposto do descrito; a segmentação pura divide o programa em partes lógicas sem páginas; a compactação só reorganiza a memória já ocupada."
   },
   {
     "id": "O061",
@@ -1024,16 +1024,16 @@
   {
     "id": "O187",
     "capitulo": "07-sistemas-de-arquivos",
-    "enunciado": "Sobre o que o i-node de um sistema de arquivos UNIX guarda sobre um arquivo, assinale a alternativa INCORRETA.",
+    "enunciado": "No Linux, o primeiro caractere de cada linha do ls -l indica o tipo do arquivo. Assinale a associação INCORRETA.",
     "alternativas": [
-      "Guarda o dono e o grupo do arquivo.",
-      "Guarda as permissões de acesso.",
-      "Guarda o tamanho do arquivo.",
-      "Guarda o nome do arquivo usado nos diretórios.",
-      "Guarda os ponteiros para os blocos de dados."
+      "d indica um diretório.",
+      "l indica um link simbólico.",
+      "b indica um dispositivo de bloco.",
+      "s indica um disco ligado à interface SATA.",
+      "c indica um dispositivo de caractere."
     ],
     "correta": 3,
-    "comentario": "A incorreta é a do nome: ele fica na entrada de diretório, que associa o nome ao número do i-node, e por isso o mesmo i-node pode ter vários nomes. As outras informações (dono e grupo, permissões, tamanho e ponteiros para blocos) são atributos mantidos no i-node."
+    "comentario": "A incorreta é a do s, que indica um socket, e não um tipo de disco (discos aparecem como dispositivo de bloco, b). As demais estão certas: d é diretório, l é link simbólico, b é dispositivo de bloco e c é dispositivo de caractere."
   },
   {
     "id": "O071",
@@ -1201,7 +1201,7 @@
       "644 e 755"
     ],
     "correta": 3,
-    "comentario": "Certa: o arquivo parte de 666 e a pasta de 777; tirando 027, o arquivo fica 640 (rw-r-----) e a pasta 750 (rwxr-x---), resultado conferido com stat. As outras: 644 e 755 é o resultado de umask 022; 750 e 640 inverte arquivo e pasta; 600 e 700 é o resultado de umask 077; 620 e 730 vem de subtrair dígitos sem a regra de que bit inexistente não se tira (6 menos 7 dá 0, não 2 ou 3)."
+    "comentario": "Certa: o arquivo parte de 666 e a pasta de 777; tirando 027, o arquivo fica 640 (rw-r-----) e a pasta 750 (rwxr-x---). As outras: 644 e 755 é o resultado de umask 022; 750 e 640 inverte arquivo e pasta; 600 e 700 é o resultado de umask 077; 620 e 730 vem de subtrair dígitos sem a regra de que bit inexistente não se tira (6 menos 7 dá 0, não 2 ou 3)."
   },
   {
     "id": "O082",
@@ -1271,7 +1271,7 @@
       "o GID do grupo principal e o shell de login"
     ],
     "correta": 2,
-    "comentario": "Certa: o formato é nome:senha:UID:GID:GECOS:pasta:shell; o 3º campo é o UID e o 7º, o shell de login. As outras: o GID é o 4º campo e a pasta pessoal é o 6º (/home/bruno); a senha seria o 2º campo, que tem x porque ela fica no /etc/shadow; dias desde a troca de senha é campo do /etc/shadow; o /etc/passwd guarda a pasta pessoal, não o diretório de trabalho atual."
+    "comentario": "Certa: o formato é nome:senha:UID:GID:GECOS:pasta:shell; o 3º campo é o UID e o 7º, o shell de login. As outras: o GID é o 4º campo e a pasta pessoal é o 6º (/home/bruno); a senha seria o 2º campo, que tem x porque ela fica no /etc/shadow; dias desde a troca de senha é campo do /etc/shadow; e o par UID e pasta pessoal acerta o 3º campo, mas a pasta pessoal é o 6º, não o último."
   },
   {
     "id": "O087",
@@ -1299,7 +1299,7 @@
       "kill PID envia SIGTERM (15), que o processo pode tratar; kill -9 envia SIGKILL"
     ],
     "correta": 4,
-    "comentario": "Certa: sem número, kill envia TERM (15), que o processo pode capturar e tratar; SIGKILL (9), assim como SIGSTOP, não pode ser capturado, bloqueado nem ignorado. No teste, um processo que ignorava TERM só terminou com KILL. As outras: o padrão é TERM, não KILL; SIGKILL não pode ser ignorado; -9 é SIGKILL; SIGSTOP apenas pausa o processo, que aparece com estado T e pode continuar com SIGCONT."
+    "comentario": "Certa: sem número, kill envia TERM (15), que o processo pode capturar e tratar; SIGKILL (9), assim como SIGSTOP, não pode ser capturado, bloqueado nem ignorado. Um processo que ignora TERM ainda pode ser encerrado com KILL. As outras: o padrão é TERM, não KILL; SIGKILL não pode ser ignorado; -9 é SIGKILL; SIGSTOP apenas pausa o processo, que aparece com estado T e pode continuar com SIGCONT."
   },
   {
     "id": "O089",
@@ -1460,7 +1460,7 @@
     "capitulo": "10-linux-administracao",
     "enunciado": "Analise as afirmativas sobre gerenciamento de pacotes.\nI. No Red Hat Enterprise Linux 9, yum é um apelido (alias) do dnf.\nII. O comando dpkg -L nginx informa qual pacote instalou o arquivo /usr/sbin/nginx.\nIII. O comando rpm -qa lista os pacotes instalados, função equivalente à de dpkg -l.\nIV. O comando dpkg -P remove o pacote e apaga também os seus arquivos de configuração.\nEstá correto o que se afirma em",
     "alternativas": [
-      "Apenas II e IV.",
+      "Todas estão corretas.",
       "Apenas I, III e IV.",
       "Apenas II, III e IV.",
       "Apenas I, II e III.",
@@ -1924,7 +1924,7 @@
     "alternativas": [
       "Apenas I, III e IV.",
       "Apenas I e IV.",
-      "Apenas I e II.",
+      "Todas estão corretas.",
       "Apenas I, II e III.",
       "Apenas II, III e IV."
     ],
@@ -2522,16 +2522,16 @@
   {
     "id": "O150",
     "capitulo": "16-android",
-    "enunciado": "No Android, todos os componentes abaixo podem ser ativados por uma intent, EXCETO",
+    "enunciado": "Sobre intents no Android, todas as afirmativas abaixo estão corretas, EXCETO:",
     "alternativas": [
-      "o service",
-      "a activity de outro aplicativo, exportada para isso",
-      "a activity",
-      "o broadcast receiver",
-      "o content provider"
+      "A intent é uma mensagem assíncrona usada para ativar componentes.",
+      "A intent explícita informa o nome do componente que deve ser ativado.",
+      "A intent implícita descreve a ação, e o sistema escolhe quem a atende.",
+      "Activities, services e broadcast receivers podem ser ativados por intents.",
+      "O content provider é ativado pela intent que o ContentResolver envia."
     ],
     "correta": 4,
-    "comentario": "A exceção é o content provider, acessado por meio de um ContentResolver. Os demais são ativados por intent: a activity (tela), o service (segundo plano), o broadcast receiver (avisos) e também uma activity exportada de outro aplicativo, como quando um app pede ao navegador que abra um link."
+    "comentario": "A exceção é a do content provider: ele não é ativado por intent; o app o acessa por meio de um ContentResolver. As outras estão certas: a intent é uma mensagem assíncrona; a explícita nomeia o componente; a implícita descreve a ação, como abrir um link; e ela ativa activities, services e broadcast receivers."
   },
   {
     "id": "O151",
