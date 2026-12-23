@@ -164,3 +164,27 @@ test('sequências: a votação por posição não entrega o gabarito', () => {
 test('enunciados não repetem os das questões reais de 2021', () => {
   for (const q of questoes) assert.doesNotMatch(q.enunciado, /bugfix123|f32\(|após um estudo de viabilidade|antes da sua entrega, qual norma/i, q.id);
 });
+
+// Revisão do PR 87.
+test('comentário não cita alternativa pela posição', () => {
+  const posicao = /(?<![\p{L}])(a|na) (primeira|segunda|terceira|quarta|quinta)(?![\p{L}])(?! (versão|chamada|maneira|entrega|iteração|edição))/iu;
+  for (const x of questoes) assert.doesNotMatch(x.comentario.split('As outras')[1] ?? '', posicao, x.id);
+});
+
+test('SW-CMM: a tabela lista tantas áreas-chave quantas o desenho anuncia', () => {
+  const bloco = caps['10'].slice(caps['10'].indexOf('SW-CMM 1.1'), caps['10'].indexOf('<h3>CMMI</h3>'));
+  for (const nivel of [2, 3, 4, 5]) {
+    const anunciado = Number(bloco.match(new RegExp(`>${nivel} [^<]+</text>\\s*<text[^>]*>[^<]*\\((\\d+) áreas\\)`))[1]);
+    const listado = bloco.match(new RegExp(`<tr><td>${nivel}</td><td>([^<]+)</td></tr>`))[1].split(';').length;
+    assert.equal(listado, anunciado, `nível ${nivel}`);
+  }
+});
+
+test('uma afirmativa não entrega outra questão, e "I, II, III e IV" não denuncia o gabarito', () => {
+  const q = Object.fromEntries(questoes.map((x) => [x.id, x]));
+  assert.doesNotMatch(q.E155.enunciado, /volta ao Product Backlog/);
+  assert.doesNotMatch(q.E034.enunciado, /viabilidade/);
+  const com = assertivas.filter((x) => x.alternativas.includes('I, II, III e IV.'));
+  const certas = com.filter((x) => x.alternativas[x.correta] === 'I, II, III e IV.');
+  assert.ok(com.length >= 4 && certas.length * 2 <= com.length, `certa em ${certas.length} de ${com.length}`);
+});

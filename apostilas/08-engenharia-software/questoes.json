@@ -214,7 +214,7 @@
   "capitulo": "02-modelos-de-processo",
   "enunciado": "Analise as assertivas sobre o desenvolvimento incremental:\nI. Cada incremento acrescenta funcionalidades a uma versão que já funciona.\nII. O custo de acomodar mudanças de requisitos tende a ser menor que no cascata.\nIII. A estrutura do sistema tende a melhorar sozinha, sem refatoração.\nIV. O processo é mais visível para o gerente que o dirigido a planos, pois cada versão sai muito documentada.\nQuais estão corretas?",
   "alternativas": [
-   "Apenas III e IV.",
+   "I, II, III e IV.",
    "Apenas I e III.",
    "Apenas I, II e III.",
    "Apenas II, III e IV.",
@@ -450,7 +450,7 @@
  {
   "id": "E155",
   "capitulo": "03-metodos-ageis",
-  "enunciado": "Analise as assertivas sobre o Scrum do Guia de 2020:\nI. Scrum é um framework leve para gerar valor por soluções adaptativas a problemas complexos.\nII. Item que não atende à Definição de Pronto volta ao Product Backlog.\nIII. O Sprint Backlog tem como compromisso a Meta da Sprint.\nIV. Review e Retrospective fazem parte da Sprint.\nQuais estão corretas?",
+  "enunciado": "Analise as assertivas sobre o Scrum do Guia de 2020:\nI. Scrum é um framework leve para gerar valor por soluções adaptativas a problemas complexos.\nII. Os pilares do empirismo no Scrum são transparência, inspeção e adaptação.\nIII. O Sprint Backlog tem como compromisso a Meta da Sprint.\nIV. Review e Retrospective fazem parte da Sprint.\nQuais estão corretas?",
   "alternativas": [
    "Apenas I e IV.",
    "Apenas I, III e IV.",
@@ -459,7 +459,7 @@
    "I, II, III e IV."
   ],
   "correta": 4,
-  "comentario": "Certa: as quatro. A I é o centro da definição do Guia; a II é a regra do item não concluído; a III é o compromisso do Sprint Backlog; a IV vale porque a Sprint é o evento que contém os demais."
+  "comentario": "Certa: as quatro. A I é o centro da definição do Guia; a II lista os três pilares do empirismo; a III é o compromisso do Sprint Backlog; a IV vale porque a Sprint é o evento que contém os demais."
  },
  {
   "id": "E031",
@@ -506,7 +506,7 @@
  {
   "id": "E034",
   "capitulo": "04-engenharia-de-requisitos",
-  "enunciado": "Analise as assertivas sobre o processo de engenharia de requisitos:\nI. A validação verifica se os requisitos descrevem o sistema que o cliente realmente quer.\nII. A gerência de requisitos só começa depois que o documento final é aprovado.\nIII. A etnografia ajuda a descobrir requisitos que as pessoas não sabem explicar.\nIV. O estudo de viabilidade vem antes da elicitação.\nQuais estão corretas?",
+  "enunciado": "Analise as assertivas sobre o processo de engenharia de requisitos:\nI. A validação verifica se os requisitos descrevem o sistema que o cliente realmente quer.\nII. A gerência de requisitos só começa depois que o documento final é aprovado.\nIII. A etnografia ajuda a descobrir requisitos que as pessoas não sabem explicar.\nIV. O processo é iterativo, e as suas atividades se repetem.\nQuais estão corretas?",
   "alternativas": [
    "Apenas II, III e IV.",
    "Apenas I e II.",
@@ -515,7 +515,7 @@
    "Apenas III e IV."
   ],
   "correta": 3,
-  "comentario": "Certa: I, III e IV. A II é falsa: a gerência acompanha todo o processo. A I é o objetivo da validação; a III é o ganho da observação do trabalho real; a IV reflete a ordem estudo de viabilidade e depois elicitação."
+  "comentario": "Certa: I, III e IV. A II é falsa: a gerência acompanha todo o processo. A I é o objetivo da validação; a III é o ganho da observação do trabalho real; a IV vale porque se volta a levantar e a analisar conforme o entendimento avança."
  },
  {
   "id": "E035",
@@ -837,7 +837,7 @@
    "Erro de compilação, pois a condição tem dois testes"
   ],
   "correta": 2,
-  "comentario": "Certa: na primeira chamada a guarda é falsa (80 não é maior ou igual a 100), então o estado segue \"Novo\"; na segunda a guarda é verdadeira e o estado vira \"Pago\". As outras: \"Novo Novo\" ignora a segunda chamada; \"Pago Pago\" ignora que a guarda falhou na primeira; \"Pago Novo\" inverte a ordem e voltaria de estado sem transição para isso; o código compila, pois && combina duas condições normalmente."
+  "comentario": "Certa: na primeira chamada a guarda é falsa (80 não é maior ou igual a 100), então o estado segue \"Novo\"; na segunda a guarda é verdadeira e o estado vira \"Pago\". As outras: \"Novo Novo\" ignora a segunda chamada; \"Pago Pago\" ignora que a guarda falhou na primeira chamada; \"Pago Novo\" inverte a ordem e voltaria de estado sem transição para isso; o código compila, pois && combina duas condições normalmente."
  },
  {
   "id": "E056",
@@ -1098,7 +1098,7 @@
   "alternativas": [
    "Apenas II, III e IV.",
    "Apenas I, II e III.",
-   "Apenas I e III.",
+   "I, II, III e IV.",
    "Apenas III e IV.",
    "Apenas I, II e IV."
   ],
@@ -1783,7 +1783,7 @@
   "enunciado": "Analise as assertivas sobre a taxonomia de Chikofsky e Cross:\nI. Engenharia reversa cria representações em nível mais alto de abstração, sem alterar o sistema.\nII. Reengenharia altera o sistema para reconstituí-lo numa nova forma.\nIII. Reestruturação muda o comportamento externo do sistema.\nIV. Engenharia reversa entrega uma nova versão do código em produção.\nQuais estão corretas?",
   "alternativas": [
    "Apenas I, II e IV.",
-   "Apenas I e III.",
+   "I, II, III e IV.",
    "Apenas II, III e IV.",
    "Apenas III e IV.",
    "Apenas I e II."
@@ -2195,7 +2195,7 @@
    "O Mocha é um framework de testes de PHP baseado na família xUnit."
   ],
   "correta": 2,
-  "comentario": "Certa: Mocha é o executor, com describe e it; Unit.js é a biblioteca de asserções que roda dentro dele. As outras: a segunda troca os papéis; o framework xUnit de PHP é o PHPUnit; o Unit.js roda em Node.js e no navegador; o Mocha não depende de PHPUnit."
+  "comentario": "Certa: Mocha é o executor, com describe e it; Unit.js é a biblioteca de asserções que roda dentro dele. As outras: dizer que o Unit.js organiza e o Mocha faz as asserções troca os papéis; o framework xUnit de PHP é o PHPUnit; o Unit.js roda em Node.js e no navegador; o Mocha não depende de PHPUnit."
  },
  {
   "id": "E143",
@@ -2279,7 +2279,7 @@
    "idade > 18 ? 'adulto' : 'menor'"
   ],
   "correta": 2,
-  "comentario": "Certa: 17 dá menor e 18 dá adulto, e as duas comparações do assert ficam verdadeiras. As outras: com maior que 18, a idade 18 vira menor; com o corte em 17, a idade 17 vira adulto; a quarta inverte os dois resultados; a quinta classifica 18 como menor. Em qualquer desses casos o assert lança erro."
+  "comentario": "Certa: 17 dá menor e 18 dá adulto, e as duas comparações do assert ficam verdadeiras. As outras: com maior que 18, a idade 18 vira menor; com o corte em 17, a idade 17 vira adulto; com \"menor que 18\" devolvendo adulto, os dois resultados se invertem; com \"menor ou igual a 18\", a idade 18 é classificada como menor. Em qualquer desses casos o assert lança erro."
  },
  {
   "id": "E169",
@@ -2391,7 +2391,7 @@
    "Parcialmente Gerenciado, Gerenciado, Definido, Gerenciado e Em Otimização."
   ],
   "correta": 2,
-  "comentario": "Certa: no CMM o nível 2 é Repetível e o 4 é Gerenciado. As outras: a segunda lista é a do CMMI; a terceira mistura nomes de níveis de capacidade; a quarta troca Repetível com Definido; a quinta usa nomes do MPS.BR."
+  "comentario": "Certa: no CMM o nível 2 é Repetível e o 4 é Gerenciado. As outras: a lista com Gerenciado Quantitativamente é a do CMMI; a que começa em Incompleto mistura nomes de níveis de capacidade; pôr Definido antes de Repetível troca os níveis 2 e 3; Parcialmente Gerenciado é nome do MPS.BR."
  },
  {
   "id": "E161",
