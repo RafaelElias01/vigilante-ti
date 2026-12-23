@@ -1,6 +1,6 @@
 <h2>Qualidade de software, normas e maturidade</h2>
 
-<p>Qualidade de software tem dois lados: o <strong>produto</strong> (o sistema entregue) e o <strong>processo</strong> (o jeito como a equipe trabalha). Aqui estão a ISO/IEC 25010, garantia e controle da qualidade, revisões, custo da qualidade, CMMI e MPS.BR.</p>
+<p>Qualidade de software tem dois lados: o <strong>produto</strong> (o sistema entregue) e o <strong>processo</strong> (o jeito como a equipe trabalha). Aqui estão a ISO/IEC 9126 e a 25010, o CMM, garantia e controle da qualidade, revisões, custo da qualidade, CMMI e MPS.BR.</p>
 
 <h3>Produto × processo</h3>
 <ul>
@@ -10,6 +10,7 @@
 
 <h3>ISO/IEC 9126 e ISO/IEC 25010</h3>
 <p>A <strong>ISO/IEC 9126</strong> foi a antecessora: tinha 6 características (funcionalidade, confiabilidade, usabilidade, eficiência, manutenibilidade e portabilidade). Ela foi substituída pela <strong>ISO/IEC 25010</strong>, que faz parte da série ISO/IEC 25000 (SQuaRE).</p>
+<p>Atenção: o edital do cargo pede a <strong>9126</strong>, e a Fundatec cobrou a 9126 em 2021. Estude as duas e responda pela norma que o enunciado citar.</p>
 <p>A 9126 tem <strong>quatro partes</strong>: o modelo de qualidade (9126-1), as métricas externas (aplicáveis ao software em execução), as métricas internas (que não dependem da execução) e as métricas de qualidade em uso. O modelo da parte 1 divide cada característica em subcaracterísticas:</p>
 <svg viewBox="0 0 620 312" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>ISO/IEC 9126-1: seis características e suas subcaracterísticas. Funcionalidade: adequação, acurácia, interoperabilidade, segurança de acesso, conformidade. Confiabilidade: maturidade, tolerância a falhas, recuperabilidade, conformidade. Usabilidade: inteligibilidade, apreensibilidade, operacionalidade, atratividade, conformidade. Eficiência: comportamento no tempo, utilização de recursos, conformidade. Manutenibilidade: analisabilidade, modificabilidade, estabilidade, testabilidade, conformidade. Portabilidade: adaptabilidade, instalabilidade, coexistência, substituibilidade, conformidade. Total de 27 subcaracterísticas, seis delas de conformidade.</title>
@@ -128,7 +129,7 @@
 <ul>
 <li><strong>Garantia da qualidade</strong> (QA): olha o <strong>processo</strong>. Dá confiança de que os requisitos de qualidade serão cumpridos. Foco em <strong>prevenir</strong> defeitos: padrões, auditorias de processo, treinamento.</li>
 <li><strong>Controle da qualidade</strong> (QC): olha o <strong>produto</strong>. Verifica se o resultado cumpre os requisitos. Foco em <strong>detectar</strong> defeitos: testes, inspeções do artefato.</li>
-<li>O controle é uma parte das atividades de garantia.</li>
+<li>Na ISO 9000:2015, as duas são <strong>partes da gestão da qualidade</strong>; uma não fica dentro da outra.</li>
 </ul>
 
 <h3>Revisões: do informal à inspeção</h3>
@@ -158,8 +159,42 @@
 </table>
 <p>Prevenção e avaliação são o custo de fazer certo; as falhas são o custo da má qualidade.</p>
 
+<h3>CMM (SW-CMM 1.1): o modelo anterior ao CMMI</h3>
+<p>O edital pede "CMM, CMMI e MPS.BR". O <strong>SW-CMM</strong> (Capability Maturity Model for Software), do SEI, mede a maturidade do processo de software em <strong>5 níveis</strong>. Do nível 2 em diante, cada um tem <strong>áreas-chave de processo</strong> (KPA).</p>
+<svg viewBox="0 0 620 324" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os cinco níveis do SW-CMM. 1 Inicial: processo improvisado, sem áreas-chave. 2 Repetível: gestão básica de projetos, 6 áreas-chave. 3 Definido: processo padrão da organização, 7 áreas-chave. 4 Gerenciado: processo e produto medidos, 2 áreas-chave. 5 Em otimização: melhoria contínua, 3 áreas-chave</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">SW-CMM: cinco níveis (leia de cima para baixo, do 1 ao 5)</text>
+<rect x="10" y="32" width="600" height="50" rx="8" fill="#0b4f8f"/>
+<text x="310" y="53" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">1 Inicial</text>
+<text x="310" y="72" font-size="12" fill="#ffffff" text-anchor="middle">improvisado; sucesso depende de pessoas; sem área-chave</text>
+<rect x="10" y="90" width="600" height="50" rx="8" fill="#2e7d32"/>
+<text x="310" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">2 Repetível</text>
+<text x="310" y="130" font-size="12" fill="#ffffff" text-anchor="middle">gestão básica de projetos: repete o que já deu certo (6 áreas)</text>
+<rect x="10" y="148" width="600" height="50" rx="8" fill="#b5562b"/>
+<text x="310" y="169" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">3 Definido</text>
+<text x="310" y="188" font-size="12" fill="#ffffff" text-anchor="middle">processo padrão da organização, adaptado a cada projeto (7 áreas)</text>
+<rect x="10" y="206" width="600" height="50" rx="8" fill="#6a3d9a"/>
+<text x="310" y="227" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">4 Gerenciado</text>
+<text x="310" y="246" font-size="12" fill="#ffffff" text-anchor="middle">processo e produto controlados com números (2 áreas)</text>
+<rect x="10" y="264" width="600" height="50" rx="8" fill="#b3261e"/>
+<text x="310" y="285" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">5 Em otimização</text>
+<text x="310" y="304" font-size="12" fill="#ffffff" text-anchor="middle">melhoria contínua e prevenção de defeitos (3 áreas)</text>
+</svg>
+<table>
+<thead><tr><th>Nível</th><th>Áreas-chave</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>gerência de requisitos; planejamento do projeto; acompanhamento do projeto; gerência de subcontratação; garantia da qualidade; gerência de configuração</td></tr>
+<tr><td>3</td><td>foco no processo da organização; definição do processo da organização; treinamento; gerência de software integrada; engenharia de produto; coordenação entre grupos; revisões por pares</td></tr>
+<tr><td>4</td><td>gerência quantitativa do processo; gerência da qualidade de software</td></tr>
+<tr><td>5</td><td>prevenção de defeitos; gerência de mudança de tecnologia; gerência de mudança de processo</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>Não confunda: no <strong>CMM</strong> o nível 2 é <strong>Repetível</strong> e o 4 é <strong>Gerenciado</strong>; no <strong>CMMI</strong> o 2 é <strong>Gerenciado</strong> e o 4 é <strong>Gerenciado Quantitativamente</strong>.</p>
+</div>
+
 <h3>CMMI</h3>
-<p>O CMMI reúne boas práticas de processo; hoje é mantido pelo CMMI Institute (ISACA). Duas fases caem em prova:</p>
+<p>O CMMI reúne boas práticas de processo; hoje é mantido pelo CMMI Institute (ISACA). Duas fases:</p>
 <ul>
 <li><strong>CMMI-DEV v1.3 (2010)</strong>: 22 áreas de processo e duas representações. A <strong>por estágios</strong> dá um <strong>nível de maturidade</strong> de 1 a 5 para a organização. A <strong>contínua</strong> dá um <strong>nível de capacidade</strong> de 0 a 3 para cada área de processo (0 incompleto, 1 executado, 2 gerenciado, 3 definido).</li>
 <li><strong>CMMI V2.0 (2018) e 3.0 (2023)</strong>: modelo único, com áreas de prática; acabou a separação das representações. A maturidade vai de <strong>0 (incompleto)</strong> a 5. A 3.0 trouxe domínios novos, como gestão de dados e de pessoas.</li>
@@ -184,9 +219,33 @@
 <line x1="10" y1="236" x2="608" y2="236" stroke="#17202a" stroke-width="2"/>
 </svg>
 
+<h4>Áreas de processo do CMMI-DEV 1.3 por nível</h4>
+<table>
+<thead><tr><th>Nível</th><th>Áreas de processo (siglas em inglês)</th></tr></thead>
+<tbody>
+<tr><td>2 (7)</td><td>REQM, PP, PMC, SAM, MA, PPQA, CM</td></tr>
+<tr><td>3 (11)</td><td>RD, TS, PI, VER, VAL, OPF, OPD, OT, IPM (gestão integrada de projeto), RSKM (riscos), DAR (análise de decisão)</td></tr>
+<tr><td>4 (2)</td><td>OPP (desempenho do processo da organização), QPM (gestão quantitativa do projeto)</td></tr>
+<tr><td>5 (2)</td><td>OPM (gestão do desempenho organizacional), CAR (análise causal e resolução)</td></tr>
+</tbody>
+</table>
+
 <h3>MPS.BR</h3>
 <p>O MPS.BR (Melhoria de Processo do Software Brasileiro) é o programa brasileiro coordenado pela <strong>Softex</strong>. Para software, o modelo de referência é o <strong>MR-MPS-SW</strong>. O guia vigente é o <strong>Guia Geral MPS de Software:2024</strong> (junho de 2024), alinhado ao CMMI 3.0. Há também modelos para serviços (MPS-SV) e gestão de pessoas (MPS-RH).</p>
 <p>O MR-MPS-SW tem <strong>7 níveis de maturidade</strong>, de <strong>G</strong> (o mais baixo) a <strong>A</strong> (o mais alto): mais degraus que o CMMI, para subir aos poucos. Cada nível inclui o que os de baixo exigem. No Guia Geral de 2016, o nível G é composto por Gerência de Projetos (GPR) e Gerência de Requisitos (GRE).</p>
+<table>
+<thead><tr><th>Nível (Guia 2016)</th><th>Processos que entram</th></tr></thead>
+<tbody>
+<tr><td>G</td><td>Gerência de Projetos (GPR), Gerência de Requisitos (GRE)</td></tr>
+<tr><td>F</td><td>Aquisição (AQU), Gerência de Configuração (GCO), Garantia da Qualidade (GQA), Gerência de Portfólio de Projetos (GPP), Medição (MED)</td></tr>
+<tr><td>E</td><td>Avaliação e Melhoria do Processo (AMP), Definição do Processo (DFP), Gerência de Recursos Humanos (GRH), Gerência de Reutilização (GRU); GPR evolui</td></tr>
+<tr><td>D</td><td>Desenvolvimento de Requisitos (DRE), Integração do Produto (ITP), Projeto e Construção do Produto (PCP), Validação (VAL), Verificação (VER)</td></tr>
+<tr><td>C</td><td>Desenvolvimento para Reutilização (DRU), Gerência de Decisões (GDE), Gerência de Riscos (GRI)</td></tr>
+<tr><td>B</td><td>sem processo novo; GPR evolui para a gestão quantitativa</td></tr>
+<tr><td>A</td><td>sem processo novo</td></tr>
+</tbody>
+</table>
+<p>A tabela é do Guia Geral de 2016; a versão de 2024 reorganizou processos, então confira o ano no enunciado.</p>
 
 <svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Os sete níveis do MR-MPS-SW como barras que crescem de baixo para cima: G Parcialmente Gerenciado, F Gerenciado, E Parcialmente Definido, D Largamente Definido, C Definido, B Gerenciado Quantitativamente e A Em Otimização; a seta indica maturidade crescente de G para A</title>
@@ -224,6 +283,17 @@
 <li>No walkthrough quem conduz é o autor; na inspeção quem conduz é o moderador.</li>
 <li>CMMI v1.3: maturidade de 1 a 5 (estágios) e capacidade de 0 a 3 (contínua). O nível 0 de maturidade só existe a partir da V2.0.</li>
 <li>No MPS.BR o nível mais alto é A e o mais baixo é G, ao contrário da ordem alfabética.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec pediu a norma para avaliar características de qualidade do produto antes da entrega (PGE-RS 2021, Q35): a resposta foi a ISO/IEC 9126, com 12207, 15504, 20000 e 27001 como distratores.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "a 12207 avalia as características de qualidade do produto". ✔ <strong>Certo:</strong> a 12207 é de processos de ciclo de vida; produto é 9126 (hoje 25010).</li>
+<li>✘ <strong>Errado:</strong> "no CMM o nível 2 se chama Gerenciado". ✔ <strong>Certo:</strong> chama-se Repetível; Gerenciado no nível 2 é o CMMI.</li>
+<li>✘ <strong>Errado:</strong> "o controle da qualidade é parte da garantia". ✔ <strong>Certo:</strong> os dois são partes da gestão da qualidade.</li>
+<li>✘ <strong>Errado:</strong> "no MPS.BR o nível A é o inicial". ✔ <strong>Certo:</strong> o inicial é o G; A é o mais alto.</li>
 </ul>
 </div>
 

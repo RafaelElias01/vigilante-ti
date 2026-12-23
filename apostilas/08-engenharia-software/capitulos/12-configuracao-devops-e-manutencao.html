@@ -111,8 +111,30 @@ git tag v1.2.0                   # marca a versão</code></pre>
 <rect x="10" y="156" width="600" height="26" rx="4" fill="#6a3d9a"/><text x="310" y="174" font-size="13" fill="#ffffff" text-anchor="middle">Implantação contínua: produção automática</text>
 </svg>
 
+<h3>Implantação de um sistema novo</h3>
+<p>Trocar o sistema antigo pelo novo é parte da implantação. Há quatro estratégias clássicas.</p>
+<svg viewBox="0 0 620 266" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Estratégias de troca de sistema. Direta: desliga o antigo numa data e liga o novo, barata e arriscada. Paralela: os dois funcionam juntos por um período, segura e cara. Piloto: um grupo usa primeiro. Faseada: as funções passam para o novo aos poucos</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quatro formas de trocar o sistema</text>
+<rect x="10" y="32" width="600" height="50" rx="8" fill="#0b4f8f"/>
+<text x="310" y="53" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Direta</text>
+<text x="310" y="72" font-size="12" fill="#ffffff" text-anchor="middle">desliga o antigo numa data: mais barata e mais arriscada</text>
+<rect x="10" y="90" width="600" height="50" rx="8" fill="#2e7d32"/>
+<text x="310" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Paralela</text>
+<text x="310" y="130" font-size="12" fill="#ffffff" text-anchor="middle">antigo e novo juntos por um tempo: mais segura e mais cara</text>
+<rect x="10" y="148" width="600" height="50" rx="8" fill="#b5562b"/>
+<text x="310" y="169" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Piloto</text>
+<text x="310" y="188" font-size="12" fill="#ffffff" text-anchor="middle">um grupo de usuários começa antes dos demais</text>
+<rect x="10" y="206" width="600" height="50" rx="8" fill="#6a3d9a"/>
+<text x="310" y="227" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Faseada</text>
+<text x="310" y="246" font-size="12" fill="#ffffff" text-anchor="middle">as funções do antigo passam para o novo aos poucos</text>
+</svg>
+<div class="exemplo">
+<p>Folha de pagamento calculada nos dois sistemas por três meses, para comparar os valores: implantação <strong>paralela</strong>.</p>
+</div>
+
 <h3>DevOps</h3>
-<p>DevOps é cultura e prática que aproxima desenvolvimento (Dev) e operação (Ops) para entregar valor com rapidez e estabilidade. Dois modelos caem em prova:</p>
+<p>DevOps é cultura e prática que aproxima desenvolvimento (Dev) e operação (Ops) para entregar valor com rapidez e estabilidade. Dois modelos:</p>
 <ul>
 <li><strong>CALMS</strong>: <strong>C</strong>ultura, <strong>A</strong>utomação, <strong>L</strong>ean (enxuto), <strong>M</strong>edição e compartilhamento (<strong>S</strong>haring).</li>
 <li><strong>As três maneiras</strong> (The DevOps Handbook): 1ª <strong>fluxo</strong> rápido da esquerda para a direita (Dev → Ops → cliente); 2ª <strong>feedback</strong> rápido e constante da direita para a esquerda; 3ª cultura de <strong>aprendizado contínuo e experimentação</strong>.</li>
@@ -132,7 +154,7 @@ git tag v1.2.0                   # marca a versão</code></pre>
 </table>
 <p>Atenção: função nova muda de nome conforme a fonte. A 14764:2022 chama de aditiva. Muitos livros a põem na perfectiva; outros falam em manutenção evolutiva. A norma define ainda a <strong>emergencial</strong>: mudança não programada que mantém o sistema no ar até a corretiva.</p>
 
-<h4>Leis de Lehman (as mais cobradas)</h4>
+<h4>Leis de Lehman (quatro delas)</h4>
 <ul>
 <li><strong>Mudança contínua</strong>: sistema usado no mundo real precisa ser adaptado sempre, senão fica cada vez menos satisfatório.</li>
 <li><strong>Complexidade crescente</strong>: a complexidade aumenta, a menos que se trabalhe para reduzi-la.</li>
@@ -160,6 +182,17 @@ git tag v1.2.0                   # marca a versão</code></pre>
 </ul>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec cobrou o diagrama de integração, entrega e implantação contínuas (PGE-RS 2021, Q39) e a sequência de comandos Git para trazer um branch (PGE-RS 2021, Q40).</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o merge é feito estando no branch de origem". ✔ <strong>Certo:</strong> primeiro se vai ao branch de destino (checkout) e então se faz o merge da origem.</li>
+<li>✘ <strong>Errado:</strong> "entrega contínua publica sozinha". ✔ <strong>Certo:</strong> deixa pronto, com publicação manual; quem publica sozinha é a implantação contínua.</li>
+<li>✘ <strong>Errado:</strong> "commit envia ao servidor". ✔ <strong>Certo:</strong> commit é local; push envia.</li>
+<li>✘ <strong>Errado:</strong> "piloto divide as funções". ✔ <strong>Certo:</strong> piloto divide os usuários; dividir funções é a faseada.</li>
+</ul>
+</div>
+
 <div class="resumo">
 <ul>
 <li>GCS: identificação, controle de mudanças, relato de status, auditoria e liberação.</li>
@@ -170,6 +203,6 @@ git tag v1.2.0                   # marca a versão</code></pre>
 <li>CI integra pelo menos todo dia com build e testes automáticos.</li>
 <li>DevOps: CALMS e as três maneiras (fluxo, feedback, aprendizado).</li>
 <li>Manutenção corretiva, adaptativa, perfectiva e preventiva; a ISO/IEC/IEEE 14764:2022 acrescenta a aditiva.</li>
-<li>Lehman: mudança contínua e complexidade crescente são as leis mais cobradas.</li>
+<li>Lehman: o sistema precisa mudar sempre e fica mais complexo se ninguém agir.</li>
 </ul>
 </div>

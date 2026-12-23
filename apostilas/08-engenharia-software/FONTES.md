@@ -421,3 +421,17 @@ Todas as páginas abaixo foram baixadas inteiras com curl (data de acesso 22/12/
 ## Questões novas e complemento (22/12/2026)
 
 - Cap. 10, características e qualidade em uso da 9126 (e E148 a E153): https://pt.wikipedia.org/wiki/ISO/IEC_9126, que transcreve a NBR ISO/IEC 9126-1 — "quatro características: eficácia, produtividade, segurança e satisfação"; definições das subcaracterísticas. Definições das seis características resumidas também de https://en.wikipedia.org/wiki/ISO/IEC_9126. Fontes secundárias: a norma é paga e não foi aberta.
+
+## Correções da auditoria de 22/12/2026 (fontes abertas nessa data)
+
+- Scrum, definição e item não concluído: https://scrumguides.org/scrum-guide.html — "Scrum is a lightweight framework that helps people, teams and organizations generate value through adaptive solutions for complex problems." / "it cannot be released or even presented at the Sprint Review. Instead, it returns to the Product Backlog for future consideration."
+- SW-CMM 1.1, níveis e áreas-chave (cap. 10, E160, E161): CMU/SEI-93-TR-024, https://www.sei.cmu.edu/documents/1092/1993_005_001_16211.pdf (seção 3.3 e apêndice A). Nomes em português são tradução própria.
+- MPS-SW 2016, processos por nível (cap. 10): Guia Geral MPS de Software:2016, Tabela 8-1, cópia em https://leomurta.github.io/courses/es2/MPS.BR_Guia_Geral_Software_2016-com-ISBN.pdf. A lista do guia de 2024 continua NÃO CONFERIDA.
+- CMMI-DEV 1.3, áreas por nível (cap. 10): https://en.wikipedia.org/wiki/Capability_Maturity_Model_Integration (17 áreas do núcleo, apoio) mais as cinco de Engenharia (nível 3) já listadas no cap. 15. O relatório CMU/SEI-2010-TR-033 não abriu nesta data.
+- ISO 9000:2015, itens 3.3.6 e 3.3.7 (cap. 10): https://law.resource.org/pub/us/cfr/ibr/inc/iso/iso.9000.2015.pdf — garantia e controle são "part of quality management".
+- ISO/IEC 12207:1995, três classes e processos (cap. 01, E170): sumário da norma em https://www.math.unipd.it/~tullio/IS-1/2007/Approfondimenti/12207.pdf (apoio 6.1 a 6.8, organizacionais 7.1 a 7.4) e https://en.wikipedia.org/wiki/ISO/IEC_12207 (cinco primários).
+- ISO/IEC 15504, partes, atributos, escala N/P/L/F e usos (cap. 15, E169): https://en.wikipedia.org/wiki/ISO/IEC_15504 (fonte secundária; a norma é paga). Nomes dos atributos em português: tradução própria.
+- Unit.js, require e test.assert (cap. 15, E168): https://github.com/unitjs/unit.js — "const test = require('unit.js');".
+- Java, classe e método final (cap. 07, E157): https://docs.oracle.com/javase/tutorial/java/IandI/final.html
+- Estratégias de troca de sistema (cap. 12, E163): https://workforce.libretexts.org/Courses/Evergreen_Valley_College/Information_Systems_for_Business_2e/10%3A_Information_Systems_Development/10.04%3A_Implementation_Methodologies (doutrina).
+- Questões da Fundatec citadas nos capítulos: `provas-fundatec.json` (só assunto e número).

@@ -37,6 +37,35 @@
 <li>"ISO/IEC 15504 has been superseded by ISO/IEC 33001:2015": hoje vale a série ISO/IEC 33000. No Guia Geral do MPS.BR de 2016, a definição dos processos do MR-MPS-SW segue os requisitos da ISO/IEC 15504-2.</li>
 </ul>
 
+<h4>Estrutura, modelos, emprego e uso</h4>
+<ul>
+<li><strong>Partes:</strong> 1 conceitos; 2 requisitos de avaliação (normativa); 3 orientação; 4 melhoria e determinação de capacidade; 5 modelo de avaliação para software; 6 para sistemas.</li>
+<li><strong>Dois usos:</strong> <strong>melhorar</strong> os próprios processos e <strong>determinar a capacidade</strong> de um fornecedor.</li>
+<li><strong>Escala de cada atributo:</strong> N, P, L, F (não, parcialmente, largamente e totalmente atingido): até 15%, mais de 15 a 50%, mais de 50 a 85% e mais de 85%.</li>
+</ul>
+<svg viewBox="0 0 620 324" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Nove atributos de processo da ISO/IEC 15504. Nível 1: PA 1.1 execução do processo. Nível 2: PA 2.1 gestão da execução e PA 2.2 gestão dos produtos de trabalho. Nível 3: PA 3.1 definição e PA 3.2 implantação. Nível 4: PA 4.1 medição e PA 4.2 controle. Nível 5: PA 5.1 inovação e PA 5.2 otimização. O nível 0 não tem atributo</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Atributos de processo (PA) por nível de capacidade</text>
+<rect x="10" y="32" width="600" height="50" rx="8" fill="#0b4f8f"/>
+<text x="310" y="53" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Nível 1: executado</text>
+<text x="310" y="72" font-size="12" fill="#ffffff" text-anchor="middle">PA 1.1 execução do processo</text>
+<rect x="10" y="90" width="600" height="50" rx="8" fill="#2e7d32"/>
+<text x="310" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Nível 2: gerenciado</text>
+<text x="310" y="130" font-size="12" fill="#ffffff" text-anchor="middle">PA 2.1 gestão da execução; PA 2.2 gestão dos produtos de trabalho</text>
+<rect x="10" y="148" width="600" height="50" rx="8" fill="#b5562b"/>
+<text x="310" y="169" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Nível 3: estabelecido</text>
+<text x="310" y="188" font-size="12" fill="#ffffff" text-anchor="middle">PA 3.1 definição; PA 3.2 implantação do processo</text>
+<rect x="10" y="206" width="600" height="50" rx="8" fill="#6a3d9a"/>
+<text x="310" y="227" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Nível 4: previsível</text>
+<text x="310" y="246" font-size="12" fill="#ffffff" text-anchor="middle">PA 4.1 medição; PA 4.2 controle do processo</text>
+<rect x="10" y="264" width="600" height="50" rx="8" fill="#b3261e"/>
+<text x="310" y="285" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Nível 5: em otimização</text>
+<text x="310" y="304" font-size="12" fill="#ffffff" text-anchor="middle">PA 5.1 inovação; PA 5.2 otimização do processo</text>
+</svg>
+<div class="exemplo">
+<p>Um órgão avalia a fornecedora antes de contratar (determinação de capacidade); a fornecedora usa o mesmo resultado para melhorar (melhoria de processo).</p>
+</div>
+
 <h3>CMMI: áreas de processo e categorias</h3>
 <table>
 <thead><tr><th>Categoria (CMMI-DEV 1.3)</th><th>Exemplos de áreas de processo</th><th>Nível de maturidade</th></tr></thead>
@@ -114,14 +143,22 @@ final class CertidaoTest extends TestCase {
 }
 
 // Mocha com Unit.js
+const test = require('unit.js');
+function soma(a, b) { return a + b; }
+
 describe('soma', function () {
   it('soma dois números', function () {
     test.number(soma(2, 3)).is(5);
+    test.assert(soma(2, 2) === 4);   // passa
   });
 });</code></pre>
 <ul>
+<li><code>require('unit.js')</code> carrega a biblioteca; sem essa linha, <code>test</code> não existe.</li>
+<li><code>test.assert(expressão)</code> passa quando a expressão é verdadeira e lança erro quando é falsa. O operador <code>%</code> dá o resto da divisão (<code>7 % 2</code> é 1).</li>
+</ul>
+<ul>
 <li>"Unit.js is an assertion library for Javascript, running on Node.js and the browser" e "works with any test runner and unit testing framework like Mocha, Jasmine".</li>
-<li>Diferença que cai: <strong>Mocha</strong> executa e organiza os testes; <strong>Unit.js</strong> faz as asserções. <strong>PHPUnit</strong> faz as duas coisas para PHP.</li>
+<li>Diferença central: <strong>Mocha</strong> executa e organiza os testes; <strong>Unit.js</strong> faz as asserções. <strong>PHPUnit</strong> faz as duas coisas para PHP.</li>
 </ul>
 
 <h3>GitLab e pipeline de implantação</h3>
@@ -172,11 +209,26 @@ describe('soma', function () {
 </ul>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec cobrou um teste em JavaScript com Unit.js, pedindo o trecho que faz o <code>test.assert</code> passar (PGE-RS 2021, Q41).</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o Unit.js executa e agrupa os testes com describe e it". ✔ <strong>Certo:</strong> isso é o Mocha; o Unit.js faz as asserções.</li>
+<li>✘ <strong>Errado:</strong> "o % devolve o quociente da divisão". ✔ <strong>Certo:</strong> devolve o resto.</li>
+<li>✘ <strong>Errado:</strong> "a 15504 mede a maturidade do produto". ✔ <strong>Certo:</strong> avalia processos, por capacidade.</li>
+<li>✘ <strong>Errado:</strong> "teste de estresse usa a carga esperada". ✔ <strong>Certo:</strong> essa é a carga; estresse vai além.</li>
+</ul>
+</div>
+
 <div class="resumo">
 <ul>
 <li>Avaliação de processo: SPICE por capacidade, CMMI por áreas e níveis.</li>
 <li>Qualidade de código: revisão, análise estática, cobertura e código limpo.</li>
 <li>Desempenho se testa com carga, estresse, pico e resistência.</li>
 <li>Pipeline automatiza build, testes e implantação.</li>
+<li>15504: processo × capacidade (0 a 5), 9 atributos, escala N, P, L, F.</li>
+<li>Usos da 15504: melhoria e determinação de capacidade; sucedida pela 33000.</li>
+<li>Unit.js: require, test.assert; Mocha: describe e it; PHPUnit: TestCase e métodos test.</li>
+<li>GitLab CI: .gitlab-ci.yml, stages, jobs e runners.</li>
 </ul>
 </div>
