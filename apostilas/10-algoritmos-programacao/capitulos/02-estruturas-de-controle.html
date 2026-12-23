@@ -83,7 +83,7 @@ fimescolha</code></pre>
 <text x="460" y="215" font-size="13" fill="#17202a">n = 9: D</text>
 </svg>
 
-<p>Duas formas do Java <strong>sem queda de um caso para o outro</strong> (sem <em>fall-through</em>): o switch com seta do Java (<code>case 1 -&gt; ...</code>, Java 14 em diante), que roda só o caso escolhido, e o <code>match</code> do Python (3.10 em diante), que roda só o primeiro caso que combina.</p>
+<p>Duas formas <strong>sem queda de um caso para o outro</strong> (sem <em>fall-through</em>): o switch com seta do Java (<code>case 1 -&gt; ...</code>, Java 14 em diante), que roda só o caso escolhido, e o <code>match</code> do Python (3.10 em diante), que roda só o primeiro caso que combina.</p>
 
 <h3>switch como expressão e yield (Java 14 em diante)</h3>
 <p>O <code>switch</code> pode devolver um valor. Com a seta, o lado direito já é o valor; quando é um bloco, o valor sai com <code>yield</code>.</p>
@@ -101,6 +101,25 @@ System.out.println(nome);   // seg</code></pre>
 <li><code>yield</code> entrega o valor do <code>switch</code>; <code>return</code> sairia do método.</li>
 <li>Switch usado como expressão precisa cobrir todos os valores possíveis (<code>default</code>).</li>
 </ul>
+<svg viewBox="0 0 620 120" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>No switch usado como expressão: com seta e valor simples, o lado direito é o resultado; com seta e bloco, o resultado sai com yield; return sairia do método inteiro.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">De onde sai o valor do switch</text>
+<rect x="0" y="32" width="200" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="30" rx="8" fill="#0b4f8f"/>
+<text x="100" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">case 1 -&gt; "dom"</text>
+<text x="100" y="82" font-size="12" fill="#17202a" text-anchor="middle">o lado direito</text>
+<text x="100" y="102" font-size="12" fill="#17202a" text-anchor="middle">já é o valor</text>
+<rect x="210" y="32" width="200" height="84" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="30" rx="8" fill="#2e7d32"/>
+<text x="310" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">case -&gt; { ... }</text>
+<text x="310" y="82" font-size="12" fill="#17202a" text-anchor="middle">o valor do bloco</text>
+<text x="310" y="102" font-size="12" fill="#17202a" text-anchor="middle">sai com yield</text>
+<rect x="420" y="32" width="200" height="84" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="30" rx="8" fill="#b5562b"/>
+<text x="520" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">return</text>
+<text x="520" y="82" font-size="12" fill="#17202a" text-anchor="middle">não serve aqui:</text>
+<text x="520" y="102" font-size="12" fill="#17202a" text-anchor="middle">sairia do método</text>
+</svg>
 
 <h3>Repetição: enquanto, repita e para</h3>
 <ul>
@@ -299,6 +318,20 @@ echo "$s $i";               // 15 11</code></pre>
 <li>No Python, a variável do <code>for</code> fica com o último valor percorrido.</li>
 <li>No <code>for</code> de JavaScript e PHP, ela termina com o valor que reprovou no teste.</li>
 </ul>
+<svg viewBox="0 0 620 120" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Depois de um laço que percorre 2, 5 e 8: no for do Python a variável i fica com 8, o último valor percorrido; no for de JavaScript e PHP ela termina com 11, o valor que reprovou no teste.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quanto vale i depois do laço (2, 5, 8)</text>
+<rect x="0" y="32" width="305" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="305" height="30" rx="8" fill="#0b4f8f"/>
+<text x="152.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Python: range(2, 11, 3)</text>
+<text x="152.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">i termina em 8</text>
+<text x="152.5" y="102" font-size="12" fill="#17202a" text-anchor="middle">último valor percorrido</text>
+<rect x="315" y="32" width="305" height="84" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="315" y="32" width="305" height="30" rx="8" fill="#2e7d32"/>
+<text x="467.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">JavaScript e PHP</text>
+<text x="467.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">i termina em 11</text>
+<text x="467.5" y="102" font-size="12" fill="#17202a" text-anchor="middle">valor que reprovou no teste</text>
+</svg>
 
 <div class="atencao">
 <ul>

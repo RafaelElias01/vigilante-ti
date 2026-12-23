@@ -181,6 +181,31 @@ test('sequências: a votação por posição não entrega o gabarito', () => {
   }
 });
 
+// Em "qual a saída", montar a resposta com o pedaço mais votado em cada posição não pode apontar a certa.
+test('saída de código: a votação por posição não entrega o gabarito', () => {
+  let n = 0;
+  const acerto = { soma: 0, maioria: 0 };
+  for (const q of questoes) {
+    if (!/sa[ií]da|impress[oa]|imprime/i.test(q.enunciado) || q.alternativas.some((a) => a.length > 60)) continue;
+    let alts = q.alternativas.map((a) => a.match(/[[\](){}]|[^\s,;:[\](){}]+/g));
+    if (q.alternativas.every((a) => /^[A-Za-z0-9]+$/.test(a)) && q.alternativas.some((a) => /[A-Z]/.test(a))) alts = q.alternativas.map((a) => [...a]);
+    if (alts.every((a) => a.length < 2)) continue;
+    n++;
+    const freq = (i, v) => alts.filter((o) => o[i] === v).length;
+    const teto = (i) => Math.max(...alts.map((o) => (o[i] === undefined ? 0 : freq(i, o[i]))));
+    const votos = {
+      soma: alts.map((a) => a.reduce((s, v, i) => s + freq(i, v), 0)),
+      maioria: alts.map((a) => a.filter((v, i) => freq(i, v) === teto(i)).length),
+    };
+    for (const [nome, v] of Object.entries(votos)) {
+      const max = Math.max(...v);
+      if (v[q.correta] === max) acerto[nome] += 1 / v.filter((x) => x === max).length;
+    }
+  }
+  assert.ok(n >= 50, `${n} questões de saída`);
+  for (const [nome, v] of Object.entries(acerto)) assert.ok(v / n <= 0.25, `${nome}: ${v.toFixed(1)} de ${n}`);
+});
+
 test('gabarito: letra repete como ao acaso, sem cota, e tamanho não denuncia', () => {
   assert.deepEqual(problemasDeEquilibrio(questoes), []);
   assert.deepEqual(problemasDeTamanhoPorCapitulo(questoes), []);

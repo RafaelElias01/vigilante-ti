@@ -18,14 +18,14 @@
     "capitulo": "01-algoritmos-tipos-e-operadores",
     "enunciado": "Analise o trecho em Java abaixo.\n\nint a = -17, b = 5;\nSystem.out.println(a / b + \" \" + a % b);\n\nA saída exibida é",
     "alternativas": [
-      "-3.4 -2",
+      "-4 2",
       "-4 3",
       "-4 -2",
       "-3 2",
       "-3 -2"
     ],
     "correta": 4,
-    "comentario": "Certa: em Java, a divisão entre inteiros trunca em direção ao zero, então -17 / 5 = -3; o resto segue a regra a = (a / b) × b + resto, logo -17 = -3 × 5 + (-2), e o resto é -2. As outras: -4 3 é o resultado do Python, que usa piso (-17 // 5 = -4 e -17 % 5 = 3); -3 2 erra o sinal do resto, que em Java acompanha o dividendo; -4 -2 mistura piso no quociente com o resto truncado, e -4 × 5 + (-2) nem dá -17; -3.4 -2 trata a divisão como real, mas os dois operandos são int."
+    "comentario": "Certa: em Java, a divisão entre inteiros trunca em direção ao zero, então -17 / 5 = -3; o resto segue a regra a = (a / b) × b + resto, logo -17 = -3 × 5 + (-2), e o resto é -2. As outras: -4 3 é o resultado do Python, que usa piso (-17 // 5 = -4 e -17 % 5 = 3); -3 2 erra o sinal do resto, que em Java acompanha o dividendo; -4 -2 mistura piso no quociente com o resto truncado, e -4 × 5 + (-2) nem dá -17; -4 2 usa o quociente por piso e ainda o resto sem o sinal."
   },
   {
     "id": "A003",
@@ -33,13 +33,13 @@
     "enunciado": "Em Python 3, a linha abaixo foi executada.\n\nprint(7 // -2, 7 % -2)\n\nA saída é",
     "alternativas": [
       "-3 1",
-      "-4 1",
+      "-3 -2",
       "-3 -1",
       "-4 -1",
-      "-3.5 -1"
+      "-3 6"
     ],
     "correta": 3,
-    "comentario": "Certa: o // do Python arredonda para baixo (piso): 7 / -2 = -3,5 e o piso é -4; o resto tem o sinal do divisor e fecha a conta 7 = -4 × (-2) + (-1), logo -1. As outras: -3 1 é o resultado de C e Java, que truncam em direção ao zero; -4 1 usa o quociente certo com o resto errado, e -4 × (-2) + 1 dá 9, não 7; -3 -1 usa o quociente truncado, e -3 × (-2) + (-1) dá 5; -3.5 -1 confunde // com /, mas // entre inteiros devolve inteiro."
+    "comentario": "Certa: o // do Python arredonda para baixo (piso): 7 / -2 = -3,5 e o piso é -4; o resto tem o sinal do divisor e fecha a conta 7 = -4 × (-2) + (-1), logo -1. As outras: -3 1 é o resultado de C e Java, que truncam em direção ao zero; -3 -1 usa o quociente truncado, e -3 × (-2) + (-1) dá 5; -3 -2 e -3 6 também truncam o quociente, e nenhum desses restos fecha a conta, que com -3 exigiria 1."
   },
   {
     "id": "A005",
@@ -60,14 +60,14 @@
     "capitulo": "01-algoritmos-tipos-e-operadores",
     "enunciado": "Considere o algoritmo em pseudocódigo abaixo, em que div é a divisão inteira e mod é o resto.\n\nn <- 3725\na <- n div 100\nb <- n mod 100\nc <- a mod 10 + b div 10\nescreva(a, \" \", b, \" \", c)\n\nA saída é",
     "alternativas": [
-      "37.25 25 9",
-      "3 725 10",
+      "372 5 10",
+      "372 5 12",
       "37 25 9",
       "372 5 9",
       "37 25 12"
     ],
     "correta": 2,
-    "comentario": "Certa: 3725 div 100 = 37 e 3725 mod 100 = 25; depois, mod e div têm precedência maior que +, então c = (37 mod 10) + (25 div 10) = 7 + 2 = 9. As outras: 3 725 10 divide por 1000 em vez de 100; 37 25 12 usa 25 mod 10 = 5 no lugar de 25 div 10 = 2; 372 5 9 divide por 10 em vez de 100; 37.25 25 9 trata div como divisão real, mas div descarta a parte decimal."
+    "comentario": "Certa: 3725 div 100 = 37 e 3725 mod 100 = 25; depois, mod e div têm precedência maior que +, então c = (37 mod 10) + (25 div 10) = 7 + 2 = 9. As outras: 37 25 12 usa 25 mod 10 = 5 no lugar de 25 div 10 = 2; as três opções que começam por 372 5 dividem por 10 em vez de 100, e por isso já erram os dois primeiros valores."
   },
   {
     "id": "A009",
@@ -76,7 +76,7 @@
     "alternativas": [
       "64 -4",
       "64 4",
-      "81 -4",
+      "81 4",
       "512 -4",
       "512 4"
     ],
@@ -102,14 +102,14 @@
     "capitulo": "01-algoritmos-tipos-e-operadores",
     "enunciado": "Analise o código PHP abaixo.\n\n<?php\n$a = 23;\n$b = 4;\necho intval($a / $b) . \" \" . $a % $b . \" \" . -$a % $b;\n\nA saída é",
     "alternativas": [
-      "5 3 1",
+      "5.75 3 1",
       "6 3 -3",
-      "5 3 3",
+      "5.75 3 3",
       "5.75 3 -3",
       "5 3 -3"
     ],
     "correta": 4,
-    "comentario": "Certa: intval descarta a parte decimal de 5.75 e dá 5; 23 % 4 é 3; no PHP o resto tem o sinal do dividendo, então -23 % 4 é -3. As outras: 5 3 1 usa o resto com o sinal do divisor, como faz o Python; 5.75 3 -3 ignora o intval; 6 3 -3 arredonda 5.75 para cima; 5 3 3 perde o sinal do dividendo."
+    "comentario": "Certa: intval descarta a parte decimal de 5.75 e dá 5; 23 % 4 é 3; no PHP o resto tem o sinal do dividendo, então -23 % 4 é -3. As outras: as que começam por 5.75 ignoram o intval; dentro delas, o 1 no fim usa o resto com o sinal do divisor, como faz o Python, e o 3 perde o sinal do dividendo; 6 3 -3 arredonda 5.75 para cima."
   },
   {
     "id": "A185",
@@ -120,10 +120,10 @@
       "8 9",
       "8 10",
       "7 9",
-      "8 8"
+      "7 10"
     ],
     "correta": 1,
-    "comentario": "Certa: x++ entrega 7 e só depois x passa a 8; então 8 % 3 é 2 e y = 7 + 2 = 9. O trecho depois de // é comentário e não entra na conta. As outras: 8 8 calcula o resto com o valor antigo, 7 % 3; 7 9 e 7 8 esquecem que x foi incrementado; 8 10 usa x já incrementado nas duas parcelas, o que seria o caso de ++x."
+    "comentario": "Certa: x++ entrega 7 e só depois x passa a 8; então 8 % 3 é 2 e y = 7 + 2 = 9. O trecho depois de // é comentário e não entra na conta. As outras: 7 8 e 7 9 esquecem que x foi incrementado, e 7 8 ainda erra a soma; 7 10 usa o x incrementado nas duas parcelas e imprime o x antigo; 8 10 também soma o x novo duas vezes, o que seria o caso de ++x."
   },
   {
     "id": "A266",
@@ -158,14 +158,14 @@
     "capitulo": "02-estruturas-de-controle",
     "enunciado": "Considere o algoritmo em pseudocódigo abaixo.\n\ni <- 1\ncont <- 0\nrepita\n    cont <- cont + 1\n    i <- i * 3\nate i > 50\nescreva(i, \" \", cont)\n\nA saída é",
     "alternativas": [
-      "243 5",
+      "27 2",
       "27 3",
       "27 4",
       "81 3",
       "81 4"
     ],
     "correta": 4,
-    "comentario": "Certa: o repita testa depois do corpo e para quando a condição fica verdadeira. As voltas dão i = 3, 9, 27 e 81, com cont = 1, 2, 3 e 4; só depois de i = 81 o teste i > 50 é verdadeiro. As outras: 27 3 para uma volta antes, como se 27 já fosse maior que 50; 81 3 acerta o i mas esquece de contar a última volta; 243 5 dá uma volta a mais; 27 4 mistura o i de uma volta com o contador de outra."
+    "comentario": "Certa: o repita testa depois do corpo e para quando a condição fica verdadeira. As voltas dão i = 3, 9, 27 e 81, com cont = 1, 2, 3 e 4; só depois de i = 81 o teste i > 50 é verdadeiro. As outras: 27 3 para uma volta antes, como se 27 já fosse maior que 50; 27 2 para cedo e ainda conta uma volta a menos; 81 3 acerta o i mas esquece de contar a última volta; 27 4 mistura o i de uma volta com o contador de outra."
   },
   {
     "id": "A013",
@@ -179,7 +179,7 @@
       "No enquanto...faca, o bloco roda pelo menos uma vez, pois a condição só é testada depois dele."
     ],
     "correta": 1,
-    "comentario": "Certa: o repita testa no fim, então roda pelo menos uma vez, e o ate traz a condição de parada. As outras: o enquanto testa antes, podendo rodar zero vezes; o do-while de C continua enquanto a condição é verdadeira, o contrário do repita...ate; o para aceita passo diferente de 1 (no VisuAlg, com a palavra passo); o do-while testa depois do corpo, por isso roda ao menos uma vez."
+    "comentario": "Certa: o repita testa no fim, então roda pelo menos uma vez, e o ate traz a condição de parada. As outras: o enquanto testa antes, podendo rodar zero vezes; o do-while do Java continua enquanto a condição é verdadeira, o contrário do repita...ate; o para aceita passo diferente de 1 (no VisuAlg, com a palavra passo); o do-while testa depois do corpo, por isso roda ao menos uma vez."
   },
   {
     "id": "A015",
@@ -214,14 +214,14 @@
     "capitulo": "02-estruturas-de-controle",
     "enunciado": "Analise o código Python 3 abaixo.\n\ns = 0\nfor i in range(1, 10, 2): s += i\nprint(s, i)\n\nA saída é",
     "alternativas": [
-      "25 10",
+      "20 11",
       "20 9",
       "25 11",
-      "45 9",
+      "20 10",
       "25 9"
     ],
     "correta": 4,
-    "comentario": "Certa: range(1, 10, 2) produz 1, 3, 5, 7 e 9; a soma é 25 e a variável i fica com o último valor percorrido, 9. As outras: 25 11 pensa que i termina com o valor que reprovou o teste, como no for de PHP ou JavaScript; 20 9 é a soma dos pares até 8 com o i certo; 45 9 ignora o passo 2 e soma de 1 a 9; 25 10 toma o limite do range como valor final."
+    "comentario": "Certa: range(1, 10, 2) produz 1, 3, 5, 7 e 9; a soma é 25 e a variável i fica com o último valor percorrido, 9. As outras: 25 11 pensa que i termina com o valor que reprovou o teste, como no for de PHP ou JavaScript; as que começam por 20 somam só os pares até 8, e ainda tomam para i o 9, o limite 10 do range ou o valor 11."
   },
   {
     "id": "A187",
@@ -231,11 +231,11 @@
       "25 9",
       "16 8",
       "16 9",
-      "16 7",
-      "28 8"
+      "25 10",
+      "25 8"
     ],
     "correta": 2,
-    "comentario": "Certa: os pares são pulados pelo continue; somam-se 1, 3, 5 e 7, que dão 16. O 8 é par e volta ao início; o 9 é ímpar, maior que 7, e sai pelo break. As outras: 16 8 acha que o break ocorre no 8, mas o continue age antes; 25 9 soma também o 9; 28 8 soma de 1 a 7 sem pular os pares; 16 7 para logo depois de somar o 7."
+    "comentario": "Certa: os pares são pulados pelo continue; somam-se 1, 3, 5 e 7, que dão 16. O 8 é par e volta ao início; o 9 é ímpar, maior que 7, e sai pelo break. As outras: as que começam por 25 somam também o 9, ignorando que o break vem antes da soma; 16 8 acha que o break ocorre no 8, mas o continue age antes."
   },
   {
     "id": "A188",
@@ -243,13 +243,13 @@
     "enunciado": "Analise o código JavaScript abaixo.\n\nlet n = 1, voltas = 0;\ndo {\n  n = n * 3;\n  voltas++;\n} while (n < 20);\nconsole.log(n, voltas);\n\nA saída é",
     "alternativas": [
       "9 2",
-      "18 3",
+      "18 2",
       "27 3",
       "27 2",
-      "81 4"
+      "9 3"
     ],
     "correta": 2,
-    "comentario": "Certa: o corpo roda com n passando a 3, 9 e 27; só então o teste 27 < 20 falha, após 3 voltas. As outras: 18 3 não é potência de 3; 27 2 conta uma volta a menos; 9 2 para antes de o valor ultrapassar 20, mas 9 < 20 manda repetir; 81 4 faz uma volta depois de a condição já ter falhado."
+    "comentario": "Certa: o corpo roda com n passando a 3, 9 e 27; só então o teste 27 < 20 falha, após 3 voltas. As outras: 9 2 e 9 3 param antes de o valor ultrapassar 20, mas 9 < 20 manda repetir; 27 2 conta uma volta a menos; 18 2 nem é potência de 3."
   },
   {
     "id": "A189",
@@ -302,10 +302,10 @@
       "true true true",
       "true true false",
       "false true false",
-      "false false true"
+      "true false false"
     ],
     "correta": 0,
-    "comentario": "Certa: new cria um objeto novo, então a == b é false; equals compara o conteúdo, que é igual: true; c recebe a mesma referência de b, então b == c é true. As outras: true true true supõe que == compara conteúdo; false false true supõe que equals também compara referência; false true false ignora que c e b apontam para o mesmo objeto; true true false inverte as duas comparações com ==."
+    "comentario": "Certa: new cria um objeto novo, então a == b é false; equals compara o conteúdo, que é igual: true; c recebe a mesma referência de b, então b == c é true. As outras: true true true supõe que == compara conteúdo; true true false ainda erra a última comparação, e c e b apontam para o mesmo objeto; false true false acerta as duas primeiras e ignora essa referência comum; true false false troca os papéis de == e equals."
   },
   {
     "id": "A024",
@@ -329,7 +329,7 @@
       "NRISU SUL",
       "NRISU UL",
       "ANRI SUL",
-      "NRIS USUL",
+      "NRISU USUL",
       "NRIS SUL"
     ],
     "correta": 4,
@@ -354,14 +354,14 @@
     "capitulo": "03-vetores-matrizes-e-strings",
     "enunciado": "Analise o código PHP abaixo.\n\n<?php\n$v = array(4, 8);\n$v[] = 15;\n$v[5] = 16;\n$v[] = 23;\necho count($v) . \" \" . $v[6] . \" \" . $v[2];\n\nA saída é",
     "alternativas": [
-      "5 23 8",
+      "7 23 8",
       "6 23 15",
       "7 23 15",
       "5 23 15",
-      "5 16 8"
+      "7 16 8"
     ],
     "correta": 3,
-    "comentario": "Certa: os arrays do PHP são mapas; ficam as chaves 0, 1, 2, 5 e 6, pois $v[] usa a maior chave inteira mais um. São 5 elementos, $v[6] é 23 e $v[2] é 15. As outras: 7 23 15 imagina que as posições 3 e 4 são criadas; 5 16 8 erra as duas chaves; 6 23 15 conta um elemento a mais; 5 23 8 trata o índice 2 como se começasse em 1."
+    "comentario": "Certa: os arrays do PHP são mapas; ficam as chaves 0, 1, 2, 5 e 6, pois $v[] usa a maior chave inteira mais um. São 5 elementos, $v[6] é 23 e $v[2] é 15. As outras: as que começam por 7 imaginam que as posições 3 e 4 são criadas; 6 23 15 conta um elemento a mais; 8 no último número trata o índice 2 como se começasse em 1; 16 no meio troca o valor da chave 6 pelo da chave 5."
   },
   {
     "id": "A191",
@@ -396,14 +396,14 @@
     "capitulo": "03-vetores-matrizes-e-strings",
     "enunciado": "Analise o código PHP abaixo.\n\n<?php\n$s = \"concurso\";\necho strlen($s) . \" \" . substr($s, 3, 4) . \" \" . strtoupper(substr($s, -2));\n\nA saída é",
     "alternativas": [
-      "8 ncur SO",
-      "8 curs RS",
+      "7 ncur SO",
+      "7 curs RS",
       "7 curs SO",
-      "8 curso SO",
+      "8 ncur RS",
       "8 curs SO"
     ],
     "correta": 4,
-    "comentario": "Certa: a palavra tem 8 caracteres; substr a partir da posição 3 pega 4 caracteres (c, u, r, s) e -2 começa dois antes do fim. As outras: 8 ncur SO conta a posição a partir de 1; 8 curso SO trata o 4 como se levasse até o fim; 7 curs SO erra o tamanho; 8 curs RS pega os caracteres errados no final."
+    "comentario": "Certa: a palavra tem 8 caracteres; substr a partir da posição 3 pega 4 caracteres (c, u, r, s) e -2 começa dois antes do fim. As outras: as que começam por 7 erram o tamanho da palavra; ncur conta a posição a partir de 1; RS pega os caracteres errados no fim em vez dos dois últimos."
   },
   {
     "id": "A268",
@@ -441,11 +441,11 @@
       "8 6 3",
       "8 6 0",
       "5 6 3",
-      "0 0 3",
+      "5 6 0",
       "0 0 0"
     ],
     "correta": 0,
-    "comentario": "Certa: \"8 6 3\". Java passa tudo por valor; para o vetor, o valor copiado é a referência, então v[0] = v[0] + k altera o vetor original (5 + 3 = 8). Zerar o parâmetro k não muda o k do main, que segue 3. Depois de v = new int[]{0, 0}, o parâmetro aponta para outro vetor, sem efeito no main. As outras: \"5 6 3\" ignora que o conteúdo do vetor pode ser alterado pelo método; \"0 0 0\" e \"0 0 3\" supõem que reatribuir o parâmetro troca o vetor do chamador; \"8 6 0\" supõe que o int foi passado por referência."
+    "comentario": "Certa: \"8 6 3\". Java passa tudo por valor; para o vetor, o valor copiado é a referência, então v[0] = v[0] + k altera o vetor original (5 + 3 = 8). Zerar o parâmetro k não muda o k do main, que segue 3. Depois de v = new int[]{0, 0}, o parâmetro aponta para outro vetor, sem efeito no main. As outras: \"5 6 3\" ignora que o conteúdo do vetor pode ser alterado pelo método; \"0 0 0\" supõe que reatribuir o parâmetro troca o vetor do chamador; \"8 6 0\" supõe que o int foi passado por referência; \"5 6 0\" junta os dois enganos, o do vetor e o do int."
   },
   {
     "id": "A034",
@@ -510,12 +510,12 @@
     "alternativas": [
       "11 2",
       "1 2",
-      "12 1",
+      "11 22",
       "1 12",
       "11 12"
     ],
     "correta": 3,
-    "comentario": "Certa: $x recebe uma cópia, então $a continua 1; $y foi declarado com &, é referência, e $b passa a 12. As outras: 11 12 trata os dois parâmetros como referência; 1 2 trata os dois como cópia; 11 2 troca qual dos dois tem o &; 12 1 ainda inverte a ordem da impressão."
+    "comentario": "Certa: $x recebe uma cópia, então $a continua 1; $y foi declarado com &, é referência, e $b passa a 12. As outras: 11 12 trata os dois parâmetros como referência; 1 2 trata os dois como cópia; 11 2 troca qual dos dois tem o &; 11 22 trata os dois como referência e ainda soma 10 duas vezes em $b."
   },
   {
     "id": "A195",
@@ -523,13 +523,13 @@
     "enunciado": "Analise o código JavaScript abaixo.\n\nlet chamadas = 0;\nfunction f(n) {\n  chamadas++;\n  return n <= 2 ? 1 : f(n - 1) + f(n - 2);\n}\nconsole.log(f(6), chamadas);\n\nA saída é",
     "alternativas": [
       "8 15",
-      "6 15",
+      "6 25",
       "8 25",
       "13 25",
-      "8 11"
+      "13 15"
     ],
     "correta": 0,
-    "comentario": "Certa: com casos base em 1 e 2, a sequência é 1, 1, 2, 3, 5, 8, e f(6) é 8; as chamadas seguem c(n) = 1 + c(n-1) + c(n-2), que dá 1, 1, 3, 5, 9 e 15. As outras: 8 25 conta como se a recursão descesse até 0; 13 25 avança um termo na sequência; 8 11 deixa de contar parte das folhas; 6 15 confunde o resultado com o argumento."
+    "comentario": "Certa: com casos base em 1 e 2, a sequência é 1, 1, 2, 3, 5, 8, e f(6) é 8; as chamadas seguem c(n) = 1 + c(n-1) + c(n-2), que dá 1, 1, 3, 5, 9 e 15. As outras: 6 25 confunde o resultado com o argumento; as que terminam em 25 contam como se a recursão descesse até 0; as que começam por 13 avançam um termo na sequência."
   },
   {
     "id": "A196",
@@ -539,11 +539,11 @@
       "11 10",
       "110 100",
       "101 100",
-      "101 10",
+      "110 10",
       "11 100"
     ],
     "correta": 2,
-    "comentario": "Certa: a função usa o x global e o procura no momento da chamada, quando ele já vale 100; o resultado é 101. As outras: 11 100 supõe que o valor de x foi copiado na criação da função; 11 10 ainda ignora a reatribuição; 101 10 usa o valor novo na conta e o antigo na impressão; 110 100 soma os dois valores de x."
+    "comentario": "Certa: a função usa o x global e o procura no momento da chamada, quando ele já vale 100; o resultado é 101. As outras: 11 100 supõe que o valor de x foi copiado na criação da função; 11 10 ainda ignora a reatribuição; 110 100 soma os dois valores de x; 110 10 faz a mesma soma e imprime o valor antigo."
   },
   {
     "id": "A269",
@@ -662,14 +662,14 @@
     "capitulo": "05-complexidade-de-algoritmos",
     "enunciado": "Analise o código JavaScript abaixo.\n\nconst n = 10;\nlet c = 0;\nfor (let i = 0; i < n; i++)\n  for (let j = i + 1; j < n; j++) c++;\nconsole.log(c);\n\nO valor impresso e a ordem de crescimento em função de n são",
     "alternativas": [
-      "45 e O(n log n)",
+      "55 e O(n log n)",
       "55 e O(n²)",
       "100 e O(n²)",
       "45 e O(n²)",
-      "45 e O(n)"
+      "55 e O(n)"
     ],
     "correta": 3,
-    "comentario": "Certa: o laço interno roda 9, 8, ..., 0 vezes, o que soma n(n - 1)/2 = 45, um polinômio de grau 2. As outras: 55 é n(n + 1)/2, o caso em que j começa em i; 45 e O(n) confunde o número de laços; 100 ignora que j começa depois de i; O(n log n) exigiria um laço que multiplica ou divide o contador."
+    "comentario": "Certa: o laço interno roda 9, 8, ..., 0 vezes, o que soma n(n - 1)/2 = 45, um polinômio de grau 2. As outras: 55 é n(n + 1)/2, o caso em que j começa em i; 100 ignora que j começa depois de i; O(n log n) exigiria um laço que multiplica ou divide o contador; O(n) não dá conta de um laço dentro do outro."
   },
   {
     "id": "A199",
@@ -697,7 +697,7 @@
       "é O(n) na lista v e O(1) no conjunto s"
     ],
     "correta": 4,
-    "comentario": "Certa: na lista o in compara item a item até achar; no conjunto ele calcula o hash e vai direto à posição. As outras: O(1) nos dois esquece a varredura da lista; O(n) nos dois ignora a tabela hash do set; a lista não faz busca binária sozinha, mesmo estando ordenada; a última troca as duas estruturas."
+    "comentario": "Certa: na lista o in compara item a item até achar; no conjunto ele calcula o hash e vai direto à posição. As outras: O(1) nos dois esquece a varredura da lista; O(n) nos dois ignora a tabela hash do set; a lista não faz busca binária sozinha, mesmo estando ordenada; \"é O(1) na lista v e O(n) no conjunto s\" troca as duas estruturas."
   },
   {
     "id": "A270",
@@ -767,7 +767,7 @@
       "O(n²), porque cada partição só separa o pivô."
     ],
     "correta": 4,
-    "comentario": "Certa: com vetor ordenado e pivô no último, o pivô é sempre o maior; a partição deixa um lado vazio e outro com n − 1 elementos, e o total de comparações é (n − 1) + (n − 2) + ... + 1 = n(n − 1)/2, O(n²).500 comparações. As outras: a divisão ao meio só ocorre com pivô bom, que não é o caso; o quicksort não detecta vetor ordenado e compara do mesmo jeito; O(log n) descreve a busca binária; o pior caso do quicksort é O(n²), diferente do mergesort."
+    "comentario": "Certa: com vetor ordenado e pivô no último, o pivô é sempre o maior; a partição deixa um lado vazio e outro com n − 1 elementos, e o total de comparações é (n − 1) + (n − 2) + ... + 1 = n(n − 1)/2, O(n²). As outras: a divisão ao meio só ocorre com pivô bom, que não é o caso; o quicksort não detecta vetor ordenado e compara do mesmo jeito; O(log n) descreve a busca binária; o pior caso do quicksort é O(n²), diferente do mergesort."
   },
   {
     "id": "A057",
@@ -819,11 +819,11 @@
       "['1', '10', '25', '9'] [1, 9, 10, 25]",
       "['1', '10', '25', '9'] ['1', '9', '10', '25']",
       "['1', '9', '10', '25'] ['1', '9', '10', '25']",
-      "['1', '10', '9', '25'] ['1', '9', '10', '25']",
-      "['9', '25', '10', '1'] ['25', '10', '9', '1']"
+      "['1', '9', '10', '25'] [1, 9, 10, 25]",
+      "['1', '9', '10', '25'] ['1', '10', '25', '9']"
     ],
     "correta": 1,
-    "comentario": "Certa: sem key, textos são comparados caractere a caractere, e \"25\" vem antes de \"9\"; com key=int a comparação usa o número, mas os itens continuam sendo textos. As outras: ordenar as duas pelo valor ignora que, sem key, os itens são textos; mostrar números sem aspas supõe que key converte os itens; a ordem decrescente exigiria reverse=True; e 1, 10, 9, 25 não segue nem a ordem de texto nem a numérica."
+    "comentario": "Certa: sem key, textos são comparados caractere a caractere, e \"25\" vem antes de \"9\"; com key=int a comparação usa o número, mas os itens continuam sendo textos. As outras: a primeira lista em ordem numérica ignora que, sem key, textos são comparados como textos; mostrar números sem aspas supõe que key converte os itens; e trocar as duas listas inverte qual das chamadas usa o número."
   },
   {
     "id": "A202",
@@ -831,13 +831,13 @@
     "enunciado": "Analise o código JavaScript abaixo.\n\nconst v = [40, 100, 5, 9];\nconst a = [...v].sort();\nconst b = [...v].sort((x, y) => y - x);\nconsole.log(a.join(), b[0], v[0]);\n\nA saída é",
     "alternativas": [
       "100,40,5,9 100 40",
-      "100,40,5,9 5 40",
+      "5,9,40,100 5 40",
       "5,9,40,100 100 40",
       "100,40,5,9 100 100",
       "5,9,40,100 5 5"
     ],
     "correta": 0,
-    "comentario": "Certa: sort sem função de comparação converte os itens em texto, e \"100\" vem antes de \"40\"; a função y - x ordena de forma decrescente; as cópias feitas com os três pontos preservam v. As outras: 5,9,40,100 supõe ordem numérica por padrão; 5 como primeiro de b seria ordem crescente; 100 no último campo supõe que v foi alterado."
+    "comentario": "Certa: sort sem função de comparação converte os itens em texto, e \"100\" vem antes de \"40\"; a função y - x ordena de forma decrescente; as cópias feitas com os três pontos preservam v. As outras: as que começam por 5,9,40,100 supõem ordem numérica por padrão; 5 como primeiro de b seria ordem crescente; 100 ou 5 no último campo supõe que v foi alterado."
   },
   {
     "id": "A203",
@@ -860,12 +860,12 @@
     "alternativas": [
       "5 3",
       "6 3",
-      "4 2",
+      "4 3",
       "5 2",
       "23 2"
     ],
     "correta": 3,
-    "comentario": "Certa: o primeiro meio é 3, de valor 15; como 15 é menor que 23, ini vira 4 e o novo meio é (4 + 6) / 2 = 5, onde está o 23, no segundo passo. As outras: 6 3 passa do alvo; 5 3 conta um passo a mais; 4 2 usa o limite ini como resposta; 23 2 imprime o valor no lugar do índice."
+    "comentario": "Certa: o primeiro meio é 3, de valor 15; como 15 é menor que 23, ini vira 4 e o novo meio é (4 + 6) / 2 = 5, onde está o 23, no segundo passo. As outras: 6 3 passa do alvo; 5 3 conta um passo a mais; 4 3 usa o limite ini como resposta e conta um passo a mais; 23 2 imprime o valor no lugar do índice."
   },
   {
     "id": "A061",
@@ -914,14 +914,14 @@
     "capitulo": "07-listas-pilhas-e-filas",
     "enunciado": "Considere o trecho em Java, em que push e pop operam no início do deque e offer insere no fim:\n\nDeque<String> d = new ArrayDeque<>();\nd.offer(\"A\"); d.push(\"B\"); d.offer(\"C\"); d.push(\"D\");\nSystem.out.println(d.poll() + d.pollLast() + d.pop() + d.peek());\n\nO que é impresso?",
     "alternativas": [
-      "ACBD",
+      "DBCA",
       "DCBA",
       "DCAB",
       "DBAC",
       "ABCD"
     ],
     "correta": 1,
-    "comentario": "Certa: após as inserções, o deque fica D, B, A, C (do início para o fim). poll tira D do início; pollLast tira C do fim; pop tira B do início; peek mostra A sem remover. Saída: DCBA. As outras: \"ABCD\" ignora que push insere no início; \"DBAC\" é só o conteúdo do deque, lido do início ao fim, não o resultado das remoções; \"DCAB\" troca pop e peek de lugar; \"ACBD\" trata todas as operações como uma fila simples."
+    "comentario": "Certa: após as inserções, o deque fica D, B, A, C (do início para o fim). poll tira D do início; pollLast tira C do fim; pop tira B do início; peek mostra A sem remover. Saída: DCBA. As outras: \"ABCD\" ignora que push insere no início; \"DBAC\" é só o conteúdo do deque, lido do início ao fim, não o resultado das remoções; \"DCAB\" troca pop e peek de lugar; \"DBCA\" tira primeiro o que o pollLast só tira depois do poll."
   },
   {
     "id": "A069",
@@ -942,14 +942,14 @@
     "capitulo": "07-listas-pilhas-e-filas",
     "enunciado": "Analise o código JavaScript abaixo.\n\nconst p = [];\np.push(1); p.push(2); p.push(3);\nconst a = p.pop();\np.push(4);\nconst b = p.shift();\nconsole.log(a, b, p.join());\n\nA saída é",
     "alternativas": [
-      "3 2 1,4",
+      "3 4 2,1",
       "1 3 2,4",
       "3 1 2,4",
-      "3 1 4,2",
+      "3 4 1,4",
       "3 4 1,2"
     ],
     "correta": 2,
-    "comentario": "Certa: pop tira do fim (3); depois entra o 4, e shift tira do início (1), restando 2 e 4. As outras: 3 4 1,2 usa o segundo shift como se fosse pop; 1 3 2,4 troca as duas operações; 3 2 1,4 tira o item do meio, o que nenhuma delas faz; 3 1 4,2 inverte a ordem dos que sobraram."
+    "comentario": "Certa: pop tira do fim (3); depois entra o 4, e shift tira do início (1), restando 2 e 4. As outras: as que começam por 3 4 tratam o shift como um segundo pop; 1 3 2,4 troca as duas operações."
   },
   {
     "id": "A206",
@@ -970,14 +970,14 @@
     "capitulo": "07-listas-pilhas-e-filas",
     "enunciado": "Analise o código Python 3 abaixo.\n\nfrom collections import deque\nd = deque([1, 2, 3])\nd.appendleft(0)\nd.append(4)\na = d.popleft()\nd.rotate(1)\nprint(a, list(d))\n\nA saída é",
     "alternativas": [
-      "1 [4, 2, 3, 0]",
+      "4 [3, 0, 1, 2]",
       "0 [1, 2, 3, 4]",
-      "0 [2, 3, 4, 1]",
+      "4 [1, 2, 3, 0]",
       "4 [0, 1, 2, 3]",
       "0 [4, 1, 2, 3]"
     ],
     "correta": 4,
-    "comentario": "Certa: o deque fica 0, 1, 2, 3, 4; popleft tira o 0, e rotate(1) leva o último item para o começo. As outras: 2, 3, 4, 1 é a rotação para o outro lado, rotate(-1); a que devolve 4 confunde popleft com pop; 1, 2, 3, 4 ignora a rotação; a última retira o item errado."
+    "comentario": "Certa: o deque fica 0, 1, 2, 3, 4; popleft tira o 0, e rotate(1) leva o último item para o começo. As outras: as que começam por 4 confundem popleft com pop; 0 [1, 2, 3, 4] ignora a rotação."
   },
   {
     "id": "A208",
@@ -985,13 +985,13 @@
     "enunciado": "Uma lista simplesmente encadeada em JavaScript usa nós no formato { v, prox }. Analise o código.\n\nlet lista = null;\nfor (const v of [1, 2, 3]) lista = { v, prox: lista };\nlet ant = null;\nwhile (lista) {\n  const p = lista.prox;\n  lista.prox = ant;\n  ant = lista;\n  lista = p;\n}\nconsole.log(ant.v, ant.prox.v);\n\nA saída é",
     "alternativas": [
       "3 1",
-      "1 3",
+      "2 1",
       "1 2",
       "3 2",
       "2 3"
     ],
     "correta": 2,
-    "comentario": "Certa: a inserção no início monta 3, 2, 1; o segundo laço inverte os ponteiros, e a cabeça passa a ser o nó de valor 1, seguido do 2. As outras: 3 2 é a lista antes da inversão; 2 3 para no meio da inversão; 1 3 e 3 1 pulam o nó do meio, que continua ligado."
+    "comentario": "Certa: a inserção no início monta 3, 2, 1; o segundo laço inverte os ponteiros, e a cabeça passa a ser o nó de valor 1, seguido do 2. As outras: 3 2 é a lista antes da inversão; 2 3 para no meio da inversão; 2 1 começa no nó do meio; 3 1 pula esse nó, que continua ligado."
   },
   {
     "id": "A271",
@@ -1033,7 +1033,7 @@
       "32 nós, dos quais 16 são folhas"
     ],
     "correta": 3,
-    "comentario": "Certa: o máximo ocorre na árvore cheia; os níveis 0 a 4 têm 1, 2, 4, 8 e 16 nós, total 2^5 − 1 = 31; as folhas são as 16 do último nível. As outras: 16 nós e 8 folhas é o máximo do nível 4 sozinho e do nível 3; 32 nós soma uma unidade a mais (2^5 sem o −1); 15 nós e 8 folhas é a árvore cheia de altura 3; 31 nós com 15 folhas confunde folhas com nós internos, que são 15."
+    "comentario": "Certa: o máximo ocorre na árvore cheia; os níveis 0 a 4 têm 1, 2, 4, 8 e 16 nós, total 2^5 − 1 = 31; as folhas são as 16 do último nível. As outras: 16 nós e 8 folhas mistura os 16 nós do nível 4, tomados como o total, com os 8 do nível 3; 32 nós soma uma unidade a mais (2^5 sem o −1); 15 nós e 8 folhas é a árvore cheia de altura 3; 31 nós com 15 folhas confunde folhas com nós internos, que são 15."
   },
   {
     "id": "A074",
@@ -1075,7 +1075,7 @@
       "60 e 85; e 95"
     ],
     "correta": 1,
-    "comentario": "Certa: com índice a partir de 1, os filhos de i ficam em 2i e 2i + 1; para i = 3, posições 6 e 7, valores 60 e 85. O pai de i fica em i div 2; para i = 5, posição 2, valor 80. As outras: 40 e 75 são os filhos da posição 2, não da 3; 75 e 60 estão nas posições 5 e 6, e não em 2i e 2i + 1 para i = 3; 95 é a raiz, pai das posições 2 e 3, não da 5; a última mistura os filhos da posição 2 com o pai certo."
+    "comentario": "Certa: com índice a partir de 1, os filhos de i ficam em 2i e 2i + 1; para i = 3, posições 6 e 7, valores 60 e 85. O pai de i fica em i div 2; para i = 5, posição 2, valor 80. As outras: 40 e 75 são os filhos da posição 2, não da 3 (e \"40 e 75; e 95\" ainda erra o pai); 75 e 60 estão nas posições 5 e 6, e não em 2i e 2i + 1 para i = 3; 95 é a raiz, pai das posições 2 e 3, não da 5; \"60 e 85; e 95\" acerta os filhos, mas toma a raiz, 95, como pai da posição 5."
   },
   {
     "id": "A079",
@@ -1112,12 +1112,12 @@
     "alternativas": [
       "1 4 4",
       "1 7 4",
-      "1 4 5",
+      "9 4 5",
       "9 4 4",
       "9 8 4"
     ],
     "correta": 0,
-    "comentario": "Certa: heapq mantém um min-heap, em que h[0] é o menor; heappop devolve 1, e o menor dos restantes é 4, com 4 itens. As outras: 9 8 4 trata a estrutura como max-heap; 1 7 4 supõe que a posição 0 recebe o terceiro item inserido; 1 4 5 não desconta o item removido; 9 4 4 devolve o primeiro inserido, como numa fila."
+    "comentario": "Certa: heapq mantém um min-heap, em que h[0] é o menor; heappop devolve 1, e o menor dos restantes é 4, com 4 itens. As outras: 9 8 4 trata a estrutura como max-heap; 1 7 4 supõe que a posição 0 recebe o terceiro item inserido; 9 4 4 devolve o primeiro inserido, como numa fila; 9 4 5 faz o mesmo e não desconta o item removido."
   },
   {
     "id": "A211",
@@ -1226,10 +1226,10 @@
       "null null 1 0 3",
       "null null 3 0 2",
       "1 2 3 0 3",
-      "null null 1 null 2"
+      "null null 3 0 3"
     ],
     "correta": 0,
-    "comentario": "Certa: os dois primeiros put não tinham valor anterior e devolvem null; o terceiro substitui o valor de \"rs\" e devolve o antigo, 1; \"pr\" não existe, então getOrDefault devolve 0; há duas chaves, \"rs\" e \"sc\". Saída: null null 1 0 2. As outras: devolver 3 confunde o valor novo com o antigo; null no lugar de 0 ignora o valor padrão de getOrDefault; tamanho 3 conta a chave repetida duas vezes; \"1 2 3\" supõe que put devolve o valor inserido."
+    "comentario": "Certa: os dois primeiros put não tinham valor anterior e devolvem null; o terceiro substitui o valor de \"rs\" e devolve o antigo, 1; \"pr\" não existe, então getOrDefault devolve 0; há duas chaves, \"rs\" e \"sc\". Saída: null null 1 0 2. As outras: devolver 3 no terceiro put confunde o valor novo com o antigo; tamanho 3 conta a chave repetida duas vezes; \"1 2 3\" supõe que put devolve o valor inserido."
   },
   {
     "id": "A089",
@@ -1268,17 +1268,17 @@
       "4 1 4",
       "5 3 5",
       "4 3 4",
-      "3 1 5"
+      "4 3 5"
     ],
     "correta": 0,
-    "comentario": "Certa: repetir a chave \"a\" substitui o valor; o texto \"1\" é um número inteiro válido e vira a mesma chave que 1, ficando 5. São 3 pares. As outras: 4 3 4 trata \"1\" e 1 como chaves diferentes; 4 1 4 ainda acha que a chave repetida não muda o valor; 3 1 5 mantém o primeiro valor de \"a\"; 5 3 5 conta cada atribuição."
+    "comentario": "Certa: repetir a chave \"a\" substitui o valor; o texto \"1\" é um número inteiro válido e vira a mesma chave que 1, ficando 5. São 3 pares. As outras: 4 3 4 e 4 3 5 tratam \"1\" e 1 como chaves diferentes; 4 1 4 ainda acha que a chave repetida não muda o valor; 5 3 5 conta cada atribuição."
   },
   {
     "id": "A213",
     "capitulo": "09-tabelas-hash",
     "enunciado": "Analise o código Python 3 abaixo.\n\nnotas = {\"ana\": 7}\nnotas[\"bia\"] = 9\nnotas[\"ana\"] = 8\nprint(len(notas), notas.get(\"caio\", 0), \"ana\" in notas)\n\nA saída é",
     "alternativas": [
-      "2 0 False",
+      "3 0 False",
       "3 0 True",
       "2 0 True",
       "2 None True",
@@ -1296,10 +1296,10 @@
       "1 2 b",
       "2 2 a",
       "1 1 b",
-      "1 2 a"
+      "2 2 b"
     ],
     "correta": 1,
-    "comentario": "Certa: chaves de objeto comum são convertidas em texto, então 1 e \"1\" são a mesma; o Map distingue o número do texto e guarda duas entradas. As outras: 2 2 a trata o objeto como o Map; 1 1 b trata o Map como o objeto; 2 1 b troca os dois comportamentos; 1 2 a supõe que a segunda atribuição não substitui."
+    "comentario": "Certa: chaves de objeto comum são convertidas em texto, então 1 e \"1\" são a mesma; o Map distingue o número do texto e guarda duas entradas. As outras: 2 2 a e 2 2 b tratam o objeto como o Map; 1 1 b trata o Map como o objeto; 2 1 b troca os dois comportamentos; o a no fim supõe que a segunda atribuição não substitui."
   },
   {
     "id": "A273",
@@ -1407,11 +1407,11 @@
       "1 2 4 3 5",
       "1 3 2 4 5",
       "1 3 4 5 2",
-      "1 3 2 5 4",
+      "1 2 3 5 4",
       "1 2 3 4 5"
     ],
     "correta": 1,
-    "comentario": "Certa: o array funciona como fila, porque o for...of alcança os itens acrescentados: é uma busca em largura. Saem de 1 os vizinhos 3 e 2, nessa ordem, e depois os vizinhos ainda não vistos de 3 (4 e 5). As outras: 1 2 3 4 5 ordena os vizinhos, o que o código não faz; 1 3 4 5 2 é a busca em profundidade; 1 3 2 5 4 inverte a lista de 3; 1 2 4 3 5 começa pelo vizinho errado."
+    "comentario": "Certa: o array funciona como fila, porque o for...of alcança os itens acrescentados: é uma busca em largura. Saem de 1 os vizinhos 3 e 2, nessa ordem, e depois os vizinhos ainda não vistos de 3 (4 e 5). As outras: 1 2 3 4 5 ordena os vizinhos, o que o código não faz; 1 3 4 5 2 é a busca em profundidade; 1 2 3 5 4 ordena os vizinhos de 1 e inverte os de 3; 1 2 4 3 5 começa pelo vizinho errado."
   },
   {
     "id": "A216",
@@ -1422,10 +1422,10 @@
       "ABDEC",
       "ABCED",
       "ABCDE",
-      "ABDCE"
+      "ACBDE"
     ],
     "correta": 1,
-    "comentario": "Certa: a recursão segue o primeiro vizinho até o fim (A, B, D, E) e só então volta para C. As outras: ABCDE é a busca em largura; ACDEB começa pelo segundo vizinho de A; ABDCE volta para C antes de visitar E, vizinho de D; ABCED mistura as duas estratégias."
+    "comentario": "Certa: a recursão segue o primeiro vizinho até o fim (A, B, D, E) e só então volta para C. As outras: ABCDE é a busca em largura; ACDEB começa pelo segundo vizinho de A; ACBDE é a largura com os vizinhos de A em ordem trocada; ABCED mistura as duas estratégias."
   },
   {
     "id": "A217",
@@ -1439,7 +1439,7 @@
       "o grau de entrada do vértice 0 e o de saída do 2: 1 e 1"
     ],
     "correta": 1,
-    "comentario": "Certa: somar a linha 0 conta os arcos que saem de 0 (dois), e somar a coluna 2 conta os que chegam em 2 (de 0 e de 1). As outras: trocar linha por coluna daria entrada de 0 e saída de 2; 2 e 1 esquece um dos arcos que chegam em 2; o código não conta vértices nem o total de arestas; a última troca os dois vértices."
+    "comentario": "Certa: somar a linha 0 conta os arcos que saem de 0 (dois), e somar a coluna 2 conta os que chegam em 2 (de 0 e de 1). As outras: trocar linha por coluna daria entrada de 0 e saída de 2; 2 e 1 esquece um dos arcos que chegam em 2; o código não conta vértices nem o total de arestas; \"o grau de entrada do vértice 0 e o de saída do 2\" troca os dois vértices."
   },
   {
     "id": "A274",
@@ -1460,28 +1460,28 @@
     "capitulo": "11-orientacao-a-objetos-na-pratica",
     "enunciado": "Considere o programa Java abaixo.\n\nclass A {\n    A() { System.out.print(\"A\"); }\n    A(int x) {\n        this();\n        System.out.print(x);\n    }\n}\nclass B extends A {\n    B() {\n        super(5);\n        System.out.print(\"B\");\n    }\n}\nclass C extends B {\n    C() { System.out.print(\"C\"); }\n}\npublic class Posse {\n    public static void main(String[] args) {\n        new C();\n        System.out.println();\n    }\n}\n\nAo ser executado, o programa imprime",
     "alternativas": [
-      "BCA5",
+      "AB5C",
       "5ABC",
       "ABC",
       "CBA5",
       "A5BC"
     ],
     "correta": 4,
-    "comentario": "Certa: new C() chama C(), que começa com super() implícito; B() chama super(5); A(int) chama this(), que imprime A; volta e A(int) imprime 5; depois B() imprime B e, por fim, C() imprime C. Saída A5BC. As outras: CBA5 imprime do filho para o pai, ao contrário da regra de que o construtor do pai termina antes; 5ABC imprime o x antes de terminar o this(); ABC esquece o construtor A(int), que imprime o 5; BCA5 põe o corpo de B antes do construtor de A."
+    "comentario": "Certa: new C() chama C(), que começa com super() implícito; B() chama super(5); A(int) chama this(), que imprime A; volta e A(int) imprime 5; depois B() imprime B e, por fim, C() imprime C. Saída A5BC. As outras: CBA5 imprime do filho para o pai, ao contrário da regra de que o construtor do pai termina antes; 5ABC imprime o x antes de terminar o this(); ABC esquece o construtor A(int), que imprime o 5; AB5C imprime o x só depois do corpo de B."
   },
   {
     "id": "A103",
     "capitulo": "11-orientacao-a-objetos-na-pratica",
     "enunciado": "Um sistema de senhas tem o código Java abaixo.\n\nclass Senha {\n    static int prox = 1;\n    int num;\n    Senha() { num = prox++; }\n}\npublic class Fila {\n    public static void main(String[] args) {\n        Senha a = new Senha();\n        Senha b = new Senha();\n        a.prox = 10;\n        Senha c = new Senha();\n        System.out.println(a.num + \" \" + b.num + \" \"\n            + c.num + \" \" + b.prox);\n    }\n}\n\nA saída do programa é",
     "alternativas": [
-      "1 2 10 10",
+      "1 2 11 11",
       "1 2 11 12",
       "1 2 3 4",
       "1 2 10 11",
       "1 1 1 2"
     ],
     "correta": 3,
-    "comentario": "Certa: prox é static, um só para todos. a recebe 1 e b recebe 2 (pós-incremento: usa e depois soma), deixando prox em 3. a.prox = 10 muda o atributo da classe, então c recebe 10 e prox vai a 11, que é o valor lido por b.prox. Saída 1 2 10 11. As outras: 1 2 3 4 supõe que a.prox = 10 mudou só uma cópia de a; 1 2 11 12 trata prox++ como pré-incremento; 1 1 1 2 trata prox como atributo de instância, um por objeto; 1 2 10 10 esquece que o construtor de c também incrementa prox."
+    "comentario": "Certa: prox é static, um só para todos. a recebe 1 e b recebe 2 (pós-incremento: usa e depois soma), deixando prox em 3. a.prox = 10 muda o atributo da classe, então c recebe 10 e prox vai a 11, que é o valor lido por b.prox. Saída 1 2 10 11. As outras: 1 2 3 4 supõe que a.prox = 10 mudou só uma cópia de a; 1 2 11 12 trata prox++ como pré-incremento; 1 2 11 11 faz o mesmo e esquece que o construtor de c também incrementa prox; 1 1 1 2 trata prox como atributo de instância, um por objeto."
   },
   {
     "id": "A104",
@@ -1491,11 +1491,11 @@
       "Veiculo 4 4",
       "Moto 2 2",
       "Moto 4 2",
-      "Moto 4 4",
+      "Veiculo 2 4",
       "Veiculo 4 2"
     ],
     "correta": 2,
-    "comentario": "Certa: tipo() é método de instância sobrescrito, então vale o objeto real, Moto. Atributo não é polimórfico: v.rodas usa o tipo da variável, Veiculo, e dá 4; após o cast, ((Moto) v).rodas lê o atributo de Moto, 2. Saída Moto 4 2. As outras: Moto 2 2 trata o atributo como se fosse polimórfico; Veiculo 4 2 ignora a ligação dinâmica do método; Veiculo 4 4 erra o método e o cast; Moto 4 4 supõe que o cast não muda qual atributo é lido."
+    "comentario": "Certa: tipo() é método de instância sobrescrito, então vale o objeto real, Moto. Atributo não é polimórfico: v.rodas usa o tipo da variável, Veiculo, e dá 4; após o cast, ((Moto) v).rodas lê o atributo de Moto, 2. Saída Moto 4 2. As outras: Moto 2 2 trata o atributo como se fosse polimórfico; Veiculo 4 2 ignora a ligação dinâmica do método; Veiculo 4 4 erra o método e o cast; Veiculo 2 4 inverte de onde sai cada atributo."
   },
   {
     "id": "A105",
@@ -1677,7 +1677,7 @@
       "except e, depois, finally"
     ],
     "correta": 4,
-    "comentario": "Certa: int('abc') lança ValueError, então roda o except; o else só roda quando o try termina sem exceção, logo não roda; o finally roda sempre, por último. Saída: except e finally. As outras: incluir o else ignora a regra de que ele exige um try sem exceção; else e finally seria o caso de uma conversão válida, como int('12'); finally não roda antes do except; apenas except esquece o finally, que sempre executa."
+    "comentario": "Certa: int('abc') lança ValueError, então roda o except; o else só roda quando o try termina sem exceção, logo não roda; o finally roda sempre, por último. Saída: except e finally. As outras: incluir o else ignora a regra de que ele exige um try sem exceção; else e finally seria o caso de uma conversão válida, como int('12'); finally não roda antes do except; \"except e, depois, else\" roda o else depois de uma exceção e ainda esquece o finally, que sempre executa."
   },
   {
     "id": "A115",
@@ -1789,7 +1789,7 @@
       "java -jar saida"
     ],
     "correta": 2,
-    "comentario": "Certa: a opção -d gravou o .class em saida, e -cp (classpath) diz onde a JVM deve procurar a classe, informada pelo nome. As outras: java não recebe o caminho do .class como nome de classe; -jar exige um arquivo JAR com Main-Class no manifesto; javac compila, não executa; a última inverte o classpath e o nome da classe."
+    "comentario": "Certa: a opção -d gravou o .class em saida, e -cp (classpath) diz onde a JVM deve procurar a classe, informada pelo nome. As outras: java não recebe o caminho do .class como nome de classe; -jar exige um arquivo JAR com Main-Class no manifesto; javac compila, não executa; \"java -cp App saida\" inverte o classpath e o nome da classe."
   },
   {
     "id": "A276",
@@ -1915,7 +1915,7 @@
       "Responsivo, monolítico, síncrono e acoplado"
     ],
     "correta": 0,
-    "comentario": "O Manifesto lista responsive (\"responds in a timely manner\"), resilient (\"stays responsive in the face of failure\"), elastic (\"stays responsive under varying workload\") e message driven (\"asynchronous message-passing\"). As outras misturam termos que não fazem parte do Manifesto (rápido, barato, imutável, puro, relacional, normalizado) ou contrariam a sua ideia (monolítico, síncrono, acoplado)."
+    "comentario": "O Manifesto lista responsive (\"responds in a timely manner\"), resilient (\"stays responsive in the face of failure\"), elastic (\"stays responsive under varying workload\") e message driven (\"asynchronous message-passing\"). As outras misturam termos que não fazem parte do Manifesto (imutável, puro, relacional, normalizado, transacional) ou contrariam a sua ideia (monolítico, síncrono, acoplado)."
   },
   {
     "id": "A129",
@@ -1954,10 +1954,10 @@
       "10,20,30,40,50 3",
       "10,99,50 3",
       "10,99,40,50 2",
-      "10,99,50 1"
+      "10,99,30,40,50 3"
     ],
     "correta": 2,
-    "comentario": "Certa: splice começa no índice 1, remove 3 itens (20, 30 e 40), insere 99 no lugar, altera o próprio array e devolve os removidos. As outras: manter os cinco itens seria o efeito de slice; remover um só item, ou dois, não respeita o segundo argumento; e acertar o array com r.length igual a 1 erra o que splice devolve."
+    "comentario": "Certa: splice começa no índice 1, remove 3 itens (20, 30 e 40), insere 99 no lugar, altera o próprio array e devolve os removidos. As outras: manter os cinco itens seria o efeito de slice; 10,99,40,50 remove dois itens, e não três; 1 ou 2 no fim não é o tamanho do array de removidos, que são 20, 30 e 40."
   },
   {
     "id": "A227",
@@ -1968,10 +1968,10 @@
       "3 1 0",
       "3 3 6",
       "3 3 NaN",
-      "2 2 6"
+      "2 3 6"
     ],
     "correta": 0,
-    "comentario": "Certa: o array tem tamanho 3, mas a posição vazia não chama a função; o return dentro dela só encerra a volta do 2, e a do 6 ainda ocorre. As outras: NaN viria se o buraco fosse somado como undefined; 3 1 0 trata o return como break; tamanho 2 ignora o buraco no length; 3 3 6 conta uma volta que não existe."
+    "comentario": "Certa: o array tem tamanho 3, mas a posição vazia não chama a função; o return dentro dela só encerra a volta do 2, e a do 6 ainda ocorre. As outras: NaN viria se o buraco fosse somado como undefined; 3 1 0 trata o return como break; o tamanho 2 ignora o buraco no length; 3 3 6 conta uma volta que não existe."
   },
   {
     "id": "A228",
@@ -2010,10 +2010,10 @@
       "7 3",
       "11 0",
       "11 3",
-      "3 0"
+      "7 0"
     ],
     "correta": 2,
-    "comentario": "Certa: arguments reúne tudo o que foi passado na chamada, mesmo sem parâmetros declarados; já maior.length conta os parâmetros da declaração, que são zero. As outras: 3 é o número de argumentos, e não o length da função; 3 como maior ficaria se o laço não rodasse; 7 é só o último argumento; length de função sempre é um número."
+    "comentario": "Certa: arguments reúne tudo o que foi passado na chamada, mesmo sem parâmetros declarados; já maior.length conta os parâmetros da declaração, que são zero. As outras: 3 é o número de argumentos, e não o length da função; 3 como segundo valor supõe que o length conta o que foi passado; 7 é só o último argumento; length de função sempre é um número."
   },
   {
     "id": "A231",
@@ -2035,13 +2035,13 @@
     "enunciado": "Analise o código JavaScript abaixo.\n\nconst base = { tipo: \"base\", diz() { return this.tipo; } };\nconst filho = Object.create(base);\nconst a = filho.diz();\nfilho.tipo = \"filho\";\nconsole.log(a, filho.diz(), base.diz(), Object.keys(filho).length);\n\nA saída é",
     "alternativas": [
       "base base base 0",
-      "undefined filho base 2",
+      "undefined filho filho 2",
       "base filho filho 1",
-      "base filho base 2",
+      "base filho filho 2",
       "base filho base 1"
     ],
     "correta": 4,
-    "comentario": "Certa: antes da atribuição, filho não tem tipo e o herda do protótipo; depois ganha uma propriedade própria, que não muda a do protótipo, e Object.keys lista só as próprias. As outras: base não é alterado pela atribuição em filho; a propriedade é achada pela cadeia de protótipos, e não fica undefined; diz e o tipo de base não contam como próprias de filho; a atribuição cria, sim, a propriedade."
+    "comentario": "Certa: antes da atribuição, filho não tem tipo e o herda do protótipo; depois ganha uma propriedade própria, que não muda a do protótipo, e Object.keys lista só as próprias. As outras: base não é alterado pela atribuição em filho, então o terceiro valor não vira filho; a propriedade é achada pela cadeia de protótipos, e não fica undefined; diz e o tipo de base não contam como próprias de filho; a atribuição cria, sim, a propriedade."
   },
   {
     "id": "A233",
@@ -2399,27 +2399,27 @@
     "enunciado": "Considere o código Python 3.7.\n\nimport json\nd = json.loads('{\"id\": 7, \"tags\": [\"a\"], \"peso\": 2.0, \"ok\": false}')\nprint(type(d[\"tags\"]).__name__, type(d[\"id\"]).__name__, type(d[\"peso\"]).__name__)\n\nA saída é",
     "alternativas": [
       "list float float",
-      "list int int",
+      "array float float",
       "list int float",
-      "tuple int float",
+      "array float int",
       "array int float"
     ],
     "correta": 2,
-    "comentario": "Certa: array vira list, número sem ponto nem expoente vira int e número com ponto vira float, mesmo sendo 2.0. As outras: array é o nome no JSON, não o tipo do Python; 2.0 não se torna int; tuple não é produzida na leitura; 7 não vira float."
+    "comentario": "Certa: array vira list, número sem ponto nem expoente vira int e número com ponto vira float, mesmo sendo 2.0. As outras: array é o nome no JSON, não o tipo do Python; 7 não tem ponto, por isso não vira float; 2.0 tem ponto, por isso não vira int."
   },
   {
     "id": "A241",
     "capitulo": "15-xml-xml-schema-e-json",
     "enunciado": "Considere o código Python 3.7.\n\nimport json\nd = json.loads('{\"id\": 7, \"tags\": [\"a\"], \"peso\": 2.0, \"ok\": false}')\nprint(json.dumps((d[\"ok\"], None, d[\"peso\"])))\n\nA saída é",
     "alternativas": [
-      "{false, null, 2.0}",
+      "(False, None, 2)",
       "[False, None, 2]",
       "[false, null, 2.0]",
       "(False, None, 2.0)",
       "(false, null, 2.0)"
     ],
     "correta": 2,
-    "comentario": "Certa: dumps escreve JSON; a tupla sai como array, False vira false, None vira null e o float mantém o ponto. As outras: parênteses, False e None são escrita do Python, e não do JSON; chaves são usadas para objetos; o float não perde a casa decimal; JSON não tem parênteses."
+    "comentario": "Certa: dumps escreve JSON; a tupla sai como array, False vira false, None vira null e o float mantém o ponto. As outras: parênteses, False e None são escrita do Python, e não do JSON; o float não perde a casa decimal."
   },
   {
     "id": "A242",
@@ -2454,14 +2454,14 @@
     "capitulo": "15-xml-xml-schema-e-json",
     "enunciado": "Analise o código Python 3.7.\n\nimport json\nx = json.loads(json.dumps({1: (2, 3)}))\nprint(x)\n\nA saída é",
     "alternativas": [
-      "{\"1\": [2, 3]}",
+      "{\"1\": (2, 3)}",
       "{1: [2, 3]}",
       "{'1': (2, 3)}",
       "{'1': [2, 3]}",
       "{1: (2, 3)}"
     ],
     "correta": 3,
-    "comentario": "Certa: em JSON o nome de um objeto é sempre texto, então a chave 1 volta como '1'; a tupla é escrita como array e volta como list. As outras: manter a chave inteira ou a tupla supõe que a ida e volta preserva tudo; a escrita com aspas duplas é o texto JSON, mas o print mostra um dict do Python."
+    "comentario": "Certa: em JSON o nome de um objeto é sempre texto, então a chave 1 volta como '1'; a tupla é escrita como array e volta como list. As outras: manter a chave inteira ou a tupla supõe que a ida e volta preserva tudo; a escrita com aspas duplas é a do texto JSON, mas o print mostra um dict do Python, e a tupla já voltou como list."
   },
   {
     "id": "A148",
@@ -2643,7 +2643,7 @@
       "o navegador baixa o código PHP e o executa localmente"
     ],
     "correta": 3,
-    "comentario": "A documentação do PHP diz que \"the code is executed on the server, generating HTML which is then sent to the client\". O visitante recebe o resultado, não o código. O usuário só recebe o HTML gerado, nunca o código PHP; o navegador não compila nem executa PHP; e o PHP roda em servidores web, não só em aplicativos de celular."
+    "comentario": "A documentação do PHP diz que \"the code is executed on the server, generating HTML which is then sent to the client\". O visitante recebe o resultado, não o código. O usuário só recebe o HTML gerado, nunca o código PHP; o navegador não compila nem executa PHP; e o servidor não depende de o navegador ter um interpretador instalado."
   },
   {
     "id": "A158",
@@ -3087,11 +3087,11 @@
       "1, 4, 3, 2",
       "1, 3, 4, 2",
       "1, 4, 2, 3",
-      "4, 1, 3, 2",
+      "1, 3, 2, 4",
       "1, 2, 3, 4"
     ],
     "correta": 0,
-    "comentario": "Certa: o código síncrono roda primeiro (1 e 4); depois vêm as reações de Promise já resolvidas (3) e só então os temporizadores (2). As outras: a ordem de escrita não vale para o que é assíncrono; o temporizador não passa na frente da Promise resolvida; o then nunca roda antes do fim do código síncrono."
+    "comentario": "Certa: o código síncrono roda primeiro (1 e 4); depois vêm as reações de Promise já resolvidas (3) e só então os temporizadores (2). As outras: a ordem de escrita não vale para o que é assíncrono; o temporizador não passa na frente da Promise resolvida; o then nunca roda antes do fim do código síncrono, então o 4 vem logo depois do 1."
   },
   {
     "id": "A263",
@@ -3189,7 +3189,7 @@
       "é fornecida pelo servidor de aplicação"
     ],
     "correta": 2,
-    "comentario": "O escopo test, típico do JUnit, vale só para os testes. O escopo provided indica que o servidor fornece a biblioteca, e compile (o padrão) vale em todo lugar. Ela não é baixada só no deploy, não é ignorada pelo Maven e não vai para o pacote final de produção."
+    "comentario": "O escopo test, típico do JUnit, vale só para os testes. O escopo provided indica que o servidor fornece a biblioteca, e compile (o padrão) vale em todo lugar. Ela não é baixada só no deploy nem vai para o pacote final de produção."
   },
   {
     "id": "A181",

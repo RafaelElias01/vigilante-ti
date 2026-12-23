@@ -153,6 +153,28 @@ export default class AlunosRoute extends Route {
   {{/each}}
 &lt;/ul&gt;
 &lt;LinkTo @route="index"&gt;Voltar&lt;/LinkTo&gt;</code></pre>
+<svg viewBox="0 0 620 120" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>No Ember, o router.js liga a URL /alunos à rota; o model da rota busca os dados; o template recebe esses dados em @model e monta a lista.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do endereço até a tela</text>
+<rect x="0" y="32" width="192" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="192" height="30" rx="8" fill="#0b4f8f"/>
+<text x="96" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">app/router.js</text>
+<text x="96" y="82" font-size="12" fill="#17202a" text-anchor="middle">a URL /alunos</text>
+<text x="96" y="102" font-size="12" fill="#17202a" text-anchor="middle">escolhe a rota</text>
+<text x="203" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="214" y="32" width="192" height="84" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="214" y="32" width="192" height="30" rx="8" fill="#2e7d32"/>
+<text x="310" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">app/routes/alunos.js</text>
+<text x="310" y="82" font-size="12" fill="#17202a" text-anchor="middle">model() busca</text>
+<text x="310" y="102" font-size="12" fill="#17202a" text-anchor="middle">os dados</text>
+<text x="417" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="428" y="32" width="192" height="84" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="428" y="32" width="192" height="30" rx="8" fill="#b5562b"/>
+<text x="524" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">templates/alunos.hbs</text>
+<text x="524" y="82" font-size="12" fill="#17202a" text-anchor="middle">recebe @model</text>
+<text x="524" y="102" font-size="12" fill="#17202a" text-anchor="middle">e mostra a lista</text>
+</svg>
+
 <h4>Componente com estado e ação</h4>
 <pre><code>// app/components/contador.js
 import Component from '@glimmer/component';

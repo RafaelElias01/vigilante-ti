@@ -65,6 +65,21 @@ nome=Ana nota=8.5</code></pre>
 <tr><td><code>finally</code></td><td>existe a partir do 5.5</td><td>PHP 5.5</td></tr>
 </tbody>
 </table>
+<svg viewBox="0 0 620 140" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>finally existe a partir do PHP 5.5. Os tipos escalares, o tipo de retorno e o operador de coalescência nula só a partir do PHP 7.0.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Em que versão cada recurso existe</text>
+<rect x="0" y="32" width="299" height="104" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="299" height="30" rx="8" fill="#0b4f8f"/>
+<text x="149.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">PHP 5.5</text>
+<text x="149.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">finally</text>
+<text x="310" y="90" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="321" y="32" width="299" height="104" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="321" y="32" width="299" height="30" rx="8" fill="#2e7d32"/>
+<text x="470.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">PHP 7.0</text>
+<text x="470.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">tipos int e string</text>
+<text x="470.5" y="102" font-size="12" fill="#17202a" text-anchor="middle">tipo de retorno</text>
+<text x="470.5" y="122" font-size="12" fill="#17202a" text-anchor="middle">operador ??</text>
+</svg>
 
 <h3>Classes, herança, abstract e final</h3>
 <pre><code>&lt;?php
@@ -92,6 +107,25 @@ echo $q-&gt;mostrar();                    // quadrado: 9</code></pre>
 <li>O erro aparece no arquivo e na linha de <strong>quem tentou</strong> (a subclasse ou o <code>new</code>), não onde a classe base foi declarada.</li>
 <li>Classe em outro arquivo entra com <code>require_once "Forma.php";</code>.</li>
 </ul>
+<svg viewBox="0 0 620 120" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Classe abstrata não pode ser instanciada e precisa de subclasse; classe comum pode ser instanciada e herdada; classe final pode ser instanciada, mas não pode ter subclasse.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">abstract e final</text>
+<rect x="0" y="32" width="200" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="30" rx="8" fill="#0b4f8f"/>
+<text x="100" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">abstract class</text>
+<text x="100" y="82" font-size="12" fill="#17202a" text-anchor="middle">new: erro fatal</text>
+<text x="100" y="102" font-size="12" fill="#17202a" text-anchor="middle">herdar: sim</text>
+<rect x="210" y="32" width="200" height="84" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="30" rx="8" fill="#2e7d32"/>
+<text x="310" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">class</text>
+<text x="310" y="82" font-size="12" fill="#17202a" text-anchor="middle">new: sim</text>
+<text x="310" y="102" font-size="12" fill="#17202a" text-anchor="middle">herdar: sim</text>
+<rect x="420" y="32" width="200" height="84" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="30" rx="8" fill="#b5562b"/>
+<text x="520" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">final class</text>
+<text x="520" y="82" font-size="12" fill="#17202a" text-anchor="middle">new: sim</text>
+<text x="520" y="102" font-size="12" fill="#17202a" text-anchor="middle">herdar: erro fatal</text>
+</svg>
 
 <h3>Exceções: try, catch, finally e throw</h3>
 <pre><code>&lt;?php
@@ -236,6 +270,27 @@ session_destroy();</code></pre>
 <tr><td>Segurança</td><td>O usuário pode ver e alterar</td><td>Usuário não vê o conteúdo</td></tr>
 </tbody>
 </table>
+<svg viewBox="0 0 620 120" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ao fim do pedido, os dados de $_SESSION são serializados e gravados no servidor; no pedido seguinte o navegador envia o identificador no cookie e session_start lê e desserializa os dados.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">A sessão entre dois pedidos</text>
+<rect x="0" y="32" width="192" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="192" height="30" rx="8" fill="#0b4f8f"/>
+<text x="96" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Fim do pedido</text>
+<text x="96" y="82" font-size="12" fill="#17202a" text-anchor="middle">$_SESSION é</text>
+<text x="96" y="102" font-size="12" fill="#17202a" text-anchor="middle">serializado e gravado</text>
+<text x="203" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="214" y="32" width="192" height="84" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="214" y="32" width="192" height="30" rx="8" fill="#2e7d32"/>
+<text x="310" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Próximo pedido</text>
+<text x="310" y="82" font-size="12" fill="#17202a" text-anchor="middle">navegador envia</text>
+<text x="310" y="102" font-size="12" fill="#17202a" text-anchor="middle">o identificador</text>
+<text x="417" y="80" font-size="18" font-weight="bold" fill="#17202a" text-anchor="middle">→</text>
+<rect x="428" y="32" width="192" height="84" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="428" y="32" width="192" height="30" rx="8" fill="#b5562b"/>
+<text x="524" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">session_start()</text>
+<text x="524" y="82" font-size="12" fill="#17202a" text-anchor="middle">lê e desserializa</text>
+<text x="524" y="102" font-size="12" fill="#17202a" text-anchor="middle">os dados</text>
+</svg>
 
 <div class="atencao">
 <ul>

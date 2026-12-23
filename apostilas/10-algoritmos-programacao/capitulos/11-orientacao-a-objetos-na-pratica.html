@@ -363,7 +363,7 @@ Set&lt;Matricula&gt; s = new HashSet&lt;&gt;();
 s.add(m);
 s.add(n);
 System.out.println(s.size() + " " + s);   // 1 [Mat-7]</code></pre>
-<p>Sem o <code>hashCode</code>, o mesmo teste deixa os dois objetos no conjunto (tamanho 2), apesar de <code>equals</code> dar <code>true</code> .</p>
+<p>Sem o <code>hashCode</code>, o mesmo teste deixa os dois objetos no conjunto (tamanho 2), apesar de <code>equals</code> dar <code>true</code>.</p>
 
 <h3>Java passa a referência por valor</h3>
 <p>Em Java, <strong>toda passagem é por valor</strong>. Para tipo primitivo, vai uma cópia do número. Para objeto, vai uma <strong>cópia da referência</strong>: o método consegue mudar o objeto apontado, mas não consegue fazer a variável de quem chamou apontar para outro objeto.</p>

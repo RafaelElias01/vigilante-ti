@@ -355,7 +355,7 @@ def dijkstra(g, s):
 <text x="465" y="284" font-size="12" fill="#17202a" text-anchor="middle">peso total = 1+2+2+3+5 = 13</text>
 </svg>
 
-<p><strong>Peso negativo quebra o Dijkstra.</strong> Ele fecha um vértice confiando que nenhum caminho futuro será mais barato. Com aresta negativa, isso falha. No grafo A→B (2), A→C (3), C→B (−2), a versão clássica, que fecha cada vértice uma só vez, deixa B com 2, mas o certo é A→C→B = 1 . O código acima não trava vértice fechado: ele reinsere B na fila e acertaria este caso, mas pode repetir trabalho; na prova vale a regra: Dijkstra exige pesos não negativos.</p>
+<p><strong>Peso negativo quebra o Dijkstra.</strong> Ele fecha um vértice confiando que nenhum caminho futuro será mais barato. Com aresta negativa, isso falha. No grafo A→B (2), A→C (3), C→B (−2), a versão clássica, que fecha cada vértice uma só vez, deixa B com 2, mas o certo é A→C→B = 1. O código acima não trava vértice fechado: ele reinsere B na fila e acertaria este caso, mas pode repetir trabalho; na prova vale a regra: Dijkstra exige pesos não negativos.</p>
 <p><strong>Bellman-Ford</strong> aceita pesos negativos. Ele faz V − 1 passadas relaxando <strong>todas</strong> as arestas. Uma passada extra que ainda consiga melhorar alguma distância revela um <strong>ciclo negativo</strong> (aí não existe caminho mínimo). Custo: O(V · E), mais lento que o Dijkstra.</p>
 
 <h3>Árvore geradora mínima (AGM)</h3>
@@ -364,7 +364,7 @@ def dijkstra(g, s):
 <li><strong>Kruskal</strong>: ordena as arestas por peso e vai pegando da mais leve para a mais pesada, <strong>pulando a que fecharia ciclo</strong>. Usa conjuntos disjuntos (<em>union-find</em>). No exemplo: B–C 1, A–C 2, D–E 2, E–F 3; A–B 4 é pulada (ciclo A–B–C); B–D 5 entra e completa as 5 arestas.</li>
 <li><strong>Prim</strong>: começa em um vértice e, a cada passo, acrescenta a aresta mais leve que liga a árvore a um vértice de fora. Partindo de A: A–C 2, C–B 1, B–D 5, D–E 2, E–F 3.</li>
 </ul>
-<p>Os dois chegam ao mesmo peso, 13 . Se houver pesos repetidos, pode haver mais de uma AGM, todas com o mesmo peso.</p>
+<p>Os dois chegam ao mesmo peso, 13. Se houver pesos repetidos, pode haver mais de uma AGM, todas com o mesmo peso.</p>
 
 <div class="atencao">
 <ul>

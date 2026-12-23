@@ -255,6 +255,28 @@ echo implode(",", $v), " ", count($v), " ", $v[count($v) - 1], " ", strlen("abc"
 <li>Acrescentar no fim: <code>append</code> (Python), <code>push</code> (JavaScript), <code>$v[] =</code> (PHP).</li>
 <li>Tamanho: <code>len(v)</code>, <code>v.length</code>, <code>count($v)</code>.</li>
 </ul>
+<svg viewBox="0 0 620 140" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Python acrescenta com append e mede com len(v). JavaScript acrescenta com push e mede com v.length. PHP acrescenta com $v[] = e mede com count($v).</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Acrescentar no fim e medir</text>
+<rect x="0" y="32" width="200" height="104" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="30" rx="8" fill="#0b4f8f"/>
+<text x="100" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Python</text>
+<text x="100" y="82" font-size="12" fill="#17202a" text-anchor="middle">v.append(40)</text>
+<text x="100" y="102" font-size="12" fill="#17202a" text-anchor="middle">len(v)</text>
+<text x="100" y="122" font-size="12" fill="#17202a" text-anchor="middle">último: v[-1]</text>
+<rect x="210" y="32" width="200" height="104" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="30" rx="8" fill="#2e7d32"/>
+<text x="310" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">JavaScript</text>
+<text x="310" y="82" font-size="12" fill="#17202a" text-anchor="middle">v.push(40)</text>
+<text x="310" y="102" font-size="12" fill="#17202a" text-anchor="middle">v.length</text>
+<text x="310" y="122" font-size="12" fill="#17202a" text-anchor="middle">último: v[v.length - 1]</text>
+<rect x="420" y="32" width="200" height="104" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="30" rx="8" fill="#b5562b"/>
+<text x="520" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">PHP</text>
+<text x="520" y="82" font-size="12" fill="#17202a" text-anchor="middle">$v[] = 40</text>
+<text x="520" y="102" font-size="12" fill="#17202a" text-anchor="middle">count($v)</text>
+<text x="520" y="122" font-size="12" fill="#17202a" text-anchor="middle">último: $v[count($v) - 1]</text>
+</svg>
 
 <div class="atencao">
 <ul>
