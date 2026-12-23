@@ -1,13 +1,13 @@
 <h2>Conceitos e estrutura do sistema operacional</h2>
 
-<p>O sistema operacional (SO) é o software que fica entre os programas e o hardware. A apostila 04 mostrou o SO pelo lado do usuário (Windows, Linux, BIOS/UEFI). Aqui olhamos por dentro: o que o SO faz, como ele se protege dos programas e como o seu código é organizado. Esses nomes caem em quase toda prova de analista.</p>
+<p>O sistema operacional (SO) é o software que fica entre os programas e o hardware. A apostila 04 mostrou o SO pelo lado do usuário (Windows, Linux, BIOS/UEFI). Aqui olhamos por dentro: o que o SO faz, como ele se protege dos programas e como o seu código é organizado. Guarde esses nomes: o resto da matéria se apoia neles.</p>
 
 <h3>As duas visões do SO</h3>
 <ul>
 <li><strong>Máquina estendida</strong> (visão de cima para baixo): o SO esconde a complexidade do hardware e oferece abstrações mais simples, como "arquivo" no lugar de "setor do disco". O livro OSTEP chama isso de virtualização e diz que, por isso, o SO às vezes é chamado de <em>máquina virtual</em>.</li>
 <li><strong>Gerenciador de recursos</strong> (visão de baixo para cima): o SO reparte CPU, memória, discos e dispositivos entre os programas, de forma eficiente e justa. Exemplo clássico: a impressora. Dois programas não podem imprimir ao mesmo tempo, então o SO cria uma fila de impressão.</li>
 </ul>
-<p>As duas visões são verdadeiras ao mesmo tempo. A prova costuma descrever uma e pedir o nome.</p>
+<p>As duas visões são verdadeiras ao mesmo tempo. Diante de uma descrição, decida qual das duas visões ela mostra.</p>
 
 <h3>Tipos de sistema operacional</h3>
 <table>
@@ -80,7 +80,7 @@
 <tr><td><code>exec()</code> (família; <code>execve</code>)</td><td>troca o programa do processo por outro</td></tr>
 <tr><td><code>open()</code></td><td>abre um arquivo e devolve um descritor</td><td><code>CreateFile</code></td></tr>
 <tr><td><code>read()</code> / <code>write()</code></td><td>lê / grava bytes num descritor</td><td><code>ReadFile</code> / <code>WriteFile</code></td></tr>
-<tr><td><code>wait()</code> / <code>exit()</code></td><td>espera um filho / encerra o processo</td><td>(não cobrado)</td></tr>
+<tr><td><code>wait()</code> / <code>exit()</code></td><td>espera um filho / encerra o processo</td><td><code>wait()</code> e <code>exit()</code> no UNIX</td></tr>
 </tbody>
 </table>
 <p>POSIX é o padrão de interface para sistemas do tipo UNIX. Win32 é a API dos Windows derivados do NT. Note que o Windows não tem <code>fork</code>: o <code>CreateProcess</code> já cria o processo com o novo programa.</p>
@@ -174,6 +174,15 @@
 </div>
 
 <p>Ligação: ao ligar o computador, o firmware (BIOS ou UEFI, visto na apostila 04) carrega o carregador de boot, que carrega o núcleo na memória; o capítulo 10 detalha o boot do Linux.</p>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>Nas provas Fundatec levantadas (PGE-RS 2021, AGERGS 2022 e BRDE 2025) não há questão só sobre este capítulo. As trocas abaixo são as que um enunciado de múltipla escolha costuma permitir; não são ranking.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> chamada de sistema é uma função comum executada em modo usuário. ✔ <strong>Certo:</strong> ela desvia para o núcleo e eleva o privilégio do processador.</li>
+<li>✘ <strong>Errado:</strong> divisão por zero é uma interrupção de um dispositivo externo. ✔ <strong>Certo:</strong> é uma exceção, gerada pelo próprio processador ao executar a instrução.</li>
+<li>✘ <strong>Errado:</strong> micronúcleo é mais rápido porque tem menos código no núcleo. ✔ <strong>Certo:</strong> ele ganha robustez, mas a troca de mensagens tende a custar desempenho.</li>
+<li>✘ <strong>Errado:</strong> o Linux é um micronúcleo porque carrega módulos. ✔ <strong>Certo:</strong> é monolítico modular: o módulo carregado roda dentro do núcleo.</li>
+</ul>
 
 <div class="atencao">
 <ul>

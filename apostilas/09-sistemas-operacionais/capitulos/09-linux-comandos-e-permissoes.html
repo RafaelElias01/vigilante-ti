@@ -78,7 +78,7 @@ $ wc -l &lt; usuarios.txt
 
 <h3>Comandos de texto e busca</h3>
 <table>
-<thead><tr><th>Comando</th><th>O que faz</th><th>Opções que caem</th></tr></thead>
+<thead><tr><th>Comando</th><th>O que faz</th><th>Opções principais</th></tr></thead>
 <tbody>
 <tr><td><code>cat</code>, <code>less</code></td><td>mostra tudo de uma vez; mostra página a página</td><td>no less, <kbd>/</kbd> busca e <kbd>q</kbd> sai</td></tr>
 <tr><td><code>head</code>, <code>tail</code></td><td>primeiras e últimas linhas (padrão: 10)</td><td><code>-n 5</code>; <code>tail -f</code> segue o arquivo crescendo (logs)</td></tr>
@@ -241,6 +241,15 @@ $ nice -n 10 sleep 100 &amp;
 $ renice -n 15 -p $!
 3746 (process ID) old priority 10, new priority 15</code></pre>
 <p>O código 143 é 128 + 15: o processo terminou pelo sinal 15. Com <code>kill -9</code>, seria 137 (128 + 9). No teste, um processo que ignorava SIGTERM continuou vivo e só morreu com SIGKILL.</p>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>Nas provas Fundatec levantadas (PGE-RS 2021, AGERGS 2022 e BRDE 2025) não há questão só sobre este capítulo. As trocas abaixo são as que um enunciado de múltipla escolha costuma permitir; não são ranking.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> &gt; acrescenta ao fim do arquivo. ✔ <strong>Certo:</strong> &gt; apaga o conteúdo; &gt;&gt; acrescenta.</li>
+<li>✘ <strong>Errado:</strong> chmod 644 deixa o arquivo executável pelo dono. ✔ <strong>Certo:</strong> 644 é rw-r--r--; executar exige o bit x (por exemplo, 744).</li>
+<li>✘ <strong>Errado:</strong> kill sem opção mata à força. ✔ <strong>Certo:</strong> envia SIGTERM (15), que o processo pode tratar; -9 é o SIGKILL.</li>
+<li>✘ <strong>Errado:</strong> usermod -G acrescenta um grupo. ✔ <strong>Certo:</strong> sem -a ele substitui a lista de grupos.</li>
+</ul>
 
 <div class="atencao">
 <ul>

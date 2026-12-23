@@ -112,7 +112,7 @@ int main(void) {
 <pre><code>$ ./fork_exec
 sou o filho
 pai: o filho terminou</code></pre>
-<p>Como todo processo tem um pai, forma-se uma <strong>árvore de processos</strong>. Dois casos caem muito:</p>
+<p>Como todo processo tem um pai, forma-se uma <strong>árvore de processos</strong>. Há dois casos para distinguir:</p>
 
 <svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Linha do tempo de fork, exec e wait, e os casos de zumbi e órfão. O pai, em azul, chama fork; nasce o filho, em verde, que chama exec e passa a rodar outro programa. O filho termina com exit. Se o pai ainda não chamou wait, o filho fica zumbi, em vermelho, aparecendo com estado Z e a marca defunct no ps; quando o pai chama wait, o zumbi é recolhido e some. Embaixo, o órfão, em roxo: o pai termina antes do filho; o filho continua vivo e é adotado pelo init, PID 1, ou pelo subreaper mais próximo, que fará o wait por ele.</title>
@@ -197,6 +197,15 @@ pai: o filho terminou</code></pre>
 <li><strong>Troca de mensagens</strong>: o núcleo leva os dados de um processo ao outro (enviar/receber). Pode ser síncrona (bloqueante) ou assíncrona.</li>
 <li><strong>Pipe</strong>: canal de mão única, com uma ponta de leitura e outra de escrita. É o <code>|</code> do shell. O <strong>FIFO</strong> (pipe nomeado) tem nome no sistema de arquivos.</li>
 <li><strong>Sinais</strong>: avisos curtos enviados a um processo. <code>SIGINT</code> é a interrupção vinda do teclado, <code>SIGTERM</code> pede o término, <code>SIGCHLD</code> avisa o pai que o filho parou ou terminou. <code>SIGKILL</code> e <code>SIGSTOP</code> não podem ser capturados, bloqueados nem ignorados.</li>
+</ul>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>Nas provas Fundatec levantadas (PGE-RS 2021, AGERGS 2022 e BRDE 2025) não há questão só sobre este capítulo. As trocas abaixo são as que um enunciado de múltipla escolha costuma permitir; não são ranking.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> programa e processo são a mesma coisa. ✔ <strong>Certo:</strong> programa é o arquivo; processo é o programa em execução, e o mesmo programa pode ter vários.</li>
+<li>✘ <strong>Errado:</strong> processo bloqueado volta direto a executar quando a E/S termina. ✔ <strong>Certo:</strong> ele vai para pronto e espera o escalonador.</li>
+<li>✘ <strong>Errado:</strong> o fork() devolve 0 ao pai. ✔ <strong>Certo:</strong> devolve 0 ao filho e o PID do filho ao pai.</li>
+<li>✘ <strong>Errado:</strong> zumbi é o processo que perdeu o pai. ✔ <strong>Certo:</strong> esse é o órfão; o zumbi terminou e o pai ainda não recolheu o estado.</li>
 </ul>
 
 <div class="atencao">

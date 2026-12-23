@@ -12,6 +12,7 @@ a fonte de cada fato está no `FONTES.md` da pasta e a história das revisões n
 | 05 Segurança | PNSI (Política Nacional de Segurança da Informação) | Decreto 12.572/2025 revogou o 9.637/2018 |
 | 05 Segurança | OWASP Top 10 e NIST SP 800-61 | edição 2025; rev. 3 de 2025 |
 | 09 Sistemas Operacionais | Escalonador do Linux | EEVDF no lugar do CFS desde o 6.6 |
+| 09 Sistemas Operacionais | WSUS | sem recursos novos; o Windows Server 2028 remove a função |
 
 ## Fontes divergem: a apostila já escolheu um lado
 

@@ -24,7 +24,7 @@
 <ul>
 <li><strong>Buffer</strong>: área de memória que guarda dados <strong>em trânsito</strong> entre dois lados de velocidades diferentes. Ex.: os pacotes que chegam pela placa de rede esperam num buffer.</li>
 <li><strong>Cache</strong>: memória rápida com <strong>cópias</strong> de dados usados com frequência, para não ir de novo ao disco. Foco em desempenho.</li>
-<li>Diferença que cai: o buffer pode ter a <strong>única</strong> cópia de um dado; o cache sempre tem uma <strong>cópia</strong> de algo que existe em outro lugar.</li>
+<li>Diferença central: o buffer pode ter a <strong>única</strong> cópia de um dado; o cache sempre tem uma <strong>cópia</strong> de algo que existe em outro lugar.</li>
 <li><strong>Spooling</strong>: fila em disco ou memória para um dispositivo que atende um trabalho por vez. Ex.: a impressora. Vários usuários mandam documentos; o spool guarda e entrega um de cada vez, sem misturar páginas.</li>
 </ul>
 
@@ -220,8 +220,17 @@
 <p><strong>Conta.</strong> 6 discos de 4 TB. RAID 0: 24 TB. RAID 5: 5 × 4 = 20 TB. RAID 6: 4 × 4 = 16 TB. RAID 10: 24 ÷ 2 = 12 TB.</p>
 <p><strong>Paridade.</strong> A = 1011, B = 0110, C = 1100. P = A XOR B XOR C = 0001. Perdeu o disco de B? B = A XOR C XOR P = 0110.</p>
 </div>
-<p>Detalhes que caem: no RAID 4 a paridade fica num disco só, que vira gargalo; o RAID 5 resolve isso <strong>distribuindo</strong> a paridade. O RAID 01 (0+1) é o contrário do 10: espelho de faixas. E o mais importante: <strong>RAID não é backup</strong>. Ele protege contra falha de disco, não contra exclusão por engano, vírus ou ransomware, que são copiados para todos os discos na hora.</p>
+<p>Três detalhes: no RAID 4 a paridade fica num disco só, que vira gargalo; o RAID 5 resolve isso <strong>distribuindo</strong> a paridade. O RAID 01 (0+1) é o contrário do 10: espelho de faixas. E o mais importante: <strong>RAID não é backup</strong>. Ele protege contra falha de disco, não contra exclusão por engano, vírus ou ransomware, que são copiados para todos os discos na hora.</p>
 <p><strong>LVM</strong> (Linux): discos ou partições viram <strong>volumes físicos</strong> (PV), que são somados num <strong>grupo de volumes</strong> (VG). Do grupo saem <strong>volumes lógicos</strong> (LV), discos virtuais que podem crescer sem reparticionar.</p>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A BRDE 2025 (Fundatec, gabarito preliminar), Q29, cobrou RAID 6 e RAID 10.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> RAID 5 aguenta a perda de dois discos. ✔ <strong>Certo:</strong> aguenta um; o RAID 6 aguenta dois.</li>
+<li>✘ <strong>Errado:</strong> RAID 0 tem tolerância a falhas. ✔ <strong>Certo:</strong> não tem: perdeu um disco, perdeu o conjunto.</li>
+<li>✘ <strong>Errado:</strong> RAID substitui o backup. ✔ <strong>Certo:</strong> exclusão e ransomware são copiados para todos os discos.</li>
+<li>✘ <strong>Errado:</strong> RAID 10 e RAID 01 são a mesma montagem. ✔ <strong>Certo:</strong> 10 é faixa de espelhos; 01 é espelho de faixas.</li>
+</ul>
 
 <div class="atencao">
 <ul>
