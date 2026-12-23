@@ -1,6 +1,8 @@
 <h2>Navegadores e pesquisa na web</h2>
 
-<p>Navegador (browser) é o programa que abre páginas da web. Este capítulo trata do <strong>Microsoft Edge</strong>, do <strong>Google Chrome</strong> e do <strong>Mozilla Firefox</strong>. Os recursos são parecidos; mudam alguns nomes e atalhos, mostrados lado a lado. Referência: versões atuais para Windows.</p>
+<p class="marca">◐ Em parte no programa do Analista de Informática (edital PGE-RS 01/2021): só a segurança no navegador (HTTPS, certificado, golpes) entra, pelo item 4.3; atalhos, pesquisa e configurações ficam fora, mas caíram em Informática de outros cargos do mesmo concurso e podem servir para prefeitura · ordem de estudo: 10º.</p>
+
+<p>Navegador (browser) é o programa que abre páginas da web. Este capítulo trata do <strong>Microsoft Edge</strong>, do <strong>Google Chrome</strong> e do <strong>Mozilla Firefox</strong>. Os recursos são parecidos; mudam alguns nomes e atalhos, mostrados lado a lado. Há também os atalhos de recarregar e os painéis de Configurações do Firefox, que a Fundatec cobrou em outros cargos. Referência: versões atuais para Windows.</p>
 
 <h3>As partes da janela</h3>
 <svg viewBox="0 0 600 230" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -53,12 +55,82 @@
 <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>salva a página nos favoritos</td><td>nos três</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>J</kbd></td><td>downloads</td><td>nos três</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>L</kbd></td><td>vai para a barra de endereço</td><td>nos três também <kbd>Alt</kbd> + <kbd>D</kbd>; Chrome e Firefox: <kbd>F6</kbd></td></tr>
-<tr><td><kbd>F5</kbd></td><td>atualiza a página</td><td>também <kbd>Ctrl</kbd> + <kbd>R</kbd></td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>F5</kbd></td><td>atualiza ignorando o cache (Firefox)</td><td>Chrome e Edge: <kbd>Shift</kbd> + <kbd>F5</kbd></td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Delete</kbd></td><td>limpar dados de navegação</td><td>nos três (no Firefox, "Limpar histórico recente")</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Delete</kbd></td><td>limpar dados de navegação</td><td>nos três (no Firefox, Apagar histórico recente)</td></tr>
 </tbody>
 </table>
-<p><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> também atualiza ignorando o cache nos três.</p>
+
+<h3>Recarregar a página: normal ou ignorando o cache</h3>
+<p>Recarregar normal pede a página de novo, mas o navegador pode reaproveitar o que guardou no cache. Recarregar <strong>ignorando o cache</strong> (recarga forçada) baixa tudo de novo: serve quando o site mudou e a tela continua mostrando a versão antiga.</p>
+<table>
+<thead><tr><th>Ação</th><th>Firefox (Mozilla Support)</th><th>Chrome (Ajuda do Google)</th></tr></thead>
+<tbody>
+<tr><td>recarregar</td><td><kbd>F5</kbd> ou <kbd>Ctrl</kbd> + <kbd>R</kbd></td><td><kbd>F5</kbd> ou <kbd>Ctrl</kbd> + <kbd>R</kbd></td></tr>
+<tr><td>recarregar ignorando o cache</td><td><kbd>Ctrl</kbd> + <kbd>F5</kbd> ou <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td><td><kbd>Shift</kbd> + <kbd>F5</kbd> ou <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td></tr>
+<tr><td>parar o carregamento</td><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td></tr>
+</tbody>
+</table>
+<p>No Edge, a ajuda da Microsoft lista os mesmos do Chrome: <kbd>Shift</kbd> + <kbd>F5</kbd> e <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>.</p>
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Comparação dos atalhos de recarregar. Firefox, em laranja: recarregar com F5 ou Ctrl mais R; ignorando o cache com Ctrl mais F5 ou Ctrl mais Shift mais R. Chrome, em azul: recarregar com F5 ou Ctrl mais R; ignorando o cache com Shift mais F5 ou Ctrl mais Shift mais R. Embaixo, em verde: Ctrl mais Shift mais R serve nos dois; a tecla que acompanha o F5 muda, Ctrl no Firefox e Shift no Chrome.</title>
+<rect x="10" y="10" width="295" height="150" rx="8" fill="#b5562b"/>
+<text x="157" y="38" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">Firefox</text>
+<text x="25" y="70" font-size="13" fill="#ffffff">Recarregar: F5 ou Ctrl + R</text>
+<text x="25" y="100" font-size="13" fill="#ffffff">Ignorando o cache:</text>
+<text x="25" y="122" font-size="13" fill="#ffffff">Ctrl + F5 ou Ctrl + Shift + R</text>
+<rect x="315" y="10" width="295" height="150" rx="8" fill="#0b4f8f"/>
+<text x="462" y="38" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">Chrome</text>
+<text x="330" y="70" font-size="13" fill="#ffffff">Recarregar: F5 ou Ctrl + R</text>
+<text x="330" y="100" font-size="13" fill="#ffffff">Ignorando o cache:</text>
+<text x="330" y="122" font-size="13" fill="#ffffff">Shift + F5 ou Ctrl + Shift + R</text>
+<rect x="10" y="172" width="600" height="50" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="310" y="193" font-size="13" fill="#2e7d32" text-anchor="middle">Ctrl + Shift + R serve nos dois para ignorar o cache.</text>
+<text x="310" y="213" font-size="13" fill="#2e7d32" text-anchor="middle">Com o F5, muda a tecla: Ctrl no Firefox, Shift no Chrome.</text>
+</svg>
+
+<h3>Configurações do Firefox: os painéis</h3>
+<p>Para abrir: botão de menu (as três linhas, no canto superior direito) e <strong>Configurações</strong>. O endereço interno dessa tela é <strong>about:preferences</strong>, que pode ser digitado na barra de endereço. Não confunda com <strong>about:config</strong>, o editor de preferências avançadas que não aparecem nos painéis.</p>
+<table>
+<thead><tr><th>Painel</th><th>O que se ajusta ali</th><th>Exemplo de uso</th></tr></thead>
+<tbody>
+<tr><td>Geral</td><td>navegador padrão, abas, idioma, pasta de downloads, atualizações, desempenho, proxy de rede</td><td>mudar a pasta onde os arquivos baixados são salvos</td></tr>
+<tr><td>Início</td><td>página inicial e o que aparece numa nova aba</td><td>abrir o portal do órgão ao iniciar</td></tr>
+<tr><td>Pesquisa</td><td>mecanismo de pesquisa padrão e sugestões na barra de endereço</td><td>trocar o buscador padrão</td></tr>
+<tr><td>Privacidade e Segurança</td><td>proteção contra rastreamento, cookies e dados de sites, senhas, histórico, permissões, certificados, modo somente HTTPS</td><td>bloquear cookies de rastreamento ou ver senhas salvas</td></tr>
+<tr><td>Sincronização</td><td>entrar com a conta Mozilla e escolher o que sincronizar entre aparelhos</td><td>levar favoritos do PC para o celular</td></tr>
+</tbody>
+</table>
+<p>Essa é a divisão clássica, em cinco painéis. A página de ajuda da Mozilla já mostra versões novas que repartem as opções em mais painéis (como Senhas e preenchimento automático, Aparência, Downloads e Abas e navegação); a lógica de cada assunto continua a mesma.</p>
+<svg viewBox="0 0 620 260" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tela de Configurações do Firefox desenhada. No alto, a barra de endereço com about:preferences. À esquerda, a lista de painéis: Geral, Início, Pesquisa, Privacidade e Segurança, destacado, e Sincronização. À direita, o conteúdo do painel Privacidade e Segurança: proteção aprimorada contra rastreamento, cookies e dados de sites, senhas, histórico, permissões e modo somente HTTPS.</title>
+<rect x="5" y="5" width="610" height="250" fill="#ffffff" stroke="#4a5868"/>
+<rect x="5" y="5" width="610" height="36" fill="#fdecd9"/>
+<rect x="20" y="11" width="300" height="24" rx="12" fill="#ffffff" stroke="#b5562b"/>
+<text x="35" y="28" font-size="13" fill="#17202a" font-family="monospace">about:preferences</text>
+<text x="340" y="28" font-size="12" fill="#b5562b">endereço da tela de Configurações</text>
+<rect x="15" y="52" width="190" height="195" fill="#f4f6f8" stroke="#4a5868"/>
+<text x="30" y="80" font-size="13" fill="#17202a">⚙ Geral</text>
+<text x="30" y="110" font-size="13" fill="#17202a">⌂ Início</text>
+<text x="30" y="140" font-size="13" fill="#17202a">⌕ Pesquisa</text>
+<rect x="20" y="152" width="180" height="28" rx="4" fill="#b5562b"/>
+<text x="30" y="171" font-size="13" fill="#ffffff">Privacidade e Segurança</text>
+<text x="30" y="205" font-size="13" fill="#17202a">⟳ Sincronização</text>
+<text x="230" y="78" font-size="15" font-weight="bold" fill="#b5562b">Privacidade e Segurança</text>
+<text x="230" y="106" font-size="13" fill="#17202a">• Proteção aprimorada contra rastreamento</text>
+<text x="230" y="130" font-size="13" fill="#17202a">• Cookies e dados de sites</text>
+<text x="230" y="154" font-size="13" fill="#17202a">• Senhas salvas</text>
+<text x="230" y="178" font-size="13" fill="#17202a">• Histórico</text>
+<text x="230" y="202" font-size="13" fill="#17202a">• Permissões (câmera, localização...)</text>
+<text x="230" y="226" font-size="13" fill="#17202a">• Modo somente HTTPS</text>
+</svg>
+<div class="exemplo">
+<p>Na recepção de uma prefeitura, o Firefox abre sempre um site de notícias e salva os downloads numa pasta errada. Onde corrigir cada coisa?</p>
+<ol>
+<li>Abra o menu e Configurações (ou digite about:preferences).</li>
+<li>Página que abre ao iniciar: painel <strong>Início</strong>.</li>
+<li>Pasta dos downloads: painel <strong>Geral</strong>.</li>
+<li>Se pedirem também para apagar cookies daquele computador: painel <strong>Privacidade e Segurança</strong>.</li>
+</ol>
+</div>
 
 <h3>Navegação anônima: o que ela protege</h3>
 <table>
@@ -120,6 +192,25 @@
 </ol>
 </div>
 
+<h3>Como a Fundatec cobrou (PGE-RS 2021, outros cargos)</h3>
+<ul>
+<li>Técnico Administrativo, Q37: atalhos para recarregar a página no Firefox, inclusive a recarga que ignora o cache.</li>
+<li>Técnico em Informática: os painéis da tela de Configurações do Firefox e o que fica em cada um.</li>
+<li>Na prova do Analista de Informática, nada deste capítulo caiu; a parte de HTTPS e golpes volta nos capítulos 11 e na apostila 05.</li>
+</ul>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Montadas a partir das duas questões da Fundatec sobre Firefox citadas acima.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "no Firefox, F5 e Ctrl + F5 fazem a mesma coisa". ✔ <strong>Certo:</strong> F5 recarrega; Ctrl + F5 recarrega ignorando o cache.</li>
+<li>✘ <strong>Errado:</strong> "a ajuda do Chrome indica Ctrl + F5 para ignorar o cache". ✔ <strong>Certo:</strong> indica Shift + F5 ou Ctrl + Shift + R.</li>
+<li>✘ <strong>Errado:</strong> "a janela privativa do Firefox abre com Ctrl + Shift + N". ✔ <strong>Certo:</strong> é Ctrl + Shift + P; o N é do Chrome e do Edge.</li>
+<li>✘ <strong>Errado:</strong> "cookies e senhas salvas ficam no painel Geral do Firefox". ✔ <strong>Certo:</strong> ficam em Privacidade e Segurança.</li>
+<li>✘ <strong>Errado:</strong> "about:config é o endereço da tela de Configurações". ✔ <strong>Certo:</strong> a tela é about:preferences; about:config edita preferências avançadas.</li>
+</ul>
+</div>
+
 <div class="atencao">
 <ul>
 <li>O operador fica colado ao termo: site:rs.gov.br funciona; "site: rs.gov.br" (com espaço) não.</li>
@@ -135,6 +226,8 @@
 <li>Guias: <kbd>Ctrl</kbd> + <kbd>T</kbd> abre, <kbd>Ctrl</kbd> + <kbd>W</kbd> fecha, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> reabre.</li>
 <li><kbd>Ctrl</kbd> + <kbd>H</kbd> histórico, <kbd>Ctrl</kbd> + <kbd>J</kbd> downloads, <kbd>Ctrl</kbd> + <kbd>D</kbd> favorito, <kbd>Ctrl</kbd> + <kbd>L</kbd> barra de endereço.</li>
 <li>Cookies guardam dados do site no computador; cache guarda cópias para acelerar.</li>
+<li>Recarregar: <kbd>F5</kbd> ou <kbd>Ctrl</kbd> + <kbd>R</kbd>. Ignorando o cache: Firefox <kbd>Ctrl</kbd> + <kbd>F5</kbd>; Chrome <kbd>Shift</kbd> + <kbd>F5</kbd>; nos dois <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>.</li>
+<li>Firefox, Configurações (about:preferences): Geral, Início, Pesquisa, Privacidade e Segurança, Sincronização.</li>
 <li>Anônimo/InPrivate/privativo: não grava histórico e cookies, mas não torna ninguém invisível.</li>
 <li>HTTPS criptografa a conexão; não garante que o site é legítimo.</li>
 <li>Google: "frase exata", -excluir, site:, filetype:, before:/after:.</li>

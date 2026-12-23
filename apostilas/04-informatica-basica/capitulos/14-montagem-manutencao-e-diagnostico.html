@@ -1,6 +1,7 @@
 <h2>Montagem, manutenção e diagnóstico de equipamentos</h2>
+<p class="marca">● Prioridade 2 · itens 8.2 e 8.3 (edital PGE-RS 01/2021, Analista de Informática) · não caiu na prova do cargo em 2021 · ordem de estudo: 2º.</p>
 
-<p>O edital pede instalação, upgrade, manutenção e solução de problemas de desktop, notebook, tablet, smartphone e servidor. Na prova isso aparece como situação: "o computador liga, mas não dá vídeo; qual a causa mais provável?". O segredo é ter um <strong>método</strong> e saber os cuidados básicos.</p>
+<p>O edital pede, no item 8.2, instalação, upgrade, manutenção e solução de problemas de desktop, notebook, tablet, smartphone e servidor e, no item 8.3, diagnóstico e montagem: configuração do BIOS, placa-mãe, memória e processador. Na prova isso aparece como situação: o computador liga, mas não dá vídeo; qual a causa mais provável? Ou: quantos discos aguentam falhar neste RAID? O segredo é conhecer as peças, saber o que é compatível com o quê e ter um <strong>método</strong>. (Monitor, USB, impressoras, FireWire, Bluetooth e placa de som, do mesmo item 8.3, estão no capítulo 15.)</p>
 
 <h3>Segurança antes de abrir</h3>
 <ul>
@@ -10,55 +11,254 @@
 <li>Faça <strong>backup</strong> antes de qualquer troca de disco, formatação ou atualização de firmware.</li>
 <li>Não abra a fonte de alimentação nem o monitor por dentro: capacitores guardam carga mesmo desligados.</li>
 </ul>
+<h3>Placa-mãe: o mapa da montagem</h3>
+<p>A <strong>placa-mãe</strong> é onde tudo se encaixa. Quem monta ou faz upgrade precisa reconhecer cada parte dela e saber o tamanho (formato) para escolher o gabinete.</p>
+<svg viewBox="0 0 620 260" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mapa de uma placa-mãe. No alto, o conector de 4 ou 8 pinos de 12 volts do processador, o soquete do processador e quatro slots de memória RAM. À esquerda, o painel traseiro com as portas externas. No meio, o slot M.2 para SSD. Embaixo, o slot PCI Express x16 para placa de vídeo e um slot PCI Express x1, a bateria do CMOS, o chipset, o conector de energia principal de 24 pinos e as portas SATA. Ao lado, os três formatos: ATX com 30,5 por 24,4 centímetros, micro-ATX com 24,4 por 24,4 centímetros e mini-ITX com 17 por 17 centímetros.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Onde fica cada coisa na placa-mãe</text>
+<rect x="1" y="30" width="439" height="226" rx="10" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="10" y="44" width="126" height="38" rx="6" fill="#455a64"/>
+<text x="73" y="68" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">CPU 4 ou 8 pinos</text>
+<rect x="10" y="92" width="126" height="38" rx="6" fill="#b5562b"/>
+<text x="73" y="116" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Painel traseiro</text>
+<rect x="150" y="44" width="110" height="80" rx="6" fill="#0b4f8f"/>
+<text x="205" y="80" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Soquete</text>
+<text x="205" y="98" font-size="12" fill="#ffffff" text-anchor="middle">processador</text>
+<rect x="276" y="44" width="10" height="110" rx="2" fill="#6a3d9a"/>
+<rect x="292" y="44" width="10" height="110" rx="2" fill="#b9a3d6"/>
+<rect x="308" y="44" width="10" height="110" rx="2" fill="#6a3d9a"/>
+<rect x="324" y="44" width="10" height="110" rx="2" fill="#b9a3d6"/>
+<text x="344" y="80" font-size="12" font-weight="bold" fill="#6a3d9a">Slots de RAM</text>
+<text x="344" y="98" font-size="12" fill="#17202a">(DIMM)</text>
+<rect x="150" y="136" width="110" height="40" rx="6" fill="#00695c"/>
+<text x="205" y="161" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">M.2 (SSD)</text>
+<rect x="20" y="190" width="240" height="20" rx="4" fill="#2e7d32"/>
+<text x="140" y="204" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">PCIe x16 (placa de vídeo)</text>
+<rect x="20" y="224" width="90" height="20" rx="4" fill="#2e7d32"/>
+<text x="65" y="238" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">PCIe x1</text>
+<circle cx="132" cy="234" r="11" fill="#8a6d00"/>
+<text x="150" y="238" font-size="12" fill="#17202a">bateria</text>
+<rect x="276" y="196" width="72" height="48" rx="6" fill="#c62828"/>
+<text x="312" y="225" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Chipset</text>
+<rect x="358" y="140" width="72" height="44" rx="6" fill="#455a64"/>
+<text x="394" y="167" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">24 pinos</text>
+<rect x="358" y="196" width="72" height="48" rx="6" fill="#00695c"/>
+<text x="394" y="225" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">SATA</text>
+<rect x="456" y="34" width="164" height="70" rx="8" fill="#0b4f8f"/>
+<text x="538" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ATX</text>
+<text x="538" y="74" font-size="12" fill="#ffffff" text-anchor="middle">30,5 × 24,4 cm</text>
+<text x="538" y="92" font-size="12" fill="#ffffff" text-anchor="middle">tamanho padrão</text>
+<rect x="456" y="110" width="164" height="70" rx="8" fill="#6a3d9a"/>
+<text x="538" y="130" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">micro-ATX</text>
+<text x="538" y="150" font-size="12" fill="#ffffff" text-anchor="middle">24,4 × 24,4 cm</text>
+<text x="538" y="168" font-size="12" fill="#ffffff" text-anchor="middle">2 x16 e 4 slots RAM</text>
+<rect x="456" y="186" width="164" height="70" rx="8" fill="#b5562b"/>
+<text x="538" y="206" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">mini-ITX</text>
+<text x="538" y="226" font-size="12" fill="#ffffff" text-anchor="middle">17 × 17 cm</text>
+<text x="538" y="244" font-size="12" fill="#ffffff" text-anchor="middle">em geral 2 slots RAM</text>
+</svg>
+<table>
+<thead><tr><th>Formato</th><th>Medidas</th><th>Para quê</th></tr></thead>
+<tbody>
+<tr><td>ATX</td><td>12 × 9,6 polegadas (30,5 × 24,4 cm)</td><td>Padrão das placas de tamanho cheio, gabinete torre</td></tr>
+<tr><td>micro-ATX</td><td>9,6 × 9,6 polegadas (24,4 × 24,4 cm)</td><td>Versão menor do ATX: dois slots x16 e quatro de memória; minitorre</td></tr>
+<tr><td>mini-ITX</td><td>6,7 × 6,7 polegadas (17 × 17 cm)</td><td>Computadores compactos; em geral dois slots de memória</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Soquete</strong>: o encaixe do processador. Cada soquete aceita só os processadores feitos para ele (por exemplo, AM5 da AMD). Antes de comprar, confira na documentação do processador se a placa é compatível.</li>
+<li><strong>Chipset</strong>: o conjunto de circuitos da placa que trabalha com gerações específicas de processador e define quantas portas, linhas PCIe e recursos extras a placa tem.</li>
+<li><strong>Slots PCIe</strong>: x1, x4, x8 ou x16 (número de linhas). A placa de vídeo usa o x16; SSD NVMe em placa de expansão costuma usar x4.</li>
+<li><strong>M.2</strong>: encaixe pequeno para SSD (e também para placa Wi-Fi), com módulos de 16 a 110 mm de comprimento. O nome 2280 quer dizer 22 mm de largura e 80 mm de comprimento.</li>
+<li><strong>SATA</strong>: portas com cabo para HD, SSD de 2,5 polegadas e unidade óptica; o SATA 3.0 chega a 6 Gb/s.</li>
+<li><strong>Energia</strong>: conector principal de <strong>24 pinos</strong>; conector de <strong>4 ou 8 pinos de 12 V</strong> do processador, perto do soquete; a placa de vídeo potente recebe cabo PCIe próprio da fonte.</li>
+<li><strong>Painel traseiro</strong>: as portas externas (USB, vídeo da placa-mãe, rede, áudio) ficam agrupadas atrás, com uma chapa de acabamento (espelho) que encaixa no gabinete.</li>
+<li><strong>Bateria do CMOS</strong>: pilha tipo moeda que mantém o relógio e as configurações do firmware com o computador fora da tomada.</li>
+</ul>
+
+<h3>Processador: compatibilidade, TDP e cooler</h3>
+<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro conferências antes de instalar um processador. Um: soquete igual ao da placa, por exemplo AM5. Dois: chipset que aceita aquela geração e BIOS atualizado. Três: cooler que dê conta do TDP. Quatro: memória do tipo que o processador aceita, DDR4 ou DDR5.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Antes de trocar o processador, confira quatro coisas</text>
+<rect x="0" y="32" width="146" height="88" rx="8" fill="#0b4f8f"/>
+<text x="73" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Soquete</text>
+<text x="73" y="76" font-size="12" fill="#ffffff" text-anchor="middle">o mesmo da placa</text>
+<text x="73" y="94" font-size="12" fill="#ffffff" text-anchor="middle">(ex.: AM5)</text>
+<rect x="158" y="32" width="146" height="88" rx="8" fill="#2e7d32"/>
+<text x="231" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Chipset</text>
+<text x="231" y="76" font-size="12" fill="#ffffff" text-anchor="middle">aceita a geração;</text>
+<text x="231" y="94" font-size="12" fill="#ffffff" text-anchor="middle">BIOS atualizado</text>
+<rect x="316" y="32" width="146" height="88" rx="8" fill="#b5562b"/>
+<text x="389" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. TDP e cooler</text>
+<text x="389" y="76" font-size="12" fill="#ffffff" text-anchor="middle">cooler que dê</text>
+<text x="389" y="94" font-size="12" fill="#ffffff" text-anchor="middle">conta do TDP</text>
+<rect x="474" y="32" width="146" height="88" rx="8" fill="#6a3d9a"/>
+<text x="547" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Memória</text>
+<text x="547" y="76" font-size="12" fill="#ffffff" text-anchor="middle">DDR4 ou DDR5:</text>
+<text x="547" y="94" font-size="12" fill="#ffffff" text-anchor="middle">o que ele aceita</text>
+</svg>
+<ul>
+<li><strong>Soquete</strong> diferente não encaixa: não adianta forçar. Mesmo com o soquete certo, um processador de geração mais nova pode exigir <strong>atualização do BIOS</strong> antes da troca, e um chipset antigo pode não aceitá-lo.</li>
+<li><strong>TDP</strong> (Thermal Design Power, em watts): a potência térmica de referência do processador, usada para escolher o sistema de refrigeração. Um processador de 125 W pede cooler bem mais forte que um de 65 W.</li>
+<li><strong>Cooler</strong> e <strong>pasta térmica</strong>: o dissipador encosta no processador com uma camada fina de pasta. Sem pasta ou com cooler fraco, o processador esquenta, reduz a velocidade e pode desligar o computador.</li>
+<li>Exemplo: placa com soquete AM5 e um processador de outro soquete: incompatível, mesmo que os dois sejam da AMD.</li>
+</ul>
+
+<h3>Memória RAM: tipos, encaixe e upgrade</h3>
+<svg viewBox="0 0 620 272" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três gerações de memória e seus chanfros em posições diferentes, desenho ilustrativo. DDR3 com 240 pinos. DDR4 com 288 pinos e 1,2 volt, chanfro em outra posição. DDR5 com o chanfro no centro e 1,1 volt. Embaixo, à esquerda: DIMM é o pente comprido de desktop e SO-DIMM o pente curto de notebook e mini PC. À direita: placa com quatro slots A1, A2, B1 e B2; com dois pentes iguais, use A2 e B2 para ter canal duplo, conferindo o manual.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Cada geração tem o chanfro num lugar (desenho ilustrativo)</text>
+<rect x="0" y="32" width="330" height="36" rx="4" fill="#2e7d32"/>
+<rect x="100" y="56" width="10" height="12" fill="#ffffff"/>
+<text x="344" y="55" font-size="13" font-weight="bold" fill="#2e7d32">DDR3: 240 pinos</text>
+<rect x="0" y="80" width="330" height="36" rx="4" fill="#0b4f8f"/>
+<rect x="140" y="104" width="10" height="12" fill="#ffffff"/>
+<text x="344" y="103" font-size="13" font-weight="bold" fill="#0b4f8f">DDR4: 288 pinos, 1,2 V</text>
+<rect x="0" y="128" width="330" height="36" rx="4" fill="#6a3d9a"/>
+<rect x="160" y="152" width="10" height="12" fill="#ffffff"/>
+<text x="344" y="151" font-size="13" font-weight="bold" fill="#6a3d9a">DDR5: chanfro no centro, 1,1 V</text>
+<rect x="1" y="178" width="299" height="90" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<text x="150" y="200" font-size="13" font-weight="bold" fill="#455a64" text-anchor="middle">DIMM × SO-DIMM</text>
+<text x="150" y="222" font-size="12" fill="#17202a" text-anchor="middle">DIMM: pente comprido, desktop</text>
+<text x="150" y="242" font-size="12" fill="#17202a" text-anchor="middle">SO-DIMM: curto, notebook e mini PC</text>
+<rect x="320" y="178" width="299" height="90" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="332" y="190" width="60" height="30" rx="4" fill="#ffffff" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="362" y="210" font-size="12" fill="#17202a" text-anchor="middle">A1</text>
+<rect x="402" y="190" width="60" height="30" rx="4" fill="#6a3d9a"/>
+<text x="432" y="210" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">A2</text>
+<rect x="472" y="190" width="60" height="30" rx="4" fill="#ffffff" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="502" y="210" font-size="12" fill="#17202a" text-anchor="middle">B1</text>
+<rect x="542" y="190" width="60" height="30" rx="4" fill="#6a3d9a"/>
+<text x="572" y="210" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">B2</text>
+<text x="470" y="242" font-size="12" fill="#17202a" text-anchor="middle">dois pentes iguais: A2 e B2</text>
+<text x="470" y="258" font-size="12" fill="#17202a" text-anchor="middle">(canal duplo; confira o manual)</text>
+</svg>
+<ul>
+<li><strong>Gerações não se misturam</strong>: DDR3, DDR4 e DDR5 têm o <strong>chanfro</strong> (o corte entre os contatos) em posições diferentes, justamente para o pente errado não entrar. DDR4 não entra em placa DDR3 nem o contrário; DDR5 também não entra em slot DDR4.</li>
+<li><strong>DIMM</strong> é o pente maior, de desktop; <strong>SO-DIMM</strong> é o menor, de notebook, mini PC e algumas placas mini-ITX. Um não entra no lugar do outro.</li>
+<li><strong>Canal duplo</strong> (dual channel): com dois pentes iguais em slots simétricos, a placa usa os dois canais ao mesmo tempo e a transferência fica mais rápida. Os pentes devem ter a mesma capacidade e, de preferência, a mesma velocidade. Numa placa de quatro slots, o comum é usar o 2º e o 4º a partir do processador (A2 e B2), mas o manual da placa manda.</li>
+<li><strong>ECC</strong> (código de correção de erros): o pente tem chips a mais para guardar bits de verificação. O controlador de memória corrige sozinho o erro de 1 bit e sinaliza o erro de vários bits. Só funciona se o <strong>processador e a placa-mãe</strong> aceitarem ECC; servidores, em geral, exigem.</li>
+<li>O DDR5 tem uma correção <strong>dentro de cada chip</strong> (on-die ECC), que vale para qualquer pente DDR5. Ela não corrige erros no caminho até o processador e não transforma um pente comum em pente ECC.</li>
+<li><strong>Upgrade de RAM</strong>, em ordem: tipo aceito (DDR4 ou DDR5), formato (DIMM ou SO-DIMM), capacidade máxima e número de slots da placa, pentes iguais em pares para canal duplo e, em notebook, se a memória não é soldada.</li>
+<li>Conta: placa com 4 slots e máximo de 64 GB, já com 2 × 8 GB. Dá para chegar a 64 GB trocando tudo por 4 × 16 GB; somar 2 × 16 GB aos pentes antigos dá 48 GB, mas os pares devem ficar iguais entre si.</li>
+</ul>
+
+<h3>Armazenamento: HD, SSD SATA e SSD NVMe</h3>
+<svg viewBox="0 0 620 168" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três tipos de disco. HD: disco magnético que gira, ligado por SATA a até 6 gigabits por segundo, barato por terabyte. SSD SATA: memória flash, em formato de 2,5 polegadas ou M.2 com chaves B e M, limitado aos 6 gigabits por segundo do SATA. SSD NVMe: memória flash em formato M.2 só com a chave M, ligado por PCI Express, em geral com 4 linhas, muito mais rápido.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Mesmo trabalho, três velocidades</text>
+<rect x="1" y="32" width="195" height="132" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<rect x="0" y="32" width="196" height="32" rx="8" fill="#455a64"/>
+<text x="98" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">HD</text>
+<text x="98" y="86" font-size="12" fill="#17202a" text-anchor="middle">disco magnético que gira</text>
+<text x="98" y="106" font-size="12" fill="#17202a" text-anchor="middle">SATA: até 6 Gb/s</text>
+<text x="98" y="126" font-size="12" fill="#17202a" text-anchor="middle">o mais lento</text>
+<text x="98" y="146" font-size="12" fill="#17202a" text-anchor="middle">barato por TB</text>
+<rect x="212" y="32" width="196" height="132" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="212" y="32" width="196" height="32" rx="8" fill="#0b4f8f"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SSD SATA</text>
+<text x="310" y="86" font-size="12" fill="#17202a" text-anchor="middle">memória flash</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">2,5 pol. ou M.2 (B e M)</text>
+<text x="310" y="126" font-size="12" fill="#17202a" text-anchor="middle">teto do SATA: 6 Gb/s</text>
+<rect x="424" y="32" width="195" height="132" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="424" y="32" width="196" height="32" rx="8" fill="#2e7d32"/>
+<text x="522" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SSD NVMe</text>
+<text x="522" y="86" font-size="12" fill="#17202a" text-anchor="middle">memória flash</text>
+<text x="522" y="106" font-size="12" fill="#17202a" text-anchor="middle">M.2 só com chave M</text>
+<text x="522" y="126" font-size="12" fill="#17202a" text-anchor="middle">PCIe, em geral x4</text>
+<text x="522" y="146" font-size="12" fill="#17202a" text-anchor="middle">o mais rápido</text>
+</svg>
+<ul>
+<li><strong>M.2 é formato, não velocidade</strong>: um SSD M.2 pode ser SATA (limitado a 6 Gb/s) ou NVMe (usa linhas PCIe). Na regra prática, o módulo com só a chave M é NVMe, e o M.2 SATA costuma ter as duas chaves, B e M; na dúvida, confira a ficha do SSD.</li>
+<li>O slot M.2 precisa aceitar o tipo do SSD: há slots só SATA, só NVMe e slots que aceitam os dois. Confira no manual.</li>
+<li><strong>NVMe</strong> foi criado para memória flash ligada por PCIe; o SATA e o padrão AHCI vêm da época dos discos que giram.</li>
+<li>Conta: 6 Gb/s ÷ 8 = 0,75 GB/s de teto bruto no SATA; um NVMe PCIe 4.0 x4 tem cerca de 8 GB/s de link, mais de dez vezes isso.</li>
+<li>Trocar HD por SSD: <strong>clonar</strong> o disco antigo ou reinstalar o sistema, com backup antes.</li>
+</ul>
+
+<h3>RAID: vários discos trabalhando juntos</h3>
+<p><strong>RAID</strong> junta vários discos num volume só, para ganhar velocidade, tolerância a falha ou as duas coisas. Nas contas abaixo, <strong>n</strong> é o número de discos e <strong>C</strong> a capacidade de cada um (se forem diferentes, vale o menor).</p>
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os cinco níveis de RAID. RAID 0: faixas sem cópia, mínimo de 2 discos, espaço útil n vezes C, não aguenta nenhuma falha. RAID 1: espelho, 2 discos, espaço útil C, aguenta 1 falha. RAID 5: faixas com paridade distribuída, mínimo de 3 discos, espaço útil n menos 1 vezes C, aguenta 1 falha. RAID 6: paridade dupla, mínimo de 4 discos, espaço útil n menos 2 vezes C, aguenta 2 falhas. RAID 10: faixas de espelhos, mínimo de 4 discos, espaço útil metade do total, aguenta 1 falha por par espelhado. C é a capacidade do menor disco e n o número de discos.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">RAID: mínimo de discos, espaço útil e falhas toleradas</text>
+<rect x="0.75" y="32" width="618.5" height="32" rx="8" fill="#fbe7e6" stroke="#c62828" stroke-width="1.5"/>
+<rect x="0" y="32" width="100" height="32" rx="8" fill="#c62828"/>
+<text x="50" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">RAID 0</text>
+<text x="112" y="53" font-size="12" fill="#17202a">faixas, sem cópia · mín. 2 · útil n × C · aguenta 0 falhas</text>
+<rect x="0.75" y="70" width="618.5" height="32" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="70" width="100" height="32" rx="8" fill="#0b4f8f"/>
+<text x="50" y="91" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">RAID 1</text>
+<text x="112" y="91" font-size="12" fill="#17202a">espelho · 2 discos · útil C (metade do total) · aguenta 1 falha</text>
+<rect x="0.75" y="108" width="618.5" height="32" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="108" width="100" height="32" rx="8" fill="#2e7d32"/>
+<text x="50" y="129" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">RAID 5</text>
+<text x="112" y="129" font-size="12" fill="#17202a">faixas + paridade · mín. 3 · útil (n − 1) × C · aguenta 1 falha</text>
+<rect x="0.75" y="146" width="618.5" height="32" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="146" width="100" height="32" rx="8" fill="#6a3d9a"/>
+<text x="50" y="167" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">RAID 6</text>
+<text x="112" y="167" font-size="12" fill="#17202a">paridade dupla · mín. 4 · útil (n − 2) × C · aguenta 2 falhas</text>
+<rect x="0.75" y="184" width="618.5" height="32" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+<rect x="0" y="184" width="100" height="32" rx="8" fill="#00695c"/>
+<text x="50" y="205" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">RAID 10</text>
+<text x="112" y="205" font-size="12" fill="#17202a">espelhos em faixas · mín. 4 · útil n × C ÷ 2 · 1 falha por par</text>
+</svg>
+<table>
+<thead><tr><th>Nível</th><th>Mínimo e espaço útil</th><th>Falhas toleradas</th></tr></thead>
+<tbody>
+<tr><td>RAID 0 (faixas)</td><td>2 discos; soma de todos</td><td>Nenhuma: um disco perdido derruba tudo</td></tr>
+<tr><td>RAID 1 (espelho)</td><td>2 discos; o tamanho de um</td><td>1 disco</td></tr>
+<tr><td>RAID 5 (paridade distribuída)</td><td>3 discos; (n − 1) × C</td><td>1 disco</td></tr>
+<tr><td>RAID 6 (paridade dupla)</td><td>4 discos; (n − 2) × C</td><td>2 discos quaisquer</td></tr>
+<tr><td>RAID 10 (1 + 0)</td><td>4 discos; metade do total</td><td>1 por par espelhado; perder os dois do mesmo par derruba tudo</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Conta com 4 discos de 2 TB: RAID 0 = 4 × 2 = 8 TB; RAID 5 = 3 × 2 = 6 TB; RAID 6 = 2 × 2 = 4 TB; RAID 10 = 8 ÷ 2 = 4 TB. Com 2 discos de 2 TB em RAID 1, sobram 2 TB.</li>
+<li>RAID 6 e RAID 10 com 4 discos dão o mesmo espaço (4 TB), mas o RAID 6 aguenta <strong>quaisquer</strong> dois discos; o RAID 10 aguenta dois só se forem de pares diferentes.</li>
+<li>Quando um disco falha, o volume continua no ar em <strong>modo degradado</strong>. Troque o disco (de preferência a quente, com hot swap) e deixe a controladora reconstruir os dados antes que outro falhe.</li>
+<li><strong>RAID não substitui backup</strong>: o espelho copia na hora também o arquivo apagado por engano ou cifrado por um vírus. Mantenha cópias fora do RAID.</li>
+</ul>
 
 <h3>Método de solução de problemas</h3>
-<svg viewBox="0 0 620 164" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Método de solução de problemas em seis passos. Identificar o problema, perguntando ao usuário e reproduzindo. Levantar hipóteses, da mais simples para a mais complexa. Testar a hipótese. Planejar e aplicar a correção. Verificar se tudo funciona e prevenir que se repita. Documentar o que foi feito.</title>
-<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do sintoma à solução, em seis passos</text>
-<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
-<rect x="0" y="32" width="85" height="128" rx="8" fill="#0b4f8f"/>
-<text x="42" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Identificar</text>
-<text x="42" y="76" font-size="12" fill="#ffffff" text-anchor="middle">ouvir o</text>
-<text x="42" y="92" font-size="12" fill="#ffffff" text-anchor="middle">usuário,</text>
-<text x="42" y="108" font-size="12" fill="#ffffff" text-anchor="middle">reproduzir</text>
-<text x="42" y="124" font-size="12" fill="#ffffff" text-anchor="middle">o defeito</text>
-<line x1="87" y1="96" x2="103" y2="96" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="107" y="32" width="85" height="128" rx="8" fill="#2e7d32"/>
-<text x="150" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Hipótese</text>
-<text x="150" y="76" font-size="12" fill="#ffffff" text-anchor="middle">da causa</text>
-<text x="150" y="92" font-size="12" fill="#ffffff" text-anchor="middle">mais</text>
-<text x="150" y="108" font-size="12" fill="#ffffff" text-anchor="middle">simples à</text>
-<text x="150" y="124" font-size="12" fill="#ffffff" text-anchor="middle">mais</text>
-<text x="150" y="140" font-size="12" fill="#ffffff" text-anchor="middle">complexa</text>
-<line x1="194" y1="96" x2="210" y2="96" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="214" y="32" width="85" height="128" rx="8" fill="#b5562b"/>
-<text x="256" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Testar</text>
-<text x="256" y="76" font-size="12" fill="#ffffff" text-anchor="middle">troca por</text>
-<text x="256" y="92" font-size="12" fill="#ffffff" text-anchor="middle">peça boa,</text>
-<text x="256" y="108" font-size="12" fill="#ffffff" text-anchor="middle">medir,</text>
-<text x="256" y="124" font-size="12" fill="#ffffff" text-anchor="middle">observar</text>
-<line x1="301" y1="96" x2="317" y2="96" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="321" y="32" width="85" height="128" rx="8" fill="#6a3d9a"/>
-<text x="364" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Corrigir</text>
-<text x="364" y="76" font-size="12" fill="#ffffff" text-anchor="middle">plano de</text>
-<text x="364" y="92" font-size="12" fill="#ffffff" text-anchor="middle">ação e</text>
-<text x="364" y="108" font-size="12" fill="#ffffff" text-anchor="middle">aplicação</text>
-<line x1="408" y1="96" x2="424" y2="96" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="428" y="32" width="85" height="128" rx="8" fill="#00695c"/>
-<text x="470" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Verificar</text>
-<text x="470" y="76" font-size="12" fill="#ffffff" text-anchor="middle">tudo</text>
-<text x="470" y="92" font-size="12" fill="#ffffff" text-anchor="middle">funciona?</text>
-<text x="470" y="108" font-size="12" fill="#ffffff" text-anchor="middle">como</text>
-<text x="470" y="124" font-size="12" fill="#ffffff" text-anchor="middle">evitar de</text>
-<text x="470" y="140" font-size="12" fill="#ffffff" text-anchor="middle">novo?</text>
-<line x1="515" y1="96" x2="531" y2="96" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="535" y="32" width="85" height="128" rx="8" fill="#455a64"/>
-<text x="578" y="54" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Documentar</text>
-<text x="578" y="76" font-size="12" fill="#ffffff" text-anchor="middle">registrar</text>
-<text x="578" y="92" font-size="12" fill="#ffffff" text-anchor="middle">causa e</text>
-<text x="578" y="108" font-size="12" fill="#ffffff" text-anchor="middle">solução</text>
+<p>O roteiro abaixo segue a metodologia em sete passos publicada pela CompTIA, a entidade das certificações de suporte técnico. No programa da prova A+ (220-1201), a própria CompTIA junta o passo 4 e o 5 num só e lista seis passos: a ideia é a mesma.</p>
+<svg viewBox="0 0 620 216" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Método de solução de problemas em sete passos. Um, identificar: ouvir o usuário e reproduzir a falha. Dois, teoria da causa provável, começando pela mais simples. Três, testar a teoria; se errar, nova teoria. Quatro, planejar a ação e prever os efeitos. Cinco, aplicar a solução ou escalar para o nível acima de suporte. Seis, verificar se tudo funciona e aplicar medidas de prevenção. Sete, documentar causa, ações, resultado e lições aprendidas.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do sintoma à solução, em sete passos</text>
+<rect x="0" y="32" width="146" height="84" rx="8" fill="#0b4f8f"/>
+<text x="73" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Identificar</text>
+<text x="73" y="76" font-size="12" fill="#ffffff" text-anchor="middle">ouvir o usuário,</text>
+<text x="73" y="94" font-size="12" fill="#ffffff" text-anchor="middle">reproduzir a falha</text>
+<rect x="158" y="32" width="146" height="84" rx="8" fill="#2e7d32"/>
+<text x="231" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Teoria</text>
+<text x="231" y="74" font-size="12" fill="#ffffff" text-anchor="middle">causa provável:</text>
+<text x="231" y="90" font-size="12" fill="#ffffff" text-anchor="middle">primeiro a mais</text>
+<text x="231" y="106" font-size="12" fill="#ffffff" text-anchor="middle">simples</text>
+<rect x="316" y="32" width="146" height="84" rx="8" fill="#b5562b"/>
+<text x="389" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Testar</text>
+<text x="389" y="76" font-size="12" fill="#ffffff" text-anchor="middle">confirmar a teoria;</text>
+<text x="389" y="94" font-size="12" fill="#ffffff" text-anchor="middle">errou? nova teoria</text>
+<rect x="474" y="32" width="146" height="84" rx="8" fill="#6a3d9a"/>
+<text x="547" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Planejar</text>
+<text x="547" y="76" font-size="12" fill="#ffffff" text-anchor="middle">plano de ação e</text>
+<text x="547" y="94" font-size="12" fill="#ffffff" text-anchor="middle">efeitos possíveis</text>
+<rect x="0" y="128" width="196" height="84" rx="8" fill="#00695c"/>
+<text x="98" y="150" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5. Aplicar ou escalar</text>
+<text x="98" y="172" font-size="12" fill="#ffffff" text-anchor="middle">corrigir, ou passar ao</text>
+<text x="98" y="190" font-size="12" fill="#ffffff" text-anchor="middle">nível acima de suporte</text>
+<rect x="212" y="128" width="196" height="84" rx="8" fill="#c62828"/>
+<text x="310" y="150" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6. Verificar</text>
+<text x="310" y="172" font-size="12" fill="#ffffff" text-anchor="middle">tudo funciona?</text>
+<text x="310" y="190" font-size="12" fill="#ffffff" text-anchor="middle">medidas de prevenção</text>
+<rect x="424" y="128" width="196" height="84" rx="8" fill="#455a64"/>
+<text x="522" y="150" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7. Documentar</text>
+<text x="522" y="172" font-size="12" fill="#ffffff" text-anchor="middle">causa, ações, resultado</text>
+<text x="522" y="190" font-size="12" fill="#ffffff" text-anchor="middle">e lições aprendidas</text>
 </svg>
-<p>Regra de ouro: comece pelo mais simples. Antes de trocar a placa-mãe, veja se o cabo de energia está bem encaixado.</p>
+<ul>
+<li>Regra de ouro: comece pelo mais simples. Antes de trocar a placa-mãe, veja se o cabo de energia está bem encaixado.</li>
+<li><strong>Escalar</strong> é passar o chamado a quem tem mais conhecimento ou autorização, quando a solução está fora do seu alcance.</li>
+<li>Os passos 6 e 7 fecham o atendimento: testar tudo de novo e registrar, para o próximo técnico não começar do zero.</li>
+</ul>
 
 <h3>Sintomas que caem</h3>
 <table>
@@ -77,16 +277,25 @@
 <li><strong>Pasta térmica</strong>: camada fina entre processador e dissipador; ao trocar o cooler, limpe a antiga e aplique pouca pasta nova.</li>
 </ul>
 
+<div class="exemplo">
+<ul>
+<li><strong>Caso 1, memória</strong>: o técnico pôs dois pentes de 8 GB nos slots A1 e A2 de uma placa com quatro slots, e o programa de diagnóstico mostra canal único. Os dois estão no mesmo canal: mude para A2 e B2, como pede o manual.</li>
+<li><strong>Caso 2, firmware</strong>: depois de mexer no setup, o computador não dá vídeo. Limpe o CMOS: desligue da tomada e mude o jumper de 1–2 para 2–3 (ou tire a bateria) por 1 a 5 minutos e volte. O firmware retorna às configurações de fábrica; os arquivos do disco não são tocados.</li>
+<li><strong>Caso 3, servidor</strong>: RAID 5 com 4 discos de 2 TB (6 TB úteis) e um disco queimado. Os dados continuam acessíveis em modo degradado; troque o disco a quente e espere a reconstrução. Se um segundo disco falhar antes, o volume se perde.</li>
+<li><strong>Caso 4, upgrade</strong>: um SSD M.2 NVMe novo não aparece no notebook. O slot é M.2 só SATA: o formato encaixa, mas a interface não é a mesma.</li>
+</ul>
+</div>
+
 <h3>Configuração do firmware (setup da BIOS ou UEFI)</h3>
 <p>O <strong>setup</strong> é a tela de configuração do firmware da placa-mãe. É lá que se escolhe o modo de inicialização, se liga a Inicialização Segura e se diz de qual disco ou pendrive o computador vai dar a partida.</p>
 <svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Dois caminhos para entrar no setup do firmware. Ao ligar o computador: pressionar a tecla do fabricante, como Esc, Delete, F1, F2, F10, F11 ou F12. Pelo Windows 11: segurar Shift ao clicar em Reiniciar e escolher Solucionar problemas, Opções avançadas, Configurações de firmware UEFI. Os dois caminhos chegam ao setup, onde se escolhe o modo de inicialização UEFI ou herdado (CSM), a Inicialização Segura e o dispositivo de inicialização.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Dois caminhos até o setup do firmware</text>
-<rect x="0" y="32" width="300" height="76" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="1" y="32" width="299" height="76" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
 <text x="150" y="54" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Ao ligar o computador</text>
 <text x="150" y="76" font-size="12" fill="#17202a" text-anchor="middle">tecla do fabricante: Esc, Delete,</text>
 <text x="150" y="94" font-size="12" fill="#17202a" text-anchor="middle">F1, F2, F10, F11 ou F12</text>
-<rect x="320" y="32" width="300" height="76" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="320" y="32" width="299" height="76" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
 <text x="470" y="54" font-size="14" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Pelo Windows 11</text>
 <text x="470" y="76" font-size="12" fill="#17202a" text-anchor="middle">Shift + Reiniciar, Solucionar problemas,</text>
 <text x="470" y="94" font-size="12" fill="#17202a" text-anchor="middle">Opções avançadas, Config. de firmware UEFI</text>
@@ -104,12 +313,41 @@
 <li><strong>Dispositivo de inicialização:</strong> no menu de boot do firmware se escolhe de onde o computador parte, por exemplo "UEFI: Unidade USB" para instalar o sistema por um pendrive.</li>
 <li>Os nomes e a posição das opções mudam de um fabricante para outro: confira o manual da placa-mãe ou do computador.</li>
 </ul>
+<p>O que se ajusta no setup, numa tela típica (nomes e abas mudam de fabricante para fabricante):</p>
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tela típica de setup do firmware, desenhada. Abas Principal, Avançado, Boot, Segurança e Sair. Linhas: data e hora do sistema, ligadas à bateria do CMOS; modo de boot UEFI, exigido pela Inicialização Segura; Inicialização Segura ativada, que só carrega software assinado; ordem de boot com o SSD em primeiro e o USB em segundo, que diz de onde o computador dá a partida; senha de administrador definida, que protege as configurações.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Uma tela de setup, linha por linha</text>
+<rect x="0" y="30" width="384" height="196" rx="8" fill="#0b4f8f"/>
+<rect x="0" y="30" width="384" height="30" rx="8" fill="#455a64"/>
+<text x="14" y="50" font-size="12" font-weight="bold" fill="#ffffff">Principal · Avançado · Boot · Segurança · Sair</text>
+<text x="14" y="88" font-size="12" fill="#ffffff">Data e hora do sistema: 23/12/2026 09:00</text>
+<text x="14" y="120" font-size="12" fill="#ffffff">Modo de boot: [UEFI]</text>
+<text x="14" y="152" font-size="12" fill="#ffffff">Inicialização Segura: [Ativada]</text>
+<text x="14" y="184" font-size="12" fill="#ffffff">Ordem de boot: 1º SSD · 2º USB · 3º Rede</text>
+<text x="14" y="216" font-size="12" fill="#ffffff">Senha de administrador: [Definida]</text>
+<rect x="396" y="72" width="223.25" height="26" rx="6" fill="#fdf6dc" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="406" y="90" font-size="12" fill="#17202a">relógio volta? bateria CMOS</text>
+<rect x="396" y="104" width="223.25" height="26" rx="6" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="406" y="122" font-size="12" fill="#17202a">exigido pelo Secure Boot</text>
+<rect x="396" y="136" width="223.25" height="26" rx="6" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="406" y="154" font-size="12" fill="#17202a">só carrega o que é assinado</text>
+<rect x="396" y="168" width="223.25" height="26" rx="6" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="406" y="186" font-size="12" fill="#17202a">de onde o PC dá a partida</text>
+<rect x="396" y="200" width="223.25" height="26" rx="6" fill="#fbe7e6" stroke="#c62828" stroke-width="1.5"/>
+<text x="406" y="218" font-size="12" fill="#17202a">protege as configurações</text>
+</svg>
+<ul>
+<li><strong>Ordem de boot</strong>: a lista de dispositivos que o firmware tenta, em sequência. Para instalar um sistema pelo pendrive, ponha o USB antes do SSD (ou use o menu de boot de uma vez só).</li>
+<li><strong>Data e hora</strong>: ficam no relógio da placa, mantido pela bateria do CMOS. Se voltam ao ligar, troque a bateria.</li>
+<li><strong>Senhas do firmware</strong>: a <strong>senha do sistema</strong> impede o computador de iniciar sem ela; a <strong>senha de administrador</strong> (de setup) protege as configurações contra mudanças; a <strong>senha do disco</strong> trava aquele HD ou SSD, mesmo levado para outra máquina.</li>
+<li><strong>Limpar o CMOS</strong>: com o computador desligado e fora da tomada, mude o jumper de limpeza (na placa da Intel, de 1–2 para 2–3) ou tire a bateria por 1 a 5 minutos. As configurações do firmware voltam ao padrão de fábrica. A posição do jumper depende da placa: confira o manual.</li>
+</ul>
 
 <h3>Montagem e upgrade de desktop</h3>
 <svg viewBox="0 0 620 162" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Upgrade de desktop: o que conferir antes de comprar. Memória: tipo (DDR4 ou DDR5), que precisa ser o mesmo do slot, e quantidade máxima da placa-mãe. Disco: interface SATA ou M.2, e se o M.2 é NVMe ou SATA. Placa de vídeo: slot PCI Express, potência da fonte e espaço no gabinete. Processador: soquete e chipset compatíveis, e atualização do BIOS.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Upgrade: compatibilidade antes de tudo</text>
-<rect x="0" y="32" width="148" height="126" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="1" y="32" width="147" height="126" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
 <rect x="0" y="32" width="148" height="32" rx="8" fill="#0b4f8f"/>
 <text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Memória</text>
 <text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">DDR4 ou DDR5:</text>
@@ -128,7 +366,7 @@
 <text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">PCI Express</text>
 <text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">fonte com potência</text>
 <text x="389" y="128" font-size="12" fill="#17202a" text-anchor="middle">espaço no gabinete</text>
-<rect x="472" y="32" width="148" height="126" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="472" y="32" width="147" height="126" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
 <rect x="472" y="32" width="148" height="32" rx="8" fill="#6a3d9a"/>
 <text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Processador</text>
 <text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">mesmo soquete</text>
@@ -139,10 +377,33 @@
 <li>Ordem prática de montagem: processador, cooler e memória na placa-mãe fora do gabinete; espaçadores e placa-mãe no gabinete; fonte; discos; placa de vídeo; cabos do painel frontal; teste antes de fechar.</li>
 <li>Depois de instalar hardware novo, instale ou atualize o <strong>driver</strong>. No Windows, o <strong>Gerenciador de Dispositivos</strong> mostra dispositivos sem driver com um sinal de alerta.</li>
 </ul>
-
 <h3>Notebook, tablet e smartphone</h3>
+<svg viewBox="0 0 620 156" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>O que dá para trocar em cada aparelho. Desktop: quase tudo, como memória DIMM, SSD, placa de vídeo, fonte e processador. Notebook: memória SO-DIMM quando não é soldada, SSD M.2 ou de 2,5 polegadas e bateria. Tablet e celular: peças soldadas; a manutenção é por software, com atualizar, liberar espaço e restaurar.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Quanto menor o aparelho, menos peças trocáveis</text>
+<rect x="1" y="32" width="195" height="120" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="196" height="32" rx="8" fill="#0b4f8f"/>
+<text x="98" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Desktop</text>
+<text x="98" y="86" font-size="12" fill="#17202a" text-anchor="middle">quase tudo troca:</text>
+<text x="98" y="106" font-size="12" fill="#17202a" text-anchor="middle">RAM DIMM, SSD, vídeo,</text>
+<text x="98" y="126" font-size="12" fill="#17202a" text-anchor="middle">fonte, processador</text>
+<rect x="212" y="32" width="196" height="120" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="212" y="32" width="196" height="32" rx="8" fill="#6a3d9a"/>
+<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Notebook</text>
+<text x="310" y="86" font-size="12" fill="#17202a" text-anchor="middle">RAM SO-DIMM, se</text>
+<text x="310" y="106" font-size="12" fill="#17202a" text-anchor="middle">não for soldada</text>
+<text x="310" y="126" font-size="12" fill="#17202a" text-anchor="middle">SSD M.2 ou 2,5 pol.</text>
+<text x="310" y="144" font-size="12" fill="#17202a" text-anchor="middle">bateria</text>
+<rect x="424" y="32" width="195" height="120" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="424" y="32" width="196" height="32" rx="8" fill="#b5562b"/>
+<text x="522" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Tablet e celular</text>
+<text x="522" y="86" font-size="12" fill="#17202a" text-anchor="middle">peças soldadas</text>
+<text x="522" y="106" font-size="12" fill="#17202a" text-anchor="middle">manutenção por</text>
+<text x="522" y="126" font-size="12" fill="#17202a" text-anchor="middle">software: atualizar,</text>
+<text x="522" y="144" font-size="12" fill="#17202a" text-anchor="middle">liberar espaço, restaurar</text>
+</svg>
 <ul>
-<li><strong>Notebook</strong>: memória e disco costumam ser os únicos itens trocáveis (em muitos modelos a RAM é soldada). Problemas típicos: bateria que não segura carga, teclado com líquido derramado, dobradiça e cabo da tela, aquecimento por saída de ar obstruída.</li>
+<li><strong>Notebook</strong>: memória e disco costumam ser os únicos itens trocáveis (em muitos modelos a RAM é soldada). A memória é <strong>SO-DIMM</strong>, e o SSD é M.2 ou de 2,5 polegadas. Antes do upgrade, confira no manual se o slot M.2 aceita SATA, NVMe ou os dois. Problemas típicos: bateria que não segura carga, teclado com líquido derramado, dobradiça e cabo da tela, aquecimento por saída de ar obstruída.</li>
 <li><strong>Bateria</strong> de íon de lítio estufada deve ser substituída e descartada corretamente; não perfure nem continue usando.</li>
 <li><strong>Tablet e smartphone</strong>: quase nada é trocável pelo usuário. A manutenção é por software: atualizar o sistema, liberar espaço, conferir permissões de apps, reiniciar, usar o modo de segurança para descobrir app problemático e, em último caso, restaurar para as configurações de fábrica, depois de fazer backup.</li>
 <li>Restaurar para as configurações de fábrica apaga os dados do aparelho.</li>
@@ -156,7 +417,7 @@
 <line x1="310" y1="38" x2="58" y2="72" stroke="#0b4f8f" stroke-width="3"/>
 <rect x="0" y="72" width="116" height="30" rx="8" fill="#0b4f8f"/>
 <text x="58" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Discos</text>
-<rect x="0" y="108" width="116" height="76" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0.75" y="108" width="115.25" height="76" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
 <text x="58" y="128" font-size="12" fill="#17202a" text-anchor="middle">RAID</text>
 <text x="58" y="150" font-size="12" fill="#17202a" text-anchor="middle">troca a quente</text>
 <text x="58" y="172" font-size="12" fill="#17202a" text-anchor="middle">(hot swap)</text>
@@ -183,16 +444,32 @@
 <line x1="310" y1="38" x2="562" y2="72" stroke="#455a64" stroke-width="3"/>
 <rect x="504" y="72" width="116" height="30" rx="8" fill="#455a64"/>
 <text x="562" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Rotina</text>
-<rect x="504" y="108" width="116" height="76" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<rect x="504" y="108" width="115.25" height="76" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
 <text x="562" y="128" font-size="12" fill="#17202a" text-anchor="middle">monitorar</text>
 <text x="562" y="150" font-size="12" fill="#17202a" text-anchor="middle">janela de</text>
 <text x="562" y="172" font-size="12" fill="#17202a" text-anchor="middle">manutenção</text>
 </svg>
 <ul>
 <li><strong>Hot swap</strong>: trocar a peça (disco, fonte) com o servidor ligado.</li>
+<li><strong>RAID</strong> nos discos (veja a seção de RAID) e <strong>fonte redundante</strong>: se uma das duas fontes queima, a outra segura o servidor.</li>
+<li><strong>Memória ECC</strong>: em servidor, os pentes costumam ser ECC registrados (RDIMM). O upgrade de memória segue o manual do servidor: tipo, posição dos slots por processador e quantidade máxima.</li>
+<li><strong>Gerência fora de banda</strong> (IPMI e soluções dos fabricantes): uma placa de gerência deixa ligar, desligar e ver a tela do servidor pela rede, mesmo com o sistema travado.</li>
 <li>Manutenção de servidor é planejada em <strong>janela de manutenção</strong>, com aviso aos usuários e plano de volta atrás.</li>
 <li>Antes de atualizar firmware ou sistema, confira o backup e anote a configuração atual.</li>
 </ul>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na prova do cargo em 2021 não houve questão destes itens; as trocas abaixo seguem o jeito das afirmativas da Fundatec, que mudam um número ou um termo e mantêm o resto da frase.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "um pente DDR4 entra no slot DDR5 se tiver a mesma capacidade". ✔ <strong>Certo:</strong> o chanfro fica em outra posição; gerações não se misturam.</li>
+<li>✘ <strong>Errado:</strong> "RAID 5 aguenta a falha de dois discos". ✔ <strong>Certo:</strong> aguenta um; dois quaisquer é o RAID 6.</li>
+<li>✘ <strong>Errado:</strong> "RAID 1 dispensa backup". ✔ <strong>Certo:</strong> o espelho copia também o que foi apagado ou cifrado; backup continua obrigatório.</li>
+<li>✘ <strong>Errado:</strong> "todo SSD M.2 é NVMe". ✔ <strong>Certo:</strong> M.2 é formato; pode ser SATA (6 Gb/s) ou NVMe (PCIe).</li>
+<li>✘ <strong>Errado:</strong> "a Inicialização Segura funciona no modo herdado (CSM)". ✔ <strong>Certo:</strong> ela exige o modo UEFI.</li>
+<li>✘ <strong>Errado:</strong> "limpar o CMOS apaga os arquivos do disco". ✔ <strong>Certo:</strong> só devolve as configurações do firmware ao padrão.</li>
+</ul>
+</div>
 
 <div class="atencao">
 <ul>
@@ -202,6 +479,9 @@
 <li>Relógio voltando: bateria da placa-mãe.</li>
 <li>Inicialização Segura exige o modo UEFI; no modo herdado (CSM) ela não liga.</li>
 <li>Memória só encaixa em slot do mesmo tipo (DDR4 não entra em DDR5).</li>
+<li>Canal duplo: pares iguais em slots simétricos (em geral A2 e B2).</li>
+<li>ECC corrige erro de 1 bit e exige processador e placa compatíveis.</li>
+<li>RAID 5: mínimo 3, perde 1 disco de espaço; RAID 6: mínimo 4, perde 2.</li>
 <li>Servidor: RAID, hot swap, fonte redundante e memória ECC.</li>
 </ul>
 </div>
@@ -209,8 +489,13 @@
 <div class="resumo">
 <ul>
 <li>Segurança: desligar, tirar da tomada, aterrar-se, fazer backup.</li>
-<li>Método: identificar, hipótese, testar, corrigir, verificar, documentar.</li>
-<li>Setup do firmware: tecla do fabricante ao ligar ou, no Windows 11, Configurações de firmware UEFI.</li>
+<li>Placa-mãe: ATX, micro-ATX, mini-ITX; soquete, chipset, PCIe, M.2, SATA, 24 pinos e 4/8 pinos.</li>
+<li>Processador: soquete, chipset e BIOS compatíveis; cooler dimensionado pelo TDP.</li>
+<li>Memória: DDR3, DDR4 e DDR5 não se misturam; DIMM × SO-DIMM; canal duplo; ECC.</li>
+<li>Disco: HD e SSD SATA até 6 Gb/s; NVMe por PCIe; M.2 é só o formato.</li>
+<li>RAID 0, 1, 5, 6 e 10: mínimo 2, 2, 3, 4 e 4; aguentam 0, 1, 1, 2 e 1 por par.</li>
+<li>Método: identificar, teoria, testar, planejar, aplicar ou escalar, verificar, documentar.</li>
+<li>Setup: ordem de boot, Secure Boot (UEFI), data e hora, senhas; limpar CMOS volta ao padrão.</li>
 <li>Upgrade exige compatibilidade de slot, soquete, fonte e driver.</li>
 <li>Celular e tablet: manutenção por software; restauração apaga tudo.</li>
 </ul>

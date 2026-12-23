@@ -38,7 +38,7 @@ Atualizado em 2026-12-22.
 - Aviso por issue quando a rodada diária falha: mesclado (PR 42, 22/12/2026); só vale para rodada agendada, e o passo nunca rodou numa falha de verdade.
 - Teste por capítulo: a certa só pode ser a mais longa em até 1/3 das questões, em todas as apostilas (PR 67, 22/12/2026; 37 alternativas erradas alongadas). No banco só do concurso PGE-RS, os itens E9 e E1.3 foram corrigidos em 22/12/2026 (teste em `apostilas/test/banco-equilibrio.test.mjs`). Outros itens com poucas questões ainda passam de 1/3 (pendente): P1.1, P2.4, P3.2, P3.4, P4, P6.2 e D5.2 (1 de 1); E2.1, E2.2, E2.6, E3.2, E5.1, E5.6, E5.10, E6.1, E6.2, E7.5, E7.6 e E8.2 (1 de 2).
 - Arte 3D como fundo de todas as páginas, com painéis sólidos para o contraste (PRs 78 e 84, 22/12/2026).
-- Nova auditoria das apostilas 01 a 12 pelo padrão de `docs/padrao-conteudo.md` (relatórios em `docs/auditorias/`, 02 a 12). Corrigidas e publicadas: 01, 03 e 05 a 12 (22 e 23/12/2026). As 02 e 04 foram auditadas e não corrigidas (não caíram para o Analista de Informática em 2021). Nenhuma corrigida passou por segunda auditoria com nota; o PDF impresso não foi visto página a página.
+- Nova auditoria das apostilas 01 a 12 pelo padrão de `docs/padrao-conteudo.md` (relatórios em `docs/auditorias/`, 02 a 12). Corrigidas e publicadas: 01, 03 e 05 a 12 (22 e 23/12/2026). A 04 foi corrigida em 23/12/2026 (PR aberto, aguardando o sim do dono para publicar). A 02 foi auditada e não corrigida (não caiu para o Analista de Informática em 2021). Nenhuma corrigida passou por segunda auditoria com nota; o PDF impresso não foi visto página a página.
 
 ## Próximos passos (só plano; decisões do dono marcadas com ❓)
 
