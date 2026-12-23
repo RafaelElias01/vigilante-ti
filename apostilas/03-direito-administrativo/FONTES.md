@@ -1241,3 +1241,32 @@ Como foi lido: Planalto pelo WebFetch (citações curtas; curl recusado pelo sit
 
 ### Continua sem fonte oficial
 - Constituição do RS depois da EC 85/2023 (a AL-RS não devolveu a compilação: 404); Lei 15.612/2021 (só texto original); Súmulas 365 e 473 e Tema 532 do STF (site do STF: 403).
+
+---
+
+## Correção pela auditoria de 22/12/2026 (textos lidos em 22/12/2026)
+
+Arquivos baixados inteiros e lidos com `pdftotext` (a Constituição Federal, do HTML compilado).
+
+| Norma | Endereço | O que foi conferido |
+|---|---|---|
+| Constituição Federal compilada | https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm | arts. 5º, VIII; 8º; 12; 17; 21; 22; 34 a 36; 37, XIII e § 14; 61; 62; 66; 77 a 86; 102; 105 |
+| EC 97/2017, art. 3º (transição do art. 17, § 3º) | https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc97.htm | lido por resumo da ferramenta de leitura de páginas, sem trecho literal |
+| Constituição do RS, atualizada até a EC 85/2023 (cópia hospedada em site de terceiro) | https://www.migalhas.com.br/arquivos/2025/10/CC7CB27D77DB23_CE_consolidada.pdf | arts. 19 a 41; 114 a 119 |
+| LC RS 10.098/1994, compilação da Assembleia | https://ww3.al.rs.gov.br/filerepository/repLegisComp/Lec%20n%C2%BA%2010.098.pdf | arts. 22, 23, 28 a 33, 43, 44, 46, 54 a 66, 128, 157 |
+| LC RS 11.742/2002, até a LC 16.181/2024 | https://ww3.al.rs.gov.br/filerepository/repLegisComp/Lec%20n%C2%BA%2011.742.pdf | arts. 1º, 2º, 24, 25, 32, 81 |
+| Lei RS 13.380/2010, até a LC 16.181/2024 | https://ww3.al.rs.gov.br/filerepository/repLegisComp/Lei%20n%C2%BA%2013.380.pdf | arts. 1º, 3º, 10, 13, 19, 21 |
+| Lei RS 15.612/2021 (texto original) | https://ww3.al.rs.gov.br/filerepository/repLegis/arquivos/LEI%2015.612.pdf | art. 84 |
+
+Trechos literais:
+
+- CE-RS, art. 19, caput: "da motivação, da transparência e o seguinte" (EC 79/2020).
+- CE-RS, art. 19, § 3º: "gerenciar a documentação governamental, desenvolver plataformas digitais".
+- CE-RS, art. 40: "Lei estabelecerá as normas e os prazos para análise dos requerimentos de aposentadoria."
+- CE-RS, art. 116, § 2º, I: "receber, a qualquer título e sob qualquer pretexto, honorários, percentagens ou custas processuais".
+- LC 10.098, art. 157: "Decorridos 30 (trinta) dias da data em que tiver sido protocolado o requerimento da aposentadoria, o servidor será considerado em licença especial remunerada". Continua no Estatuto, embora a Constituição do Estado já não traga a regra.
+- LC 10.098, art. 29, § 5º: "cujo prazo ficará suspenso até o término do afastamento".
+- LC 11.742, art. 25, § 2º: "admitida uma recondução".
+- Lei 13.380, art. 13, parágrafo único: estágio "regulamentado pelo(a) Procurador(a)-Geral do Estado".
+
+Estilo da banca: prova Fundatec 2021 da PGE-RS (Analista de Informática), questões 17 a 24, lida só para formato e temas; nenhum texto dela foi copiado.
