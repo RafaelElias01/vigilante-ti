@@ -139,8 +139,7 @@
 
 <div class="atencao">
 <ul>
-<li><strong>Fato:</strong> a amostra gratuita da ISO/IEC 20000-1:2005 traz o sumário com os nomes dos processos e as definições da cláusula 2, mas não o texto das cláusulas 6 a 10, que é pago.</li>
-<li><strong>Fato:</strong> por isso, nas listas abaixo, o que vem marcado "Na norma" é texto da ISO/IEC 20000-1:2005, e o que vem marcado "Glossário ITIL 2011" é a definição da ITIL para o processo de mesmo nome, não o texto da ISO.</li>
+<li><strong>Fato:</strong> nas listas abaixo, o que vem marcado "Na norma" é texto da ISO/IEC 20000-1:2005, e o que vem marcado "Glossário ITIL 2011" é a definição da ITIL para o processo de mesmo nome, não o texto da ISO.</li>
 <li>Erro comum: citar uma frase do glossário ITIL como se fosse requisito da ISO/IEC 20000; a ITIL descreve boas práticas, e os requisitos estão na Parte 1 da norma.</li>
 </ul>
 </div>
@@ -169,6 +168,7 @@
 </ul>
 <p>Exemplo: o e-mail corporativo fica fora do ar e a equipe o restabelece reiniciando um servidor (incidente resolvido). Se isso acontece toda semana, abre-se um problema para descobrir por que o servidor trava, por exemplo uma rotina de backup mal configurada.</p>
 
+<p>Cuidado com a mistura: quando a pergunta cita a <strong>ITIL v3</strong>, um pedido de informação é <strong>requisição de serviço</strong>, e não incidente (PGE-RS 2021, Q30).</p>
 <h4>6.4 Processos de controle</h4>
 <ul>
 <li><strong>Gerenciamento de configuração.</strong> Na norma (definições 2.4, 2.5 e 2.2): <strong>item de configuração (IC ou CI)</strong> é componente de uma infraestrutura, ou item, que está ou estará sob o controle da gestão de configuração; pode ir de um sistema inteiro até um único módulo de software ou um pequeno componente de hardware. <strong>CMDB</strong> é o banco de dados com todos os detalhes relevantes de cada item de configuração e das relações importantes entre eles. <strong>Linha de base (baseline)</strong> é o retrato do estado de um serviço ou de itens de configuração em um momento. Glossário ITIL 2011 (gestão de ativos de serviço e configuração): garante que os ativos necessários para entregar os serviços sejam controlados e que haja informação precisa e confiável sobre eles, inclusive como foram configurados e como se relacionam.</li>
@@ -268,8 +268,8 @@
 </div>
 <p>A série cresceu depois de 2005: inclui, entre outras, a Parte 2 (orientação para a aplicação do sistema de gestão de serviços, revisão do código de prática de 2005), a Parte 3 (definição de escopo e aplicabilidade da Parte 1) e a Parte 10 (visão das partes da série, com termos e definições). Para a prova, concentre-se em Parte 1 e Parte 2.</p>
 
-<h3>O que a banca cobra</h3>
-<p>Na prova de 2021 da PGE/RS (Fundatec, Analista de Informática), a ISO/IEC 20.000 apareceu como alternativa da Questão 35, que pedia a norma útil para avaliar as características de qualidade de um software antes da entrega. Ela não serve para isso: a própria norma diz que é baseada em processos e não se destina à avaliação de produtos. Os demais pontos abaixo são os conceitos centrais deste capítulo, prováveis em questões de conceito:</p>
+<h3>Para onde a questão pode levar</h3>
+<p>Na prova de 2021 da PGE/RS (Fundatec, Analista de Informática), a ISO/IEC 20.000 apareceu como alternativa da Questão 35, que pedia a norma útil para avaliar as características de qualidade de um software antes da entrega. Ela não serve para isso: a própria norma diz que é baseada em processos e não se destina à avaliação de produtos. A resposta era a <strong>ISO/IEC 9126</strong>, de qualidade de produto de software. Os pontos abaixo são os centrais deste capítulo:</p>
 <ul>
 <li>Parte 1 = requisitos, base da certificação; Parte 2 = orientações.</li>
 <li>Os cinco grupos de processos e o grupo de cada processo (associação de colunas).</li>
@@ -277,20 +277,47 @@
 <li>Origem na BS 15000 e uso do PDCA.</li>
 </ul>
 
+<svg viewBox="0 0 620 192" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Qualidade do produto de software: ISO/IEC 9126. Gestão de serviços de TI: ISO/IEC 20000. Ciclo de vida de software: ISO/IEC 12207. Segurança da informação: ISO/IEC 27001.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Que norma responde a quê</text>
+<rect x="1" y="32" width="618" height="34" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="1" y="32" width="170" height="34" rx="8" fill="#0b4f8f"/>
+<text x="86" y="54" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">ISO/IEC 9126</text>
+<text x="182" y="54" font-size="12" fill="#17202a" text-anchor="start">qualidade do produto de software</text>
+<rect x="1" y="72" width="618" height="34" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="1" y="72" width="170" height="34" rx="8" fill="#2e7d32"/>
+<text x="86" y="94" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">ISO/IEC 20000</text>
+<text x="182" y="94" font-size="12" fill="#17202a" text-anchor="start">gestão de serviços de TI (processos)</text>
+<rect x="1" y="112" width="618" height="34" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="1" y="112" width="170" height="34" rx="8" fill="#b5562b"/>
+<text x="86" y="134" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">ISO/IEC 12207</text>
+<text x="182" y="134" font-size="12" fill="#17202a" text-anchor="start">processos do ciclo de vida do software</text>
+<rect x="1" y="152" width="618" height="34" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="1" y="152" width="170" height="34" rx="8" fill="#b3261e"/>
+<text x="86" y="174" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">ISO/IEC 27001</text>
+<text x="182" y="174" font-size="12" fill="#17202a" text-anchor="start">sistema de gestão da segurança da informação</text>
+</svg>
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na PGE-RS 2021 (Fundatec, Q35), a ISO/IEC 20.000 foi alternativa errada numa pergunta sobre avaliar a qualidade de um software antes da entrega.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> a ISO/IEC 20000 avalia a qualidade do software a entregar. ✔ <strong>Certo:</strong> quem faz isso é a ISO/IEC 9126; a 20000 trata de gestão de serviços.</li>
+<li>✘ <strong>Errado:</strong> a Parte 2 é a que certifica. ✔ <strong>Certo:</strong> a Parte 1 traz os requisitos auditáveis; a Parte 2 orienta.</li>
+<li>✘ <strong>Errado:</strong> a certificação da norma é das pessoas. ✔ <strong>Certo:</strong> é da organização; a certificação ITIL é de pessoas.</li>
+<li>✘ <strong>Errado:</strong> a edição 2018 manteve o PDCA. ✔ <strong>Certo:</strong> ela retirou as referências ao PDCA; a de 2011 o exigia.</li>
+<li>✘ <strong>Errado:</strong> na ITIL v3, pergunta "como faço?" é incidente, como na nota da norma. ✔ <strong>Certo:</strong> na ITIL v3 é requisição de serviço.</li>
+</ul>
+</div>
 <div class="resumo">
 <ul>
-<li>A ISO/IEC 20000 é a norma internacional de gestão de serviços de TI e certifica organizações.</li>
-<li>A origem é a norma britânica BS 15000 (2000); a ISO/IEC 20000-1 foi publicada em 15/12/2005.</li>
-<li>Há edições de 2005, 2011 e 2018.</li>
-<li>A Parte 1 traz os requisitos auditáveis e a Parte 2 traz as orientações (código de prática na edição 2005).</li>
-<li>As edições 2005 e 2011 adotam o PDCA, e a de 2018 retirou as referências a ele.</li>
-<li>O sistema de gestão exige responsabilidade da direção, documentação e competência dos profissionais.</li>
-<li>Os grupos de processos de 2005 são entrega, relacionamento, resolução, controle e liberação.</li>
-<li>Entrega reúne nível de serviço, relatórios, continuidade e disponibilidade, orçamento e contabilização, capacidade e segurança.</li>
-<li>Relacionamento reúne negócio e fornecedores; resolução reúne incidente e problema; controle reúne configuração e mudança; liberação tem um só processo.</li>
-<li>Na norma, incidente é evento fora da operação padrão que causa, ou pode causar, interrupção ou redução da qualidade do serviço.</li>
-<li>Na norma, problema é a causa subjacente desconhecida de um ou mais incidentes.</li>
-<li>A ITIL é um conjunto de boas práticas e sua certificação é de pessoas.</li>
-<li>A norma pode ser implementada com a ITIL ou com outros modelos.</li>
+<li>Norma de gestão de serviços de TI; baseada em processos, não avalia produto; certifica organizações.</li>
+<li>Origem na BS 15000 (2000); ISO/IEC 20000-1 em 15/12/2005; edições 2011 e 2018.</li>
+<li>Parte 1: requisitos auditáveis. Parte 2: orientações. Parte 3: escopo e aplicabilidade.</li>
+<li>PDCA: 2005 pode aplicar, 2011 exige, 2018 retirou as referências.</li>
+<li>Sistema de gestão: responsabilidade da direção, documentação (documentos e registros) e competência.</li>
+<li>Entrega: nível de serviço, relatórios, continuidade e disponibilidade, orçamento, capacidade, segurança.</li>
+<li>Relacionamento: negócio e fornecedores. Resolução: incidente e problema.</li>
+<li>Controle: configuração e mudança. Liberação: um processo.</li>
+<li>Problema é a causa desconhecida de um ou mais incidentes.</li>
 </ul>
 </div>

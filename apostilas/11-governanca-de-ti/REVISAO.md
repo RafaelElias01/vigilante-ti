@@ -90,3 +90,13 @@ Escopo: 5 capítulos, 92 questões, FONTES.md e REVISAO.md; editais PGE/RS 01/20
 ## Pendência de questões atendida (22/12/2026)
 
 Criadas e classificadas em `banco/pge-rs/classificacao.json`: ITIL 4: G118 a G123 (PMBOK 7 e COBIT 2019 seguem sem questões novas). As notas anteriores sobre falta de questões desses temas ficam superadas.
+
+## Correções da auditoria de 23/12/2026
+
+Hoje: 114 questões (cap. 01: 13; 02: 36; 03: 19; 04: 23; 05: 23) e 39 esquemas. As contagens de seções anteriores (92, 98, 26 e 30) e o "sem sequência (giro máximo 0,36)" ficaram superados.
+
+- Alternativas reescritas sem justificativa colada nem palavra absoluta; letras sorteadas; afirmativas com 1 a 4 verdadeiras; relacione e V/F sem maioria por posição; comentário explica cada errada.
+- Conteúdo novo: governança por direitos de decisão, arranjos de Weill e Ross, tipos de provedor, Help Desk x Service Desk, informação (ITIL v3) x incidente (ISO 20000), ISO 9126, grupos, ciclos de vida, escopo, rede, Gantt, ferramentas da qualidade e matriz do PMBOK 5.
+- Pegadinhas errado → certo nos 5 capítulos; texto de bastidor e frases de frequência retirados; ciclos do COBIT e da ITIL desenhados como ciclo.
+- Testes: `apostilas/test/apostila11.test.mjs`.
+- Não feito: revisão às cegas por outro revisor das questões reescritas; gabaritos oficiais das provas fora da PGE-RS não conferidos.
