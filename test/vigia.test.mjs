@@ -122,7 +122,7 @@ test('relatório e página mostram só vaga que serve; página escapa HTML', asy
   r.abertosTI[0].orgao = '<img src=x onerror=alert(1)>';
   r.abertosTI[0].url = 'javascript:alert(1)';
   const html = Object.values(gerarSite(r, '2026-12-09')).join('\n');
-  assert.doesNotMatch(html, /<img(?! class="banner" src="banner\.webp")|href="javascript/);
+  assert.doesNotMatch(html, /<img|href="javascript/);
   assert.match(html, /Carga horária/);
   assert.match(html, /name="viewport"/);
 });
