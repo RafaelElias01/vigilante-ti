@@ -57,11 +57,36 @@ public class Folha {
 </tbody>
 </table>
 
+<h3><code>abstract</code> × <code>final</code></h3>
+<svg viewBox="0 0 620 208" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três proibições em Java. Classe abstract não pode ser instanciada com new. Classe final não pode ter subclasses, mas pode ser instanciada. Método final não pode ser sobrescrito</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">O que cada modificador proíbe em Java</text>
+<rect x="10" y="32" width="600" height="50" rx="8" fill="#0b4f8f"/>
+<text x="310" y="53" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">classe abstract</text>
+<text x="310" y="72" font-size="12" fill="#ffffff" text-anchor="middle">não aceita new; pode ter subclasses</text>
+<rect x="10" y="90" width="600" height="50" rx="8" fill="#2e7d32"/>
+<text x="310" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">classe final</text>
+<text x="310" y="130" font-size="12" fill="#ffffff" text-anchor="middle">não aceita extends; aceita new</text>
+<rect x="10" y="148" width="600" height="50" rx="8" fill="#b5562b"/>
+<text x="310" y="169" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">método final</text>
+<text x="310" y="188" font-size="12" fill="#ffffff" text-anchor="middle">não pode ser sobrescrito</text>
+</svg>
+<ul>
+<li>Uma classe <code>final</code> não pode ser estendida: <code>class B extends A</code> dá erro de compilação se <code>A</code> for final (é o caso de <code>String</code>).</li>
+<li>Uma classe <code>abstract</code> não pode ser instanciada: <code>new</code> direto nela dá erro de compilação.</li>
+</ul>
+<pre><code>abstract class Pessoa { }
+final class Cpf { }
+class Aluno extends Pessoa { }   // compila
+// class Outro extends Cpf { }   // erro: Cpf é final
+// Pessoa p = new Pessoa();      // erro: Pessoa é abstract
+</code></pre>
+
 <h3>Acoplamento, coesão e GRASP</h3>
 <ul>
 <li><strong>Acoplamento</strong>: quanto uma classe depende de outras. Queremos <strong>baixo</strong>: mudar uma não derruba as outras.</li>
 <li><strong>Coesão</strong>: quanto as responsabilidades de uma classe são ligadas e focadas. Queremos <strong>alta</strong>.</li>
-<li><strong>GRASP</strong> (Craig Larman) são padrões para decidir "quem faz o quê". Os mais cobrados:
+<li><strong>GRASP</strong> (Craig Larman) são padrões para decidir "quem faz o quê". Os principais:
 <ul>
 <li><strong>Especialista na informação</strong>: dê a tarefa à classe que tem os dados para cumpri-la.</li>
 <li><strong>Criador</strong>: B cria A quando B contém, agrega ou usa A de perto.</li>
@@ -222,6 +247,17 @@ public class Carne {
 </ul>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec cobrou herdar de classe <code>final</code> (PGE-RS 2021, Q49) e instanciar classe <code>abstract</code> (PGE-RS 2021, Q50): nos dois casos, erro de compilação.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "classe final não pode ser instanciada". ✔ <strong>Certo:</strong> pode; o que ela não aceita é subclasse.</li>
+<li>✘ <strong>Errado:</strong> "classe abstrata sem método abstrato aceita new". ✔ <strong>Certo:</strong> não aceita: o que vale é o modificador da classe.</li>
+<li>✘ <strong>Errado:</strong> "mudar só o tipo de retorno sobrecarrega o método". ✔ <strong>Certo:</strong> não compila; sobrecarga muda a lista de parâmetros.</li>
+<li>✘ <strong>Errado:</strong> "o erro de herdar de final aparece só na execução". ✔ <strong>Certo:</strong> aparece na compilação.</li>
+</ul>
+</div>
+
 <div class="resumo">
 <ul>
 <li>Pilares da OO: abstração, encapsulamento, herança e polimorfismo.</li>
@@ -229,7 +265,7 @@ public class Carne {
 <li>Interface é contrato; classe abstrata divide código entre classes parentes.</li>
 <li>Bom projeto: baixo acoplamento e alta coesão.</li>
 <li>SOLID: responsabilidade única, aberto-fechado, Liskov, segregação de interfaces, inversão de dependência.</li>
-<li>GRASP mais cobrados: especialista, criador, controlador, baixo acoplamento, alta coesão.</li>
+<li>GRASP principais: especialista, criador, controlador, baixo acoplamento, alta coesão.</li>
 <li>GoF: 23 padrões; criacionais (5), estruturais (7) e comportamentais (11).</li>
 <li>Code smell é sintoma; refatoração corrige a estrutura sem mudar o comportamento.</li>
 </ul>

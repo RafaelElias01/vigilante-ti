@@ -30,10 +30,14 @@
 </div>
 
 <h3>O processo de engenharia de requisitos</h3>
-<p>O processo é <strong>iterativo</strong>: as atividades se repetem e se misturam. A gerência acontece o tempo todo.</p>
-<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Processo de engenharia de requisitos: quatro atividades em sequência, da esquerda para a direita: Elicitação (ouvir e descobrir), Análise e negociação, Especificação (escrever o documento) e Validação (conferir e aprovar). Uma seta tracejada volta da Validação para a Elicitação: o processo é iterativo. Embaixo, uma faixa sob todas as atividades: Gerência de requisitos, o tempo todo, com controle de mudanças, versões e rastreabilidade.</title>
+<p>Tudo começa pelo <strong>estudo de viabilidade</strong>: vale a pena fazer o sistema? Aprovado, a <strong>primeira atividade</strong> é a <strong>elicitação</strong>. O processo é <strong>iterativo</strong>: as atividades se repetem e se misturam. A gerência acontece o tempo todo.</p>
+<svg viewBox="0 0 620 296" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Processo de engenharia de requisitos: antes de tudo, o estudo de viabilidade, que leva à Elicitação. Depois, quatro atividades em sequência, da esquerda para a direita: Elicitação (ouvir e descobrir), Análise e negociação, Especificação (escrever o documento) e Validação (conferir e aprovar). Uma seta tracejada volta da Validação para a Elicitação: o processo é iterativo. Embaixo, uma faixa sob todas as atividades: Gerência de requisitos, o tempo todo, com controle de mudanças, versões e rastreabilidade.</title>
 <defs><marker id="b4seta" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="6" width="190" height="40" rx="8" fill="#b3261e"/>
+<text x="105" y="31" font-size="14" fill="#ffffff" text-anchor="middle">Estudo de viabilidade</text>
+<line x1="77" y1="46" x2="77" y2="122" stroke="#4a5868" stroke-width="2" marker-end="url(#b4seta)"/>
+<g transform="translate(0,66)">
 <rect x="10" y="60" width="134" height="64" rx="8" fill="#0b4f8f"/>
 <rect x="165" y="60" width="134" height="64" rx="8" fill="#2e7d32"/>
 <rect x="320" y="60" width="134" height="64" rx="8" fill="#b5562b"/>
@@ -51,6 +55,7 @@
 <rect x="10" y="150" width="599" height="58" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
 <text x="310" y="175" font-size="14" fill="#0b4f8f" text-anchor="middle">Gerência de requisitos (o tempo todo)</text>
 <text x="310" y="196" font-size="13" fill="#17202a" text-anchor="middle">controle de mudanças, versões e rastreabilidade</text>
+</g>
 </svg>
 <ul>
 <li><strong>Elicitação</strong> (levantamento): descobrir necessidades com os interessados (<em>stakeholders</em>).</li>
@@ -77,7 +82,7 @@
 <p>O documento de requisitos (<strong>SRS</strong>) diz <strong>o que</strong> o sistema faz, não <strong>como</strong> será construído. A norma de referência é a <strong>ISO/IEC/IEEE 29148</strong> (edições de 2011 e 2018): processos de requisitos e modelos de documento. A edição de 2011 <strong>substituiu a IEEE 830-1998</strong>.</p>
 
 <h3>Qualidade de um requisito</h3>
-<p>Características mais cobradas (SWEBOK v4 e guia de redação do INCOSE):</p>
+<p>Características (SWEBOK v4 e guia de redação do INCOSE):</p>
 <ul>
 <li><strong>Não ambíguo</strong>: só uma interpretação possível.</li>
 <li><strong>Verificável</strong> (testável): dá para provar se foi atendido ou não. Pede números.</li>
@@ -177,6 +182,17 @@
 <li>Rastreabilidade para trás vai do requisito à sua origem; para frente, do requisito ao projeto e ao teste.</li>
 <li>No MoSCoW, o W é "não desta vez": o item fica registrado e pode voltar depois.</li>
 <li>A IEEE 830 foi substituída pela ISO/IEC/IEEE 29148 em 2011.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec cobrou qual atividade vem depois do estudo de viabilidade (PGE-RS 2021, Q45): é a elicitação.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "depois da viabilidade vem a especificação". ✔ <strong>Certo:</strong> vem a elicitação; só se especifica o que já foi levantado e analisado.</li>
+<li>✘ <strong>Errado:</strong> "a gerência de requisitos é a última etapa". ✔ <strong>Certo:</strong> acompanha todo o processo, com controle de mudanças e rastreabilidade.</li>
+<li>✘ <strong>Errado:</strong> "validar é conferir o código contra o projeto". ✔ <strong>Certo:</strong> validar requisitos é conferir se descrevem o que o cliente realmente quer.</li>
+<li>✘ <strong>Errado:</strong> ""o sistema deve ser rápido" é um requisito não funcional pronto". ✔ <strong>Certo:</strong> não é verificável; precisa de número e condição.</li>
 </ul>
 </div>
 

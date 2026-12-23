@@ -30,7 +30,7 @@
 </ol>
 
 <h3>Scrum (Guia do Scrum 2020)</h3>
-<p>Scrum é um <strong>framework leve</strong>, não um método completo. Base: <strong>empirismo</strong> e <strong>pensamento Lean</strong>. Pilares: <strong>transparência, inspeção e adaptação</strong>. Valores: <strong>compromisso, foco, abertura, respeito e coragem</strong>.</p>
+<p><strong>Definição (Guia do Scrum 2020):</strong> Scrum é um <strong>framework leve</strong> que ajuda pessoas, times e organizações a <strong>gerar valor por soluções adaptativas para problemas complexos</strong>. Não é um método completo. Base: <strong>empirismo</strong> e <strong>pensamento Lean</strong>. Pilares: <strong>transparência, inspeção e adaptação</strong>. Valores: <strong>compromisso, foco, abertura, respeito e coragem</strong>.</p>
 <ul>
 <li><strong>Scrum Team</strong>: normalmente <strong>10 pessoas ou menos</strong>, sem subtimes nem hierarquia, multifuncional e <strong>autogerenciável</strong>.</li>
 <li><strong>Product Owner</strong>: maximiza o valor do produto e gerencia o Product Backlog. É <strong>uma pessoa, não um comitê</strong>. Só ele pode <strong>cancelar a Sprint</strong>.</li>
@@ -81,6 +81,39 @@
 <tr><td>Planning: o quê e como</td><td>Planning: por quê, o quê e como</td></tr>
 </tbody>
 </table>
+
+<h3>Fim da Sprint: o que não ficou pronto</h3>
+<svg viewBox="0 0 620 208" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Destino de um item ao fim da Sprint. Se atende à Definição de Pronto, entra no Incremento e pode ser apresentado na Sprint Review e liberado. Se não atende, não é liberado nem apresentado na Review e volta ao Product Backlog para consideração futura. A Sprint não é prolongada</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Item do Sprint Backlog no fim da Sprint</text>
+<rect x="10" y="32" width="600" height="50" rx="8" fill="#0b4f8f"/>
+<text x="310" y="53" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Atende à Definição de Pronto</text>
+<text x="310" y="72" font-size="12" fill="#ffffff" text-anchor="middle">entra no Incremento; pode ser apresentado e liberado</text>
+<rect x="10" y="90" width="600" height="50" rx="8" fill="#2e7d32"/>
+<text x="310" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Não atende à Definição de Pronto</text>
+<text x="310" y="130" font-size="12" fill="#ffffff" text-anchor="middle">não é liberado nem apresentado: volta ao Product Backlog</text>
+<rect x="10" y="148" width="600" height="50" rx="8" fill="#b5562b"/>
+<text x="310" y="169" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">A Sprint não estica</text>
+<text x="310" y="188" font-size="12" fill="#ffffff" text-anchor="middle">a duração é fixa e a próxima Sprint começa logo em seguida</text>
+</svg>
+<ul>
+<li>O item que não atende à Definição de Pronto <strong>volta ao Product Backlog</strong> para consideração futura.</li>
+<li><strong>Por quê:</strong> só o trabalho Pronto compõe o Incremento; mostrar trabalho inacabado como feito destrói a transparência.</li>
+<li>Ele não passa sozinho para a Sprint seguinte: o Product Owner o reordena no backlog, e o Scrum Team o seleciona de novo se fizer sentido.</li>
+</ul>
+
+<h3>Treino de discursiva (até 30 linhas)</h3>
+<p>Em 2021 a discursiva da Fundatec para este cargo foi sobre Scrum (definição, eventos, artefatos e itens não concluídos). Treine com a proposta abaixo, escrita por nós, antes de ler o modelo.</p>
+<div class="exemplo">
+<p><strong>Proposta:</strong> um time termina a Sprint com duas funcionalidades pela metade. Explique o que é Scrum, cite os eventos que a Sprint contém e os artefatos, e diga o que fazer com o que sobrou, justificando.</p>
+</div>
+<p><strong>Modelo de resposta</strong> (roteiro em quatro parágrafos):</p>
+<ol>
+<li>Scrum é um framework leve que ajuda pessoas, times e organizações a gerar valor por soluções adaptativas para problemas complexos. Apoia-se no empirismo, com transparência, inspeção e adaptação.</li>
+<li>A Sprint, de até um mês, contém quatro eventos: Sprint Planning, que define o porquê, o quê e o como; Daily Scrum, de 15 minutos, em que os Developers inspecionam o progresso; Sprint Review, que inspeciona o resultado com as partes interessadas; e Sprint Retrospective, que busca melhorar qualidade e eficácia.</li>
+<li>São três artefatos, cada um com um compromisso: Product Backlog (Meta do Produto), Sprint Backlog (Meta da Sprint) e Incremento (Definição de Pronto).</li>
+<li>As funcionalidades pela metade não atendem à Definição de Pronto: não são liberadas nem apresentadas como Incremento e voltam ao Product Backlog, onde podem ser reordenadas. A Sprint não é prolongada. Assim o progresso mostrado é real, e a decisão sobre o que fazer a seguir parte de informação transparente. Na Retrospective, o time investiga por que sobrou trabalho.</li>
+</ol>
 
 <h3>XP (Extreme Programming)</h3>
 <p>Associado a <strong>Kent Beck</strong>. Foco em práticas técnicas de programação.</p>
@@ -142,6 +175,17 @@
 <li>Daily Scrum é dos Developers e dura 15 minutos em qualquer tamanho de Sprint.</li>
 <li>Definição de Pronto é compromisso do Incremento; Meta da Sprint é do Sprint Backlog.</li>
 <li>Limite de WIP faz o Kanban puxar trabalho; sem limite, o trabalho é empurrado.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A discursiva da Fundatec (PGE-RS 2021) foi sobre Scrum; as questões objetivas levantadas não cobraram os outros métodos deste capítulo.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o que sobrou fica na Sprint, que é prolongada". ✔ <strong>Certo:</strong> a Sprint tem duração fixa; o item volta ao Product Backlog.</li>
+<li>✘ <strong>Errado:</strong> "o item quase pronto é mostrado na Review como parte do Incremento". ✔ <strong>Certo:</strong> sem a Definição de Pronto ele não é apresentado nem liberado.</li>
+<li>✘ <strong>Errado:</strong> "o refinamento é o quinto evento do Scrum". ✔ <strong>Certo:</strong> é atividade contínua; os eventos são Sprint, Planning, Daily, Review e Retrospective.</li>
+<li>✘ <strong>Errado:</strong> "o Scrum Master cancela a Sprint". ✔ <strong>Certo:</strong> só o Product Owner pode cancelar.</li>
 </ul>
 </div>
 

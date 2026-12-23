@@ -43,7 +43,7 @@
 <g stroke="#17202a" stroke-width="1.5" stroke-dasharray="6,4" fill="none" marker-end="url(#b5aberta)">
 <line x1="255" y1="95" x2="292" y2="147"/><line x1="385" y1="95" x2="350" y2="147"/><line x1="215" y1="228" x2="222" y2="97"/>
 </g>
-<g font-size="12" fill="#6a3d9a"><text x="262" y="118" text-anchor="end">«include»</text><text x="374" y="118">«include»</text><text x="226" y="206">«extend»</text></g>
+<g font-size="12" fill="#6a3d9a"><text x="279" y="112">«include»</text><text x="374" y="118">«include»</text><text x="226" y="206">«extend»</text></g>
 <g stroke="#17202a" stroke-width="2" fill="none">
 <circle cx="60" cy="64" r="9"/><line x1="60" y1="73" x2="60" y2="99"/><line x1="46" y1="82" x2="74" y2="82"/><polyline points="48,116 60,99 72,116"/>
 <circle cx="555" cy="34" r="9"/><line x1="555" y1="43" x2="555" y2="69"/><line x1="541" y1="52" x2="569" y2="52"/><polyline points="543,86 555,69 567,86"/>
@@ -81,7 +81,7 @@
 </div>
 
 <h3>Diagrama de classes</h3>
-<p>É o diagrama estrutural mais cobrado. A classe é um retângulo com três compartimentos: <strong>nome</strong>, <strong>atributos</strong> e <strong>operações</strong>. Exemplo de linhas: <code>- numero: String</code> e <code>+ registrar(texto: String): void</code>.</p>
+<p>É o diagrama estrutural central. A classe é um retângulo com três compartimentos: <strong>nome</strong>, <strong>atributos</strong> e <strong>operações</strong>. Exemplo de linhas: <code>- numero: String</code> e <code>+ registrar(texto: String): void</code>.</p>
 <table>
 <thead><tr><th>Símbolo</th><th>Visibilidade</th><th>Quem acessa</th></tr></thead>
 <tbody>
@@ -169,6 +169,17 @@ public class Protocolos {
 <li>Realização é tracejada com triângulo vazio; dependência é tracejada com seta aberta.</li>
 <li># é protegido e ~ é pacote; não confunda.</li>
 <li>Ator é papel externo: o mesmo servidor pode atuar como dois atores.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas questões de Engenharia de Software da Fundatec levantadas (PGE-RS 2021), este assunto não apareceu; os erros abaixo são os que o formato de assertivas da banca costuma permitir montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "no include a seta aponta para o caso base". ✔ <strong>Certo:</strong> sai do base e aponta para o incluído; no extend é o contrário.</li>
+<li>✘ <strong>Errado:</strong> "losango cheio significa que a parte vive sozinha". ✔ <strong>Certo:</strong> cheio é composição: a parte morre com o todo.</li>
+<li>✘ <strong>Errado:</strong> "# é visibilidade de pacote". ✔ <strong>Certo:</strong> # é protegido; pacote é ~.</li>
+<li>✘ <strong>Errado:</strong> "realização usa linha cheia". ✔ <strong>Certo:</strong> é tracejada com triângulo vazio; linha cheia é generalização.</li>
 </ul>
 </div>
 

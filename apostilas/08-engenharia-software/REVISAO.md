@@ -274,3 +274,13 @@ Revisor independente (Sonnet) que não escreveu o material. Escopo: 15 capítulo
 ## Pendência de questões atendida (22/12/2026)
 
 Criadas e classificadas em `banco/pge-rs/classificacao.json`: ISO/IEC 9126: E148 a E153. As notas anteriores sobre falta de questões desses temas ficam superadas.
+
+## Correções da auditoria 08 (22/12/2026)
+
+Base: `docs/auditorias/auditoria-08.md`. Portão: `apostilas/test/apostila08.test.mjs`.
+
+- Cap. 03: definição de Scrum, destino do item não concluído e treino de discursiva.
+- Cap. 10: SW-CMM, áreas do CMMI por nível, processos do MPS-SW 2016, garantia e controle. Cap. 15: estrutura da 15504 e Unit.js. Cap. 01: 12207 de 1995. Cap. 04: viabilidade. Cap. 07: final e abstract. Cap. 12: troca de sistema.
+- Pegadinhas errado e certo nos 15 capítulos; aviso de "fora do edital" no 11.
+- Banco: questões reescritas e 19 novas; afirmativas I a IV; relacione, lacunas, V/F, INCORRETA, EXCETO; gabarito sorteado.
+- Sem solução aqui: questão com figura (a tela da questão só mostra texto; usamos esquema em texto) e outras provas Fundatec de TI.
