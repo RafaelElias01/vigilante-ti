@@ -342,3 +342,14 @@ Nenhum id nem ordem de questão mudou; `banco/*/classificacao.json` não preciso
 - EC 142/2026 nos arts. 49 (V-A), 84 (XXIX) e 103-B: não incluídos no cap. 16 (não são o que a prova costuma cobrar; entram se o edital novo pedir). EC 143/2026 (arts. 100, 149, 175-A etc.): não incluída.
 - Lacuna de edital: "crimes contra a Administração Pública" (Código Penal, arts. 312 a 327), pedido no item de Ética do edital da Câmara de Porto Alegre, não está em nenhuma apostila. Não foi escrito nesta rodada (precisa de texto oficial do CP e de questões novas).
 - Lei 13.694: sem compilação na AL-RS (404), o que sugere que não houve alteração, mas não prova.
+
+## 22/12/2026: correção pela auditoria 03
+
+Feito: art. 40 e art. 19 da CE-RS (cap. 17); o que caiu na PGE-RS 2021 (caps. 05, 14, 16, 18, 19); listas de competências, intervenção, processo legislativo, STF e STJ (caps. 15 e 16); pegadinhas em todos os capítulos; exemplos do 13 ao 22; selo nos capítulos fora do programa; 62 questões reescritas ou novas no formato da banca; teste `apostilas/test/conteudo-03.test.mjs`.
+
+Aberto:
+- Capítulos 01 a 12 e 20: a lei não foi baixada de novo nesta rodada.
+- Capítulos 06, 07, 08, 11 e 12 não ganharam questões no formato da banca (fora do programa do cargo); 01 a 05, 09 e 10 ganharam só duas ou três cada.
+- Constituição do RS: conferida até a EC 85/2023.
+- Decreto 42.819: não relido.
+- Notas por critério: falta uma nova auditoria independente.
