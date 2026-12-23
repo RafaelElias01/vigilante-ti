@@ -87,11 +87,11 @@ test('arte 3D: fundo de todas as páginas, liberado pela CSP e com o arquivo no 
   for (const nome of ARQUIVOS_DA_ARTE) assert.ok(statSync(new URL(`../src/arte/${nome}`, import.meta.url)).size > 10000, nome);
 });
 
-// O axe não enxerga a arte atrás dos painéis: a legibilidade depende da opacidade deles.
-test('painéis sobre a arte continuam quase opacos', () => {
-  for (const [nome, minimo] of [['--painel', 0.85], ['--topo-fundo', 0.8]]) {
-    const valores = [...ESTILO.matchAll(new RegExp(`${nome}:rgb\\([\\d ]+/([.\\d]+)\\)`, 'g'))].map((m) => Number(m[1]));
+// Painel translúcido deixava a arte passar por trás do texto e a tela ficava lavada (dono, 2026-12-22).
+test('painéis sobre a arte são sólidos nos dois temas', () => {
+  for (const nome of ['--painel', '--topo-fundo', '--cartao']) {
+    const valores = [...ESTILO.matchAll(new RegExp(`${nome}:([^;}]+)`, 'g'))].map((m) => m[1]);
     assert.equal(valores.length, 2, nome);
-    assert.ok(valores.every((v) => v >= minimo), `${nome}: ${valores}`);
+    for (const v of valores) assert.match(v, /^#([\da-f]{3}|[\da-f]{6})$/, `${nome}: ${v}`);
   }
 });

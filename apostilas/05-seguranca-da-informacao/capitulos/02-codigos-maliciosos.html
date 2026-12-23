@@ -1,6 +1,8 @@
 <h2>Códigos maliciosos (malware)</h2>
 
-<p>Malware é todo programa feito para executar ações danosas. A Apostila 04 apresentou os tipos principais; aqui o foco é o que as provas de TI cobram a mais: subtipos de vírus, tipos de cavalo de troia, ransomware moderno, malware sem arquivo e como o antimalware detecta cada um. As definições seguem a Cartilha de Segurança do CERT.br, o glossário do GSI e o guia de malware do NIST (SP 800-83, edição de 2005, para os subtipos de vírus).</p>
+<p class="marca">● Prioridade 3 · item 4.3 (edital PGE-RS 01/2021, Analista de Informática) · não caiu na prova do cargo em 2021 (prevenção de malware caiu na do Técnico Administrativo, Q36).</p>
+
+<p>Malware é todo programa feito para executar ações danosas. A Apostila 04 apresentou os tipos principais; aqui o foco é o detalhe: subtipos de vírus, tipos de cavalo de troia, ransomware moderno, malware sem arquivo e como o antimalware detecta cada um. As definições seguem a Cartilha de Segurança do CERT.br, o glossário do GSI e o guia de malware do NIST (SP 800-83, edição de 2005, para os subtipos de vírus).</p>
 
 <h3>Por onde o malware entra</h3>
 <p>A Cartilha do CERT.br lista cinco vias de infecção:</p>
@@ -47,7 +49,7 @@
 <h3>Vírus e seus tipos</h3>
 <p>O vírus se propaga inserindo cópias de si em programas ou arquivos (o <strong>hospedeiro</strong>) e só age quando esse hospedeiro é executado ou aberto.</p>
 <table>
-<thead><tr><th>Tipo</th><th>Como age</th><th>Detalhe de prova</th></tr></thead>
+<thead><tr><th>Tipo</th><th>Como age</th><th>Detalhe para guardar</th></tr></thead>
 <tbody>
 <tr><td>De boot</td><td>infecta o setor de inicialização (MBR) do disco</td><td>roda antes do sistema operacional</td></tr>
 <tr><td>De macro</td><td>escrito em linguagem de macro; infecta documentos (Word, Excel, PowerPoint)</td><td>é um tipo específico de vírus de script</td></tr>
@@ -63,6 +65,14 @@
 <li><strong>Stealth (furtivo):</strong> usa várias técnicas para esconder as características da infecção.</li>
 </ul>
 
+<div class="exemplo">
+<ul>
+<li>Vírus: o usuário abre uma planilha infectada e a macro grava cópia nos outros documentos dele.</li>
+<li>Worm: sem ninguém clicar em nada, um servidor sem correção passa a infectar os vizinhos da rede.</li>
+<li>Bot: a estação infectada fica esperando ordens e, à noite, ajuda a derrubar um site.</li>
+</ul>
+</div>
+
 <h3>Worm, bot e botnet</h3>
 <ul>
 <li><strong>Worm:</strong> programa autossuficiente que se propaga automaticamente pela rede, enviando cópias de si, sem hospedeiro e sem ação do usuário. O NIST separa o <em>worm de serviço de rede</em> (explora uma vulnerabilidade num serviço de rede do sistema ou de um aplicativo) e o <em>worm de e-mail em massa</em> (parecido com o vírus de e-mail, mas autossuficiente, sem infectar arquivo). Consome muita rede e processamento.</li>
@@ -71,7 +81,7 @@
 </ul>
 
 <h3>Cavalo de troia e RAT</h3>
-<p>O cavalo de troia (trojan) parece útil (jogo, protetor de tela, "atualização") e executa, escondido, funções maliciosas. <strong>Não se replica</strong>: precisa ser executado pela vítima. A Cartilha cita os tipos Downloader, Dropper, Backdoor, DoS, Destrutivo, Clicker, Proxy, Spy e Banker. Os mais cobrados:</p>
+<p>O cavalo de troia (trojan) parece útil (jogo, protetor de tela, "atualização") e executa, escondido, funções maliciosas. <strong>Não se replica</strong>: precisa ser executado pela vítima. A Cartilha cita os tipos Downloader, Dropper, Backdoor, DoS, Destrutivo, Clicker, Proxy, Spy e Banker. Quatro para não confundir:</p>
 <table>
 <thead><tr><th>Tipo</th><th>O que faz</th></tr></thead>
 <tbody>
@@ -85,10 +95,17 @@
 
 <div class="atencao">
 <ul>
-<li>Downloader <strong>baixa</strong> o malware da internet; dropper já o traz <strong>dentro</strong> de si. A banca troca os dois.</li>
+<li>Downloader <strong>baixa</strong> o malware da internet; dropper já o traz <strong>dentro</strong> de si. Não troque um pelo outro.</li>
 <li>Vírus de macro infecta documentos, não programas; é um subtipo de vírus de script.</li>
 <li>Polimórfico muda a "embalagem" cifrada; metamórfico reescreve o próprio código.</li>
 <li>Worm não precisa de hospedeiro nem de clique; vírus precisa dos dois (hospedeiro e execução).</li>
+</ul>
+</div>
+
+<div class="exemplo">
+<ul>
+<li>Downloader: o "conversor de PDF" falso, depois de aberto, busca na internet um ladrão de senhas.</li>
+<li>Dropper: o mesmo falso programa já traz o ladrão de senhas dentro do próprio arquivo.</li>
 </ul>
 </div>
 
@@ -129,7 +146,7 @@
 
 <h3>Espiões, ocultadores e outros</h3>
 <table>
-<thead><tr><th>Nome</th><th>O que faz</th><th>Detalhe de prova</th></tr></thead>
+<thead><tr><th>Nome</th><th>O que faz</th><th>Detalhe para guardar</th></tr></thead>
 <tbody>
 <tr><td>Spyware</td><td>monitora as atividades e envia os dados a terceiros</td><td>pode ser legítimo ou malicioso, conforme quem instala</td></tr>
 <tr><td>Keylogger</td><td>captura e armazena as teclas digitadas</td><td>tipo de spyware</td></tr>
@@ -179,6 +196,57 @@
 <li><strong>Comportamento:</strong> compara a atividade com o comportamento esperado; é uma das defesas recomendadas contra o malware fileless.</li>
 <li><strong>EDR</strong> (Endpoint Detection and Response) monitora a atividade nos endpoints (estações e servidores) para detectar e responder a ameaças; <strong>XDR</strong> (Extended) estende isso a outras fontes, como e-mail, rede e nuvem.</li>
 </ul>
+
+<h3>Prevenção contra códigos maliciosos</h3>
+<svg viewBox="0 0 620 150" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro barreiras contra códigos maliciosos: atualizar os programas, usar antimalware e firewall pessoal, ter cuidado com anexos, links e mídias, e manter backup offline testado para o caso de tudo falhar.</title>
+<rect x="10" y="10" width="144" height="90" rx="6" fill="#0b4f8f"/>
+<text x="82" y="42" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Atualizar</text>
+<text x="82" y="60" font-size="12" fill="#ffffff" text-anchor="middle">corrige falhas</text>
+<text x="82" y="78" font-size="12" fill="#ffffff" text-anchor="middle">dos programas</text>
+<rect x="162" y="10" width="144" height="90" rx="6" fill="#2e7d32"/>
+<text x="234" y="42" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Proteger</text>
+<text x="234" y="60" font-size="12" fill="#ffffff" text-anchor="middle">antimalware e</text>
+<text x="234" y="78" font-size="12" fill="#ffffff" text-anchor="middle">firewall pessoal</text>
+<rect x="314" y="10" width="144" height="90" rx="6" fill="#b5562b"/>
+<text x="386" y="42" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Desconfiar</text>
+<text x="386" y="60" font-size="12" fill="#ffffff" text-anchor="middle">anexo, link</text>
+<text x="386" y="78" font-size="12" fill="#ffffff" text-anchor="middle">e pendrive</text>
+<rect x="466" y="10" width="144" height="90" rx="6" fill="#6a3d9a"/>
+<text x="538" y="42" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Recuperar</text>
+<text x="538" y="60" font-size="12" fill="#ffffff" text-anchor="middle">backup offline</text>
+<text x="538" y="78" font-size="12" fill="#ffffff" text-anchor="middle">e testado</text>
+<rect x="10" y="110" width="600" height="32" rx="6" fill="#4a5868"/>
+<text x="310" y="131" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">nenhuma barreira sozinha basta</text>
+</svg>
+<p>O edital pede a prevenção. A Cartilha do CERT.br (4.8) junta duas frentes: manter o computador protegido e tomar cuidado ao manipular arquivos.</p>
+<table>
+<thead><tr><th>Via de entrada</th><th>Como fechar</th><th>Pega o quê</th></tr></thead>
+<tbody>
+<tr><td>Vulnerabilidade em programa</td><td>manter programas atualizados, com as correções aplicadas</td><td>worm, exploit, ransomware</td></tr>
+<tr><td>Ataque vindo pela rede</td><td>firewall pessoal ligado</td><td>worm, bot</td></tr>
+<tr><td>Anexo, link ou arquivo recebido</td><td>antimalware atualizado e desconfiança antes de abrir</td><td>vírus, trojan, ransomware</td></tr>
+<tr><td>Mídia removível</td><td>desligar a auto-execução e examinar o pendrive</td><td>vírus, worm</td></tr>
+<tr><td>Ransomware já dentro</td><td>backup offline, testado</td><td>perda dos dados</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Antimalware sozinho não basta: código novo pode surgir antes de a assinatura existir.</li>
+</ul>
+<h3>Como a Fundatec cobrou (PGE-RS 2021, Técnico Administrativo, Q36)</h3>
+<ul>
+<li>Três afirmativas sobre <strong>medidas preventivas</strong> contra malware: I, que deixar de atualizar mantém os programas livres de falhas; II, que antivírus ou antimalware ajuda a detectar e remover; III, que backup regular evita perda em caso de infecção.</li>
+<li>Gabarito: <strong>apenas II e III</strong>. A errada inverte a prevenção (não atualizar).</li>
+</ul>
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "worm precisa de um arquivo hospedeiro". ✔ <strong>Certo:</strong> worm se propaga sozinho; quem precisa de hospedeiro é o vírus.</li>
+<li>✘ <strong>Errado:</strong> "rootkit serve para obter privilégio de administrador". ✔ <strong>Certo:</strong> serve para esconder e manter a presença já obtida.</li>
+<li>✘ <strong>Errado:</strong> "screenlogger captura só as teclas". ✔ <strong>Certo:</strong> as teclas são do keylogger; o screenlogger grava cursor e tela, para burlar o teclado virtual.</li>
+<li>✘ <strong>Errado:</strong> "antivírus por assinatura detecta malware dia zero". ✔ <strong>Certo:</strong> sem assinatura, resta heurística, comportamento e sandbox.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>

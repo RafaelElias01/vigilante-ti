@@ -330,3 +330,21 @@ Sequência das corretas nas 147 questões: sem padrão (a tabela de posição po
 ## Pendência de questões atendida (22/12/2026)
 
 Criadas e classificadas em `banco/pge-rs/classificacao.json`: cookies: S148 a S152. As notas anteriores sobre falta de questões desses temas ficam superadas.
+
+## Correções da auditoria de 22/12/2026
+
+Base: `docs/auditorias/auditoria-05.md`. Feito: selo "cai / fora" e ordem de estudo; frases de frequência sem contagem
+retiradas; caixas "errado → certo" e Q31/Q32 explicadas; prevenção (caps. 2 e 3), spam e treino discursivo; áreas da
+27002 (cap. 10); Serviços de Segurança, PKIX e homem no meio no Diffie-Hellman; figura da família 27000; exemplos nos
+caps. 2, 8, 12, 13 e 14; 47 questões reescritas (20 nos caps. 1 a 11 e 27 nos caps. 13 a 15). Testes:
+`apostilas/test/apostila05.test.mjs`.
+
+Limite: as 47 questões foram relidas sem a marca da certa **por quem as escreveu**; não houve revisor independente.
+
+## Revisão do PR 81 (22/12/2026)
+
+Em 16 de 18 questões com afirmativas I a IV a certa era a única alternativa "Apenas" com três itens. As 18 foram
+refeitas: 1, 2, 3 ou 4 verdadeiras, falsas mais plausíveis e distratores do mesmo tamanho da certa; o teste
+`apostilas/test/apostila05.test.mjs` falha se o padrão voltar. Entraram desenhos nos blocos Serviços de segurança,
+Prevenção (caps. 2 e 3) e Treino discursivo, e o comentário da S143 foi reescrito. Sem resolução por revisor
+independente depois desta mudança.

@@ -1,6 +1,8 @@
 <h2>Criptografia</h2>
 
-<p>Criptografia é a técnica de transformar uma informação legível em algo ilegível para quem não tem a chave. A apostila 04 apresentou a ideia de chave simétrica e de par de chaves. Aqui vamos aos nomes que as bancas cobram: algoritmos, tamanhos de chave, bloco × fluxo, troca de chaves, criptografia híbrida e força bruta.</p>
+<p class="marca">● Prioridade 2 · item 4.2 (edital PGE-RS 01/2021, Analista de Informática) · não caiu na prova de 2021.</p>
+
+<p>Criptografia é a técnica de transformar uma informação legível em algo ilegível para quem não tem a chave. A apostila 04 apresentou a ideia de chave simétrica e de par de chaves. Aqui vamos aos nomes: algoritmos, tamanhos de chave, bloco × fluxo, troca de chaves, criptografia híbrida e força bruta.</p>
 
 <h3>Vocabulário básico</h3>
 <ul>
@@ -51,7 +53,7 @@
 <li><strong>Cifra de fluxo</strong> (stream): gera uma sequência de chave que se combina com o texto, símbolo a símbolo. Exemplos: RC4, ChaCha20.</li>
 </ul>
 <table>
-<thead><tr><th>Algoritmo</th><th>Números que caem em prova</th><th>Situação</th></tr></thead>
+<thead><tr><th>Algoritmo</th><th>Números para guardar</th><th>Situação</th></tr></thead>
 <tbody>
 <tr><td>DES</td><td>chave efetiva de 56 bits (64 com 8 de paridade); bloco de 64 bits</td><td>quebrado por força bruta já em 1998; norma retirada pelo NIST em 2005</td></tr>
 <tr><td>3DES (TDEA)</td><td>aplica o DES três vezes em cada bloco; com 3 chaves soma 168 bits, mas a segurança efetiva é de 112; bloco de 64 bits</td><td>o NIST proíbe usá-lo para cifrar depois de 31/12/2023 (a partir de 2024); só decifrar dado antigo</td></tr>
@@ -78,6 +80,8 @@
 <li><strong>ECC</strong> (criptografia de curvas elípticas): mesma segurança com chaves bem menores e menos processamento. Pela tabela do NIST, ECC de 256 bits equivale a RSA de 3072 bits e a AES-128.</li>
 <li><strong>Diffie-Hellman (DH):</strong> método para duas partes <strong>combinarem uma chave secreta</strong> por uma rede insegura. Não serve para cifrar a mensagem nem para assinar. Na versão efêmera (DHE/ECDHE) gera chaves temporárias, de uso único.</li>
 </ul>
+<p><strong>Atenção ao homem no meio:</strong> o Diffie-Hellman combina a chave, mas não diz com quem. Sem um mecanismo que autentique as partes, o protocolo pode ser vulnerável a homem no meio (RFC 4949): o atacante combina uma chave com cada lado. No TLS, o certificado e a assinatura do servidor resolvem isso.</p>
+
 <p><strong>Velocidade:</strong> a assimétrica exige muito mais processamento que a simétrica. Por isso ninguém cifra um arquivo grande inteiro com RSA.</p>
 
 <svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -188,6 +192,16 @@
 <li>DES, 2<sup>56</sup> ≈ 7,2 × 10<sup>16</sup> chaves: cerca de 20 horas para testar todas, 10 horas em média.</li>
 <li>AES-128, 2<sup>128</sup> ≈ 3,4 × 10<sup>38</sup> chaves: cerca de 1,1 × 10<sup>19</sup> anos.</li>
 <li>Passar de 40 para 41 bits: 2<sup>41</sup> ÷ 2<sup>40</sup> = 2. O tempo dobra.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o Diffie-Hellman cifra a mensagem". ✔ <strong>Certo:</strong> ele só combina uma chave secreta.</li>
+<li>✘ <strong>Errado:</strong> "o Diffie-Hellman sozinho já impede o homem no meio". ✔ <strong>Certo:</strong> precisa de autenticação das partes (certificado, assinatura).</li>
+<li>✘ <strong>Errado:</strong> "para enviar sigilo, cifro com a minha chave privada". ✔ <strong>Certo:</strong> cifra-se com a pública do destinatário.</li>
+<li>✘ <strong>Errado:</strong> "AES-256 tem bloco de 256 bits". ✔ <strong>Certo:</strong> o bloco do AES é sempre 128; 256 é a chave.</li>
 </ul>
 </div>
 

@@ -1,9 +1,11 @@
 <h2>Autenticação e controle de acesso</h2>
 
+<p class="marca">● Prioridade 2 · item 4.2, autenticação (edital PGE-RS 01/2021, Analista de Informática) · não caiu na prova de 2021.</p>
+
 <p>Controle de acesso responde a duas perguntas: <strong>quem é você?</strong> e <strong>o que você pode fazer?</strong> Este capítulo aprofunda o que a apostila 04 mostrou sobre senhas e verificação em duas etapas: as quatro etapas do acesso, os fatores, OTP, biometria, SSO e federação, os modelos DAC, MAC, RBAC e ABAC e a gestão de identidades. As definições seguem o glossário do NIST e as RFCs.</p>
 
 <h3>As quatro etapas: identificar, autenticar, autorizar, auditar</h3>
-<p>As provas cobram a ordem e a diferença entre as etapas. Identificar é só <strong>declarar</strong> quem se é. Autenticar é <strong>provar</strong>. Autorizar é <strong>decidir</strong> o que a identidade já provada pode fazer. Auditar é <strong>registrar</strong> para responsabilizar depois.</p>
+<p>Guarde a ordem e a diferença entre as etapas. Identificar é só <strong>declarar</strong> quem se é. Autenticar é <strong>provar</strong>. Autorizar é <strong>decidir</strong> o que a identidade já provada pode fazer. Auditar é <strong>registrar</strong> para responsabilizar depois.</p>
 
 <svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Fluxo em quatro etapas com setas. Identificação (azul): o usuário declara quem é, por exemplo digitando a matrícula. Autenticação (verde): prova a identidade com um fator, como senha, token ou digital. Autorização (laranja): o sistema decide o que a identidade pode acessar, como ler processos mas não excluir. Auditoria ou responsabilização (roxo): registra quem fez o quê e quando, em trilhas e logs. Abaixo, a sigla AAA reúne autenticação, autorização e auditoria (accounting).</title>
@@ -54,7 +56,7 @@
 <tr><td>Algo que você <strong>é</strong> (inerência)</td><td>digital, face, íris, voz</td><td>não se troca se vazar; tem taxas de erro (FAR e FRR)</td></tr>
 </tbody>
 </table>
-<p>Alguns autores e bancas somam fatores de contexto, como <strong>onde você está</strong> (localização, rede de origem) e <strong>como você se comporta</strong> (ritmo de digitação). Em geral eles reforçam a decisão, sem substituir os três clássicos.</p>
+<p>Alguns autores somam fatores de contexto, como <strong>onde você está</strong> (localização, rede de origem) e <strong>como você se comporta</strong> (ritmo de digitação). Em geral eles reforçam a decisão, sem substituir os três clássicos.</p>
 
 <svg viewBox="0 0 620 196" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Comparação de três logins. Primeiro: senha mais PIN, dois itens do mesmo fator, algo que você sabe: são duas etapas, mas não é autenticação multifator. Segundo: senha mais código de um aplicativo no celular, fatores sabe e tem: é MFA. Terceiro: digital mais cartão inteligente, fatores é e tem: é MFA.</title>
@@ -85,7 +87,7 @@
 <div class="atencao">
 <ul>
 <li><strong>MFA</strong> (NIST): autenticação que usa dois ou mais fatores <strong>diferentes</strong>. Senha + PIN são duas etapas do mesmo fator: não é MFA.</li>
-<li>A Cartilha do CERT.br trata "verificação em duas etapas" e "autenticação de dois fatores" como nomes do mesmo recurso. Na prova, a pegadinha é o mesmo fator repetido.</li>
+<li>A Cartilha do CERT.br trata "verificação em duas etapas" e "autenticação de dois fatores" como nomes do mesmo recurso. O erro comum é contar o mesmo fator duas vezes.</li>
 <li>O NIST só aceita biometria como parte de MFA junto com um autenticador físico (algo que você tem), nunca sozinha.</li>
 <li>O CERT.br recomenda usar código por SMS apenas se não houver outra opção (aplicativo ou token são preferíveis).</li>
 </ul>
@@ -190,6 +192,16 @@
 </ol>
 <p>A <strong>revisão periódica de acessos</strong> confere se cada conta ainda está de acordo com as regras. Ela combate o "acúmulo de privilégios" de quem passou por vários setores.</p>
 <p>O <strong>controle de acesso físico</strong> segue a mesma lógica: catraca e crachá identificam e autenticam, a lista de áreas liberadas autoriza, e o registro da catraca e o CFTV (circuito fechado de TV) servem de trilha de auditoria.</p>
+
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "senha mais PIN é autenticação multifator". ✔ <strong>Certo:</strong> são dois itens do mesmo fator (saber).</li>
+<li>✘ <strong>Errado:</strong> "autorização é provar quem se é". ✔ <strong>Certo:</strong> provar é autenticar; autorizar é decidir o que pode.</li>
+<li>✘ <strong>Errado:</strong> "OAuth 2.0 é protocolo de autenticação". ✔ <strong>Certo:</strong> é de autorização; a identidade vem do OpenID Connect.</li>
+<li>✘ <strong>Errado:</strong> "apertar o leitor biométrico diminui a FRR". ✔ <strong>Certo:</strong> diminui a FAR e aumenta a FRR.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>

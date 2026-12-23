@@ -345,18 +345,20 @@ export function gerarSite(resultado, hoje, apostilas = [], concursos = [], banco
 
 export const ESTILO = `/* Vigilante TI: caneta azul e marca-texto (contraste AA nos dois temas) */
 :root{color-scheme:light dark;
---fundo:#f3f4fa;--cartao:#fff;--texto:#14162e;--suave:#4b5071;--borda:#dadeee;--borda-forte:#8d93b5;
+--fundo:#f3f4fa;--cartao:#fff;--texto:#14162e;--suave:#454a6b;--borda:#c3c9e2;--borda-forte:#7f86ab;
 --acento:#2138c8;--acento-fundo:#e7eaff;--sobre-acento:#fff;
 --marca:#ffe35a;--sobre-marca:#14162e;
 --ok:#0a6540;--ok-fundo:#dff5ea;--ver:#8a4500;--ver-fundo:#fdeeda;
---painel:rgb(243 244 250/.9);--topo-fundo:rgb(26 45 168/.84);--veu:rgb(243 244 250/.12);
---topo-texto:#fff;--topo-suave:#dfe4ff;--topo-linha:#6f80ea;--topo-ativo:#182ba6}
+--painel:#eceffa;--topo-fundo:#14218a;--veu:rgb(8 14 70/.3);
+--sombra:0 1px 2px rgb(20 28 90/.1),0 3px 10px rgb(20 28 90/.08);--sombra-painel:0 10px 28px rgb(5 9 50/.4);
+--topo-texto:#fff;--topo-suave:#dfe4ff;--topo-linha:#7d8df0;--topo-ativo:#2438b8}
 @media (prefers-color-scheme:dark){:root{
---fundo:#0c0e1c;--cartao:#15182c;--texto:#e9ebf8;--suave:#aab0d0;--borda:#2a2f4e;--borda-forte:#6b73a0;
+--fundo:#0c0e1c;--cartao:#1b1f3a;--texto:#f0f2fc;--suave:#b7bddb;--borda:#3a4170;--borda-forte:#7981b0;
 --acento:#a5b4ff;--acento-fundo:#222a57;--sobre-acento:#0c0e1c;
 --marca:#ffe35a;--sobre-marca:#14162e;
 --ok:#7ddfae;--ok-fundo:#12352a;--ver:#ffc27a;--ver-fundo:#3b2a17;
---painel:rgb(12 14 28/.88);--topo-fundo:rgb(20 28 92/.84);--veu:rgb(6 8 20/.45);
+--painel:#0d1023;--topo-fundo:#131b5c;--veu:rgb(4 6 24/.42);
+--sombra:none;--sombra-painel:0 10px 28px rgb(0 0 0/.55);
 --topo-texto:#fff;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8;--topo-ativo:#26338c}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -383,9 +385,9 @@ section{scroll-margin-top:1rem}
 /* Cabeçalho */
 .cabecalho .faixa,footer .faixa{max-width:72.5rem}
 .cabecalho{padding:.75rem 1.25rem 0;color:var(--topo-texto)}
-.cabecalho .faixa{display:grid;gap:1.25rem;padding-top:1.25rem;padding-bottom:1.25rem;background:var(--topo-fundo);border-radius:1rem}
-/* Painéis: o texto fica legível e a arte aparece em volta e, de leve, por trás. */
-main>:not(.cartao){margin-top:.75rem;padding:1rem;background:var(--painel);border-radius:1rem}
+.cabecalho .faixa{display:grid;gap:1.25rem;padding-top:1.25rem;padding-bottom:1.25rem;background:var(--topo-fundo);border:1px solid var(--topo-linha);border-radius:1rem;box-shadow:var(--sombra-painel)}
+/* Painéis sólidos: a arte aparece em volta deles e na janela do topo, nunca atrás do texto. */
+main>:not(.cartao){margin-top:.75rem;padding:1rem;background:var(--painel);border-radius:1rem;box-shadow:var(--sombra-painel)}
 main>.cartao{margin-top:.75rem}
 .cabecalho :focus-visible{outline-color:var(--marca)}
 .marca{display:flex;align-items:flex-start;gap:.9rem}
@@ -429,7 +431,7 @@ main>.aviso.discreto{max-width:none;padding:1rem;color:var(--texto)}
 .prazos>h2{margin-bottom:.35rem}
 .prazos>.nota,.estudar>.nota{margin:0 0 1rem}
 .prazos ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:.6rem;margin:0;padding:0;list-style:none}
-.prazos a{display:flex;gap:.9rem;height:100%;padding:.8rem;background:var(--cartao);border:1px solid var(--borda);border-radius:1rem;color:var(--texto);text-decoration:none;transition:border-color .15s}
+.prazos a{display:flex;gap:.9rem;height:100%;padding:.8rem;background:var(--cartao);border:1px solid var(--borda);border-radius:1rem;box-shadow:var(--sombra);color:var(--texto);text-decoration:none;transition:border-color .15s}
 @media (hover:hover){.prazos a:hover{border-color:var(--acento)}.prazos a:hover .linha-orgao{text-decoration:underline}}
 .folha{flex:none;align-self:flex-start;width:3.6rem;padding:.45rem 0 .5rem;border-radius:.7rem;background:var(--acento-fundo);color:var(--acento);font-weight:650;line-height:1.15;text-align:center}
 .folha b{display:block;font-size:1.6rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -447,7 +449,7 @@ main>.bloco{padding:1.5rem 1rem}
 .grade{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))}
 /* Cartões */
 .grade>:only-child{grid-column:1/-1}
-.cartao{display:flex;flex-direction:column;min-width:0;padding:1.25rem;background:var(--cartao);border:1px solid var(--borda);border-radius:1rem;transition:border-color .15s}
+.cartao{display:flex;flex-direction:column;min-width:0;padding:1.25rem;background:var(--cartao);border:1px solid var(--borda);border-radius:1rem;box-shadow:var(--sombra);transition:border-color .15s}
 .cartao:hover{border-color:var(--borda-forte)}
 .cartao>p{margin:.4rem 0 0}
 .topo{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;color:var(--suave)}
@@ -496,8 +498,8 @@ dd:last-child{margin-bottom:0}
 .ficha .vagas .dados{margin-top:1rem}
 .ficha>.dados{padding:1.25rem}
 /* Apostilas: lista de linhas, com número à esquerda */
-.lista{display:grid;background:var(--cartao);border:1px solid var(--borda);border-radius:1rem}
-.lista .cartao{background:none;border:0;border-radius:0}
+.lista{display:grid;background:var(--cartao);border:1px solid var(--borda);border-radius:1rem;box-shadow:var(--sombra)}
+.lista .cartao{background:none;border:0;border-radius:0;box-shadow:none}
 .lista .cartao+.cartao{border-top:1px solid var(--borda)}
 .lista .topo{margin-bottom:.3rem}
 .lista .acoes>a{flex:1 1 auto;padding-inline:.7rem}
@@ -514,7 +516,7 @@ dd:last-child{margin-bottom:0}
 .links a:hover{text-decoration:underline}
 /* Rodapé */
 footer{padding:0 1.25rem .75rem;color:var(--suave)}
-footer .faixa{padding-top:1rem;padding-bottom:1rem;background:var(--painel);border-radius:1rem}
+footer .faixa{padding-top:1rem;padding-bottom:1rem;background:var(--painel);border-radius:1rem;box-shadow:var(--sombra-painel)}
 footer p{margin:.25rem 0}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (min-width:600px){
@@ -545,8 +547,22 @@ main>.bloco{padding:2rem 1.5rem}
 .bloco-lado>h2{position:sticky;top:1.5rem;align-self:start}
 .preparo .lista .acoes{flex-direction:row}
 }
+/* Celular e tablet: faixa livre depois do topo, com o olho da arte centrado nela (--olho = altura do olho na tela). */
+@media (max-width:1023px),(max-aspect-ratio:1249/1000){
+body{--olho:19.9rem;--arte:max(1250px,130vh)}
+body::before{background-size:auto,auto var(--arte);background-position:0 0,50% calc(var(--olho) - .255*var(--arte))}
+.cabecalho:not(.interno)+main{padding-top:4.5rem}
+}
+/* Tela larga e deitada: o topo vira janela. Texto na parte sólida (até 36rem); à direita, o escudo da arte sem nada por cima. */
+@media (min-width:1024px) and (min-aspect-ratio:5/4){
+body::before{background-size:auto,max(130vw,178vh) auto;background-position:0 0,0 40%}
+.cabecalho:not(.interno) .faixa{padding-top:1.75rem;padding-bottom:1.75rem;background:linear-gradient(90deg,var(--topo-fundo) 36rem,transparent 50rem)}
+.cabecalho:not(.interno) .lema{max-width:28rem}
+.cabecalho:not(.interno) .placar{display:grid;max-width:33rem}
+}
 /* Celular: topo e painéis enxutos para o primeiro prazo seguir na primeira tela. */
 @media (max-width:767px){
+body{--olho:16.6rem;--arte:max(1050px,130vh)}
 .cabecalho:not(.interno) .faixa{gap:.6rem;padding-top:.8rem;padding-bottom:.8rem}
 .cabecalho:not(.interno) .lema,.cabecalho:not(.interno) .marca-icone{display:none}
 main>.bloco{padding:.9rem .75rem}

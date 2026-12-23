@@ -1,10 +1,31 @@
 <h2>Conceitos e princípios de segurança da informação</h2>
 
+<p class="marca">● Prioridade 2 · itens 4.1 e 4.2 (edital PGE-RS 01/2021, Analista de Informática) · não caiu na prova de 2021. A parte de LAI não é pedida pelo nome em Segurança; a Lei 12.527 aparece no programa de Direito do Analista Jurídico.</p>
+
 <p>Este capítulo dá a base de toda a apostila: o que se protege (a informação e os ativos), contra o quê (ameaças que exploram vulnerabilidades), com que objetivo (os princípios) e com que instrumentos (controles, política e classificação). As definições seguem o Glossário de Segurança da Informação do GSI/PR (Portaria nº 93/2021), a Lei de Acesso à Informação (Lei 12.527/2011) e a ISO/IEC 27002:2022.</p>
+
+<h3>Por onde começar esta apostila</h3>
+<svg viewBox="0 0 620 210" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Ordem de estudo para o Analista de Informática. Primeiro os capítulos 06 e 05, que caíram na prova de 2021. Depois 04, 07 e 01. Depois 02, 03, 14 e 15. Depois 10, 11, 13 e 09. Por último 08, que é do item de Redes, e 12, que está fora do programa.</title>
+<rect x="10" y="10" width="600" height="34" rx="6" fill="#b3261e"/>
+<text x="310" y="32" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">1º  caps. 06 e 05: caíram em 2021 (Q31 e Q32)</text>
+<rect x="10" y="50" width="600" height="34" rx="6" fill="#b5562b"/>
+<text x="310" y="72" font-size="14" fill="#ffffff" text-anchor="middle">2º  caps. 04, 07 e 01: base do item 4.2</text>
+<rect x="10" y="90" width="600" height="34" rx="6" fill="#0b4f8f"/>
+<text x="310" y="112" font-size="14" fill="#ffffff" text-anchor="middle">3º  caps. 02, 03, 14 e 15: item 4.3</text>
+<rect x="10" y="130" width="600" height="34" rx="6" fill="#2e7d32"/>
+<text x="310" y="152" font-size="14" fill="#ffffff" text-anchor="middle">4º  caps. 10, 11, 13 e 09: item 4.1</text>
+<rect x="10" y="170" width="600" height="34" rx="6" fill="#4a5868"/>
+<text x="310" y="192" font-size="14" fill="#ffffff" text-anchor="middle">5º  cap. 08 (item 5, Redes) e cap. 12 (fora do programa)</text>
+</svg>
+<ul>
+<li>Só a posição do primeiro degrau vem de prova contada: na do cargo (2021, uma única prova), Segurança teve 2 questões das 26 de Específicos, a Q31 (certificado) e a Q32 (assinatura digital). O restante da ordem segue os itens do edital.</li>
+<li>Os capítulos 05 e 06 mostram como a banca perguntou.</li>
+</ul>
 
 <h3>Informação e ciclo de vida</h3>
 <p>Pela LAI (art. 4º, I), <strong>informação</strong> são "dados, processados ou não, que podem ser utilizados para produção e transmissão de conhecimento", em qualquer meio, suporte ou formato. Papel, conversa telefônica e arquivo digital são todos informação.</p>
-<p>A informação precisa de proteção em <strong>todo o ciclo de vida</strong>, não só quando está guardada. A divisão mais cobrada em prova tem quatro momentos:</p>
+<p>A informação precisa de proteção em <strong>todo o ciclo de vida</strong>, não só quando está guardada. Uma divisão usada em material didático (classificação de <strong>doutrina</strong>, sem base em norma) tem quatro momentos:</p>
 <table>
 <thead><tr><th>Momento</th><th>O que acontece</th><th>Exemplo de risco</th></tr></thead>
 <tbody>
@@ -72,8 +93,34 @@
 </ul>
 </div>
 
+<h3>Serviços de segurança (nome que o edital usa no item 4.2)</h3>
+<svg viewBox="0 0 620 180" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Política, serviço e mecanismo. A política de segurança diz o que proteger; o serviço de segurança é a proteção entregue, como autenticação, controle de acesso, confidencialidade, integridade, não repúdio, disponibilidade e auditoria; o mecanismo é o meio usado, como senha, permissões, criptografia, hash, assinatura, redundância e logs.</title>
+<rect x="10" y="10" width="600" height="40" rx="6" fill="#4a5868"/>
+<text x="310" y="35" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">POLÍTICA: o que precisa ser protegido</text>
+<rect x="10" y="70" width="600" height="46" rx="6" fill="#0b4f8f"/>
+<text x="310" y="89" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">SERVIÇO: a proteção entregue</text>
+<text x="310" y="107" font-size="12" fill="#ffffff" text-anchor="middle">autenticação · acesso · sigilo · integridade · não repúdio · disponibilidade · auditoria</text>
+<rect x="10" y="128" width="600" height="46" rx="6" fill="#2e7d32"/>
+<text x="310" y="147" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">MECANISMO: o meio usado</text>
+<text x="310" y="165" font-size="12" fill="#ffffff" text-anchor="middle">senha · permissões · criptografia · hash · assinatura · redundância · logs</text>
+</svg>
+<p>Para o glossário de segurança da internet (RFC 4949), <strong>serviço de segurança</strong> é um serviço de processamento ou comunicação, fornecido por um sistema, que dá um tipo específico de proteção aos recursos. Os serviços <strong>implementam a política</strong> e são implementados por <strong>mecanismos</strong>.</p>
+<table>
+<thead><tr><th>Serviço</th><th>O que garante</th><th>Mecanismo típico</th></tr></thead>
+<tbody>
+<tr><td>Autenticação</td><td>a identidade da entidade, ou a origem do dado</td><td>senha, certificado, assinatura</td></tr>
+<tr><td>Controle de acesso</td><td>só usa o recurso quem tem permissão</td><td>permissões, perfis, firewall</td></tr>
+<tr><td>Confidencialidade dos dados</td><td>não revelar a quem não pode</td><td>criptografia</td></tr>
+<tr><td>Integridade dos dados</td><td>detectar alteração</td><td>hash, MAC, assinatura</td></tr>
+<tr><td>Não repúdio</td><td>impedir que o autor negue</td><td>assinatura digital</td></tr>
+<tr><td>Disponibilidade</td><td>o recurso acessível quando preciso</td><td>redundância, backup</td></tr>
+<tr><td>Auditoria</td><td>registrar o que foi feito</td><td>logs</td></tr>
+</tbody>
+</table>
+
 <h3>Ativo, ameaça, vulnerabilidade, risco e incidente</h3>
-<p>São os termos mais cobrados do glossário do GSI. Decore a relação entre eles:</p>
+<p>Decore a relação entre os termos:</p>
 <ul>
 <li><strong>Ativo:</strong> tudo que tem valor para a organização, material ou não (servidor, sistema, dado, pessoa, imagem da instituição).</li>
 <li><strong>Ameaça:</strong> conjunto de fatores <strong>externos</strong> com potencial de causar dano (hacker, incêndio, enchente, funcionário mal-intencionado).</li>
@@ -127,7 +174,7 @@
 </div>
 
 <h3>Tipos de controle</h3>
-<p>Controle é a medida que reduz o risco. Quanto à natureza:</p>
+<p>Controle é a medida que reduz o risco. Quanto à natureza (classificação de <strong>doutrina</strong>):</p>
 <table>
 <thead><tr><th>Natureza</th><th>O que é</th><th>Exemplos</th></tr></thead>
 <tbody>
@@ -177,7 +224,7 @@
 </ul>
 
 <h3>Classificação da informação</h3>
-<p>Pela ISO/IEC 27002:2022 (5.12), a informação é classificada conforme as necessidades de confidencialidade, integridade e disponibilidade, e o <strong>proprietário</strong> da informação responde pela classificação. Depois vem a <strong>rotulagem</strong> (5.13), que marca cada documento com o seu nível. A norma não impõe nomes; nas empresas é comum a escala <strong>pública, interna, restrita e confidencial</strong>, do menor para o maior dano em caso de vazamento.</p>
+<p>Pela ISO/IEC 27002:2022 (5.12), a informação é classificada conforme as necessidades de confidencialidade, integridade e disponibilidade, e o <strong>proprietário</strong> da informação responde pela classificação. Depois vem a <strong>rotulagem</strong> (5.13), que marca cada documento com o seu nível. A norma não impõe nomes; como exemplo de mercado (<strong>doutrina</strong>, não norma) usa-se a escala <strong>pública, interna, restrita e confidencial</strong>, do menor para o maior dano em caso de vazamento.</p>
 <p>No setor público vale a <strong>LAI</strong>. A regra é a publicidade; o sigilo é exceção, temporário e só para informação imprescindível à segurança da sociedade ou do Estado (art. 24).</p>
 
 <svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -205,13 +252,23 @@
 </ul>
 </div>
 
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "integridade só é quebrada por ataque". ✔ <strong>Certo:</strong> alteração acidental (disco com defeito) também fere a integridade.</li>
+<li>✘ <strong>Errado:</strong> "ameaça é a fraqueza do sistema". ✔ <strong>Certo:</strong> fraqueza é a vulnerabilidade (fator interno); ameaça é o fator externo que a explora.</li>
+<li>✘ <strong>Errado:</strong> "disponibilidade é um serviço que a assinatura digital entrega". ✔ <strong>Certo:</strong> a assinatura dá integridade, autenticidade e não repúdio; a Q32 de 2021 pedia a exceção, que era disponibilidade.</li>
+<li>✘ <strong>Errado:</strong> "todo evento de segurança é incidente". ✔ <strong>Certo:</strong> evento só indica possível falha; incidente é o evento adverso confirmado ou sob suspeita.</li>
+</ul>
+</div>
+
 <div class="resumo">
 <ul>
 <li>Ciclo de vida: manuseio, armazenamento, transporte e descarte; proteger em todos.</li>
 <li>CID: confidencialidade, integridade, disponibilidade; mais autenticidade, não repúdio (irretratabilidade) e legalidade.</li>
 <li>Ameaça é fator externo; vulnerabilidade é fator interno; risco combina probabilidade e impacto.</li>
 <li>Evento indica possível falha; incidente é evento adverso confirmado ou sob suspeita.</li>
-<li>Controles físicos, lógicos e administrativos; preventivo (antes), detectivo (durante), corretivo (depois).</li>
+<li>Controles físicos, lógicos e administrativos (doutrina); preventivo (antes), detectivo (durante), corretivo (depois).</li>
 <li>Defesa em profundidade: várias camadas; menor privilégio e need-to-know limitam o acesso.</li>
 <li>Política de segurança: aprovada pela alta direção (autoridade máxima do órgão), divulgada e revisada.</li>
 <li>LAI: reservada 5, secreta 15, ultrassecreta 25 anos; informação pessoal até 100 anos.</li>
