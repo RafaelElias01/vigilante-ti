@@ -18,9 +18,8 @@ const conta = (n, nome) => `<span class="conta${n ? '' : ' zero'}">${n}<span cla
 
 // Ícones decorativos, desenhados no próprio HTML (sem arquivo à parte).
 const ICONE_MARCA = '<svg class="marca-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="currentColor" opacity=".18"/><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 12.2c1.3-2 3.1-3 5.2-3s3.9 1 5.2 3c-1.3 2-3.1 3-5.2 3s-3.9-1-5.2-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.2" r="1.7" fill="currentColor"/></svg>';
-// Arte 3D do site (src/arte/banner.webp, desenhada para o projeto). Só na página inicial.
-const BANNER = '<img class="banner" src="banner.webp" width="1200" height="675" alt="Ilustração 3D: escudo com um olho vigiando o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, com calendário de prazos e apostilas">\n';
-export const ARQUIVOS_DA_ARTE = ['banner.webp'];
+// Arte 3D do site (desenhada para o projeto): fundo de todas as páginas, ligado só pelo CSS.
+export const ARQUIVOS_DA_ARTE = ['fundo.webp'];
 const ICONE_AVISO = '<svg class="aviso-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="currentColor"/></svg>';
 
 const linhas = (campos, dados) =>
@@ -266,7 +265,7 @@ function moldura({ titulo, hoje, atalhos, interna = false, miolo }) {
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="cabecalho${interna ? ' interno' : ''}">
 <div class="faixa">
-${interna ? '' : BANNER}<div class="marca">${ICONE_MARCA}<div>${interna ? '<a class="nome" href="index.html">Vigilante TI</a>' : '<h1 class="nome">Vigilante TI</h1>'}
+<div class="marca">${ICONE_MARCA}<div>${interna ? '<a class="nome" href="index.html">Vigilante TI</a>' : '<h1 class="nome">Vigilante TI</h1>'}
 <p class="lema">Concursos de nível superior em TI para tecnólogo no RS, SC e PR.</p></div></div>
 <p class="atualizado">Atualizado em <time datetime="${escapar(hoje)}">${dataBr(hoje)}</time></p>
 <nav class="${interna ? 'voltar' : 'placar'}" aria-label="Atalhos">${atalhos}</nav>
@@ -350,17 +349,21 @@ export const ESTILO = `/* Vigilante TI: caneta azul e marca-texto (contraste AA 
 --acento:#2138c8;--acento-fundo:#e7eaff;--sobre-acento:#fff;
 --marca:#ffe35a;--sobre-marca:#14162e;
 --ok:#0a6540;--ok-fundo:#dff5ea;--ver:#8a4500;--ver-fundo:#fdeeda;
---topo:#2138c8;--topo-texto:#fff;--topo-suave:#dfe4ff;--topo-linha:#6f80ea;--topo-ativo:#182ba6}
+--painel:rgb(243 244 250/.9);--topo-fundo:rgb(26 45 168/.84);--veu:rgb(243 244 250/.12);
+--topo-texto:#fff;--topo-suave:#dfe4ff;--topo-linha:#6f80ea;--topo-ativo:#182ba6}
 @media (prefers-color-scheme:dark){:root{
 --fundo:#0c0e1c;--cartao:#15182c;--texto:#e9ebf8;--suave:#aab0d0;--borda:#2a2f4e;--borda-forte:#6b73a0;
 --acento:#a5b4ff;--acento-fundo:#222a57;--sobre-acento:#0c0e1c;
 --marca:#ffe35a;--sobre-marca:#14162e;
 --ok:#7ddfae;--ok-fundo:#12352a;--ver:#ffc27a;--ver-fundo:#3b2a17;
---topo:#18226b;--topo-texto:#fff;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8;--topo-ativo:#26338c}}
+--painel:rgb(12 14 28/.88);--topo-fundo:rgb(20 28 92/.84);--veu:rgb(6 8 20/.45);
+--topo-texto:#fff;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8;--topo-ativo:#26338c}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--fundo);color:var(--texto);font:1rem/1.55 "Segoe UI Variable Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+/* A arte cobre a tela inteira e fica parada atrás do conteúdo. */
+body::before{content:"";position:fixed;z-index:-1;inset:0;background:linear-gradient(var(--veu),var(--veu)),url(fundo.webp) center/cover no-repeat}
 main,.faixa{width:100%;max-width:75rem;margin:0 auto;padding:0 1.25rem}
 main{flex:1;padding-bottom:4rem}
 a{color:var(--acento);text-underline-offset:.2em}
@@ -378,23 +381,18 @@ section:target>h2{text-decoration:underline;text-decoration-color:var(--acento);
 section{scroll-margin-top:1rem}
 .conta{color:var(--suave);font-weight:500;font-variant-numeric:tabular-nums}
 /* Cabeçalho */
-.cabecalho{background:var(--topo);color:var(--topo-texto)}
-.cabecalho .faixa{display:grid;gap:1.25rem;padding-top:1.5rem;padding-bottom:1.5rem}
+.cabecalho .faixa,footer .faixa{max-width:72.5rem}
+.cabecalho{padding:.75rem 1.25rem 0;color:var(--topo-texto)}
+.cabecalho .faixa{display:grid;gap:1.25rem;padding-top:1.25rem;padding-bottom:1.25rem;background:var(--topo-fundo);border-radius:1rem}
+/* Painéis: o texto fica legível e a arte aparece em volta e, de leve, por trás. */
+main>:not(.cartao){margin-top:.75rem;padding:1rem;background:var(--painel);border-radius:1rem}
+main>.cartao{margin-top:.75rem}
 .cabecalho :focus-visible{outline-color:var(--marca)}
 .marca{display:flex;align-items:flex-start;gap:.9rem}
 .marca-icone{width:2.75rem;height:2.75rem;flex:none;color:var(--marca)}
 .lema{margin:.5rem 0 0;max-width:34rem;color:var(--topo-suave);font-size:1.1rem;line-height:1.4}
 .atualizado{margin:0;color:var(--topo-suave)}
 .atualizado time{color:var(--topo-texto);font-weight:650;font-variant-numeric:tabular-nums}
-.banner{display:block;width:calc(100% + 2.5rem);max-width:none;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 0;max-height:45vh;margin:-1.5rem -1.25rem 0}
-/* Celular largo: a arte não cresce além disto, inteira e centralizada. */
-@media (min-width:440px) and (max-width:767px){.banner{width:100%;max-width:400px;max-height:none;margin:0 auto;border-radius:1rem}}
-/* No celular a arte ocupa o alto; o cabeçalho encolhe para o primeiro prazo seguir na primeira tela. */
-@media (max-width:767px){
-.cabecalho:not(.interno) .faixa{gap:.6rem;padding-bottom:.9rem}
-.cabecalho:not(.interno) .lema,.cabecalho:not(.interno) .marca-icone{display:none}
-.cabecalho:not(.interno) + main .prazos{padding-top:.9rem}
-}
 a.nome{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 @media (hover:hover){a.nome:hover{text-decoration:underline;text-decoration-thickness:2px}}
 .interno .nome{font-size:1.75rem}
@@ -425,7 +423,8 @@ nav a{color:var(--topo-texto);font-weight:650;text-decoration:none}
 .aviso p{margin:.2rem 0 .6rem;max-width:62rem}
 .aviso strong{color:var(--texto)}
 .aviso-icone{width:1.5rem;height:1.5rem;flex:none;color:var(--acento)}
-.aviso.discreto{margin:0;padding:1rem 0;max-width:none;color:var(--texto)}
+main>.aviso{border-bottom:0;padding:.6rem 1rem}
+main>.aviso.discreto{max-width:none;padding:1rem;color:var(--texto)}
 /* Prazos: folhinha de calendário, da inscrição que encerra antes para a última */
 .prazos>h2{margin-bottom:.35rem}
 .prazos>.nota,.estudar>.nota{margin:0 0 1rem}
@@ -442,8 +441,7 @@ nav a{color:var(--topo-texto);font-weight:650;text-decoration:none}
 .dias{white-space:nowrap}
 .dias.urgente{color:var(--texto);font-weight:750}
 /* Seções: o nome fica ao lado dos cartões em tela larga */
-.bloco{padding:2rem 0;border-bottom:1px solid var(--borda)}
-.bloco:last-child{border-bottom:0;padding-bottom:0}
+main>.bloco{padding:1.5rem 1rem}
 .bloco>h2{margin:0 0 1rem}
 :is(h1,h2,h3)>.conta{margin-left:.1em}
 .grade{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))}
@@ -515,8 +513,8 @@ dd:last-child{margin-bottom:0}
 .links a{width:100%;padding:.6rem 0;font-weight:550;text-decoration:none}
 .links a:hover{text-decoration:underline}
 /* Rodapé */
-footer{border-top:1px solid var(--borda);color:var(--suave)}
-footer .faixa{padding-top:1.5rem;padding-bottom:2rem}
+footer{padding:0 1.25rem .75rem;color:var(--suave)}
+footer .faixa{padding-top:1rem;padding-bottom:1rem;background:var(--painel);border-radius:1rem}
 footer p{margin:.25rem 0}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (min-width:600px){
@@ -540,17 +538,19 @@ footer p{margin:.25rem 0}
 .lista .topo{grid-column:1;grid-row:1;margin:0;line-height:1.5}
 .lista .fatos{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:.35rem}
 .lista .acoes{grid-column:3;grid-row:1/span 2;align-self:center;margin:0;padding:0;flex-direction:column}
-.cabecalho:not(.interno) .faixa{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto 1fr;column-gap:2rem;align-items:start}
-.banner{grid-column:2;grid-row:1/span 3;width:100%;margin:0;border-radius:1rem;align-self:center}
-.cabecalho:not(.interno) .faixa>:not(.banner){grid-column:1}
-.cabecalho:not(.interno) .placar a,.cabecalho:not(.interno) .placar .largo{flex:1 1 9rem}
 }
-/* Tablet: os atalhos ocupam a largura toda, numa linha, e o cabeçalho fica mais baixo. */
-@media (min-width:768px) and (max-width:1023px){.cabecalho:not(.interno) .faixa>.placar{grid-column:1/-1;max-width:none}.cabecalho:not(.interno) .faixa>.banner{grid-row:1/span 2}.cabecalho:not(.interno) .placar a,.cabecalho:not(.interno) .placar .largo{flex:1 1 6rem}}
 @media (min-width:1024px){
-.bloco{padding:2.75rem 0}
+main>.bloco{padding:2rem 1.5rem}
 .bloco-lado{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:0 2rem}
 .bloco-lado>h2{position:sticky;top:1.5rem;align-self:start}
 .preparo .lista .acoes{flex-direction:row}
+}
+/* Celular: topo e painéis enxutos para o primeiro prazo seguir na primeira tela. */
+@media (max-width:767px){
+.cabecalho:not(.interno) .faixa{gap:.6rem;padding-top:.8rem;padding-bottom:.8rem}
+.cabecalho:not(.interno) .lema,.cabecalho:not(.interno) .marca-icone{display:none}
+main>.bloco{padding:.9rem .75rem}
+main>.aviso{padding:.3rem .75rem}
+main>.aviso.discreto{padding:.6rem .75rem}
 }
 `;
