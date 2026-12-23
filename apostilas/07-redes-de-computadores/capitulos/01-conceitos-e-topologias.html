@@ -9,7 +9,7 @@
 <li>As duas podem ser diferentes. Com <strong>hub</strong>, os cabos formam <strong>estrela</strong>, mas a rede funciona como <strong>barramento</strong>: o hub repete o sinal para todas as portas.</li>
 </ul>
 
-<h4>As topologias que caem em prova</h4>
+<h4>As topologias principais</h4>
 <svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Seis topologias em seis quadros. Barramento: quatro nós presos a um único cabo com terminadores nas pontas; cabo único compartilhado. Anel: seis nós em círculo, cada um ligado ao próximo. Estrela: cinco nós ligados a um equipamento central; a falha do centro para tudo. Malha completa: quatro nós, cada um ligado a todos os outros por seis enlaces; com n nós são n vezes n menos 1 sobre 2 enlaces. Árvore: um nó raiz com dois filhos e quatro folhas, estrelas em níveis. Híbrida: duas estrelas unidas por um enlace, mistura de topologias.</title>
 <rect x="10" y="10" width="190" height="150" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
@@ -163,6 +163,43 @@
 <li>Total: 3 × 1,2 ms = <strong>3,6 ms</strong>.</li>
 </ol>
 <p>Regra: <code>N</code> enlaces iguais, um pacote: <code>N × L ÷ R</code>.</p>
+</div>
+
+<h3>Taxa de dados: quanto o enlace precisa carregar</h3>
+<p>Quando a fonte gera dados sem parar (câmera, sensor, voz), a taxa necessária sai de uma multiplicação. Cuidado com as unidades: 1 byte = 8 bits; em redes, 1 kbit/s = 1 000 bit/s.</p>
+<svg viewBox="0 0 620 164" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Conta da taxa de dados sem compressão: bits por amostra vezes amostras por segundo vezes número de fontes. Voz: 8 bits vezes 8 000 amostras por segundo dá 64 kbit/s por canal. Vídeo: pixels vezes bits por pixel vezes quadros por segundo.</title>
+<rect x="10" y="8" width="185" height="44" rx="6" fill="#0b4f8f"/>
+<text x="102" y="35" font-size="13" fill="#ffffff" text-anchor="middle">Amostras (voz, sensor)</text>
+<rect x="200" y="8" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#0b4f8f"/>
+<text x="212" y="35" font-size="13" fill="#17202a">taxa = bits por amostra × amostras por segundo × fontes</text>
+<rect x="10" y="60" width="185" height="44" rx="6" fill="#2e7d32"/>
+<text x="102" y="87" font-size="13" fill="#ffffff" text-anchor="middle">Imagens (câmera)</text>
+<rect x="200" y="60" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#2e7d32"/>
+<text x="212" y="87" font-size="13" fill="#17202a">taxa = pixels × bits por pixel × quadros por segundo</text>
+<rect x="10" y="112" width="185" height="44" rx="6" fill="#b5562b"/>
+<text x="102" y="139" font-size="13" fill="#ffffff" text-anchor="middle">Depois da conta</text>
+<rect x="200" y="112" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#b5562b"/>
+<text x="212" y="139" font-size="13" fill="#17202a">compare com a taxa do enlace, na mesma unidade</text>
+</svg>
+<div class="exemplo">
+<p>Uma câmera sem compressão gera 320 × 240 pixels, 8 bits por pixel, 10 quadros por segundo. Qual a taxa?</p>
+<ol>
+<li>Um quadro: 320 × 240 × 8 = 614 400 bits.</li>
+<li>Por segundo: 614 400 × 10 = 6 144 000 bit/s.</li>
+<li>Resposta: 6 144 kbit/s, ou <strong>6,144 Mbit/s</strong>. Num Ethernet de 100 Mbit/s cabem 16 câmeras (100 ÷ 6,144 = 16,3), sem contar cabeçalhos.</li>
+</ol>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec já cobrou o cálculo da taxa de dados de uma câmera (AGERGS 2022, Q62, outro cargo): monte a conta e confira a unidade pedida.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "atraso de transmissão depende da distância". ✔ <strong>Certo:</strong> transmissão depende do tamanho do pacote e da taxa; a distância pesa na propagação.</li>
+<li>✘ <strong>Errado:</strong> "com hub, a topologia lógica é estrela". ✔ <strong>Certo:</strong> a física é estrela; a lógica é barramento.</li>
+<li>✘ <strong>Errado:</strong> "datagramas chegam sempre na ordem de envio". ✔ <strong>Certo:</strong> cada datagrama pode seguir uma rota; quem preserva a ordem é o circuito virtual.</li>
+<li>✘ <strong>Errado:</strong> "100 Mbit/s são 100 megabytes por segundo". ✔ <strong>Certo:</strong> são 100 milhões de bits, cerca de 12,5 megabytes por segundo.</li>
+</ul>
 </div>
 
 <div class="atencao">

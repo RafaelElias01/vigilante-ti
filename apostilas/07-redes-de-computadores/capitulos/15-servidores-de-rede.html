@@ -153,10 +153,89 @@
 
 <h3>Banco de dados, firewall e monitoramento</h3>
 <ul>
-<li><strong>Servidor de banco de dados</strong>: instalar o SGBD, criar usuários com o mínimo de privilégio, liberar a porta só para os servidores de aplicação (portas padrão: MySQL 3306, PostgreSQL 5432, SQL Server 1433 e Oracle 1521; só o 1521 não está registrado na IANA para o Oracle) e programar backup.</li>
+<li><strong>Servidor de banco de dados</strong>: instalar o SGBD, criar usuários com o mínimo de privilégio, liberar a porta só para os servidores de aplicação (portas padrão: MySQL 3306, PostgreSQL 5432, SQL Server 1433 e Oracle 1521; no registro da IANA, o número 1521 consta com outro nome, embora seja a porta padrão do Oracle) e programar backup.</li>
 <li><strong>Firewall do servidor</strong>: negar por padrão e liberar só as portas dos serviços que o servidor oferece.</li>
 <li><strong>Monitoramento</strong>: acompanhar disponibilidade, uso de processador, memória e disco, serviços no ar e validade de certificados, com alertas. Ferramentas comuns: Zabbix e Nagios, usando SNMP e agentes; registros centralizados por syslog (capítulo 11).</li>
 </ul>
+
+<h3>Administração de usuários: LDAP, Samba e Active Directory</h3>
+<p>Um <strong>serviço de diretório</strong> guarda, em árvore, os objetos da rede (pessoas, computadores, grupos) para que um só cadastro controle o acesso a muitos serviços. O <strong>LDAP</strong> é o protocolo que consulta e altera esse diretório.</p>
+<ul>
+<li>Cada <strong>entrada</strong> tem atributos e um <strong>DN</strong> (nome distinto) único, que diz o caminho na árvore. Ex.: <code>uid=ana,ou=Pessoas,dc=exemplo,dc=gov,dc=br</code>. O primeiro pedaço é o <strong>RDN</strong>.</li>
+<li>A operação <strong>Bind</strong> é a autenticação no diretório (RFC 4511).</li>
+<li>O <strong>Active Directory</strong> (AD DS) é o diretório da Microsoft; os <strong>controladores de domínio</strong> guardam cópias dele e replicam as mudanças. O OpenLDAP é um servidor LDAP livre; o Samba pode ser controlador de domínio AD.</li>
+<li>Permissão se dá a <strong>grupos</strong>. No AD, grupo de <strong>segurança</strong> recebe permissões; grupo de <strong>distribuição</strong> serve só para e-mail.</li>
+<li>Escopos de grupo do AD: <strong>global</strong>, <strong>universal</strong> e <strong>local de domínio</strong>.</li>
+<li><strong>GPO</strong> (diretiva de grupo) é aplicada nesta ordem: local, site, domínio, unidade organizacional (OU). Sem bloqueio nem imposição, a aplicada por último vence no conflito.</li>
+</ul>
+<svg viewBox="0 0 620 216" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Do usuário à permissão: a conta entra num grupo de segurança, o grupo recebe a permissão no recurso, e a diretiva de grupo (GPO) é aplicada na ordem local, site, domínio e unidade organizacional.</title>
+<rect x="10" y="8" width="185" height="44" rx="6" fill="#0b4f8f"/>
+<text x="102" y="35" font-size="13" fill="#ffffff" text-anchor="middle">Usuário (conta)</text>
+<rect x="200" y="8" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#0b4f8f"/>
+<text x="212" y="35" font-size="13" fill="#17202a">uma entrada no diretório, com DN próprio</text>
+<rect x="10" y="60" width="185" height="44" rx="6" fill="#2e7d32"/>
+<text x="102" y="87" font-size="13" fill="#ffffff" text-anchor="middle">Grupo de segurança</text>
+<rect x="200" y="60" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#2e7d32"/>
+<text x="212" y="87" font-size="13" fill="#17202a">reúne contas; é nele que se dá a permissão</text>
+<rect x="10" y="112" width="185" height="44" rx="6" fill="#b5562b"/>
+<text x="102" y="139" font-size="13" fill="#ffffff" text-anchor="middle">Recurso (pasta)</text>
+<rect x="200" y="112" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#b5562b"/>
+<text x="212" y="139" font-size="13" fill="#17202a">permissão do compartilhamento e do NTFS: vale a mais restritiva</text>
+<rect x="10" y="164" width="185" height="44" rx="6" fill="#6a3d9a"/>
+<text x="102" y="191" font-size="13" fill="#ffffff" text-anchor="middle">GPO</text>
+<rect x="200" y="164" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#6a3d9a"/>
+<text x="212" y="191" font-size="13" fill="#17202a">local → site → domínio → OU</text>
+</svg>
+<div class="exemplo">
+<p>Entra uma servidora no setor de contratos. Como liberar a pasta do setor?</p>
+<ol>
+<li>Criar a conta dela no diretório, na OU do setor.</li>
+<li>Incluí-la no grupo de segurança <code>Contratos</code>, que já tem a permissão na pasta.</li>
+<li>Na saída do setor, basta tirá-la do grupo: ninguém mexe na pasta.</li>
+</ol>
+</div>
+
+<h3>Servidor de comunicação e servidor de banco de dados</h3>
+<p><strong>Servidor de comunicação</strong> é o que intermedeia a conversa entre pessoas: e-mail (SMTP, IMAP), mensagens instantâneas (o <strong>XMPP</strong>, RFC 6120, é um padrão aberto) e telefonia IP (um PABX IP que fala SIP). <strong>Servidor de banco de dados</strong> mantém o SGBD e atende conexões das aplicações; no PostgreSQL:</p>
+<svg viewBox="0 0 620 216" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Servidor de banco de dados PostgreSQL: listen_addresses define em que endereços ele escuta, port define a porta (5432 por padrão) e o arquivo pg_hba.conf controla a autenticação dos clientes; o firewall libera a porta só para o servidor de aplicação.</title>
+<rect x="10" y="8" width="185" height="44" rx="6" fill="#0b4f8f"/>
+<text x="102" y="35" font-size="13" fill="#ffffff" text-anchor="middle">listen_addresses</text>
+<rect x="200" y="8" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#0b4f8f"/>
+<text x="212" y="35" font-size="13" fill="#17202a">em quais endereços do servidor ele aceita conexões</text>
+<rect x="10" y="60" width="185" height="44" rx="6" fill="#2e7d32"/>
+<text x="102" y="87" font-size="13" fill="#ffffff" text-anchor="middle">port</text>
+<rect x="200" y="60" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#2e7d32"/>
+<text x="212" y="87" font-size="13" fill="#17202a">porta TCP do serviço (5432 por padrão)</text>
+<rect x="10" y="112" width="185" height="44" rx="6" fill="#b5562b"/>
+<text x="102" y="139" font-size="13" fill="#ffffff" text-anchor="middle">pg_hba.conf</text>
+<rect x="200" y="112" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#b5562b"/>
+<text x="212" y="139" font-size="13" fill="#17202a">quais clientes, usuários e bancos, e como autenticam</text>
+<rect x="10" y="164" width="185" height="44" rx="6" fill="#6a3d9a"/>
+<text x="102" y="191" font-size="13" fill="#ffffff" text-anchor="middle">Firewall</text>
+<rect x="200" y="164" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#6a3d9a"/>
+<text x="212" y="191" font-size="13" fill="#17202a">libera a porta só para quem precisa; nunca para a internet</text>
+</svg>
+<div class="exemplo">
+<p>A aplicação em outra máquina não conecta no PostgreSQL, que responde só no próprio servidor. O que conferir?</p>
+<ol>
+<li><code>listen_addresses</code> (o padrão é só <code>localhost</code>).</li>
+<li>A linha correspondente no <code>pg_hba.conf</code>.</li>
+<li>A porta 5432 no firewall, liberada para o IP da aplicação.</li>
+</ol>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas 16 questões de redes de provas da Fundatec levantadas (PGE-RS 2021, AGERGS 2022 e BRDE 2025) não há questão própria deste assunto. As trocas abaixo são as que o formato de assertivas da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "com Controle total no compartilhamento, o NTFS não importa". ✔ <strong>Certo:</strong> vale a permissão mais restritiva das duas.</li>
+<li>✘ <strong>Errado:</strong> "grupo de distribuição recebe permissão de pasta". ✔ <strong>Certo:</strong> quem recebe permissão é o grupo de segurança.</li>
+<li>✘ <strong>Errado:</strong> "o Samba só compartilha arquivos". ✔ <strong>Certo:</strong> também pode ser controlador de domínio AD.</li>
+<li>✘ <strong>Errado:</strong> "LDAP é um banco de dados relacional". ✔ <strong>Certo:</strong> é um protocolo de acesso a um diretório em árvore.</li>
+</ul>
+</div>
 
 <div class="atencao">
 <ul>
@@ -171,9 +250,13 @@
 
 <div class="resumo">
 <ul>
-<li>Cada servidor tem sua configuração: compartilhamentos, filas, zonas, escopos, sites, caixas.</li>
-<li>Proxy faz cache, controle e filtragem de conteúdo.</li>
-<li>Certificado: chaves, CSR, AC, instalação e renovação.</li>
-<li>Firewall nega por padrão; monitoramento avisa antes do usuário reclamar.</li>
+<li>Arquivos: SMB (Windows e Samba) e NFS (Unix); compartilhamento + NTFS = mais restritiva.</li>
+<li>Impressão: spooler no Windows; CUPS com IPP no Linux.</li>
+<li>Diretório: LDAP consulta; AD e Samba controlam domínio; permissão vai ao grupo.</li>
+<li>DNS tem zonas; DHCP tem escopo, reservas e exclusões; web tem ligações e certificado.</li>
+<li>E-mail: SMTP envia, IMAP e POP3 leem; nunca deixar retransmissão aberta.</li>
+<li>Proxy: cache, controle e filtragem; em HTTPS sem inspeção vê só o nome do site.</li>
+<li>Certificado: par de chaves, CSR para a AC, instalação e renovação.</li>
+<li>Banco: porta só para a aplicação; firewall nega por padrão; monitorar tudo.</li>
 </ul>
 </div>

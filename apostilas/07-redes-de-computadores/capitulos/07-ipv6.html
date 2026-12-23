@@ -172,7 +172,7 @@
 <text x="22" y="220" font-size="13" fill="#17202a">link-local: fe80::21a:2bff:fe3c:4d5e</text>
 </svg>
 
-<p>O EUI-64 expõe o MAC e permite rastrear o aparelho. Por isso a RFC 8064 recomenda, por padrão, IIDs <strong>sem</strong> o MAC (RFC 7217). Em prova, o EUI-64 ainda cai como conta.</p>
+<p>O EUI-64 expõe o MAC e permite rastrear o aparelho. Por isso a RFC 8064 recomenda, por padrão, IIDs <strong>sem</strong> o MAC (RFC 7217). O edital pede IPv6: saiba montar o EUI-64 à mão.</p>
 
 <h3>Transição do IPv4 para o IPv6</h3>
 <ul>
@@ -180,6 +180,17 @@
 <li><strong>Túnel</strong>: o pacote IPv6 vai dentro de um pacote IPv4 (campo Protocolo = <strong>41</strong>) para atravessar um trecho só IPv4. O exemplo clássico é o túnel configurado manualmente entre dois roteadores de pilha dupla.</li>
 <li><strong>Tradução (NAT64 + DNS64)</strong>: deixa um cliente <strong>só IPv6</strong> falar com um servidor <strong>só IPv4</strong>. O DNS64 cria um AAAA sintético; o NAT64 traduz os pacotes.</li>
 </ul>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas 16 questões de redes de provas da Fundatec levantadas (PGE-RS 2021, AGERGS 2022 e BRDE 2025) não há questão própria deste assunto. As trocas abaixo são as que o formato de assertivas da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o IPv6 usa broadcast". ✔ <strong>Certo:</strong> não há broadcast; usa multicast e anycast.</li>
+<li>✘ <strong>Errado:</strong> "o :: pode aparecer duas vezes no mesmo endereço". ✔ <strong>Certo:</strong> só uma vez.</li>
+<li>✘ <strong>Errado:</strong> "o roteador IPv6 fragmenta o pacote grande". ✔ <strong>Certo:</strong> ele descarta e envia Packet Too Big; quem fragmenta é a origem.</li>
+<li>✘ <strong>Errado:</strong> "o cabeçalho IPv6 tem checksum". ✔ <strong>Certo:</strong> não tem; o cabeçalho base é fixo, de 40 bytes.</li>
+</ul>
+</div>
 
 <div class="atencao">
 <ul>

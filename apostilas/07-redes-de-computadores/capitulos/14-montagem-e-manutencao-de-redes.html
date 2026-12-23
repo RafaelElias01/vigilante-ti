@@ -126,6 +126,17 @@
 <li>Documente a solução e mantenha a identificação dos cabos e o mapa do rack atualizados.</li>
 </ul>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas 16 questões de redes de provas da Fundatec levantadas (PGE-RS 2021, AGERGS 2022 e BRDE 2025) não há questão própria deste assunto. As trocas abaixo são as que o formato de assertivas da banca permite montar. O endereço 169.254, usado no diagnóstico, apareceu na AGERGS 2022 (Q32, outro cargo), comentado no capítulo 6.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o testador de continuidade certifica o cabo". ✔ <strong>Certo:</strong> só o certificador mede os parâmetros da categoria e emite laudo.</li>
+<li>✘ <strong>Errado:</strong> "o canal é limitado a 90 m". ✔ <strong>Certo:</strong> 90 m é o enlace permanente; o canal vai até 100 m.</li>
+<li>✘ <strong>Errado:</strong> "169.254.x.x indica falha de DNS". ✔ <strong>Certo:</strong> indica que não houve resposta do DHCP.</li>
+<li>✘ <strong>Errado:</strong> "o CP é obrigatório em todo andar". ✔ <strong>Certo:</strong> o ponto de consolidação é opcional.</li>
+</ul>
+</div>
+
 <div class="atencao">
 <ul>
 <li>NBR 14565: CD (campus), BD (edifício), FD (piso), CP (opcional), TO (tomada).</li>
@@ -138,8 +149,12 @@
 
 <div class="resumo">
 <ul>
-<li>Distribuidores e subsistemas organizam o cabeamento do campus à tomada.</li>
+<li>Hierarquia: CD → BD → FD → (CP opcional) → TO.</li>
+<li>Subsistemas: backbone de campus, backbone de edifício e cabeamento horizontal.</li>
+<li>Enlace permanente até 90 m; canal até 100 m com os cordões.</li>
 <li>Montagem: decapar, organizar no padrão, cortar, inserir, crimpar e testar.</li>
-<li>Diagnóstico pelas camadas, da física à aplicação.</li>
+<li>Ferramentas: crimpagem no plugue RJ-45; punch down no patch panel e na tomada.</li>
+<li>Testador confere o mapa de fios; qualificador, a velocidade; certificador, a categoria.</li>
+<li>Diagnóstico da física à aplicação: link, IP (169.254?), gateway, DNS, serviço.</li>
 </ul>
 </div>

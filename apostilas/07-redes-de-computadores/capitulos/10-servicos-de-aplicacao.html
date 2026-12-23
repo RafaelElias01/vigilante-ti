@@ -50,7 +50,7 @@
 <text x="10" y="328" font-size="13" fill="#2e7d32">O autoritativo dá o registro A; o resolvedor guarda em cache.</text>
 </svg>
 
-<h4>Registros (resource records) que mais caem</h4>
+<h4>Registros (resource records) principais</h4>
 <table>
 <thead><tr><th>Tipo</th><th>Para que serve</th><th>Exemplo</th></tr></thead>
 <tbody>
@@ -112,10 +112,58 @@
 </ol>
 </div>
 
+<h4>Antes de ter endereço: que IPs o cliente usa</h4>
+<p>Sem IP, o cliente envia o DHCPDISCOVER com <strong>origem 0.0.0.0</strong> e <strong>destino 255.255.255.255</strong> (broadcast limitado, que o roteador não repassa). A RFC 2131 exige origem zero enquanto o cliente não obtém endereço.</p>
+<svg viewBox="0 0 620 216" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>DHCP antes do endereço: origem IP 0.0.0.0, destino IP 255.255.255.255, UDP da porta 68 para a 67. Se nenhum servidor responder, o computador pode se autoconfigurar em 169.254.0.0/16 (APIPA no Windows), que não dá acesso a outras redes.</title>
+<rect x="10" y="8" width="185" height="44" rx="6" fill="#0b4f8f"/>
+<text x="102" y="35" font-size="13" fill="#ffffff" text-anchor="middle">Origem IP</text>
+<rect x="200" y="8" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#0b4f8f"/>
+<text x="212" y="35" font-size="13" fill="#17202a">0.0.0.0: o cliente ainda não tem endereço</text>
+<rect x="10" y="60" width="185" height="44" rx="6" fill="#2e7d32"/>
+<text x="102" y="87" font-size="13" fill="#ffffff" text-anchor="middle">Destino IP</text>
+<rect x="200" y="60" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#2e7d32"/>
+<text x="212" y="87" font-size="13" fill="#17202a">255.255.255.255: todos na rede local</text>
+<rect x="10" y="112" width="185" height="44" rx="6" fill="#b5562b"/>
+<text x="102" y="139" font-size="13" fill="#ffffff" text-anchor="middle">UDP</text>
+<rect x="200" y="112" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#b5562b"/>
+<text x="212" y="139" font-size="13" fill="#17202a">da porta 68 (cliente) para a 67 (servidor)</text>
+<rect x="10" y="164" width="185" height="44" rx="6" fill="#6a3d9a"/>
+<text x="102" y="191" font-size="13" fill="#ffffff" text-anchor="middle">Sem resposta</text>
+<rect x="200" y="164" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#6a3d9a"/>
+<text x="212" y="191" font-size="13" fill="#17202a">169.254.x.x (APIPA): só conversa no próprio enlace</text>
+</svg>
+<div class="exemplo">
+<p>Um PC ligado numa rede sem servidor DHCP nem relay aparece com 169.254.33.7. Ele navega?</p>
+<ol>
+<li>O endereço está em 169.254.0.0/16, de enlace local (RFC 3927).</li>
+<li>Vale só para quem está no mesmo enlace; o roteador não o encaminha.</li>
+<li>Resposta: não. O APIPA não é concessão do DHCP, é sinal de que o DHCP falhou.</li>
+</ol>
+</div>
+
+<h4>Lista de sufixos DNS</h4>
+<p>Quando se digita um nome curto, como <code>intranet</code>, o computador completa o nome com os <strong>sufixos</strong> de uma lista, na ordem dela. No Linux é a linha <code>search</code> do <code>/etc/resolv.conf</code>; no Windows, a lista de pesquisa de sufixos DNS do cliente.</p>
+<svg viewBox="0 0 620 164" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Lista de sufixos DNS: o usuário digita intranet; o computador tenta intranet.pge.exemplo e, se não achar, intranet.exemplo, na ordem da lista.</title>
+<rect x="10" y="8" width="185" height="44" rx="6" fill="#0b4f8f"/>
+<text x="102" y="35" font-size="13" fill="#ffffff" text-anchor="middle">Digitado</text>
+<rect x="200" y="8" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#0b4f8f"/>
+<text x="212" y="35" font-size="13" fill="#17202a">intranet (nome sem domínio)</text>
+<rect x="10" y="60" width="185" height="44" rx="6" fill="#2e7d32"/>
+<text x="102" y="87" font-size="13" fill="#ffffff" text-anchor="middle">1ª tentativa</text>
+<rect x="200" y="60" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#2e7d32"/>
+<text x="212" y="87" font-size="13" fill="#17202a">intranet.pge.exemplo (primeiro sufixo da lista)</text>
+<rect x="10" y="112" width="185" height="44" rx="6" fill="#b5562b"/>
+<text x="102" y="139" font-size="13" fill="#ffffff" text-anchor="middle">2ª tentativa</text>
+<rect x="200" y="112" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#b5562b"/>
+<text x="212" y="139" font-size="13" fill="#17202a">intranet.exemplo (segundo sufixo), se a anterior falhar</text>
+</svg>
+
 <h3>HTTP: de 1.1 a 3</h3>
 <p>HTTP usa a porta <strong>80</strong>; HTTPS, a <strong>443</strong> (RFC 9110). Métodos e códigos são os mesmos nas três versões; muda o transporte.</p>
 <table>
-<thead><tr><th>Versão</th><th>Como transporta</th><th>Ponto de prova</th></tr></thead>
+<thead><tr><th>Versão</th><th>Como transporta</th><th>Destaque</th></tr></thead>
 <tbody>
 <tr><td>HTTP/1.1 (RFC 9112)</td><td>texto sobre TCP; conexão persistente por padrão</td><td>cabeçalho <code>Host</code> obrigatório em toda requisição</td></tr>
 <tr><td>HTTP/2 (RFC 9113)</td><td>quadros binários; várias requisições em streams numa só conexão TCP</td><td>cabeçalhos com HPACK; o bloqueio de cabeça de fila do TCP continua</td></tr>
@@ -162,8 +210,8 @@
 
 <h3>E-mail: um protocolo para enviar, dois para ler</h3>
 
-<svg viewBox="0 0 620 100" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Caminho de um e-mail: remetente para o servidor de envio (MSA) na porta 587; MSA para o servidor do destino (MTA) na porta 25, ambos com SMTP; o destinatário lê a caixa com IMAP ou POP3.</title>
+<svg viewBox="0 0 620 106" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Caminho de um e-mail: remetente para o servidor de envio (MSA) na porta 587; MSA para o servidor do destino (MTA) na porta 25, ambos com SMTP; o destinatário lê a caixa com IMAP (porta 143) ou POP3 (porta 110).</title>
 <defs><marker id="s10c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5868"/></marker></defs>
 <rect x="10" y="30" width="120" height="54" rx="6" fill="#e3eef9" stroke="#0b4f8f"/>
 <text x="70" y="53" font-size="13" fill="#0b4f8f" text-anchor="middle">Remetente</text>
@@ -182,7 +230,8 @@
 <line x1="290" y1="57" x2="326" y2="57" stroke="#2e7d32" stroke-width="2" marker-end="url(#s10c)"/>
 <text x="310" y="24" font-size="12" fill="#2e7d32" text-anchor="middle">25</text>
 <line x1="490" y1="57" x2="454" y2="57" stroke="#6a3d9a" stroke-width="2" marker-end="url(#s10c)"/>
-<text x="470" y="24" font-size="12" fill="#6a3d9a" text-anchor="middle">lê</text>
+<text x="470" y="18" font-size="11" fill="#6a3d9a" text-anchor="middle">IMAP</text>
+<text x="470" y="99" font-size="11" fill="#6a3d9a" text-anchor="middle">ou POP3 (lê)</text>
 </svg>
 
 <ul>
@@ -190,6 +239,13 @@
 <li><strong>TLS implícito</strong> (RFC 8314): já começa cifrado, em porta própria: 465 (envio), 993 (IMAP), 995 (POP3). Em 587, 143 e 110 o TLS entra depois, por STARTTLS.</li>
 <li><strong>IMAP</strong> (RFC 9051, porta 143): manipula pastas no servidor. Bom para ler no celular e no PC.</li>
 <li><strong>POP3</strong> (RFC 1939, porta 110): baixa a caixa postal; em geral apaga do servidor.</li>
+</ul>
+
+<h4>Autenticação no SMTP: SASL</h4>
+<ul>
+<li><strong>SASL</strong> (RFC 4422) é um arcabouço que acrescenta autenticação a protocolos com conexão, com <strong>mecanismos</strong> trocáveis (PLAIN, por exemplo).</li>
+<li>No SMTP, o servidor anuncia <code>AUTH</code> na resposta ao <code>EHLO</code>, com a lista de mecanismos, e o cliente usa o comando <code>AUTH</code> (RFC 4954). Serve para a submissão na porta 587.</li>
+<li>SASL autentica; quem cifra o canal é o TLS. PLAIN sem TLS expõe a senha.</li>
 </ul>
 
 <h4>O diálogo SMTP</h4>
@@ -221,6 +277,35 @@ S: 221 Service closing transmission channel</code></pre>
 <li><strong>FTPS</strong> é o FTP protegido por TLS (RFC 4217). <strong>SFTP</strong> é outro protocolo: um subsistema do SSH, na porta 22. SFTP não é FTP.</li>
 </ul>
 
+<h3>Acesso remoto: Telnet e SSH</h3>
+<p>Os dois abrem um terminal em outra máquina. O <strong>Telnet</strong> (RFC 854) usa um terminal virtual de rede (NVT) e negocia opções, mas manda tudo aberto, inclusive a senha. O <strong>SSH</strong> (RFC 4251) cifra a sessão e é formado por três partes.</p>
+<svg viewBox="0 0 620 216" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>SSH em três partes: camada de transporte (autentica o servidor, cifra e protege a integridade), autenticação do usuário (prova quem é o cliente) e protocolo de conexão (vários canais no mesmo túnel). Telnet, na porta 23, não cifra nada.</title>
+<rect x="10" y="8" width="185" height="44" rx="6" fill="#0b4f8f"/>
+<text x="102" y="35" font-size="13" fill="#ffffff" text-anchor="middle">SSH: transporte</text>
+<rect x="200" y="8" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#0b4f8f"/>
+<text x="212" y="35" font-size="13" fill="#17202a">autentica o servidor, cifra e protege a integridade</text>
+<rect x="10" y="60" width="185" height="44" rx="6" fill="#2e7d32"/>
+<text x="102" y="87" font-size="13" fill="#ffffff" text-anchor="middle">SSH: autenticação</text>
+<rect x="200" y="60" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#2e7d32"/>
+<text x="212" y="87" font-size="13" fill="#17202a">prova ao servidor quem é o usuário (senha ou chave)</text>
+<rect x="10" y="112" width="185" height="44" rx="6" fill="#b5562b"/>
+<text x="102" y="139" font-size="13" fill="#ffffff" text-anchor="middle">SSH: conexão</text>
+<rect x="200" y="112" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#b5562b"/>
+<text x="212" y="139" font-size="13" fill="#17202a">divide o túnel em canais: terminal, comando, encaminhamento</text>
+<rect x="10" y="164" width="185" height="44" rx="6" fill="#6a3d9a"/>
+<text x="102" y="191" font-size="13" fill="#ffffff" text-anchor="middle">Telnet (porta 23)</text>
+<rect x="200" y="164" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#6a3d9a"/>
+<text x="212" y="191" font-size="13" fill="#17202a">sem cifra: quem captura o tráfego lê a senha</text>
+</svg>
+<div class="exemplo">
+<p>Um técnico precisa configurar um switch a distância por uma rede que outros podem capturar. O que usar?</p>
+<ol>
+<li>Habilitar SSH (porta 22) no switch e desabilitar Telnet (porta 23).</li>
+<li>Na primeira conexão, conferir a impressão digital da chave do servidor.</li>
+</ol>
+</div>
+
 <h3>Outros serviços e portas</h3>
 <table>
 <thead><tr><th>Serviço</th><th>Porta</th><th>Observação</th></tr></thead>
@@ -232,6 +317,17 @@ S: 221 Service closing transmission channel</code></pre>
 <tr><td>LDAP</td><td>389 (LDAPS 636)</td><td>acesso a serviço de diretório no modelo X.500; LDAPS é a versão sobre TLS</td></tr>
 </tbody>
 </table>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec já cobrou como o cliente DHCPv4 se comunica sem ter IP (PGE-RS 2021, Q29, a única de redes daquela prova), a lista de sufixos DNS (AGERGS 2022, Q66) e portas e SMTP com SASL (BRDE 2025, Q33).</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o DHCPDISCOVER sai do IP 169.254 do cliente". ✔ <strong>Certo:</strong> sai de 0.0.0.0 para 255.255.255.255.</li>
+<li>✘ <strong>Errado:</strong> "SASL cifra a conexão". ✔ <strong>Certo:</strong> SASL autentica; a cifra vem do TLS.</li>
+<li>✘ <strong>Errado:</strong> "SIP transporta a voz". ✔ <strong>Certo:</strong> SIP sinaliza a chamada; o RTP transporta a mídia (capítulo 11).</li>
+<li>✘ <strong>Errado:</strong> "o sufixo DNS é o registro PTR". ✔ <strong>Certo:</strong> sufixo completa nomes curtos; PTR traduz endereço em nome.</li>
+</ul>
+</div>
 
 <div class="atencao">
 <ul>

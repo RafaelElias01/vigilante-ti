@@ -97,9 +97,40 @@ iptables -A FORWARD -m conntrack \
 # libera HTTPS para o servidor web da DMZ
 iptables -A FORWARD -d 172.16.50.10 -p tcp \
   --dport 443 -j ACCEPT
+# deixa a LAN abrir conexões novas para fora
+iptables -A FORWARD -s 192.168.10.0/24 \
+  -o eth1 -j ACCEPT
+# entrada: o que chega na eth1 em 443 vai à DMZ
+iptables -t nat -A PREROUTING -i eth1 -p tcp \
+  --dport 443 -j DNAT \
+  --to-destination 172.16.50.10
 # PAT: a LAN sai com o IP (dinâmico) da interface eth1
 iptables -t nat -A POSTROUTING -s 192.168.10.0/24 \
   -o eth1 -j MASQUERADE</code></pre>
+<p><strong>NAT não libera nada.</strong> Com política DROP, a tradução só acontece se o filtro (<code>FORWARD</code>) deixar o pacote passar.</p>
+<svg viewBox="0 0 620 164" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Caminho do pacote que atravessa o firewall: na entrada, o DNAT em PREROUTING troca o destino; depois o filtro FORWARD decide; na saída, o MASQUERADE em POSTROUTING troca a origem. Sem ACCEPT em FORWARD, o pacote nunca chega ao NAT de saída.</title>
+<rect x="10" y="8" width="185" height="44" rx="6" fill="#0b4f8f"/>
+<text x="102" y="35" font-size="13" fill="#ffffff" text-anchor="middle">1. PREROUTING (nat)</text>
+<rect x="200" y="8" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#0b4f8f"/>
+<text x="212" y="35" font-size="13" fill="#17202a">DNAT: troca o destino 203.0.113.5 por 172.16.50.10</text>
+<rect x="10" y="60" width="185" height="44" rx="6" fill="#2e7d32"/>
+<text x="102" y="87" font-size="13" fill="#ffffff" text-anchor="middle">2. FORWARD (filtro)</text>
+<rect x="200" y="60" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#2e7d32"/>
+<text x="212" y="87" font-size="13" fill="#17202a">precisa de ACCEPT, já com o destino trocado</text>
+<rect x="10" y="112" width="185" height="44" rx="6" fill="#b5562b"/>
+<text x="102" y="139" font-size="13" fill="#ffffff" text-anchor="middle">3. POSTROUTING (nat)</text>
+<rect x="200" y="112" width="410" height="44" rx="6" fill="#f4f6f8" stroke="#b5562b"/>
+<text x="212" y="139" font-size="13" fill="#17202a">MASQUERADE: troca a origem 192.168.10.x pelo IP da eth1</text>
+</svg>
+<div class="exemplo">
+<p>A regra MASQUERADE existe, mas as estações da LAN não acessam a internet. Por quê?</p>
+<ol>
+<li>A política de <code>FORWARD</code> é DROP.</li>
+<li>Só ESTABLISHED,RELATED e o HTTPS da DMZ eram aceitos: a primeira conexão da LAN é nova.</li>
+<li>Falta o ACCEPT de <code>-s 192.168.10.0/24 -o eth1</code>.</li>
+</ol>
+</div>
 <ul>
 <li><code>INPUT</code>: pacotes para o próprio firewall. <code>FORWARD</code>: pacotes que atravessam. <code>OUTPUT</code>: gerados nele.</li>
 <li><code>MASQUERADE</code> serve para IP de saída dinâmico; com IP fixo usa-se <code>SNAT</code>.</li>
@@ -159,7 +190,7 @@ iptables -t nat -A POSTROUTING -s 192.168.10.0/24 \
 
 <h4>IPsec (RFC 4301)</h4>
 <table>
-<thead><tr><th>Protocolo</th><th>O que garante</th><th>Detalhe de prova</th></tr></thead>
+<thead><tr><th>Protocolo</th><th>O que garante</th><th>Destaque</th></tr></thead>
 <tbody>
 <tr><td>AH (protocolo IP 51)</td><td>integridade e autenticação da origem; <strong>sem</strong> confidencialidade</td><td>protege também campos do cabeçalho IP; por isso não convive com NAT</td></tr>
 <tr><td>ESP (protocolo IP 50)</td><td>confidencialidade (cifra), integridade, autenticação da origem, anti-replay</td><td>é o obrigatório e o mais usado</td></tr>
@@ -227,6 +258,17 @@ iptables -t nat -A POSTROUTING -s 192.168.10.0/24 \
 <li><strong>SDN</strong>: separa o <strong>plano de controle</strong> (quem decide) do <strong>plano de encaminhamento</strong> (quem repassa). Um controlador programa os switches por uma interface padrão; o OpenFlow é o exemplo clássico.</li>
 <li><strong>MPLS</strong>: na entrada da rede, o pacote ganha um <strong>rótulo</strong> curto e de tamanho fixo. Os roteadores seguintes (LSR) encaminham só pelo rótulo, sem reler o cabeçalho IP.</li>
 </ul>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas 16 questões de redes de provas da Fundatec levantadas, a diferença entre switch, roteador e firewall apareceu no BRDE 2025 (Q51, outro cargo); NAT e VPN não apareceram.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "com MASQUERADE a LAN já sai para a internet". ✔ <strong>Certo:</strong> o filtro FORWARD também precisa aceitar a conexão.</li>
+<li>✘ <strong>Errado:</strong> "NAT é um firewall". ✔ <strong>Certo:</strong> NAT traduz endereços; quem permite ou bloqueia é o filtro.</li>
+<li>✘ <strong>Errado:</strong> "o AH cifra os dados". ✔ <strong>Certo:</strong> o AH não cifra; o ESP pode cifrar.</li>
+<li>✘ <strong>Errado:</strong> "DROP devolve um aviso ao remetente". ✔ <strong>Certo:</strong> DROP descarta calado; REJECT avisa.</li>
+</ul>
+</div>
 
 <div class="atencao">
 <ul>

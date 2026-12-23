@@ -178,6 +178,17 @@
  3  * * *
  4  200.1.1.1    15.3 ms 15.1 ms 15.6 ms</code></pre>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec já cobrou o RIP como vetor de distância (BRDE 2025, Q41, outro cargo).</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "a distância administrativa decide antes do prefixo". ✔ <strong>Certo:</strong> o maior prefixo é avaliado primeiro; a distância só desempata rotas para o mesmo prefixo.</li>
+<li>✘ <strong>Errado:</strong> "RIP é de estado de enlace". ✔ <strong>Certo:</strong> é de vetor de distância, com métrica de saltos e 16 = inalcançável.</li>
+<li>✘ <strong>Errado:</strong> "OSPF roda sobre UDP". ✔ <strong>Certo:</strong> roda direto sobre IP, protocolo 89.</li>
+<li>✘ <strong>Errado:</strong> "BGP é protocolo interno ao sistema autônomo por excelência". ✔ <strong>Certo:</strong> é o protocolo entre sistemas autônomos, sobre TCP 179.</li>
+</ul>
+</div>
+
 <div class="atencao">
 <ul>
 <li>Primeiro vale o maior prefixo; a AD só desempata rotas de mesmo prefixo.</li>

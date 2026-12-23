@@ -67,7 +67,7 @@
 </div>
 
 <h3>Classes: a história</h3>
-<p>No início, o primeiro octeto dizia a classe e o tamanho da rede. O <strong>CIDR</strong> (RFC 4632) aposentou as classes, mas elas ainda caem em prova.</p>
+<p>No início, o primeiro octeto dizia a classe e o tamanho da rede. O <strong>CIDR</strong> (RFC 4632) aposentou as classes, mas o edital ainda pede "classes de endereçamento IP".</p>
 <table>
 <thead><tr><th>Classe</th><th>Bits iniciais / 1º octeto</th><th>Uso e máscara padrão</th></tr></thead>
 <tbody>
@@ -217,6 +217,17 @@
 <tr><td>192.0.2.0/24</td><td>documentação (TEST-NET-1)</td><td>usado em exemplos de livros e manuais</td></tr>
 </tbody>
 </table>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec já cobrou o endereço 169.254 e a classe D escrita em binário (AGERGS 2022, Q32 e Q63, outro cargo): treine converter o primeiro octeto.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "/28 tem 16 hosts utilizáveis". ✔ <strong>Certo:</strong> tem 16 endereços e 14 hosts (tira rede e broadcast).</li>
+<li>✘ <strong>Errado:</strong> "toda a faixa 172.x.x.x é privada". ✔ <strong>Certo:</strong> só 172.16.0.0 a 172.31.255.255.</li>
+<li>✘ <strong>Errado:</strong> "169.254.x.x veio do servidor DHCP". ✔ <strong>Certo:</strong> é o endereço automático de enlace local, usado quando o DHCP não respondeu.</li>
+<li>✘ <strong>Errado:</strong> "classe D serve para hosts comuns". ✔ <strong>Certo:</strong> classe D (primeiro octeto de 224 a 239) é multicast.</li>
+</ul>
+</div>
 
 <div class="atencao">
 <ul>
