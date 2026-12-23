@@ -1,0 +1,431 @@
+<h2>Equações, sistemas e médias</h2>
+
+<p class="marca">★ Prioridade 1 · itens 1 e 3 do programa ("problemas") · na amostra da FCC: 10 de 39 de equações e problemas de 1º grau; a média apareceu em 4 · ordem de estudo: 2º.</p>
+
+<h3>Como a banca cobra</h3>
+<ul>
+<li>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 10 foram de equações e problemas de 1º grau.</li>
+<li>Na mesma amostra, a média apareceu em 4 questões (contadas no grupo de regra de três, razão, porcentagem e média, que teve 8).</li>
+<li>A auditoria não conta à parte os sistemas e o trabalho em conjunto: eles são problemas de 1º grau com duas incógnitas ou com frações.</li>
+<li>Formato da amostra: enunciado longo (mediana de 286 caracteres), com uma situação de trabalho; alternativas com números em 35 de 39 questões. O trabalho pesado é traduzir o texto para a equação.</li>
+<li>As questões deste capítulo são inéditas, escritas no formato da amostra.</li>
+</ul>
+
+<p>Uma equação é uma igualdade com um valor desconhecido, a <strong>incógnita</strong> (em geral x). Resolver é descobrir o valor que deixa os dois lados iguais. O caminho para resolver um problema é este: ler, traduzir, montar a equação, resolver e responder o que foi pedido.</p>
+
+<h3>Do português para a matemática</h3>
+<table>
+<thead><tr><th>No texto</th><th>Na matemática</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>um número, uma quantidade</td><td>x</td><td>"certa quantidade de processos" = x</td></tr>
+<tr><td>o dobro, o triplo, o quádruplo</td><td>2x, 3x, 4x</td><td>"o triplo do que B recebeu" = 3b</td></tr>
+<tr><td>a metade, a terça parte</td><td>x/2, x/3</td><td>"a metade do que sobrou" = s/2</td></tr>
+<tr><td>dois quintos de</td><td>2x/5</td><td>"2/5 da verba" = 2v/5</td></tr>
+<tr><td>30 a mais que</td><td>x + 30</td><td>"30 a mais que março" = m + 30</td></tr>
+<tr><td>30 a menos que</td><td>x − 30</td><td>"30 a menos que março" = m − 30</td></tr>
+<tr><td>R$ 600 a mais que o dobro</td><td>2x + 600</td><td>primeiro o dobro, depois os 600</td></tr>
+<tr><td>a soma de dois números é 40</td><td>x + y = 40</td><td>ou x e 40 − x</td></tr>
+<tr><td>um excede o outro em 8</td><td>x − y = 8</td><td>"A tem 8 a mais que B"</td></tr>
+<tr><td>é, será, vale, resulta, fica</td><td>=</td><td>"ficou com 120" = ... = 120</td></tr>
+</tbody>
+</table>
+
+<h4>Roteiro para todo problema</h4>
+<ol>
+<li>Leia até o fim e sublinhe a pergunta.</li>
+<li>Chame de x a quantidade de que as outras dependem (em geral, a menor ou a primeira).</li>
+<li>Escreva cada outra quantidade em função de x, uma por linha.</li>
+<li>Monte a igualdade com o dado que fecha a conta (o total, a sobra, a diferença).</li>
+<li>Resolva a equação.</li>
+<li>Responda o que foi pedido: muitas vezes não é o x.</li>
+<li>Confira com os números do texto.</li>
+</ol>
+
+<div class="exemplo">
+<p><strong>Traduzir e resolver:</strong> em maio, um setor abriu o triplo dos chamados de abril; em junho, abriu 20 chamados a mais que em maio. Nos três meses foram 580 chamados. Quantos em junho?</p>
+<ol>
+<li>Abril = x.</li>
+<li>Maio = 3x.</li>
+<li>Junho = 3x + 20.</li>
+<li>Total: x + 3x + 3x + 20 = 580.</li>
+<li>7x + 20 = 580 → 7x = 560 → x = 80.</li>
+<li>Pergunta: junho = 3 × 80 + 20 = <strong>260</strong>.</li>
+<li>Conferência: 80 + 240 + 260 = 580.</li>
+</ol>
+</div>
+
+<h3>Equação do 1º grau: a balança</h3>
+<p>Pense na equação como uma balança equilibrada. Tudo o que você fizer de um lado tem de fazer do outro, e ela continua equilibrada. Na prática, isso vira a regra "passa para o outro lado trocando a operação": + vira −, − vira +, × vira ÷, ÷ vira ×.</p>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Balança que resolve a equação 3x mais 5 igual a 20, em três etapas. Etapa 1: no prato da esquerda há três caixas x e um peso 5; no da direita, um peso 20; a balança está equilibrada. Etapa 2: tira-se 5 dos dois pratos; ficam três caixas x de um lado e 15 do outro: 3x igual a 15. Etapa 3: divide-se os dois pratos por 3; fica uma caixa x de um lado e 5 do outro: x igual a 5. Conferência: 3 vezes 5 mais 5 igual a 20.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">3x + 5 = 20: o que você faz de um lado, faz do outro</text>
+<rect x="20" y="40" width="130" height="32" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="28" y="45" width="26" height="22" rx="3" fill="#0b4f8f"/>
+<text x="41" y="61" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">x</text>
+<rect x="58" y="45" width="26" height="22" rx="3" fill="#0b4f8f"/>
+<text x="71" y="61" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">x</text>
+<rect x="88" y="45" width="26" height="22" rx="3" fill="#0b4f8f"/>
+<text x="101" y="61" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">x</text>
+<rect x="118" y="45" width="26" height="22" rx="3" fill="#b5562b"/>
+<text x="131" y="61" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<rect x="180" y="40" width="130" height="32" rx="4" fill="#fdecd9" stroke="#b5562b"/>
+<rect x="228" y="45" width="34" height="22" rx="3" fill="#b5562b"/>
+<text x="245" y="61" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">20</text>
+<line x1="20" y1="76" x2="310" y2="76" stroke="#455a64" stroke-width="4"/>
+<polygon points="165,78 150,104 180,104" fill="#455a64"/>
+<text x="340" y="56" font-size="14" font-weight="bold" fill="#17202a">balança equilibrada</text>
+<text x="340" y="80" font-size="14" fill="#17202a">3x + 5 = 20</text>
+<rect x="20" y="140" width="130" height="32" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="43" y="145" width="26" height="22" rx="3" fill="#0b4f8f"/>
+<text x="56" y="161" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">x</text>
+<rect x="73" y="145" width="26" height="22" rx="3" fill="#0b4f8f"/>
+<text x="86" y="161" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">x</text>
+<rect x="103" y="145" width="26" height="22" rx="3" fill="#0b4f8f"/>
+<text x="116" y="161" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">x</text>
+<rect x="180" y="140" width="130" height="32" rx="4" fill="#fdecd9" stroke="#b5562b"/>
+<rect x="228" y="145" width="34" height="22" rx="3" fill="#b5562b"/>
+<text x="245" y="161" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">15</text>
+<line x1="20" y1="176" x2="310" y2="176" stroke="#455a64" stroke-width="4"/>
+<polygon points="165,178 150,204 180,204" fill="#455a64"/>
+<text x="340" y="156" font-size="14" font-weight="bold" fill="#b5562b">tire 5 dos dois lados</text>
+<text x="340" y="180" font-size="14" fill="#17202a">3x + 5 − 5 = 20 − 5 → 3x = 15</text>
+<rect x="20" y="240" width="130" height="32" rx="4" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="72" y="245" width="26" height="22" rx="3" fill="#0b4f8f"/>
+<text x="85" y="261" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">x</text>
+<rect x="180" y="240" width="130" height="32" rx="4" fill="#fdecd9" stroke="#b5562b"/>
+<rect x="228" y="245" width="34" height="22" rx="3" fill="#2e7d32"/>
+<text x="245" y="261" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<line x1="20" y1="276" x2="310" y2="276" stroke="#455a64" stroke-width="4"/>
+<polygon points="165,278 150,304 180,304" fill="#455a64"/>
+<text x="340" y="256" font-size="14" font-weight="bold" fill="#0b4f8f">divida os dois lados por 3</text>
+<text x="340" y="280" font-size="14" fill="#17202a">3x ÷ 3 = 15 ÷ 3 → x = 5</text>
+<text x="340" y="320" font-size="14" font-weight="bold" fill="#2e7d32">conferência: 3 × 5 + 5 = 20 ✔</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Com parênteses e x dos dois lados:</strong> 2(x − 3) + 4 = x + 9.</p>
+<ol>
+<li>Distribua o 2 nos parênteses: 2x − 6 + 4 = x + 9.</li>
+<li>Junte os números: 2x − 2 = x + 9.</li>
+<li>Tire x dos dois lados: x − 2 = 9.</li>
+<li>Some 2 dos dois lados: x = 11.</li>
+<li>Conferência: 2 × (11 − 3) + 4 = 20 e 11 + 9 = 20.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p><strong>Com frações:</strong> x/3 + x/4 = 14. Multiplique tudo pelo MMC dos denominadores para sumir com as frações.</p>
+<ol>
+<li>MMC(3, 4) = 12.</li>
+<li>12 × x/3 = 4x; 12 × x/4 = 3x; 12 × 14 = 168.</li>
+<li>4x + 3x = 168 → 7x = 168.</li>
+<li>x = 168 ÷ 7 = <strong>24</strong>. Conferência: 8 + 6 = 14.</li>
+</ol>
+</div>
+
+<h4>De trás para frente</h4>
+<p>Quando o texto conta uma sequência de gastos e dá só o que sobrou no fim, volte do fim para o começo fazendo a operação contrária em cada passo.</p>
+<div class="exemplo">
+<p>Um servidor gastou 1/4 do que tinha e mais R$ 30,00; depois gastou metade do que restou e ficou com R$ 120,00. Quanto tinha?</p>
+<ol>
+<li>Fim: 120.</li>
+<li>Antes de gastar a metade, tinha o dobro: 120 × 2 = 240.</li>
+<li>Antes dos R$ 30,00, tinha 240 + 30 = 270.</li>
+<li>Esses 270 são o que sobrou depois de tirar 1/4, ou seja, 3/4 do total: 1/4 vale 270 ÷ 3 = 90.</li>
+<li>Total: 4 × 90 = <strong>R$ 360,00</strong>. Conferência: 90 + 30 = 120 gastos, sobram 240; metade é 120; sobram 120.</li>
+</ol>
+</div>
+
+<h3>Problemas clássicos</h3>
+
+<h4>Idades</h4>
+<p>Monte uma tabela "hoje" e "daqui a n anos". O tempo passa igual para todos: some n nas duas idades. A diferença entre as idades nunca muda.</p>
+<table>
+<thead><tr><th>Pessoa</th><th>Hoje</th><th>Daqui a 10 anos</th></tr></thead>
+<tbody>
+<tr><td>filho</td><td>f</td><td>f + 10</td></tr>
+<tr><td>pai (o triplo do filho hoje)</td><td>3f</td><td>3f + 10</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>Hoje o pai tem o triplo da idade do filho; daqui a 10 anos terá o dobro. Quais as idades?</p>
+<ol>
+<li>Daqui a 10 anos: pai = 2 × filho → 3f + 10 = 2(f + 10).</li>
+<li>Distribua: 3f + 10 = 2f + 20.</li>
+<li>Tire 2f e 10 dos dois lados: f = 10.</li>
+<li>Filho 10 anos e pai <strong>30 anos</strong>. Conferência: daqui a 10 anos, 40 = 2 × 20.</li>
+</ol>
+</div>
+
+<h4>Dinheiro dividido e "um tem o dobro do outro"</h4>
+<div class="exemplo">
+<p>R$ 4.500,00 foram divididos entre os setores A e B. A recebeu R$ 300,00 a menos que o triplo de B. Quanto recebeu cada um?</p>
+<ol>
+<li>B = b; A = 3b − 300.</li>
+<li>Total: b + 3b − 300 = 4.500.</li>
+<li>4b = 4.800 → b = 1.200.</li>
+<li>A = 3 × 1.200 − 300 = <strong>R$ 3.300,00</strong>; B = <strong>R$ 1.200,00</strong>. Conferência: 3.300 + 1.200 = 4.500.</li>
+</ol>
+</div>
+
+<h4>"Dá para o outro e ficam iguais"</h4>
+<p>Quem dá perde e quem recebe ganha. Por isso a diferença entre os dois cai o dobro do que foi dado.</p>
+<div class="exemplo">
+<p>A tem o dobro de cabos de B. A dá 15 cabos a B, e os dois ficam iguais. Quanto A tinha?</p>
+<ol>
+<li>B = b; A = 2b.</li>
+<li>Depois da troca: A fica com 2b − 15 e B com b + 15.</li>
+<li>Iguais: 2b − 15 = b + 15 → b = 30.</li>
+<li>A tinha <strong>60</strong>. Conferência: 60 − 15 = 45 e 30 + 15 = 45; a diferença inicial, 30, é o dobro de 15.</li>
+</ol>
+</div>
+
+<h3>Sistemas de duas equações</h3>
+<p>Quando há duas incógnitas, são precisas duas informações, ou seja, duas equações. Há três caminhos; todos dão o mesmo resultado.</p>
+
+<h4>1. Substituição</h4>
+<div class="exemplo">
+<p>Um pátio tem 30 veículos, entre carros (c) e motos (m), com 100 rodas ao todo.</p>
+<ol>
+<li>Equações: c + m = 30 e 4c + 2m = 100.</li>
+<li>Isole uma letra na equação mais simples: m = 30 − c.</li>
+<li>Substitua na outra: 4c + 2(30 − c) = 100 → 4c + 60 − 2c = 100.</li>
+<li>2c = 40 → c = 20.</li>
+<li>Volte: m = 30 − 20 = <strong>10 motos</strong>. Conferência: 80 + 20 = 100 rodas.</li>
+</ol>
+</div>
+
+<h4>2. Adição</h4>
+<p>Multiplique uma equação por um número que faça uma letra aparecer com sinais contrários nas duas. Somando as equações, essa letra some.</p>
+
+<svg viewBox="0 0 620 236" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Sistema resolvido por adição. Equação 1: c mais m igual a 30. Equação 2: 4c mais 2m igual a 100. Multiplica-se a equação 1 por menos 2: menos 2c menos 2m igual a menos 60, em laranja. A equação 2 fica igual, em azul. Somando as duas, os termos com m se anulam, dando zero, e fica 2c igual a 40, em verde. Então c igual a 40 dividido por 2, igual a 20, e m igual a 30 menos 20, igual a 10.</title>
+<text x="4" y="28" font-size="13" fill="#455a64">equação 1</text>
+<text x="230" y="28" font-size="15" fill="#17202a" text-anchor="end">c</text>
+<text x="320" y="28" font-size="15" fill="#17202a" text-anchor="end">+ m</text>
+<text x="350" y="28" font-size="15" fill="#17202a" text-anchor="middle">=</text>
+<text x="430" y="28" font-size="15" fill="#17202a" text-anchor="end">30</text>
+<text x="4" y="56" font-size="13" fill="#455a64">equação 2</text>
+<text x="230" y="56" font-size="15" fill="#17202a" text-anchor="end">4c</text>
+<text x="320" y="56" font-size="15" fill="#17202a" text-anchor="end">+ 2m</text>
+<text x="350" y="56" font-size="15" fill="#17202a" text-anchor="middle">=</text>
+<text x="430" y="56" font-size="15" fill="#17202a" text-anchor="end">100</text>
+<text x="310" y="88" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">multiplique a equação 1 por (−2) para o m ficar com sinais contrários</text>
+<rect x="0" y="100" width="450" height="30" rx="4" fill="#fdecd9"/>
+<text x="8" y="120" font-size="13" fill="#b5562b">equação 1 × (−2)</text>
+<text x="230" y="121" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="end">−2c</text>
+<text x="320" y="121" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="end">− 2m</text>
+<text x="350" y="121" font-size="15" fill="#b5562b" text-anchor="middle">=</text>
+<text x="430" y="121" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="end">−60</text>
+<rect x="0" y="134" width="450" height="30" rx="4" fill="#e3eef9"/>
+<text x="8" y="154" font-size="13" fill="#0b4f8f">equação 2</text>
+<text x="230" y="155" font-size="15" font-weight="bold" fill="#0b4f8f" text-anchor="end">4c</text>
+<text x="320" y="155" font-size="15" font-weight="bold" fill="#0b4f8f" text-anchor="end">+ 2m</text>
+<text x="350" y="155" font-size="15" fill="#0b4f8f" text-anchor="middle">=</text>
+<text x="430" y="155" font-size="15" font-weight="bold" fill="#0b4f8f" text-anchor="end">100</text>
+<line x1="160" y1="172" x2="440" y2="172" stroke="#17202a" stroke-width="2"/>
+<rect x="0" y="180" width="450" height="30" rx="4" fill="#e4f4ea"/>
+<text x="8" y="200" font-size="13" font-weight="bold" fill="#2e7d32">somando</text>
+<text x="230" y="201" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="end">2c</text>
+<text x="320" y="201" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="end">0</text>
+<text x="350" y="201" font-size="15" fill="#2e7d32" text-anchor="middle">=</text>
+<text x="430" y="201" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="end">40</text>
+<text x="380" y="228" font-size="12" fill="#b3261e" text-anchor="end">−2m + 2m = 0: o m sumiu</text>
+<rect x="465" y="100" width="155" height="110" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="542" y="130" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">c = 40 ÷ 2 = 20</text>
+<text x="542" y="160" font-size="13" fill="#17202a" text-anchor="middle">volte à equação 1:</text>
+<text x="542" y="188" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">m = 30 − 20 = 10</text>
+</svg>
+
+<h4>3. Suposição ("se todos fossem...")</h4>
+<div class="exemplo">
+<p>Um caixa tem 25 cédulas, só de R$ 10,00 e de R$ 50,00, somando R$ 650,00. Quantas são de R$ 50,00?</p>
+<ol>
+<li>Suponha que todas fossem de R$ 10,00: 25 × 10 = 250.</li>
+<li>Falta: 650 − 250 = 400.</li>
+<li>Cada cédula de 10 trocada por uma de 50 acrescenta 50 − 10 = 40.</li>
+<li>Trocas: 400 ÷ 40 = <strong>10 cédulas de R$ 50,00</strong> (e 15 de R$ 10,00).</li>
+<li>Conferência: 10 × 50 + 15 × 10 = 500 + 150 = 650.</li>
+</ol>
+</div>
+
+<h4>Atalho: soma e diferença</h4>
+<div class="exemplo">
+<p>Duas compras com os mesmos preços: 2 canetas e 3 pastas por R$ 26,00; 3 canetas e 2 pastas por R$ 24,00. Preço da caneta (c) e da pasta (p)?</p>
+<ol>
+<li>Some as duas: 5c + 5p = 50 → c + p = 10.</li>
+<li>Subtraia a primeira da segunda: c − p = 24 − 26 = −2.</li>
+<li>Some as duas novas: 2c = 10 − 2 = 8 → c = <strong>R$ 4,00</strong>.</li>
+<li>p = 10 − 4 = <strong>R$ 6,00</strong>. Conferência: 2 × 4 + 3 × 6 = 26.</li>
+</ol>
+</div>
+
+<h3>Trabalho em conjunto</h3>
+<p>Quem faz um serviço em 6 horas faz <strong>1/6 do serviço por hora</strong>: esse é o seu <strong>ritmo</strong>. Trabalhando juntos, os ritmos se <strong>somam</strong>; quem atrapalha (um ralo, uma saída) tem o ritmo <strong>subtraído</strong>. No fim, tempo = 1 ÷ ritmo total. Truque visual: corte o serviço em um número de partes que seja o MMC dos tempos.</p>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Trabalho em conjunto com o serviço cortado em 12 partes, o MMC de 6 e 4. A sozinho leva 6 horas, então faz 2 partes por hora; B sozinho leva 4 horas, então faz 3 partes por hora. Na barra de 12 partes: na primeira hora, 2 partes de A em azul e 3 de B em verde, 5 partes; na segunda hora, mais 5 partes; faltam 2 partes. As 2 partes, a 5 partes por hora, levam dois quintos de hora, 0,4 vezes 60, igual a 24 minutos. Tempo total: 2 horas e 24 minutos.</title>
+<text x="310" y="20" font-size="13" fill="#0b4f8f" text-anchor="middle">A sozinho: 6 h → 12 ÷ 6 = 2 partes por hora</text>
+<text x="310" y="42" font-size="13" fill="#2e7d32" text-anchor="middle">B sozinho: 4 h → 12 ÷ 4 = 3 partes por hora · juntos: 5 partes por hora</text>
+<rect x="40" y="56" width="45" height="40" fill="#0b4f8f" stroke="#ffffff" stroke-width="2"/>
+<rect x="85" y="56" width="45" height="40" fill="#0b4f8f" stroke="#ffffff" stroke-width="2"/>
+<rect x="130" y="56" width="45" height="40" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/>
+<rect x="175" y="56" width="45" height="40" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/>
+<rect x="220" y="56" width="45" height="40" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/>
+<rect x="265" y="56" width="45" height="40" fill="#0b4f8f" stroke="#ffffff" stroke-width="2"/>
+<rect x="310" y="56" width="45" height="40" fill="#0b4f8f" stroke="#ffffff" stroke-width="2"/>
+<rect x="355" y="56" width="45" height="40" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/>
+<rect x="400" y="56" width="45" height="40" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/>
+<rect x="445" y="56" width="45" height="40" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/>
+<rect x="490" y="56" width="45" height="40" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<rect x="535" y="56" width="45" height="40" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<g font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<text x="62" y="81">A</text><text x="107" y="81">A</text><text x="152" y="81">B</text><text x="197" y="81">B</text><text x="242" y="81">B</text>
+<text x="287" y="81">A</text><text x="332" y="81">A</text><text x="377" y="81">B</text><text x="422" y="81">B</text><text x="467" y="81">B</text>
+</g>
+<text x="512" y="81" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">?</text>
+<text x="557" y="81" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">?</text>
+<line x1="42" y1="104" x2="263" y2="104" stroke="#17202a" stroke-width="2"/>
+<line x1="267" y1="104" x2="488" y2="104" stroke="#17202a" stroke-width="2"/>
+<line x1="492" y1="104" x2="578" y2="104" stroke="#b5562b" stroke-width="2"/>
+<text x="152" y="124" font-size="13" fill="#17202a" text-anchor="middle">1ª hora: 5 partes</text>
+<text x="377" y="124" font-size="13" fill="#17202a" text-anchor="middle">2ª hora: 5 partes</text>
+<text x="535" y="124" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">faltam 2</text>
+<text x="310" y="166" font-size="13" fill="#17202a" text-anchor="middle">as 2 partes que faltam, a 5 partes por hora: 2/5 h = 0,4 × 60 = 24 min</text>
+<text x="310" y="194" font-size="13" fill="#455a64" text-anchor="middle">pela fórmula: 1/6 + 1/4 = 2/12 + 3/12 = 5/12; tempo = 12/5 h = 2,4 h</text>
+<rect x="160" y="208" width="300" height="36" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="310" y="232" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">tempo total: 2h24min</text>
+</svg>
+
+<ul>
+<li>Juntos, o tempo é sempre <strong>menor</strong> que o do mais rápido sozinho (aqui, menor que 4 h). Se sua conta deu mais, errou.</li>
+<li>Atalho para dois: tempo juntos = (produto dos tempos) ÷ (soma dos tempos) = (6 × 4) ÷ (6 + 4) = 24 ÷ 10 = 2,4 h.</li>
+<li>Hora decimal vira minuto multiplicando por 60: 2,4 h = 2 h + 0,4 × 60 min = 2h24min.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Quem atrapalha:</strong> uma torneira enche um tanque em 4 h; um ralo, sozinho, o esvaziaria em 12 h. Com os dois abertos, em quanto tempo o tanque vazio enche?</p>
+<ol>
+<li>Ritmo da torneira: +1/4 por hora. Ritmo do ralo: −1/12 por hora.</li>
+<li>Ritmo total: 1/4 − 1/12 = 3/12 − 1/12 = 2/12 = 1/6 por hora.</li>
+<li>Tempo: 1 ÷ 1/6 = <strong>6 h</strong>.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p><strong>Alguém sai no meio:</strong> A faz um serviço em 6 h e B em 12 h. Trabalham juntos por 2 h; depois A sai e B termina sozinho. Quanto tempo durou o serviço?</p>
+<ol>
+<li>Juntos: 1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4 por hora.</li>
+<li>Em 2 h fizeram 2 × 1/4 = 1/2 do serviço. Falta 1/2.</li>
+<li>B sozinho: 1/2 ÷ 1/12 = 1/2 × 12 = 6 h.</li>
+<li>Total: 2 h + 6 h = <strong>8 h</strong> (não esqueça as 2 h do começo).</li>
+</ol>
+</div>
+
+<h3>Médias</h3>
+<p>A <strong>média aritmética</strong> é a soma dos valores dividida pela quantidade de valores. A ideia que resolve quase tudo: <strong>média × quantidade = soma</strong>. Quando alguém entra ou sai, trabalhe com as somas, nunca com as médias direto.</p>
+
+<div class="exemplo">
+<p><strong>Média simples e "quanto falta":</strong> um servidor tirou 6, 8 e 7 em três provas e quer média 7,5 nas quatro. Quanto precisa na quarta?</p>
+<ol>
+<li>Média das três: (6 + 8 + 7) ÷ 3 = 21 ÷ 3 = 7.</li>
+<li>Soma que a média 7,5 exige nas quatro provas: 7,5 × 4 = 30.</li>
+<li>Já tem 21; falta 30 − 21 = <strong>9</strong>.</li>
+</ol>
+</div>
+
+<h4>Média ponderada</h4>
+<p>Cada valor tem um <strong>peso</strong> (quanto ele conta). Multiplique cada valor pelo seu peso, some tudo e divida pela <strong>soma dos pesos</strong> (não pela quantidade de valores).</p>
+<table>
+<thead><tr><th>Prova</th><th>Nota</th><th>Peso</th></tr></thead>
+<tbody>
+<tr><td>objetiva</td><td>6</td><td>3</td></tr>
+<tr><td>discursiva</td><td>8</td><td>2</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<ol>
+<li>Nota × peso: 6 × 3 = 18 e 8 × 2 = 16.</li>
+<li>Soma: 18 + 16 = 34. Soma dos pesos: 3 + 2 = 5.</li>
+<li>Média ponderada: 34 ÷ 5 = <strong>6,8</strong> (a média simples daria 7, que está errada aqui).</li>
+<li>Ao contrário: para média ponderada 7, com 6 na objetiva, a discursiva d precisa de (18 + 2d) ÷ 5 = 7 → 18 + 2d = 35 → 2d = 17 → d = <strong>8,5</strong>.</li>
+</ol>
+</div>
+
+<h4>Entrou ou saiu alguém: a soma é que manda</h4>
+
+<svg viewBox="0 0 620 196" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Esquema de média com alguém que entra. Antes: 10 servidores com média de 3.000 reais; soma 10 vezes 3.000 igual a 30.000. Depois: 11 servidores com média de 3.200 reais; soma 11 vezes 3.200 igual a 35.200. Quem entrou ganha a diferença das somas: 35.200 menos 30.000 igual a 5.200 reais. Regra: da média para a soma, multiplique pela quantidade; da soma para a média, divida.</title>
+<rect x="0" y="10" width="180" height="128" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="90" y="34" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">DEPOIS</text>
+<text x="90" y="58" font-size="13" fill="#17202a" text-anchor="middle">11 servidores</text>
+<text x="90" y="80" font-size="13" fill="#17202a" text-anchor="middle">média 3.200</text>
+<text x="90" y="104" font-size="13" fill="#17202a" text-anchor="middle">soma = 11 × 3.200</text>
+<text x="90" y="126" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">= 35.200</text>
+<text x="210" y="80" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">−</text>
+<rect x="240" y="10" width="180" height="128" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<text x="330" y="34" font-size="14" font-weight="bold" fill="#6a3d9a" text-anchor="middle">ANTES</text>
+<text x="330" y="58" font-size="13" fill="#17202a" text-anchor="middle">10 servidores</text>
+<text x="330" y="80" font-size="13" fill="#17202a" text-anchor="middle">média 3.000</text>
+<text x="330" y="104" font-size="13" fill="#17202a" text-anchor="middle">soma = 10 × 3.000</text>
+<text x="330" y="126" font-size="14" font-weight="bold" fill="#6a3d9a" text-anchor="middle">= 30.000</text>
+<text x="450" y="80" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">=</text>
+<rect x="480" y="10" width="140" height="128" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="550" y="44" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">QUEM</text>
+<text x="550" y="66" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">ENTROU</text>
+<text x="550" y="104" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">5.200</text>
+<text x="310" y="166" font-size="13" fill="#17202a" text-anchor="middle">média → soma: multiplique pela quantidade · soma → média: divida</text>
+<text x="310" y="188" font-size="13" fill="#b3261e" text-anchor="middle">atenção à quantidade: antes eram 10, depois são 11</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Saiu alguém:</strong> a média de idade de 8 técnicos era 30 anos. Um deles foi transferido, e a média dos 7 que ficaram passou a 29 anos. Quantos anos tem quem saiu?</p>
+<ol>
+<li>Soma antes: 8 × 30 = 240.</li>
+<li>Soma depois: 7 × 29 = 203.</li>
+<li>Quem saiu: 240 − 203 = <strong>37 anos</strong>.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p><strong>Juntar dois grupos:</strong> um grupo de 20 pessoas tem média de idade 30, e outro de 10 pessoas tem média 21. Qual a média das 30 pessoas?</p>
+<ol>
+<li>Somas: 20 × 30 = 600 e 10 × 21 = 210.</li>
+<li>Soma total: 600 + 210 = 810; pessoas: 20 + 10 = 30.</li>
+<li>Média: 810 ÷ 30 = <strong>27</strong>. (A "média das médias", (30 + 21) ÷ 2 = 25,5, está errada: os grupos têm tamanhos diferentes.)</li>
+</ol>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 10 foram de equações e problemas de 1º grau, e a média apareceu em 4. As alternativas erradas das questões deste capítulo nascem dos enganos abaixo.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "3x − 14 = 2x + 22, então x = 22 − 14". ✔ <strong>Certo:</strong> o −14 passa para o outro lado como +14: x = 22 + 14 = 36.</li>
+<li>✘ <strong>Errado:</strong> "achei o x, essa é a resposta". ✔ <strong>Certo:</strong> releia a pergunta; ela pode pedir outra quantidade (2x − 30, a idade do outro, o total).</li>
+<li>✘ <strong>Errado:</strong> "R$ 600,00 a mais que o dobro de x = x + 600". ✔ <strong>Certo:</strong> é 2x + 600.</li>
+<li>✘ <strong>Errado:</strong> "daqui a 10 anos: somo 10 só na idade do mais novo". ✔ <strong>Certo:</strong> o tempo passa para todos: some 10 nas duas idades.</li>
+<li>✘ <strong>Errado:</strong> "A deu 15 a B, então a diferença entre eles cai 15". ✔ <strong>Certo:</strong> cai 30, porque A perde 15 e B ganha 15.</li>
+<li>✘ <strong>Errado:</strong> "juntos, quem leva 6 h e quem leva 4 h levam 5 h, a média". ✔ <strong>Certo:</strong> some os ritmos: juntos levam menos que o mais rápido (2h24min).</li>
+<li>✘ <strong>Errado:</strong> "com um ralo aberto, somo os ritmos". ✔ <strong>Certo:</strong> o ralo atrapalha: subtraia o ritmo dele.</li>
+<li>✘ <strong>Errado:</strong> "2,4 h = 2h40min". ✔ <strong>Certo:</strong> 0,4 × 60 = 24 min: 2h24min.</li>
+<li>✘ <strong>Errado:</strong> "média ponderada: somo as notas e divido por 2". ✔ <strong>Certo:</strong> multiplique cada nota pelo peso e divida pela soma dos pesos.</li>
+<li>✘ <strong>Errado:</strong> "a média de dois grupos é a média das médias". ✔ <strong>Certo:</strong> some as somas e divida pelo total de pessoas.</li>
+<li>✘ <strong>Errado:</strong> "um dos 8 técnicos saiu; a nova soma é 8 × a nova média". ✔ <strong>Certo:</strong> a nova soma usa a nova quantidade, 7.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Roteiro: ler, chamar de x, escrever o resto em função de x, montar a igualdade, resolver, responder o que foi pedido, conferir.</li>
+<li>Balança: o que faz de um lado, faz do outro; quem passa para o outro lado troca a operação.</li>
+<li>Frações na equação: multiplique tudo pelo MMC dos denominadores.</li>
+<li>Sequência de gastos com a sobra no fim: volte de trás para frente com a operação contrária.</li>
+<li>Idades: tabela hoje × daqui a n anos; some n nas duas idades; a diferença nunca muda.</li>
+<li>"Dá e ficam iguais": a diferença cai o dobro do que foi dado.</li>
+<li>Sistemas: substituição, adição (uma letra some) ou suposição ("se todos fossem...").</li>
+<li>Trabalho em conjunto: ritmo = 1/tempo; some os ritmos (subtraia quem atrapalha); tempo = 1 ÷ ritmo total; juntos é menos que o mais rápido.</li>
+<li>Média = soma ÷ quantidade; média × quantidade = soma. Entrou ou saiu alguém: compare as somas.</li>
+<li>Média ponderada: some nota × peso e divida pela soma dos pesos.</li>
+</ul>
+</div>

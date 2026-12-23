@@ -1,4 +1,13 @@
 <h2>Conjuntos e diagramas de Venn</h2>
+<p class="marca">● Prioridade 2 · item 6 do programa (raciocínio matemático) · na amostra da FCC: 3 de 39 · ordem de estudo: 6º.</p>
+
+<h3>Como a banca cobra</h3>
+<ul>
+<li>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 3 foram de conjuntos.</li>
+<li>O formato da amostra: enunciado longo, com uma situação de trabalho (mediana de 286 caracteres), e alternativas com números (35 das 39 questões).</li>
+<li>Por isso o foco deste capítulo é a contagem com diagrama de Venn: quem está em um grupo, em dois, em todos ou em nenhum.</li>
+<li>As questões deste capítulo são inéditas, escritas no formato da amostra.</li>
+</ul>
 
 <p>Conjunto é um agrupamento de objetos, chamados <strong>elementos</strong>. Os servidores de um setor, os números pares e os sistemas instalados num computador são exemplos de conjuntos. Este capítulo mostra a linguagem dos conjuntos, as operações entre eles e os problemas de pesquisa em que as pessoas marcam mais de uma opção.</p>
 
@@ -20,20 +29,35 @@
 <tr><td>⊄</td><td>não está contido</td><td>{1, 5} ⊄ A</td></tr>
 </tbody>
 </table>
-<p>Regra prática: <strong>∈ liga elemento a conjunto</strong>; <strong>⊂ liga conjunto a conjunto</strong>. Por isso "2 ∈ A" está certo e "{2} ∈ A" está errado (o certo é {2} ⊂ A). B ⊂ A quer dizer que todo elemento de B também está em A; nesse caso, B é <strong>subconjunto</strong> de A.</p>
+<ul>
+<li><strong>X ∈ A</strong> é verdade quando X aparece, do jeito que está escrito, na lista de elementos de A.</li>
+<li><strong>B ⊂ A</strong> é verdade quando cada elemento de B também é elemento de A. Nesse caso, B é <strong>subconjunto</strong> de A.</li>
+<li>Um conjunto também pode ser <strong>elemento</strong> de outro conjunto. Por isso, não decida pelo formato ("tem chaves, então é ⊂"): decida olhando a lista de elementos.</li>
+</ul>
+
+<div class="exemplo">
+<p>Seja B = {{1}, 2}. Quais destas são verdadeiras: {1} ∈ B; 1 ∈ B; {2} ⊂ B; {1} ⊂ B?</p>
+<ol>
+<li>Lista de elementos de B: o conjunto {1} e o número 2. São só 2 elementos.</li>
+<li>{1} ∈ B: o {1} aparece na lista. <strong>Verdadeira.</strong></li>
+<li>1 ∈ B: o número 1 sozinho não aparece na lista (ele está dentro do {1}). <strong>Falsa.</strong></li>
+<li>{2} ⊂ B: o único elemento de {2} é o 2, e 2 está na lista de B. <strong>Verdadeira.</strong></li>
+<li>{1} ⊂ B: o único elemento de {1} é o número 1, e o número 1 não está na lista de B. <strong>Falsa.</strong></li>
+</ol>
+</div>
 
 <h3>Quantos subconjuntos existem</h3>
 <p>Um conjunto com n elementos tem <strong>2<sup>n</sup> subconjuntos</strong>. O motivo: para montar um subconjunto, cada elemento tem 2 escolhas, entrar ou não entrar.</p>
 
 <div class="exemplo">
-<p>Quais são os subconjuntos de A = {a, b, c}?</p>
+<p>Quais são os subconjuntos de A = {a, b, c}? Quantos têm pelo menos 2 elementos?</p>
 <ol>
 <li>n = 3, então são 2<sup>3</sup> = 8 subconjuntos.</li>
-<li>Sem elementos: ∅.</li>
-<li>Com 1 elemento: {a}, {b}, {c}.</li>
-<li>Com 2 elementos: {a, b}, {a, c}, {b, c}.</li>
-<li>Com 3 elementos: {a, b, c}, o próprio A.</li>
-<li>Total: 1 + 3 + 3 + 1 = <strong>8</strong>.</li>
+<li>Sem elementos: ∅ (1 subconjunto).</li>
+<li>Com 1 elemento: {a}, {b}, {c} (3).</li>
+<li>Com 2 elementos: {a, b}, {a, c}, {b, c} (3).</li>
+<li>Com 3 elementos: {a, b, c}, o próprio A (1).</li>
+<li>Total: 1 + 3 + 3 + 1 = <strong>8</strong>. Com pelo menos 2 elementos: 8 − 1 − 3 = <strong>4</strong>.</li>
 </ol>
 </div>
 
@@ -74,23 +98,57 @@
 </ol>
 </div>
 
-<svg viewBox="0 0 420 200" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Diagrama de Venn com dois conjuntos: só Linux 28, Linux e Windows 12, só Windows 18 e 12 fora dos dois círculos</title>
-<rect x="5" y="5" width="410" height="190" fill="none" stroke="#555"/>
-<circle cx="160" cy="105" r="75" fill="#dbeafe" fill-opacity="0.6" stroke="#1f4e79" stroke-width="2"/>
-<circle cx="260" cy="105" r="75" fill="#fbeee6" fill-opacity="0.6" stroke="#b5562b" stroke-width="2"/>
-<text x="95" y="25" font-size="14" fill="#1f4e79">Linux</text>
-<text x="290" y="25" font-size="14" fill="#b5562b">Windows</text>
-<text x="112" y="110" font-size="16" fill="#222">28</text>
-<text x="200" y="110" font-size="16" fill="#222">12</text>
-<text x="288" y="110" font-size="16" fill="#222">18</text>
-<text x="330" y="185" font-size="13" fill="#222">Nenhum: 12</text>
+<svg viewBox="0 0 620 210" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Diagrama de Venn com dois conjuntos dentro do universo de 70 servidores: só Linux 28, Linux e Windows 12 no meio, só Windows 18, e 12 fora dos dois círculos.</title>
+<rect x="100" y="8" width="420" height="196" rx="6" fill="none" stroke="#455a64" stroke-width="1.5"/>
+<circle cx="265" cy="110" r="78" fill="#e3eef9" fill-opacity="0.7" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="355" cy="110" r="78" fill="#fdecd9" fill-opacity="0.7" stroke="#b5562b" stroke-width="2"/>
+<text x="150" y="36" font-size="14" font-weight="bold" fill="#0b4f8f">Linux 40</text>
+<text x="400" y="36" font-size="14" font-weight="bold" fill="#b5562b">Windows 30</text>
+<text x="230" y="116" font-size="15" font-weight="bold" fill="#0b4f8f" text-anchor="middle">28</text>
+<text x="310" y="116" font-size="15" font-weight="bold" fill="#6a3d9a" text-anchor="middle">12</text>
+<text x="390" y="116" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="middle">18</text>
+<text x="505" y="194" font-size="13" fill="#17202a" text-anchor="end">Nenhum: 12</text>
+<text x="115" y="194" font-size="13" fill="#455a64">U = 70</text>
 </svg>
+
+<div class="exemplo">
+<p>Ao contrário: num setor de 60 servidores, 38 usam a VPN, 30 usam o webmail e 5 não usam nenhum dos dois. Quantos usam os dois?</p>
+<ol>
+<li>Pelo menos um: 60 − 5 = 55.</li>
+<li>Soma dos grupos: 38 + 30 = 68. Passou de 55 porque quem usa os dois foi contado duas vezes.</li>
+<li>Os dois: 68 − 55 = <strong>13</strong>.</li>
+<li>Conferência: só VPN 25, os dois 13, só webmail 17, nenhum 5; 25 + 13 + 17 + 5 = 60.</li>
+</ol>
+</div>
+
+<h4>Contar múltiplos com conjuntos</h4>
+<ul>
+<li>De 1 a N, a quantidade de múltiplos de k é a parte inteira de N ÷ k.</li>
+<li>Ser múltiplo de a <strong>e</strong> de b é ser múltiplo do MMC(a, b). Para 4 e 6, o MMC é 12 (e não 24).</li>
+<li>"Múltiplo de a <strong>ou</strong> de b" é uma união: use a inclusão-exclusão.</li>
+</ul>
+
+<div class="exemplo">
+<p>De 1 a 100, quantos números são múltiplos de 4 ou de 6?</p>
+<ol>
+<li>Múltiplos de 4: 100 ÷ 4 = 25.</li>
+<li>Múltiplos de 6: 100 ÷ 6 = 16,6...; parte inteira: 16.</li>
+<li>Múltiplos dos dois = múltiplos de 12: 100 ÷ 12 = 8,3...; parte inteira: 8.</li>
+<li>União: 25 + 16 − 8 = <strong>33</strong>.</li>
+</ol>
+</div>
 
 <h3>Três conjuntos</h3>
 <p>Com três conjuntos, a fórmula ganha mais termos:</p>
 <p><strong>n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C)</strong></p>
-<p>Na prática, o caminho mais seguro é desenhar o diagrama e <strong>preencher do centro para fora</strong>: primeiro a região dos três, depois as regiões de exatamente dois, depois as de um só e, por fim, quem está fora de todos.</p>
+<p>Na prática, o caminho mais seguro é desenhar o diagrama e <strong>preencher de dentro para fora</strong>, em quatro passos:</p>
+<ol>
+<li>a região dos três (o centro);</li>
+<li>as regiões de exatamente dois: cada interseção dada menos o centro;</li>
+<li>as regiões de um só: cada total menos as três regiões já preenchidas dentro dele;</li>
+<li>quem está fora de todos: o total da pesquisa menos a soma das sete regiões.</li>
+</ol>
 
 <div class="exemplo">
 <p>Numa pesquisa com 100 servidores sobre cursos já feitos: 45 fizeram Python (P), 40 Redes (R), 35 Segurança (S); 15 fizeram P e R, 12 fizeram P e S, 10 fizeram R e S; 5 fizeram os três.</p>
@@ -104,42 +162,79 @@
 </ol>
 </div>
 
-<svg viewBox="0 0 420 330" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Diagrama de Venn com três conjuntos: centro 5; só Python e Redes 10; só Python e Segurança 7; só Redes e Segurança 5; só Python 23; só Redes 20; só Segurança 18; nenhum 12</title>
-<rect x="5" y="5" width="410" height="320" fill="none" stroke="#555"/>
-<circle cx="160" cy="120" r="85" fill="#dbeafe" fill-opacity="0.6" stroke="#1f4e79" stroke-width="2"/>
-<circle cx="260" cy="120" r="85" fill="#fbeee6" fill-opacity="0.6" stroke="#b5562b" stroke-width="2"/>
-<circle cx="210" cy="205" r="85" fill="#e6f2e6" fill-opacity="0.6" stroke="#2e7d32" stroke-width="2"/>
-<text x="40" y="30" font-size="14" fill="#1f4e79">Python</text>
-<text x="330" y="30" font-size="14" fill="#b5562b">Redes</text>
-<text x="290" y="305" font-size="14" fill="#2e7d32">Segurança</text>
-<text x="112" y="105" font-size="16" fill="#222">23</text>
-<text x="290" y="105" font-size="16" fill="#222">20</text>
-<text x="202" y="265" font-size="16" fill="#222">18</text>
-<text x="200" y="90" font-size="16" fill="#222">10</text>
-<text x="150" y="190" font-size="16" fill="#222">7</text>
-<text x="255" y="190" font-size="16" fill="#222">5</text>
-<text x="205" y="155" font-size="16" fill="#222">5</text>
-<text x="20" y="310" font-size="13" fill="#222">Nenhum: 12</text>
+<svg viewBox="0 0 620 360" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Diagrama de Venn de três conjuntos preenchido de dentro para fora, em quatro passos coloridos. Passo 1, roxo: centro dos três igual a 5. Passo 2, laranja: exatamente dois, Python e Redes 15 menos 5 igual a 10, Python e Segurança 12 menos 5 igual a 7, Redes e Segurança 10 menos 5 igual a 5. Passo 3, azul: só um, Python 45 menos 10 menos 7 menos 5 igual a 23, Redes 40 menos 10 menos 5 menos 5 igual a 20, Segurança 35 menos 7 menos 5 menos 5 igual a 18. Passo 4, verde: fora de todos, a soma das sete regiões dá 88 e 100 menos 88 igual a 12.</title>
+<text x="310" y="18" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Preencha de dentro para fora, na ordem das cores</text>
+<rect x="4" y="30" width="352" height="324" rx="6" fill="none" stroke="#455a64" stroke-width="1.5"/>
+<circle cx="135" cy="140" r="90" fill="#e3eef9" fill-opacity="0.7" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="225" cy="140" r="90" fill="#fdecd9" fill-opacity="0.7" stroke="#b5562b" stroke-width="2"/>
+<circle cx="180" cy="220" r="90" fill="#e4f4ea" fill-opacity="0.7" stroke="#2e7d32" stroke-width="2"/>
+<text x="16" y="52" font-size="13" font-weight="bold" fill="#0b4f8f">Python 45</text>
+<text x="344" y="52" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="end">Redes 40</text>
+<text x="346" y="344" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="end">Segurança 35</text>
+<text x="180" y="174" font-size="15" font-weight="bold" fill="#6a3d9a" text-anchor="middle">5</text>
+<text x="180" y="108" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="middle">10</text>
+<text x="128" y="206" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="middle">7</text>
+<text x="232" y="206" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="middle">5</text>
+<text x="92" y="128" font-size="15" font-weight="bold" fill="#0b4f8f" text-anchor="middle">23</text>
+<text x="268" y="128" font-size="15" font-weight="bold" fill="#0b4f8f" text-anchor="middle">20</text>
+<text x="180" y="270" font-size="15" font-weight="bold" fill="#0b4f8f" text-anchor="middle">18</text>
+<text x="20" y="342" font-size="14" font-weight="bold" fill="#2e7d32">fora: 12</text>
+<rect x="368" y="30" width="250" height="50" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="380" y="50" font-size="13" font-weight="bold" fill="#6a3d9a">1º Centro (os três)</text>
+<text x="380" y="70" font-size="12" fill="#17202a">dado no enunciado: 5</text>
+<rect x="368" y="88" width="250" height="86" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="1.5"/>
+<text x="380" y="108" font-size="13" font-weight="bold" fill="#b5562b">2º Exatamente dois</text>
+<text x="380" y="128" font-size="12" fill="#17202a">Python e Redes: 15 − 5 = 10</text>
+<text x="380" y="146" font-size="12" fill="#17202a">Python e Segur.: 12 − 5 = 7</text>
+<text x="380" y="164" font-size="12" fill="#17202a">Redes e Segur.: 10 − 5 = 5</text>
+<rect x="368" y="182" width="250" height="86" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="380" y="202" font-size="13" font-weight="bold" fill="#0b4f8f">3º Só um</text>
+<text x="380" y="222" font-size="12" fill="#17202a">Python: 45 − 10 − 7 − 5 = 23</text>
+<text x="380" y="240" font-size="12" fill="#17202a">Redes: 40 − 10 − 5 − 5 = 20</text>
+<text x="380" y="258" font-size="12" fill="#17202a">Segur.: 35 − 7 − 5 − 5 = 18</text>
+<rect x="368" y="276" width="250" height="78" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="380" y="296" font-size="13" font-weight="bold" fill="#2e7d32">4º Fora de todos</text>
+<text x="380" y="316" font-size="12" fill="#17202a">soma das 7 regiões: 88</text>
+<text x="380" y="336" font-size="12" fill="#17202a">100 − 88 = 12</text>
 </svg>
 
+<div class="exemplo">
+<p>Achar o centro: numa turma de 100 servidores, 50 fizeram o curso A, 40 o B e 30 o C; 20 fizeram A e B, 15 fizeram A e C, 10 fizeram B e C, e 20 não fizeram nenhum. Quantos fizeram os três?</p>
+<ol>
+<li>Pelo menos um curso: 100 − 20 = 80.</li>
+<li>Fórmula com o centro desconhecido (x): 80 = 50 + 40 + 30 − 20 − 15 − 10 + x.</li>
+<li>Conta: 50 + 40 + 30 = 120; 120 − 45 = 75; então 80 = 75 + x.</li>
+<li>x = 80 − 75 = <strong>5</strong>.</li>
+<li>Conferência pelo diagrama: centro 5; só A e B 15, só A e C 10, só B e C 5; só A 20, só B 15, só C 10; 5 + 15 + 10 + 5 + 20 + 15 + 10 = 80.</li>
+</ol>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 3 foram de conjuntos. Nas questões deste capítulo, escritas no formato da amostra, as alternativas erradas saem de enganos como estes:</p>
 <div class="atencao">
 <ul>
-<li><strong>Pegadinha:</strong> "45 fizeram Python" inclui quem fez Python junto com outros cursos; "só Python" é outra conta.</li>
-<li>"Pelo menos um" = união; "nenhum" = total menos a união.</li>
-<li>"Exatamente dois" não inclui o centro; "pelo menos dois" inclui.</li>
-<li>Nunca comece pelas regiões de fora: sem descontar o centro, a conta sai errada.</li>
-<li>No fim, some todas as regiões e confira se dá o total da pesquisa.</li>
+<li>✘ <strong>Errado:</strong> "45 fizeram Python, então só Python são 45". ✔ <strong>Certo:</strong> os 45 incluem quem fez Python junto com outros cursos; só Python é 45 menos as regiões de dentro.</li>
+<li>✘ <strong>Errado:</strong> "Pelo menos um é 40 + 30". ✔ <strong>Certo:</strong> some e tire a interseção: 40 + 30 − 12, porque quem está nos dois foi contado duas vezes.</li>
+<li>✘ <strong>Errado:</strong> "Os dois = soma dos grupos − total da pesquisa". ✔ <strong>Certo:</strong> primeiro tire do total quem não está em nenhum; só depois compare com a soma.</li>
+<li>✘ <strong>Errado:</strong> "Exatamente dois = soma das interseções dadas". ✔ <strong>Certo:</strong> tire o centro de cada interseção; "exatamente dois" não inclui quem está nos três.</li>
+<li>✘ <strong>Errado:</strong> "Começo pelas regiões de fora". ✔ <strong>Certo:</strong> preencha de dentro para fora: centro, exatamente dois, só um, fora.</li>
+<li>✘ <strong>Errado:</strong> "Múltiplos de 4 e de 6 são os múltiplos de 24". ✔ <strong>Certo:</strong> são os múltiplos do MMC(4, 6) = 12.</li>
+<li>✘ <strong>Errado:</strong> "{1} tem chaves, então {1} ∈ B nunca pode ser verdade". ✔ <strong>Certo:</strong> em B = {{1}, 2}, o {1} é elemento de B; olhe a lista de elementos.</li>
+<li>✘ <strong>Errado:</strong> "Um conjunto de 5 elementos tem 31 subconjuntos". ✔ <strong>Certo:</strong> tem 2<sup>5</sup> = 32, contando o vazio e o próprio conjunto.</li>
 </ul>
 </div>
 
 <div class="resumo">
 <ul>
-<li>∈ e ∉ ligam elemento a conjunto; ⊂ e ⊄ ligam conjunto a conjunto.</li>
+<li>X ∈ A: X aparece na lista de elementos de A (um conjunto pode ser elemento de outro).</li>
+<li>B ⊂ A: todo elemento de B também é elemento de A.</li>
 <li>Um conjunto com n elementos tem 2<sup>n</sup> subconjuntos, incluindo ∅ e ele mesmo.</li>
 <li>União junta (ou), interseção pega o comum (e), diferença A − B tira de A o que está em B.</li>
 <li>Complementar: o que falta para completar o universo.</li>
-<li>n(A ∪ B) = n(A) + n(B) − n(A ∩ B).</li>
-<li>Com três conjuntos, preencha o diagrama do centro para fora e confira a soma.</li>
+<li>n(A ∪ B) = n(A) + n(B) − n(A ∩ B); "nenhum" = total − união.</li>
+<li>Os dois = soma dos grupos − (total − nenhum).</li>
+<li>Múltiplos de a ou de b até N: N ÷ a + N ÷ b − N ÷ MMC (partes inteiras).</li>
+<li>Três conjuntos: centro, exatamente dois, só um, fora; no fim, confira se a soma dá o total.</li>
 </ul>
 </div>

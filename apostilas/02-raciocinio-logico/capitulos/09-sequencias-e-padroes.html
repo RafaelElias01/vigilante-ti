@@ -1,6 +1,15 @@
 <h2>Sequências e padrões</h2>
+<p class="marca">● Prioridade 2 · item 6 do programa (raciocínio sequencial, orientação temporal, formação de conceitos, discriminação de elementos) · na amostra da FCC: 1 de 39 (padrão numérico com figura) · ordem de estudo: 9º.</p>
 
-<p>Uma sequência é uma lista em ordem: 1º termo, 2º termo, 3º termo e assim por diante. A questão mostra os primeiros termos e pede o próximo, ou um termo lá na frente. O trabalho é sempre o mesmo: <strong>descobrir a regra</strong> e depois aplicá-la. Este capítulo mostra as regras básicas e um roteiro para testar uma de cada vez.</p>
+<h3>Como a banca cobra</h3>
+<ul>
+<li>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 1 foi de padrão numérico com figura (contar o que a figura n tem).</li>
+<li>Formação de conceitos, discriminação de elementos e orientação temporal estão no item 6 do programa, mas nenhuma questão desse tipo apareceu na amostra.</li>
+<li>O formato da amostra: enunciado longo, com uma situação de trabalho (mediana de 286 caracteres), e alternativas com números (35 das 39 questões).</li>
+<li>As questões deste capítulo são inéditas, escritas no formato da amostra.</li>
+</ul>
+
+<p>Uma sequência é uma lista em ordem: 1º termo, 2º termo, 3º termo e assim por diante. A questão mostra os primeiros termos e pede o próximo, ou um termo lá na frente. O trabalho é sempre o mesmo: <strong>descobrir a regra</strong> e depois aplicá-la. Este capítulo mostra as regras básicas, um roteiro para testar uma de cada vez, as figuras que crescem, o calendário e as questões de "qual não pertence ao grupo".</p>
 
 <h3>Roteiro para descobrir a regra</h3>
 <ol>
@@ -35,12 +44,13 @@
 </div>
 
 <div class="exemplo">
-<p>Quais são os dois próximos termos de 1, 10, 3, 20, 5, 30, ...?</p>
+<p>Quais são os dois próximos termos de 1, 10, 3, 20, 5, 30, ...? E qual é o 14º termo?</p>
 <ol>
 <li>Posições ímpares (1º, 3º, 5º): 1, 3, 5. Crescem de 2 em 2.</li>
 <li>Posições pares (2º, 4º, 6º): 10, 20, 30. Crescem de 10 em 10.</li>
-<li>O 7º termo é ímpar: 5 + 2 = <strong>7</strong>.</li>
-<li>O 8º termo é par: 30 + 10 = <strong>40</strong>.</li>
+<li>O 7º termo é ímpar: 5 + 2 = <strong>7</strong>. O 8º termo é par: 30 + 10 = <strong>40</strong>.</li>
+<li>O 14º termo é de posição par: é o 7º termo da parte par (14 ÷ 2 = 7).</li>
+<li>Parte par: 10, 20, 30, ... o 7º é 7 × 10 = <strong>70</strong>.</li>
 </ol>
 </div>
 
@@ -60,29 +70,140 @@
 
 <p>Quando a conta passa de 26, o alfabeto recomeça: tire 26. Exemplo: três letras depois do Y dá 25 + 3 = 28, e 28 − 26 = 2, que é o <strong>B</strong>.</p>
 
-<h3>Figuras descritas em texto</h3>
-<p>Nas questões com figuras, conte quanto cada figura tem e transforme em sequência numérica. Depois procure a regra que liga o número da figura à quantidade.</p>
+<h3>Padrão numérico com figura</h3>
+<p>A figura cresce de uma etapa para a outra, e a questão pergunta quantos palitos, quadradinhos ou bolinhas tem uma figura lá na frente (a 20ª, a 50ª). Desenhar até lá não dá tempo. Faça assim:</p>
+<ol>
+<li>Conte as três primeiras figuras e escreva a sequência de números.</li>
+<li>Olhe a figura e separe o que é <strong>fixo</strong> do que <strong>entra a cada etapa</strong>.</li>
+<li>Escreva a regra da figura n e <strong>teste</strong> numa figura que você contou.</li>
+<li>Só então troque n pelo número pedido.</li>
+</ol>
 
-<svg viewBox="0 0 480 130" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Quadrados feitos de palitos: a figura 1 tem 1 quadrado e 4 palitos, a figura 2 tem 2 quadrados e 7 palitos, a figura 3 tem 3 quadrados e 10 palitos</title>
-<rect x="40" y="30" width="40" height="40" fill="#dbeafe" stroke="#1f4e79" stroke-width="2"/>
-<rect x="170" y="30" width="40" height="40" fill="#dbeafe" stroke="#1f4e79" stroke-width="2"/>
-<rect x="210" y="30" width="40" height="40" fill="#dbeafe" stroke="#1f4e79" stroke-width="2"/>
-<rect x="320" y="30" width="40" height="40" fill="#dbeafe" stroke="#1f4e79" stroke-width="2"/>
-<rect x="360" y="30" width="40" height="40" fill="#dbeafe" stroke="#1f4e79" stroke-width="2"/>
-<rect x="400" y="30" width="40" height="40" fill="#dbeafe" stroke="#1f4e79" stroke-width="2"/>
-<text x="5" y="100" font-size="13" fill="#222">Figura 1: 4 palitos</text>
-<text x="150" y="100" font-size="13" fill="#222">Figura 2: 7 palitos</text>
-<text x="315" y="100" font-size="13" fill="#222">Figura 3: 10 palitos</text>
+<svg viewBox="0 0 620 180" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quadrados lado a lado feitos de palitos. Figura 1: 4 palitos azuis. Figura 2: os 4 azuis do primeiro quadrado mais 3 verdes do quadrado novo, que aproveita um lado do anterior, total 7. Figura 3: 4 azuis mais 3 verdes mais 3 verdes, total 10. Regra: figura n tem 4 mais 3 vezes n menos 1, igual a 3n mais 1 palitos.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Cada quadrado novo aproveita um lado: entram só 3 palitos</text>
+<line x1="40" y1="40" x2="90" y2="40" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<line x1="40" y1="90" x2="90" y2="90" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<line x1="40" y1="40" x2="40" y2="90" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<line x1="90" y1="40" x2="90" y2="90" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<text x="65" y="116" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Figura 1: 4</text>
+<line x1="170" y1="40" x2="220" y2="40" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<line x1="170" y1="90" x2="220" y2="90" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<line x1="170" y1="40" x2="170" y2="90" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<line x1="220" y1="40" x2="220" y2="90" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<line x1="220" y1="40" x2="270" y2="40" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<line x1="220" y1="90" x2="270" y2="90" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<line x1="270" y1="40" x2="270" y2="90" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<text x="220" y="116" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Figura 2: 4 + 3 = 7</text>
+<line x1="360" y1="40" x2="410" y2="40" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<line x1="360" y1="90" x2="410" y2="90" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<line x1="360" y1="40" x2="360" y2="90" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<line x1="410" y1="40" x2="410" y2="90" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<line x1="410" y1="40" x2="460" y2="40" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<line x1="410" y1="90" x2="460" y2="90" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<line x1="460" y1="40" x2="460" y2="90" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<line x1="460" y1="40" x2="510" y2="40" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<line x1="460" y1="90" x2="510" y2="90" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<line x1="510" y1="40" x2="510" y2="90" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<text x="435" y="116" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Figura 3: 4 + 3 + 3 = 10</text>
+<line x1="20" y1="140" x2="50" y2="140" stroke="#0b4f8f" stroke-width="5" stroke-linecap="round"/>
+<text x="58" y="144" font-size="12" fill="#17202a">palitos do 1º quadrado: 4</text>
+<line x1="320" y1="140" x2="350" y2="140" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<text x="358" y="144" font-size="12" fill="#17202a">cada quadrado novo: 3 palitos</text>
+<text x="310" y="170" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Figura n: 4 + 3 × (n − 1) = 3n + 1</text>
 </svg>
 
 <div class="exemplo">
 <p>Quadrados lado a lado são montados com palitos, como no desenho. Quantos palitos tem a figura 20?</p>
 <ol>
 <li>Contagem: 4, 7, 10, ... A cada figura entram 3 palitos (o quadrado novo aproveita um lado do anterior).</li>
-<li>Regra: o primeiro quadrado usa 4 palitos e cada um dos outros usa 3. Com n quadrados: 4 + 3·(n − 1) = 3n + 1.</li>
+<li>Regra: o primeiro quadrado usa 4 palitos e cada um dos outros n − 1 quadrados usa 3: 4 + 3·(n − 1) = 3n + 1.</li>
 <li>Teste: figura 3 → 3·3 + 1 = 10. Confere.</li>
 <li>Figura 20 → 3·20 + 1 = <strong>61 palitos</strong>.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 620 214" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Moldura de ladrilhos em volta de um tapete quadrado. Figura 1: tapete de 1 por 1 e moldura de 8 ladrilhos, 4 cantos roxos e 4 laterais laranja. Figura 2: tapete de 2 por 2 e moldura de 12 ladrilhos, 4 cantos e 8 laterais. Figura 3: tapete de 3 por 3 e moldura de 16 ladrilhos, 4 cantos e 12 laterais. Regra: a figura n tem 4 cantos mais 4 vezes n laterais, isto é, 4n mais 4 ladrilhos.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Separe o que é fixo (cantos) do que cresce (lados)</text>
+<rect x="50" y="36" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<rect x="66" y="36" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="82" y="36" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<rect x="50" y="52" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="66" y="52" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="82" y="52" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="50" y="68" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<rect x="66" y="68" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="82" y="68" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<text x="74" y="138" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Figura 1: 8</text>
+<text x="74" y="156" font-size="12" fill="#17202a" text-anchor="middle">4 cantos + 4 × 1 = 8</text>
+<rect x="250" y="36" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<rect x="266" y="36" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="282" y="36" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="298" y="36" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<rect x="250" y="52" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="266" y="52" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="282" y="52" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="298" y="52" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="250" y="68" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="266" y="68" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="282" y="68" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="298" y="68" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="250" y="84" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<rect x="266" y="84" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="282" y="84" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="298" y="84" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<text x="282" y="138" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Figura 2: 12</text>
+<text x="282" y="156" font-size="12" fill="#17202a" text-anchor="middle">4 cantos + 4 × 2 = 12</text>
+<rect x="460" y="36" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<rect x="476" y="36" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="492" y="36" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="508" y="36" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="524" y="36" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<rect x="460" y="52" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="476" y="52" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="492" y="52" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="508" y="52" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="524" y="52" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="460" y="68" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="476" y="68" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="492" y="68" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="508" y="68" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="524" y="68" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="460" y="84" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="476" y="84" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="492" y="84" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="508" y="84" width="16" height="16" fill="#ffffff" stroke="#90a4ae" stroke-width="1"/>
+<rect x="524" y="84" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="460" y="100" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<rect x="476" y="100" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="492" y="100" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="508" y="100" width="16" height="16" fill="#fdecd9" stroke="#b5562b" stroke-width="1"/>
+<rect x="524" y="100" width="16" height="16" fill="#6a3d9a" stroke="#ffffff" stroke-width="1"/>
+<text x="500" y="138" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Figura 3: 16</text>
+<text x="500" y="156" font-size="12" fill="#17202a" text-anchor="middle">4 cantos + 4 × 3 = 16</text>
+<rect x="0" y="168" width="620" height="42" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="310" y="194" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">Figura n: 4 cantos (roxo) + 4 × n laterais (laranja) = 4n + 4</text>
+</svg>
+
+<div class="exemplo">
+<p>Um tapete quadrado de n × n placas recebe uma moldura de ladrilhos em volta, como no desenho. Quantos ladrilhos tem a moldura da figura 30?</p>
+<ol>
+<li>Contagem: 8, 12, 16, ... cresce de 4 em 4.</li>
+<li>Fixo: os 4 cantos. O que cresce: cada um dos 4 lados tem n ladrilhos (o tamanho do tapete).</li>
+<li>Regra: 4 + 4·n = 4n + 4. Teste: figura 2 → 4·2 + 4 = 12. Confere.</li>
+<li>Figura 30 → 4·30 + 4 = <strong>124 ladrilhos</strong>.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p>Quando a diferença também cresce: uma malha quadrada de n × n quadradinhos é feita de palitos (figura 1: 1 quadradinho; figura 2: 2 × 2; figura 3: 3 × 3). Quantos palitos tem a figura 4?</p>
+<ol>
+<li>Contagem: figura 1 = 4, figura 2 = 12, figura 3 = 24. Diferenças: 8 e 12 (crescem de 4 em 4).</li>
+<li>Pela estrutura: na figura n há n + 1 linhas de palitos deitados, cada uma com n palitos: (n + 1)·n.</li>
+<li>Há também n + 1 colunas de palitos em pé, cada uma com n palitos: mais (n + 1)·n.</li>
+<li>Regra: 2·n·(n + 1). Teste: figura 3 → 2·3·4 = 24. Confere.</li>
+<li>Figura 4 → 2·4·5 = <strong>40 palitos</strong> (pelas diferenças: 24 + 16 = 40).</li>
 </ol>
 </div>
 
@@ -106,7 +227,7 @@
 <h3>Progressão geométrica (PG)</h3>
 <p>PG é a sequência em que se multiplica sempre pelo mesmo número, também chamado <strong>razão</strong> (q).</p>
 <ul>
-<li><strong>Termo geral:</strong> a<sub>n</sub> = a<sub>1</sub>·q<sup>n − 1</sup></li>
+<li><strong>Termo geral:</strong> a<sub>n</sub> = a<sub>1</sub>·q<sup>n − 1</sup> (do 1º ao n-ésimo termo há n − 1 multiplicações).</li>
 </ul>
 
 <div class="exemplo">
@@ -119,10 +240,11 @@
 </div>
 
 <h3>Ciclos e restos</h3>
-<p>Quando um padrão se repete sempre igual (cores, turnos, dias da semana), não é preciso escrever a lista inteira. Divida a posição pedida pelo tamanho do ciclo e olhe o <strong>resto</strong>:</p>
+<p>Quando um padrão se repete sempre igual (cores, turnos, plantões), não é preciso escrever a lista inteira. Divida a posição pedida pelo tamanho do ciclo e olhe o <strong>resto</strong>:</p>
 <ul>
 <li>resto 1 → primeiro elemento do ciclo; resto 2 → segundo; e assim por diante;</li>
-<li><strong>resto 0</strong> → <strong>último</strong> elemento do ciclo.</li>
+<li><strong>resto 0</strong> → <strong>último</strong> elemento do ciclo;</li>
+<li>o que decide é o resto, não o quociente.</li>
 </ul>
 
 <div class="exemplo">
@@ -134,7 +256,8 @@
 </ol>
 </div>
 
-<p>Dias da semana formam um ciclo de 7. Para saber o dia "daqui a d dias", divida d por 7 e ande, a partir de hoje, o número de dias do resto.</p>
+<h3>Orientação temporal: dias da semana e calendário</h3>
+<p>Dias da semana formam um ciclo de 7. Para saber o dia "daqui a d dias", divida d por 7 e ande, a partir de hoje, o número de dias do resto. As semanas completas não mudam o dia da semana.</p>
 
 <div class="exemplo">
 <p>Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?</p>
@@ -145,13 +268,174 @@
 </ol>
 </div>
 
+<p>Para passar de um mês para outro, use a quantidade de dias de cada mês:</p>
+<ul>
+<li>31 dias: janeiro, março, maio, julho, agosto, outubro e dezembro;</li>
+<li>30 dias: abril, junho, setembro e novembro;</li>
+<li>fevereiro: 28 dias, ou 29 em ano bissexto;</li>
+<li>do dia 1º de um mês ao dia 1º do mês seguinte passam tantos dias quantos o mês tem.</li>
+</ul>
+
+<svg viewBox="0 0 620 176" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Caminhada no calendário de 1º de março, quarta-feira, até 15 de maio. De 1º de março a 1º de abril passam 31 dias, resto 3 na divisão por 7: sábado. De 1º de abril a 1º de maio passam 30 dias, resto 2: segunda-feira. De 1º a 15 de maio passam 14 dias, resto 0: segunda-feira. Direto: 31 mais 30 mais 14 igual a 75 dias; 75 dividido por 7 dá 10, resto 5; quarta mais 5 dias igual a segunda-feira.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Ande mês a mês: só o resto da divisão por 7 muda o dia</text>
+<rect x="0" y="50" width="110" height="52" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="55" y="72" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">1º de março</text>
+<text x="55" y="92" font-size="13" fill="#17202a" text-anchor="middle">quarta</text>
+<line x1="114" y1="76" x2="156" y2="76" stroke="#455a64" stroke-width="2.5"/>
+<polygon points="168,76 155,69 155,83" fill="#455a64"/>
+<text x="140" y="44" font-size="12" font-weight="bold" fill="#b5562b" text-anchor="middle">+31 dias</text>
+<text x="140" y="122" font-size="12" fill="#17202a" text-anchor="middle">resto 3</text>
+<rect x="170" y="50" width="110" height="52" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="225" y="72" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">1º de abril</text>
+<text x="225" y="92" font-size="13" fill="#17202a" text-anchor="middle">sábado</text>
+<line x1="284" y1="76" x2="326" y2="76" stroke="#455a64" stroke-width="2.5"/>
+<polygon points="338,76 325,69 325,83" fill="#455a64"/>
+<text x="310" y="44" font-size="12" font-weight="bold" fill="#b5562b" text-anchor="middle">+30 dias</text>
+<text x="310" y="122" font-size="12" fill="#17202a" text-anchor="middle">resto 2</text>
+<rect x="340" y="50" width="110" height="52" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="395" y="72" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">1º de maio</text>
+<text x="395" y="92" font-size="13" fill="#17202a" text-anchor="middle">segunda</text>
+<line x1="454" y1="76" x2="496" y2="76" stroke="#455a64" stroke-width="2.5"/>
+<polygon points="508,76 495,69 495,83" fill="#455a64"/>
+<text x="480" y="44" font-size="12" font-weight="bold" fill="#b5562b" text-anchor="middle">+14 dias</text>
+<text x="480" y="122" font-size="12" fill="#17202a" text-anchor="middle">resto 0</text>
+<rect x="510" y="50" width="110" height="52" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="565" y="72" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">15 de maio</text>
+<text x="565" y="92" font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">segunda</text>
+<rect x="0" y="134" width="620" height="38" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="310" y="158" font-size="13" fill="#17202a" text-anchor="middle">Direto: 31 + 30 + 14 = 75 dias; 75 = 10 × 7 + 5; quarta + 5 dias = segunda</text>
+</svg>
+
+<div class="exemplo">
+<p>Em certo ano, 1º de março caiu numa quarta-feira. Em que dia da semana caiu 15 de maio?</p>
+<ol>
+<li>De 1º de março a 1º de abril: 31 dias (março tem 31).</li>
+<li>De 1º de abril a 1º de maio: 30 dias (abril tem 30).</li>
+<li>De 1º a 15 de maio: 14 dias.</li>
+<li>Total: 31 + 30 + 14 = 75 dias. 75 ÷ 7 = 10, resto 5.</li>
+<li>Quarta + 5 dias: quinta, sexta, sábado, domingo, <strong>segunda-feira</strong>.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p>Prazo contado a partir do dia seguinte: uma portaria saiu na segunda-feira, 2 de março. O prazo é de 30 dias corridos, contados a partir do dia seguinte à publicação. Em que data e dia da semana o prazo termina?</p>
+<ol>
+<li>O 1º dia do prazo é 3 de março. De 3 a 31 de março são 31 − 2 = 29 dias.</li>
+<li>Falta 30 − 29 = 1 dia: o 30º dia é 1º de abril.</li>
+<li>Dia da semana: o último dia fica 30 dias depois da publicação; 30 ÷ 7 = 4, resto 2.</li>
+<li>Segunda + 2 dias: <strong>quarta-feira, 1º de abril</strong>.</li>
+</ol>
+</div>
+
+<ul>
+<li>Mesma data no ano seguinte: um ano comum tem 365 dias = 52 semanas + 1 dia, e a data anda 1 dia da semana. Se o intervalo passar por um 29 de fevereiro, anda 2.</li>
+<li>"Daqui a 45 dias" conta a partir de amanhã; "o 45º dia, contando hoje como 1º" dá um dia a menos.</li>
+</ul>
+
+<h3>Formação de conceitos e discriminação de elementos</h3>
+<p>São dois lados da mesma tarefa:</p>
+<ul>
+<li><strong>Discriminação de elementos:</strong> num grupo, achar o elemento que <strong>não pertence</strong>, porque quebra a regra que os outros seguem.</li>
+<li><strong>Formação de conceitos:</strong> achar a <strong>regra que une</strong> um grupo (o "conceito") e usá-la para dizer quem mais entra nele.</li>
+</ul>
+<p>O método é o mesmo: liste regras candidatas (par ou ímpar, múltiplo de algum número, quadrado perfeito, soma dos algarismos, posição da letra no alfabeto) e teste cada uma em <strong>todos</strong> os elementos. Uma regra que só descreve um elemento não serve: a regra certa precisa unir os outros. Regra de tamanho ("todos menores que 60") também não serve, porque todo grupo tem um maior e um menor número.</p>
+
+<svg viewBox="0 0 620 196" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Grade de teste de regras para o grupo 21, 35, 49, 56, 64. Regra ímpar: sim para 21, 35 e 49, não para 56 e 64; três contra dois, não separa um só. Regra quadrado perfeito: sim para 49 e 64, não para os outros; não separa um só. Regra múltiplo de 7: sim para 21, 35, 49 e 56, não para 64; quatro contra um, o intruso é 64.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Teste cada regra em todos os elementos</text>
+<rect x="0" y="32" width="170" height="34" rx="6" fill="#455a64"/>
+<text x="85" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Regra</text>
+<rect x="176" y="32" width="56" height="34" rx="6" fill="#0b4f8f"/>
+<text x="204" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">21</text>
+<rect x="238" y="32" width="56" height="34" rx="6" fill="#0b4f8f"/>
+<text x="266" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">35</text>
+<rect x="300" y="32" width="56" height="34" rx="6" fill="#0b4f8f"/>
+<text x="328" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">49</text>
+<rect x="362" y="32" width="56" height="34" rx="6" fill="#0b4f8f"/>
+<text x="390" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">56</text>
+<rect x="424" y="32" width="56" height="34" rx="6" fill="#0b4f8f"/>
+<text x="452" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">64</text>
+<rect x="486" y="32" width="134" height="34" rx="6" fill="#455a64"/>
+<text x="553" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Resultado</text>
+<rect x="0" y="72" width="170" height="34" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="85" y="94" font-size="13" fill="#17202a" text-anchor="middle">Ímpar?</text>
+<rect x="176" y="72" width="56" height="34" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="204" y="95" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">✔</text>
+<rect x="238" y="72" width="56" height="34" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="266" y="95" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">✔</text>
+<rect x="300" y="72" width="56" height="34" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="328" y="95" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">✔</text>
+<rect x="362" y="72" width="56" height="34" rx="6" fill="#fdecd9" stroke="#b3261e"/>
+<text x="390" y="95" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">✘</text>
+<rect x="424" y="72" width="56" height="34" rx="6" fill="#fdecd9" stroke="#b3261e"/>
+<text x="452" y="95" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">✘</text>
+<rect x="486" y="72" width="134" height="34" rx="6" fill="#ffffff" stroke="#455a64"/>
+<text x="553" y="94" font-size="12" font-weight="bold" fill="#17202a" text-anchor="middle">3 contra 2</text>
+<rect x="0" y="112" width="170" height="34" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="85" y="134" font-size="13" fill="#17202a" text-anchor="middle">Quadrado perfeito?</text>
+<rect x="176" y="112" width="56" height="34" rx="6" fill="#fdecd9" stroke="#b3261e"/>
+<text x="204" y="135" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">✘</text>
+<rect x="238" y="112" width="56" height="34" rx="6" fill="#fdecd9" stroke="#b3261e"/>
+<text x="266" y="135" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">✘</text>
+<rect x="300" y="112" width="56" height="34" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="328" y="135" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">✔</text>
+<rect x="362" y="112" width="56" height="34" rx="6" fill="#fdecd9" stroke="#b3261e"/>
+<text x="390" y="135" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">✘</text>
+<rect x="424" y="112" width="56" height="34" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="452" y="135" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">✔</text>
+<rect x="486" y="112" width="134" height="34" rx="6" fill="#ffffff" stroke="#455a64"/>
+<text x="553" y="134" font-size="12" font-weight="bold" fill="#17202a" text-anchor="middle">2 contra 3</text>
+<rect x="0" y="152" width="170" height="34" rx="6" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="85" y="174" font-size="13" fill="#17202a" text-anchor="middle">Múltiplo de 7?</text>
+<rect x="176" y="152" width="56" height="34" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="204" y="175" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">✔</text>
+<rect x="238" y="152" width="56" height="34" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="266" y="175" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">✔</text>
+<rect x="300" y="152" width="56" height="34" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="328" y="175" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">✔</text>
+<rect x="362" y="152" width="56" height="34" rx="6" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="390" y="175" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">✔</text>
+<rect x="424" y="152" width="56" height="34" rx="6" fill="#fdecd9" stroke="#b3261e"/>
+<text x="452" y="175" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">✘</text>
+<rect x="486" y="152" width="134" height="34" rx="6" fill="#2e7d32" stroke="#2e7d32"/>
+<text x="553" y="174" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">4 contra 1: 64</text>
+</svg>
+
+<div class="exemplo">
+<p>Discriminação: qual número não pertence ao grupo 21, 35, 49, 56, 64?</p>
+<ol>
+<li>Ímpar? 21, 35 e 49 são; 56 e 64 não são. Fica 3 contra 2: não separa um só.</li>
+<li>Quadrado perfeito? 49 e 64 são; os outros não. Também não separa um só.</li>
+<li>Múltiplo de 7? 21 = 3·7, 35 = 5·7, 49 = 7·7, 56 = 8·7; 64 não é (64 ÷ 7 dá resto 1).</li>
+<li>Quatro seguem a regra e um quebra: o intruso é <strong>64</strong>.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p>Formação de conceitos: um sistema aceitou os códigos A3, C9 e E15 e recusou B5, D8 e F17. Qual destes ele aceita: G21, H23 ou G20?</p>
+<ol>
+<li>Teste "letra vogal": C não é vogal e foi aceito. Regra descartada.</li>
+<li>Troque a letra pela posição: A3 = (1, 3), C9 = (3, 9), E15 = (5, 15). Nos três, o número é o triplo da posição.</li>
+<li>Teste nos recusados: B5 = (2, 5), e o triplo de 2 é 6; D8 = (4, 8), o triplo seria 12; F17 = (6, 17), seria 18. Nenhum segue a regra. Confere.</li>
+<li>G21 = (7, 21): 3 × 7 = 21, aceito. H23 = (8, 23): seria 24. G20: seria 21. Resposta: <strong>G21</strong>.</li>
+</ol>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 1 foi de padrão numérico com figura; as outras partes deste capítulo são do item 6 do programa, sem questão na amostra. Nas questões deste capítulo, escritas no formato da amostra, as alternativas erradas saem de enganos como estes:</p>
 <div class="atencao">
 <ul>
-<li><strong>Pegadinha:</strong> resto 0 não é "nenhum elemento"; é o último do ciclo.</li>
-<li>"Daqui a 45 dias" conta a partir de amanhã; "o 45º dia, contando hoje como 1º" dá um dia a menos.</li>
-<li>Em datas, some os dias de cada mês com cuidado: abril, junho, setembro e novembro têm 30 dias; fevereiro tem 28 (29 em ano bissexto).</li>
-<li>No alfabeto, use as 26 letras (com K, W e Y), salvo se o enunciado disser outra coisa; questões antigas às vezes usam o alfabeto de 23 letras, sem K, W e Y.</li>
-<li>Antes de marcar, teste a regra em <strong>todos</strong> os termos dados, não só nos dois primeiros.</li>
+<li>✘ <strong>Errado:</strong> "Resto 0 quer dizer nenhum elemento". ✔ <strong>Certo:</strong> resto 0 é o <strong>último</strong> elemento do ciclo.</li>
+<li>✘ <strong>Errado:</strong> "73 ÷ 5 dá 14, então olho a 14ª posição". ✔ <strong>Certo:</strong> quem decide é o resto (3), não o quociente.</li>
+<li>✘ <strong>Errado:</strong> "Do 1º ao 30º termo há 30 saltos". ✔ <strong>Certo:</strong> há 29 saltos: a<sub>30</sub> = a<sub>1</sub> + 29·r.</li>
+<li>✘ <strong>Errado:</strong> "A figura 3 tem 10 palitos, então a figura 12 tem 4 × 10". ✔ <strong>Certo:</strong> a figura não cresce em proporção; ache a regra (3n + 1) e teste.</li>
+<li>✘ <strong>Errado:</strong> "Na moldura, cada lado tem n + 2 ladrilhos, então são 4·(n + 2)". ✔ <strong>Certo:</strong> assim os cantos entram duas vezes; são 4 cantos + 4·n.</li>
+<li>✘ <strong>Errado:</strong> "Abril tem 31 dias". ✔ <strong>Certo:</strong> abril, junho, setembro e novembro têm 30; fevereiro tem 28 (29 no bissexto).</li>
+<li>✘ <strong>Errado:</strong> "O prazo começa no dia da publicação". ✔ <strong>Certo:</strong> se o enunciado diz "a partir do dia seguinte", o 1º dia do prazo é o dia seguinte.</li>
+<li>✘ <strong>Errado:</strong> "A regra vale para os dois primeiros termos, então está certa". ✔ <strong>Certo:</strong> teste a regra em <strong>todos</strong> os termos dados.</li>
+<li>✘ <strong>Errado:</strong> "49 é o único quadrado do grupo, então é o intruso". ✔ <strong>Certo:</strong> o intruso quebra a regra que <strong>une os outros</strong>; teste várias regras.</li>
+<li>✘ <strong>Errado:</strong> "No alfabeto, a conta passou de 26: a letra não existe". ✔ <strong>Certo:</strong> use as 26 letras (com K, W e Y), salvo aviso no enunciado, e recomece: tire 26.</li>
 </ul>
 </div>
 
@@ -159,9 +443,11 @@
 <ul>
 <li>Teste nesta ordem: diferenças, razões, diferenças das diferenças, termos intercalados, soma dos anteriores.</li>
 <li>Letras viram números: A = 1 até Z = 26; use EJOTY (5, 10, 15, 20, 25) como atalho.</li>
-<li>Figuras viram sequência: conte, ache a regra e teste numa figura conhecida.</li>
-<li>PA: a<sub>n</sub> = a<sub>1</sub> + (n − 1)·r e S<sub>n</sub> = (a<sub>1</sub> + a<sub>n</sub>)·n ÷ 2.</li>
-<li>PG: a<sub>n</sub> = a<sub>1</sub>·q<sup>n − 1</sup>.</li>
+<li>Figura que cresce: conte três figuras, separe o fixo do que entra, escreva a regra da figura n e teste.</li>
+<li>Palitos em fila: 3n + 1. Moldura: 4n + 4. Malha n × n: 2·n·(n + 1).</li>
+<li>PA: a<sub>n</sub> = a<sub>1</sub> + (n − 1)·r e S<sub>n</sub> = (a<sub>1</sub> + a<sub>n</sub>)·n ÷ 2. PG: a<sub>n</sub> = a<sub>1</sub>·q<sup>n − 1</sup>.</li>
 <li>Ciclos: divida a posição pelo tamanho do ciclo; resto 0 é o último elemento.</li>
+<li>Calendário: some os dias de cada mês, divida por 7 e ande o resto; ano comum anda 1 dia da semana.</li>
+<li>Discriminação: o intruso quebra a regra que os outros seguem. Formação de conceitos: a regra vale para todos os aceitos e para nenhum recusado.</li>
 </ul>
 </div>

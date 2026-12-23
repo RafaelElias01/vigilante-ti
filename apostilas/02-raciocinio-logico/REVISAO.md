@@ -198,3 +198,42 @@ Revisor independente (Opus). Sem Python na máquina: tudo refeito em Node.js (sc
   66 páginas; conferido por texto (pdftotext) que nenhum título ficou sozinho no fim das páginas 61 a 65 e que o rodapé
   numera todas. Os SVG foram renderizados à parte, no Chromium, e olhados.
 - O teste `test/banco.test.mjs` falha só em "banco publicado em dia" (o publicado não foi regerado nesta tarefa).
+
+## Correção da auditoria de 22/12/2026 (23/12/2026)
+
+O que mudou (relatório em `docs/auditorias/auditoria-02.md`; os números de capítulo nele são os antigos):
+
+- **Ordem e tamanho.** Os capítulos seguem a amostra da FCC: números (01), equações e médias (02, novo), razão e porcentagem
+  (03), montar números e tabelas (04, novo), problemas de lógica (05), conjuntos, contagem, probabilidade e sequências
+  (06 a 09) e, no fim, a lógica formal (10 a 14, com 9 questões cada). Cada capítulo abre com a marca de prioridade e
+  "Como a banca cobra", e tem pegadinhas no formato errado → certo, esquemas que resolvem e resumo.
+- **O que não era ensinado** passou a ser: equações, sistemas, trabalho em conjunto e médias (cap. 02); criptoaritmética,
+  número por pistas e tabela com totais (cap. 04); divisores pela fatoração e divisão com resto (cap. 01); pistas de ordem,
+  duas características e mesa circular (cap. 05); formação de conceitos, discriminação de elementos e padrão com figura
+  (cap. 09). R126, R129 e R133 foram para o cap. 02; R139, R168 e R169 (escala, Pitágoras e área) foram trocadas.
+- **Questões.** 197 (eram 180): 41 novas, 24 retiradas (as de um passo e as mais fracas da lógica formal, e três de área,
+  massa e volume que o cap. 03 não ensinava). Todas têm o campo `dificuldade` (49 fáceis, 103 médias, 45 difíceis).
+  Comentários reescritos: todos começam pela certa e explicam cada errada pelo engano que leva a ela; o molde "Em X, ..." e o
+  "não corresponde" saíram (teste em `apostilas/test/apostila02.test.mjs`).
+- **Documentos.** `questoes-fcc-novas.json`, cópia que ninguém lia, foi apagado; `FONTES.md` atualizado.
+
+### Revisão independente às cegas (23/12/2026)
+
+Um revisor (agente que não escreveu o material) resolveu as 197 questões a partir de uma cópia sem gabarito, com Python
+(força bruta nas de pistas, contagem, criptoaritmética e senha, conferindo solução única), e só depois comparou:
+**0 divergências** (197 de 197). Depois leu os comentários e os 14 capítulos e refez os exemplos: nenhuma conta ou regra
+errada. Ajustes feitos a partir da revisão:
+
+- frases de frequência sem contagem ("dois passos ou mais", "quase toda questão", "costuma virar alternativa errada") saíram
+  ou passaram a falar só das questões do capítulo;
+- comentários: R222 (a lista era dos termos, não das diferenças), R167, R058, R165 e R212 (enganos descritos com mais
+  clareza); na R059 a errada "sábado", que não vinha de engano real, virou "quarta-feira" (esquecer o resto);
+- R089, R171 e R239: "todas com a mesma função" virou "sem cargos diferentes dentro da comissão";
+- R155 e R177: a certa deixou de ser a única alternativa mais longa;
+- dois esquemas com rótulo encostado na borda (caps. 01 e 02).
+
+Convenções que o revisor apontou como necessárias para a resposta e que os capítulos ensinam: mesa circular com "à direita"
+no sentido anti-horário (R158, R167; cap. 05) e pronome sem referente como sentença aberta (R001; cap. 10).
+
+Não verificado: os SVG novos foram conferidos por script (largura dos textos) e, em parte, renderizados fora do gerador; o PDF
+final é gerado pelo GitHub Actions e não foi visto página a página.

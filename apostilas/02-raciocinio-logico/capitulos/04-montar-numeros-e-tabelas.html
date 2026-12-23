@@ -1,0 +1,369 @@
+<h2>Montar números e tabelas por pistas</h2>
+
+<p class="marca">★ Prioridade 1 · itens 5 e 6 do programa · na amostra da FCC: 6 de 39 · ordem de estudo: 4º.</p>
+
+<h3>Como a banca cobra</h3>
+<ul>
+<li>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 6 foram de montar um número ou uma tabela a partir de pistas.</li>
+<li>Formato da amostra: enunciado longo, com uma situação de trabalho contada em texto; alternativas com números.</li>
+<li>As questões deste capítulo são inéditas, escritas no formato da amostra.</li>
+</ul>
+
+<p>Neste capítulo o enunciado esconde um número, uma conta, uma tabela ou uma senha e entrega <strong>pistas</strong>. Não há fórmula nova: você desenha as casas (ou as células), escreve o que ainda é possível em cada uma e vai cortando com as pistas até sobrar uma só resposta. As contas são as do capítulo 01; o que muda é a organização.</p>
+
+<h3>O método: desenhe as casas e corte</h3>
+<ol>
+<li>Desenhe uma caixa para cada casa do número (ou para cada célula da tabela).</li>
+<li>Leia todas as pistas e escreva, em cada caixa, o que ainda é possível.</li>
+<li>Comece pela pista mais forte: a que fixa um valor ou deixa poucas opções.</li>
+<li>Risque o que ficou impossível. Uma conta por linha.</li>
+<li>No fim, confira a resposta com <strong>todas</strong> as pistas, uma por uma.</li>
+</ol>
+
+<h3>Montar um número de 3 ou 4 algarismos</h3>
+<h4>As palavras das pistas</h4>
+<ul>
+<li><strong>Algarismo</strong> é cada símbolo de 0 a 9. <strong>Número</strong> é o que eles formam: 652 tem três algarismos, 6, 5 e 2.</li>
+<li>As casas, da direita para a esquerda: <strong>unidade</strong> (U), <strong>dezena</strong> (D), <strong>centena</strong> (C) e <strong>milhar</strong> (M).</li>
+<li>O primeiro algarismo da esquerda <strong>nunca é 0</strong>: 052 é um número de 2 algarismos, o 52.</li>
+<li><strong>Par ou ímpar</strong> depende só da unidade. Par termina em 0, 2, 4, 6 ou 8; ímpar termina em 1, 3, 5, 7 ou 9.</li>
+<li><strong>Algarismos distintos</strong>: nenhum se repete. 633 não serve.</li>
+<li><strong>Soma dos algarismos</strong>: some os algarismos, não o número. Em 652: 6 + 5 + 2 = 13.</li>
+<li>"O das centenas é o dobro do das unidades" quer dizer C = 2 × U. Como C vai no máximo até 9, U vai no máximo até 4.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Um número tem 3 algarismos distintos. O algarismo das centenas é o dobro do das unidades, a soma dos algarismos é 12 e o número é ímpar. Que número é?</p>
+<ol>
+<li>Ímpar: a unidade é 1, 3, 5, 7 ou 9.</li>
+<li>C = 2 × U. Com U = 1, C = 2. Com U = 3, C = 6.</li>
+<li>Com U = 5, 7 ou 9, C passaria de 9: não é algarismo. Sobram dois casos.</li>
+<li>Caso U = 1 e C = 2: D = 12 − 2 − 1 = <strong>9</strong>. Número 291.</li>
+<li>Caso U = 3 e C = 6: D = 12 − 6 − 3 = 3. Número 633: repete o 3, <strong>corta</strong>.</li>
+<li>Resposta única: <strong>291</strong>. Confira: 2 = 2 × 1; 2 + 9 + 1 = 12; termina em 1.</li>
+</ol>
+<p>Sem a pista "ímpar" haveria três respostas: 291, 462 e 804. Por isso nenhuma pista pode ser esquecida.</p>
+</div>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Montagem do número de 3 algarismos distintos com centena igual ao dobro da unidade, soma 12 e ímpar. Pista 1, ímpar: a unidade é 1, 3, 5, 7 ou 9. Pista 2, centena igual a 2 vezes a unidade: sobram os casos 2, vazio, 1 e 6, vazio, 3; unidade 5, 7 ou 9 daria centena maior que 9 e é cortada. Pista 3, soma 12: no primeiro caso a dezena é 12 menos 3, igual a 9, e serve; no segundo a dezena é 12 menos 9, igual a 3, e repete o 3, cortado. Resposta única: 291.</title>
+<text x="310" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">3 algarismos distintos: C = 2 × U, soma 12, ímpar</text>
+<rect x="10" y="40" width="150" height="48" rx="6" fill="#0b4f8f"/>
+<text x="85" y="69" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">1. É ímpar</text>
+<text x="180" y="69" font-size="14" fill="#17202a">Unidade: 1, 3, 5, 7 ou 9</text>
+<rect x="10" y="100" width="150" height="56" rx="6" fill="#b5562b"/>
+<text x="85" y="133" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">2. C = 2 × U</text>
+<g font-size="15" font-weight="bold" text-anchor="middle">
+<rect x="180" y="111" width="30" height="34" rx="4" fill="#fdecd9" stroke="#b5562b"/><text x="195" y="133" fill="#b5562b">2</text>
+<rect x="212" y="111" width="30" height="34" rx="4" fill="#ffffff" stroke="#455a64"/><text x="227" y="133" fill="#455a64">?</text>
+<rect x="244" y="111" width="30" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/><text x="259" y="133" fill="#0b4f8f">1</text>
+<rect x="300" y="111" width="30" height="34" rx="4" fill="#fdecd9" stroke="#b5562b"/><text x="315" y="133" fill="#b5562b">6</text>
+<rect x="332" y="111" width="30" height="34" rx="4" fill="#ffffff" stroke="#455a64"/><text x="347" y="133" fill="#455a64">?</text>
+<rect x="364" y="111" width="30" height="34" rx="4" fill="#e3eef9" stroke="#0b4f8f"/><text x="379" y="133" fill="#0b4f8f">3</text>
+</g>
+<text x="415" y="125" font-size="13" fill="#b3261e">✗ U = 5, 7 ou 9:</text>
+<text x="415" y="143" font-size="13" fill="#b3261e">C passaria de 9</text>
+<rect x="10" y="168" width="150" height="56" rx="6" fill="#6a3d9a"/>
+<text x="85" y="201" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Soma 12</text>
+<text x="180" y="190" font-size="13" fill="#17202a">2 + D + 1 = 12, então D = 9</text>
+<text x="400" y="190" font-size="13" fill="#2e7d32">✓ 2, 9 e 1 distintos</text>
+<text x="180" y="214" font-size="13" fill="#17202a">6 + D + 3 = 12, então D = 3</text>
+<text x="400" y="214" font-size="13" fill="#b3261e">✗ repete o 3</text>
+<rect x="10" y="238" width="600" height="52" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="25" y="261" font-size="14" font-weight="bold" fill="#2e7d32">Resposta única: 291</text>
+<text x="25" y="281" font-size="13" fill="#17202a">Confira: 2 = 2 × 1; 2 + 9 + 1 = 12; termina em 1, então é ímpar.</text>
+</svg>
+
+<h4>O valor de cada casa e o número invertido</h4>
+<ul>
+<li>Cada casa vale 10 vezes a da direita: 652 = 6 × 100 + 5 × 10 + 2.</li>
+<li>Inverter a ordem dos algarismos de 652 dá 256. A diferença é 652 − 256 = 396.</li>
+<li>396 = 99 × 4, e 4 = 6 − 2: a diferença entre a centena e a unidade.</li>
+<li>Regra para 3 algarismos: inverter muda o número em <strong>99 × (diferença entre centena e unidade)</strong>. A dezena fica no lugar e não pesa.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Um número de 3 algarismos tem dezena 6 e soma dos algarismos 14. Invertendo a ordem dos algarismos, o número aumenta 198. Que número é?</p>
+<ol>
+<li>Centena + unidade = 14 − 6 = <strong>8</strong>.</li>
+<li>Aumentou ao inverter: a unidade é maior que a centena.</li>
+<li>198 ÷ 99 = 2. Então unidade − centena = <strong>2</strong>.</li>
+<li>Dois algarismos com soma 8 e diferença 2: (8 + 2) ÷ 2 = 5 e 8 − 5 = 3. Unidade 5, centena 3.</li>
+<li>Número: <strong>365</strong>. Confira: 563 − 365 = 198; 3 + 6 + 5 = 14.</li>
+</ol>
+</div>
+
+<h4>O maior e o menor número que obedece às pistas</h4>
+<ul>
+<li><strong>Maior</strong>: ponha o maior algarismo possível na casa da esquerda, depois na seguinte, e assim por diante.</li>
+<li>A cada casa, confira se ainda dá para completar as outras com as pistas. Se não der, desça um algarismo.</li>
+<li><strong>Menor</strong>: faça o contrário, lembrando que a primeira casa não pode ser 0.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Qual é o maior e qual é o menor número de 3 algarismos distintos, par, com soma dos algarismos 12?</p>
+<ol>
+<li>Maior. Centena 9: dezena + unidade = 12 − 9 = 3, com unidade par.</li>
+<li>Opções para (dezena, unidade): (3, 0) ou (1, 2). A maior dezena é 3: número <strong>930</strong>.</li>
+<li>Menor. Centena 1: dezena + unidade = 11, com unidade par.</li>
+<li>Dezena 0 pediria unidade 11, e dezena 1 repetiria o 1: não dá. Dezena 2 pede unidade 9, ímpar: não serve.</li>
+<li>Dezena 3 pede unidade 8, par: número <strong>138</strong>.</li>
+</ol>
+</div>
+
+<h3>Criptoaritmética: contas com letras</h3>
+<p>Uma conta armada aparece com letras no lugar dos algarismos. As regras são sempre estas:</p>
+<ul>
+<li>Cada letra é um algarismo. Letras iguais, algarismos iguais; <strong>letras diferentes, algarismos diferentes</strong>.</li>
+<li>A primeira letra de cada número não vale 0.</li>
+<li>Resolva coluna por coluna, da direita para a esquerda, como na conta armada, anotando o <strong>"vai um"</strong>.</li>
+<li>Somando duas parcelas, a maior coluna possível é 9 + 9 + 1 = 19: o "vai um" é sempre 0 ou 1.</li>
+<li>Se o resultado tem um algarismo a mais que as parcelas, a letra da frente do resultado vale <strong>1</strong>.</li>
+<li>Uma coluna X + X que termina no próprio X, sem "vai um" chegando, só fecha com X = 0.</li>
+</ul>
+
+<svg viewBox="0 0 620 290" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Criptoaritmética ABC mais ABC igual a CADD, resolvida coluna por coluna. As colunas estão pintadas: milhares em roxo, centenas em laranja, dezenas em azul e unidades em verde; os vai-um aparecem em vermelho acima das centenas e dos milhares. Passo 1, milhares: o resultado tem 4 algarismos e as parcelas têm 3, então C vale 1. Passo 2, unidades: C mais C é 1 mais 1, igual a 2, então D vale 2, sem vai-um. Passo 3, dezenas: B mais B termina em 2; B igual a 1 não pode, porque 1 já é de C; B igual a 6 dá 12, escreve 2 e vai 1. Passo 4, centenas: A mais A mais 1 dá 19, escreve 9, que é o próprio A, e vai 1 para os milhares; então A vale 9. Conta final: 961 mais 961 igual a 1922.</title>
+<rect x="10" y="10" width="240" height="270" rx="8" fill="#ffffff" stroke="#455a64"/>
+<rect x="47" y="40" width="34" height="150" fill="#efe6f6"/>
+<rect x="87" y="40" width="34" height="150" fill="#fdecd9"/>
+<rect x="127" y="40" width="34" height="150" fill="#e3eef9"/>
+<rect x="167" y="40" width="34" height="150" fill="#e4f4ea"/>
+<g font-size="12" text-anchor="middle" fill="#17202a">
+<text x="64" y="32">milhar</text><text x="104" y="32">cent.</text><text x="144" y="32">dez.</text><text x="184" y="32">unid.</text>
+</g>
+<g font-size="13" font-weight="bold" text-anchor="middle" fill="#b3261e">
+<circle cx="64" cy="60" r="10" fill="#ffffff" stroke="#b3261e"/><text x="64" y="65">1</text>
+<circle cx="104" cy="60" r="10" fill="#ffffff" stroke="#b3261e"/><text x="104" y="65">1</text>
+</g>
+<g font-size="15" font-weight="bold" text-anchor="middle" fill="#17202a">
+<text x="104" y="98">A</text><text x="144" y="98">B</text><text x="184" y="98">C</text>
+<text x="30" y="128">+</text>
+<text x="104" y="128">A</text><text x="144" y="128">B</text><text x="184" y="128">C</text>
+<text x="64" y="172">C</text><text x="104" y="172">A</text><text x="144" y="172">D</text><text x="184" y="172">D</text>
+</g>
+<line x1="40" y1="142" x2="205" y2="142" stroke="#17202a" stroke-width="2"/>
+<text x="130" y="222" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">961 + 961 = 1922</text>
+<text x="130" y="246" font-size="12" fill="#17202a" text-anchor="middle">A = 9, B = 6, C = 1, D = 2</text>
+<text x="130" y="266" font-size="12" fill="#b3261e" text-anchor="middle">vermelho: o "vai um"</text>
+<g font-size="13">
+<text x="265" y="34" font-weight="bold" fill="#6a3d9a">1. Milhares</text>
+<text x="265" y="52" fill="#17202a">4 algarismos no resultado e 3 nas parcelas:</text>
+<text x="265" y="70" fill="#17202a">a letra da frente vale 1. <tspan font-weight="bold">C = 1</tspan></text>
+<text x="265" y="98" font-weight="bold" fill="#2e7d32">2. Unidades</text>
+<text x="265" y="116" fill="#17202a">C + C = 1 + 1 = 2. <tspan font-weight="bold">D = 2</tspan>, não vai um.</text>
+<text x="265" y="144" font-weight="bold" fill="#0b4f8f">3. Dezenas</text>
+<text x="265" y="162" fill="#17202a">B + B termina em 2. B = 1? Não: é de C.</text>
+<text x="265" y="180" fill="#17202a">B = 6: 6 + 6 = 12, escreve 2, <tspan fill="#b3261e" font-weight="bold">vai 1</tspan>.</text>
+<text x="265" y="208" font-weight="bold" fill="#b5562b">4. Centenas</text>
+<text x="265" y="226" fill="#17202a">A + A + 1 tem de dar 19: escreve 9 (o A)</text>
+<text x="265" y="244" fill="#17202a">e <tspan fill="#b3261e" font-weight="bold">vai 1</tspan> para o C. <tspan font-weight="bold">A = 9</tspan></text>
+<text x="265" y="272" fill="#2e7d32" font-weight="bold">Confira: 961 + 961 = 1922</text>
+</g>
+</svg>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Na adição ABC + ABC = CADD, cada letra é um algarismo, e letras diferentes são algarismos diferentes. Quanto vale cada letra?</p>
+<ol>
+<li>Milhares: as parcelas têm 3 algarismos e o resultado tem 4. A letra da frente vale 1: <strong>C = 1</strong>.</li>
+<li>Unidades: C + C = 1 + 1 = 2. Então <strong>D = 2</strong>, e não vai um.</li>
+<li>Dezenas: B + B termina em D = 2. Pode ser 1 + 1 = 2 ou 6 + 6 = 12.</li>
+<li>B = 1 não serve: o 1 já é de C. Então <strong>B = 6</strong>: escreve 2 e vai 1.</li>
+<li>Centenas: A + A + 1 tem de terminar em A e mandar 1 para os milhares. 9 + 9 + 1 = 19: <strong>A = 9</strong>.</li>
+<li>Confira: 961 + 961 = 1922.</li>
+</ol>
+</div>
+
+<h3>Completar uma tabela com totais</h3>
+<ul>
+<li>O total de uma linha é a soma das células dessa linha. O mesmo vale para a coluna.</li>
+<li>O total geral é a soma dos totais das linhas, e também a soma dos totais das colunas.</li>
+<li>Procure sempre a linha ou a coluna que tem <strong>uma só célula vazia</strong>: ela sai por subtração.</li>
+<li>Pista em palavras ("o dobro", "3 a mais") vira conta antes de entrar na tabela.</li>
+<li>Termine com a conferência: os totais das linhas e das colunas fecham com o total geral.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Uma secretaria tem 40 servidores, nos setores Protocolo, TI e Compras, cada um no turno da manhã ou da tarde. Sabe-se que: o Protocolo tem 12 servidores, 7 deles à tarde; a TI tem 5 servidores de manhã e o dobro disso à tarde; 18 servidores trabalham de manhã. Quantos servidores de Compras trabalham à tarde?</p>
+<ol>
+<li>TI: tarde = 2 × 5 = 10. Total da TI = 5 + 10 = 15.</li>
+<li>Protocolo: manhã = 12 − 7 = 5.</li>
+<li>Compras: total = 40 − 12 − 15 = 13.</li>
+<li>Compras: manhã = 18 − 5 − 5 = 8.</li>
+<li>Compras: tarde = 13 − 8 = <strong>5</strong>.</li>
+<li>Confira: tarde = 7 + 10 + 5 = 22, e 18 + 22 = 40.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 620 370" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tabela de servidores por setor e turno preenchida em cinco passos. Dados do enunciado em preto: Protocolo tarde 7 e total 12; TI manhã 5; total da manhã 18; total geral 40. Passo 1, em azul: TI tarde 2 vezes 5 igual a 10 e total da TI 15. Passo 2, em verde: Protocolo manhã 12 menos 7 igual a 5. Passo 3, em laranja: total de Compras 40 menos 12 menos 15 igual a 13. Passo 4, em roxo: Compras manhã 18 menos 5 menos 5 igual a 8. Passo 5, em cinza: Compras tarde 13 menos 8 igual a 5 e total da tarde 22. Conferência: 18 mais 22 igual a 40.</title>
+<g font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<rect x="10" y="10" width="150" height="34" fill="#17202a"/><text x="85" y="32">Setor</text>
+<rect x="160" y="10" width="110" height="34" fill="#17202a"/><text x="215" y="32">Manhã</text>
+<rect x="270" y="10" width="110" height="34" fill="#17202a"/><text x="325" y="32">Tarde</text>
+<rect x="380" y="10" width="110" height="34" fill="#17202a"/><text x="435" y="32">Total</text>
+</g>
+<g fill="#ffffff" stroke="#455a64">
+<rect x="10" y="44" width="150" height="40"/><rect x="10" y="84" width="150" height="40"/><rect x="10" y="124" width="150" height="40"/><rect x="10" y="164" width="150" height="40"/>
+<rect x="270" y="44" width="110" height="40"/><rect x="380" y="44" width="110" height="40"/>
+<rect x="160" y="84" width="110" height="40"/>
+<rect x="160" y="164" width="110" height="40"/><rect x="380" y="164" width="110" height="40"/>
+</g>
+<rect x="270" y="84" width="110" height="40" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="380" y="84" width="110" height="40" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="160" y="44" width="110" height="40" fill="#e4f4ea" stroke="#2e7d32"/>
+<rect x="380" y="124" width="110" height="40" fill="#fdecd9" stroke="#b5562b"/>
+<rect x="160" y="124" width="110" height="40" fill="#efe6f6" stroke="#6a3d9a"/>
+<rect x="270" y="124" width="110" height="40" fill="#eceff1" stroke="#455a64"/>
+<rect x="270" y="164" width="110" height="40" fill="#eceff1" stroke="#455a64"/>
+<g font-size="14" fill="#17202a">
+<text x="22" y="69">Protocolo</text><text x="22" y="109">TI</text><text x="22" y="149">Compras</text><text x="22" y="189" font-weight="bold">Total</text>
+</g>
+<g font-size="15" font-weight="bold" text-anchor="middle">
+<text x="325" y="70" fill="#17202a">7</text><text x="435" y="70" fill="#17202a">12</text>
+<text x="215" y="110" fill="#17202a">5</text>
+<text x="215" y="190" fill="#17202a">18</text><text x="435" y="190" fill="#17202a">40</text>
+<text x="335" y="110" fill="#0b4f8f">10</text><text x="445" y="110" fill="#0b4f8f">15</text>
+<text x="225" y="70" fill="#2e7d32">5</text>
+<text x="445" y="150" fill="#b5562b">13</text>
+<text x="225" y="150" fill="#6a3d9a">8</text>
+<text x="335" y="150" fill="#455a64">5</text><text x="335" y="190" fill="#455a64">22</text>
+</g>
+<g font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<circle cx="289" cy="104" r="10" fill="#0b4f8f"/><text x="289" y="108">1</text>
+<circle cx="399" cy="104" r="10" fill="#0b4f8f"/><text x="399" y="108">1</text>
+<circle cx="179" cy="64" r="10" fill="#2e7d32"/><text x="179" y="68">2</text>
+<circle cx="399" cy="144" r="10" fill="#b5562b"/><text x="399" y="148">3</text>
+<circle cx="179" cy="144" r="10" fill="#6a3d9a"/><text x="179" y="148">4</text>
+<circle cx="289" cy="144" r="10" fill="#455a64"/><text x="289" y="148">5</text>
+<circle cx="289" cy="184" r="10" fill="#455a64"/><text x="289" y="188">5</text>
+</g>
+<text x="505" y="70" font-size="12" fill="#17202a">preto: dado</text>
+<text x="505" y="88" font-size="12" fill="#17202a">do enunciado</text>
+<text x="505" y="114" font-size="12" fill="#17202a">cor e número:</text>
+<text x="505" y="132" font-size="12" fill="#17202a">passo em que</text>
+<text x="505" y="150" font-size="12" fill="#17202a">a célula saiu</text>
+<g font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<circle cx="24" cy="232" r="10" fill="#0b4f8f"/><text x="24" y="236">1</text>
+<circle cx="24" cy="256" r="10" fill="#2e7d32"/><text x="24" y="260">2</text>
+<circle cx="24" cy="280" r="10" fill="#b5562b"/><text x="24" y="284">3</text>
+<circle cx="24" cy="304" r="10" fill="#6a3d9a"/><text x="24" y="308">4</text>
+<circle cx="24" cy="328" r="10" fill="#455a64"/><text x="24" y="332">5</text>
+</g>
+<g font-size="13">
+<text x="42" y="237" fill="#0b4f8f">TI: tarde = 2 × 5 = 10; total = 5 + 10 = 15</text>
+<text x="42" y="261" fill="#2e7d32">Protocolo: manhã = 12 − 7 = 5</text>
+<text x="42" y="285" fill="#b5562b">Compras: total = 40 − 12 − 15 = 13</text>
+<text x="42" y="309" fill="#6a3d9a">Compras: manhã = 18 − 5 − 5 = 8</text>
+<text x="42" y="333" fill="#455a64">Compras: tarde = 13 − 8 = 5; total da tarde = 7 + 10 + 5 = 22</text>
+<text x="42" y="359" font-weight="bold" fill="#17202a">Conferência: 18 + 22 = 40 ✓</text>
+</g>
+</svg>
+
+<h4>Truque: comparar duas colunas inteiras</h4>
+<p>Quando a pista compara manhã e tarde <strong>dentro de cada setor</strong>, subtraia o total de uma coluna do total da outra. A diferença é a soma das diferenças de cada linha.</p>
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> De manhã trabalham 20 servidores e à tarde, 14. No Protocolo há 2 servidores a mais de manhã do que à tarde; na TI, o mesmo número nos dois turnos; em Compras, o número da manhã é o dobro do da tarde. Quantos servidores de Compras trabalham à tarde?</p>
+<ol>
+<li>Diferença entre as colunas: 20 − 14 = <strong>6</strong>.</li>
+<li>Diferença em cada linha: Protocolo, 2; TI, 0; Compras, manhã − tarde = 2 × tarde − tarde = a própria tarde.</li>
+<li>Somando: 2 + 0 + tarde de Compras = 6.</li>
+<li>Tarde de Compras = 6 − 2 = <strong>4</strong> (e manhã de Compras = 8).</li>
+</ol>
+</div>
+
+<h3>Senhas e códigos com regras</h3>
+<h4>Regras que deixam várias senhas: liste em ordem</h4>
+<p>Quando a pergunta é "quantas senhas obedecem às regras", liste as senhas <strong>em ordem</strong>, fixando o primeiro algarismo e variando os outros. A ordem impede esquecer ou repetir.</p>
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Uma senha tem 3 algarismos distintos, sem o 0, escritos em ordem crescente, e a soma deles é 10. Quantas senhas são possíveis?</p>
+<ol>
+<li>Primeiro algarismo 1: os outros dois somam 9 e são maiores que 1: 2 e 7, 3 e 6, 4 e 5. São 127, 136 e 145.</li>
+<li>Primeiro algarismo 2: os outros somam 8 e são maiores que 2: 3 e 5. É 235.</li>
+<li>Primeiro algarismo 3: os outros somariam 7, mas teriam de ser maiores que 3 (4 + 5 = 9 já passa). Nenhuma.</li>
+<li>Total: 3 + 1 = <strong>4 senhas</strong>.</li>
+</ol>
+</div>
+
+<h4>Tentativas com resposta: certo no lugar, certo fora do lugar</h4>
+<ul>
+<li>"Nenhum certo": todos aqueles algarismos saem da senha.</li>
+<li>"Certo no lugar": o algarismo está na senha, naquela mesma posição.</li>
+<li>"Certo fora do lugar": o algarismo está na senha, mas em outra posição.</li>
+<li>Comece pela tentativa "nenhum certo": ela corta mais algarismos de uma vez.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Uma senha tem 3 algarismos distintos. Quatro tentativas tiveram estas respostas: 935, nenhum certo; 913, um certo, no lugar certo; 518, dois certos, nos lugares certos; 204, um certo, no lugar certo. Qual é a senha?</p>
+<ol>
+<li>935: 9, 3 e 5 não estão na senha.</li>
+<li>913: 9 e 3 já saíram. O certo é o 1, no meio.</li>
+<li>518: 5 saiu. Os dois certos são o 1 (meio) e o 8 (fim).</li>
+<li>204: meio e fim já são 1 e 8. O certo no lugar é o 2, no começo.</li>
+<li>Senha: <strong>218</strong>. Confira cada tentativa: todas batem.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Senha de 3 algarismos descoberta por quatro tentativas. Tentativa 935, nenhum certo: 9, 3 e 5 saem, em vermelho. Tentativa 913, um certo no lugar certo: como 9 e 3 saíram, é o 1, no meio, em verde. Tentativa 518, dois certos nos lugares certos: 5 saiu, então são o 1 no meio e o 8 no fim. Tentativa 204, um certo no lugar certo: meio e fim já estão ocupados, então é o 2, no começo, e 0 e 4 saem. Senha: 218.</title>
+<g font-size="12" font-weight="bold" fill="#17202a">
+<text x="20" y="22">Tentativa</text><text x="140" y="22">Resposta</text><text x="335" y="22">O que se conclui</text>
+</g>
+<g font-size="15" font-weight="bold" text-anchor="middle">
+<rect x="20" y="34" width="30" height="34" rx="4" fill="#ffffff" stroke="#b3261e"/><text x="35" y="57" fill="#b3261e">9</text>
+<rect x="54" y="34" width="30" height="34" rx="4" fill="#ffffff" stroke="#b3261e"/><text x="69" y="57" fill="#b3261e">3</text>
+<rect x="88" y="34" width="30" height="34" rx="4" fill="#ffffff" stroke="#b3261e"/><text x="103" y="57" fill="#b3261e">5</text>
+<rect x="20" y="88" width="30" height="34" rx="4" fill="#ffffff" stroke="#b3261e"/><text x="35" y="111" fill="#b3261e">9</text>
+<rect x="54" y="88" width="30" height="34" rx="4" fill="#e4f4ea" stroke="#2e7d32"/><text x="69" y="111" fill="#2e7d32">1</text>
+<rect x="88" y="88" width="30" height="34" rx="4" fill="#ffffff" stroke="#b3261e"/><text x="103" y="111" fill="#b3261e">3</text>
+<rect x="20" y="142" width="30" height="34" rx="4" fill="#ffffff" stroke="#b3261e"/><text x="35" y="165" fill="#b3261e">5</text>
+<rect x="54" y="142" width="30" height="34" rx="4" fill="#e4f4ea" stroke="#2e7d32"/><text x="69" y="165" fill="#2e7d32">1</text>
+<rect x="88" y="142" width="30" height="34" rx="4" fill="#e4f4ea" stroke="#2e7d32"/><text x="103" y="165" fill="#2e7d32">8</text>
+<rect x="20" y="196" width="30" height="34" rx="4" fill="#e4f4ea" stroke="#2e7d32"/><text x="35" y="219" fill="#2e7d32">2</text>
+<rect x="54" y="196" width="30" height="34" rx="4" fill="#ffffff" stroke="#b3261e"/><text x="69" y="219" fill="#b3261e">0</text>
+<rect x="88" y="196" width="30" height="34" rx="4" fill="#ffffff" stroke="#b3261e"/><text x="103" y="219" fill="#b3261e">4</text>
+</g>
+<g font-size="12" fill="#17202a">
+<text x="140" y="55">nenhum certo</text>
+<text x="140" y="102">um certo,</text><text x="140" y="118">no lugar certo</text>
+<text x="140" y="156">dois certos,</text><text x="140" y="172">nos lugares certos</text>
+<text x="140" y="210">um certo,</text><text x="140" y="226">no lugar certo</text>
+</g>
+<g font-size="12">
+<text x="335" y="55" fill="#b3261e">9, 3 e 5 saem da senha</text>
+<text x="335" y="102" fill="#17202a">9 e 3 já saíram:</text><text x="335" y="118" fill="#2e7d32">é o 1, no meio</text>
+<text x="335" y="156" fill="#17202a">5 saiu:</text><text x="335" y="172" fill="#2e7d32">1 no meio e 8 no fim</text>
+<text x="335" y="210" fill="#17202a">meio e fim ocupados: é o 2,</text><text x="335" y="226" fill="#2e7d32">no começo; 0 e 4 saem</text>
+</g>
+<rect x="10" y="244" width="600" height="46" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="25" y="266" font-size="14" font-weight="bold" fill="#2e7d32">Senha: 2 1 8</text>
+<text x="25" y="283" font-size="12" fill="#17202a">verde: algarismo certo no lugar; vermelho: algarismo fora da senha</text>
+</svg>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 6 foram de montar número ou tabela por pistas. Os enganos abaixo são os que levam às alternativas erradas das questões deste capítulo.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "achei um número que serve, então é a resposta". ✔ <strong>Certo:</strong> confira todas as pistas; sem uma delas pode haver três números possíveis.</li>
+<li>✘ <strong>Errado:</strong> "um número é par quando a soma dos algarismos é par". ✔ <strong>Certo:</strong> só a unidade decide: 291 tem soma 12 e é ímpar.</li>
+<li>✘ <strong>Errado:</strong> "se C = 2 × U, a unidade pode ser 5". ✔ <strong>Certo:</strong> C seria 10, que não é algarismo; U vai no máximo até 4.</li>
+<li>✘ <strong>Errado:</strong> "letras diferentes podem ter o mesmo valor se a conta fechar". ✔ <strong>Certo:</strong> letras diferentes são algarismos diferentes; uma conta que fecha com duas letras iguais está errada.</li>
+<li>✘ <strong>Errado:</strong> "numa soma de duas parcelas, o vai um pode ser 2". ✔ <strong>Certo:</strong> a maior coluna é 9 + 9 + 1 = 19, então o vai um é 0 ou 1.</li>
+<li>✘ <strong>Errado:</strong> "o total geral é a soma de todos os números da tabela". ✔ <strong>Certo:</strong> é a soma dos totais das linhas (ou das colunas); somar células e totais juntos conta tudo duas vezes.</li>
+<li>✘ <strong>Errado:</strong> "inverter 365 muda o número conforme a dezena". ✔ <strong>Certo:</strong> a dezena fica no lugar; a mudança é 99 × (unidade − centena).</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Desenhe uma caixa por casa ou célula, escreva as possibilidades e corte com as pistas.</li>
+<li>Primeira casa nunca é 0; par ou ímpar é decidido só pela unidade.</li>
+<li>"C = 2 × U": U vai no máximo até 4.</li>
+<li>Inverter 3 algarismos muda o número em 99 × (diferença entre centena e unidade).</li>
+<li>Maior número: maior algarismo possível na casa da esquerda; menor: o contrário, sem começar por 0.</li>
+<li>Criptoaritmética: coluna por coluna da direita; vai um é 0 ou 1; letra a mais na frente do resultado vale 1.</li>
+<li>Tabela: comece pela linha ou coluna com uma só célula vazia; confira com o total geral.</li>
+<li>Pista que compara manhã e tarde em cada linha: subtraia os totais das colunas.</li>
+<li>Senhas: liste em ordem; nas tentativas, comece pela de "nenhum certo".</li>
+</ul>
+</div>

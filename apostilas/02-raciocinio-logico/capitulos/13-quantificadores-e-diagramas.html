@@ -1,6 +1,15 @@
 <h2>Quantificadores e diagramas lógicos</h2>
 
-<p>Frases como "todo servidor tem matrícula" ou "algum sistema não tem backup" falam de <strong>grupos</strong>, não de uma pessoa só. Palavras como <strong>todo</strong>, <strong>nenhum</strong> e <strong>algum</strong> são os <strong>quantificadores</strong>. Este capítulo mostra como desenhar essas frases com círculos, como negá-las e, principalmente, o que se pode e o que não se pode concluir a partir delas.</p>
+<p class="marca">◐ Prioridade 3 · item 7 do programa · na amostra da FCC: nenhuma questão de lógica formal · ordem de estudo: 13º.</p>
+
+<h3>Como a banca cobra</h3>
+<ul>
+<li>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, nenhuma foi de lógica formal; nenhuma usou "todo", "nenhum" ou "algum" para pedir uma conclusão.</li>
+<li>O capítulo fica como parte do item 7 do programa: "a partir de um conjunto de hipóteses, conduz, de forma válida, a conclusões determinadas". Os diagramas são o jeito mais seguro de testar essas conclusões.</li>
+<li>As questões deste capítulo seguem o formato da amostra sempre que dá: relatório ou auditoria com premissas e alternativas numéricas (quantas conclusões decorrem das premissas).</li>
+</ul>
+
+<p>Frases como "todo servidor tem matrícula" ou "algum sistema não tem backup" falam de <strong>grupos</strong>, não de uma pessoa só. Palavras como <strong>todo</strong>, <strong>nenhum</strong> e <strong>algum</strong> são os <strong>quantificadores</strong>. Este capítulo mostra como desenhar essas frases com círculos, como negá-las e o que se pode, e o que não se pode, concluir a partir delas.</p>
 
 <h3>As quatro proposições categóricas</h3>
 <p>Uma proposição categórica liga dois grupos (A e B) com um quantificador. Só existem quatro formas:</p>
@@ -13,51 +22,54 @@
 <tr><td>Algum A não é B</td><td>Existe pelo menos um A fora de B</td><td>Algum sistema não tem backup.</td></tr>
 </tbody>
 </table>
-<p>"Todo" e "nenhum" são <strong>universais</strong> (falam do grupo inteiro). "Algum" é <strong>particular</strong> (garante só a existência de pelo menos um).</p>
-
-<div class="atencao">
-<ul>
-<li>Em lógica, "algum" quer dizer <strong>pelo menos um</strong>; podem ser todos.</li>
-<li>"Algum servidor é músico" continua verdadeira se todos os servidores forem músicos.</li>
-<li>"Algum A é B" e "algum B é A" dizem a mesma coisa; "nenhum A é B" e "nenhum B é A" também.</li>
-<li>"Todo A é B" <strong>não</strong> é o mesmo que "todo B é A".</li>
-</ul>
+<p>"Todo" e "nenhum" são <strong>universais</strong> (falam do grupo inteiro). "Algum" é <strong>particular</strong>: garante só que existe pelo menos um, e podem ser todos. "Algum A é B" e "algum B é A" dizem a mesma coisa; "nenhum A é B" e "nenhum B é A" também. Já "todo A é B" <strong>não</strong> é o mesmo que "todo B é A".</p>
+<div class="exemplo">
+<p><strong>As mesmas frases em forma de condicional.</strong></p>
+<ol>
+<li>"Todo analista é graduado" = "Se é analista, então é graduado".</li>
+<li>"Nenhum estagiário é chefe" = "Se é estagiário, então não é chefe" = "Se é chefe, então não é estagiário" (o "nenhum" vale nos dois sentidos).</li>
+<li>"Todo analista é graduado" não vira "Se é graduado, então é analista": essa seria a recíproca.</li>
+</ol>
 </div>
 
 <h3>Desenhando com círculos</h3>
 <p>Cada grupo vira um círculo. O <strong>x</strong> marca um lugar onde, com certeza, existe alguém.</p>
 
-<svg viewBox="0 0 480 190" width="480" height="190" role="img">
-<title>Diagramas de "Todo A é B" (círculo A dentro de B) e de "Nenhum A é B" (círculos separados)</title>
-<circle cx="120" cy="95" r="75" fill="#dbeafe" fill-opacity="0.7" stroke="#1f5f8b" stroke-width="2"/>
-<circle cx="120" cy="110" r="35" fill="#fbe7e6" fill-opacity="0.7" stroke="#b5462f" stroke-width="2"/>
-<text x="113" y="115" font-size="16" fill="#b5462f">A</text>
-<text x="113" y="45" font-size="16" fill="#1f5f8b">B</text>
-<text x="70" y="185" font-size="14" fill="#222">Todo A é B</text>
-<circle cx="300" cy="95" r="50" fill="#fbe7e6" fill-opacity="0.7" stroke="#b5462f" stroke-width="2"/>
-<circle cx="420" cy="95" r="50" fill="#dbeafe" fill-opacity="0.7" stroke="#1f5f8b" stroke-width="2"/>
-<text x="294" y="100" font-size="16" fill="#b5462f">A</text>
-<text x="414" y="100" font-size="16" fill="#1f5f8b">B</text>
-<text x="315" y="185" font-size="14" fill="#222">Nenhum A é B</text>
+<svg viewBox="0 0 620 204" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>As quatro formas desenhadas com círculos. Todo A é B: o círculo A fica inteiro dentro do círculo B. Nenhum A é B: os círculos ficam separados, sem parte comum. Algum A é B: os círculos se cruzam e há um x na parte comum. Algum A não é B: os círculos se cruzam e há um x na parte de A fora de B.</title>
+<g fill="#f7f9fa" stroke="#cfd8dc">
+<rect x="10" y="10" width="144" height="186" rx="8"/><rect x="162" y="10" width="144" height="186" rx="8"/>
+<rect x="314" y="10" width="144" height="186" rx="8"/><rect x="466" y="10" width="144" height="186" rx="8"/>
+</g>
+<circle cx="82" cy="90" r="62" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="82" cy="108" r="30" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<text x="82" y="50" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">B</text>
+<text x="82" y="113" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">A</text>
+<circle cx="200" cy="90" r="32" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<circle cx="268" cy="90" r="32" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="200" y="95" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">A</text>
+<text x="268" y="95" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">B</text>
+<circle cx="362" cy="90" r="40" fill="#fdecd9" fill-opacity="0.85" stroke="#b5562b" stroke-width="2"/>
+<circle cx="412" cy="90" r="40" fill="#e3eef9" fill-opacity="0.85" stroke="#0b4f8f" stroke-width="2"/>
+<text x="345" y="95" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">A</text>
+<text x="432" y="95" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">B</text>
+<text x="387" y="96" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">x</text>
+<circle cx="514" cy="90" r="40" fill="#fdecd9" fill-opacity="0.85" stroke="#b5562b" stroke-width="2"/>
+<circle cx="564" cy="90" r="40" fill="#e3eef9" fill-opacity="0.85" stroke="#0b4f8f" stroke-width="2"/>
+<text x="512" y="70" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="middle">A</text>
+<text x="584" y="95" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">B</text>
+<text x="500" y="98" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">x</text>
+<g font-size="12" fill="#455a64" text-anchor="middle">
+<text x="82" y="170">A inteiro em B</text><text x="234" y="170">sem parte comum</text>
+<text x="386" y="170">x na parte comum</text><text x="538" y="170">x em A, fora de B</text>
+</g>
+<g font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">
+<text x="82" y="188">Todo A é B</text><text x="234" y="188">Nenhum A é B</text>
+<text x="386" y="188">Algum A é B</text><text x="538" y="188">Algum A não é B</text>
+</g>
 </svg>
 
-<svg viewBox="0 0 480 190" width="480" height="190" role="img">
-<title>Diagramas de "Algum A é B" (x na parte comum) e de "Algum A não é B" (x na parte de A fora de B)</title>
-<circle cx="85" cy="90" r="60" fill="#fbe7e6" fill-opacity="0.7" stroke="#b5462f" stroke-width="2"/>
-<circle cx="160" cy="90" r="60" fill="#dbeafe" fill-opacity="0.7" stroke="#1f5f8b" stroke-width="2"/>
-<text x="45" y="95" font-size="16" fill="#b5462f">A</text>
-<text x="190" y="95" font-size="16" fill="#1f5f8b">B</text>
-<text x="116" y="96" font-size="18" fill="#222">x</text>
-<text x="60" y="180" font-size="14" fill="#222">Algum A é B</text>
-<circle cx="320" cy="90" r="60" fill="#fbe7e6" fill-opacity="0.7" stroke="#b5462f" stroke-width="2"/>
-<circle cx="395" cy="90" r="60" fill="#dbeafe" fill-opacity="0.7" stroke="#1f5f8b" stroke-width="2"/>
-<text x="300" y="70" font-size="16" fill="#b5462f">A</text>
-<text x="425" y="95" font-size="16" fill="#1f5f8b">B</text>
-<text x="290" y="100" font-size="18" fill="#222">x</text>
-<text x="290" y="180" font-size="14" fill="#222">Algum A não é B</text>
-</svg>
-
-<p>Nos dois desenhos de baixo, os círculos se cruzam porque "algum" não diz nada sobre o resto: as outras regiões podem ter gente ou estar vazias.</p>
+<p>Nos dois últimos desenhos, os círculos se cruzam porque "algum" não diz nada sobre o resto: as outras regiões podem ter gente ou estar vazias.</p>
 
 <h3>Negação dos quantificadores</h3>
 <p>Negar é dizer exatamente o contrário: quando uma é verdadeira, a outra é falsa, e vice-versa. Para derrubar um "todo", basta <strong>um</strong> exemplo contrário.</p>
@@ -77,17 +89,8 @@
 <li>É um "todo". A negação de "todo" é "algum... não".</li>
 <li>Troque "todo" por "algum" e ponha "não" no verbo.</li>
 <li>Resposta: "<strong>Algum</strong> servidor do setor de TI <strong>não</strong> fez o curso de segurança."</li>
-<li>Formas equivalentes: "Existe servidor do setor de TI que não fez o curso"; "Pelo menos um servidor do setor de TI não fez o curso".</li>
+<li>Formas equivalentes: "Existe servidor do setor de TI que não fez o curso"; "Nem todo servidor do setor de TI fez o curso".</li>
 </ol>
-</div>
-
-<div class="atencao">
-<ul>
-<li><strong>Pegadinha:</strong> a negação de "todo A é B" <strong>não</strong> é "nenhum A é B".</li>
-<li>"Nenhum" é o extremo oposto, mas as duas podem ser falsas ao mesmo tempo (metade é B, metade não).</li>
-<li>Também não é "todo A não é B": essa frase quer dizer o mesmo que "nenhum A é B".</li>
-<li>A negação de "nenhum A é B" é "algum A é B", e não "todo A é B".</li>
-</ul>
 </div>
 
 <h3>Quadro de oposição em linguagem simples</h3>
@@ -117,19 +120,41 @@
 <li>Teste cada alternativa em todos os desenhos.</li>
 </ol>
 
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Resolução com diagrama das premissas "todo fiscal é concursado" e "algum fiscal é motorista". À esquerda, o círculo F, fiscais, fica inteiro dentro do círculo C, concursados; o círculo M, motoristas, cruza F e sai um pouco de C; um x vermelho fica na parte comum de F e M. À direita, quatro passos: 1, desenhe o todo primeiro, F dentro de C; 2, depois o x do algum, em F e em M ao mesmo tempo; 3, o x também está em C, então a conclusão algum concursado é motorista é válida; 4, M pode sair de C, então todo motorista é concursado não é garantido.</title>
+<circle cx="135" cy="118" r="88" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="120" cy="125" r="48" fill="#fdecd9" fill-opacity="0.9" stroke="#b5562b" stroke-width="2"/>
+<circle cx="195" cy="140" r="50" fill="#e4f4ea" fill-opacity="0.7" stroke="#2e7d32" stroke-width="2"/>
+<text x="135" y="55" font-size="12" font-weight="bold" fill="#0b4f8f" text-anchor="middle">C: concursados</text>
+<text x="112" y="118" font-size="12" font-weight="bold" fill="#b5562b" text-anchor="middle">F: fiscais</text>
+<text x="157" y="145" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">x</text>
+<text x="250" y="216" font-size="12" font-weight="bold" fill="#2e7d32" text-anchor="middle">M: motoristas</text>
+<rect x="345" y="10" width="265" height="44" rx="8" fill="#0b4f8f"/>
+<text x="357" y="28" font-size="13" font-weight="bold" fill="#ffffff">1. Desenhe o todo primeiro</text>
+<text x="357" y="46" font-size="12" fill="#ffffff">círculo F dentro de C</text>
+<rect x="345" y="62" width="265" height="44" rx="8" fill="#b5562b"/>
+<text x="357" y="80" font-size="13" font-weight="bold" fill="#ffffff">2. Depois, o x do algum</text>
+<text x="357" y="98" font-size="12" fill="#ffffff">x em F e em M ao mesmo tempo</text>
+<rect x="345" y="114" width="265" height="44" rx="8" fill="#2e7d32"/>
+<text x="357" y="132" font-size="13" font-weight="bold" fill="#ffffff">3. O x também está em C</text>
+<text x="357" y="150" font-size="12" fill="#ffffff">conclusão válida: algum C é M</text>
+<rect x="345" y="166" width="265" height="44" rx="8" fill="#b3261e"/>
+<text x="357" y="184" font-size="13" font-weight="bold" fill="#ffffff">4. M pode sair de C</text>
+<text x="357" y="202" font-size="12" fill="#ffffff">todo motorista é C: não garantido</text>
+</svg>
+
 <div class="exemplo">
-<p><strong>Premissas:</strong> "Todo fiscal é concursado." "Algum fiscal é motorista." O que se conclui?</p>
+<p><strong>Premissas:</strong> "Todo fiscal é concursado." "Algum fiscal é motorista." O que se conclui? (É o esquema acima.)</p>
 <ol>
 <li>Desenhe o círculo dos fiscais dentro do círculo dos concursados.</li>
 <li>O x de "algum fiscal é motorista" fica dentro do círculo dos fiscais e também no dos motoristas.</li>
 <li>Como o círculo dos fiscais está inteiro dentro do dos concursados, esse x também é concursado.</li>
 <li>Conclusão válida: "<strong>Algum concursado é motorista</strong>" (pelo menos aquele fiscal).</li>
-<li>Não vale: "todo motorista é concursado". Pode haver motorista fora dos dois círculos.</li>
+<li>Não vale: "todo motorista é concursado". O círculo dos motoristas pode sair do dos concursados.</li>
 </ol>
 </div>
 
 <h3>O que NÃO se pode concluir</h3>
-<p>O cuidado aqui é não "inventar" informação. Os casos a evitar:</p>
 <ul>
 <li>De "todo A é B" <strong>não</strong> sai "todo B é A". Todo analista é graduado, mas nem todo graduado é analista.</li>
 <li>De "algum A não é B" <strong>não</strong> sai "algum B não é A". Algum servidor não é estagiário, mas pode ser que todo estagiário seja servidor.</li>
@@ -142,17 +167,30 @@
 <p><strong>Premissas:</strong> "Alguns servidores são músicos." "Alguns músicos são atletas." Pode-se concluir que algum servidor é atleta?</p>
 <ol>
 <li>Desenhe os círculos Servidores, Músicos e Atletas.</li>
-<li>Primeiro desenho: o servidor-músico fica numa parte de Músicos fora de Atletas; o músico-atleta fica em outra parte, fora de Servidores. Servidores e Atletas não têm ninguém em comum.</li>
+<li>Ponha o servidor-músico numa parte de Músicos fora de Atletas, e o músico-atleta em outra parte, fora de Servidores.</li>
 <li>Nesse desenho, as premissas são V e "algum servidor é atleta" é F.</li>
 <li>Logo, a conclusão <strong>não</strong> é válida. O que se garante é só "algum músico é servidor" e "algum atleta é músico".</li>
 </ol>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, nenhuma foi de lógica formal. Se quantificadores aparecerem pelo item 7 do programa, estes são os enganos que viram alternativa errada.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "a negação de todo A é B é nenhum A é B". ✔ <strong>Certo:</strong> é "algum A não é B"; "nenhum" é a contrária, e as duas podem ser falsas juntas.</li>
+<li>✘ <strong>Errado:</strong> "todo A não é B nega todo A é B". ✔ <strong>Certo:</strong> "todo A não é B" quer dizer o mesmo que "nenhum A é B".</li>
+<li>✘ <strong>Errado:</strong> "a negação de nenhum A é B é todo A é B". ✔ <strong>Certo:</strong> basta um A em B: a negação é "algum A é B".</li>
+<li>✘ <strong>Errado:</strong> "algum servidor é músico quer dizer que nem todos são". ✔ <strong>Certo:</strong> "algum" é "pelo menos um"; podem ser todos.</li>
+<li>✘ <strong>Errado:</strong> "todo analista é graduado, logo todo graduado é analista". ✔ <strong>Certo:</strong> não se inverte o "todo"; pode haver graduado fora dos analistas.</li>
+<li>✘ <strong>Errado:</strong> "algum A é B e algum B é C, logo algum A é C". ✔ <strong>Certo:</strong> os dois x podem estar em lugares diferentes de B; nada se conclui.</li>
+</ul>
 </div>
 
 <div class="resumo">
 <ul>
 <li>Quatro formas: todo A é B; nenhum A é B; algum A é B; algum A não é B.</li>
 <li>"Algum" é "pelo menos um" e pode ser todos.</li>
-<li>Negação de "todo" é "algum... não"; de "nenhum" é "algum"; e o contrário também vale.</li>
+<li>Negação de "todo" é "algum... não" (ou "nem todo"); de "nenhum" é "algum"; e o contrário também vale.</li>
 <li>Contraditórias: sempre uma V e outra F. Contrárias (todo × nenhum): podem ser as duas F.</li>
 <li>Desenhe primeiro "todo" e "nenhum", depois o x de "algum".</li>
 <li>Conclusão válida aparece em todos os desenhos possíveis; basta um desenho contrário para derrubá-la.</li>

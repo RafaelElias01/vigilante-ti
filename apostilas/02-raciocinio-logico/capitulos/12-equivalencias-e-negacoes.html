@@ -1,12 +1,22 @@
 <h2>Equivalências lógicas e negações</h2>
 
-<p>Duas proposições são <strong>equivalentes</strong> quando têm a mesma tabela-verdade: em todas as linhas, dão o mesmo resultado. Usa-se o símbolo ≡ (alguns livros usam ⇔). Saber trocar uma frase por outra equivalente, e saber negar uma frase do jeito certo, resolve boa parte das questões de lógica.</p>
+<p class="marca">◐ Prioridade 3 · base do item 7 do programa · na amostra da FCC: nenhuma questão de lógica formal · ordem de estudo: 12º.</p>
+
+<h3>Como a banca cobra</h3>
+<ul>
+<li>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, nenhuma foi de lógica formal; nenhuma pediu equivalência ou negação.</li>
+<li>O capítulo fica como base do item 7 do programa (conclusões válidas a partir de hipóteses): saber trocar uma frase por outra equivalente é o que permite tirar a conclusão certa.</li>
+<li>As questões deste capítulo seguem o formato da amostra sempre que dá: um aviso ou norma de trabalho e alternativas numéricas (quantas frases são equivalentes ou são negações corretas).</li>
+</ul>
+
+<p>Duas proposições são <strong>equivalentes</strong> quando têm a mesma tabela-verdade: em todas as linhas, dão o mesmo resultado. Usa-se o símbolo ≡ (alguns livros usam ⇔). Saber trocar uma frase por outra equivalente, e negar uma frase do jeito certo, é o centro deste capítulo.</p>
 
 <h3>Equivalências do condicional</h3>
 <p>O condicional p → q tem duas equivalências importantes:</p>
 <ul>
 <li><strong>Contrapositiva:</strong> p → q ≡ ~q → ~p (inverte a ordem e nega as duas partes).</li>
 <li><strong>Troca pelo "ou":</strong> p → q ≡ ~p ∨ q (nega a primeira parte, mantém a segunda e troca a seta por "ou").</li>
+<li><strong>Negação da negação:</strong> p → q ≡ ~(p ∧ ~q). Como p ∧ ~q é a negação do condicional, negá-la de novo devolve o próprio condicional.</li>
 </ul>
 <table>
 <thead><tr><th>p, q</th><th>p → q</th><th>~q → ~p</th></tr></thead>
@@ -25,8 +35,9 @@
 <li>Separe: p = "o servidor tem senha"; q = "o servidor acessa o sistema". Forma: p → q.</li>
 <li>Contrapositiva (~q → ~p): "Se o servidor não acessa o sistema, então não tem senha."</li>
 <li>Com "ou" (~p ∨ q): "O servidor não tem senha ou acessa o sistema."</li>
+<li>Negação da negação (~(p ∧ ~q)): "Não é verdade que o servidor tem senha e não acessa o sistema."</li>
+<li>As quatro frases dizem a mesma coisa.</li>
 </ol>
-<p>As três frases dizem a mesma coisa.</p>
 </div>
 
 <h3>Recíproca e inversa: NÃO são equivalentes</h3>
@@ -38,39 +49,14 @@
 <tr><td>Inversa</td><td>~p → ~q</td><td>Não</td></tr>
 </tbody>
 </table>
-
-<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>A família do condicional p então q. Equivalem a ele: a contrapositiva, não q então não p, e a troca pelo ou, não p ou q. Não equivalem: a recíproca, q então p, e a inversa, não p então não q.</title>
-<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Partindo de p → q</text>
-<rect x="0" y="32" width="148" height="88" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
-<rect x="0" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
-<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Contrapositiva</text>
-<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">~q → ~p</text>
-<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">EQUIVALE</text>
-<rect x="158" y="32" width="148" height="88" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
-<rect x="158" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
-<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Troca pelo &quot;ou&quot;</text>
-<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">~p ∨ q</text>
-<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">EQUIVALE</text>
-<rect x="315" y="32" width="148" height="88" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
-<rect x="315" y="32" width="148" height="32" rx="8" fill="#b3261e"/>
-<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Recíproca</text>
-<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">NÃO equivale</text>
-<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">q → p</text>
-<rect x="472" y="32" width="148" height="88" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
-<rect x="472" y="32" width="148" height="32" rx="8" fill="#b3261e"/>
-<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Inversa</text>
-<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">NÃO equivale</text>
-<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">~p → ~q</text>
-</svg>
-<p>Basta uma linha para provar: p = F e q = V. Então p → q = F → V = V, mas a recíproca q → p = V → F = F, e a inversa ~p → ~q = V → F = F. Os valores diferem, logo não há equivalência. A recíproca e a inversa são equivalentes entre si, porque uma é a contrapositiva da outra.</p>
-
-<div class="atencao">
-<ul>
-<li><strong>Pegadinha:</strong> "Se chove, a rua molha" não garante "Se a rua molha, choveu" (alguém pode ter lavado a rua).</li>
-<li>Também não garante "Se não chove, a rua não molha".</li>
-<li>Só a contrapositiva é segura: "Se a rua não molhou, não choveu".</li>
-</ul>
+<div class="exemplo">
+<p><strong>Prove com uma linha só</strong> que a recíproca e a inversa não equivalem a p → q.</p>
+<ol>
+<li>Escolha p = F e q = V.</li>
+<li>p → q = F → V = <strong>V</strong>.</li>
+<li>Recíproca q → p = V → F = <strong>F</strong>. Inversa ~p → ~q = V → F = <strong>F</strong>.</li>
+<li>Os valores diferem nessa linha: não há equivalência. (A recíproca e a inversa equivalem entre si, porque uma é a contrapositiva da outra.)</li>
+</ol>
 </div>
 
 <h3>Equivalências do bicondicional</h3>
@@ -135,59 +121,38 @@
 <tr><td>p ∨ q</td><td>~p ∧ ~q</td><td>Nega as duas e troca por "e"</td></tr>
 <tr><td>p ⊻ q</td><td>p ↔ q</td><td>"Ou... ou" vira "se e somente se"</td></tr>
 <tr><td>p → q</td><td>p ∧ ~q</td><td>Mantém a primeira, põe "e", nega a segunda</td></tr>
-<tr><td>p ↔ q</td><td>p ⊻ q, ou (p ∧ ~q) ∨ (~p ∧ q)</td><td>"Se e somente se" vira "ou... ou"</td></tr>
+<tr><td>p ↔ q</td><td>p ⊻ q (ou p ↔ ~q, ou ~p ↔ q)</td><td>"Se e somente se" vira "ou... ou"</td></tr>
 </tbody>
 </table>
-<p>Por que a negação de p → q é p ∧ ~q? Porque o condicional só é falso quando p é V e q é F. Negar o condicional é afirmar exatamente esse caso.</p>
+<p>Por que a negação de p → q é p ∧ ~q? Porque o condicional só é falso quando p é V e q é F. Negar o condicional é afirmar exatamente esse caso. O esquema mostra a negação feita passo a passo.</p>
 
-<svg viewBox="0 0 620 274" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Negação de cada conectivo. Negação de p e q: não p ou não q. Negação de p ou q: não p e não q. Negação de ou p ou q: p se e somente se q. Negação de p então q: p e não q. Negação de p se e somente se q: ou p ou q. Negação de não p: p.</title>
-<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Negar cada conectivo</text>
-<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
-<rect x="0" y="32" width="140" height="33" rx="8" fill="#0b4f8f"/>
-<text x="70" y="53" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">~(p ∧ q)</text>
-<text x="152" y="52" font-size="12" fill="#17202a" text-anchor="start">~p ∨ ~q: nega as duas e troca por &quot;ou&quot;</text>
-<rect x="0" y="73" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
-<rect x="0" y="73" width="140" height="33" rx="8" fill="#2e7d32"/>
-<text x="70" y="94" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">~(p ∨ q)</text>
-<text x="152" y="94" font-size="12" fill="#17202a" text-anchor="start">~p ∧ ~q: nega as duas e troca por &quot;e&quot;</text>
-<rect x="0" y="114" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
-<rect x="0" y="114" width="140" height="33" rx="8" fill="#b5562b"/>
-<text x="70" y="135" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">~(p → q)</text>
-<text x="152" y="134" font-size="12" fill="#17202a" text-anchor="start">p ∧ ~q: mantém p, põe &quot;e&quot;, nega q (sem seta)</text>
-<rect x="0" y="155" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
-<rect x="0" y="155" width="140" height="33" rx="8" fill="#6a3d9a"/>
-<text x="70" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">~(p ⊻ q)</text>
-<text x="152" y="176" font-size="12" fill="#17202a" text-anchor="start">p ↔ q: &quot;ou... ou&quot; vira &quot;se e somente se&quot;</text>
-<rect x="0" y="196" width="620" height="33" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
-<rect x="0" y="196" width="140" height="33" rx="8" fill="#00695c"/>
-<text x="70" y="217" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">~(p ↔ q)</text>
-<text x="152" y="216" font-size="12" fill="#17202a" text-anchor="start">p ⊻ q: &quot;se e somente se&quot; vira &quot;ou... ou&quot;</text>
-<rect x="0" y="237" width="620" height="33" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
-<rect x="0" y="237" width="140" height="33" rx="8" fill="#455a64"/>
-<text x="70" y="258" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">~(~p)</text>
-<text x="152" y="258" font-size="12" fill="#17202a" text-anchor="start">p: dupla negação se anula</text>
+<svg viewBox="0 0 620 272" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Negação do condicional passo a passo, com setas. Em cima, til abre parêntese p seta q fecha parêntese. Três setas descem: do p, em verde, até p, passo 1, mantém p; da seta, em laranja, até o e, passo 2, a seta vira e; do q, em vermelho, até til q, passo 3, nega o q. Embaixo, o resultado p e til q, sem parênteses. Exemplo: o firewall está ativo e a rede não está protegida. Motivo: p seta q só é falso com p verdadeiro e q falso, que é exatamente p e não q.</title>
+<defs>
+<marker id="c12-verde" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e7d32"/></marker>
+<marker id="c12-laranja" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b5562b"/></marker>
+<marker id="c12-vermelho" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b3261e"/></marker>
+</defs>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Negar o condicional: mantém, troca, nega</text>
+<rect x="80" y="34" width="460" height="42" rx="8" fill="#eceff1" stroke="#455a64"/>
+<text x="110" y="61" font-size="15" font-weight="bold" fill="#455a64" text-anchor="middle">~(</text>
+<text x="170" y="61" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">p</text>
+<text x="310" y="61" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="middle">→</text>
+<text x="450" y="61" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">q</text>
+<text x="505" y="61" font-size="15" font-weight="bold" fill="#455a64" text-anchor="middle">)</text>
+<line x1="170" y1="80" x2="170" y2="130" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#c12-verde)"/>
+<line x1="310" y1="80" x2="310" y2="130" stroke="#b5562b" stroke-width="2.5" marker-end="url(#c12-laranja)"/>
+<line x1="450" y1="80" x2="450" y2="130" stroke="#b3261e" stroke-width="2.5" marker-end="url(#c12-vermelho)"/>
+<rect x="80" y="138" width="460" height="42" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="170" y="165" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">p</text>
+<text x="310" y="165" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="middle">∧</text>
+<text x="450" y="165" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">~q</text>
+<text x="170" y="206" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">1. mantém o p</text>
+<text x="310" y="206" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">2. a seta vira "e"</text>
+<text x="450" y="206" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">3. nega o q</text>
+<text x="310" y="238" font-size="13" fill="#17202a" text-anchor="middle">Frase: o firewall está ativo e a rede não está protegida.</text>
+<text x="310" y="262" font-size="12" fill="#455a64" text-anchor="middle">Motivo: p → q só é F com p = V e q = F, que é exatamente p ∧ ~q.</text>
 </svg>
-
-<div class="exemplo">
-<p>Negue: "Se o firewall está ativo, então a rede está protegida."</p>
-<ol>
-<li>Forma: p → q.</li>
-<li>Mantenha p: "O firewall está ativo".</li>
-<li>Troque a seta por "e" e negue q: "e a rede não está protegida".</li>
-<li>Negação: "O firewall está ativo e a rede não está protegida."</li>
-</ol>
-</div>
-
-<div class="exemplo">
-<p>Negue: "Se Ana é aprovada, então viaja e compra um carro." Forma: p → (q ∧ r).</p>
-<ol>
-<li>Negação do condicional (mantém p, nega o resto): p ∧ ~(q ∧ r).</li>
-<li>De Morgan na parte de dentro: ~(q ∧ r) ≡ ~q ∨ ~r.</li>
-<li>Resultado: p ∧ (~q ∨ ~r).</li>
-<li>Em palavras: "Ana é aprovada e, além disso, não viaja ou não compra um carro." Ela é aprovada, mas deixa de fazer pelo menos uma das duas coisas.</li>
-</ol>
-</div>
 
 <div class="exemplo">
 <p>Negue: "Ou o técnico vai a Caxias, ou vai a Santa Maria."</p>
@@ -207,49 +172,59 @@
 <li>Elimine as duplas negações e volte para as palavras.</li>
 </ol>
 
-<svg viewBox="0 0 620 148" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Roteiro para negar uma frase em cinco passos: dar letras às proposições simples; escrever em símbolos com parênteses; negar o conectivo principal pela tabela; aplicar De Morgan no e ou no ou de dentro; eliminar duplas negações e voltar às palavras.</title>
-<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Negar qualquer frase</text>
-<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
-<rect x="0" y="32" width="106" height="112" rx="8" fill="#0b4f8f"/>
-<text x="53" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Letras</text>
-<text x="53" y="76" font-size="12" fill="#ffffff" text-anchor="middle">uma letra</text>
-<text x="53" y="92" font-size="12" fill="#ffffff" text-anchor="middle">para cada</text>
-<text x="53" y="108" font-size="12" fill="#ffffff" text-anchor="middle">proposição</text>
-<text x="53" y="124" font-size="12" fill="#ffffff" text-anchor="middle">simples</text>
-<line x1="108" y1="88" x2="124" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="128" y="32" width="106" height="112" rx="8" fill="#2e7d32"/>
-<text x="182" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Símbolos</text>
-<text x="182" y="76" font-size="12" fill="#ffffff" text-anchor="middle">parênteses</text>
-<text x="182" y="92" font-size="12" fill="#ffffff" text-anchor="middle">onde houver</text>
-<text x="182" y="108" font-size="12" fill="#ffffff" text-anchor="middle">dúvida</text>
-<line x1="237" y1="88" x2="253" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="257" y="32" width="106" height="112" rx="8" fill="#b5562b"/>
-<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Conectivo</text>
-<text x="310" y="72" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">de fora</text>
-<text x="310" y="94" font-size="12" fill="#ffffff" text-anchor="middle">negue pela</text>
-<text x="310" y="110" font-size="12" fill="#ffffff" text-anchor="middle">tabela</text>
-<line x1="365" y1="88" x2="381" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="385" y="32" width="106" height="112" rx="8" fill="#6a3d9a"/>
-<text x="438" y="54" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">4. De Morgan</text>
-<text x="438" y="76" font-size="12" fill="#ffffff" text-anchor="middle">no &quot;e&quot; ou</text>
-<text x="438" y="92" font-size="12" fill="#ffffff" text-anchor="middle">&quot;ou&quot; de</text>
-<text x="438" y="108" font-size="12" fill="#ffffff" text-anchor="middle">dentro</text>
-<line x1="494" y1="88" x2="510" y2="88" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="514" y="32" width="106" height="112" rx="8" fill="#455a64"/>
-<text x="567" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">5. Limpar</text>
-<text x="567" y="76" font-size="12" fill="#ffffff" text-anchor="middle">tire ~~ e</text>
-<text x="567" y="92" font-size="12" fill="#ffffff" text-anchor="middle">volte às</text>
-<text x="567" y="108" font-size="12" fill="#ffffff" text-anchor="middle">palavras</text>
+<svg viewBox="0 0 620 304" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>O roteiro aplicado à frase "Se Ana é aprovada, então viaja e compra um carro", em cinco camadas. 1, letras: p igual a aprovada, q igual a viaja, r igual a compra o carro. 2, símbolos: p seta abre parêntese q e r. 3, nega o conectivo de fora: p e til abre parêntese q e r, mantendo p, trocando a seta e negando o resto. 4, De Morgan: p e abre parêntese til q ou til r, negando as partes e trocando e por ou. 5, palavras: Ana é aprovada e não viaja ou não compra um carro.</title>
+<defs><marker id="c12-seta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Negue: Se Ana é aprovada, então viaja e compra um carro</text>
+<rect x="10" y="34" width="150" height="44" rx="8" fill="#0b4f8f"/>
+<text x="85" y="61" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Letras</text>
+<rect x="170" y="34" width="440" height="44" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="185" y="61" font-size="13" fill="#17202a">p = aprovada; q = viaja; r = compra o carro</text>
+<line x1="85" y1="79" x2="85" y2="86" stroke="#455a64" stroke-width="2" marker-end="url(#c12-seta)"/>
+<rect x="10" y="88" width="150" height="44" rx="8" fill="#2e7d32"/>
+<text x="85" y="115" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Símbolos</text>
+<rect x="170" y="88" width="440" height="44" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="185" y="115" font-size="15" font-weight="bold" fill="#17202a">p → (q ∧ r)</text>
+<line x1="85" y1="133" x2="85" y2="140" stroke="#455a64" stroke-width="2" marker-end="url(#c12-seta)"/>
+<rect x="10" y="142" width="150" height="44" rx="8" fill="#b5562b"/>
+<text x="85" y="169" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Nega o de fora</text>
+<rect x="170" y="142" width="440" height="44" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="185" y="169" font-size="15" font-weight="bold" fill="#17202a">p ∧ ~(q ∧ r)</text>
+<text x="598" y="169" font-size="12" fill="#b5562b" text-anchor="end">mantém p, troca a seta, nega o resto</text>
+<line x1="85" y1="187" x2="85" y2="194" stroke="#455a64" stroke-width="2" marker-end="url(#c12-seta)"/>
+<rect x="10" y="196" width="150" height="44" rx="8" fill="#6a3d9a"/>
+<text x="85" y="223" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. De Morgan</text>
+<rect x="170" y="196" width="440" height="44" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="185" y="223" font-size="15" font-weight="bold" fill="#17202a">p ∧ (~q ∨ ~r)</text>
+<text x="598" y="223" font-size="12" fill="#6a3d9a" text-anchor="end">nega as partes e troca ∧ por ∨</text>
+<line x1="85" y1="241" x2="85" y2="248" stroke="#455a64" stroke-width="2" marker-end="url(#c12-seta)"/>
+<rect x="10" y="250" width="150" height="44" rx="8" fill="#455a64"/>
+<text x="85" y="277" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5. Palavras</text>
+<rect x="170" y="250" width="440" height="44" rx="8" fill="#eceff1" stroke="#455a64"/>
+<text x="185" y="277" font-size="13" fill="#17202a">Ana é aprovada e não viaja ou não compra um carro.</text>
 </svg>
 
+<div class="exemplo">
+<p>O esquema acima, em passos: negue "Se Ana é aprovada, então viaja e compra um carro".</p>
+<ol>
+<li>Letras: p = "Ana é aprovada"; q = "viaja"; r = "compra um carro".</li>
+<li>Símbolos: p → (q ∧ r). O conectivo de fora é a seta.</li>
+<li>Negação do condicional (mantém p, põe "e", nega o resto): p ∧ ~(q ∧ r).</li>
+<li>De Morgan na parte de dentro: ~(q ∧ r) ≡ ~q ∨ ~r. Fica p ∧ (~q ∨ ~r).</li>
+<li>Palavras: "Ana é aprovada e não viaja ou não compra um carro." Ela é aprovada, mas deixa de fazer pelo menos uma das duas coisas.</li>
+</ol>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, nenhuma foi de lógica formal. Se negação ou equivalência aparecer pelo item 7 do programa, estas são as trocas que viram alternativa errada.</p>
 <div class="atencao">
 <ul>
-<li>A negação do condicional <strong>não</strong> tem seta: é p ∧ ~q.</li>
-<li>"Se não chove, a rua não molha" é a inversa, e não a negação de "Se chove, a rua molha".</li>
-<li>A negação de p ↔ q também pode ser escrita como p ↔ ~q ou como ~p ↔ q.</li>
-<li>Negar não é dizer o contrário: a negação de "o sistema está rápido" é "o sistema não está rápido", e não "está lento".</li>
-<li>Dupla negação se anula: "Não é verdade que o servidor não estuda" = "o servidor estuda".</li>
+<li>✘ <strong>Errado:</strong> "a negação de Se chove, a rua molha é Se não chove, a rua não molha". ✔ <strong>Certo:</strong> isso é a inversa; a negação é "Chove e a rua não molha".</li>
+<li>✘ <strong>Errado:</strong> "Se a rua molhou, choveu equivale a Se chove, a rua molha". ✔ <strong>Certo:</strong> é a recíproca, que não equivale; só a contrapositiva é segura: "Se a rua não molhou, não choveu".</li>
+<li>✘ <strong>Errado:</strong> "a negação de Ana é analista e Bia é técnica é Ana não é analista e Bia não é técnica". ✔ <strong>Certo:</strong> negue as partes e troque o conectivo: "Ana não é analista ou Bia não é técnica".</li>
+<li>✘ <strong>Errado:</strong> "a negação de um condicional é outro condicional". ✔ <strong>Certo:</strong> a negação de p → q não tem seta: é p ∧ ~q.</li>
+<li>✘ <strong>Errado:</strong> "~p ↔ ~q nega p ↔ q". ✔ <strong>Certo:</strong> ~p ↔ ~q é equivalente a p ↔ q; a negação é p ⊻ q (ou p ↔ ~q, ou ~p ↔ q).</li>
+<li>✘ <strong>Errado:</strong> "negar o sistema está rápido é dizer que está lento". ✔ <strong>Certo:</strong> a negação é "o sistema não está rápido"; pode estar normal, sem ser lento.</li>
 </ul>
 </div>
 
@@ -257,9 +232,10 @@
 <ul>
 <li>Equivalentes: mesma tabela-verdade em todas as linhas.</li>
 <li>p → q ≡ ~q → ~p ≡ ~p ∨ q; a recíproca e a inversa não são equivalentes.</li>
+<li>p ↔ q ≡ (p → q) ∧ (q → p) ≡ ~p ↔ ~q.</li>
 <li>De Morgan: nega as partes e troca ∧ por ∨ (e ∨ por ∧).</li>
-<li>~(p → q) ≡ p ∧ ~q.</li>
-<li>~(p ↔ q) ≡ p ⊻ q, e ~(p ⊻ q) ≡ p ↔ q.</li>
-<li>~(~p) ≡ p.</li>
+<li>~(p → q) ≡ p ∧ ~q: mantém, troca a seta por "e", nega.</li>
+<li>~(p ↔ q) ≡ p ⊻ q, e ~(p ⊻ q) ≡ p ↔ q; ~(~p) ≡ p.</li>
+<li>Roteiro: letras, símbolos, nega o conectivo de fora, De Morgan por dentro, volta às palavras.</li>
 </ul>
 </div>

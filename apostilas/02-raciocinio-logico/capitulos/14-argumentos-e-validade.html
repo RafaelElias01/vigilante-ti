@@ -1,20 +1,29 @@
 <h2>Argumentos e validade</h2>
 
+<p class="marca">◐ Prioridade 3 · item 7 do programa (argumentos válidos) · na amostra da FCC: nenhuma questão de lógica formal · ordem de estudo: 14º.</p>
+
+<h3>Como a banca cobra</h3>
+<ul>
+<li>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, nenhuma foi de lógica formal; nenhuma pediu para julgar a validade de um argumento.</li>
+<li>Mesmo assim, este é o capítulo mais ligado ao texto do item 7 do programa: "compreensão do processo lógico que, a partir de um conjunto de hipóteses, conduz, de forma válida, a conclusões determinadas".</li>
+<li>As questões deste capítulo seguem o formato da amostra sempre que dá: situação de trabalho com premissas (incidentes, licitação, escala) e, em algumas, alternativas numéricas (quantos argumentos ou conclusões são válidos).</li>
+</ul>
+
 <p>Um <strong>argumento</strong> é um conjunto de frases em que algumas (as <strong>premissas</strong>) servem de apoio para outra (a <strong>conclusão</strong>). A pergunta da lógica não é "a conclusão é verdadeira?", e sim "a conclusão <strong>decorre</strong> das premissas?". Neste capítulo, ~p é a negação de p (alguns livros escrevem ¬p), ∧ é "e", ∨ é "ou", → é "se... então".</p>
 
 <h3>Premissas e conclusão</h3>
 <p>A conclusão costuma vir depois de palavras como <strong>logo, portanto, então, assim, conclui-se que</strong>. As premissas costumam vir depois de <strong>pois, porque, já que, dado que</strong>. A ordem no texto não importa: a conclusão pode aparecer na primeira frase.</p>
 <div class="exemplo">
 <p>"O sistema está lento, <strong>pois</strong> o servidor está sobrecarregado e todo servidor sobrecarregado deixa o sistema lento."</p>
-<ul>
+<ol>
 <li>Premissa 1: o servidor está sobrecarregado.</li>
 <li>Premissa 2: todo servidor sobrecarregado deixa o sistema lento.</li>
 <li>Conclusão: o sistema está lento (veio antes do "pois").</li>
-</ul>
+</ol>
 </div>
 
 <h3>Validade não é verdade</h3>
-<p>Um argumento é <strong>válido</strong> quando é <strong>impossível</strong> ter todas as premissas verdadeiras e a conclusão falsa. Validade é questão de <strong>forma</strong>, não de conteúdo. Por isso, o que acontece no mundo real não decide a questão.</p>
+<p>Um argumento é <strong>válido</strong> quando é <strong>impossível</strong> ter todas as premissas verdadeiras e a conclusão falsa. Validade é questão de <strong>forma</strong>, não de conteúdo: o que acontece no mundo real não decide a questão.</p>
 <table>
 <thead><tr><th>Premissas</th><th>Conclusão</th><th>Pode ser válido?</th></tr></thead>
 <tbody>
@@ -26,8 +35,11 @@
 </table>
 
 <div class="exemplo">
-<p><strong>Válido com premissas falsas:</strong> "Todo peixe voa. O gato é um peixe. Logo, o gato voa." A forma é perfeita; se as premissas fossem verdadeiras, a conclusão seria obrigatória.</p>
-<p><strong>Inválido com tudo verdadeiro:</strong> "Se Porto Alegre fica no Brasil, então fica na América. Porto Alegre fica na América. Logo, Porto Alegre fica no Brasil." Todas as frases são verdadeiras, mas a forma é falha: a mesma forma, com "Buenos Aires" no lugar de "Porto Alegre", tem premissas verdadeiras e conclusão falsa.</p>
+<ol>
+<li><strong>Válido com premissas falsas:</strong> "Todo peixe voa. O gato é um peixe. Logo, o gato voa." A forma é perfeita; se as premissas fossem verdadeiras, a conclusão seria obrigatória.</li>
+<li><strong>Inválido com tudo verdadeiro:</strong> "Se Porto Alegre fica no Brasil, então fica na América. Porto Alegre fica na América. Logo, Porto Alegre fica no Brasil."</li>
+<li>Para ver a falha, troque "Porto Alegre" por "Buenos Aires": as premissas continuam verdadeiras e a conclusão fica falsa. A forma não garante nada.</li>
+</ol>
 </div>
 
 <h3>As formas válidas mais usadas</h3>
@@ -43,56 +55,50 @@
 </table>
 
 <svg viewBox="0 0 620 206" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Mapa das formas válidas de argumento. Modus ponens: p então q, p, logo q. Modus tollens: p então q, não q, logo não p. Silogismo hipotético: p então q, q então r, logo p então r. Silogismo disjuntivo: p ou q, não p, logo q. Dilema construtivo: dois condicionais e um ou levam a um ou.</title>
-<rect x="130" y="4" width="360" height="34" rx="22" fill="#455a64"/>
+<title>Mapa das formas válidas de argumento. Modus ponens: p então q, p, logo q. Modus tollens: p então q, não q, logo não p. Silogismo hipotético: p então q, q então r, logo p então r. Silogismo disjuntivo: p ou q, não p, logo q. Dilema construtivo: p então q, r então s, p ou r, logo q ou s.</title>
+<rect x="130" y="4" width="360" height="34" rx="17" fill="#455a64"/>
 <text x="310" y="26" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Formas válidas</text>
-<line x1="310" y1="38" x2="58" y2="72" stroke="#0b4f8f" stroke-width="3"/>
-<rect x="0" y="72" width="116" height="48" rx="8" fill="#0b4f8f"/>
-<text x="58" y="93" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Modus ponens</text>
-<rect x="0" y="126" width="116" height="76" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
-<text x="58" y="146" font-size="12" fill="#17202a" text-anchor="middle">p → q</text>
-<text x="58" y="168" font-size="12" fill="#17202a" text-anchor="middle">p</text>
-<text x="58" y="190" font-size="12" fill="#17202a" text-anchor="middle">logo q</text>
-<line x1="310" y1="38" x2="184" y2="72" stroke="#2e7d32" stroke-width="3"/>
-<rect x="126" y="72" width="116" height="48" rx="8" fill="#2e7d32"/>
-<text x="184" y="93" font-size="13.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Modus tollens</text>
-<rect x="126" y="126" width="116" height="76" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
-<text x="184" y="146" font-size="12" fill="#17202a" text-anchor="middle">p → q</text>
-<text x="184" y="168" font-size="12" fill="#17202a" text-anchor="middle">~q</text>
-<text x="184" y="190" font-size="12" fill="#17202a" text-anchor="middle">logo ~p</text>
+<line x1="310" y1="38" x2="66" y2="72" stroke="#0b4f8f" stroke-width="3"/>
+<line x1="310" y1="38" x2="188" y2="72" stroke="#2e7d32" stroke-width="3"/>
 <line x1="310" y1="38" x2="310" y2="72" stroke="#b5562b" stroke-width="3"/>
-<rect x="252" y="72" width="116" height="48" rx="8" fill="#b5562b"/>
-<text x="310" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Silogismo</text>
-<text x="310" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">hipotético</text>
-<rect x="252" y="126" width="116" height="76" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<line x1="310" y1="38" x2="432" y2="72" stroke="#6a3d9a" stroke-width="3"/>
+<line x1="310" y1="38" x2="554" y2="72" stroke="#455a64" stroke-width="3"/>
+<rect x="10" y="72" width="112" height="48" rx="8" fill="#0b4f8f"/>
+<text x="66" y="92" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Modus</text>
+<text x="66" y="110" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">ponens</text>
+<rect x="132" y="72" width="112" height="48" rx="8" fill="#2e7d32"/>
+<text x="188" y="92" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Modus</text>
+<text x="188" y="110" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">tollens</text>
+<rect x="254" y="72" width="112" height="48" rx="8" fill="#b5562b"/>
+<text x="310" y="92" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Silogismo</text>
+<text x="310" y="110" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">hipotético</text>
+<rect x="376" y="72" width="112" height="48" rx="8" fill="#6a3d9a"/>
+<text x="432" y="92" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Silogismo</text>
+<text x="432" y="110" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">disjuntivo</text>
+<rect x="498" y="72" width="112" height="48" rx="8" fill="#455a64"/>
+<text x="554" y="92" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Dilema</text>
+<text x="554" y="110" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">construtivo</text>
+<rect x="10" y="126" width="112" height="76" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<text x="66" y="146" font-size="12" fill="#17202a" text-anchor="middle">p → q</text>
+<text x="66" y="168" font-size="12" fill="#17202a" text-anchor="middle">p</text>
+<text x="66" y="190" font-size="12" font-weight="bold" fill="#0b4f8f" text-anchor="middle">logo q</text>
+<rect x="132" y="126" width="112" height="76" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="188" y="146" font-size="12" fill="#17202a" text-anchor="middle">p → q</text>
+<text x="188" y="168" font-size="12" fill="#17202a" text-anchor="middle">~q</text>
+<text x="188" y="190" font-size="12" font-weight="bold" fill="#2e7d32" text-anchor="middle">logo ~p</text>
+<rect x="254" y="126" width="112" height="76" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="1.5"/>
 <text x="310" y="146" font-size="12" fill="#17202a" text-anchor="middle">p → q</text>
 <text x="310" y="168" font-size="12" fill="#17202a" text-anchor="middle">q → r</text>
-<text x="310" y="190" font-size="12" fill="#17202a" text-anchor="middle">logo p → r</text>
-<line x1="310" y1="38" x2="436" y2="72" stroke="#6a3d9a" stroke-width="3"/>
-<rect x="378" y="72" width="116" height="48" rx="8" fill="#6a3d9a"/>
-<text x="436" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Silogismo</text>
-<text x="436" y="111" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">disjuntivo</text>
-<rect x="378" y="126" width="116" height="76" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
-<text x="436" y="146" font-size="12" fill="#17202a" text-anchor="middle">p ∨ q</text>
-<text x="436" y="168" font-size="12" fill="#17202a" text-anchor="middle">~p</text>
-<text x="436" y="190" font-size="12" fill="#17202a" text-anchor="middle">logo q</text>
-<line x1="310" y1="38" x2="562" y2="72" stroke="#00695c" stroke-width="3"/>
-<rect x="504" y="72" width="116" height="48" rx="8" fill="#00695c"/>
-<text x="562" y="93" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Dilema</text>
-<rect x="504" y="126" width="116" height="76" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
-<text x="562" y="146" font-size="12" fill="#17202a" text-anchor="middle">p → q; r → s</text>
-<text x="562" y="168" font-size="12" fill="#17202a" text-anchor="middle">p ∨ r</text>
-<text x="562" y="190" font-size="12" fill="#17202a" text-anchor="middle">logo q ∨ s</text>
+<text x="310" y="190" font-size="12" font-weight="bold" fill="#b5562b" text-anchor="middle">logo p → r</text>
+<rect x="376" y="126" width="112" height="76" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<text x="432" y="146" font-size="12" fill="#17202a" text-anchor="middle">p ∨ q</text>
+<text x="432" y="168" font-size="12" fill="#17202a" text-anchor="middle">~p</text>
+<text x="432" y="190" font-size="12" font-weight="bold" fill="#6a3d9a" text-anchor="middle">logo q</text>
+<rect x="498" y="126" width="112" height="76" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+<text x="554" y="146" font-size="12" fill="#17202a" text-anchor="middle">p → q; r → s</text>
+<text x="554" y="168" font-size="12" fill="#17202a" text-anchor="middle">p ∨ r</text>
+<text x="554" y="190" font-size="12" font-weight="bold" fill="#455a64" text-anchor="middle">logo q ∨ s</text>
 </svg>
-
-<div class="atencao">
-<ul>
-<li>No silogismo disjuntivo, quem é negado é uma das partes do "ou"; a outra é a conclusão.</li>
-<li>Com "ou" comum (∨), <strong>afirmar</strong> uma parte não permite negar a outra: as duas podem ser V.</li>
-<li>Só com "ou... ou" (⊻, exclusivo) vale "p; logo ~q".</li>
-<li>No dilema, a conclusão é um "ou", e não um "e".</li>
-</ul>
-</div>
 
 <h3>Falácias formais: as duas armadilhas do condicional</h3>
 <p>Uma <strong>falácia formal</strong> é um argumento que parece válido, mas tem forma inválida. Com o condicional p → q, só existem dois caminhos válidos (afirmar p ou negar q). Os outros dois são falácias:</p>
@@ -110,35 +116,35 @@
 </ol>
 </div>
 
-<svg viewBox="0 0 620 162" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 620 166" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Os quatro caminhos com o condicional p então q. Afirmar p e concluir q: válido, modus ponens. Negar q e concluir não p: válido, modus tollens. Afirmar q e concluir p: falácia de afirmar o consequente. Negar p e concluir não q: falácia de negar o antecedente.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Com p → q, só dois caminhos são seguros</text>
-<rect x="0" y="32" width="148" height="126" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
-<rect x="0" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
-<text x="74" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Afirma p</text>
-<text x="74" y="84" font-size="12" fill="#17202a" text-anchor="middle">logo q</text>
-<text x="74" y="106" font-size="12" fill="#17202a" text-anchor="middle">VÁLIDO</text>
-<text x="74" y="128" font-size="12" fill="#17202a" text-anchor="middle">modus ponens</text>
-<rect x="158" y="32" width="148" height="126" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
-<rect x="158" y="32" width="148" height="32" rx="8" fill="#2e7d32"/>
-<text x="231" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Nega q</text>
-<text x="231" y="84" font-size="12" fill="#17202a" text-anchor="middle">logo ~p</text>
-<text x="231" y="106" font-size="12" fill="#17202a" text-anchor="middle">VÁLIDO</text>
-<text x="231" y="128" font-size="12" fill="#17202a" text-anchor="middle">modus tollens</text>
-<rect x="315" y="32" width="148" height="126" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
-<rect x="315" y="32" width="148" height="32" rx="8" fill="#b3261e"/>
-<text x="389" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Erro: afirmar q</text>
-<text x="389" y="84" font-size="12" fill="#17202a" text-anchor="middle">logo p</text>
-<text x="389" y="106" font-size="12" fill="#17202a" text-anchor="middle">FALÁCIA</text>
-<text x="389" y="128" font-size="12" fill="#17202a" text-anchor="middle">afirmar o</text>
-<text x="389" y="144" font-size="12" fill="#17202a" text-anchor="middle">consequente</text>
-<rect x="472" y="32" width="148" height="126" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
-<rect x="472" y="32" width="148" height="32" rx="8" fill="#b3261e"/>
-<text x="546" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Erro: negar p</text>
-<text x="546" y="84" font-size="12" fill="#17202a" text-anchor="middle">logo ~q</text>
-<text x="546" y="106" font-size="12" fill="#17202a" text-anchor="middle">FALÁCIA</text>
-<text x="546" y="128" font-size="12" fill="#17202a" text-anchor="middle">negar o</text>
-<text x="546" y="144" font-size="12" fill="#17202a" text-anchor="middle">antecedente</text>
+<rect x="10" y="32" width="144" height="128" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<rect x="10" y="32" width="144" height="32" rx="8" fill="#2e7d32"/>
+<text x="82" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Afirma p</text>
+<text x="82" y="86" font-size="13" fill="#17202a" text-anchor="middle">logo q</text>
+<text x="82" y="108" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">VÁLIDO</text>
+<text x="82" y="130" font-size="12" fill="#17202a" text-anchor="middle">modus ponens</text>
+<rect x="162" y="32" width="144" height="128" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<rect x="162" y="32" width="144" height="32" rx="8" fill="#2e7d32"/>
+<text x="234" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Nega q</text>
+<text x="234" y="86" font-size="13" fill="#17202a" text-anchor="middle">logo ~p</text>
+<text x="234" y="108" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">VÁLIDO</text>
+<text x="234" y="130" font-size="12" fill="#17202a" text-anchor="middle">modus tollens</text>
+<rect x="314" y="32" width="144" height="128" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="314" y="32" width="144" height="32" rx="8" fill="#b3261e"/>
+<text x="386" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Erro: afirma q</text>
+<text x="386" y="86" font-size="13" fill="#17202a" text-anchor="middle">logo p</text>
+<text x="386" y="108" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">FALÁCIA</text>
+<text x="386" y="130" font-size="12" fill="#17202a" text-anchor="middle">afirmar o</text>
+<text x="386" y="146" font-size="12" fill="#17202a" text-anchor="middle">consequente</text>
+<rect x="466" y="32" width="144" height="128" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="466" y="32" width="144" height="32" rx="8" fill="#b3261e"/>
+<text x="538" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Erro: nega p</text>
+<text x="538" y="86" font-size="13" fill="#17202a" text-anchor="middle">logo ~q</text>
+<text x="538" y="108" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">FALÁCIA</text>
+<text x="538" y="130" font-size="12" fill="#17202a" text-anchor="middle">negar o</text>
+<text x="538" y="146" font-size="12" fill="#17202a" text-anchor="middle">antecedente</text>
 </svg>
 
 <h3>Método para testar a validade</h3>
@@ -146,48 +152,37 @@
 <ol>
 <li>Suponha que a conclusão é <strong>falsa</strong>. Veja que valores isso obriga.</li>
 <li>Suponha que cada premissa é <strong>verdadeira</strong>. Comece pelas mais "presas" (uma letra sozinha, um "e").</li>
-<li>Teste todos os jeitos de a conclusão ser falsa. Se em <strong>todos</strong> aparecer uma <strong>contradição</strong> (a mesma letra tendo de ser V e F), o caso ruim é impossível: o argumento é <strong>válido</strong>.</li>
+<li>Se em <strong>todos</strong> os jeitos de a conclusão ser falsa aparecer uma <strong>contradição</strong> (a mesma letra tendo de ser V e F, ou uma premissa que deveria ser V dando F), o caso ruim é impossível: o argumento é <strong>válido</strong>.</li>
 <li>Se der para atribuir valores sem contradição, você achou um contraexemplo: o argumento é <strong>inválido</strong>.</li>
 </ol>
 
-<svg viewBox="0 0 620 150" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Método para testar a validade: supor a conclusão falsa; supor cada premissa verdadeira, começando pelas mais presas; procurar contradição. Com contradição em todos os jeitos de a conclusão ser falsa, o argumento é válido; sem contradição, há um contraexemplo e ele é inválido.</title>
-<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Procure o único caso ruim: premissas V e conclusão F</text>
-<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
-<rect x="0" y="32" width="106" height="114" rx="8" fill="#b3261e"/>
-<text x="53" y="54" font-size="13.5" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Conclusão</text>
-<text x="53" y="72" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">F</text>
-<text x="53" y="94" font-size="12" fill="#ffffff" text-anchor="middle">veja que</text>
-<text x="53" y="110" font-size="12" fill="#ffffff" text-anchor="middle">valores isso</text>
-<text x="53" y="126" font-size="12" fill="#ffffff" text-anchor="middle">obriga</text>
-<line x1="108" y1="89" x2="124" y2="89" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="128" y="32" width="106" height="114" rx="8" fill="#0b4f8f"/>
-<text x="182" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Premissas</text>
-<text x="182" y="72" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">V</text>
-<text x="182" y="94" font-size="12" fill="#ffffff" text-anchor="middle">comece pelas</text>
-<text x="182" y="110" font-size="12" fill="#ffffff" text-anchor="middle">mais presas</text>
-<line x1="237" y1="89" x2="253" y2="89" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="257" y="32" width="106" height="114" rx="8" fill="#b5562b"/>
-<text x="310" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">3.</text>
-<text x="310" y="72" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Contradição?</text>
-<text x="310" y="94" font-size="12" fill="#ffffff" text-anchor="middle">a mesma letra</text>
-<text x="310" y="110" font-size="12" fill="#ffffff" text-anchor="middle">V e F ao</text>
-<text x="310" y="126" font-size="12" fill="#ffffff" text-anchor="middle">mesmo tempo</text>
-<line x1="365" y1="89" x2="381" y2="89" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="385" y="32" width="106" height="114" rx="8" fill="#2e7d32"/>
-<text x="438" y="54" font-size="13.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Sim: VÁLIDO</text>
-<text x="438" y="76" font-size="12" fill="#ffffff" text-anchor="middle">contradição em</text>
-<text x="438" y="92" font-size="12" fill="#ffffff" text-anchor="middle">todos os casos</text>
-<text x="504" y="93" font-size="13" font-weight="bold" fill="#455a64" text-anchor="middle">ou</text>
-<rect x="514" y="32" width="106" height="114" rx="8" fill="#455a64"/>
-<text x="567" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Não:</text>
-<text x="567" y="72" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">INVÁLIDO</text>
-<text x="567" y="94" font-size="12" fill="#ffffff" text-anchor="middle">achou o</text>
-<text x="567" y="110" font-size="12" fill="#ffffff" text-anchor="middle">contraexemplo</text>
+<svg viewBox="0 0 620 236" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>O método aplicado ao argumento p então q; q então r; logo p então r, em quatro camadas. 1, conclusão falsa: p então r é F só com p verdadeiro e r falso. 2, premissa 1 verdadeira: p então q com p verdadeiro obriga q verdadeiro. 3, premissa 2: q então r fica V então F, que é F, mas devia ser V: contradição. 4, veredito: o caso ruim é impossível, o argumento é válido.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Teste: p → q; q → r; logo p → r</text>
+<rect x="10" y="34" width="150" height="42" rx="8" fill="#b3261e"/>
+<text x="85" y="60" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Conclusão F</text>
+<rect x="170" y="34" width="440" height="42" rx="8" fill="#fbe7e6" stroke="#b3261e"/>
+<text x="185" y="60" font-size="15" font-weight="bold" fill="#17202a">p → r = F</text>
+<text x="598" y="60" font-size="12" fill="#b3261e" text-anchor="end">só com p = V e r = F</text>
+<rect x="10" y="84" width="150" height="42" rx="8" fill="#0b4f8f"/>
+<text x="85" y="110" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Premissa 1 V</text>
+<rect x="170" y="84" width="440" height="42" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="185" y="110" font-size="15" font-weight="bold" fill="#17202a">p → q = V</text>
+<text x="598" y="110" font-size="12" fill="#0b4f8f" text-anchor="end">com p = V, obriga q = V</text>
+<rect x="10" y="134" width="150" height="42" rx="8" fill="#b5562b"/>
+<text x="85" y="160" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Premissa 2</text>
+<rect x="170" y="134" width="440" height="42" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="185" y="160" font-size="15" font-weight="bold" fill="#17202a">q → r = V → F = F</text>
+<text x="598" y="160" font-size="12" fill="#b5562b" text-anchor="end">devia ser V: contradição</text>
+<rect x="10" y="184" width="150" height="42" rx="8" fill="#2e7d32"/>
+<text x="85" y="210" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Veredito</text>
+<rect x="170" y="184" width="440" height="42" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="185" y="210" font-size="14" font-weight="bold" fill="#17202a">caso ruim impossível</text>
+<text x="598" y="210" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="end">argumento VÁLIDO</text>
 </svg>
 
 <div class="exemplo">
-<p><strong>Teste:</strong> p → q; q → r; logo p → r.</p>
+<p><strong>Teste:</strong> p → q; q → r; logo p → r (é o esquema acima).</p>
 <ol>
 <li>Conclusão F: um condicional só é F com antecedente V e consequente F. Então p = V e r = F.</li>
 <li>Premissa 1 (p → q) tem de ser V. Como p = V, precisa q = V.</li>
@@ -202,25 +197,31 @@
 <li>Conclusão F: ~q = F, então q = V.</li>
 <li>Premissa 2 obriga p = V.</li>
 <li>Premissa 1: p ∨ q = V ∨ V = V. Tudo certo, sem contradição.</li>
-<li>Com p = V e q = V, as premissas são V e a conclusão é F: o argumento é <strong>inválido</strong>.</li>
+<li>Com p = V e q = V, as premissas são V e a conclusão é F: o argumento é <strong>inválido</strong>. Com "ou" comum, afirmar uma parte não nega a outra.</li>
 </ol>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, nenhuma foi de lógica formal. Se a validade de argumentos aparecer pelo item 7 do programa, estas são as formas que viram alternativa errada.</p>
 <div class="atencao">
 <ul>
-<li>O método só procura um caso: premissas V com conclusão F.</li>
-<li>Achou esse caso: inválido. Provou que ele é impossível: válido.</li>
-<li>Em dúvida, a tabela-verdade completa sempre resolve; ela só dá mais trabalho.</li>
+<li>✘ <strong>Errado:</strong> "Se chover, a reunião é online. Foi online. Logo, choveu". ✔ <strong>Certo:</strong> isso é afirmar o consequente, falácia; a reunião pode ter sido online por outro motivo.</li>
+<li>✘ <strong>Errado:</strong> "Se chover, a reunião é online. Não choveu. Logo, não foi online". ✔ <strong>Certo:</strong> isso é negar o antecedente, falácia; válido é negar o consequente (modus tollens).</li>
+<li>✘ <strong>Errado:</strong> "O erro está na rede ou no banco. Está na rede. Logo, não está no banco". ✔ <strong>Certo:</strong> com "ou" comum as duas partes podem ser V; isso só vale com "ou... ou".</li>
+<li>✘ <strong>Errado:</strong> "no dilema construtivo, a conclusão é q e s". ✔ <strong>Certo:</strong> a conclusão é "q ou s": só um dos dois condicionais precisa disparar.</li>
+<li>✘ <strong>Errado:</strong> "argumento com tudo verdadeiro é válido". ✔ <strong>Certo:</strong> validade é forma; o argumento de Porto Alegre tem tudo verdadeiro e é inválido.</li>
+<li>✘ <strong>Errado:</strong> "argumento válido não pode ter premissa falsa". ✔ <strong>Certo:</strong> pode; o do peixe que voa é válido. Só não pode ter premissas todas V e conclusão F.</li>
 </ul>
 </div>
 
 <div class="resumo">
 <ul>
-<li>Argumento = premissas que apoiam uma conclusão.</li>
+<li>Argumento = premissas que apoiam uma conclusão; "logo" marca a conclusão, "pois" marca a premissa.</li>
 <li>Válido: impossível ter premissas V e conclusão F. Validade depende da forma, não do conteúdo.</li>
-<li>Formas válidas: modus ponens, modus tollens, silogismo hipotético, silogismo disjuntivo, dilema.</li>
+<li>Formas válidas: modus ponens, modus tollens, silogismo hipotético, silogismo disjuntivo, dilema construtivo.</li>
 <li>Falácias: afirmar o consequente (q; logo p) e negar o antecedente (~p; logo ~q).</li>
-<li>Para testar: suponha conclusão F e premissas V; contradição significa válido.</li>
-<li>Com "ou" comum, afirmar uma parte não nega a outra.</li>
+<li>Para testar: suponha conclusão F e premissas V; contradição em todos os casos significa válido.</li>
+<li>Achou valores sem contradição: é o contraexemplo, e o argumento é inválido.</li>
+<li>Com "ou" comum, afirmar uma parte não nega a outra; no dilema, a conclusão é um "ou".</li>
 </ul>
 </div>
