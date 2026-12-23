@@ -350,14 +350,14 @@ export const ESTILO = `/* Vigilante TI: caneta azul e marca-texto (contraste AA 
 --marca:#ffe35a;--sobre-marca:#14162e;
 --ok:#0a6540;--ok-fundo:#dff5ea;--ver:#8a4500;--ver-fundo:#fdeeda;
 --painel:rgb(243 244 250/.9);--topo-fundo:rgb(26 45 168/.84);--veu:rgb(243 244 250/.12);
---topo:#2138c8;--topo-texto:#fff;--topo-suave:#dfe4ff;--topo-linha:#6f80ea;--topo-ativo:#182ba6}
+--topo-texto:#fff;--topo-suave:#dfe4ff;--topo-linha:#6f80ea;--topo-ativo:#182ba6}
 @media (prefers-color-scheme:dark){:root{
 --fundo:#0c0e1c;--cartao:#15182c;--texto:#e9ebf8;--suave:#aab0d0;--borda:#2a2f4e;--borda-forte:#6b73a0;
 --acento:#a5b4ff;--acento-fundo:#222a57;--sobre-acento:#0c0e1c;
 --marca:#ffe35a;--sobre-marca:#14162e;
 --ok:#7ddfae;--ok-fundo:#12352a;--ver:#ffc27a;--ver-fundo:#3b2a17;
 --painel:rgb(12 14 28/.88);--topo-fundo:rgb(20 28 92/.84);--veu:rgb(6 8 20/.45);
---topo:#18226b;--topo-texto:#fff;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8;--topo-ativo:#26338c}}
+--topo-texto:#fff;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8;--topo-ativo:#26338c}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -381,7 +381,8 @@ section:target>h2{text-decoration:underline;text-decoration-color:var(--acento);
 section{scroll-margin-top:1rem}
 .conta{color:var(--suave);font-weight:500;font-variant-numeric:tabular-nums}
 /* Cabeçalho */
-.cabecalho{padding:.75rem .75rem 0;color:var(--topo-texto)}
+.cabecalho .faixa,footer .faixa{max-width:72.5rem}
+.cabecalho{padding:.75rem 1.25rem 0;color:var(--topo-texto)}
 .cabecalho .faixa{display:grid;gap:1.25rem;padding-top:1.25rem;padding-bottom:1.25rem;background:var(--topo-fundo);border-radius:1rem}
 /* Painéis: o texto fica legível e a arte aparece em volta e, de leve, por trás. */
 main>:not(.cartao){margin-top:.75rem;padding:1rem;background:var(--painel);border-radius:1rem}
@@ -512,7 +513,7 @@ dd:last-child{margin-bottom:0}
 .links a{width:100%;padding:.6rem 0;font-weight:550;text-decoration:none}
 .links a:hover{text-decoration:underline}
 /* Rodapé */
-footer{padding:0 .75rem .75rem;color:var(--suave)}
+footer{padding:0 1.25rem .75rem;color:var(--suave)}
 footer .faixa{padding-top:1rem;padding-bottom:1rem;background:var(--painel);border-radius:1rem}
 footer p{margin:.25rem 0}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

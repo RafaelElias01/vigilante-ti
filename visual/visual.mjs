@@ -91,10 +91,11 @@ try {
         const estilo = getComputedStyle(document.body, '::before');
         const url = estilo.backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
         const carregou = url && await new Promise((ok) => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = url; });
-        return { carregou, posicao: estilo.position, largura: parseFloat(estilo.width), altura: parseFloat(estilo.height), telaL: innerWidth, telaA: innerHeight };
+        return { carregou, posicao: estilo.position, largura: parseFloat(estilo.width), altura: parseFloat(estilo.height), telaL: innerWidth, telaA: innerHeight, camada: estilo.zIndex, raiz: getComputedStyle(document.documentElement).backgroundColor };
       });
       if (!fundo.carregou) falhas.push(`${rotulo}: arte de fundo não carregou`);
       if (fundo.posicao !== 'fixed' || fundo.largura < fundo.telaL - 1 || fundo.altura < fundo.telaA - 1) falhas.push(`${rotulo}: arte não cobre a tela inteira`);
+      if (fundo.camada !== '-1' || fundo.raiz !== 'rgba(0, 0, 0, 0)') falhas.push(`${rotulo}: arte encobre o texto ou fica escondida`);
       await pagina.screenshot({ path: path.join(PASTA, `tela-${largura}-${tema}.png`) });
       await pagina.click('nav a[href="#PR"]');
       if (!pagina.url().endsWith('#PR')) falhas.push(`${rotulo}: atalho PR não funcionou`);
