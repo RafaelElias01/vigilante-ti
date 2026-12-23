@@ -373,3 +373,24 @@ Acrescentado (completude frente ao item 8.3 do edital PGE-RS 2021, "configuraç�
 - Mouse (citado no item 8.3 do edital) não tem seção própria; pen drive, HD externo, placa de rede e redes sem fio aparecem só de forma breve (caps. 01, 08 e 15).
 - Não criei questões para as seções novas (setup do firmware, USB, monitor): o banco continua com 147 questões.
 - `apostilas/publicado/` não foi regerado (fica para o workflow); por isso o teste "banco publicado em dia" falha até lá.
+
+## Correção pela auditoria de 22/12/2026 (feita em 23/12/2026)
+
+Relatório: `docs/auditorias/auditoria-04.md`. Escrita por 5 professores (Opus) e revisada às cegas por 2.
+
+- **C1:** todo capítulo abre com a marca de prioridade para o Analista de Informática (★ caiu, ● no programa, ◐ em parte, ○ fora). O cap. 01 ganhou "Como usar esta apostila", com a ordem de estudo desenhada. Os caps. 05, 06 e 07 foram marcados como fora, não apagados.
+- **C2:** caps. 13, 14 e 15 completados nos itens 8.1 a 8.3: processador por dentro, conjuntos de instruções, barramentos e PCIe; placa-mãe (ATX, micro-ATX, mini-ITX, soquete, chipset), memória (DDR3/4/5, SO-DIMM, canal duplo, ECC), discos e RAID 0/1/5/6/10 com contas; setup; monitor (VGA, DVI, HDMI, DisplayPort, USB-C; TN, IPS, VA, OLED), USB 1.1 a USB4 com a renomeação do 3.x, mouse, placa de rede, pen drive e HD externo. Cada bloco novo tem esquema.
+- **A1 e A5:** questões de 147 para 261, com lacunas, afirmativas I a IV, EXCETO/INCORRETA, telas e planilhas desenhadas em texto e três níveis em todo capítulo; distratores fracos reescritos. Todo capítulo tem "Como a Fundatec cobrou" e "Pegadinhas: errado e certo".
+- **A2, A3, A4:** script no Linux (`chmod +x`, `./` e o PATH), pipe e redirecionamento; PowerShell, WSL, RDP e WSUS com remissão à apostila 09; Configurações > Sistema > Sobre; Opções do Explorador de Arquivos; Windows 8; opções de colagem, Colar Especial, mala direta e Localizar/Substituir; MÉDIASE, CONT.SE com comparação, SOMASES, CONT.SES, MÉDIASES, PROCH e alça de preenchimento (fórmulas rodadas no LibreOffice Calc 24.2 sem tela); DHCP por broadcast (DORA); `ping -n`/`-t`; painéis do Firefox; Zoom.
+- **M1 a M5:** figuras da laser e do método refeitas; Lixeira com a exceção de pen drive e pasta de rede; frases de terceiros entre aspas reescritas; irretratabilidade = não repúdio e hash no cap. 11; método de diagnóstico, etapas da laser, RAID, ECC e piconet com fonte.
+- **Revisão às cegas:** 261 de 261 respostas iguais ao gabarito (R1 119/119, R2 142/142). Ajustados 7 comentários ou enunciados (I006, I155, I160, I220, I260, I265, I269), 7 caixas de capítulo (cap. 14: a prova A+ lista 6 passos de diagnóstico, os 7 são do blog da CompTIA; M.2 com chave M = NVMe como regra prática; DPI pela ficha da Logitech) e 68 contornos de caixa cortados nos esquemas dos caps. 13 a 15. Os esquemas foram vistos como PNG pelo LibreOffice, não no PDF gerado.
+- Teste novo: `apostilas/test/apostila04.test.mjs`.
+
+### Continua não verificado
+
+- Lixeira em pen drive e pasta de rede: sem artigo oficial da Microsoft (fonte de universidade, texto diz "em geral").
+- Rótulos em português da janela Opções do Explorador (Modo de Exibição ou Exibir): só fontes não oficiais; o texto cita os dois.
+- Ctrl + L e Ctrl + U no Word em português e a troca de Ctrl + Shift + V no Microsoft 365: só fontes não oficiais.
+- Motivo da anulação da Q17 (Analista Jurídico): o gabarito oficial confirma a anulação; o motivo vem da auditoria do projeto.
+- pcisig.com não abriu daqui; taxas PCIe conferidas na Intel, na Kingston e em apresentação de diretor da PCI-SIG.
+- O PDF impresso não foi visto página a página.

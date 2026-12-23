@@ -76,12 +76,12 @@
     "alternativas": [
       "aplicativos de escritório",
       "firmwares gravados na placa-mãe",
-      "software básico, assim como o sistema operacional",
+      "sistemas gerenciadores de banco de dados (SGBD)",
       "drivers de dispositivo",
       "utilitários"
     ],
     "correta": 4,
-    "comentario": "Certa: compactadores, antivírus e programas de backup são utilitários, softwares de apoio e manutenção do sistema. As outras: firmwares gravados na placa-mãe são programas como a BIOS ou a UEFI, armazenados no próprio equipamento; software básico é o que controla o hardware, como o sistema operacional; drivers de dispositivo fazem o sistema conversar com um hardware específico; aplicativos de escritório, como editor de texto e planilha, resolvem tarefas do usuário."
+    "comentario": "Certa: compactadores, antivírus e programas de backup são utilitários, softwares de apoio e manutenção do sistema. As outras: firmwares gravados na placa-mãe são programas como a BIOS ou a UEFI, armazenados no próprio equipamento; um SGBD, como o PostgreSQL, organiza e consulta bancos de dados, sem compactar arquivos nem procurar vírus; drivers de dispositivo fazem o sistema conversar com um hardware específico; aplicativos de escritório, como editor de texto e planilha, resolvem tarefas do usuário."
   },
   {
     "id": "I007",
@@ -1047,7 +1047,7 @@
       "Colar Vínculo."
     ],
     "correta": 2,
-    "comentario": "Certa: Manter Somente Texto (tecla T) descarta toda a formatação e os elementos que não são texto, como links e gráficos; o trecho assume a formatação do ponto onde foi colado. As outras: Manter Formatação Original traria a cor azul, os links e a fonte grande do site; Mesclar Formatação tira a maior parte da formatação direta, mas guarda negrito e itálico de partes do trecho, então não garante texto puro; Imagem transformaria o parágrafo em figura, que não se edita como texto; Colar Vínculo é opção de colagem do Excel, não do menu de colagem de texto do Word."
+    "comentario": "Certa: Manter Somente Texto (tecla T) descarta toda a formatação e os elementos que não são texto, como links e gráficos; o trecho assume a formatação do ponto onde foi colado. As outras: Manter Formatação Original traria a cor azul, os links e a fonte grande do site; Mesclar Formatação tira a maior parte da formatação direta, mas guarda negrito e itálico de partes do trecho, então não garante texto puro; Imagem transformaria o parágrafo em figura, que não se edita como texto; Colar Vínculo fica na caixa Colar Especial e cria uma ligação com a origem; não aparece no botão Opções de Colagem para texto de site e não limpa a formatação."
   },
   {
     "id": "I221",
@@ -2307,7 +2307,7 @@
       "Todas estão corretas."
     ],
     "correta": 1,
-    "comentario": "Certa: apenas I, II e IV. A I está certa: é a definição de spam da Cartilha do CERT.br. A II também: um disparo em massa que imita o banco é spam pela forma e phishing pelo objetivo; a Fundatec anulou uma questão em 2021 porque os dois nomes serviam. A IV também: o CERT.br orienta digitar o endereço em vez de seguir links. A III está errada: phishing é definido pelo objetivo de obter dados, e pode mirar uma única pessoa. Caem as combinações com a III, inclusive todas corretas; a que traz só I e II esquece a IV."
+    "comentario": "Certa: apenas I, II e IV. A I está certa: é a definição de spam da Cartilha do CERT.br. A II também: um disparo em massa que imita o banco é spam pela forma e phishing pelo objetivo, e uma classificação não exclui a outra. A IV também: o CERT.br orienta digitar o endereço em vez de seguir links. A III está errada: phishing é definido pelo objetivo de obter dados, e pode mirar uma única pessoa. Caem as combinações com a III, inclusive todas corretas; a que traz só I e II esquece a IV."
   },
   {
     "id": "I261",
@@ -2517,7 +2517,7 @@
       "até 256 bits – tamanho fixo – muda por completo"
     ],
     "correta": 1,
-    "comentario": "Certa: o hash aceita entrada de tamanho arbitrário e devolve sempre um resumo de tamanho fixo (glossários do ITI e do GSI); uma mudança mínima na entrada gera um resumo totalmente diferente, o que permite detectar alteração. As outras: a primeira inverte entrada e saída; o resumo não cresce com o arquivo, ele é fixo; se o resumo ficasse igual depois de uma alteração, o hash não serviria para conferir integridade; a entrada não é limitada a 256 bits; 256 bits é o tamanho da saída do SHA-256."
+    "comentario": "Certa: o hash aceita entrada de tamanho arbitrário e devolve sempre um resumo de tamanho fixo (glossários do ITI e do GSI); uma mudança mínima na entrada gera um resumo totalmente diferente, o que permite detectar alteração. As outras: dizer que a entrada é de tamanho fixo e a saída de qualquer tamanho inverte os papéis; o resumo não cresce com o arquivo, ele é fixo; se o resumo ficasse igual depois de uma alteração, o hash não serviria para conferir integridade; a entrada não é limitada a 256 bits; 256 bits é o tamanho da saída do SHA-256."
   },
   {
     "id": "I266",
@@ -2573,7 +2573,7 @@
       "Ransomware, porque ameaça bloquear a conta bancária"
     ],
     "correta": 3,
-    "comentario": "Certa: spam descreve a forma (mensagem não solicitada, para muita gente) e phishing descreve o objetivo (obter dados imitando instituição confiável); a mensagem é as duas coisas, como a Fundatec reconheceu ao anular uma questão em 2021. As outras: phishing não depende de anexo, e chamar só de spam ignora o objetivo de roubar a senha; spam não se limita a propaganda; pharming redireciona por alteração no DNS, mesmo quando se digita o endereço certo, e aqui a vítima clica num link; ransomware é código que cifra dados e cobra resgate."
+    "comentario": "Certa: spam descreve a forma (mensagem não solicitada, para muita gente) e phishing descreve o objetivo (obter dados imitando instituição confiável); a mensagem é as duas coisas, e a classificação mais completa é a que traz os dois nomes. As outras: phishing não depende de anexo, e chamar só de spam ignora o objetivo de roubar a senha; spam não se limita a propaganda; pharming redireciona por alteração no DNS, mesmo quando se digita o endereço certo, e aqui a vítima clica num link; ransomware é código que cifra dados e cobra resgate."
   },
   {
     "id": "I111",
@@ -3063,7 +3063,7 @@
       "15 TB e 2 discos."
     ],
     "correta": 1,
-    "comentario": "Certa: 15 TB e 1 disco. No RAID 5 a paridade distribuída ocupa o espaço de um disco: (6 − 1) × 3 = 15 TB, e o volume aguenta a perda de um disco. 18 TB sem tolerância descreve o RAID 0, que soma tudo. 12 TB com duas falhas é o RAID 6, de paridade dupla: (6 − 2) × 3. 9 TB com três falhas seria o RAID 10 com outra conta de tolerância (metade do espaço e um disco por par). 15 TB com duas falhas mistura o espaço do RAID 5 com a tolerância do RAID 6."
+    "comentario": "Certa: 15 TB e 1 disco. No RAID 5 a paridade distribuída ocupa o espaço de um disco: (6 − 1) × 3 = 15 TB, e o volume aguenta a perda de um disco. 18 TB sem tolerância descreve o RAID 0, que soma tudo. 12 TB com duas falhas é o RAID 6, de paridade dupla: (6 − 2) × 3. 9 TB é o espaço do RAID 10 com seis discos (metade do total), que só aguenta três falhas se cada uma cair num par espelhado diferente, e não quaisquer três. 15 TB com duas falhas mistura o espaço do RAID 5 com a tolerância do RAID 6."
   },
   {
     "id": "I156",
@@ -3152,7 +3152,7 @@
   {
     "id": "I160",
     "capitulo": "14-montagem-manutencao-e-diagnostico",
-    "enunciado": "Complete as lacunas. Um SSD M.2 2280 tem ____ mm de comprimento. Se o módulo tiver apenas a chave ____, trata-se de um SSD NVMe, que usa linhas PCIe; já o SSD M.2 SATA fica limitado ao teto de ____ do SATA 3.0.",
+    "enunciado": "Complete as lacunas. Um SSD M.2 2280 tem ____ mm de comprimento. Na regra prática, o módulo que tem apenas a chave ____ é um SSD NVMe, que usa linhas PCIe; já o SSD M.2 SATA fica limitado ao teto de ____ do SATA 3.0.",
     "alternativas": [
       "80 – M – 6 Gb/s",
       "22 – M – 6 Gb/s",
