@@ -36,7 +36,7 @@
 <h3>== contra ===</h3>
 <ul>
 <li>"If the operands are of different types, the == operator attempts to convert them to the same type before comparing." O === (igualdade estrita) não converte: tipos diferentes dão false.</li>
-<li>Saídas testadas no Node 22: 0 == '0' dá true; 0 === '0' dá false; null == undefined dá true.</li>
+<li>Exemplos: 0 == '0' dá true; 0 === '0' dá false; null == undefined dá true.</li>
 <li>Regra de prova e de boa prática: use === e !==.</li>
 </ul>
 
@@ -51,7 +51,7 @@ console.log(conta(), conta(), conta());
 
 for (var i = 0; i &lt; 3; i++) setTimeout(() =&gt; console.log('var', i), 0);
 for (let j = 0; j &lt; 3; j++) setTimeout(() =&gt; console.log('let', j), 0);</code></pre>
-<p>Saída no Node 22:</p>
+<p>Saída:</p>
 <pre><code>1 2 3
 var 3
 var 3
@@ -67,35 +67,87 @@ let 2</code></pre>
 </ul>
 
 <h3>Assincronia: callback, Promise e async/await</h3>
-<svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Ciclo de uma Promise. Pendente: a operação ainda não terminou. Cumprida: deu certo, e then recebe o valor. Rejeitada: deu erro, e catch recebe o motivo. async e await escrevem o mesmo fluxo como se fosse sequencial.</title>
-<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Promise: três estados</text>
-<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
-<rect x="0" y="32" width="138" height="96" rx="8" fill="#455a64"/>
-<text x="69" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Pendente</text>
-<text x="69" y="76" font-size="12" fill="#ffffff" text-anchor="middle">operação em curso</text>
-<line x1="140" y1="80" x2="156" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="160" y="32" width="138" height="96" rx="8" fill="#2e7d32"/>
-<text x="230" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Cumprida</text>
-<text x="230" y="76" font-size="12" fill="#ffffff" text-anchor="middle">then recebe o</text>
-<text x="230" y="92" font-size="12" fill="#ffffff" text-anchor="middle">valor</text>
-<line x1="301" y1="80" x2="317" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="321" y="32" width="138" height="96" rx="8" fill="#b3261e"/>
-<text x="390" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Rejeitada</text>
-<text x="390" y="76" font-size="12" fill="#ffffff" text-anchor="middle">catch recebe o</text>
-<text x="390" y="92" font-size="12" fill="#ffffff" text-anchor="middle">erro</text>
-<line x1="462" y1="80" x2="478" y2="80" stroke="#455a64" stroke-width="2.5" marker-end="url(#ponta)"/>
-<rect x="482" y="32" width="138" height="96" rx="8" fill="#0b4f8f"/>
-<text x="551" y="54" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">async/await</text>
-<text x="551" y="76" font-size="12" fill="#ffffff" text-anchor="middle">mesmo fluxo,</text>
-<text x="551" y="92" font-size="12" fill="#ffffff" text-anchor="middle">escrito em</text>
-<text x="551" y="108" font-size="12" fill="#ffffff" text-anchor="middle">sequência</text>
+<svg viewBox="0 0 620 210" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Estados de uma Promise. De Pendente saem dois caminhos, e só um deles acontece: Cumprida, em que then recebe o valor, ou Rejeitada, em que catch recebe o erro. Depois de cumprida ou rejeitada, o estado não muda. async e await são só outra forma de escrever o código, não um estado.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Promise: de Pendente para um destino só</text>
+<defs><marker id="c13seta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<rect x="30" y="72" width="170" height="70" rx="8" fill="#455a64"/>
+<text x="115" y="102" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Pendente</text>
+<text x="115" y="124" font-size="12" fill="#ffffff" text-anchor="middle">operação em curso</text>
+<line x1="204" y1="92" x2="350" y2="66" stroke="#455a64" stroke-width="2.5" marker-end="url(#c13seta)"/>
+<line x1="204" y1="122" x2="350" y2="150" stroke="#455a64" stroke-width="2.5" marker-end="url(#c13seta)"/>
+<text x="270" y="66" font-size="12" fill="#17202a" text-anchor="middle">deu certo</text>
+<text x="270" y="158" font-size="12" fill="#17202a" text-anchor="middle">deu erro</text>
+<rect x="356" y="32" width="200" height="66" rx="8" fill="#2e7d32"/>
+<text x="456" y="60" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Cumprida</text>
+<text x="456" y="82" font-size="12" fill="#ffffff" text-anchor="middle">then recebe o valor</text>
+<rect x="356" y="118" width="200" height="66" rx="8" fill="#b3261e"/>
+<text x="456" y="146" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Rejeitada</text>
+<text x="456" y="168" font-size="12" fill="#ffffff" text-anchor="middle">catch recebe o erro</text>
+<text x="310" y="204" font-size="12" fill="#17202a" text-anchor="middle">async/await não é estado: é outra escrita do mesmo fluxo</text>
 </svg>
 <ul>
 <li>"A Promise is an object representing the eventual completion or failure of an asynchronous operation." Estados: <strong>pendente</strong> (pending), <strong>cumprida</strong> (fulfilled) ou <strong>rejeitada</strong> (rejected).</li>
 <li>"The then() function returns a new promise", por isso as chamadas encadeiam; "catch(failureCallback) is short for then(null, failureCallback)".</li>
 <li>"async/await builds on promises": uma função async sempre devolve uma Promise, e await pausa só aquela função até a Promise resolver, sem travar o resto do programa.</li>
-<li>Quem decide a ordem é o <strong>event loop</strong>: o código síncrono roda primeiro; callbacks de timers e respostas de rede entram depois, quando a pilha esvazia. Exemplo: <code>console.log('A'); setTimeout(() =&gt; console.log('C'), 0); console.log('B');</code> imprime A, B e só então C, mesmo com espera de zero milissegundo (testado no Node).</li>
+<li>Quem decide a ordem é o <strong>event loop</strong>: o código síncrono roda primeiro; callbacks de timers e respostas de rede entram depois, quando a pilha esvazia. Exemplo: <code>console.log('A'); setTimeout(() =&gt; console.log('C'), 0); console.log('B');</code> imprime A, B e só então C, mesmo com espera de zero milissegundo.</li>
+</ul>
+
+<h3>Comentários, resto e texto com +</h3>
+<pre><code>// comentário de uma linha
+/* comentário
+   de várias linhas */
+console.log(7 % 2, -7 % 2);     // 1 -1  (o sinal é o do dividendo)
+console.log(1 + 2 + "3" + 4);   // 334   (soma 1+2; depois só concatena)</code></pre>
+
+<h3>Métodos de array: o que muda e o que devolve</h3>
+<table>
+<thead><tr><th>Método</th><th>O que faz</th><th>Devolve</th></tr></thead>
+<tbody>
+<tr><td><code>push(x)</code> / <code>pop()</code></td><td>põe / tira no <strong>fim</strong></td><td>novo tamanho / item tirado</td></tr>
+<tr><td><code>unshift(x)</code> / <code>shift()</code></td><td>põe / tira no <strong>início</strong></td><td>novo tamanho / item tirado</td></tr>
+<tr><td><code>splice(i, n, ...novos)</code></td><td>a partir de i, remove n e insere os novos; <strong>altera o original</strong></td><td>array com os removidos</td></tr>
+<tr><td><code>slice(i, f)</code></td><td>copia de i até antes de f; não altera</td><td>a cópia</td></tr>
+<tr><td><code>forEach(f)</code></td><td>chama f em cada item</td><td><code>undefined</code></td></tr>
+<tr><td><code>map(f)</code> / <code>filter(f)</code></td><td>transforma / seleciona</td><td>array novo</td></tr>
+</tbody>
+</table>
+<pre><code>const v = ['a', 'b', 'c', 'd'];
+const tirados = v.splice(1, 2, 'X');
+console.log(v.join(','), '|', tirados.join(','));   // a,X,d | b,c</code></pre>
+
+<h3>O que o forEach não faz</h3>
+<pre><code>[1, 2, 3].forEach(x =&gt; { if (x === 2) return; console.log(x); });  // 1 e 3
+const furado = [1, , 3];                  // posição 1 vazia
+let voltas = 0;
+furado.forEach(() =&gt; voltas++);
+console.log(furado.length, voltas);       // 3 2
+[1, 2].forEach(async x =&gt; { await null; console.log('item', x); });
+console.log('fim');                       // imprime fim, item 1, item 2</code></pre>
+<ul>
+<li><code>break</code> dentro da função do <code>forEach</code> é erro de sintaxe; <code>return</code> só pula o item.</li>
+<li>Para interromper, use <code>for</code>, <code>for...of</code>, <code>some</code> ou <code>every</code>.</li>
+<li>Posição vazia (buraco) não chama a função.</li>
+<li><code>forEach</code> não espera <code>await</code>; para esperar, use <code>for...of</code> com <code>await</code>.</li>
+</ul>
+
+<h3>arguments, objetos e protótipos</h3>
+<pre><code>function soma() {
+  let t = 0;
+  for (let k = 0; k &lt; arguments.length; k++) t += arguments[k];
+  return t + ' ' + arguments.length + ' ' + Array.isArray(arguments);
+}
+console.log(soma(2, 3, 5));              // 10 3 false
+
+const animal = { fala() { return this.som; } };
+const gato = Object.create(animal);      // protótipo de gato = animal
+gato.som = 'miau';
+console.log(gato.fala(), gato.hasOwnProperty('fala'));   // miau false</code></pre>
+<ul>
+<li><code>arguments</code> existe em função comum (não na arrow); tem <code>length</code>, mas não é Array.</li>
+<li>Para virar array: <code>Array.from(arguments)</code>; o moderno é o parâmetro resto <code>(...nums)</code>.</li>
+<li>Propriedade não achada no objeto é procurada no <strong>protótipo</strong>, e assim por diante até <code>null</code>.</li>
+<li><code>class</code> e <code>extends</code> do ES6 são outra escrita sobre os protótipos.</li>
 </ul>
 
 <h3>Imperativo contra declarativo</h3>
@@ -182,6 +234,17 @@ console.log(bonus, soma);   // [ 8, 10, 11 ] 29</code></pre>
 </ul>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>A PGE-RS 2021 (Q41) pediu o operador que completa uma função testada em JavaScript; a Procergs 2025 (Fundatec, outro cargo) trouxe <code>splice</code>, <code>forEach</code> e <code>arguments</code>.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "v / 2 diz se v é par". ✔ <strong>Certo:</strong> o resto é v % 2.</li>
+<li>✘ <strong>Errado:</strong> "break encerra um forEach". ✔ <strong>Certo:</strong> é erro de sintaxe.</li>
+<li>✘ <strong>Errado:</strong> "splice devolve o array alterado". ✔ <strong>Certo:</strong> devolve os itens removidos.</li>
+<li>✘ <strong>Errado:</strong> "arguments é um Array". ✔ <strong>Certo:</strong> é um objeto parecido com array.</li>
+</ul>
+</div>
+
 <div class="resumo">
 <ul>
 <li>Closure: função + ambiente léxico onde nasceu.</li>
@@ -189,5 +252,7 @@ console.log(bonus, soma);   // [ 8, 10, 11 ] 29</code></pre>
 <li>Declarativo diz o quê; imperativo diz como.</li>
 <li>Reativo: fluxos de eventos, observable e observer.</li>
 <li>Manifesto: responsivo, resiliente, elástico, orientado a mensagens.</li>
+<li>splice altera e devolve os removidos; forEach não aceita break nem espera await.</li>
+<li>arguments tem length, mas não é Array; herança em JavaScript é por protótipo.</li>
 </ul>
 </div>

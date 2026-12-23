@@ -10,7 +10,7 @@ para i de 1 ate n faca
 fimpara</code></pre>
 <ul>
 <li>A primeira atribuição roda 1 vez. A de dentro do laço roda n vezes.</li>
-<li>Total: n + 1 atribuições. Rodando a tradução: n = 10 deu 11; n = 1000 deu 1001.</li>
+<li>Total: n + 1 atribuições. Para n = 10 são 11; para n = 1000, 1001.</li>
 <li>Para n grande, o "+ 1" não importa. O que importa é crescer junto com n: custo <strong>linear</strong>.</li>
 </ul>
 
@@ -72,7 +72,7 @@ fimpara</code></pre>
 </ul>
 
 <h3>Melhor, pior e caso médio</h3>
-<p>Para o mesmo n, o custo pode mudar conforme os dados. Na busca sequencial num vetor de 100 elementos distintos (contado rodando o código):</p>
+<p>Para o mesmo n, o custo pode mudar conforme os dados. Na busca sequencial num vetor de 100 elementos distintos (contando as comparações):</p>
 <table>
 <thead><tr><th>Caso</th><th>Situação</th><th>Comparações</th></tr></thead>
 <tbody>
@@ -85,6 +85,7 @@ fimpara</code></pre>
 
 <h3>Laços: quantas vezes roda?</h3>
 <p>Em C, cada laço conta suas repetições:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>#include &lt;stdio.h&gt;
 
 int main(void) {
@@ -233,7 +234,7 @@ int main(void) {
 <text x="310" y="318" font-size="13" fill="#4a5868" text-anchor="middle">O caso 3 exige também a condição de regularidade: a·f(n/b) ≤ c·f(n), com c &lt; 1.</text>
 </svg>
 
-<p>Os seis exemplos da figura foram conferidos calculando a recorrência para n = 2<sup>10</sup>, 2<sup>15</sup> e 2<sup>20</sup>: a razão entre T(n) e o resultado do teorema ficou estável (perto de 1 ou de 2), como esperado para Θ.</p>
+<p>Os seis exemplos da figura podem ser conferidos calculando a recorrência para valores grandes de n.<sup>10</sup>, 2<sup>15</sup> e 2<sup>20</sup>: a razão entre T(n) e o resultado do teorema ficou estável (perto de 1 ou de 2), como esperado para Θ.</p>
 <ul>
 <li>Fatorial e potência simples: T(n) = T(n − 1) + 1 → O(n). Não é forma do teorema mestre (n − 1, não n/b).</li>
 <li>Hanói: T(n) = 2T(n − 1) + 1 → 2<sup>n</sup> − 1, exponencial.</li>
@@ -256,6 +257,17 @@ int main(void) {
 <li>Laço que divide (ou multiplica) por 2 é O(log n), não O(n/2).</li>
 <li>Dois laços aninhados com j começando em i ainda são O(n²): n(n + 1)/2.</li>
 <li>Nunca foi provado que P ≠ NP; também não se provou que P = NP.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas questões da Fundatec levantadas para este cargo (PGE-RS 2021), este assunto não apareceu; os erros abaixo são os que o formato da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "O(n²) e O(n³) não podem valer juntos". ✔ <strong>Certo:</strong> O é limite superior: n² também é O(n³).</li>
+<li>✘ <strong>Errado:</strong> "dois laços aninhados são sempre O(n²)". ✔ <strong>Certo:</strong> depende do que cada um percorre; um que divide por 2 é logarítmico.</li>
+<li>✘ <strong>Errado:</strong> "NP quer dizer não polinomial". ✔ <strong>Certo:</strong> é a classe verificável em tempo polinomial.</li>
+<li>✘ <strong>Errado:</strong> "já se provou que P é diferente de NP". ✔ <strong>Certo:</strong> a questão está em aberto.</li>
 </ul>
 </div>
 

@@ -1,6 +1,6 @@
 <h2>Paradigmas, linguagens e exceções</h2>
 
-<p>Este capítulo fecha a apostila com o que as bancas perguntam sobre as linguagens em si: paradigmas, como o código vira execução (compilação, interpretação, bytecode), tipos de tipagem, programação funcional, tratamento de exceções e as coleções de Java e Python.</p>
+<p>Este capítulo trata das linguagens em si: paradigmas, como o código vira execução (compilação, interpretação, bytecode), tipos de tipagem, programação funcional, tratamento de exceções e as coleções de Java e Python.</p>
 
 <h3>Paradigmas de programação</h3>
 <p>Paradigma é o <strong>estilo</strong> de organizar a solução. Uma linguagem pode aceitar vários: Python, C++ e Lisp são <strong>multiparadigma</strong>.</p>
@@ -15,7 +15,7 @@
 <tr><td>Declarativo</td><td>descreve <strong>o que</strong> se quer, não o passo a passo</td><td>SQL; funcional e lógico são declarativos</td></tr>
 </tbody>
 </table>
-<p>Atalho de prova: imperativo responde "como"; declarativo responde "o quê". O funcional e o lógico ficam do lado declarativo; o OO normalmente é imperativo por dentro dos métodos.</p>
+<p>Atalho: imperativo responde "como"; declarativo responde "o quê". O funcional e o lógico ficam do lado declarativo; o OO normalmente é imperativo por dentro dos métodos.</p>
 
 <h3>Compilação, interpretação e bytecode</h3>
 <ul>
@@ -75,7 +75,7 @@
 <li><strong>Forte</strong>: a linguagem evita misturar tipos por conta própria. Em Python, <code>1 + '1'</code> dá <code>TypeError</code>; é preciso converter: <code>1 + int('1')</code> dá 2.</li>
 <li><strong>Fraca</strong>: a linguagem converte sozinha. Em JavaScript, <code>1 + '1'</code> dá <code>"11"</code> e <code>'5' * 2</code> dá 10. Em C, <code>int t = 3.99;</code> guarda 3 sem reclamar.</li>
 </ul>
-<p>Os dois eixos são independentes. "Forte" e "fraca" não têm definição oficial única; as bancas usam a classificação da figura.</p>
+<p>Os dois eixos são independentes. "Forte" e "fraca" não têm definição oficial única; a figura usa a classificação mais comum.</p>
 
 <svg viewBox="0 0 620 270" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Quadro de tipagem com dois eixos independentes. Na horizontal, estática (tipo conferido na compilação) à esquerda e dinâmica (tipo conferido na execução) à direita. Na vertical, forte em cima (não converte sozinha) e fraca embaixo (converte sozinha). Estática e forte: Java. Dinâmica e forte: Python, onde 1 mais string 1 dá TypeError. Estática e fraca: C, onde int t igual a 3,99 guarda 3. Dinâmica e fraca: JavaScript, onde 1 mais string 1 dá a string 11.</title>
@@ -102,6 +102,7 @@
 </svg>
 
 <p>Em C, o programa abaixo compila sem aviso com <code>-Wall -Wextra</code>:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>#include &lt;stdio.h&gt;
 
 int main(void) {
@@ -292,6 +293,71 @@ fim
 None
 erro: faltam 50</code></pre>
 
+<h3>Python: módulos, import e arquivos</h3>
+<p>Um <strong>módulo</strong> é um arquivo <code>.py</code>. Guarde em <code>calc.py</code>:</p>
+<pre><code>def media(notas):
+    return sum(notas) / len(notas)
+
+if __name__ == "__main__":
+    print("direto")</code></pre>
+<p>E use em outro arquivo da mesma pasta:</p>
+<pre><code>import calc
+from calc import media
+print(calc.__name__, media([6, 9]))     # calc 7.5
+
+with open("notas.txt", "w") as f:
+    f.write("7\n8\n")
+with open("notas.txt") as f:            # modo padrão: leitura
+    notas = [int(linha) for linha in f]
+print(notas, f.closed)                  # [7, 8] True</code></pre>
+<ul>
+<li><code>import calc</code> exige o prefixo (<code>calc.media</code>); <code>from calc import media</code> traz o nome direto.</li>
+<li><code>__name__</code> vale <code>"__main__"</code> quando o arquivo é executado, e o nome do módulo quando é importado.</li>
+<li><code>with</code> fecha o arquivo sozinho, mesmo se houver exceção.</li>
+<li>Compreensão de lista: <code>[expressão for x in coleção if condição]</code>.</li>
+</ul>
+
+<h3>Compilar, executar e depurar</h3>
+<svg viewBox="0 0 620 140" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três momentos em que o erro aparece. Compilação: javac acusa sintaxe e tipo, nada roda. Execução: exceção com pilha de chamadas. Lógica: o programa roda e dá o valor errado, achado com depurador.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Do fonte ao erro</text>
+<rect x="0" y="32" width="200" height="104" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="30" rx="8" fill="#0b4f8f"/>
+<text x="100" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Compilação</text>
+<text x="100" y="82" font-size="12" fill="#17202a" text-anchor="middle">javac acusa</text>
+<text x="100" y="102" font-size="12" fill="#17202a" text-anchor="middle">sintaxe e tipo;</text>
+<text x="100" y="122" font-size="12" fill="#17202a" text-anchor="middle">nada roda</text>
+<rect x="210" y="32" width="200" height="104" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="30" rx="8" fill="#2e7d32"/>
+<text x="310" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Execução</text>
+<text x="310" y="82" font-size="12" fill="#17202a" text-anchor="middle">exceção com</text>
+<text x="310" y="102" font-size="12" fill="#17202a" text-anchor="middle">a pilha de</text>
+<text x="310" y="122" font-size="12" fill="#17202a" text-anchor="middle">chamadas</text>
+<rect x="420" y="32" width="200" height="104" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="30" rx="8" fill="#b5562b"/>
+<text x="520" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Lógica</text>
+<text x="520" y="82" font-size="12" fill="#17202a" text-anchor="middle">roda, mas o</text>
+<text x="520" y="102" font-size="12" fill="#17202a" text-anchor="middle">resultado está</text>
+<text x="520" y="122" font-size="12" fill="#17202a" text-anchor="middle">errado</text>
+</svg>
+<p>Java na linha de comando:</p>
+<pre><code>javac -d classes Folha.java     # compila; o .class vai para a pasta classes
+java -cp classes Folha            # -cp (classpath): onde procurar as classes
+jar --create --file folha.jar --manifest m.txt -C classes .
+java -jar folha.jar              # a classe inicial vem de Main-Class no manifesto</code></pre>
+<p>Pilha de erro do Java: a <strong>primeira</strong> linha diz a exceção; a linha <code>at</code> logo abaixo é onde ela nasceu; as seguintes são quem chamou.</p>
+<pre><code>Exception in thread "main" java.lang.NullPointerException: ...
+    at E.tam(E.java:2)       &lt;- onde quebrou
+    at E.roda(E.java:3)      &lt;- quem chamou tam
+    at E.main(E.java:5)      &lt;- início</code></pre>
+<p>No Python a ordem é a contrária: o <em>traceback</em> começa em quem chamou primeiro e o erro fica no <strong>fim</strong>.</p>
+<ul>
+<li>Depurador: <strong>ponto de parada</strong> (breakpoint), executar passo a passo e olhar as variáveis.</li>
+<li>Python: <code>breakpoint()</code> (desde o 3.7) ou <code>python -m pdb arquivo.py</code>.</li>
+<li>JavaScript: a instrução <code>debugger;</code> para a execução quando as ferramentas do navegador estão abertas.</li>
+<li>Passo "por cima" executa a chamada inteira; "para dentro" entra na função chamada.</li>
+</ul>
+
 <h3>Coleções</h3>
 <p>Em Java, as coleções são interfaces <strong>genéricas</strong>: o tipo vai entre <code>&lt; &gt;</code> e precisa ser classe (<code>Integer</code>, não <code>int</code>).</p>
 <table>
@@ -349,6 +415,17 @@ TypeError: 'tuple' object does not support item assignment
 TypeError: unhashable type: 'list'</code></pre>
 <p>Strings e números também são imutáveis em Python; listas, conjuntos e dicionários são mutáveis.</p>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec cobrou na PGE-RS 2021 (Q47) o caminho do <code>try</code>/<code>catch</code>/<code>finally</code> em PHP (capítulo 17); a lógica é a mesma do Java e do Python.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "finally só roda quando há exceção". ✔ <strong>Certo:</strong> roda com e sem exceção.</li>
+<li>✘ <strong>Errado:</strong> "o else do try em Python roda depois de um erro". ✔ <strong>Certo:</strong> roda só se não houve exceção.</li>
+<li>✘ <strong>Errado:</strong> "o traceback do Python traz o erro na primeira linha". ✔ <strong>Certo:</strong> o erro fica na última.</li>
+<li>✘ <strong>Errado:</strong> "Python converte 1 + '1' em 11". ✔ <strong>Certo:</strong> gera TypeError; quem faz isso é o JavaScript.</li>
+</ul>
+</div>
+
 <div class="resumo">
 <ul>
 <li>Imperativo diz como (comandos que mudam estado); declarativo diz o quê (SQL, funcional, lógico).</li>
@@ -360,5 +437,6 @@ TypeError: unhashable type: 'list'</code></pre>
 <li>throw lança; throws declara; finally roda sempre, até com return.</li>
 <li>Python: try/except/else/finally; else só sem exceção; raise lança.</li>
 <li>List aceita repetidos, Set não, Map tem chaves únicas; tuple de imutáveis pode ser chave de dict, list não.</li>
+<li>Pilha do Java: a exceção vem em cima; traceback do Python: o erro vem no fim.</li>
 </ul>
 </div>

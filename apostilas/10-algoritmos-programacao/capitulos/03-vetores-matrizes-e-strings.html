@@ -1,6 +1,6 @@
 <h2>Vetores, matrizes e strings</h2>
 
-<p>Até aqui, cada variável guardava um valor só. Agora vamos guardar muitos valores sob um único nome. As bancas cobram três coisas neste assunto: <strong>o índice começa em 0 ou em 1?</strong>, <strong>o cálculo do endereço de um elemento da matriz</strong> e <strong>as regras de string</strong> em cada linguagem.</p>
+<p>Até aqui, cada variável guardava um valor só. Agora vamos guardar muitos valores sob um único nome. Três pontos pedem atenção: <strong>o índice começa em 0 ou em 1?</strong>, <strong>o cálculo do endereço de um elemento da matriz</strong> e <strong>as regras de string</strong> em cada linguagem.</p>
 
 <h3>Vetor (array)</h3>
 <p>Vetor é um conjunto de elementos do <strong>mesmo tipo</strong>, guardados lado a lado na memória, e acessados por um <strong>índice</strong>. Vetor também é chamado de arranjo ou array unidimensional.</p>
@@ -60,6 +60,7 @@ escreva(maior, " ", menor, " ", soma / 5)</code></pre>
 </table>
 <p>Saída: <code>9 2 5.4</code>. Por que começar <code>maior</code> com <code>v[1]</code> e não com 0? Se todos os valores fossem negativos, o 0 nunca seria superado e a resposta sairia errada.</p>
 <p>O mesmo em C, guardando a <strong>posição</strong> do maior:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>int v[5] = {7, 3, 9, 2, 6};
 int n = sizeof v / sizeof v[0];
 int soma = 0, pos_maior = 0;
@@ -91,6 +92,7 @@ print(nomes[melhor], notas[melhor])</code></pre>
 <li>Percorrer uma matriz pede dois laços aninhados: o de fora nas linhas, o de dentro nas colunas.</li>
 </ul>
 <p>Em C:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
 int dp = 0, ds = 0;
 for (int i = 0; i &lt; 3; i++) {
@@ -205,6 +207,7 @@ printf("principal=%d secundaria=%d\n", dp, ds);</code></pre>
 </svg>
 
 <p>Em C:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>char s[] = "ABC";
 printf("sizeof=%zu strlen=%zu\n", sizeof s, strlen(s));
 char t[10] = "ABC";
@@ -234,6 +237,25 @@ print(s[0:3], s[3:], s[-4:])
 print(s[1:7:2], s[::-1])</code></pre>
 <p>Saída: <code>V E 9</code>, depois <code>VIG ILANTE ANTE</code>, depois <code>IIA ETNALIGIV</code>. O <code>s[1:7:2]</code> pega os índices 1, 3 e 5. O <code>s[::-1]</code> inverte o texto. Uma fatia fora dos limites não dá erro: <code>s[:100]</code> devolve a string inteira.</p>
 
+<h3>Vetores em Python, JavaScript e PHP</h3>
+<p>Python (lista):</p>
+<pre><code>v = [10, 20, 30]
+v.append(40)
+print(v, len(v), v[-1], "-".join(["a", "b"]))   # [10, 20, 30, 40] 4 40 a-b</code></pre>
+<p>JavaScript (array):</p>
+<pre><code>const v = [10, 20, 30];
+v.push(40);
+console.log(v.join(','), v.length, v[v.length - 1], ['a', 'b'].join('-'));  // 10,20,30,40 4 40 a-b</code></pre>
+<p>PHP (array):</p>
+<pre><code>&lt;?php
+$v = [10, 20, 30];
+$v[] = 40;
+echo implode(",", $v), " ", count($v), " ", $v[count($v) - 1], " ", strlen("abc"); // 10,20,30,40 4 40 3</code></pre>
+<ul>
+<li>Acrescentar no fim: <code>append</code> (Python), <code>push</code> (JavaScript), <code>$v[] =</code> (PHP).</li>
+<li>Tamanho: <code>len(v)</code>, <code>v.length</code>, <code>count($v)</code>.</li>
+</ul>
+
 <div class="atencao">
 <ul>
 <li>C, Java e Python começam em 0; o pseudocódigo começa onde a declaração mandar (<code>vetor[1..5]</code> começa em 1).</li>
@@ -247,6 +269,7 @@ print(s[1:7:2], s[::-1])</code></pre>
 
 <h3>Registro (struct)</h3>
 <p>Registro agrupa variáveis de <strong>tipos diferentes</strong> sob um nome. Cada parte é um <strong>campo</strong>, acessado com ponto. É diferente do vetor, em que todos os elementos têm o mesmo tipo. Em C:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>struct Servidor {
     int matricula;
     char nome[30];
@@ -259,6 +282,17 @@ struct Servidor equipe[2] = {
 equipe[1].salario += 500.0;
 printf("%s %.2f\n", equipe[1].nome, equipe[1].salario);</code></pre>
 <p>Saída: <code>Davi 5000.00</code>. Um vetor de registros junta as duas ideias e substitui os vetores paralelos. Em Java e Python, o papel do registro é feito por classes, assunto da apostila 08.</p>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas questões da Fundatec levantadas para este cargo (PGE-RS 2021), este assunto não apareceu; os erros abaixo são os que o formato da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o último índice de v é v.length". ✔ <strong>Certo:</strong> é v.length - 1.</li>
+<li>✘ <strong>Errado:</strong> "== compara o texto de duas Strings em Java". ✔ <strong>Certo:</strong> compara referências; o texto se compara com equals.</li>
+<li>✘ <strong>Errado:</strong> "s[2:6] inclui a posição 6". ✔ <strong>Certo:</strong> vai da 2 até a 5.</li>
+<li>✘ <strong>Errado:</strong> "strings de Python e Java podem ser alteradas no lugar". ✔ <strong>Certo:</strong> são imutáveis: as operações criam outra.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>

@@ -1,6 +1,6 @@
 <h2>Busca e ordenação</h2>
 
-<p>Buscar e ordenar são as tarefas mais comuns com vetores. As bancas cobram três coisas: o <strong>passo a passo</strong> de uma passada, o <strong>número de comparações</strong> e a tabela de <strong>complexidade, estabilidade e in-place</strong>. As notações O, Ω e Θ estão no capítulo 05.</p>
+<p>Buscar e ordenar são as tarefas mais comuns com vetores. Três pontos pedem atenção: o <strong>passo a passo</strong> de uma passada, o <strong>número de comparações</strong> e a tabela de <strong>complexidade, estabilidade e in-place</strong>. As notações O, Ω e Θ estão no capítulo 05.</p>
 
 <h3>Busca sequencial</h3>
 <ul>
@@ -12,6 +12,7 @@
 
 <h3>Busca binária</h3>
 <p><strong>Pré-condição: o vetor tem de estar ordenado.</strong> A cada passo, compara a chave com o elemento do meio e descarta a metade onde ela não pode estar. Em C:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>#include &lt;stdio.h&gt;
 
 int binaria(int v[], int n, int x) {
@@ -106,7 +107,7 @@ achou em 8</code></pre>
 </svg>
 
 <div class="exemplo">
-<p>Quantos passos no pior caso? <strong>⌊log₂ n⌋ + 1</strong> comparações com o meio. Conferido rodando a busca para todas as chaves possíveis: n = 8 → 4; n = 10 → 4; n = 16 → 5; n = 100 → 7; n = 1.000 → 10; n = 1.024 → 11; n = 1.000.000 → 20. Buscar 10 no vetor acima (ausente) levou 4 passos: meio 5, 2, 0 e 1.</p>
+<p>Quantos passos no pior caso? <strong>⌊log₂ n⌋ + 1</strong> comparações com o meio. Exemplos: n = 8 → 4; n = 10 → 4; n = 16 → 5; n = 100 → 7; n = 1.000 → 10; n = 1.024 → 11; n = 1.000.000 → 20. Buscar 10 no vetor acima (ausente) levou 4 passos: meio 5, 2, 0 e 1.</p>
 </div>
 <ul>
 <li>Complexidade: O(log n) no pior caso; O(1) no melhor (a chave está bem no meio).</li>
@@ -117,6 +118,7 @@ achou em 8</code></pre>
 <h3>Ordenações simples: O(n²)</h3>
 <h4>Bolha (bubble sort)</h4>
 <p>Compara vizinhos e troca se estiverem fora de ordem. Ao fim de cada passada, o maior da parte ainda desordenada "borbulha" até o fim. Com a <strong>flag</strong> <code>trocou</code>, para quando uma passada inteira não faz troca. Em C:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>#include &lt;stdio.h&gt;
 #include &lt;stdbool.h&gt;
 
@@ -161,7 +163,7 @@ comparacoes: 9</code></pre>
 <h4>Inserção (insertion sort)</h4>
 <ul>
 <li>Pega o próximo elemento e o <strong>insere</strong> na parte já ordenada à esquerda, deslocando os maiores uma casa para a direita.</li>
-<li>Vetor já ordenado: n − 1 comparações, O(n). Vetor em ordem decrescente: n(n − 1)/2. Para n = 10, rodando: 9 e 45.</li>
+<li>Vetor já ordenado: n − 1 comparações, O(n). Vetor em ordem decrescente: n(n − 1)/2. Para n = 10: 9 e 45.</li>
 <li>Ótima para vetor pequeno ou quase ordenado. É estável e in-place.</li>
 </ul>
 
@@ -247,7 +249,7 @@ comparacoes: 9</code></pre>
 </svg>
 
 <h4>Shell sort</h4>
-<p>É uma inserção com saltos. Primeiro ordena elementos a distância h; depois diminui h até 1. Com os saltos n/2, n/4, ..., 1, no vetor 9 7 5 3 1 8 6 2 (rodando):</p>
+<p>É uma inserção com saltos. Primeiro ordena elementos a distância h; depois diminui h até 1. Com os saltos n/2, n/4, ..., 1, no vetor 9 7 5 3 1 8 6 2 :</p>
 <table>
 <thead><tr><th>Salto h</th><th>Vetor depois da passada</th><th>O que mudou</th></tr></thead>
 <tbody>
@@ -362,7 +364,7 @@ comparacoes: 9</code></pre>
 <li><strong>Radix</strong> (LSD): ordena dígito por dígito, do menos significativo ao mais, com uma ordenação estável em cada dígito (em geral a contagem). Custo O(d(n + k)), d = nº de dígitos.</li>
 </ul>
 <div class="exemplo">
-<p>Radix em 318, 52, 207, 41, 9, 125 (rodando). Pela unidade: 41 52 125 207 318 9. Pela dezena: 207 9 318 125 41 52. Pela centena: 9 41 52 125 207 318. Repare que, na dezena, 207 vem antes de 9 (os dois têm dezena 0) porque a ordem anterior foi mantida: por isso cada passada precisa ser estável.</p>
+<p>Radix em 318, 52, 207, 41, 9, 125. Pela unidade: 41 52 125 207 318 9. Pela dezena: 207 9 318 125 41 52. Pela centena: 9 41 52 125 207 318. Repare que, na dezena, 207 vem antes de 9 (os dois têm dezena 0) porque a ordem anterior foi mantida: por isso cada passada precisa ser estável.</p>
 </div>
 
 <h3>Estabilidade e in-place</h3>
@@ -469,6 +471,17 @@ comparacoes: 9</code></pre>
 <li>Quicksort é O(n²) no pior caso; mergesort e heapsort são O(n log n) sempre.</li>
 <li>Mergesort é estável mas não in-place; heapsort é in-place mas não estável.</li>
 <li>Contagem e radix não comparam elementos, por isso podem ser lineares.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas questões da Fundatec levantadas para este cargo (PGE-RS 2021), este assunto não apareceu; os erros abaixo são os que o formato da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "busca binária serve em qualquer vetor". ✔ <strong>Certo:</strong> exige vetor ordenado.</li>
+<li>✘ <strong>Errado:</strong> "quicksort é sempre O(n log n)". ✔ <strong>Certo:</strong> o pior caso é O(n²).</li>
+<li>✘ <strong>Errado:</strong> "seleção e heapsort são estáveis". ✔ <strong>Certo:</strong> não são; inserção e mergesort são.</li>
+<li>✘ <strong>Errado:</strong> "counting sort compara os elementos". ✔ <strong>Certo:</strong> conta as ocorrências das chaves.</li>
 </ul>
 </div>
 

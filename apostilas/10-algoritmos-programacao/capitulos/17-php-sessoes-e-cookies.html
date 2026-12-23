@@ -1,5 +1,7 @@
 <h2>PHP, sessões e cookies</h2>
 
+<p>O edital pede <strong>PHP 5 ou superior</strong>. Os exemplos deste capítulo rodam no PHP 5; o que só existe em versão nova está marcado.</p>
+
 <p>O <strong>PHP</strong> é uma linguagem de script de uso geral muito usada no desenvolvimento web. A documentação explica a diferença para o JavaScript do navegador: no PHP, "the code is executed on the server, generating HTML which is then sent to the client". Quem visita a página recebe só o resultado, nunca o código.</p>
 
 <svg viewBox="0 0 620 116" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -32,12 +34,12 @@
 $nome = "Ana";
 echo "Olá, $nome!\n";          // aspas duplas interpretam
 echo 'Olá, $nome!' . "\n";     // aspas simples, não
-function dobro(int $n): int { return $n * 2; }
+function dobro($n) { return $n * 2; }
 echo dobro(21), "\n";
 var_dump(0 == "0", 0 === "0", "10" == "1e1");
 $aluno = ["nome" =&gt; "Ana", "nota" =&gt; 8.5];
 foreach ($aluno as $campo =&gt; $valor) echo "$campo=$valor ";</code></pre>
-<p>Saída (PHP 8.3):</p>
+<p>Saída:</p>
 <pre><code>Olá, Ana!
 Olá, $nome!
 42
@@ -47,11 +49,88 @@ bool(true)
 nome=Ana nota=8.5</code></pre>
 <ul>
 <li>O código fica entre &lt;?php e ?&gt;; cada instrução termina com ponto e vírgula. Variáveis começam com $ e diferenciam maiúsculas e minúsculas ($nome e $Nome são duas).</li>
-<li>Tipagem dinâmica, com declaração de tipos opcional nos parâmetros e no retorno (int $n): int).</li>
+<li>Tipagem dinâmica. No PHP 5, declaração de tipo só para classe, interface, <code>array</code> e <code>callable</code>.</li>
 <li>O ponto concatena textos. Aspas duplas interpretam variáveis dentro do texto; aspas simples não interpretam.</li>
 <li>Arrays são mapas ordenados: índice numérico ou chave em texto (["nome" =&gt; "Ana"]). foreach percorre.</li>
-<li>== compara convertendo tipos; === compara valor e tipo. No PHP 8, "10" == "1e1" dá true, porque os dois textos são numéricos.</li>
+<li>== compara convertendo tipos; === compara valor e tipo. "10" == "1e1" dá true, porque os dois textos são numéricos.</li>
 <li>echo e print escrevem na saída; include e require trazem outro arquivo (require para o script se o arquivo faltar).</li>
+</ul>
+
+<h3>PHP 5 e as versões novas</h3>
+<table>
+<thead><tr><th>Recurso</th><th>PHP 5</th><th>Surgiu no</th></tr></thead>
+<tbody>
+<tr><td><code>function f(int $n): int</code> (tipo escalar e de retorno)</td><td>erro de sintaxe</td><td>PHP 7.0</td></tr>
+<tr><td><code>$a ?? 'x'</code> (coalescência nula)</td><td>erro de sintaxe; use <code>isset($a) ? $a : 'x'</code></td><td>PHP 7.0</td></tr>
+<tr><td><code>finally</code></td><td>existe a partir do 5.5</td><td>PHP 5.5</td></tr>
+</tbody>
+</table>
+
+<h3>Classes, herança, abstract e final</h3>
+<pre><code>&lt;?php
+abstract class Forma {                 // não pode ser instanciada
+    protected $nome;
+    public function __construct($nome) { $this-&gt;nome = $nome; }
+    abstract public function area();   // sem corpo
+    public function mostrar() { return $this-&gt;nome . ": " . $this-&gt;area(); }
+}
+final class Quadrado extends Forma {   // não pode ter subclasse
+    private $lado;
+    public function __construct($lado) {
+        parent::__construct("quadrado");
+        $this-&gt;lado = $lado;
+    }
+    public function area() { return $this-&gt;lado * $this-&gt;lado; }
+}
+$q = new Quadrado(3);
+echo $q-&gt;mostrar();                    // quadrado: 9</code></pre>
+<ul>
+<li>Membro do objeto: <code>$this-&gt;nome</code>; do pai ou da classe: <code>parent::</code>, <code>self::</code>.</li>
+<li><code>extends</code> herda de uma classe só; <code>implements</code> aceita várias interfaces.</li>
+<li><code>new</code> em classe abstrata: erro fatal "Cannot instantiate abstract class".</li>
+<li>Herdar de classe <code>final</code>: erro fatal "may not inherit from final class".</li>
+<li>O erro aparece no arquivo e na linha de <strong>quem tentou</strong> (a subclasse ou o <code>new</code>), não onde a classe base foi declarada.</li>
+<li>Classe em outro arquivo entra com <code>require_once "Forma.php";</code>.</li>
+</ul>
+
+<h3>Exceções: try, catch, finally e throw</h3>
+<pre><code>&lt;?php
+class SemSaldo extends Exception {}
+function sacar($saldo, $valor) {
+    if ($valor &gt; $saldo) {
+        throw new SemSaldo("faltam " . ($valor - $saldo));
+    }
+    return $saldo - $valor;
+}
+function testar($valor) {
+    try {
+        echo "1 ";
+        sacar(100, $valor);
+        echo "2 ";                    // pulado se houve exceção
+    } catch (SemSaldo $e) {
+        echo $e-&gt;getMessage(), " ";
+    } finally {                       // PHP 5.5 em diante
+        echo "fim";
+    }
+    echo "\n";
+}
+testar(30);    // 1 2 fim
+testar(130);   // 1 faltam 30 fim</code></pre>
+<svg viewBox="0 0 620 170" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Caminho de um try no PHP. Sem exceção: try inteiro, depois finally. Com exceção do tipo do catch: try até o throw, catch, finally. Com exceção de outro tipo: try até o throw, finally, e a exceção sobe para quem chamou.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">O finally aparece nos três caminhos</text>
+<rect x="0" y="32" width="620" height="38" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<text x="14" y="56" font-size="13" fill="#17202a">Sem exceção: try inteiro → finally → segue</text>
+<rect x="0" y="78" width="620" height="38" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<text x="14" y="102" font-size="13" fill="#17202a">Exceção que o catch aceita: try até o throw → catch → finally → segue</text>
+<rect x="0" y="124" width="620" height="38" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<text x="14" y="148" font-size="13" fill="#17202a">Sem catch que aceite: try até o throw → finally → sobe para quem chamou</text>
+</svg>
+<ul>
+<li>O resto do <code>try</code> depois do <code>throw</code> não executa.</li>
+<li><code>catch</code> pega a classe indicada e as filhas; <code>catch (Exception $e)</code> pega <code>Exception</code> e todas as filhas.</li>
+<li>Exceção sem <code>catch</code>: erro fatal "Uncaught exception".</li>
+<li>O <code>finally</code> roda mesmo quando o <code>try</code> faz <code>return</code>.</li>
 </ul>
 
 <h3>Formulários e superglobais</h3>
@@ -61,7 +140,7 @@ nome=Ana nota=8.5</code></pre>
 &lt;/form&gt;
 
 &lt;?php // salvar.php
-$texto = $_POST['comentario'] ?? '';
+$texto = isset($_POST['comentario']) ? $_POST['comentario'] : '';
 echo htmlspecialchars($texto);   // &lt;script&gt; vira &amp;lt;script&amp;gt;</code></pre>
 <ul>
 <li><strong>Superglobais</strong> são variáveis disponíveis em qualquer escopo: $GLOBALS, $_SERVER, $_GET, $_POST, $_FILES, $_COOKIE, $_SESSION, $_REQUEST e $_ENV.</li>
@@ -116,19 +195,32 @@ setcookie('tema', 'escuro', [
 <text x="546" y="128" font-size="12" fill="#17202a" text-anchor="middle">destroy</text>
 </svg>
 <ul>
-<li>A sessão guarda dados <strong>no servidor</strong>, ligados a um visitante. O navegador recebe só um identificador, por padrão no cookie PHPSESSID (conferido em session.name no PHP 8.3).</li>
+<li>A sessão guarda dados <strong>no servidor</strong>, ligados a um visitante. O navegador recebe só um identificador, por padrão no cookie PHPSESSID (opção session.name).</li>
 <li>session_start() cria ou retoma a sessão e precisa vir antes de qualquer saída, como setcookie. Depois, é só ler e gravar em $_SESSION.</li>
 <li>Por padrão os dados ficam em arquivos no servidor (save handler files); dá para usar banco de dados ou Redis.</li>
 <li>Para sair: session_unset() ou $_SESSION = [] limpa os dados; session_destroy() apaga a sessão no servidor.</li>
 <li>Ao fazer login, chame session_regenerate_id(true): troca o identificador e evita a fixação de sessão (session fixation).</li>
 </ul>
+<h4>Como o dado é guardado e o que o HTTPS faz</h4>
+<p>Ao fim do pedido, o conteúdo de <code>$_SESSION</code> é <strong>serializado</strong> (vira texto) e gravado; no pedido seguinte, <code>session_start()</code> lê e desserializa.</p>
+<pre><code>&lt;?php
+session_start();
+$_SESSION["u"] = "ana";
+$_SESSION["n"] = 2;
+echo session_encode();    // u|s:3:"ana";n|i:2;</code></pre>
+<ul>
+<li>Quem <strong>preserva o estado</strong> entre pedidos é a sessão (o identificador mais os dados no servidor), não o HTTPS.</li>
+<li>O HTTPS <strong>cifra o transporte</strong>, inclusive o cookie com o identificador; o HTTP continua sem estado.</li>
+<li><code>session.cookie_secure=On</code> faz o cookie da sessão ir só por HTTPS.</li>
+</ul>
+
 <pre><code>&lt;?php
 session_start();
 if (login_valido($_POST['usuario'], $_POST['senha'])) {
     session_regenerate_id(true);
     $_SESSION['usuario'] = $_POST['usuario'];
 }
-echo $_SESSION['usuario'] ?? 'visitante';
+echo isset($_SESSION['usuario']) ? $_SESSION['usuario'] : 'visitante';
 
 // logout.php
 session_start();
@@ -156,6 +248,17 @@ session_destroy();</code></pre>
 </ul>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec cobrou na PGE-RS 2021 a saída de <code>try</code>/<code>catch</code>/<code>finally</code> em PHP 5 (Q47) e verdadeiro ou falso sobre sessões (Q48).</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "depois do catch, o try continua de onde parou". ✔ <strong>Certo:</strong> o resto do try é abandonado.</li>
+<li>✘ <strong>Errado:</strong> "finally é pulado se o catch tratou". ✔ <strong>Certo:</strong> roda sempre.</li>
+<li>✘ <strong>Errado:</strong> "os dados da sessão ficam no cookie". ✔ <strong>Certo:</strong> ficam no servidor, serializados; o cookie leva o identificador.</li>
+<li>✘ <strong>Errado:</strong> "o HTTPS mantém o estado entre pedidos". ✔ <strong>Certo:</strong> ele cifra; quem mantém é a sessão.</li>
+</ul>
+</div>
+
 <div class="resumo">
 <ul>
 <li>Superglobais: $_GET, $_POST, $_COOKIE, $_SESSION, $_SERVER, $_FILES.</li>
@@ -163,5 +266,8 @@ session_destroy();</code></pre>
 <li>Cookie de sessão some ao fechar; permanente tem validade.</li>
 <li>Logout: limpar $_SESSION e session_destroy.</li>
 <li>Login: session_regenerate_id contra fixação.</li>
+<li>PHP 5: sem tipo escalar e sem ??; finally desde o 5.5.</li>
+<li>abstract não se instancia; final não se herda.</li>
+<li>Sessão guarda o estado (dados serializados); HTTPS só cifra o transporte.</li>
 </ul>
 </div>

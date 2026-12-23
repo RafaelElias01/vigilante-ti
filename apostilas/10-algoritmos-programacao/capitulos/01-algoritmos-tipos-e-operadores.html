@@ -1,6 +1,6 @@
 <h2>Algoritmos, tipos de dados e operadores</h2>
 
-<p>Este capítulo é a base de toda a apostila. Você vai ver o que é um algoritmo, como ele é escrito (texto, desenho e pseudocódigo), quais tipos de dados existem e como os operadores funcionam. As bancas adoram duas coisas aqui: a <strong>conta com div e mod</strong> e a <strong>ordem em que uma expressão é calculada</strong>.</p>
+<p>Este capítulo é a base de toda a apostila. Você vai ver o que é um algoritmo, como ele é escrito (texto, desenho e pseudocódigo), quais tipos de dados existem e como os operadores funcionam. Dois pontos pedem atenção aqui: a <strong>conta com div e mod</strong> e a <strong>ordem em que uma expressão é calculada</strong>.</p>
 
 <h3>O que é um algoritmo</h3>
 <p>Algoritmo é uma sequência finita de passos bem definidos que resolve um problema. Uma receita de bolo é um algoritmo. Um programa é um algoritmo escrito numa linguagem que o computador entende.</p>
@@ -85,7 +85,7 @@ inicio
     fimse
 fimalgoritmo</code></pre>
 <p>Com as notas 7 e 6, a média é 6,5 e a saída é <code>aprovado</code>. Com 5 e 6, a média é 5,5 e a saída é <code>reprovado</code>.</p>
-<p>Cada banca e cada livro tem a sua variação. O VisuAlg usa <code>\</code> para divisão inteira e <code>mod</code> (ou <code>%</code>) para resto. Outros materiais usam <code>div</code>. Leia o enunciado com calma: a prova sempre diz o que cada símbolo faz, ou usa o estilo mais comum.</p>
+<p>Cada banca e cada livro tem a sua variação. O VisuAlg usa <code>\</code> para divisão inteira e <code>mod</code> (ou <code>%</code>) para resto. Outros materiais usam <code>div</code>. Leia o enunciado com calma: o enunciado costuma dizer o que cada símbolo faz, ou usa o estilo mais comum.</p>
 
 <h3>Tipos primitivos de dados</h3>
 <p>O tipo diz que valores a variável guarda e que operações ela aceita.</p>
@@ -168,9 +168,26 @@ fimalgoritmo</code></pre>
 print(7 / 2)</code></pre>
 <p>Saída: <code>3 -4 1 2 -2</code> e depois <code>3.5</code>.</p>
 <p>Em C (o Java dá os mesmos quatro números):</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>printf("%d %d %d %d\n", 7 / 2, -7 / 2, -7 % 3, 7 % -3);
 printf("%.1f\n", 7 / 2.0);</code></pre>
 <p>Saída: <code>3 -3 -1 1</code> e depois <code>3.5</code>. Em Java, <code>Math.floorDiv(-7, 2)</code> dá -4 e <code>Math.floorMod(-7, 3)</code> dá 2: são as versões "piso", iguais ao Python.</p>
+
+<h3>A mesma conta em Python, JavaScript e PHP</h3>
+<p>As três estão no edital. Elas diferem justamente no número negativo.</p>
+<p>Python:</p>
+<pre><code>print(17 // 5, 17 % 5, -17 // 5, -17 % 5)   # 3 2 -4 3</code></pre>
+<p>JavaScript (comentário de uma linha começa com //; não existe divisão inteira por operador):</p>
+<pre><code>console.log(Math.trunc(17 / 5), 17 % 5, Math.trunc(-17 / 5), -17 % 5); // 3 2 -3 -2</code></pre>
+<p>PHP:</p>
+<pre><code>&lt;?php
+echo intval(17 / 5), " ", 17 % 5, " ", intval(-17 / 5), " ", -17 % 5; // 3 2 -3 -2</code></pre>
+<ul>
+<li><code>%</code> é o operador de <strong>resto</strong> nas três.</li>
+<li>Em Python o resto tem o sinal do divisor; em JavaScript, PHP e Java, o do dividendo.</li>
+<li><code>v % 2</code> vale 0 para par e 1 ou -1 para ímpar (em Python, 0 ou 1).</li>
+<li>Em JavaScript, <code>//</code> abre comentário: não é divisão inteira como no Python.</li>
+</ul>
 
 <div class="atencao">
 <ul>
@@ -250,6 +267,7 @@ print(2 ** 3 ** 2)</code></pre>
 
 <h3>Curto-circuito</h3>
 <p>No <strong>e</strong>, se o primeiro lado já é falso, o resultado é falso: o segundo lado <strong>nem é calculado</strong>. No <strong>ou</strong>, se o primeiro lado já é verdadeiro, o segundo também é pulado. Isso vale para <code>and</code>/<code>or</code> do Python e para <code>&amp;&amp;</code>/<code>||</code> de C e Java. Serve para evitar erro. Em C:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>int x = 0;
 if (x != 0 &amp;&amp; 10 / x &gt; 1) {
     printf("grande\n");
@@ -278,6 +296,17 @@ escreva(a, " ", b)</code></pre>
 </tbody>
 </table>
 <p>Saída: <code>8 5</code>. Sem a auxiliar, fazer <code>a &lt;- b</code> e depois <code>b &lt;- a</code> deixaria as duas com 8: o 5 se perderia na linha 4.</p>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas questões da Fundatec levantadas para este cargo (PGE-RS 2021), este assunto não apareceu; os erros abaixo são os que o formato da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "-17 // 5 é -3". ✔ <strong>Certo:</strong> em Python é -4 (piso); -3 é o truncamento de Java, PHP e JavaScript.</li>
+<li>✘ <strong>Errado:</strong> "o resto sempre é positivo". ✔ <strong>Certo:</strong> em Java, PHP e JavaScript, segue o sinal do dividendo.</li>
+<li>✘ <strong>Errado:</strong> "em JavaScript, // divide inteiros". ✔ <strong>Certo:</strong> abre um comentário.</li>
+<li>✘ <strong>Errado:</strong> "os dois lados de um E são sempre avaliados". ✔ <strong>Certo:</strong> com curto-circuito, o segundo só é avaliado se precisar.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>
