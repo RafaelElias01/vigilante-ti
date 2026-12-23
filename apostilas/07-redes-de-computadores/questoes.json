@@ -88,14 +88,14 @@
     "capitulo": "01-conceitos-e-topologias",
     "enunciado": "Relacione o tipo de entrega (coluna 1) à situação (coluna 2).\n1. Unicast  2. Multicast  3. Broadcast  4. Anycast\n( ) Um pedido ARP chega a todas as estações do segmento.\n( ) Um navegador troca dados com um único servidor web.\n( ) Uma aula ao vivo é entregue só às estações inscritas no grupo.\n( ) A consulta vai ao mais próximo de vários servidores com o mesmo endereço.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "3 – 1 – 4 – 2",
-      "2 – 1 – 3 – 4",
+      "4 – 2 – 1 – 3",
+      "4 – 3 – 2 – 1",
       "4 – 1 – 2 – 3",
-      "3 – 4 – 2 – 1",
+      "3 – 2 – 1 – 4",
       "3 – 1 – 2 – 4"
     ],
     "correta": 4,
-    "comentario": "ARP vai a todos do segmento (broadcast); a sessão web é entre dois pontos (unicast); o grupo inscrito é multicast; o mais próximo entre vários com o mesmo endereço é anycast. As outras sequências trocam grupo com todos (2 e 3), ou \"um dos vários\" com \"todos do grupo\" (4 e 2)."
+    "comentario": "ARP vai a todos do segmento (broadcast); a sessão web é entre dois pontos (unicast); o grupo inscrito é multicast; o mais próximo entre vários com o mesmo endereço é anycast. Qualquer outra ordem troca \"um só\", \"um grupo\", \"todos\" ou \"o mais próximo\" entre si."
   },
   {
     "id": "N008",
@@ -120,10 +120,10 @@
       "32 kbit/s",
       "800 bit/s",
       "256 kbit/s",
-      "640 kbit/s"
+      "2 kbit/s"
     ],
     "correta": 1,
-    "comentario": "Taxa = sensores × leituras por segundo × bits por leitura = 40 × 50 × 16 = 32 000 bit/s = 32 kbit/s. 4 kbit/s divide por 8 como se o resultado pedido fosse em bytes; 800 bit/s considera um só sensor; 256 kbit/s multiplica por 8 sem necessidade; 640 kbit/s esquece que são 16 bits e usa 320 por leitura."
+    "comentario": "Taxa = sensores × leituras por segundo × bits por leitura = 40 × 50 × 16 = 32 000 bit/s = 32 kbit/s. 4 kbit/s divide por 8 como se o resultado pedido fosse em bytes; 800 bit/s considera um só sensor; 256 kbit/s multiplica por 8 sem necessidade; 2 kbit/s conta as 2 000 leituras por segundo e esquece que cada uma tem 16 bits."
   },
   {
     "id": "N010",
@@ -172,11 +172,11 @@
     "capitulo": "02-modelos-osi-e-tcp-ip",
     "enunciado": "Relacione o elemento de um protocolo (coluna 1) à decisão de projeto (coluna 2).\n1. Sintaxe  2. Semântica  3. Temporização\n( ) O campo de origem ocupa os primeiros 2 bytes e é seguido pelo campo de destino.\n( ) O valor 3 no campo de código significa que o pedido foi recusado.\n( ) O leitor de cartões só pode transmitir de novo depois de 200 ms.\n( ) Ao receber o código de erro, o cliente deve encerrar a sessão.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "2 – 1 – 3 – 2",
       "1 – 3 – 2 – 2",
+      "1 – 2 – 1 – 3",
       "1 – 2 – 3 – 2",
       "1 – 2 – 3 – 3",
-      "3 – 2 – 1 – 1"
+      "1 – 2 – 2 – 3"
     ],
     "correta": 2,
     "comentario": "Formato e ordem dos campos são sintaxe; o significado de um valor e a ação a tomar são semântica; quando e com que ritmo transmitir é temporização. Por isso o intervalo de 200 ms é 3, e a reação ao código de erro é 2. As outras sequências trocam formato com significado, ou tratam uma ação como questão de tempo."
@@ -327,10 +327,10 @@
     "enunciado": "Complete: para ligar diretamente dois computadores sem Auto-MDIX, usa-se um cabo ______, montado com o padrão ______ em uma ponta e ______ na outra.",
     "alternativas": [
       "cruzado – T568A – T568B",
-      "direto – T568A – T568B",
-      "cruzado – T568B – T568B",
-      "direto – T568B – T568B",
-      "cruzado – T568A – T568A"
+      "cruzado – T568A – T568A",
+      "direto – T568A – T568A",
+      "direto – T568B – T568A",
+      "direto – T568A – T568B"
     ],
     "correta": 0,
     "comentario": "O cabo cruzado troca os pares de transmissão e recepção, o que se obtém com T568A numa ponta e T568B na outra. Com o mesmo padrão nas duas pontas o cabo é direto, mesmo que se chame de cruzado; e cabo direto não tem padrões diferentes nas pontas."
@@ -536,11 +536,11 @@
     "capitulo": "04-enlace-e-ethernet",
     "enunciado": "Julgue os itens como verdadeiros (V) ou falsos (F) sobre switches Cisco sem configuração de VLAN.\n( ) Todas as portas do switch pertencem à VLAN 1.\n( ) A VLAN 1 pode ser apagada quando não for usada.\n( ) Um broadcast recebido numa porta é repetido nas outras portas da mesma VLAN.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "V – V – V",
+      "F – V – V",
       "F – F – V",
-      "V – F – F",
+      "V – V – F",
       "V – F – V",
-      "F – V – F"
+      "V – V – V"
     ],
     "correta": 3,
     "comentario": "Sem configuração, todas as portas estão na VLAN 1, e ela não pode ser apagada nem renomeada. O broadcast é repetido nas demais portas da mesma VLAN. As sequências com o segundo item verdadeiro erram porque a VLAN 1 é permanente."
@@ -550,11 +550,11 @@
     "capitulo": "04-enlace-e-ethernet",
     "enunciado": "Complete: no padrão IEEE 802, a camada de enlace se divide em duas subcamadas. A ______ fica junto da camada de rede, e a ______ cuida do acesso ao meio e do endereçamento físico.",
     "alternativas": [
-      "MAC – LLC",
-      "LLC – PHY",
-      "LLC – MAC",
+      "ARP – STP",
       "ARP – MAC",
-      "MAC – STP"
+      "LLC – MAC",
+      "LLC – PHY",
+      "ARP – LLC"
     ],
     "correta": 2,
     "comentario": "A subcamada LLC (controle do enlace lógico) faz a ligação com a rede; a MAC controla o acesso ao meio e usa o endereço físico. PHY é a camada física, ARP resolve IP em MAC e STP evita laços: nenhum deles é subcamada do enlace nesse modelo."
@@ -637,11 +637,11 @@
       "4 – 1 – 3 – 2",
       "3 – 2 – 4 – 1",
       "3 – 1 – 4 – 2",
-      "2 – 1 – 4 – 3",
-      "3 – 1 – 2 – 4"
+      "4 – 2 – 3 – 1",
+      "4 – 3 – 2 – 1"
     ],
     "correta": 2,
-    "comentario": "CCMP com AES veio com o WPA2; RC4 com IV curto é o WEP; SAE é do WPA3; TKIP é o WPA, criado para substituir o WEP em equipamentos antigos. As outras sequências trocam gerações vizinhas."
+    "comentario": "CCMP com AES veio com o WPA2; RC4 com IV curto é o WEP; SAE é do WPA3; TKIP é o WPA, criado para substituir o WEP em equipamentos antigos. Qualquer outra ordem atribui o mecanismo à geração errada."
   },
   {
     "id": "N047",
@@ -802,14 +802,14 @@
     "capitulo": "06-enderecamento-ipv4-e-sub-redes",
     "enunciado": "Complete: na máscara 255.255.255.192, o prefixo é /______ e cada sub-rede tem ______ endereços, dos quais ______ são para hosts.",
     "alternativas": [
-      "27 – 32 – 30",
-      "26 – 64 – 64",
-      "25 – 128 – 126",
+      "26 – 128 – 126",
+      "27 – 128 – 62",
+      "26 – 128 – 62",
       "26 – 64 – 62",
-      "26 – 62 – 60"
+      "25 – 64 – 62"
     ],
     "correta": 3,
-    "comentario": "192 em binário é 11000000: 24 + 2 = 26 bits de rede. Sobram 6 bits de host, 2⁶ = 64 endereços, menos o de rede e o de broadcast, 62. Os outros trios erram o prefixo (25 ou 27) ou esquecem de descontar, ou descontam duas vezes."
+    "comentario": "192 em binário é 11000000: 24 + 2 = 26 bits de rede. Sobram 6 bits de host, 2⁶ = 64 endereços, menos o de rede e o de broadcast, 62. Os outros trios erram o prefixo, o total de endereços da sub-rede ou a conta de hosts."
   },
   {
     "id": "N059",
@@ -858,10 +858,10 @@
     "capitulo": "07-ipv6",
     "enunciado": "Complete: endereços que começam por fe80 são ______; os que começam por ff são de ______; e os que começam por fd são ______.",
     "alternativas": [
-      "ULA (uso interno) – multicast – link-local",
-      "link-local – broadcast – unicast global",
+      "link-local – broadcast – ULA (uso interno)",
       "unicast global – multicast – ULA (uso interno)",
-      "link-local – anycast – unicast global",
+      "unicast global – broadcast – ULA (uso interno)",
+      "unicast global – anycast – ULA (uso interno)",
       "link-local – multicast – ULA (uso interno)"
     ],
     "correta": 4,
@@ -901,10 +901,10 @@
     "enunciado": "Relacione a mensagem do NDP (coluna 1) à função (coluna 2).\n1. Router Solicitation  2. Router Advertisement  3. Neighbor Solicitation  4. Neighbor Advertisement\n( ) Perguntar o endereço de enlace de um vizinho.\n( ) Responder informando o próprio endereço de enlace.\n( ) Anunciar prefixo e a presença do roteador.\n( ) Pedir que os roteadores se anunciem logo.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
       "3 – 4 – 2 – 1",
-      "4 – 3 – 2 – 1",
-      "3 – 4 – 1 – 2",
-      "1 – 2 – 4 – 3",
-      "3 – 2 – 4 – 1"
+      "4 – 1 – 3 – 2",
+      "2 – 1 – 3 – 4",
+      "3 – 1 – 2 – 4",
+      "2 – 4 – 3 – 1"
     ],
     "correta": 0,
     "comentario": "Neighbor Solicitation faz o papel da pergunta do ARP; Neighbor Advertisement responde; Router Advertisement anuncia prefixos e o roteador; Router Solicitation é o host pedindo o anúncio sem esperar o próximo. As outras sequências trocam pergunta com resposta ou roteador com vizinho."
@@ -1097,10 +1097,10 @@
     "enunciado": "Julgue os itens como verdadeiros (V) ou falsos (F).\n( ) Encaminhamento é a ação de mandar o pacote que chegou pela interface de saída escolhida.\n( ) Roteamento é o processo que monta e atualiza a tabela de rotas.\n( ) Uma rota estática se ajusta sozinha quando um enlace cai.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
       "V – V – F",
+      "V – F – V",
       "F – V – F",
-      "V – F – F",
-      "V – V – V",
-      "F – F – V"
+      "F – V – V",
+      "V – V – V"
     ],
     "correta": 0,
     "comentario": "Encaminhar é usar a tabela pacote a pacote; rotear é construí-la. A rota estática é digitada pelo administrador e não muda sozinha como as aprendidas por protocolos dinâmicos (ela pode sumir se a interface de saída cair, mas não descobre outro caminho). Por isso o terceiro item é falso."
@@ -1166,11 +1166,11 @@
     "capitulo": "09-transporte-tcp-e-udp",
     "enunciado": "Relacione o protocolo (coluna 1) à característica (coluna 2).\n1. TCP  2. UDP\n( ) Estabelece conexão com três mensagens antes de enviar dados.\n( ) Tem cabeçalho de 8 bytes.\n( ) Controla o fluxo com a janela anunciada pelo receptor.\n( ) Não garante entrega nem ordem.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "2 – 1 – 2 – 1",
-      "1 – 1 – 2 – 2",
-      "1 – 2 – 1 – 2",
       "1 – 2 – 2 – 1",
-      "2 – 2 – 1 – 1"
+      "1 – 2 – 2 – 2",
+      "1 – 2 – 1 – 2",
+      "2 – 2 – 2 – 2",
+      "2 – 2 – 1 – 2"
     ],
     "correta": 2,
     "comentario": "O handshake de três vias e a janela de recepção são do TCP; o cabeçalho de 8 bytes e a falta de garantia são do UDP (o do TCP tem no mínimo 20 bytes). As outras sequências atribuem ao UDP recursos do TCP, ou o contrário."
@@ -1390,10 +1390,10 @@
     "capitulo": "10-servicos-de-aplicacao",
     "enunciado": "Relacione o serviço (coluna 1) à porta padrão (coluna 2).\n1. SSH  2. Telnet  3. IMAP com TLS implícito  4. Submissão de e-mail\n( ) 587  ( ) 23  ( ) 22  ( ) 993\nA sequência correta é:",
     "alternativas": [
-      "3 – 2 – 1 – 4",
-      "4 – 1 – 2 – 3",
-      "4 – 2 – 3 – 1",
-      "2 – 4 – 1 – 3",
+      "1 – 2 – 4 – 3",
+      "1 – 3 – 2 – 4",
+      "1 – 3 – 4 – 2",
+      "4 – 3 – 1 – 2",
       "4 – 2 – 1 – 3"
     ],
     "correta": 4,
@@ -1420,12 +1420,12 @@
     "alternativas": [
       "3 – 1 – 2 – 4",
       "4 – 2 – 1 – 3",
-      "3 – 2 – 4 – 1",
-      "1 – 2 – 3 – 4",
+      "4 – 1 – 2 – 3",
+      "4 – 3 – 1 – 2",
       "3 – 2 – 1 – 4"
     ],
     "correta": 4,
-    "comentario": "-n (numérico) não resolve nomes; -p (program) mostra PID e programa; -l (listening) só os que escutam; -a (all) todos, escutando ou não. O netstat é considerado quase obsoleto, e o ss aceita opções parecidas. As outras sequências confundem -l com -a ou trocam o papel de -p."
+    "comentario": "-n (numérico) não resolve nomes; -p (program) mostra PID e programa; -l (listening) só os que escutam; -a (all) todos, escutando ou não. O netstat é considerado quase obsoleto, e o ss aceita opções parecidas. Qualquer outra ordem troca o papel de uma opção: a confusão mais fácil é entre -l (só em escuta) e -a (todos)."
   },
   {
     "id": "N103",
@@ -1516,10 +1516,10 @@
     "capitulo": "11-ferramentas-e-gerencia",
     "enunciado": "Complete: numa chamada VoIP, o ______ estabelece e encerra a sessão, o ______ transporta o áudio e o ______ relata a qualidade da entrega.",
     "alternativas": [
-      "RTP – SIP – RTCP",
       "SIP – RTCP – RTP",
+      "SNMP – RTCP – SIP",
       "SNMP – RTP – SIP",
-      "RTCP – RTP – SIP",
+      "SNMP – RTP – RTCP",
       "SIP – RTP – RTCP"
     ],
     "correta": 4,
@@ -1713,10 +1713,10 @@
     "enunciado": "Relacione o termo do Frame Relay (coluna 1) ao significado (coluna 2).\n1. CIR  2. DE  3. FECN  4. LMI\n( ) Bit que marca o quadro que pode ser descartado primeiro.\n( ) Taxa que a rede se compromete a transportar em condições normais.\n( ) Troca de informações de estado entre o equipamento do cliente e a rede.\n( ) Aviso de congestionamento no mesmo sentido dos dados.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
       "2 – 1 – 4 – 3",
-      "1 – 2 – 4 – 3",
-      "2 – 1 – 3 – 4",
-      "3 – 1 – 4 – 2",
-      "2 – 4 – 1 – 3"
+      "2 – 3 – 4 – 1",
+      "4 – 3 – 2 – 1",
+      "1 – 3 – 2 – 4",
+      "4 – 1 – 2 – 3"
     ],
     "correta": 0,
     "comentario": "DE é o bit de elegibilidade para descarte; CIR é a taxa comprometida; LMI é a interface de gerência local; FECN avisa no sentido dos dados (BECN, no contrário). As outras sequências trocam a marca de descarte com a taxa, ou o aviso de congestionamento com o protocolo de estado. Vale fixar o par: CIR é o que a rede garante, DE é o que ela pode jogar fora primeiro."
@@ -1754,11 +1754,11 @@
     "capitulo": "13-wan-modem-e-ethernet-rapida",
     "enunciado": "Complete: a rede de um único prédio é uma ______; a que liga unidades dentro de uma mesma cidade é uma ______; e a que liga cidades distantes é uma ______.",
     "alternativas": [
-      "MAN – LAN – WAN",
-      "LAN – WAN – MAN",
+      "PAN – MAN – LAN",
+      "PAN – MAN – WAN",
       "LAN – MAN – WAN",
-      "PAN – LAN – MAN",
-      "WAN – MAN – LAN"
+      "PAN – WAN – LAN",
+      "LAN – WAN – MAN"
     ],
     "correta": 2,
     "comentario": "A classificação é pelo alcance: LAN é local, MAN é metropolitana e WAN é de longa distância. PAN é a rede pessoal, de poucos metros. As outras ordens invertem o alcance. Uma prefeitura que interliga secretarias pela cidade monta uma MAN."
@@ -1770,7 +1770,7 @@
     "alternativas": [
       "O PVC é um circuito lógico definido de antemão pela operadora do serviço",
       "O SVC é estabelecido sob demanda e desfeito quando a transmissão termina",
-      "O DLCI identifica o circuito no acesso entre o cliente e a rede local",
+      "O DLCI identifica o circuito no acesso entre o cliente e a rede da operadora",
       "O CIR é a taxa comprometida pela rede em condições normais de operação",
       "O Frame Relay trabalha na camada de transporte e retransmite os quadros perdidos"
     ],
@@ -1822,7 +1822,7 @@
   {
     "id": "N131",
     "capitulo": "14-montagem-e-manutencao-de-redes",
-    "enunciado": "Sobre montagem de cabos, analise as afirmativas.\nI. Destrançar o par além do necessário junto ao conector aumenta a diafonia.\nII. Um cabo rompido no meio do lance fixo deve ser emendado com fita isolante.\nIII. Apertar muito o cabo com abraçadeira melhora a transmissão, pois firma os pares.\nIV. O mesmo cabo pode usar T568A numa ponta e T568B na outra e ainda ser chamado de direto.\nQuais estão corretas?",
+    "enunciado": "Sobre montagem de cabos, analise as afirmativas.\nI. Destrançar o par além do necessário junto ao conector aumenta a diafonia.\nII. O raio de curvatura mínimo é exigência da fibra óptica e não se aplica ao par trançado.\nIII. Um cabo aprovado no teste de mapa de fios está certificado para a sua categoria.\nIV. O mesmo cabo pode usar T568A numa ponta e T568B na outra e ainda ser chamado de direto.\nQuais estão corretas?",
     "alternativas": [
       "Apenas I.",
       "Apenas I e II.",
@@ -1831,18 +1831,18 @@
       "Apenas I e IV."
     ],
     "correta": 0,
-    "comentario": "Só I está certa. II: cabo rompido no lance fixo é substituído, não emendado. III: apertar deforma os pares e piora o sinal. IV: padrões diferentes nas pontas formam um cabo cruzado, não direto."
+    "comentario": "Só I está certa. II: o par trançado também tem raio de curvatura mínimo; dobrar demais deforma os pares. III: o mapa de fios só confere continuidade e ordem; certificar exige medir atenuação, diafonia e outros parâmetros da categoria. IV: padrões diferentes nas pontas formam um cabo cruzado, não direto."
   },
   {
     "id": "N132",
     "capitulo": "14-montagem-e-manutencao-de-redes",
     "enunciado": "Relacione o equipamento (coluna 1) ao uso (coluna 2).\n1. Testador de continuidade  2. Qualificador  3. Certificador  4. Ferramenta punch down\n( ) Inserir os fios nos contatos do patch panel.\n( ) Conferir fios abertos, em curto ou trocados.\n( ) Emitir laudo dos parâmetros da categoria na entrega da obra.\n( ) Verificar se o enlace suporta determinada velocidade.\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "1 – 4 – 3 – 2",
-      "4 – 1 – 2 – 3",
+      "2 – 3 – 1 – 4",
+      "4 – 3 – 1 – 2",
       "4 – 1 – 3 – 2",
-      "2 – 1 – 3 – 4",
-      "4 – 3 – 1 – 2"
+      "1 – 2 – 3 – 4",
+      "2 – 1 – 3 – 4"
     ],
     "correta": 2,
     "comentario": "A punch down fixa os fios; o testador confere o mapa de fios; o certificador mede comprimento, atenuação e diafonia e gera o laudo; o qualificador diz se a velocidade é suportada. As outras sequências confundem conferir a ordem dos fios com medir o desempenho."
@@ -1908,11 +1908,11 @@
     "capitulo": "14-montagem-e-manutencao-de-redes",
     "enunciado": "Complete: na hierarquia da NBR 14565, o ______ alimenta o backbone de campus, o ______ fica no pavimento e a ______ é o ponto do usuário.",
     "alternativas": [
-      "BD – CD – tomada de telecomunicações",
-      "CD – BD – entrada de facilidades",
+      "BD – FD – tomada de telecomunicações",
+      "BD – FD – entrada de facilidades",
       "CD – FD – tomada de telecomunicações",
-      "FD – CD – tomada de telecomunicações",
-      "CD – FD – sala de equipamentos"
+      "BD – CD – entrada de facilidades",
+      "CD – FD – entrada de facilidades"
     ],
     "correta": 2,
     "comentario": "CD é o distribuidor de campus, FD o distribuidor de piso, e o usuário se conecta à tomada de telecomunicações. BD é o distribuidor do edifício; entrada de facilidades é por onde chegam os serviços externos; sala de equipamentos abriga os equipamentos centrais."
@@ -1964,11 +1964,11 @@
     "capitulo": "15-servidores-de-rede",
     "enunciado": "Relacione o serviço (coluna 1) ao item de configuração (coluna 2).\n1. IIS  2. DHCP  3. PostgreSQL  4. Proxy Squid\n( ) listen_addresses e pg_hba.conf\n( ) Listas de controle de acesso (ACL)\n( ) Pool de aplicativos e ligações do site\n( ) Escopo, reservas e exclusões\nA sequência correta, de cima para baixo, é:",
     "alternativas": [
-      "4 – 3 – 1 – 2",
+      "1 – 3 – 4 – 2",
       "3 – 4 – 1 – 2",
-      "3 – 4 – 2 – 1",
       "3 – 1 – 4 – 2",
-      "2 – 4 – 1 – 3"
+      "2 – 4 – 1 – 3",
+      "2 – 1 – 4 – 3"
     ],
     "correta": 1,
     "comentario": "listen_addresses e pg_hba.conf são do PostgreSQL; ACL é a base do Squid; pool de aplicativos e ligações são do IIS; escopo, reserva e exclusão são do DHCP. As outras sequências trocam banco com proxy ou web com DHCP. Saber onde cada serviço se configura ajuda a localizar o problema quando um deles para de responder."
@@ -2035,10 +2035,10 @@
     "enunciado": "Complete: no servidor de e-mail, o envio entre servidores usa ______, a leitura que mantém pastas no servidor usa ______, e aceitar retransmissão de qualquer um é a falha chamada ______.",
     "alternativas": [
       "SMTP – IMAP – open relay",
-      "IMAP – SMTP – open relay",
-      "SMTP – POP3 – spoofing",
-      "POP3 – IMAP – SYN flood",
-      "SMTP – SNMP – open relay"
+      "SMTP – IMAP – spoofing",
+      "SMTP – SNMP – spoofing",
+      "SMTP – SNMP – open relay",
+      "SMTP – SNMP – SYN flood"
     ],
     "correta": 0,
     "comentario": "SMTP transfere mensagens; IMAP mantém as pastas no servidor; o servidor que retransmite para qualquer destino sem autenticação é um open relay. POP3 em geral baixa e apaga; spoofing é falsificação de remetente; SNMP é gerência; SYN flood é ataque ao TCP."

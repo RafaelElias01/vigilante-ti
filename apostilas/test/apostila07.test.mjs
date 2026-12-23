@@ -137,3 +137,28 @@ test('gabarito: posição sem ciclo e tamanho não denuncia', () => {
   assert.ok(unica((outra, certa) => outra < certa) <= 0.25, 'a certa é a mais longa demais');
   assert.ok(unica((outra, certa) => outra > certa) <= 0.35, 'a certa é a mais curta demais');
 });
+
+// Revisão do PR 85: em relacione, lacunas e V/F a certa era a sequência montada com o item mais votado em cada posição.
+test('sequências: a votação por posição não entrega o gabarito', () => {
+  const seqs = questoes.filter((q) => q.alternativas.every((a) => a.includes(' – ')));
+  assert.ok(seqs.length >= 20, `${seqs.length} sequências`);
+  let mais = 0;
+  let menos = 0;
+  for (const q of seqs) {
+    const alts = q.alternativas.map((a) => a.split(' – '));
+    const votos = alts.map((a) => a.reduce((v, t, i) => v + alts.filter((o) => o[i] === t).length, 0));
+    const certa = votos[q.correta];
+    assert.ok(votos.some((v) => v > certa), `${q.id}: a certa é a sequência de maioria`);
+    if (certa === Math.min(...votos)) menos += 1 / votos.filter((v) => v === certa).length;
+    if (certa === Math.max(...votos)) mais++;
+  }
+  assert.equal(mais, 0);
+  assert.ok(menos / seqs.length <= 0.4, `a de minoria acerta ${menos.toFixed(1)} de ${seqs.length}`);
+});
+
+test('erros da revisão do PR 85 não voltam', () => {
+  const q = Object.fromEntries(questoes.map((x) => [x.id, x]));
+  assert.doesNotMatch(q.N127.alternativas.join(' '), /cliente e a rede local/);
+  assert.doesNotMatch(q.N009.comentario, /320 por leitura/);
+  assert.doesNotMatch(q.N131.enunciado, /fita isolante|melhora a transmissão/);
+});
