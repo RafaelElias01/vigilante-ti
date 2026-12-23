@@ -1,5 +1,7 @@
 <h2>Backup e continuidade de negócios</h2>
 
+<p class="marca">● Prioridade 4 · item 4.1, continuidade do negócio (edital PGE-RS 01/2021, Analista de Informática) · não caiu na prova de 2021.</p>
+
 <p>Backup é a última linha de defesa: quando o disco quebra, alguém apaga por engano ou um ransomware cifra tudo, é a cópia que salva o serviço. A apostila 04 apresentou os três tipos de backup. Aqui o assunto vai além: atributo de arquivamento, cópias que não são backup, RAID, regra 3-2-1, RPO e RTO, plano de continuidade, plano de recuperação de desastres e sites alternativos. As referências são a Microsoft, o dicionário da SNIA, a CISA (agência de cibersegurança dos EUA) e o NIST SP 800-34.</p>
 
 <h3>Tipos de backup e o atributo de arquivamento</h3>
@@ -63,7 +65,7 @@
 
 <div class="atencao">
 <ul>
-<li>Incremental: "desde o último backup" (completo ou incremental). Diferencial: "desde o último <strong>completo</strong>". A banca troca essas duas frases.</li>
+<li>Incremental: "desde o último backup" (completo ou incremental). Diferencial: "desde o último <strong>completo</strong>". Não troque essas duas frases.</li>
 <li>O diferencial <strong>não limpa</strong> o atributo; por isso cada diferencial volta a copiar tudo desde o completo.</li>
 <li>O backup de cópia não limpa o atributo: serve para tirar uma cópia extra sem bagunçar a rotina de incrementais.</li>
 </ul>
@@ -159,6 +161,16 @@
 <text x="20" y="40" font-size="12" fill="#17202a">mais caro</text>
 <text x="20" y="58" font-size="12" fill="#17202a">e mais rápido</text>
 </svg>
+
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o diferencial copia o que mudou desde o último backup, qualquer que seja". ✔ <strong>Certo:</strong> copia desde o último completo.</li>
+<li>✘ <strong>Errado:</strong> "RAID 1 dispensa backup". ✔ <strong>Certo:</strong> espelha inclusive a exclusão e o ransomware.</li>
+<li>✘ <strong>Errado:</strong> "RPO é o tempo que o sistema fica parado". ✔ <strong>Certo:</strong> RPO é a perda de dados aceitável; tempo parado é o RTO.</li>
+<li>✘ <strong>Errado:</strong> "o PRD mantém todo o negócio funcionando". ✔ <strong>Certo:</strong> o PRD recupera o sistema; quem cuida do negócio é o PCN.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>

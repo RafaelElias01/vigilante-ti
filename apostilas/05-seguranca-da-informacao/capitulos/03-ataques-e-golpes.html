@@ -1,6 +1,8 @@
 <h2>Ataques e golpes</h2>
 
-<p>Este capítulo organiza os ataques mais cobrados em provas de TI pelo que eles exploram: a pessoa (engenharia social e phishing), a confiança nos endereços (spoofing), o tráfego (interceptação), a disponibilidade (negação de serviço), as senhas e as aplicações web. As definições seguem a Cartilha do CERT.br, o glossário do GSI, o NIST e a OWASP.</p>
+<p class="marca">● Prioridade 3 · item 4.3 (edital PGE-RS 01/2021, Analista de Informática) · não caiu na prova de 2021.</p>
+
+<p>Este capítulo organiza os ataques pelo que eles exploram: a pessoa (engenharia social e phishing), a confiança nos endereços (spoofing), o tráfego (interceptação), a disponibilidade (negação de serviço), as senhas e as aplicações web. As definições seguem a Cartilha do CERT.br, o glossário do GSI, o NIST e a OWASP.</p>
 
 <h3>Engenharia social</h3>
 <p>Pelo glossário do GSI, engenharia social é a técnica pela qual uma pessoa procura <strong>persuadir</strong> outra a executar determinadas ações, explorando a confiança e a ingenuidade. Não depende de falha de software: o alvo é o ser humano.</p>
@@ -57,8 +59,40 @@
 </ul>
 </div>
 
+<h3>Prevenção contra phishing e pharming</h3>
+<svg viewBox="0 0 620 130" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Phishing e pharming. No phishing a vítima recebe uma mensagem e clica: a prevenção é não clicar e digitar o endereço. No pharming ela digita o endereço certo e é desviada: a prevenção é desconfiar do redirecionamento e conferir conexão segura e certificado.</title>
+<rect x="10" y="10" width="295" height="110" rx="6" fill="#b3261e"/>
+<text x="157.5" y="43" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">PHISHING: você clica</text>
+<text x="157.5" y="61" font-size="12" fill="#ffffff" text-anchor="middle">mensagem falsa pede dados</text>
+<text x="157.5" y="79" font-size="12" fill="#ffffff" text-anchor="middle">prevenção: não clique no link,</text>
+<text x="157.5" y="97" font-size="12" fill="#ffffff" text-anchor="middle">digite o endereço</text>
+<rect x="315" y="10" width="295" height="110" rx="6" fill="#6a3d9a"/>
+<text x="462.5" y="43" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">PHARMING: você digita certo</text>
+<text x="462.5" y="61" font-size="12" fill="#ffffff" text-anchor="middle">o DNS desvia para o site falso</text>
+<text x="462.5" y="79" font-size="12" fill="#ffffff" text-anchor="middle">prevenção: confira a conexão</text>
+<text x="462.5" y="97" font-size="12" fill="#ffffff" text-anchor="middle">segura e o certificado</text>
+</svg>
+<table>
+<thead><tr><th>Golpe</th><th>O que a Cartilha do CERT.br manda fazer</th></tr></thead>
+<tbody>
+<tr><td>Phishing</td><td>desconfiar de mensagem que pede dados, instalação ou clique e que ameaça; digitar o endereço no navegador; passar o mouse no link; usar antimalware, firewall pessoal e filtro antiphishing; conferir conexão segura e certificado</td></tr>
+<tr><td>Pharming</td><td>desconfiar de redirecionamento estranho ao digitar o endereço; desconfiar de loja ou banco sem conexão segura; conferir se o certificado é o do site verdadeiro</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Remetente conhecido não garante nada: a conta pode ter sido invadida ou o cabeçalho, forjado.</li>
+<li><strong>Spam</strong> é o e-mail não solicitado, em geral enviado a muitas pessoas (quando é só comercial, chama-se UCE). É um dos grandes responsáveis por espalhar códigos maliciosos e golpes. Filtro antispam ajuda a separar.</li>
+</ul>
+
+<h3>Como a Fundatec cobrou (PGE-RS 2021, Analista Jurídico, Q17, anulada)</h3>
+<ul>
+<li>Duas lacunas: o malware que criptografa dados e cobra pagamento e o golpe por e-mail que engana a pessoa para instalá-lo (<strong>ransomware</strong> e <strong>phishing</strong>).</li>
+<li>A questão foi <strong>anulada</strong> no gabarito definitivo: serve para ver o formato de lacunas, não para decorar gabarito.</li>
+</ul>
+
 <h3>Spoofing (falsificação de origem)</h3>
-<p>Spoofing é disfarçar uma comunicação de fonte desconhecida como se viesse de uma fonte conhecida e confiável. Os tipos mais cobrados:</p>
+<p>Spoofing é disfarçar uma comunicação de fonte desconhecida como se viesse de uma fonte conhecida e confiável. Os tipos:</p>
 <table>
 <thead><tr><th>Tipo</th><th>O que é falsificado</th><th>Uso típico e defesa</th></tr></thead>
 <tbody>
@@ -170,13 +204,54 @@
 </ul>
 </div>
 
-<h3>Outros termos de prova</h3>
+<h3>Outros termos do edital</h3>
 <ul>
 <li><strong>Dia zero (zero-day):</strong> ataque que explora vulnerabilidade ainda desconhecida, sem correção nem assinatura.</li>
 <li><strong>APT (ameaça persistente avançada):</strong> adversário com alta capacidade e muitos recursos, que persegue o objetivo repetidamente por longo período (espionagem, sabotagem).</li>
 <li><strong>Defacement (desfiguração):</strong> alterar o conteúdo da página web de um site.</li>
 <li><strong>Varredura (scan):</strong> busca minuciosa na rede para identificar computadores ativos e coletar dados sobre eles, como serviços disponibilizados (portas abertas) e programas instalados. É legítima quando feita por pessoa autorizada para testar a segurança; maliciosa quando prepara um ataque.</li>
 </ul>
+
+<h3>Prevenção contra os ataques do edital</h3>
+<svg viewBox="0 0 620 120" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Os ataques do edital agrupados pela defesa: atualizar contra exploração de vulnerabilidades e desfiguração; firewall e filtragem contra varredura e negação de serviço; criptografia e assinatura contra interceptação e falsificação de e-mail; senha forte e dois fatores contra força bruta.</title>
+<rect x="10" y="10" width="144" height="100" rx="6" fill="#0b4f8f"/>
+<text x="82" y="47" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Atualizar</text>
+<text x="82" y="65" font-size="12" fill="#ffffff" text-anchor="middle">vulnerabilidades</text>
+<text x="82" y="83" font-size="12" fill="#ffffff" text-anchor="middle">desfiguração</text>
+<rect x="162" y="10" width="144" height="100" rx="6" fill="#2e7d32"/>
+<text x="234" y="47" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Filtrar</text>
+<text x="234" y="65" font-size="12" fill="#ffffff" text-anchor="middle">varredura</text>
+<text x="234" y="83" font-size="12" fill="#ffffff" text-anchor="middle">negação de serviço</text>
+<rect x="314" y="10" width="144" height="100" rx="6" fill="#6a3d9a"/>
+<text x="386" y="47" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Cifrar e assinar</text>
+<text x="386" y="65" font-size="12" fill="#ffffff" text-anchor="middle">sniffing</text>
+<text x="386" y="83" font-size="12" fill="#ffffff" text-anchor="middle">e-mail falso</text>
+<rect x="466" y="10" width="144" height="100" rx="6" fill="#b3261e"/>
+<text x="538" y="56" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Senha e 2 fatores</text>
+<text x="538" y="74" font-size="12" fill="#ffffff" text-anchor="middle">força bruta</text>
+</svg>
+<table>
+<thead><tr><th>Ataque</th><th>Como prevenir</th></tr></thead>
+<tbody>
+<tr><td>Exploração de vulnerabilidades</td><td>atualizar programas e aplicar as correções</td></tr>
+<tr><td>Varredura (scan)</td><td>firewall pessoal e não deixar serviço desnecessário ativo</td></tr>
+<tr><td>Falsificação de e-mail</td><td>desconfiar do remetente; no servidor, SPF (RFC 7208) e DKIM (RFC 6376); assinatura digital confirma a origem</td></tr>
+<tr><td>Interceptação (sniffing)</td><td>criptografar o que trafega (HTTPS, SSH, VPN): capturado, fica ilegível sem a chave</td></tr>
+<tr><td>Força bruta</td><td>senha longa e única, bloqueio após falhas, dois fatores</td></tr>
+<tr><td>Desfiguração (defacement)</td><td>corrigir a aplicação web e o servidor; proteger a senha de administração remota</td></tr>
+<tr><td>Negação de serviço</td><td>fechar servidores abertos, filtrar IP forjado, SYN cookies; não deixar o computador virar zumbi (antimalware e atualização)</td></tr>
+</tbody>
+</table>
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o ataque de negação de serviço rouba informações". ✔ <strong>Certo:</strong> o objetivo é esgotar recursos: atinge a disponibilidade.</li>
+<li>✘ <strong>Errado:</strong> "pharming depende de a vítima clicar num link falso". ✔ <strong>Certo:</strong> ela digita o endereço certo e é desviada pelo DNS.</li>
+<li>✘ <strong>Errado:</strong> "scan é sempre ataque". ✔ <strong>Certo:</strong> é legítimo quando feito por pessoa autorizada.</li>
+<li>✘ <strong>Errado:</strong> "sniffing criptografado não é possível". ✔ <strong>Certo:</strong> o tráfego é capturado do mesmo jeito; só não é lido sem decifrar.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>

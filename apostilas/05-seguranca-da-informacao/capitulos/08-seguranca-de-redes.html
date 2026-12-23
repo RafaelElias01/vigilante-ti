@@ -1,6 +1,8 @@
 <h2>Segurança de redes</h2>
 
-<p>A rede é por onde o ataque chega e por onde o dado vaza. Este capítulo mostra as defesas que mais caem em prova: tipos de firewall e a política padrão, DMZ, IDS e IPS, honeypot, VPN e IPsec, TLS e SSH, segurança do Wi-Fi, 802.1X, VLAN, confiança zero e as trocas de protocolo inseguro por seguro. As referências são as publicações do NIST, as RFCs e o registro de portas da IANA.</p>
+<p class="marca">○ Prioridade 5 · redes: no edital do Analista de Informática este assunto pertence ao item 5 (Redes), não ao item 4 (Segurança).</p>
+
+<p>A rede é por onde o ataque chega e por onde o dado vaza. Este capítulo mostra as principais defesas: tipos de firewall e a política padrão, DMZ, IDS e IPS, honeypot, VPN e IPsec, TLS e SSH, segurança do Wi-Fi, 802.1X, VLAN, confiança zero e as trocas de protocolo inseguro por seguro. As referências são as publicações do NIST, as RFCs e o registro de portas da IANA.</p>
 
 <h3>Firewall: do filtro de pacotes ao NGFW</h3>
 <p>Firewall é o ponto que aplica uma <strong>política</strong> ao tráfego entre redes: deixa passar o que a regra permite e bloqueia o resto. Os tipos diferem em <strong>quanto</strong> do tráfego eles enxergam.</p>
@@ -42,6 +44,13 @@
 <li><strong>Política padrão:</strong> todo tráfego, de entrada e de saída, que a política não permitir expressamente deve ser bloqueado ("negar por padrão"). A última regra da lista é "negar tudo".</li>
 <li>As regras são lidas de cima para baixo e vale a primeira que casar: uma regra "permitir tudo" no topo anula as de baixo.</li>
 <li>Firewall não substitui antivírus nem IDS: tráfego permitido (porta 443 aberta) também pode carregar ataque.</li>
+</ul>
+</div>
+
+<div class="exemplo">
+<ul>
+<li>O firewall de rede libera a porta 443 para o site; um ataque de injeção de SQL passa por ela, e quem pode barrar é o WAF.</li>
+<li>Um usuário de dentro abre uma página: com firewall stateful, a resposta entra porque pertence à conexão que ele iniciou.</li>
 </ul>
 </div>
 
@@ -136,6 +145,12 @@
 <text x="20" y="178" font-size="12" fill="#17202a">AH: integridade + autenticação de origem, SEM sigilo.  ESP: o mesmo + confidencialidade.</text>
 </svg>
 
+<h3>Como a Fundatec cobrou VPN (PGE-RS 2021, Técnico em Informática, Q24)</h3>
+<ul>
+<li>Três afirmativas: rede privada construída sobre rede pública; acesso remoto autenticado com tunelamento e criptografia; modelo com IPsec dando integridade e sigilo entre as redes.</li>
+<li>Gabarito: <strong>todas corretas</strong>. A banca usa "todas estão corretas" e "todas estão incorretas" como alternativas.</li>
+</ul>
+
 <h3>TLS, SSH e protocolos seguros</h3>
 <ul>
 <li><strong>TLS</strong> protege a comunicação cliente-servidor contra escuta, adulteração e falsificação de mensagens. A versão atual é a <strong>1.3</strong> (RFC 8446); a 1.2 continua aceita, pois a descontinuação atingiu só a 1.0 e a 1.1.</li>
@@ -175,8 +190,25 @@
 <li><strong>VLAN</strong> (IEEE 802.1Q): divide um switch físico em redes lógicas separadas (por exemplo, câmeras, visitantes e servidores). Segmentar limita até onde um invasor se espalha; a comunicação entre VLANs passa por roteador ou firewall.</li>
 </ul>
 
+<div class="exemplo">
+<ul>
+<li>O visitante pluga o notebook na sala de reunião: sem se autenticar (802.1X), a porta do switch não libera a rede.</li>
+<li>Câmeras numa VLAN separada: se uma for invadida, o atacante não alcança direto os servidores.</li>
+</ul>
+</div>
+
 <h3>Confiança zero (zero trust)</h3>
 <p>Segundo o NIST SP 800-207, na arquitetura de confiança zero <strong>não há confiança implícita</strong> concedida a ativos ou contas só por sua localização física ou de rede. Estar "dentro da rede" não dá acesso. A autenticação e a autorização do usuário e do dispositivo são feitas antes de cada sessão com um recurso, e a confiança é reavaliada continuamente. As peças centrais são o <strong>ponto de decisão de política (PDP)</strong> e o <strong>ponto de aplicação de política (PEP)</strong>.</p>
+
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o IDS bloqueia o ataque". ✔ <strong>Certo:</strong> o IDS alerta; quem bloqueia em linha é o IPS.</li>
+<li>✘ <strong>Errado:</strong> "o AH cifra o pacote". ✔ <strong>Certo:</strong> AH dá integridade e autenticação; o sigilo é do ESP.</li>
+<li>✘ <strong>Errado:</strong> "SFTP é FTP com TLS". ✔ <strong>Certo:</strong> isso é FTPS; SFTP roda sobre SSH.</li>
+<li>✘ <strong>Errado:</strong> "VLAN substitui o firewall". ✔ <strong>Certo:</strong> separa; a comunicação entre VLANs ainda precisa de roteador ou firewall que filtre.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>
