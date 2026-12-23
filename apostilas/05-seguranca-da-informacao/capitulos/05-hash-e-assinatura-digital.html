@@ -1,5 +1,7 @@
 <h2>Hash e assinatura digital</h2>
 
+<p class="marca">★ Prioridade 1 · CAIU na prova de 2021 do cargo (Fundatec, Q32) · item 4.2 (edital PGE-RS 01/2021, Analista de Informática).</p>
+
 <p>A criptografia do capítulo anterior cuida do sigilo. Este capítulo trata da integridade e da autoria: a função hash, que detecta qualquer alteração; o MAC, que junta hash e chave secreta; e a assinatura digital, que prova quem assinou. Fecha com o carimbo do tempo.</p>
 
 <h3>Função hash (resumo criptográfico)</h3>
@@ -169,8 +171,32 @@
 </ul>
 </div>
 
+<h3>Como a Fundatec cobrou (PGE-RS 2021, Q32)</h3>
+<ul>
+<li>Enunciado parte da MP 2.200-2/2001 (ICP-Brasil) e pergunta que serviço a assinatura digital oferece, <strong>EXCETO</strong> um. Cinco nomes: três ou quatro são sinônimos ou serviços reais, um não é.</li>
+<li>Gabarito: <strong>Disponibilidade</strong>.</li>
+<li>Armadilha: "irretratabilidade" e "não repúdio" aparecem juntas; são o mesmo serviço e as duas são entregues.</li>
+</ul>
+
+<h3>E no Técnico em Informática (mesmo concurso, Q36)</h3>
+<ul>
+<li>Três afirmativas: certificado como identidade virtual (certa), assinatura digital como mecanismo que identifica o remetente (certa) e <strong>assinatura digitalizada</strong> (imagem) como equivalente à digital (errada).</li>
+<li>Gabarito: <strong>apenas I e II</strong>.</li>
+</ul>
+
 <h3>Carimbo do tempo</h3>
 <p>A assinatura prova quem assinou, mas não quando. O <strong>carimbo do tempo</strong> é emitido por uma <strong>Autoridade de Carimbo do Tempo (ACT)</strong>, terceira parte confiável, e serve de evidência de que a informação digital existia em determinada data e hora. A ACT recebe só o <strong>hash</strong> do documento, nunca o conteúdo, e não examina esse resumo (RFC 3161). Uso típico: provar que o contrato foi assinado antes de o certificado do signatário vencer ou ser revogado.</p>
+
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "a assinatura digital dá sigilo". ✔ <strong>Certo:</strong> dá integridade, autenticidade e não repúdio; sigilo vem de cifrar.</li>
+<li>✘ <strong>Errado:</strong> "a assinatura garante a disponibilidade do documento". ✔ <strong>Certo:</strong> não garante (foi a exceção da Q32).</li>
+<li>✘ <strong>Errado:</strong> "o remetente assina com a chave pública do destinatário". ✔ <strong>Certo:</strong> assina com a própria chave privada.</li>
+<li>✘ <strong>Errado:</strong> "MAC dá não repúdio, porque usa chave secreta". ✔ <strong>Certo:</strong> as duas pontas têm a chave: não dá não repúdio.</li>
+<li>✘ <strong>Errado:</strong> "o sal da senha precisa ser secreto". ✔ <strong>Certo:</strong> o sal fica guardado ao lado do hash.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>
