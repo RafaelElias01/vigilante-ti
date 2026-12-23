@@ -321,3 +321,12 @@ Estavam como "não conferido" e agora têm URL, data e trecho em FONTES.md: pé 
 ## Pendência de questões atendida (22/12/2026)
 
 Criadas e classificadas em `banco/pge-rs/classificacao.json`: ROLAP/MOLAP/HOLAP: B151 a B155. As notas anteriores sobre falta de questões desses temas ficam superadas.
+
+## Correções da auditoria 06 (22/12/2026)
+
+- Entrou o que caiu e faltava: CAP dos relacionais (C e A), ordem de DROP com chave estrangeira, ORDER BY por posição, TRUNCATE como a banca decidiu, Elasticsearch orientado a documentos, CHECK com IN.
+- Edital: diferenças dos quatro NoSQL, básico do Oracle 11g, CASE e funções, avisos de PostgreSQL 9 e auditoria unificada.
+- Selo "caiu / não caiu" e ordem de estudo em todos os capítulos; caixa "errado → certo" em todos; frases de frequência sem contagem removidas; 5FN e redação da árvore B+ corrigidas.
+- Questões: 34 tiveram as alternativas encurtadas (mesma ordem e mesma certa); entraram B156 a B188 (script comum, afirmativas I a IV, conceito direto).
+- Testes: `apostilas/test/banco-de-dados.test.mjs`.
+- Falta revisão independente: B156 a B188 foram escritas e conferidas pelo mesmo autor (SQL do PostgreSQL executado).
