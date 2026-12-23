@@ -102,7 +102,9 @@ try {
       // O primeiro prazo aparece sem rolar a tela, e é o que encerra antes.
       await pagina.goto(pathToFileURL(path.join(PASTA, 'index.html')).href);
       const primeiro = await pagina.locator('.prazos li').first().evaluate((el) => ({ fim: el.querySelector('.linha-prazo').getBoundingClientRect().bottom, texto: el.textContent }));
-      if (primeiro.fim > 800) falhas.push(`${rotulo}: primeiro prazo fora da primeira tela (${Math.round(primeiro.fim)}px)`);
+      // No Linux (CI) as letras são mais largas que no Windows: aqui a régua guarda 40px de folga.
+      const limite = process.platform === 'win32' ? 760 : 800;
+      if (primeiro.fim > limite) falhas.push(`${rotulo}: primeiro prazo fora da primeira tela (${Math.round(primeiro.fim)}px)`);
       if (!primeiro.texto.includes('faltam 3 dias')) falhas.push(`${rotulo}: prazo mais curto não é o primeiro`);
       // Teclado: o primeiro Tab mostra o atalho para o conteúdo, e ele funciona.
       const topoDoPular = () => pagina.locator('.pular').evaluate((el) => el.getBoundingClientRect().top);

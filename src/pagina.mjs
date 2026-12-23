@@ -545,4 +545,12 @@ main>.bloco{padding:2rem 1.5rem}
 .bloco-lado>h2{position:sticky;top:1.5rem;align-self:start}
 .preparo .lista .acoes{flex-direction:row}
 }
+/* Celular: topo e painéis enxutos para o primeiro prazo seguir na primeira tela. */
+@media (max-width:767px){
+.cabecalho:not(.interno) .faixa{gap:.6rem;padding-top:.8rem;padding-bottom:.8rem}
+.cabecalho:not(.interno) .lema,.cabecalho:not(.interno) .marca-icone{display:none}
+main>.bloco{padding:.9rem .75rem}
+main>.aviso{padding:.3rem .75rem}
+main>.aviso.discreto{padding:.6rem .75rem}
+}
 `;
