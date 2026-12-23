@@ -38,7 +38,7 @@
 <li><strong>Segunda chance</strong>: FIFO melhorado. Se a página mais antiga tem R = 1, o sistema zera R e a manda para o fim da fila (ganha uma segunda chance). Sai a primeira com R = 0.</li>
 <li><strong>Relógio</strong> (<em>clock</em>): a mesma segunda chance, com as páginas numa lista circular e um ponteiro que gira. Evita mover páginas na fila.</li>
 <li><strong>NRU</strong> (<em>not recently used</em>): usa os bits R e M para formar quatro classes e tira uma página da classe mais baixa: 0 (R=0, M=0), 1 (R=0, M=1), 2 (R=1, M=0), 3 (R=1, M=1).</li>
-<li><strong>LFU</strong> (menos frequentemente usada) e <strong>MFU</strong> (mais frequentemente usada): contam acessos. Aparecem só como citação em prova. O MFU, em especial, costuma ir mal porque ignora a localidade.</li>
+<li><strong>LFU</strong> (menos frequentemente usada) e <strong>MFU</strong> (mais frequentemente usada): contam acessos. O MFU, em especial, costuma ir mal porque ignora a localidade.</li>
 </ul>
 <p>Exemplo com 3 quadros e a cadeia 7, 0, 1, 2, 0, 3, 0, 4, 2, 3. A simulação dá 9 faltas no FIFO, 8 no LRU e 6 no ótimo (o relógio, na versão em que a página entra com R = 1, dá 7). No desenho, F marca falta e o número em vermelho é a página que acabou de entrar.</p>
 
@@ -157,6 +157,15 @@
 swapon --show       # o mesmo, em formato de tabela
 free -h             # linha "Swap:" mostra total e uso</code></pre>
 <p>No contêiner de testes desta apostila não havia swap: <code>cat /proc/swaps</code> mostrou só o cabeçalho (Filename, Type, Size, Used, Priority), <code>swapon --show</code> não imprimiu nada e <code>free -h</code> mostrou <code>Swap: 0B</code>. Ativar ou criar swap exige root.</p>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A AGERGS 2022 (Fundatec), Q22, tratou de swapping e memória virtual; a PGE-RS 2021 não tem questão só deste capítulo.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> mais quadros sempre reduzem as faltas no FIFO. ✔ <strong>Certo:</strong> pode haver a anomalia de Belady.</li>
+<li>✘ <strong>Errado:</strong> thrashing se resolve admitindo mais processos. ✔ <strong>Certo:</strong> resolve-se reduzindo a multiprogramação ou dando mais quadros.</li>
+<li>✘ <strong>Errado:</strong> o algoritmo ótimo é usado na prática pelos sistemas. ✔ <strong>Certo:</strong> ele exige conhecer o futuro e serve de comparação.</li>
+<li>✘ <strong>Errado:</strong> falta de página é sempre erro do programa. ✔ <strong>Certo:</strong> se o endereço é válido, o núcleo traz a página e a instrução é refeita.</li>
+</ul>
 
 <div class="atencao">
 <ul>

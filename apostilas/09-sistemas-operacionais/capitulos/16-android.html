@@ -1,9 +1,9 @@
 <h2>Android: arquitetura, componentes e segurança</h2>
 
-<p>O edital inclui o <strong>Android</strong> entre os sistemas operacionais. O Android é um sistema baseado no <strong>núcleo Linux</strong>, mantido pelo Google em código aberto (AOSP), e é o sistema dos celulares e tablets da maioria dos usuários. Prova cobra a pilha de camadas, os quatro componentes de um aplicativo e o modelo de segurança.</p>
+<p>O edital inclui o <strong>Android</strong> entre os sistemas operacionais. O Android é um sistema baseado no <strong>núcleo Linux</strong>, mantido pelo Google em código aberto (AOSP), e é o sistema dos celulares e tablets da maioria dos usuários. Aqui estão a pilha de camadas, os componentes de um aplicativo, o modelo de segurança e o que o usuário configura no aparelho.</p>
 
 <h3>A pilha de camadas</h3>
-<svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-4 0 628 233" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Arquitetura do Android, de cima para baixo. Aplicativos do sistema: e-mail, SMS, contatos, navegador. Framework de API Java: as APIs que os aplicativos usam. Bibliotecas nativas em C e C mais mais, e o Android Runtime, ART, que executa o bytecode DEX. Camada de abstração de hardware, HAL: interfaces padrão para câmera, Bluetooth e sensores. Núcleo Linux: base da plataforma, drivers, memória, processos e segurança.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Android em camadas</text>
 <rect x="0" y="32" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
@@ -35,7 +35,7 @@
 </ul>
 
 <h3>Os quatro componentes de um aplicativo</h3>
-<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-4 0 628 124" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Os quatro componentes de um aplicativo Android. Activity: uma tela com interface. Service: trabalho em segundo plano, sem interface. Broadcast receiver: recebe avisos do sistema, como bateria fraca. Content provider: compartilha dados com outros aplicativos, como os contatos. Intents ativam activities, services e broadcast receivers.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Activity, Service, Broadcast receiver, Content provider</text>
 <rect x="0" y="32" width="148" height="88" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
@@ -69,7 +69,7 @@
 </ul>
 
 <h3>Ciclo de vida da Activity</h3>
-<svg viewBox="0 0 620 132" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-4 0 628 132" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Ciclo de vida da Activity. onCreate: cria a tela. onStart: fica visível. onResume: em primeiro plano, interagindo. onPause: perde o foco. onStop: deixa de ser visível. onDestroy: é destruída.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Activity: do nascimento ao fim</text>
 <defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
@@ -106,6 +106,38 @@
 <li>Ao girar a tela, por padrão a activity é destruída e recriada; por isso o estado precisa ser salvo.</li>
 </ul>
 
+<h3>Android 8 (Oreo): o que chegou nessa versão</h3>
+<svg viewBox="-4 0 628 237" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Novidades do Android 8.0. Canais de notificação, que o usuário ajusta um a um. Picture-in-picture, vídeo em janela pequena. Limites a serviços e à localização em segundo plano, para poupar bateria. Instalar apps desconhecidos virou permissão por aplicativo. Framework de preenchimento automático de senhas e formulários.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Novidades do Android 8 Oreo</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="32" width="150" height="33" rx="8" fill="#0b4f8f"/>
+<text x="75" y="53" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Notificações</text>
+<text x="162" y="53" font-size="12" fill="#17202a">canais: o usuário ajusta cada categoria de um app</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="73" width="150" height="33" rx="8" fill="#2e7d32"/>
+<text x="75" y="94" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Picture-in-picture</text>
+<text x="162" y="94" font-size="12" fill="#17202a">vídeo continua numa janela pequena sobre outro app</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="114" width="150" height="33" rx="8" fill="#b5562b"/>
+<text x="75" y="135" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Segundo plano</text>
+<text x="162" y="135" font-size="12" fill="#17202a">limites a serviços e à localização: poupa bateria</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="155" width="150" height="33" rx="8" fill="#6a3d9a"/>
+<text x="75" y="176" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Fontes desconhecidas</text>
+<text x="162" y="176" font-size="12" fill="#17202a">vira permissão "instalar apps desconhecidos", por app</text>
+<rect x="0" y="196" width="620" height="33" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="1.5"/>
+<rect x="0" y="196" width="150" height="33" rx="8" fill="#b3261e"/>
+<text x="75" y="217" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Preenchimento</text>
+<text x="162" y="217" font-size="12" fill="#17202a">framework de autofill para senhas e formulários</text>
+</svg>
+
+<h3>Usar e configurar a rede no aparelho</h3>
+<ul>
+<li><strong>Wi-Fi</strong>: em Configurações, na área de Rede e internet, escolher a rede e informar a senha; a rede fica salva e o aparelho volta a se conectar sozinho. Os nomes dos menus mudam conforme a versão e o fabricante.</li>
+<li>Diagnóstico simples: conferir modo avião, Wi-Fi ligado, rede salva com senha certa; esquecer a rede e conectar de novo.</li>
+</ul>
+
 <h3>Segurança: sandbox e permissões</h3>
 <ul>
 <li>"The Android operating system is a multi-user Linux system in which each app is a different user." Cada app recebe um <strong>ID de usuário Linux</strong> próprio e roda no próprio processo: é a <strong>sandbox</strong> (caixa de areia).</li>
@@ -113,6 +145,15 @@
 <li><strong>Permissões</strong>: declaradas no manifesto. As <strong>normais</strong> (internet, por exemplo) são concedidas na instalação; as <strong>perigosas</strong> ou de tempo de execução (câmera, localização, contatos, microfone) são pedidas ao usuário quando o app vai usá-las, desde o Android 6.0.</li>
 <li>Outras proteções: apps assinados digitalmente pelo desenvolvedor, Google Play Protect, criptografia dos dados do usuário e boletins de segurança publicados todo mês (cada fabricante entrega a correção ao aparelho). O Play Protect verifica os apps da Play Store antes do download e também apps de outras fontes; instalar APK de fora da loja (sideload) foge da checagem prévia da Play Store.</li>
 <li>Ferramenta de linha de comando: <strong>adb</strong> (Android Debug Bridge), para instalar apps, ver logs (adb logcat) e abrir um shell no aparelho.</li>
+</ul>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>Nas provas Fundatec levantadas (PGE-RS 2021, AGERGS 2022 e BRDE 2025) não há questão só sobre este capítulo. As trocas abaixo são as que um enunciado de múltipla escolha costuma permitir; não são ranking.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> intent ativa os quatro componentes. ✔ <strong>Certo:</strong> não ativa o content provider, acessado por ContentResolver.</li>
+<li>✘ <strong>Errado:</strong> os apps Android rodam numa máquina virtual Java da Oracle. ✔ <strong>Certo:</strong> rodam no ART, que executa DEX.</li>
+<li>✘ <strong>Errado:</strong> todas as permissões são pedidas na instalação. ✔ <strong>Certo:</strong> as perigosas são pedidas em tempo de execução, desde o Android 6.0.</li>
+<li>✘ <strong>Errado:</strong> Service é uma tela sem botões. ✔ <strong>Certo:</strong> Service não tem interface; quem é tela é a Activity.</li>
 </ul>
 
 <div class="atencao">
@@ -131,5 +172,6 @@
 <li>Camadas: apps, framework, ART e bibliotecas, HAL, núcleo Linux.</li>
 <li>Componentes se comunicam por intents e são declarados no manifesto.</li>
 <li>Segurança por sandbox, permissões e assinatura dos apps.</li>
+<li>Android 8: canais de notificação, limites em segundo plano, apps desconhecidos por aplicativo e picture-in-picture.</li>
 </ul>
 </div>

@@ -687,3 +687,55 @@ Consultas em 16/12/2026. "Doutrina" marca o que está no texto como conhecimento
 
 - O157 a O162 (PowerShell, cap. 15): fontes já registradas (learn.microsoft.com, about_*). Capítulo não alterado.
 - O163 a O167 (VMware/VirtualBox, cap. 12): fontes já registradas e manual do VirtualBox 7.1, "Virtual Networking" — https://docs.oracle.com/en/virtualization/virtualbox/7.1/user/networkingdetails.html — "the virtual machine is invisible and unreachable from the outside internet. You cannot run a server this way unless you set up port forwarding" (NAT); rede interna "visible to selected virtual machines, but not to applications running on the host or to the outside world".
+
+## Correções da auditoria (22/12/2026)
+
+Páginas baixadas e lidas em 22/12/2026 (texto da página, buscado por termo). Trechos literais entre aspas.
+
+### WSL e WSUS (capítulo 11; O177 a O180)
+- https://learn.microsoft.com/en-us/windows/wsl/about: "allows you to run a Linux environment on your Windows machine, without the need for a separate virtual machine or dual booting"; "WSL 2 is the default distro type"; "run a Linux kernel inside of a lightweight utility virtual machine (VM)".
+- https://learn.microsoft.com/en-us/windows/wsl/compare-versions: "WSL 1 used a translation layer"; "WSL 2 uses a Network Address Translation (NAT) service".
+- https://learn.microsoft.com/en-us/windows/wsl/install: "wsl --install"; "wsl --list --online"; "wsl --set-version Ubuntu 2"; distribuição padrão Ubuntu.
+- https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/get-started/windows-server-update-services-wsus: "at least one WSUS server on your network must be able to connect to Microsoft Update"; "is called an upstream server"; "Secure hash algorithm 256-bit (SHA-256)"; "Windows Update Agent (WUA)"; "Windows PowerShell cmdlets"; "WSUS is deprecated".
+- https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/plan/plan-your-wsus-deployment: modos Autonomous (padrão) e Replica; servidor desconectado (exportar/importar); WID ou SQL Server; portas 80/443 (sincronização) e 8530/8531 (clientes); "Local storage of update files is the default option".
+- https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server: "Windows Server 2028 removes the WSUS server role".
+
+### Windows 8 e 10, PowerShell, MMC, dispositivos, rede e firewall (capítulo 11; O135, O181, O182)
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-8.1-and-8/hh857623(v=ws.11): "Client Hyper-V ... was introduced in Windows 8".
+- https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v: "The Hyper-V role can't be installed on Windows 10 Home or Windows 11 Home."
+- https://support.microsoft.com/en-us/windows/experience/configure-multiple-desktops-in-windows: Task View, Windows + Tab.
+- https://learn.microsoft.com/en-us/lifecycle/products/windows-81 e .../windows-10-home-and-pro: fim do suporte em janeiro de 2023 e em 14/10/2025.
+- https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_modules: importação automática "the first time you use a command"; $Env:PSModulePath.
+- https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/what-is-microsoft-management-console: "A snap-in is a tool that is hosted in MMC"; computadores locais e remotos.
+- https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager: "yellow exclamation point"; guias General, Driver, Details, Events.
+- https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface: exemplo "netsh interface ipv4 set address name=\"LAN1\" source=static address=10.0.0.2 mask=255.255.255.0 gateway=10.0.0.1".
+- https://learn.microsoft.com/en-us/powershell/module/nettcpip/new-netipaddress e .../test-netconnection.
+- https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/: "enabled by default on all Windows editions"; "block all incoming traffic, unless solicited or matching a rule"; perfis domain, private e public.
+
+### Linux: discos, hardware, rede, firewall (capítulo 10; O183 a O185)
+- https://man7.org/linux/man-pages/man8/fdisk.8.html, parted.8.html (mklabel, mkpart), mkfs.8.html, mke2fs.8.html (mkfs.ext4), lspci.8.html, lsusb.8.html, lsmod.8.html ("/proc/modules"), modprobe.8.html, ifconfig.8.html (-a "even if down"), netstat.8.html (-l, -p).
+- https://documentation.ubuntu.com/release-notes/18.04/: "ifupdown has been deprecated in favor of netplan.io"; /etc/netplan; systemd-networkd no servidor e NetworkManager no desktop.
+- https://netplan.readthedocs.io/en/stable/netplan-yaml/ (gateway4, routes) e .../netplan-try/ ("automatically rolls it back").
+- https://ubuntu.com/server/docs/how-to/security/firewalls/ e https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html: "ufw is disabled with a default incoming policy of deny ... and a default outgoing policy of allow".
+- Que o ifconfig não mostra o gateway é inferência (a página descreve só a configuração das interfaces; rotas são do ip route / netstat -r).
+
+### PATH (capítulo 15; O140, O173, O174)
+- https://www.gnu.org/software/bash/manual/html_node/Command-Search-and-Execution.html: ordem função, builtin, $PATH; nome com barra é executado direto.
+- https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html: 127 (não encontrado) e 126 (não executável). Bourne-Shell-Variables.html: PATH separado por dois-pontos.
+- Rodado no Git Bash: script na pasta atual chamado pelo nome deu "command not found", código 127; com ./ rodou. "A pasta atual em regra não está no PATH" é conhecimento elementar, não há página citada.
+
+### Windows Server e AD (capítulo 13; O127, O170, O171)
+- https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adorganizationalunit, new-aduser, add-adgroupmember, get-aduser, set-aduser.
+- https://learn.microsoft.com/en-us/windows-server/get-started/hardware-requirements (bloco 2016 a 2022): processador 1,4 GHz 64 bits; 1 GB (Server Core) e 2 GB (Experiência Desktop); 32 GB de disco; Ethernet de 1 Gbit/s PCI Express. NÃO CONFERIDO na imagem da página: só no texto em markdown.
+- https://learn.microsoft.com/en-us/windows/win32/winrm/installation-and-configuration-for-windows-remote-management: "The default HTTP port is 5985".
+
+### Android 8 (capítulo 16; O175, O176) e hiperconvergência (capítulo 12; O166)
+- https://developer.android.com/about/versions/oreo/android-8.0: canais de notificação, picture-in-picture, autofill.
+- https://developer.android.com/about/versions/oreo/background: limites a serviços e broadcasts em segundo plano; android-8.0-changes: "Install unknown apps permission".
+- https://support.google.com/android/answer/9075847: Wi-Fi em Settings, Network & internet (a página avisa que parte dos passos é do Android 12 ou superior).
+- https://www.redhat.com/en/topics/hyperconverged-infrastructure/what-is-hyperconverged-infrastructure: "consolidates compute, storage and networking resources into a unified system".
+- https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview: implantação hiperconvergente.
+
+### NÃO CONFERIDO
+- vMotion, VMFS e vCenter (BRDE 2025, Q27): não achei página oficial legível; ficaram fora.
+- Números das questões reais citados nas pegadinhas: vêm de docs/auditorias/auditoria-09.md; as provas não foram reabertas nesta correção.

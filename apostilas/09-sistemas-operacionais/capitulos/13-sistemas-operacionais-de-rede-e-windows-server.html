@@ -3,7 +3,7 @@
 <p>O edital pede <strong>sistemas operacionais de rede</strong> e a administração do <strong>Windows Server</strong>. O capítulo 11 tratou do Windows em geral (NTFS, contas, registro, PowerShell, Active Directory). Aqui você vê o que muda no servidor: o conceito de SO de rede, as <strong>funções</strong>, as <strong>edições</strong>, a instalação <strong>Server Core</strong> e as ferramentas de gerenciamento.</p>
 
 <h3>SO de rede × SO distribuído</h3>
-<svg viewBox="0 0 620 146" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-4 0 628 146" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Sistema operacional de rede contra sistema operacional distribuído. SO de rede: cada computador roda o seu próprio sistema operacional, fracamente acoplados, e oferecem serviços uns aos outros; o usuário percebe as máquinas. SO distribuído: tenta dar uma visão única e global dos recursos, fortemente acoplado, transparente para o usuário.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Rede ou distribuído?</text>
 <rect x="0" y="32" width="148" height="110" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
@@ -57,8 +57,47 @@
 <li>Instalação: pelo <strong>Gerenciador do Servidor</strong> (Adicionar Funções e Recursos) ou pelo PowerShell, com Install-WindowsFeature (por exemplo, Install-WindowsFeature DHCP -IncludeManagementTools).</li>
 </ul>
 
+<h3>Administrar o Active Directory pelo PowerShell</h3>
+<p>O módulo <strong>ActiveDirectory</strong> traz cmdlets com o mesmo padrão Verbo-Substantivo, sempre com o prefixo <strong>AD</strong> no substantivo:</p>
+<svg viewBox="-4 0 628 142" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Três cmdlets do módulo ActiveDirectory. New-ADOrganizationalUnit cria uma unidade organizacional. New-ADUser cria uma conta de usuário. Add-ADGroupMember acrescenta membros a um grupo que já existe.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">AD pelo PowerShell: criar e associar</text>
+<rect x="0" y="32" width="200" height="106" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="34" rx="8" fill="#0b4f8f"/>
+<text x="100" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Criar a UO</text>
+<text x="100" y="88" font-size="12" fill="#17202a" text-anchor="middle">New-</text>
+<text x="100" y="108" font-size="12" fill="#17202a" text-anchor="middle">ADOrganizationalUnit</text>
+<rect x="210" y="32" width="200" height="106" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="34" rx="8" fill="#2e7d32"/>
+<text x="310" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Criar o usuário</text>
+<text x="310" y="88" font-size="12" fill="#17202a" text-anchor="middle">New-ADUser</text>
+<rect x="420" y="32" width="200" height="106" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="34" rx="8" fill="#b5562b"/>
+<text x="520" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Pôr no grupo</text>
+<text x="520" y="88" font-size="12" fill="#17202a" text-anchor="middle">Add-</text>
+<text x="520" y="108" font-size="12" fill="#17202a" text-anchor="middle">ADGroupMember</text>
+</svg>
+<pre><code>New-ADOrganizationalUnit -Name "Protocolo" -Path "DC=orgao,DC=local"
+New-ADUser -Name "Bia Lima" -SamAccountName bia -Path "OU=Protocolo,DC=orgao,DC=local"
+Add-ADGroupMember -Identity "Suporte" -Members bia</code></pre>
+<ul>
+<li><code>New-</code> cria o objeto; <code>Add-...Member</code> acrescenta a um grupo existente; <code>Get-ADUser</code> consulta; <code>Set-ADUser</code> altera.</li>
+<li>O <code>-Path</code> é o nome distinto (DN) do contêiner onde o objeto nasce.</li>
+</ul>
+
+<h3>Requisitos mínimos (Windows Server 2016 a 2022)</h3>
+<table>
+<thead><tr><th>Item</th><th>Mínimo na documentação da Microsoft</th></tr></thead>
+<tbody>
+<tr><td>Processador</td><td>64 bits (x64), 1,4 GHz</td></tr>
+<tr><td>Memória</td><td>1 GB no Server Core; 2 GB com Experiência Desktop</td></tr>
+<tr><td>Disco da partição do sistema</td><td>32 GB</td></tr>
+<tr><td>Rede</td><td>adaptador Ethernet de pelo menos 1 Gbit/s, padrão PCI Express</td></tr>
+</tbody>
+</table>
+
 <h3>Edições e opções de instalação</h3>
-<svg viewBox="0 0 620 192" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-4 0 628 192" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Edições e instalação do Windows Server. Standard: servidores físicos ou pouco virtualizados, com direito a duas máquinas virtuais por licenciamento dos núcleos físicos. Datacenter: data centers muito virtualizados, máquinas virtuais ilimitadas e recursos extras. Server Core: instalação mínima, sem área de trabalho, menor superfície de ataque. Experiência Desktop: com interface gráfica completa.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Qual Windows Server instalar?</text>
 <rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
@@ -87,9 +126,18 @@
 
 <h3>Acesso remoto ao servidor</h3>
 <ul>
-<li><strong>Área de Trabalho Remota</strong> (RDP, porta padrão 3389): para administração (<code>mstsc /admin</code>), a Microsoft descreve até duas sessões administrativas ativas, contando o console, sem consumir licença de acesso (texto da Microsoft de 2008; não conferi o texto do Windows Server 2025); para usuários, é preciso o RDS com licenças de acesso (CAL).</li>
+<li><strong>Área de Trabalho Remota</strong> (RDP, porta padrão 3389): para administração (<code>mstsc /admin</code>), a Microsoft descreve até duas sessões administrativas ativas, contando o console, sem consumir licença de acesso (limite descrito em documentação de versões antigas do Windows Server); para usuários, é preciso o RDS com licenças de acesso (CAL).</li>
 <li><strong>PowerShell remoto</strong> (WinRM): Enter-PSSession servidor para uma sessão interativa; Invoke-Command para rodar em várias máquinas.</li>
 <li>No Linux, o equivalente é o <strong>SSH</strong> (porta 22).</li>
+</ul>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A BRDE 2025 (Fundatec, gabarito preliminar) cobrou o cmdlet que cria unidade organizacional (Q39) e os requisitos mínimos do Windows Server 2022 (Q56).</p>
+<ul>
+<li>✘ <strong>Errado:</strong> no SO de rede o usuário vê um único computador. ✔ <strong>Certo:</strong> essa transparência é a meta do SO distribuído.</li>
+<li>✘ <strong>Errado:</strong> Server Core é uma edição do Windows Server. ✔ <strong>Certo:</strong> é uma opção de instalação das edições Standard e Datacenter.</li>
+<li>✘ <strong>Errado:</strong> Add-ADGroupMember cria o grupo. ✔ <strong>Certo:</strong> ele só acrescenta membros a um grupo existente.</li>
+<li>✘ <strong>Errado:</strong> no grupo de trabalho as contas ficam num controlador de domínio. ✔ <strong>Certo:</strong> cada máquina guarda as suas.</li>
 </ul>
 
 <div class="atencao">
@@ -107,5 +155,6 @@
 <li>SO de rede compartilha recursos entre máquinas independentes.</li>
 <li>Windows Server se monta por funções: AD DS, DNS, DHCP, arquivos, impressão, IIS, Hyper-V, RDS.</li>
 <li>Server Core é a instalação mínima recomendada para servidores de infraestrutura.</li>
+<li>AD pelo PowerShell: <code>New-ADOrganizationalUnit</code>, <code>New-ADUser</code>, <code>Add-ADGroupMember</code>.</li>
 </ul>
 </div>

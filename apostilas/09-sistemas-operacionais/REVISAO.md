@@ -236,3 +236,10 @@ Escopo: 16 capítulos e 156 questões (O001–O156). Fontes abertas em 22/12/202
 ## Pendência de questões atendida (22/12/2026)
 
 Criadas e classificadas em `banco/pge-rs/classificacao.json`: PowerShell: O157 a O162; VMware/VirtualBox: O163 a O167. As notas anteriores sobre falta de questões desses temas ficam superadas.
+
+## Correção da auditoria 09 (22/12/2026)
+
+- Ensinados: WSL, WSUS, PATH, Windows 8/10, rede e firewall (Windows e Ubuntu), discos e hardware no Linux, Android 8, AD pelo PowerShell.
+- Gabarito: posições sorteadas com semente, sem cota por capítulo nem proibição de repetir letra (substitui o "sem sequência no banco inteiro" de revisões anteriores).
+- Afirmativas passaram a I a IV. 22 questões novas (O168 a O189); repetidas trocadas.
+- Teste: `apostilas/test/apostila09.test.mjs`.

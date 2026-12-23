@@ -3,7 +3,7 @@
 <p>O capítulo 9 ensinou os comandos e o capítulo 10, o agendamento com cron. Aqui você junta os dois: um <strong>shell script</strong> é um arquivo de texto com comandos que o shell executa em sequência, com variáveis, testes e laços. É assim que se automatizam backups, limpezas e verificações.</p>
 
 <h3>Anatomia de um script</h3>
-<svg viewBox="0 0 620 116" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-4 0 628 116" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Do arquivo à execução de um script. Escrever o arquivo começando com a linha shebang, cerquilha exclamação bin bash. Dar permissão de execução com chmod mais x. Executar com ponto barra nome do script, ou com bash script. Conferir o código de saída com a variável interrogação: zero é sucesso.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Script: escrever, permitir, executar, conferir</text>
 <defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
@@ -50,6 +50,40 @@ tar -czf "$arquivo" "$origem"</code></pre>
 <li><strong>exit</strong> encerra o script com um código: 0 para sucesso, outro número para erro.</li>
 </ul>
 
+<h3>PATH: por que o nome sozinho dá "command not found"</h3>
+<p>Quando o nome digitado <strong>não tem barra</strong>, o bash procura, nesta ordem: uma função com esse nome, um comando interno (builtin) e, por fim, um arquivo executável em <strong>cada diretório do PATH</strong>. O <code>PATH</code> é uma lista de diretórios separados por dois-pontos. Se o nome <strong>tem barra</strong> (<code>./backup.sh</code>, <code>/opt/x.sh</code>), o bash usa aquele caminho e não consulta o PATH.</p>
+<svg viewBox="-4 0 628 196" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Busca do comando pelo bash. Nome com barra: executa o arquivo daquele caminho. Nome sem barra: procura função, depois builtin, depois os diretórios do PATH. Não encontrado: mensagem command not found e código de saída 127. Encontrado sem permissão de execução: código 126.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">O que o shell faz com o nome digitado</text>
+<rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
+<rect x="0" y="32" width="150" height="33" rx="8" fill="#0b4f8f"/>
+<text x="75" y="53" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">nome com barra</text>
+<text x="162" y="53" font-size="12" fill="#17202a">./backup.sh: executa esse arquivo; o PATH não entra</text>
+<rect x="0" y="73" width="620" height="33" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="0" y="73" width="150" height="33" rx="8" fill="#2e7d32"/>
+<text x="75" y="94" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">nome sem barra</text>
+<text x="162" y="94" font-size="12" fill="#17202a">função, depois builtin, depois os diretórios do PATH</text>
+<rect x="0" y="114" width="620" height="33" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="1.5"/>
+<rect x="0" y="114" width="150" height="33" rx="8" fill="#b5562b"/>
+<text x="75" y="135" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">não achou</text>
+<text x="162" y="135" font-size="12" fill="#17202a">"command not found", código de saída 127</text>
+<rect x="0" y="155" width="620" height="33" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="1.5"/>
+<rect x="0" y="155" width="150" height="33" rx="8" fill="#6a3d9a"/>
+<text x="75" y="176" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">achou, sem x</text>
+<text x="162" y="176" font-size="12" fill="#17202a">achado mas não executável, código de saída 126</text>
+</svg>
+<p>Em regra, a pasta atual <strong>não</strong> está no PATH. Por isso um script que você acabou de criar ali não roda só pelo nome, mesmo com <code>chmod +x</code>:</p>
+<pre><code>$ relatorio.sh
+bash: relatorio.sh: command not found
+$ ./relatorio.sh             # caminho explícito: a pasta atual
+$ bash relatorio.sh          # o bash lê o arquivo (dispensa o x)
+$ echo $PATH                 # mostra os diretórios pesquisados
+$ export PATH="$PATH:$HOME/scripts"   # acrescenta um diretório nesta sessão</code></pre>
+<ul>
+<li>✔ Escreva <code>"$PATH:..."</code>: sem o <code>$PATH</code> na frente, a lista antiga é substituída e comandos como <code>ls</code> deixam de ser achados pelo nome.</li>
+<li>⚠ Para valer em toda sessão, a linha do <code>export</code> vai num arquivo de inicialização do shell, como <code>~/.bashrc</code>.</li>
+</ul>
+
 <h3>Parâmetros especiais</h3>
 <table>
 <thead><tr><th>Variável</th><th>Significado</th><th>Exemplo com ./t.sh a b c</th></tr></thead>
@@ -83,7 +117,7 @@ tar -czf "$arquivo" "$origem"</code></pre>
 </ul>
 
 <h3>Estruturas de controle</h3>
-<svg viewBox="0 0 620 233" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-4 0 628 233" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Estruturas de controle do bash. if com then, elif, else e fecha com fi. case com padrões, cada um terminado por dois pontos e vírgulas, e fecha com esac. for percorre uma lista, com do e done. while repete enquanto o teste for verdadeiro. until repete até o teste ficar verdadeiro.</title>
 <text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Decidir e repetir no bash</text>
 <rect x="0" y="32" width="620" height="33" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="1.5"/>
@@ -156,7 +190,7 @@ Write-Host "Gerado: $nome"</code></pre>
 <li>O PowerShell passa objetos pelo pipeline (capítulo 11); o bash passa texto.</li>
 </ul>
 
-<svg viewBox="0 0 620 320" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-4 0 628 320" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Mesma ideia em bash e em PowerShell, linha a linha. Variável: nome=Ana no bash e $nome = 'Ana' no PowerShell. Pasta existe: [ -d "$p" ] no bash e Test-Path $p -PathType Container no PowerShell. Números iguais: [ $a -eq $b ] no bash e $a -eq $b no PowerShell. Sucesso do último comando: no bash o $? vale 0, um número; no PowerShell o $? vale True, um valor lógico. Código de saída: exit 2 e depois $? no bash; exit 2 e depois $LASTEXITCODE no PowerShell. Laço sobre lista: for x in a b; do ... done no bash e foreach ($x in $lista) { ... } no PowerShell.</title>
 <rect x="130" y="10" width="240" height="40" rx="8" fill="#0b4f8f"/>
 <text x="250" y="36" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">bash</text>
@@ -196,6 +230,15 @@ Write-Host "Gerado: $nome"</code></pre>
 
 <p>Sobre o <strong>sh</strong> do edital: o manual do bash diz que ele "is largely compatible with sh and incorporates useful features" de outros shells. A primeira linha do script (<code>#!/bin/sh</code> ou <code>#!/bin/bash</code>) escolhe qual interpretador roda o arquivo.</p>
 
+<h3>Pegadinhas: errado → certo</h3>
+<p>A PGE-RS 2021 (Fundatec), Q33, cobrou como executar um script no Ubuntu quando aparece "command not found".</p>
+<ul>
+<li>✘ <strong>Errado:</strong> chmod +x basta para chamar o script só pelo nome. ✔ <strong>Certo:</strong> sem barra, o shell procura no PATH; use ./script.sh.</li>
+<li>✘ <strong>Errado:</strong> nome = valor cria a variável no bash. ✔ <strong>Certo:</strong> não pode haver espaço: nome=valor.</li>
+<li>✘ <strong>Errado:</strong> aspas simples expandem variáveis. ✔ <strong>Certo:</strong> só as duplas expandem.</li>
+<li>✘ <strong>Errado:</strong> no PowerShell, $a &gt; 10 compara números. ✔ <strong>Certo:</strong> o &gt; redireciona; a comparação é -gt.</li>
+</ul>
+
 <div class="atencao">
 <ul>
 <li>Shebang: #!/bin/bash na primeira linha; chmod +x para executar.</li>
@@ -212,6 +255,9 @@ Write-Host "Gerado: $nome"</code></pre>
 <li>Script é uma lista de comandos com variáveis, testes e laços.</li>
 <li>Parâmetros chegam em $1, $2..., e o código de saída sai em $?.</li>
 <li>Com cron, o script vira rotina automática.</li>
+<li>Nome sem barra é procurado no PATH; a pasta atual em regra não está nele, por isso <code>./script.sh</code>.</li>
+<li>Código 127: comando não encontrado; 126: encontrado, mas não executável.</li>
+<li>Testes: <code>-f</code> arquivo, <code>-d</code> diretório, <code>-z</code> texto vazio; números com <code>-eq</code> e <code>-gt</code>.</li>
 <li>PowerShell: arquivo <code>.ps1</code>, <code>param()</code>, <code>foreach</code> e <code>$LASTEXITCODE</code>.</li>
 </ul>
 </div>

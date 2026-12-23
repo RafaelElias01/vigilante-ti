@@ -1,6 +1,6 @@
 <h2>Gerência de memória</h2>
 
-<p>A apostila 04 apresentou a memória RAM como peça de hardware. Aqui o foco é o trabalho do sistema operacional: dar a cada processo um pedaço da RAM, impedir que um invada o outro e aproveitar bem o espaço. Este é o capítulo com mais contas na prova: tradução de endereço e tempo efetivo de acesso.</p>
+<p>A apostila 04 apresentou a memória RAM como peça de hardware. Aqui o foco é o trabalho do sistema operacional: dar a cada processo um pedaço da RAM, impedir que um invada o outro e aproveitar bem o espaço. Há duas contas para treinar: tradução de endereço e tempo efetivo de acesso.</p>
 
 <h3>Endereço lógico × endereço físico</h3>
 <ul>
@@ -221,6 +221,15 @@ h = taxa de acerto da TLB</code></pre>
 </ul>
 <p>Vantagens: cada segmento tem seus bits de <strong>proteção</strong> (ler, gravar, executar), e um segmento de código só de leitura pode ser compartilhado entre processos. Desvantagem: como os segmentos têm tamanhos variados, volta a <strong>fragmentação externa</strong>.</p>
 <p><strong>Segmentação paginada:</strong> combina as duas. Cada segmento é dividido em páginas, com sua própria tabela de páginas. Fica a proteção por segmento, sem fragmentação externa. A arquitetura Intel x86 permite essa combinação.</p>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>Nas provas Fundatec levantadas (PGE-RS 2021, AGERGS 2022 e BRDE 2025) não há questão só sobre este capítulo. As trocas abaixo são as que um enunciado de múltipla escolha costuma permitir; não são ranking.</p>
+<ul>
+<li>✘ <strong>Errado:</strong> paginação elimina a fragmentação interna. ✔ <strong>Certo:</strong> elimina a externa; na última página pode sobrar espaço (interna).</li>
+<li>✘ <strong>Errado:</strong> segmentação elimina a fragmentação externa. ✔ <strong>Certo:</strong> segmentos de tamanho variável geram fragmentação externa.</li>
+<li>✘ <strong>Errado:</strong> a TLB fica no disco. ✔ <strong>Certo:</strong> é uma memória pequena e rápida dentro do processador.</li>
+<li>✘ <strong>Errado:</strong> o registrador limite guarda o último endereço físico. ✔ <strong>Certo:</strong> guarda o tamanho: o endereço lógico precisa ser menor que ele.</li>
+</ul>
 
 <div class="atencao">
 <ul>

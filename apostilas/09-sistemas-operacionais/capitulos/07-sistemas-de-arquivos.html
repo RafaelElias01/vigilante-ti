@@ -13,7 +13,7 @@
 </ul>
 
 <h3>Estruturas de diretório</h3>
-<p>Diretório é um arquivo especial com a lista de nomes. As bancas cobram a evolução das estruturas:</p>
+<p>Diretório é um arquivo especial com a lista de nomes. A evolução das estruturas é esta:</p>
 <table>
 <thead><tr><th>Estrutura</th><th>Como é</th><th>Limitação</th></tr></thead>
 <tbody>
@@ -236,7 +236,7 @@ ln: d: hard link not allowed for directory</code></pre>
 </tbody>
 </table>
 
-<h3>Sistemas de arquivos que caem em prova</h3>
+<h3>Os principais sistemas de arquivos</h3>
 <table>
 <thead><tr><th>Sistema</th><th>Onde aparece</th><th>O que lembrar</th></tr></thead>
 <tbody>
@@ -251,6 +251,15 @@ ln: d: hard link not allowed for directory</code></pre>
 
 <h3>Montagem</h3>
 <p>No Linux, um disco ou partição só fica acessível depois de <strong>montado</strong>: o SO "cola" o sistema de arquivos dele numa pasta já existente, o <strong>ponto de montagem</strong>. Ex.: <code>mount /dev/sdb1 /mnt/backup</code> faz <code>/mnt/backup</code> mostrar a raiz do pen drive. Assim tudo fica numa árvore única, a partir de <code>/</code>. A montagem automática no boot, pelo <code>/etc/fstab</code>, fica para o capítulo 10.</p>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A AGERGS 2022 (Fundatec), Q24, cobrou NTFS e a tabela mestra de arquivos (MFT).</p>
+<ul>
+<li>✘ <strong>Errado:</strong> o NTFS guarda os dados dos arquivos numa FAT. ✔ <strong>Certo:</strong> o NTFS registra cada arquivo na MFT; FAT é a família FAT32 e exFAT.</li>
+<li>✘ <strong>Errado:</strong> o i-node guarda o nome do arquivo. ✔ <strong>Certo:</strong> o nome fica no diretório; o i-node guarda atributos e ponteiros.</li>
+<li>✘ <strong>Errado:</strong> link físico pode apontar para outro sistema de arquivos. ✔ <strong>Certo:</strong> quem pode é o link simbólico.</li>
+<li>✘ <strong>Errado:</strong> journaling substitui o backup. ✔ <strong>Certo:</strong> ele protege a consistência após queda, não recupera o que foi apagado.</li>
+</ul>
 
 <div class="atencao">
 <ul>
