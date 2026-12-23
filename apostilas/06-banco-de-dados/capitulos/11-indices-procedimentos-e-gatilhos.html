@@ -133,7 +133,7 @@ EXPLAIN SELECT * FROM contribuinte
 <ul>
 <li><strong>Índice bitmap</strong> (Oracle): para cada valor da coluna, um mapa de bits aponta várias linhas. Serve para poucos valores distintos e para data warehouse.</li>
 <li>No índice de árvore B comum, cada entrada aponta para uma linha.</li>
-<li><strong>Junção por laços aninhados</strong> (nested loops): para cada linha da tabela externa, o banco procura as linhas da tabela interna. O outro nome que aparece nos planos é hash join.</li>
+<li><strong>Junção por laços aninhados</strong> (nested loops): para cada linha da tabela externa, o banco procura as linhas da tabela interna. Outra forma de junção que aparece nos planos é o hash join.</li>
 </ul>
 <div class="exemplo">
 <p>Coluna <code>sexo</code> numa tabela de 1 milhão de linhas tem poucos valores distintos: é candidata a bitmap no data warehouse. Coluna <code>cpf</code>, quase sem repetição, fica melhor na árvore B.</p>
