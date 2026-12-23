@@ -18,7 +18,7 @@ Gerada em 16/12/2026. Escopo: item 9 do programa de Conhecimentos Específicos, 
 - 72 questões (I001 a I072), enunciados e alternativas em inglês, como nas provas da Fundatec com bloco de inglês; algumas de tradução, com enunciado em português. Comentários em português.
 - Gabarito embaralhado (semente 12): A 20, B 17, C 12, D 9, E 14. Maior repetição a cada passo 0,31; giro máximo 0,30. A certa é a mais longa em 9 de 72.
 - 16 esquemas coloridos, renderizados e conferidos a olho.
-- Pendente: revisão às cegas das 72 questões.
+- Revisão às cegas: feita em 16/12/2026 (abaixo).
 
 
 ## Revisão cega das questões novas — 16/12/2026
@@ -49,3 +49,10 @@ Corrigido (antes → depois):
 Removido: nada (as afirmações sem fonte aberta passaram a constar como "não conferido" em FONTES.md).
 
 Continua não verificado: Cambridge, Merriam-Webster, Collins e Wikipedia recusaram a conexão (403/429) e o British Council não respondeu em 22/12/2026; a terceira condicional foi conferida em site didático (fonte secundária), não em Swan, Cambridge ou Oxford. Voz passiva, comparativos, verbos irregulares, prefixos, sufixos, lista de phrasal verbs, níveis de log e textos de botões ficam como conhecimento de gramática escolar. Comentários das questões explicam a certa e as armadilhas principais, não cada alternativa errada uma a uma. Esquemas conferidos em captura do Edge dos capítulos 1, 4 e 8 (o capítulo 4 depois da edição); os demais não foram renderizados de novo.
+
+## Correções da auditoria 12 — 23/12/2026
+
+- 72 questões reescritas (mesmos ids); dois textos longos próprios (manual, I001 a I004; tutorial, I064 a I069); V ou F, assertivas I a III, NOT answered, EXCEPT e lacunas.
+- Capítulos: artigos e preposições, yet e despite, PEP 257, regra do pronome, 403 pela RFC 9110, command not found, trechos de manual, tutorial, README, man page e FAQ, pegadinhas com a banca; frases de frequência apagadas.
+- Comentários explicam a certa e cada errada. Testes em `apostilas/test/apostila12.test.mjs`.
+- Falta: nova revisão às cegas das questões reescritas; esquemas novos não conferidos a olho além do indicado no PR.

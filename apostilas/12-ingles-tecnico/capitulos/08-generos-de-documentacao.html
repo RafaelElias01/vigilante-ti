@@ -1,6 +1,6 @@
 <h2>Gêneros de documentação técnica</h2>
 
-<p>Cada tipo de documento tem um formato que se repete. Quem conhece o formato sabe onde procurar a resposta antes de ler: a versão mínima exigida fica em "Requirements", o que mudou fica nas "Release notes", o que um parâmetro aceita fica na referência da API. Este capítulo fecha a apostila com os gêneros mais comuns e um texto completo para treinar.</p>
+<p>Cada tipo de documento tem um formato que se repete. Quem conhece o formato sabe onde procurar a resposta antes de ler: a versão mínima exigida fica em "Requirements", o que mudou fica nas "Release notes", o que um parâmetro aceita fica na referência da API. Este capítulo fecha a apostila com os gêneros mais comuns e traz trechos de manual, tutorial, README, man page e FAQ para ler.</p>
 
 <h3>Mapa dos gêneros</h3>
 <svg viewBox="0 0 620 232" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -68,6 +68,62 @@
 <li><strong>Licença e termos:</strong> "permission is hereby granted" (fica concedida a permissão), "without warranty" (sem garantia), "liability" (responsabilidade).</li>
 </ul>
 
+<h3>Tutorial: passos para fazer</h3>
+<div class="exemplo">
+<p><strong>Quick start: publish your first page</strong></p>
+<p>1. Install the command-line tool. 2. Run "site new demo" to create a folder with sample files. 3. Open index.md and change the title. 4. Run "site preview" and check the result in your browser. You should see the new title at the top of the page.</p>
+</div>
+<ul>
+<li>Cada passo começa por verbo no imperativo: Install, Run, Open.</li>
+<li>"You should see..." mostra o resultado esperado: se ele não aparecer, o passo falhou.</li>
+</ul>
+
+<h3>Manual do usuário: como o sistema se comporta</h3>
+<div class="exemplo">
+<p><strong>5.2 Borrowing equipment</strong></p>
+<p>To reserve a laptop, choose a date and click "Reserve". A confirmation is sent to your e-mail. Reservations not picked up by 10:00 are released to other users.</p>
+</div>
+<ul>
+<li>Instrução: "choose a date and click". Comportamento: "A confirmation is sent" (voz passiva).</li>
+<li>"Not picked up by 10:00" é a condição: retirada que não acontece até as 10h libera a reserva.</li>
+</ul>
+
+<h3>README, man page e FAQ</h3>
+<div class="exemplo">
+<p><strong>README.</strong> "Requirements: Node 22 or newer. Installation: copy .env.example to .env and fill in the database address."</p>
+<p><strong>Man page.</strong> "NAME: tidy - delete temporary files. SYNOPSIS: tidy [-n] DIRECTORY. OPTIONS: -n  only list what would be deleted."</p>
+<p><strong>FAQ.</strong> "Why is the export button greyed out? You need the Editor role. Ask a project owner to change your role."</p>
+</div>
+<ul>
+<li>README: primeiro o que precisa existir (Requirements), depois como instalar.</li>
+<li>Man page: a linha SYNOPSIS mostra a forma de chamar; com -n nada é apagado.</li>
+<li>FAQ: a pergunta nomeia o sintoma ("greyed out", botão desabilitado) e a resposta dá a causa e a saída.</li>
+</ul>
+
+<svg viewBox="0 0 620 124" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Quatro textos. Tutorial: passos no imperativo. Manual: como o sistema se comporta. README: requisitos e instalação. FAQ: sintoma, causa e saída.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">O que cada texto quer de você</text>
+<rect x="0" y="32" width="147" height="88" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="147" height="32" rx="8" fill="#0b4f8f"/>
+<text x="73" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Tutorial</text>
+<text x="73" y="84" font-size="12" fill="#17202a" text-anchor="middle">faça, passo</text>
+<text x="73" y="106" font-size="12" fill="#17202a" text-anchor="middle">a passo</text>
+<rect x="157" y="32" width="147" height="88" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="157" y="32" width="147" height="32" rx="8" fill="#2e7d32"/>
+<text x="230" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Manual</text>
+<text x="230" y="84" font-size="12" fill="#17202a" text-anchor="middle">como o sistema</text>
+<text x="230" y="106" font-size="12" fill="#17202a" text-anchor="middle">se comporta</text>
+<rect x="314" y="32" width="147" height="88" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="314" y="32" width="147" height="32" rx="8" fill="#b5562b"/>
+<text x="387" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">README</text>
+<text x="387" y="84" font-size="12" fill="#17202a" text-anchor="middle">requisitos e</text>
+<text x="387" y="106" font-size="12" fill="#17202a" text-anchor="middle">instalação</text>
+<rect x="471" y="32" width="147" height="88" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="471" y="32" width="147" height="32" rx="8" fill="#6a3d9a"/>
+<text x="544" y="54" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">FAQ</text>
+<text x="544" y="84" font-size="12" fill="#17202a" text-anchor="middle">sintoma, causa</text>
+<text x="544" y="106" font-size="12" fill="#17202a" text-anchor="middle">e saída</text>
+</svg>
 <h3>Changelog: o que cada seção quer dizer</h3>
 <svg viewBox="0 0 620 140" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>As seis seções do changelog no modelo Keep a Changelog. Added: novidades. Changed: mudanças no que existia. Deprecated: vai sair. Removed: saiu. Fixed: correções de bugs. Security: vulnerabilidades.</title>
@@ -138,6 +194,15 @@ Raises:
 <li><strong>Ideia geral (skimming):</strong> notas da versão 5.0, com novidades, uma retirada, correções e um aviso de segurança.</li>
 <li><strong>Detalhe (scanning):</strong> o suporte ao Windows Server 2012 foi removido; o parâmetro "timeout" ficou obsoleto e dá lugar a "connect_timeout".</li>
 <li><strong>Inferência:</strong> quem ainda usa "timeout" não quebra agora (deprecated), mas deve trocar antes da versão 6.</li>
+</ul>
+
+<h3>Pegadinhas (errado → certo)</h3>
+<p>A prova da PGE-RS 2021 não teve questão de compreensão em inglês. A ligação abaixo usa outro órgão: BRDE, Analista de Sistemas, banca Fundatec. O edital cita manuais e tutoriais; as provas do BRDE de 2023 e 2025 fizeram as perguntas sobre um texto corrido (detalhe, V ou F, assertivas, o que o texto não responde).</p>
+<ul>
+<li>✘ <strong>Errado:</strong> "Deprecated" no changelog é o mesmo que "Removed". ✔ <strong>Certo:</strong> Deprecated ainda funciona; Removed saiu.</li>
+<li>✘ <strong>Errado:</strong> "should" num tutorial é um passo opcional. ✔ <strong>Certo:</strong> "You should see" descreve o resultado esperado.</li>
+<li>✘ <strong>Errado:</strong> "Default" é o valor obrigatório. ✔ <strong>Certo:</strong> É o valor usado quando você não informa outro.</li>
+<li>✘ <strong>Errado:</strong> "Fixed" lista funcionalidades novas. ✔ <strong>Certo:</strong> "Fixed" lista correções; novidades ficam em "Added".</li>
 </ul>
 
 <div class="atencao">
