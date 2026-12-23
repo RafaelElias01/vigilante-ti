@@ -141,3 +141,28 @@ test('pegadinhas errado → certo ligadas à banca, desenho com título e sem te
     assert.ok(linhas >= 5 && linhas <= 12, `resumo do capítulo ${n}: ${linhas} linhas`);
   }
 });
+
+// Revisão do PR 94.
+test('letras espalhadas dentro de cada capítulo', () => {
+  for (const n of Object.keys(caps)) {
+    const c = doCap(n);
+    const v = [0, 1, 2, 3, 4].map((l) => c.filter((q) => q.correta === l).length).sort((a, b) => b - a);
+    assert.ok(v[4] >= 1, `capítulo ${n}: letra que nunca é a certa`);
+    assert.ok(v[0] / c.length <= 0.3, `capítulo ${n}: uma letra em ${v[0]} de ${c.length}`);
+    assert.ok((v[0] + v[1]) / c.length <= 0.55, `capítulo ${n}: duas letras em ${v[0] + v[1]} de ${c.length}`);
+  }
+});
+
+test('relacione e V/F: colunas embaralhadas e sequência que não se repete', () => {
+  const seqs = questoes.filter((q) => /\n\( \) /.test(q.enunciado)).map(certa);
+  for (const s of seqs) assert.doesNotMatch(s, /^1 – 2 – 3 – 4/);
+  for (const [a, b] of [['G011', 'G031'], ['G032', 'G608'], ['G005', 'G023']]) assert.notEqual(certa(Q[a]), certa(Q[b]), `${a} e ${b}`);
+});
+
+test('erros da revisão do PR 94 não voltam', () => {
+  assert.doesNotMatch(Q.G305.comentario, /III: correta\. Eficácia/);
+  assert.doesNotMatch(Q.G313.enunciado, /qualidade/i);
+  assert.doesNotMatch(Q.G214.alternativas.join(' '), /avaliação de produtos/);
+  assert.doesNotMatch(Q.G615.enunciado, /mais resultados/);
+  for (const q of questoes) assert.doesNotMatch(q.comentario, /As outras:/, q.id);
+});

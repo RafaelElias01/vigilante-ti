@@ -140,7 +140,7 @@ Retirado do texto nesta revisão por falta de fonte: texto oficial do COBIT 4.1 
 
 ## Questões novas e complemento (22/12/2026)
 
-- Cap. 02, seção 10, atividades da cadeia de valor e grupos de práticas (e G118 a G123): https://www.freshworks.com/freshservice/itil/itil-4/ (descrição das seis atividades; "14 general management practices, 17 service management practices, and 3 technical management practices") e https://www.atlassian.com/itsm/itil. Fontes de fornecedores de ferramentas; os livros da ITIL 4 são pagos e não foram abertos. ITIL 4 classificada como FORA no banco da PGE/RS (o edital pede a v3).
+- Cap. 02, seção 9, atividades da cadeia de valor e grupos de práticas (e G118 a G123): https://www.freshworks.com/freshservice/itil/itil-4/ (descrição das seis atividades; "14 general management practices, 17 service management practices, and 3 technical management practices") e https://www.atlassian.com/itsm/itil. Fontes de fornecedores de ferramentas; os livros da ITIL 4 são pagos e não foram abertos. ITIL 4 classificada como FORA no banco da PGE/RS (o edital pede a v3).
 
 ## Correções da auditoria de 23/12/2026: fontes abertas nesta data
 

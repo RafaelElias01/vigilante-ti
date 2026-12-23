@@ -4,13 +4,13 @@
     "capitulo": "01-governanca-de-ti",
     "enunciado": "No contexto da governança de TI, é correto afirmar sobre a relação entre governança e gestão de TI:",
     "alternativas": [
+      "A governança avalia, dirige e monitora a TI; a gestão planeja, constrói, executa e monitora para cumprir o direcionamento.",
       "Governança e gestão de TI são duas denominações da mesma função, separadas pelo cargo de quem a exerce na organização.",
       "A gestão de TI avalia e dirige a estratégia, enquanto a governança controla o orçamento do departamento de tecnologia.",
-      "A governança avalia, dirige e monitora a TI; a gestão planeja, constrói, executa e monitora para cumprir o direcionamento.",
-      "A governança cuida da execução diária dos serviços, enquanto a gestão define as diretrizes estratégicas da organização.",
-      "A governança de TI é atribuição do departamento de TI, que decide os rumos da tecnologia sem envolver a alta direção."
+      "A governança de TI é atribuição do departamento de TI, que decide os rumos da tecnologia sem envolver a alta direção.",
+      "A governança cuida da execução diária dos serviços, enquanto a gestão define as diretrizes estratégicas da organização."
     ],
-    "correta": 2,
+    "correta": 0,
     "comentario": "Fato: governança avalia, dirige e monitora; gestão planeja, constrói, executa e monitora.\nErro comum: achar que governança e gestão são a mesma coisa ou que a governança é tarefa só do departamento de TI.\nPor que as demais estão erradas:\n- A governança cuida da execução diária dos serviços, enquanto a gestão define as diretrizes estratégicas da organização. — os papéis estão trocados: diretrizes vêm da governança e a execução, da gestão.\n- Governança e gestão de TI são duas denominações da mesma função, separadas pelo cargo de quem a exerce na organização. — são funções distintas, com responsabilidades e objetivos diferentes.\n- A governança de TI é atribuição do departamento de TI, que decide os rumos da tecnologia sem envolver a alta direção. — a governança de TI integra a governança corporativa e cabe ao órgão de governança da organização.\n- A gestão de TI avalia e dirige a estratégia, enquanto a governança controla o orçamento do departamento de tecnologia. — avaliar e dirigir são atividades de governança, que não se limita ao orçamento."
   },
   {
@@ -32,13 +32,13 @@
     "capitulo": "01-governanca-de-ti",
     "enunciado": "As cinco áreas de foco da governança de TI (IT Governance Institute) são as seguintes, EXCETO:",
     "alternativas": [
-      "Gestão de riscos de TI.",
       "Gerenciamento de configuração.",
-      "Alinhamento estratégico entre a TI e o negócio.",
+      "Mensuração do desempenho da TI.",
       "Entrega de valor ao negócio pela TI.",
-      "Mensuração do desempenho da TI."
+      "Alinhamento estratégico entre a TI e o negócio.",
+      "Gestão de riscos de TI."
     ],
-    "correta": 1,
+    "correta": 0,
     "comentario": "Fato: as áreas de foco são alinhamento estratégico, entrega de valor, gestão de recursos, gestão de riscos e mensuração de desempenho. Gerenciamento de configuração é processo da ITIL (Transição de Serviço), não área de foco.\nPor que as demais estão erradas:\n- Alinhamento estratégico entre a TI e o negócio. — é uma das cinco áreas de foco.\n- Entrega de valor ao negócio pela TI. — é uma das cinco áreas de foco.\n- Gestão de riscos de TI. — é uma das cinco áreas de foco.\n- Mensuração do desempenho da TI. — é uma das cinco áreas de foco."
   },
   {
@@ -46,13 +46,13 @@
     "capitulo": "01-governanca-de-ti",
     "enunciado": "Auditores de um tribunal querem avaliar os processos de TI por objetivos de controle e medir o grau de maturidade de cada um. A referência indicada é:",
     "alternativas": [
-      "a ISO/IEC 27001.",
-      "o COBIT.",
+      "a ISO/IEC 20000.",
       "o Scrum.",
+      "o COBIT.",
       "o PMBOK.",
-      "a ISO/IEC 20000."
+      "a ISO/IEC 27001."
     ],
-    "correta": 1,
+    "correta": 2,
     "comentario": "Fato: o COBIT é o modelo de governança e controle de TI, com processos, objetivos de controle, métricas e maturidade.\nErro comum: achar que a ITIL ocupa esse lugar; ela trata de gerenciamento de serviços.\nPor que as demais estão erradas:\n- o PMBOK. — é guia de gerenciamento de projetos.\n- o Scrum. — é framework ágil, sem objetivos de controle de TI.\n- a ISO/IEC 27001. — trata do sistema de gestão da segurança da informação.\n- a ISO/IEC 20000. — especifica requisitos de gestão de serviços, sem modelo de maturidade por processo."
   },
   {
@@ -60,13 +60,13 @@
     "capitulo": "01-governanca-de-ti",
     "enunciado": "Associe as referências da coluna 1 à finalidade principal da coluna 2.\n\nColuna 1\n1. COBIT\n2. ITIL\n3. PMBOK\n4. ISO/IEC 38500\n\nColuna 2\n( ) Boas práticas de gerenciamento de serviços de TI.\n( ) Guia de gerenciamento de projetos.\n( ) Governança e controle de TI, com domínios e processos.\n( ) Princípios para a governança corporativa de TI.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
     "alternativas": [
-      "2 – 3 – 1 – 4.",
-      "1 – 2 – 4 – 3.",
+      "1 – 2 – 3 – 4.",
       "2 – 1 – 4 – 3.",
       "2 – 1 – 3 – 4.",
-      "1 – 2 – 3 – 4."
+      "2 – 3 – 1 – 4.",
+      "1 – 2 – 4 – 3."
     ],
-    "correta": 0,
+    "correta": 3,
     "comentario": "Fato: ITIL = serviços; PMBOK = projetos; COBIT = governança e controle de TI; ISO/IEC 38500 = princípios de governança corporativa de TI.\nPor que as demais estão erradas:\n- 1 – 2 – 4 – 3. — \"Boas práticas de gerenciamento de serviços de TI\" corresponde a ITIL; \"Guia de gerenciamento de projetos\" corresponde a PMBOK; \"Governança e controle de TI, com domínios e processos\" corresponde a COBIT; \"Princípios para a governança corporativa de TI\" corresponde a ISO/IEC 38500.\n- 1 – 2 – 3 – 4. — \"Boas práticas de gerenciamento de serviços de TI\" corresponde a ITIL; \"Guia de gerenciamento de projetos\" corresponde a PMBOK; \"Governança e controle de TI, com domínios e processos\" corresponde a COBIT.\n- 2 – 1 – 3 – 4. — \"Guia de gerenciamento de projetos\" corresponde a PMBOK; \"Governança e controle de TI, com domínios e processos\" corresponde a COBIT.\n- 2 – 1 – 4 – 3. — \"Guia de gerenciamento de projetos\" corresponde a PMBOK; \"Governança e controle de TI, com domínios e processos\" corresponde a COBIT; \"Princípios para a governança corporativa de TI\" corresponde a ISO/IEC 38500."
   },
   {
@@ -74,13 +74,13 @@
     "capitulo": "01-governanca-de-ti",
     "enunciado": "É INCORRETO afirmar, sobre governança de TI e suas referências:",
     "alternativas": [
-      "ITIL e COBIT são modelos concorrentes, e a organização que adota um deles precisa abandonar o outro.",
-      "A governança de TI faz parte da governança corporativa.",
+      "A ISO/IEC 38500 (edições 2008 e 2015) apresenta os princípios de responsabilidade, estratégia, aquisição, desempenho, conformidade e comportamento humano.",
       "O alinhamento estratégico é um dos focos da governança de TI.",
-      "O Balanced Scorecard é um instrumento usado para medir o desempenho da estratégia, inclusive a de TI.",
-      "A ISO/IEC 38500 (edições 2008 e 2015) apresenta os princípios de responsabilidade, estratégia, aquisição, desempenho, conformidade e comportamento humano."
+      "A governança de TI faz parte da governança corporativa.",
+      "ITIL e COBIT são modelos concorrentes, e a organização que adota um deles precisa abandonar o outro.",
+      "O Balanced Scorecard é um instrumento usado para medir o desempenho da estratégia, inclusive a de TI."
     ],
-    "correta": 0,
+    "correta": 3,
     "comentario": "Fato: ITIL e COBIT podem ser usados juntos; o guia conjunto ITGI/OGC (2008) recomenda o COBIT como modelo geral de controle e a ITIL como orientação detalhada de gerenciamento de serviços.\nErro comum: achar que os modelos se excluem.\nPor que as demais estão erradas:\n- A governança de TI faz parte da governança corporativa. — afirmação correta: a TI deve estar integrada à direção da organização.\n- O Balanced Scorecard é um instrumento usado para medir o desempenho da estratégia, inclusive a de TI. — afirmação correta e ligada à área de foco de mensuração de desempenho.\n- A ISO/IEC 38500 (edições 2008 e 2015) apresenta os princípios de responsabilidade, estratégia, aquisição, desempenho, conformidade e comportamento humano. — afirmação correta: são os seis princípios dessas edições.\n- O alinhamento estratégico é um dos focos da governança de TI. — afirmação correta."
   },
   {
@@ -88,13 +88,13 @@
     "capitulo": "01-governanca-de-ti",
     "enunciado": "Segundo o IT Governance Institute, a área de foco que acompanha a implementação da estratégia, a conclusão dos projetos e a entrega dos serviços, podendo usar o Balanced Scorecard, é:",
     "alternativas": [
+      "Entrega de valor ao negócio.",
       "Mensuração de desempenho.",
       "Gestão de recursos de TI.",
-      "Entrega de valor ao negócio.",
-      "Alinhamento estratégico.",
-      "Gestão de riscos de TI."
+      "Gestão de riscos de TI.",
+      "Alinhamento estratégico."
     ],
-    "correta": 0,
+    "correta": 1,
     "comentario": "Fato: a mensuração de desempenho acompanha a estratégia, os projetos, o uso de recursos, os processos e os serviços; o COBIT 4.1 cita o Balanced Scorecard.\nErro comum: escolher o alinhamento estratégico porque a questão fala em estratégia; acompanhar a implementação é medir.\nPor que as demais estão erradas:\n- Alinhamento estratégico. — liga os planos de TI aos do negócio; não é a área de acompanhamento e medição.\n- Gestão de recursos de TI. — trata do investimento e do uso de aplicativos, informações, infraestrutura e pessoas.\n- Entrega de valor ao negócio. — executa a proposta de valor ao longo do ciclo de entrega.\n- Gestão de riscos de TI. — cuida do apetite a risco e das responsabilidades por riscos."
   },
   {
@@ -102,13 +102,13 @@
     "capitulo": "01-governanca-de-ti",
     "enunciado": "Weill e Ross apontam cinco decisões de TI que a governança precisa distribuir entre responsáveis. Uma delas é a decisão sobre:",
     "alternativas": [
-      "o registro e a solução de cada incidente.",
       "a ordem de atendimento da fila de chamados.",
+      "o registro e a solução de cada incidente.",
+      "a escala de plantão do service desk.",
       "a escolha do padrão de nome das estações.",
-      "necessidades de aplicações de negócio.",
-      "a escala de plantão do service desk."
+      "necessidades de aplicações de negócio."
     ],
-    "correta": 3,
+    "correta": 4,
     "comentario": "Fato: as cinco decisões são princípios, arquitetura, infraestrutura, necessidades de aplicações de negócio e priorização e investimentos.\nErro comum: confundir decisão de governança com tarefa operacional do dia a dia.\nPor que as demais estão erradas:\n- a escala de plantão do service desk. — é organização operacional, tarefa de gestão.\n- o registro e a solução de cada incidente. — é atividade da operação de serviços, não decisão de governança.\n- a escolha do padrão de nome das estações. — é detalhe técnico operacional, fora das cinco decisões.\n- a ordem de atendimento da fila de chamados. — é rotina do suporte, decidida pela operação."
   },
   {
@@ -116,13 +116,13 @@
     "capitulo": "01-governanca-de-ti",
     "enunciado": "A ISO/IEC 38500 define o objetivo da governança de TI. Esse objetivo é:",
     "alternativas": [
-      "a condução da operação diária de TI por um comitê de alta direção.",
+      "a certificação da área de TI em uma norma de gestão de serviços.",
+      "a adoção de um modelo de boas práticas único em todos os processos de TI.",
       "o uso eficaz, eficiente e aceitável da TI na organização.",
       "a redução do orçamento de TI ao menor valor que a operação tolere.",
-      "a certificação da área de TI em uma norma de gestão de serviços.",
-      "a adoção de um modelo de boas práticas único em todos os processos de TI."
+      "a condução da operação diária de TI por um comitê de alta direção."
     ],
-    "correta": 1,
+    "correta": 2,
     "comentario": "Fato: pela ISO/IEC 38500, o objetivo é o uso eficaz, eficiente e aceitável da TI.\nErro comum: trocar o objetivo da governança por uma meta de certificação ou de corte de custos.\nPor que as demais estão erradas:\n- a certificação da área de TI em uma norma de gestão de serviços. — certificação de serviços é assunto da ISO/IEC 20000, não o objetivo da 38500.\n- a condução da operação diária de TI por um comitê de alta direção. — a operação diária é da gestão; o órgão de governança avalia, dirige e monitora.\n- a redução do orçamento de TI ao menor valor que a operação tolere. — custo menor não é o objetivo; o uso precisa ser eficaz e aceitável, além de eficiente.\n- a adoção de um modelo de boas práticas único em todos os processos de TI. — a norma traz princípios e não impõe um modelo de boas práticas."
   },
   {
@@ -130,13 +130,13 @@
     "capitulo": "01-governanca-de-ti",
     "enunciado": "A diretoria de um órgão definiu, por escrito, quem decide sobre a arquitetura e os investimentos em tecnologia e quem presta contas por essas decisões, para estimular o uso desejado da TI. Segundo Weill e colaboradores, o órgão tratou de:",
     "alternativas": [
-      "governança de TI, pela distribuição de direitos de decisão e de responsabilidades.",
-      "mapeamento de processos, pela representação do trabalho em notação comum.",
       "gestão de riscos, pelo registro das ameaças e das respostas planejadas.",
       "gestão de serviços de TI, pela definição dos acordos de nível de serviço.",
+      "mapeamento de processos, pela representação do trabalho em notação comum.",
+      "governança de TI, pela distribuição de direitos de decisão e de responsabilidades.",
       "gerenciamento de projetos, pela decomposição do escopo em pacotes de trabalho."
     ],
-    "correta": 0,
+    "correta": 3,
     "comentario": "Fato: para Weill, governança de TI é a estrutura de direitos de decisão e de responsabilidades que estimula o comportamento desejável no uso da TI.\nErro comum: achar que governar é executar a tecnologia; governar é definir quem decide e quem responde.\nPor que as demais estão erradas:\n- gerenciamento de projetos, pela decomposição do escopo em pacotes de trabalho. — isso é a EAP do PMBOK; a situação não descreve um projeto.\n- gestão de serviços de TI, pela definição dos acordos de nível de serviço. — acordos de nível de serviço fixam metas de entrega, não quem decide os investimentos.\n- mapeamento de processos, pela representação do trabalho em notação comum. — representar processos não distribui direitos de decisão.\n- gestão de riscos, pelo registro das ameaças e das respostas planejadas. — riscos são uma área de foco; a situação trata de decisões e prestação de contas."
   },
   {
@@ -144,14 +144,14 @@
     "capitulo": "01-governanca-de-ti",
     "enunciado": "Relacione os arranjos de decisão de Weill e Ross (coluna 1) com quem decide (coluna 2).\n\nColuna 1\n1. Monarquia de negócio\n2. Monarquia de TI\n3. Feudal\n4. Anarquia\n\nColuna 2\n( ) Cada unidade de negócio decide por si.\n( ) Os altos executivos decidem.\n( ) Indivíduos ou pequenos grupos decidem.\n( ) Os especialistas de TI decidem.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
     "alternativas": [
+      "1 – 4 – 3 – 2.",
       "1 – 3 – 2 – 4.",
-      "1 – 2 – 4 – 3.",
-      "2 – 1 – 3 – 4.",
-      "2 – 3 – 1 – 4.",
-      "3 – 1 – 4 – 2."
+      "3 – 1 – 4 – 2.",
+      "2 – 4 – 1 – 3.",
+      "1 – 2 – 3 – 4."
     ],
-    "correta": 4,
-    "comentario": "Fato: monarquia de negócio: altos executivos; monarquia de TI: especialistas de TI; feudal: cada unidade de negócio; anarquia: indivíduos ou pequenos grupos.\nErro comum: confundir feudal, em que cada unidade decide por si, com anarquia, em que decidem indivíduos ou pequenos grupos.\nPor que as demais estão erradas:\n- 1 – 2 – 4 – 3. — \"Cada unidade de negócio decide por si\" corresponde a Feudal; \"Os altos executivos decidem\" corresponde a Monarquia de negócio; \"Os especialistas de TI decidem\" corresponde a Monarquia de TI.\n- 1 – 3 – 2 – 4. — \"Cada unidade de negócio decide por si\" corresponde a Feudal; \"Os altos executivos decidem\" corresponde a Monarquia de negócio; \"Indivíduos ou pequenos grupos decidem\" corresponde a Anarquia; \"Os especialistas de TI decidem\" corresponde a Monarquia de TI.\n- 2 – 1 – 3 – 4. — \"Cada unidade de negócio decide por si\" corresponde a Feudal; \"Indivíduos ou pequenos grupos decidem\" corresponde a Anarquia; \"Os especialistas de TI decidem\" corresponde a Monarquia de TI.\n- 2 – 3 – 1 – 4. — \"Cada unidade de negócio decide por si\" corresponde a Feudal; \"Os altos executivos decidem\" corresponde a Monarquia de negócio; \"Indivíduos ou pequenos grupos decidem\" corresponde a Anarquia; \"Os especialistas de TI decidem\" corresponde a Monarquia de TI."
+    "correta": 2,
+    "comentario": "Fato: monarquia de negócio: altos executivos; monarquia de TI: especialistas de TI; feudal: cada unidade de negócio; anarquia: indivíduos ou pequenos grupos.\nErro comum: confundir feudal, em que cada unidade decide por si, com anarquia, em que decidem indivíduos ou pequenos grupos.\nPor que as demais estão erradas:\n- 1 – 3 – 2 – 4. — \"Cada unidade de negócio decide por si\" corresponde a Feudal; \"Os altos executivos decidem\" corresponde a Monarquia de negócio; \"Indivíduos ou pequenos grupos decidem\" corresponde a Anarquia; \"Os especialistas de TI decidem\" corresponde a Monarquia de TI.\n- 2 – 4 – 1 – 3. — \"Cada unidade de negócio decide por si\" corresponde a Feudal; \"Os altos executivos decidem\" corresponde a Monarquia de negócio; \"Indivíduos ou pequenos grupos decidem\" corresponde a Anarquia; \"Os especialistas de TI decidem\" corresponde a Monarquia de TI.\n- 1 – 4 – 3 – 2. — \"Cada unidade de negócio decide por si\" corresponde a Feudal; \"Os altos executivos decidem\" corresponde a Monarquia de negócio; \"Indivíduos ou pequenos grupos decidem\" corresponde a Anarquia.\n- 1 – 2 – 3 – 4. — \"Cada unidade de negócio decide por si\" corresponde a Feudal; \"Os altos executivos decidem\" corresponde a Monarquia de negócio; \"Indivíduos ou pequenos grupos decidem\" corresponde a Anarquia; \"Os especialistas de TI decidem\" corresponde a Monarquia de TI."
   },
   {
     "id": "G603",
@@ -159,9 +159,9 @@
     "enunciado": "Em uma organização, as decisões de infraestrutura são tomadas em conjunto pela área de TI e por um único outro grupo, os altos executivos. Na classificação de Weill e Ross, esse arranjo é:",
     "alternativas": [
       "o duopólio de TI.",
+      "a monarquia de negócio.",
       "o arranjo feudal.",
       "a monarquia de TI.",
-      "a monarquia de negócio.",
       "o arranjo federal."
     ],
     "correta": 0,
@@ -186,10 +186,10 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Pela manhã, vários usuários informam que o sistema de protocolo está fora do ar. A equipe reinicia o servidor e o serviço volta, mas a mesma falha se repete toda semana. Para identificar e eliminar a causa raiz das falhas repetidas, o processo mais adequado, no contexto da ITIL V3, é o de Gerenciamento de:",
     "alternativas": [
-      "Eventos.",
-      "Cumprimento de Requisição.",
       "Incidente.",
+      "Cumprimento de Requisição.",
       "Mudança.",
+      "Eventos.",
       "Problema."
     ],
     "correta": 4,
@@ -200,13 +200,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Um analista liga para o Service Desk informando que não consegue acessar o sistema de folha de pagamento desde ontem, embora acessasse normalmente até então. No contexto da ITIL V3, o processo mais adequado para restaurar o serviço o mais rápido possível é o de Gerenciamento de:",
     "alternativas": [
-      "Incidente.",
-      "Problema.",
       "Mudança.",
       "Cumprimento de Requisição.",
+      "Incidente.",
+      "Problema.",
       "Nível de Serviço."
     ],
-    "correta": 0,
+    "correta": 2,
     "comentario": "Fato: incidente é a interrupção não planejada ou a redução da qualidade de um serviço; o objetivo é restaurar a operação normal com a máxima rapidez.\nErro comum: achar que todo contato com o Service Desk é incidente; pedidos padronizados são requisições.\nPor que as demais estão erradas:\n- Problema. — busca a causa raiz, não a restauração imediata.\n- Cumprimento de Requisição. — atende pedidos padronizados, como redefinir uma senha; aqui houve interrupção de algo que funcionava.\n- Mudança. — controla a implantação de alterações.\n- Nível de Serviço. — negocia e monitora acordos de nível de serviço, sem tratar a falha em si."
   },
   {
@@ -214,13 +214,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Uma servidora solicita ao Service Desk a redefinição de sua senha de acesso, serviço padronizado e constante do catálogo. Segundo a ITIL V3, a solicitação deve ser tratada como:",
     "alternativas": [
+      "Mudança normal, avaliada pelo CAB.",
       "Incidente grave, no processo de Gerenciamento de Incidente.",
       "Problema, no processo de Gerenciamento de Problema.",
-      "Mudança normal, avaliada pelo CAB.",
-      "Requisição de serviço, no Cumprimento de Requisição.",
-      "Mudança emergencial, avaliada pelo ECAB."
+      "Mudança emergencial, avaliada pelo ECAB.",
+      "Requisição de serviço, no Cumprimento de Requisição."
     ],
-    "correta": 3,
+    "correta": 4,
     "comentario": "Fato: pedido de usuário por serviço padronizado (informação, conselho, redefinição de senha) é requisição de serviço e é tratado no Cumprimento de Requisição.\nPor que as demais estão erradas:\n- Incidente grave, no processo de Gerenciamento de Incidente. — não houve falha do serviço; trata-se de pedido padronizado.\n- Problema, no processo de Gerenciamento de Problema. — não há causa raiz a investigar.\n- Mudança emergencial, avaliada pelo ECAB. — emergencial é a mudança que precisa entrar o mais rápido possível, como para resolver incidente grave ou aplicar correção de segurança; não é o caso.\n- Mudança normal, avaliada pelo CAB. — o pedido é padronizado e pré-autorizado; o glossário cita a redefinição de senha também como exemplo de mudança padrão, que não passa pelo CAB."
   },
   {
@@ -240,29 +240,29 @@
   {
     "id": "G011",
     "capitulo": "02-itil-v3",
-    "enunciado": "Associe os processos da coluna 1 aos estágios do ciclo de vida da ITIL V3 da coluna 2.\n\nColuna 1\n1. Gerenciamento do Portfólio de Serviços\n2. Gerenciamento de Capacidade\n3. Gerenciamento de Liberação e Implantação\n4. Gerenciamento de Problema\n\nColuna 2\n( ) Estratégia de Serviço\n( ) Desenho de Serviço\n( ) Transição de Serviço\n( ) Operação de Serviço\n\nA ordem correta de preenchimento, de cima para baixo, é:",
+    "enunciado": "Associe os processos da coluna 1 aos estágios do ciclo de vida da ITIL V3 da coluna 2.\n\nColuna 1\n1. Gerenciamento do Portfólio de Serviços\n2. Gerenciamento de Capacidade\n3. Gerenciamento de Liberação e Implantação\n4. Gerenciamento de Problema\n\nColuna 2\n( ) Operação de Serviço\n( ) Estratégia de Serviço\n( ) Transição de Serviço\n( ) Desenho de Serviço\n\nA ordem correta de preenchimento, de cima para baixo, é:",
     "alternativas": [
+      "4 – 1 – 3 – 2.",
+      "4 – 2 – 1 – 3.",
+      "3 – 2 – 4 – 1.",
       "1 – 4 – 3 – 2.",
-      "2 – 4 – 3 – 1.",
-      "3 – 4 – 2 – 1.",
-      "4 – 2 – 3 – 1.",
-      "1 – 2 – 3 – 4."
+      "3 – 4 – 1 – 2."
     ],
-    "correta": 4,
-    "comentario": "Fato: portfólio de serviços = Estratégia; capacidade = Desenho; liberação e implantação = Transição; problema = Operação.\nPor que as demais estão erradas:\n- 3 – 4 – 2 – 1. — \"Estratégia de Serviço\" corresponde a Gerenciamento do Portfólio de Serviços; \"Desenho de Serviço\" corresponde a Gerenciamento de Capacidade; \"Transição de Serviço\" corresponde a Gerenciamento de Liberação e Implantação; \"Operação de Serviço\" corresponde a Gerenciamento de Problema.\n- 2 – 4 – 3 – 1. — \"Estratégia de Serviço\" corresponde a Gerenciamento do Portfólio de Serviços; \"Desenho de Serviço\" corresponde a Gerenciamento de Capacidade; \"Operação de Serviço\" corresponde a Gerenciamento de Problema.\n- 4 – 2 – 3 – 1. — \"Estratégia de Serviço\" corresponde a Gerenciamento do Portfólio de Serviços; \"Operação de Serviço\" corresponde a Gerenciamento de Problema.\n- 1 – 4 – 3 – 2. — \"Desenho de Serviço\" corresponde a Gerenciamento de Capacidade; \"Operação de Serviço\" corresponde a Gerenciamento de Problema."
+    "correta": 0,
+    "comentario": "Fato: portfólio de serviços = Estratégia; capacidade = Desenho; liberação e implantação = Transição; problema = Operação.\nPor que as demais estão erradas:\n- 3 – 2 – 4 – 1. — \"Operação de Serviço\" corresponde a Gerenciamento de Problema; \"Estratégia de Serviço\" corresponde a Gerenciamento do Portfólio de Serviços; \"Transição de Serviço\" corresponde a Gerenciamento de Liberação e Implantação; \"Desenho de Serviço\" corresponde a Gerenciamento de Capacidade.\n- 3 – 4 – 1 – 2. — \"Operação de Serviço\" corresponde a Gerenciamento de Problema; \"Estratégia de Serviço\" corresponde a Gerenciamento do Portfólio de Serviços; \"Transição de Serviço\" corresponde a Gerenciamento de Liberação e Implantação.\n- 4 – 2 – 1 – 3. — \"Estratégia de Serviço\" corresponde a Gerenciamento do Portfólio de Serviços; \"Transição de Serviço\" corresponde a Gerenciamento de Liberação e Implantação; \"Desenho de Serviço\" corresponde a Gerenciamento de Capacidade.\n- 1 – 4 – 3 – 2. — \"Operação de Serviço\" corresponde a Gerenciamento de Problema; \"Estratégia de Serviço\" corresponde a Gerenciamento do Portfólio de Serviços."
   },
   {
     "id": "G012",
     "capitulo": "02-itil-v3",
     "enunciado": "Sobre o Service Desk na ITIL V3, é correto afirmar, EXCETO:",
     "alternativas": [
-      "Registra e classifica incidentes e requisições de serviço.",
-      "É o ponto único de contato entre os usuários e a área de TI no dia a dia.",
       "É uma função da Operação de Serviço.",
-      "Pode ser organizado de forma local, centralizada ou virtual.",
-      "É um processo do Desenho de Serviço, responsável por projetar serviços."
+      "É um processo do Desenho de Serviço, responsável por projetar serviços.",
+      "É o ponto único de contato entre os usuários e a área de TI no dia a dia.",
+      "Registra e classifica incidentes e requisições de serviço.",
+      "Pode ser organizado de forma local, centralizada ou virtual."
     ],
-    "correta": 4,
+    "correta": 1,
     "comentario": "Fato: o Service Desk é uma função da Operação de Serviço e o ponto único de contato dos usuários; projetar serviços é papel do Desenho de Serviço.\nErro comum: tratar o Service Desk como processo.\nPor que as demais estão erradas:\n- É uma função da Operação de Serviço. — afirmação correta.\n- É o ponto único de contato entre os usuários e a área de TI no dia a dia. — afirmação correta.\n- Pode ser organizado de forma local, centralizada ou virtual. — afirmação correta.\n- Registra e classifica incidentes e requisições de serviço. — afirmação correta."
   },
   {
@@ -270,13 +270,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "É INCORRETO afirmar, sobre o Gerenciamento de Mudança na ITIL V3:",
     "alternativas": [
-      "A mudança padrão é pré-autorizada, de baixo risco e segue procedimento estabelecido.",
-      "A requisição de mudança (RFC) é a proposta formal de uma mudança, em papel ou em meio eletrônico.",
       "O Gerenciamento de Mudança integra a Transição de Serviço.",
+      "A mudança emergencial vai para a produção sem passar por avaliação, devido à urgência.",
       "O CAB assessora a avaliação e a priorização das mudanças.",
-      "A mudança emergencial vai para a produção sem passar por avaliação, devido à urgência."
+      "A requisição de mudança (RFC) é a proposta formal de uma mudança, em papel ou em meio eletrônico.",
+      "A mudança padrão é pré-autorizada, de baixo risco e segue procedimento estabelecido."
     ],
-    "correta": 4,
+    "correta": 1,
     "comentario": "Fato: a mudança emergencial segue procedimento específico do Gerenciamento de Mudança, e as decisões sobre ela cabem ao ECAB, subgrupo do CAB.\nErro comum: achar que urgência dispensa controle.\nPor que as demais estão erradas:\n- A requisição de mudança (RFC) é a proposta formal de uma mudança, em papel ou em meio eletrônico. — afirmação correta; o documento do ciclo de vida da mudança é o registro de mudança, não a RFC.\n- O CAB assessora a avaliação e a priorização das mudanças. — afirmação correta.\n- A mudança padrão é pré-autorizada, de baixo risco e segue procedimento estabelecido. — afirmação correta.\n- O Gerenciamento de Mudança integra a Transição de Serviço. — afirmação correta."
   },
   {
@@ -284,13 +284,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "A equipe de TI identificou a causa raiz de falhas recorrentes em um serviço, mas a correção definitiva só será possível no próximo semestre. Enquanto isso, os técnicos aplicam um procedimento que restaura o serviço sempre que a falha ocorre. Na ITIL V3, o problema com causa raiz identificada e solução de contorno documentada é denominado:",
     "alternativas": [
-      "Requisição de mudança (RFC), registrada no CMDB.",
-      "Incidente grave, registrado no catálogo de serviços.",
-      "Item de configuração, registrado no portfólio de serviços.",
       "Evento, registrado no Service Desk.",
-      "Erro conhecido, registrado na base de erros conhecidos."
+      "Item de configuração, registrado no portfólio de serviços.",
+      "Erro conhecido, registrado na base de erros conhecidos.",
+      "Requisição de mudança (RFC), registrada no CMDB.",
+      "Incidente grave, registrado no catálogo de serviços."
     ],
-    "correta": 4,
+    "correta": 2,
     "comentario": "Fato: erro conhecido é o problema com causa raiz identificada e solução de contorno; fica registrado no KEDB.\nErro comum: achar que a solução de contorno elimina o problema; ela só reduz ou elimina o impacto, e a causa raiz continua lá até ser corrigida.\nPor que as demais estão erradas:\n- Requisição de mudança (RFC), registrada no CMDB. — a RFC é a proposta formal de mudança; o CMDB guarda registros de configuração (atributos e relacionamentos dos itens de configuração).\n- Evento, registrado no Service Desk. — evento é mudança de estado relevante para a gestão de um serviço ou item de configuração, não um problema com causa conhecida.\n- Incidente grave, registrado no catálogo de serviços. — incidente grave é a categoria mais alta de impacto de um incidente, e o catálogo de serviços reúne informações sobre os serviços ativos.\n- Item de configuração, registrado no portfólio de serviços. — item de configuração é componente que precisa ser gerenciado para entregar o serviço, e o portfólio reúne serviços, não erros."
   },
   {
@@ -298,13 +298,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Na ITIL V3, o acordo firmado entre a área de TI e outra área interna da própria organização, que apoia a entrega de um serviço ao cliente, é denominado:",
     "alternativas": [
-      "Catálogo de serviços.",
       "Acordo de nível de serviço (SLA).",
-      "Contrato de apoio (UC).",
       "Acordo de nível operacional (OLA).",
+      "Catálogo de serviços.",
+      "Contrato de apoio (UC).",
       "Base de dados de gerenciamento de configuração (CMDB)."
     ],
-    "correta": 3,
+    "correta": 1,
     "comentario": "Fato: OLA é acordo interno entre áreas do provedor; SLA é com o cliente; contrato de apoio é com fornecedor externo.\nPor que as demais estão erradas:\n- Acordo de nível de serviço (SLA). — é firmado entre o provedor de serviços e o cliente.\n- Contrato de apoio (UC). — é firmado com um fornecedor externo.\n- Catálogo de serviços. — reúne informações sobre os serviços ativos, não é um acordo.\n- Base de dados de gerenciamento de configuração (CMDB). — armazena registros de configuração, com atributos e relacionamentos dos itens de configuração; não é acordo."
   },
   {
@@ -314,9 +314,9 @@
     "alternativas": [
       "Objetivo de tempo de recuperação do serviço (RTO).",
       "Objetivo de ponto de recuperação (RPO).",
-      "Acordo de nível operacional interno (OLA).",
       "Contrato de apoio com fornecedor.",
-      "Requisito de nível de serviço."
+      "Requisito de nível de serviço.",
+      "Acordo de nível operacional interno (OLA)."
     ],
     "correta": 1,
     "comentario": "Fato: o RPO é a quantidade máxima de dados que pode ser perdida quando o serviço é restaurado, expressa como um período de tempo anterior à falha; um RPO de um dia, por exemplo, pode ser sustentado por backups diários.\nErro comum: confundir RPO com o tempo de volta do serviço; esse é o RTO.\nPor que as demais estão erradas:\n- Objetivo de tempo de recuperação do serviço (RTO). — é o tempo máximo permitido para recuperar o serviço, não a quantidade de dados perdida.\n- Acordo de nível operacional interno (OLA). — é acordo entre o provedor e outra área da mesma organização.\n- Requisito de nível de serviço. — é a necessidade do cliente sobre um aspecto do serviço, base para negociar as metas.\n- Contrato de apoio com fornecedor. — é contrato com terceiro e define metas para sustentar os SLAs."
@@ -326,13 +326,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Na ITIL v3, o estágio Desenho de Serviço contém todos os processos a seguir, EXCETO:",
     "alternativas": [
+      "Gerenciamento de Fornecedores.",
       "Gerenciamento Financeiro de TI.",
-      "Gerenciamento da Capacidade.",
-      "Gerenciamento do Catálogo de Serviços.",
       "Gerenciamento da Segurança da Informação.",
-      "Gerenciamento de Fornecedores."
+      "Gerenciamento do Catálogo de Serviços.",
+      "Gerenciamento da Capacidade."
     ],
-    "correta": 0,
+    "correta": 1,
     "comentario": "Fato: o Gerenciamento Financeiro para Serviços de TI pertence à Estratégia de Serviço, junto de estratégia, portfólio, demanda e relacionamento com o negócio.\nErro comum: achar que tudo o que envolve custo e orçamento é desenho; o desenho projeta serviços, processos e políticas.\nPor que as demais estão erradas:\n- Gerenciamento da Capacidade. — é processo do Desenho.\n- Gerenciamento de Fornecedores. — é processo do Desenho.\n- Gerenciamento do Catálogo de Serviços. — é processo do Desenho; o portfólio é que é da Estratégia.\n- Gerenciamento da Segurança da Informação. — é processo do Desenho."
   },
   {
@@ -354,13 +354,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Uma falha grave atinge o módulo de fechamento anual de um sistema, que só voltará a ser usado daqui a oito meses. Na ITIL v3, o registro desse incidente combina:",
     "alternativas": [
-      "impacto médio e urgência alta.",
-      "impacto alto e urgência alta.",
-      "impacto baixo e urgência baixa.",
       "impacto alto e urgência baixa.",
-      "impacto baixo e urgência alta."
+      "impacto médio e urgência alta.",
+      "impacto baixo e urgência alta.",
+      "impacto alto e urgência alta.",
+      "impacto baixo e urgência baixa."
     ],
-    "correta": 3,
+    "correta": 0,
     "comentario": "Fato: impacto mede o efeito sobre o negócio; urgência mede o tempo até esse efeito ser significativo. Os dois definem a prioridade.\nErro comum: tratar impacto e urgência como a mesma coisa.\nPor que as demais estão erradas:\n- impacto alto e urgência alta. — o efeito só chega em oito meses, então a urgência não é alta agora.\n- impacto baixo e urgência alta. — inverte os conceitos: a falha é grave e o prazo é longo.\n- impacto baixo e urgência baixa. — a falha é grave para o fechamento anual, logo o impacto não é baixo.\n- impacto médio e urgência alta. — o enunciado diz que o efeito é distante, o que contraria a urgência alta."
   },
   {
@@ -370,11 +370,11 @@
     "alternativas": [
       "abertura de problema e escalonamento hierárquico.",
       "escalonamento hierárquico e escalonamento funcional.",
-      "escalonamento hierárquico e solução de contorno.",
+      "escalonamento funcional e escalonamento hierárquico.",
       "escalonamento funcional e requisição de mudança.",
-      "escalonamento funcional e escalonamento hierárquico."
+      "escalonamento hierárquico e solução de contorno."
     ],
-    "correta": 4,
+    "correta": 2,
     "comentario": "Fato: o escalonamento funcional leva o caso a uma equipe com mais especialização; o hierárquico informa ou envolve a gerência.\nErro comum: trocar os dois tipos de escalonamento.\nPor que as demais estão erradas:\n- escalonamento hierárquico e escalonamento funcional. — a ordem está trocada: ir ao especialista é funcional e avisar o gerente é hierárquico.\n- escalonamento funcional e requisição de mudança. — avisar o gerente sobre o prazo não abre uma requisição de mudança.\n- abertura de problema e escalonamento hierárquico. — transferir o incidente a especialistas não transforma o registro em problema.\n- escalonamento hierárquico e solução de contorno. — nenhum dos fatos narrados é uma solução de contorno, e o primeiro é funcional."
   },
   {
@@ -382,13 +382,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Uma equipe precisa fornecer um equipamento padrão a um funcionário recém-contratado, tarefa repetitiva, de baixo risco e com procedimento definido. Na ITIL v3, o tipo de mudança aplicável é a mudança:",
     "alternativas": [
-      "padrão, pré-autorizada e sem exigência de RFC a cada execução.",
-      "emergencial, sem autorização prévia, para atender o recém-contratado.",
       "normal, com RFC e avaliação do CAB a cada execução.",
       "normal, sem registro, por se tratar de tarefa de baixo risco.",
-      "emergencial, com decisão do ECAB antes da execução."
+      "emergencial, com decisão do ECAB antes da execução.",
+      "emergencial, sem autorização prévia, para atender o recém-contratado.",
+      "padrão, pré-autorizada e sem exigência de RFC a cada execução."
     ],
-    "correta": 0,
+    "correta": 4,
     "comentario": "Fato: a mudança padrão é pré-autorizada, de baixo risco e relativamente comum, segue procedimento ou instrução de trabalho e não exige RFC; o registro e o acompanhamento usam outro mecanismo, como a requisição de serviço.\nErro comum: achar que toda mudança passa pelo CAB a cada vez.\nPor que as demais estão erradas:\n- normal, com RFC e avaliação do CAB a cada execução. — a mudança normal segue as etapas completas do processo, o que não é o caso de uma tarefa repetitiva e pré-autorizada.\n- emergencial, com decisão do ECAB antes da execução. — emergencial é a que precisa entrar o mais rápido possível, como para resolver incidente grave; não é o caso.\n- normal, sem registro, por se tratar de tarefa de baixo risco. — a mudança normal segue as etapas do processo, com registro.\n- emergencial, sem autorização prévia, para atender o recém-contratado. — não há emergência, e a mudança emergencial também passa por decisão."
   },
   {
@@ -396,8 +396,8 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Na ITIL v3, o local em que ficam armazenadas, de forma segura, as versões definitivas e autorizadas de todos os itens de configuração de software recebe o nome de:",
     "alternativas": [
-      "lista de serviços aposentados.",
       "base de dados de gerenciamento de configuração (CMDB).",
+      "lista de serviços aposentados.",
       "base de dados de erros conhecidos (KEDB).",
       "biblioteca de mídia definitiva (DML).",
       "sistema de gerenciamento do conhecimento de serviço (SKMS)."
@@ -424,13 +424,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Uma organização mantém uma instalação compartilhada com computadores e rede, mas com hardware e software ainda a configurar e dados a restaurar após um desastre, com recuperação típica de um a três dias. Na ITIL v3, essa opção de recuperação é a:",
     "alternativas": [
-      "rápida, também chamada de hot standby.",
       "manual, em que o negócio opera sem os serviços de TI.",
       "imediata, também chamada de hot standby.",
-      "intermediária, também chamada de warm standby.",
-      "gradual, também chamada de cold standby."
+      "gradual, também chamada de cold standby.",
+      "rápida, também chamada de hot standby.",
+      "intermediária, também chamada de warm standby."
     ],
-    "correta": 3,
+    "correta": 4,
     "comentario": "Fato: a recuperação intermediária (warm standby) usa instalação compartilhada, com sistemas e rede; hardware e software precisam ser configurados e os dados restaurados, em geral em um a três dias.\nErro comum: achar que toda recuperação com instalação reserva é hot standby.\nPor que as demais estão erradas:\n- imediata, também chamada de hot standby. — recupera o serviço sem perda significativa, com espelhamento e balanceamento de carga.\n- rápida, também chamada de hot standby. — usa instalação dedicada já configurada, e a recuperação em geral leva até 24 horas.\n- gradual, também chamada de cold standby. — a instalação não tem computadores e a recuperação leva em geral mais de três dias.\n- manual, em que o negócio opera sem os serviços de TI. — é a solução de contorno manual, sem instalação reserva de TI."
   },
   {
@@ -438,13 +438,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Na ITIL v3, o modelo de Service Desk em que chamados passam entre grupos de suporte em fusos horários diferentes, para atender 24 horas por dia, é o:",
     "alternativas": [
-      "service desk centralizado.",
-      "service desk virtual.",
-      "service desk especializado.",
       "service desk local.",
-      "follow the sun."
+      "service desk centralizado.",
+      "follow the sun.",
+      "service desk virtual.",
+      "service desk especializado."
     ],
-    "correta": 4,
+    "correta": 2,
     "comentario": "Fato: no follow the sun, grupos de vários fusos se revezam para oferecer atendimento contínuo.\nErro comum: achar que atendimento de 24 horas exige turnos em uma central única.\nPor que as demais estão erradas:\n- service desk local. — o local fica junto dos usuários que atende.\n- service desk virtual. — o virtual usa tecnologia para que locais de suporte dispersos pareçam um só; a passagem por fusos é o que define o follow the sun.\n- service desk centralizado. — o centralizado atende vários locais de usuários a partir de um local de suporte.\n- service desk especializado. — não é a classificação por localização que descreve o revezamento por fusos."
   },
   {
@@ -452,13 +452,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Na ITIL v3, a implantação limitada de um serviço, liberação ou processo no ambiente de produção, usada para reduzir risco e obter retorno e aceitação dos usuários, é denominada:",
     "alternativas": [
-      "janela de mudança.",
+      "piloto.",
       "linha de base.",
-      "mudança padrão.",
+      "janela de mudança.",
       "back-out.",
-      "piloto."
+      "mudança padrão."
     ],
-    "correta": 4,
+    "correta": 0,
     "comentario": "Fato: o piloto é uma implantação limitada no ambiente real, para reduzir risco e obter retorno e aceitação dos usuários.\nErro comum: confundir o piloto com a janela de mudança; esta é o período acordado para implementar mudanças.\nPor que as demais estão erradas:\n- mudança padrão. — é a mudança pré-autorizada e de baixo risco, não uma implantação limitada.\n- linha de base. — é a fotografia usada como referência, como a configuração acordada.\n- back-out. — é restaurar o serviço para a linha de base anterior quando a mudança falha.\n- janela de mudança. — é o período regular e acordado em que mudanças podem ser implementadas com impacto mínimo."
   },
   {
@@ -467,12 +467,12 @@
     "enunciado": "Uma mudança falhou durante a implantação, e a equipe restaurou o serviço para a linha de base anterior. Na ITIL v3, essa atividade é denominada:",
     "alternativas": [
       "janela de mudança.",
+      "back-out.",
       "piloto.",
       "solução de contorno.",
-      "back-out.",
       "escalonamento hierárquico."
     ],
-    "correta": 3,
+    "correta": 1,
     "comentario": "Fato: o back-out restaura um serviço ou item de configuração a uma linha de base anterior, e é usado como forma de remediação quando a mudança ou liberação não tem sucesso.\nErro comum: confundir back-out com solução de contorno; esta reduz o impacto de um incidente ou problema quando ainda não há resolução completa.\nPor que as demais estão erradas:\n- escalonamento hierárquico. — envolve níveis mais altos da gerência.\n- solução de contorno. — reduz ou elimina o impacto de um incidente ou problema sem resolução completa, como reiniciar um item de configuração.\n- piloto. — é uma implantação limitada.\n- janela de mudança. — é o período acordado para implantar mudanças."
   },
   {
@@ -481,8 +481,8 @@
     "enunciado": "Os quatro elementos que a ITIL v3 considera no Desenho de Serviço, conhecidos como 4 Ps, são:",
     "alternativas": [
       "pessoas, processos, produtos e parceiros.",
-      "perspectiva, posição, planos e padrões.",
       "pessoas, processos, preços e parceiros.",
+      "perspectiva, posição, planos e padrões.",
       "planejar, fazer, verificar e agir.",
       "portfólio, processos, projetos e pessoas."
     ],
@@ -494,13 +494,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Sobre o portfólio de serviços na ITIL v3, é correto afirmar que ele:",
     "alternativas": [
-      "tem o pipeline como parte do catálogo, publicado aos clientes.",
-      "é uma parte do catálogo, formada pelos serviços ativos.",
-      "inclui pipeline, catálogo e serviços aposentados.",
+      "é mantido pelo Gerenciamento do Nível de Serviço.",
       "contém os serviços visíveis ao cliente, sem os de apoio.",
-      "é mantido pelo Gerenciamento do Nível de Serviço."
+      "tem o pipeline como parte do catálogo, publicado aos clientes.",
+      "inclui pipeline, catálogo e serviços aposentados.",
+      "é uma parte do catálogo, formada pelos serviços ativos."
     ],
-    "correta": 2,
+    "correta": 3,
     "comentario": "Fato: o portfólio é o conjunto completo de serviços do provedor e se divide em pipeline (propostos ou em desenvolvimento), catálogo (ativos ou disponíveis para implantação) e serviços aposentados.\nErro comum: tratar catálogo e portfólio como sinônimos.\nPor que as demais estão erradas:\n- é uma parte do catálogo, formada pelos serviços ativos. — inverte a relação: o catálogo é que faz parte do portfólio.\n- contém os serviços visíveis ao cliente, sem os de apoio. — o portfólio é o conjunto completo, e o próprio catálogo inclui serviços de apoio.\n- tem o pipeline como parte do catálogo, publicado aos clientes. — o pipeline é parte do portfólio e em geral não é publicado aos clientes.\n- é mantido pelo Gerenciamento do Nível de Serviço. — o portfólio é gerido pelo Gerenciamento do Portfólio de Serviços, da Estratégia."
   },
   {
@@ -508,13 +508,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Gerenciar o ambiente físico em que fica a infraestrutura de TI, como energia, refrigeração e controle de acesso ao prédio, é atribuição da gerência de instalações, que na ITIL v3 integra a função:",
     "alternativas": [
-      "Service Desk.",
       "Operações de TI.",
       "Gerência de Aplicações.",
-      "Melhoria Contínua de Serviço.",
-      "Gerência Técnica."
+      "Gerência Técnica.",
+      "Service Desk.",
+      "Melhoria Contínua de Serviço."
     ],
-    "correta": 1,
+    "correta": 0,
     "comentario": "Fato: a gestão de Operações de TI executa as atividades diárias e inclui o controle de operações e a gerência de instalações.\nErro comum: achar que a infraestrutura física é da Gerência Técnica; ela cuida das habilidades técnicas e da gestão da infraestrutura.\nPor que as demais estão erradas:\n- Service Desk. — é o ponto único de contato com os usuários.\n- Gerência Técnica. — fornece habilidades técnicas e gerencia a infraestrutura, mas a gerência de instalações integra Operações de TI.\n- Gerência de Aplicações. — gerencia as aplicações ao longo do ciclo de vida.\n- Melhoria Contínua de Serviço. — é um estágio do ciclo de vida, e não uma função da Operação."
   },
   {
@@ -522,13 +522,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "O sistema de monitoramento emite um alerta porque o uso de disco de um servidor chegou a 90%, sem que nenhum serviço tenha sido afetado até o momento. Na ITIL v3, essa ocorrência é, antes de tudo, um(a):",
     "alternativas": [
-      "mudança emergencial.",
-      "problema.",
       "evento.",
+      "incidente grave.",
+      "mudança emergencial.",
       "requisição de serviço.",
-      "incidente grave."
+      "problema."
     ],
-    "correta": 2,
+    "correta": 0,
     "comentario": "Fato: evento é uma mudança de estado relevante para a gestão de um serviço ou item de configuração, e o termo também designa o alerta ou a notificação; os eventos muitas vezes levam ao registro de incidentes.\nErro comum: achar que todo alerta já é incidente.\nPor que as demais estão erradas:\n- incidente grave. — é a categoria mais alta de impacto, com interrupção significativa do negócio, o que não ocorreu.\n- problema. — é a causa de um ou mais incidentes, e nenhum incidente foi registrado.\n- requisição de serviço. — é pedido formal de um usuário, e aqui o aviso partiu da ferramenta de monitoramento.\n- mudança emergencial. — é a que precisa entrar o mais rápido possível, e nada foi alterado."
   },
   {
@@ -536,13 +536,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Na ITIL v3, o indicador-chave de desempenho (KPI) é usado para:",
     "alternativas": [
-      "registrar as oportunidades de melhoria em um banco de dados.",
-      "definir a prioridade dos incidentes.",
+      "medir se um fator crítico de sucesso foi atingido.",
       "autorizar as mudanças emergenciais.",
+      "definir a prioridade dos incidentes.",
       "negociar as metas de nível de serviço com o cliente.",
-      "medir se um fator crítico de sucesso foi atingido."
+      "registrar as oportunidades de melhoria em um banco de dados."
     ],
-    "correta": 4,
+    "correta": 0,
     "comentario": "Fato: os KPIs medem a realização de cada fator crítico de sucesso (CSF); por exemplo, a redução percentual de mudanças que causam incidentes mede o CSF de proteger os serviços ao fazer mudanças.\nErro comum: confundir KPI com CSF; o CSF é o que precisa acontecer para dar certo, e o KPI é a métrica que mede se aconteceu.\nPor que as demais estão erradas:\n- negociar as metas de nível de serviço com o cliente. — é papel do Gerenciamento do Nível de Serviço.\n- registrar as oportunidades de melhoria em um banco de dados. — é função do registro de CSI.\n- definir a prioridade dos incidentes. — a prioridade decorre de impacto e urgência.\n- autorizar as mudanças emergenciais. — é decisão do ECAB."
   },
   {
@@ -550,13 +550,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Um órgão que adota a ITIL 4 precisa adquirir servidores e desenvolver um módulo para que os componentes de um novo serviço estejam disponíveis quando necessário. Na cadeia de valor de serviço, essa é a atividade:",
     "alternativas": [
-      "entrega e suporte.",
       "planejar.",
       "engajar.",
-      "desenho e transição.",
-      "obter ou construir."
+      "obter ou construir.",
+      "entrega e suporte.",
+      "desenho e transição."
     ],
-    "correta": 4,
+    "correta": 2,
     "comentario": "Fato: obter ou construir assegura que os componentes, como hardware, software e serviços, estejam disponíveis quando e onde forem necessários.\nPor que as demais estão erradas:\n- desenho e transição. — cuida de os produtos e serviços atenderem às expectativas das partes interessadas.\n- entrega e suporte. — opera e apoia o que já está disponível.\n- engajar. — trata do relacionamento com as partes interessadas.\n- planejar. — define direção, planos, políticas e padrões."
   },
   {
@@ -578,10 +578,10 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Antes de substituir o processo de atendimento, uma equipe levanta o que já funciona e pode ser reaproveitado, em vez de recomeçar do zero. Ela aplica o princípio orientador da ITIL 4:",
     "alternativas": [
-      "otimize e automatize.",
-      "progrida iterativamente, com feedback.",
       "foco no valor.",
+      "otimize e automatize.",
       "mantenha simples e prático.",
+      "progrida iterativamente, com feedback.",
       "comece de onde você está."
     ],
     "correta": 4,
@@ -592,10 +592,10 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Na ITIL 4, ao desenhar um serviço, uma prefeitura avalia os contratos com o provedor de nuvem e o grau de integração com ele. Essa análise pertence à dimensão:",
     "alternativas": [
-      "organizações e pessoas.",
-      "fluxos de valor e processos.",
       "governança e conformidade.",
+      "fluxos de valor e processos.",
       "informação e tecnologia.",
+      "organizações e pessoas.",
       "parceiros e fornecedores."
     ],
     "correta": 4,
@@ -606,25 +606,25 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Um candidato comparou a ITIL v3 com a ITIL 4. Assinale a comparação correta.",
     "alternativas": [
-      "A v3 tem 34 práticas; a 4 trocou as práticas por processos e quatro funções.",
-      "As duas têm a mesma estrutura, e a 4 traduziu os nomes dos processos da v3.",
       "A 4 deixou o conceito de valor e passou a tratar de operação de infraestrutura.",
-      "A v3 usa a cadeia de valor de seis atividades; a 4 adotou o ciclo de cinco estágios.",
-      "A v3 organiza por ciclo de vida de cinco estágios; a 4, pelo sistema de valor de serviço."
+      "As duas têm a mesma estrutura, e a 4 traduziu os nomes dos processos da v3.",
+      "A v3 tem 34 práticas; a 4 trocou as práticas por processos e quatro funções.",
+      "A v3 organiza por ciclo de vida de cinco estágios; a 4, pelo sistema de valor de serviço.",
+      "A v3 usa a cadeia de valor de seis atividades; a 4 adotou o ciclo de cinco estágios."
     ],
-    "correta": 4,
-    "comentario": "Certa: a mudança central é do ciclo de vida para o sistema de valor de serviço, com a cadeia de valor no meio. As outras: as 34 práticas são da ITIL 4, enquanto a v3 fala em processos e funções; a cadeia de seis atividades é da 4 e os cinco estágios são da v3; a estrutura mudou, não só os nomes; o valor é o foco declarado da ITIL 4.\nPor que as demais estão erradas:\n- A v3 tem 34 práticas; a 4 trocou as práticas por processos e quatro funções. — as 34 práticas são da ITIL 4; processos e funções são da v3.\n- A v3 usa a cadeia de valor de seis atividades; a 4 adotou o ciclo de cinco estágios. — a cadeia de seis atividades é da ITIL 4 e os cinco estágios são da v3.\n- As duas têm a mesma estrutura, e a 4 traduziu os nomes dos processos da v3. — a estrutura mudou, não só os nomes.\n- A 4 deixou o conceito de valor e passou a tratar de operação de infraestrutura. — o valor é o foco declarado da ITIL 4."
+    "correta": 3,
+    "comentario": "Fato: a mudança central é do ciclo de vida para o sistema de valor de serviço, com a cadeia de valor no meio.\nPor que as demais estão erradas:\n- A v3 tem 34 práticas; a 4 trocou as práticas por processos e quatro funções. — as 34 práticas são da ITIL 4; processos e funções são da v3.\n- A v3 usa a cadeia de valor de seis atividades; a 4 adotou o ciclo de cinco estágios. — a cadeia de seis atividades é da ITIL 4 e os cinco estágios são da v3.\n- As duas têm a mesma estrutura, e a 4 traduziu os nomes dos processos da v3. — a estrutura mudou, não só os nomes.\n- A 4 deixou o conceito de valor e passou a tratar de operação de infraestrutura. — o valor é o foco declarado da ITIL 4."
   },
   {
     "id": "G123",
     "capitulo": "02-itil-v3",
     "enunciado": "Uma equipe que adota a ITIL 4 quer saber em que categoria está a gestão de problemas. Ela é:",
     "alternativas": [
-      "um dos sete princípios orientadores.",
+      "uma das quatro dimensões do serviço.",
       "uma prática de gerenciamento de serviços.",
-      "uma atividade da cadeia de valor.",
       "um estágio do ciclo de vida do serviço.",
-      "uma das quatro dimensões do serviço."
+      "um dos sete princípios orientadores.",
+      "uma atividade da cadeia de valor."
     ],
     "correta": 1,
     "comentario": "Fato: o que a v3 chamava de processo passou a ser tratado como prática, e a de problemas está no grupo de gerenciamento de serviços.\nErro comum: chamar de atividade da cadeia de valor o que é prática.\nPor que as demais estão erradas:\n- uma atividade da cadeia de valor. — as seis atividades são planejar, melhorar, engajar, desenho e transição, obter ou construir, e entrega e suporte.\n- um dos sete princípios orientadores. — os princípios são orientações, como foco no valor.\n- uma das quatro dimensões do serviço. — as dimensões são perspectivas, como pessoas e tecnologia.\n- um estágio do ciclo de vida do serviço. — estágios do ciclo de vida são a organização da v3."
@@ -634,13 +634,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Uma secretaria quer trocar o atendimento que só registra e conserta falhas técnicas por um ponto único de contato, que receba incidentes e requisições e mantenha os usuários informados. Na terminologia da ITIL v3, a secretaria está implantando:",
     "alternativas": [
-      "uma Coordenação do Desenho, processo do Desenho.",
       "um Gerenciamento de Problema, processo da Operação.",
       "um Help Desk, voltado ao conserto de falhas técnicas.",
+      "um Service Desk, função da Operação de Serviço.",
       "uma Gerência Técnica, função da Operação de Serviço.",
-      "um Service Desk, função da Operação de Serviço."
+      "uma Coordenação do Desenho, processo do Desenho."
     ],
-    "correta": 4,
+    "correta": 2,
     "comentario": "Fato: o Service Desk é o ponto único de contato entre o provedor e os usuários e trata incidentes, requisições e a comunicação; o help desk, no uso de mercado, é mais voltado a consertar problemas técnicos.\nErro comum: tratar Help Desk e Service Desk como a mesma coisa.\nPor que as demais estão erradas:\n- um Help Desk, voltado ao conserto de falhas técnicas. — é o atendimento que ela quer deixar: mais técnico e sem o papel de ponto único.\n- uma Gerência Técnica, função da Operação de Serviço. — fornece habilidades técnicas e cuida da infraestrutura; não é o ponto de contato.\n- um Gerenciamento de Problema, processo da Operação. — investiga causas de incidentes; não recebe os pedidos dos usuários.\n- uma Coordenação do Desenho, processo do Desenho. — coordena o projeto de serviços novos ou alterados."
   },
   {
@@ -648,13 +648,13 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Três unidades de um estado deixam de ter equipes de TI próprias e passam a ser atendidas por um único centro de serviços, que pertence ao mesmo governo. Na ITIL v3, esse centro é um provedor de serviços do tipo:",
     "alternativas": [
-      "II, unidade de serviços compartilhados.",
-      "IV, consórcio de fornecedores contratados.",
       "I, por continuar sendo parte do governo.",
       "I, provedor interno de cada unidade.",
+      "II, unidade de serviços compartilhados.",
+      "IV, consórcio de fornecedores contratados.",
       "III, provedor externo à organização."
     ],
-    "correta": 0,
+    "correta": 2,
     "comentario": "Fato: Tipo I é o provedor interno de uma unidade de negócio; Tipo II, o interno que atende mais de uma unidade; Tipo III, o que atende clientes externos.\nErro comum: chamar de externo um centro que é da própria organização.\nPor que as demais estão erradas:\n- I, provedor interno de cada unidade. — o Tipo I fica dentro de uma unidade de negócio e serve a ela.\n- III, provedor externo à organização. — o centro pertence ao mesmo governo, e não a outra organização.\n- IV, consórcio de fornecedores contratados. — a ITIL v3 classifica três tipos, e não há o quarto.\n- I, por continuar sendo parte do governo. — ser interno não basta: atender mais de uma unidade é o que define o Tipo II."
   },
   {
@@ -662,28 +662,28 @@
     "capitulo": "02-itil-v3",
     "enunciado": "Um usuário pergunta como anexar um arquivo no sistema, sem que haja falha alguma. Sobre a classificação desse contato, assinale a alternativa correta.",
     "alternativas": [
-      "Na ITIL v3 é evento; a definição da ISO/IEC 20000-1:2005 admite tratar essa pergunta como problema.",
-      "Na ITIL v3 é problema; a definição da ISO/IEC 20000-1:2005 admite tratar essa pergunta como mudança.",
       "Na ITIL v3 é mudança padrão; a definição da ISO/IEC 20000-1:2005 trata essa pergunta como liberação.",
+      "Na ITIL v3 é incidente; a definição da ISO/IEC 20000-1:2005 trata essa pergunta como requisição de serviço.",
       "Na ITIL v3 é requisição de serviço; a definição da ISO/IEC 20000-1:2005 admite tratar essa pergunta como incidente.",
-      "Na ITIL v3 é incidente; a definição da ISO/IEC 20000-1:2005 trata essa pergunta como requisição de serviço."
+      "Na ITIL v3 é problema; a definição da ISO/IEC 20000-1:2005 admite tratar essa pergunta como mudança.",
+      "Na ITIL v3 é evento; a definição da ISO/IEC 20000-1:2005 admite tratar essa pergunta como problema."
     ],
-    "correta": 3,
+    "correta": 2,
     "comentario": "Fato: na ITIL v3, pedido de informação é requisição de serviço; já a nota da definição de incidente da ISO/IEC 20000-1:2005 diz que ele pode incluir perguntas do tipo \"como eu faço...?\".\nErro comum: levar a definição da norma para uma questão que cita a ITIL v3.\nPor que as demais estão erradas:\n- Na ITIL v3 é incidente; a definição da ISO/IEC 20000-1:2005 trata essa pergunta como requisição de serviço. — as duas referências estão trocadas.\n- Na ITIL v3 é problema; a definição da ISO/IEC 20000-1:2005 admite tratar essa pergunta como mudança. — não há causa a investigar nem alteração a controlar.\n- Na ITIL v3 é evento; a definição da ISO/IEC 20000-1:2005 admite tratar essa pergunta como problema. — evento é mudança de estado, e problema é causa de incidentes.\n- Na ITIL v3 é mudança padrão; a definição da ISO/IEC 20000-1:2005 trata essa pergunta como liberação. — nada é alterado nem implantado."
   },
   {
     "id": "G608",
     "capitulo": "02-itil-v3",
-    "enunciado": "Julgue as afirmativas sobre a ITIL v3 e assinale V, se verdadeiras, ou F, se falsas.\n\n( ) O ciclo de vida do serviço tem cinco estágios.\n( ) O Gerenciamento do Catálogo de Serviços é processo da Estratégia de Serviço.\n( ) A análise de impacto no negócio ajuda a definir os requisitos de recuperação dos serviços.\n( ) O Service Desk é um processo da Transição de Serviço.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
+    "enunciado": "Julgue as afirmativas sobre a ITIL v3 e assinale V, se verdadeiras, ou F, se falsas.\n\n( ) O Gerenciamento do Catálogo de Serviços é processo da Estratégia de Serviço.\n( ) O Service Desk é um processo da Transição de Serviço.\n( ) O ciclo de vida do serviço tem cinco estágios.\n( ) A análise de impacto no negócio ajuda a definir os requisitos de recuperação dos serviços.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
     "alternativas": [
-      "F – V – F – V.",
-      "V – F – F – F.",
+      "V – F – F – V.",
+      "F – V – F – F.",
       "F – F – V – F.",
-      "F – F – F – V.",
-      "V – F – V – F."
+      "F – F – V – V.",
+      "F – F – F – V."
     ],
-    "correta": 4,
-    "comentario": "Fato: são cinco estágios; o catálogo é do Desenho; a BIA define requisitos de recuperação; o Service Desk é função da Operação.\nErro comum: colocar o catálogo na Estratégia junto do portfólio.\nPor que as demais estão erradas:\n- V – F – F – F. — \"A análise de impacto no negócio ajuda a definir os requisitos de recuperação dos serviços\" é verdadeira.\n- F – V – F – V. — \"O ciclo de vida do serviço tem cinco estágios\" é verdadeira; \"O Gerenciamento do Catálogo de Serviços é processo da Estratégia de Serviço\" é falsa; \"A análise de impacto no negócio ajuda a definir os requisitos de recuperação dos serviços\" é verdadeira; \"O Service Desk é um processo da Transição de Serviço\" é falsa.\n- F – F – F – V. — \"O ciclo de vida do serviço tem cinco estágios\" é verdadeira; \"A análise de impacto no negócio ajuda a definir os requisitos de recuperação dos serviços\" é verdadeira; \"O Service Desk é um processo da Transição de Serviço\" é falsa.\n- F – F – V – F. — \"O ciclo de vida do serviço tem cinco estágios\" é verdadeira."
+    "correta": 3,
+    "comentario": "Fato: são cinco estágios; o catálogo é do Desenho; a BIA define requisitos de recuperação; o Service Desk é função da Operação.\nErro comum: colocar o catálogo na Estratégia junto do portfólio.\nPor que as demais estão erradas:\n- F – F – F – V. — \"O ciclo de vida do serviço tem cinco estágios\" é verdadeira.\n- F – F – V – F. — \"A análise de impacto no negócio ajuda a definir os requisitos de recuperação dos serviços\" é verdadeira.\n- V – F – F – V. — \"O Gerenciamento do Catálogo de Serviços é processo da Estratégia de Serviço\" é falsa; \"O ciclo de vida do serviço tem cinco estágios\" é verdadeira.\n- F – V – F – F. — \"O Service Desk é um processo da Transição de Serviço\" é falsa; \"O ciclo de vida do serviço tem cinco estágios\" é verdadeira; \"A análise de impacto no negócio ajuda a definir os requisitos de recuperação dos serviços\" é verdadeira."
   },
   {
     "id": "G016",
@@ -691,12 +691,12 @@
     "enunciado": "Sobre o objeto da norma ISO/IEC 20000, é correto afirmar que ela:",
     "alternativas": [
       "certifica os profissionais que atuam no atendimento de TI.",
-      "define os processos do ciclo de vida do software.",
-      "especifica requisitos de um sistema de segurança da informação.",
       "avalia características de qualidade de um produto de software.",
-      "é baseada em processos e não se destina à avaliação de produtos."
+      "é baseada em processos e não se destina à avaliação de produtos.",
+      "especifica requisitos de um sistema de segurança da informação.",
+      "define os processos do ciclo de vida do software."
     ],
-    "correta": 4,
+    "correta": 2,
     "comentario": "Fato: a norma avalia como a organização gerencia serviços de TI; para qualidade de produto de software, a referência cobrada é a ISO/IEC 9126.\nErro comum: usar a ISO/IEC 20000 para avaliar um software antes da entrega.\nPor que as demais estão erradas:\n- avalia características de qualidade de um produto de software. — isso é papel da ISO/IEC 9126; a 20000 trata de gestão de serviços.\n- define os processos do ciclo de vida do software. — ciclo de vida de software é assunto da ISO/IEC 12207.\n- especifica requisitos de um sistema de segurança da informação. — esse é o objeto da ISO/IEC 27001.\n- certifica os profissionais que atuam no atendimento de TI. — a certificação pela 20000 é da organização."
   },
   {
@@ -718,27 +718,27 @@
     "capitulo": "03-iso-iec-20000",
     "enunciado": "Associe os grupos de processos da ISO/IEC 20000 (edição 2005) da coluna 1 aos processos da coluna 2.\n\nColuna 1\n1. Resolução\n2. Controle\n3. Relacionamento\n4. Entrega\n\nColuna 2\n( ) Gerenciamento de configuração e de mudança.\n( ) Gerenciamento de incidente e de problema.\n( ) Gerenciamento de nível de serviço e de capacidade.\n( ) Gerenciamento de fornecedores.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
     "alternativas": [
-      "2 – 4 – 1 – 3.",
+      "3 – 1 – 4 – 2.",
+      "3 – 4 – 1 – 2.",
+      "4 – 2 – 3 – 1.",
       "2 – 1 – 4 – 3.",
-      "4 – 3 – 1 – 2.",
-      "2 – 1 – 3 – 4.",
-      "2 – 3 – 1 – 4."
+      "1 – 3 – 4 – 2."
     ],
-    "correta": 1,
-    "comentario": "Fato: Controle = configuração e mudança; Resolução = incidente e problema; Entrega = nível de serviço, capacidade, continuidade e outros; Relacionamento = negócio e fornecedores.\nPor que as demais estão erradas:\n- 2 – 3 – 1 – 4. — \"Gerenciamento de incidente e de problema\" corresponde a Resolução; \"Gerenciamento de nível de serviço e de capacidade\" corresponde a Entrega; \"Gerenciamento de fornecedores\" corresponde a Relacionamento.\n- 2 – 1 – 3 – 4. — \"Gerenciamento de nível de serviço e de capacidade\" corresponde a Entrega; \"Gerenciamento de fornecedores\" corresponde a Relacionamento.\n- 2 – 4 – 1 – 3. — \"Gerenciamento de incidente e de problema\" corresponde a Resolução; \"Gerenciamento de nível de serviço e de capacidade\" corresponde a Entrega.\n- 4 – 3 – 1 – 2. — \"Gerenciamento de configuração e de mudança\" corresponde a Controle; \"Gerenciamento de incidente e de problema\" corresponde a Resolução; \"Gerenciamento de nível de serviço e de capacidade\" corresponde a Entrega; \"Gerenciamento de fornecedores\" corresponde a Relacionamento."
+    "correta": 3,
+    "comentario": "Fato: Controle = configuração e mudança; Resolução = incidente e problema; Entrega = nível de serviço, capacidade, continuidade e outros; Relacionamento = negócio e fornecedores.\nPor que as demais estão erradas:\n- 4 – 2 – 3 – 1. — \"Gerenciamento de configuração e de mudança\" corresponde a Controle; \"Gerenciamento de incidente e de problema\" corresponde a Resolução; \"Gerenciamento de nível de serviço e de capacidade\" corresponde a Entrega; \"Gerenciamento de fornecedores\" corresponde a Relacionamento.\n- 1 – 3 – 4 – 2. — \"Gerenciamento de configuração e de mudança\" corresponde a Controle; \"Gerenciamento de incidente e de problema\" corresponde a Resolução; \"Gerenciamento de fornecedores\" corresponde a Relacionamento.\n- 3 – 1 – 4 – 2. — \"Gerenciamento de configuração e de mudança\" corresponde a Controle; \"Gerenciamento de fornecedores\" corresponde a Relacionamento.\n- 3 – 4 – 1 – 2. — \"Gerenciamento de configuração e de mudança\" corresponde a Controle; \"Gerenciamento de incidente e de problema\" corresponde a Resolução; \"Gerenciamento de nível de serviço e de capacidade\" corresponde a Entrega; \"Gerenciamento de fornecedores\" corresponde a Relacionamento."
   },
   {
     "id": "G019",
     "capitulo": "03-iso-iec-20000",
     "enunciado": "Na ISO/IEC 20000-1:2005, sobre a responsabilidade da direção, a alta direção deve:",
     "alternativas": [
-      "contratar um organismo externo para operar o service desk.",
-      "trocar os registros de atividades por planos anuais.",
       "adotar uma ferramenta de chamados homologada pela ISO.",
       "designar um membro da gerência para coordenar e gerenciar os serviços.",
+      "contratar um organismo externo para operar o service desk.",
+      "trocar os registros de atividades por planos anuais.",
       "certificar os técnicos na ITIL antes de publicar a política."
     ],
-    "correta": 3,
+    "correta": 1,
     "comentario": "Fato: a cláusula de responsabilidade da direção pede política, objetivos, planos, recursos, análises críticas e a designação de um membro da gerência.\nErro comum: achar que a direção só assina a política e delega o resto à equipe técnica.\nPor que as demais estão erradas:\n- contratar um organismo externo para operar o service desk. — a norma não impõe terceirização do atendimento.\n- certificar os técnicos na ITIL antes de publicar a política. — a norma não exige certificado ITIL das pessoas.\n- adotar uma ferramenta de chamados homologada pela ISO. — a norma trata de processos e não homologa ferramentas.\n- trocar os registros de atividades por planos anuais. — registros são evidência de atividades e continuam exigidos."
   },
   {
@@ -746,13 +746,13 @@
     "capitulo": "03-iso-iec-20000",
     "enunciado": "É INCORRETO afirmar, sobre a relação entre a ISO/IEC 20000 e a ITIL:",
     "alternativas": [
-      "A ITIL oferece orientação de boas práticas, enquanto a norma estabelece requisitos.",
-      "Uma organização pode adotar a ITIL como apoio para atender aos requisitos da norma.",
       "A norma tem origem na norma britânica BS 15000.",
+      "A ITIL oferece orientação de boas práticas, enquanto a norma estabelece requisitos.",
       "Ambas tratam de gestão de serviços de TI.",
-      "A ISO/IEC 20000 é um dos livros da ITIL, publicado para resumir o ciclo de vida."
+      "A ISO/IEC 20000 é um dos livros da ITIL, publicado para resumir o ciclo de vida.",
+      "Uma organização pode adotar a ITIL como apoio para atender aos requisitos da norma."
     ],
-    "correta": 4,
+    "correta": 3,
     "comentario": "Fato: a ISO/IEC 20000 é norma internacional da ISO/IEC, com requisitos auditáveis; a ITIL é um conjunto de boas práticas. A norma pode ser implementada com a ITIL ou com outros modelos.\nErro comum: achar que a norma é parte da ITIL.\nPor que as demais estão erradas:\n- Ambas tratam de gestão de serviços de TI. — afirmação correta.\n- A ITIL oferece orientação de boas práticas, enquanto a norma estabelece requisitos. — afirmação correta.\n- A norma tem origem na norma britânica BS 15000. — afirmação correta.\n- Uma organização pode adotar a ITIL como apoio para atender aos requisitos da norma. — afirmação correta."
   },
   {
@@ -761,8 +761,8 @@
     "enunciado": "A ISO/IEC 20000-1:2005 foi preparada originalmente por qual entidade e a partir de qual norma?",
     "alternativas": [
       "Pelo PMI, a partir do guia PMBOK.",
-      "Pelo ITGI, a partir do COBIT 4.1.",
       "Pela ISACA, a partir da norma ISO/IEC 38500.",
+      "Pelo ITGI, a partir do COBIT 4.1.",
       "Pelo OGC, a partir do livro Service Strategy da ITIL.",
       "Pela BSI, a partir da norma britânica BS 15000-1."
     ],
@@ -774,13 +774,13 @@
     "capitulo": "03-iso-iec-20000",
     "enunciado": "Na edição 2005 da série ISO/IEC 20000, a Parte 2 é denominada:",
     "alternativas": [
-      "Audit manual, com o roteiro de auditoria para certificadoras.",
-      "Implementation roadmap, com o cronograma de implantação.",
       "Code of practice, com orientações de aplicação.",
-      "Process assessment model, com o modelo de avaliação de processos.",
-      "Specification, com os requisitos auditáveis da certificação."
+      "Implementation roadmap, com o cronograma de implantação.",
+      "Audit manual, com o roteiro de auditoria para certificadoras.",
+      "Specification, com os requisitos auditáveis da certificação.",
+      "Process assessment model, com o modelo de avaliação de processos."
     ],
-    "correta": 2,
+    "correta": 0,
     "comentario": "Fato: na edição 2005, a série ISO/IEC 20000 tem duas partes: a Parte 1, \"Specification\" (requisitos), e a Parte 2, \"Code of practice\" (código de prática), que orienta a aplicação.\nErro comum: trocar os títulos das duas partes.\nPor que as demais estão erradas:\n- Specification, com os requisitos auditáveis da certificação. — esse é o título da Parte 1, que traz os requisitos.\n- Process assessment model, com o modelo de avaliação de processos. — na edição 2005 a Parte 2 é o código de prática; esse não é o seu título.\n- Implementation roadmap, com o cronograma de implantação. — não é o título da Parte 2 de 2005, e a norma não traz cronograma de implantação.\n- Audit manual, com o roteiro de auditoria para certificadoras. — esse não é o título da Parte 2; o critério da auditoria é a Parte 1."
   },
   {
@@ -789,12 +789,12 @@
     "enunciado": "Sobre o ciclo PDCA na ISO/IEC 20000-1, é correto afirmar que a edição de 2018:",
     "alternativas": [
       "Trocou o PDCA pelo ciclo de vida de cinco estágios da ITIL v3.",
-      "Restringiu o PDCA ao processo de gerenciamento de mudança.",
-      "Manteve a figura do PDCA e as referências a ele.",
       "Estendeu a exigência do PDCA aos fornecedores externos.",
-      "Retirou as referências ao PDCA, ao adotar o Anexo SL."
+      "Restringiu o PDCA ao processo de gerenciamento de mudança.",
+      "Retirou as referências ao PDCA, ao adotar o Anexo SL.",
+      "Manteve a figura do PDCA e as referências a ele."
     ],
-    "correta": 4,
+    "correta": 3,
     "comentario": "Fato: a edição 2018 foi reestruturada na estrutura de alto nível das normas ISO de sistema de gestão (Anexo SL) e retirou a figura e as referências ao PDCA, porque muitos métodos de melhoria podem ser usados; a edição 2011 exigia o PDCA em todas as partes do sistema de gestão e nos serviços, e a de 2005 dizia que ele podia ser aplicado a todos os processos.\nErro comum: achar que todas as edições tratam o PDCA do mesmo jeito.\nPor que as demais estão erradas:\n- Estendeu a exigência do PDCA aos fornecedores externos. — a edição 2018 retirou as referências ao PDCA, sem estendê-lo a fornecedores.\n- Manteve a figura do PDCA e as referências a ele. — a figura e as referências foram removidas na edição 2018.\n- Restringiu o PDCA ao processo de gerenciamento de mudança. — não há essa restrição: as referências ao PDCA saíram da norma.\n- Trocou o PDCA pelo ciclo de vida de cinco estágios da ITIL v3. — a norma não adotou o ciclo de vida da ITIL."
   },
   {
@@ -802,13 +802,13 @@
     "capitulo": "03-iso-iec-20000",
     "enunciado": "Segundo a ISO/IEC 20000-1:2005, problema é:",
     "alternativas": [
-      "A causa subjacente desconhecida de um ou mais incidentes.",
-      "A falha de um fornecedor em cumprir o contrato firmado.",
+      "Um evento que interrompe o serviço e é resolvido pelo suporte.",
       "O acordo escrito entre o provedor e o cliente sobre o serviço.",
+      "A causa subjacente desconhecida de um ou mais incidentes.",
       "O pedido formal de uma mudança em um item de configuração.",
-      "Um evento que interrompe o serviço e é resolvido pelo suporte."
+      "A falha de um fornecedor em cumprir o contrato firmado."
     ],
-    "correta": 0,
+    "correta": 2,
     "comentario": "Fato: a ISO/IEC 20000-1:2005 (definição 2.8) define problema como a causa subjacente desconhecida de um ou mais incidentes. (Pelo glossário ITIL 2011, e não pela norma, o gerenciamento de problema previne incidentes e minimiza o impacto dos que não podem ser evitados.)\nErro comum: confundir problema com incidente, que é o evento que causa ou pode causar interrupção ou redução da qualidade do serviço.\nPor que as demais estão erradas:\n- Um evento que interrompe o serviço e é resolvido pelo suporte. — isso se aproxima da ideia de incidente, não de problema.\n- O pedido formal de uma mudança em um item de configuração. — isso descreve a requisição de mudança (RFC).\n- O acordo escrito entre o provedor e o cliente sobre o serviço. — isso descreve o acordo de nível de serviço (SLA).\n- A falha de um fornecedor em cumprir o contrato firmado. — a definição de problema na norma não trata de fornecedores."
   },
   {
@@ -830,27 +830,27 @@
     "capitulo": "03-iso-iec-20000",
     "enunciado": "Associe os grupos de processos da ISO/IEC 20000-1:2005 (coluna 1) aos processos (coluna 2).\n\nColuna 1\n1. Liberação\n2. Relacionamento\n3. Entrega\n4. Resolução\n\nColuna 2\n( ) Gerenciamento de capacidade.\n( ) Gerenciamento de incidente.\n( ) Gerenciamento de liberação.\n( ) Gerenciamento do relacionamento com o negócio.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
     "alternativas": [
-      "4 – 3 – 2 – 1.",
-      "1 – 2 – 4 – 3.",
+      "1 – 2 – 3 – 4.",
       "3 – 4 – 1 – 2.",
-      "3 – 4 – 2 – 1.",
-      "2 – 1 – 3 – 4."
+      "3 – 2 – 4 – 1.",
+      "4 – 3 – 2 – 1.",
+      "4 – 1 – 2 – 3."
     ],
-    "correta": 2,
-    "comentario": "Fato: capacidade pertence a entrega; incidente, a resolução; liberação tem grupo próprio; relacionamento com o negócio pertence a relacionamento.\nPor que as demais estão erradas:\n- 2 – 1 – 3 – 4. — \"Gerenciamento de capacidade\" corresponde a Entrega; \"Gerenciamento de incidente\" corresponde a Resolução; \"Gerenciamento de liberação\" corresponde a Liberação; \"Gerenciamento do relacionamento com o negócio\" corresponde a Relacionamento.\n- 3 – 4 – 2 – 1. — \"Gerenciamento de liberação\" corresponde a Liberação; \"Gerenciamento do relacionamento com o negócio\" corresponde a Relacionamento.\n- 1 – 2 – 4 – 3. — \"Gerenciamento de capacidade\" corresponde a Entrega; \"Gerenciamento de incidente\" corresponde a Resolução; \"Gerenciamento de liberação\" corresponde a Liberação; \"Gerenciamento do relacionamento com o negócio\" corresponde a Relacionamento.\n- 4 – 3 – 2 – 1. — \"Gerenciamento de capacidade\" corresponde a Entrega; \"Gerenciamento de incidente\" corresponde a Resolução; \"Gerenciamento de liberação\" corresponde a Liberação; \"Gerenciamento do relacionamento com o negócio\" corresponde a Relacionamento."
+    "correta": 1,
+    "comentario": "Fato: capacidade pertence a entrega; incidente, a resolução; liberação tem grupo próprio; relacionamento com o negócio pertence a relacionamento.\nPor que as demais estão erradas:\n- 4 – 1 – 2 – 3. — \"Gerenciamento de capacidade\" corresponde a Entrega; \"Gerenciamento de incidente\" corresponde a Resolução; \"Gerenciamento de liberação\" corresponde a Liberação; \"Gerenciamento do relacionamento com o negócio\" corresponde a Relacionamento.\n- 3 – 2 – 4 – 1. — \"Gerenciamento de incidente\" corresponde a Resolução; \"Gerenciamento de liberação\" corresponde a Liberação; \"Gerenciamento do relacionamento com o negócio\" corresponde a Relacionamento.\n- 4 – 3 – 2 – 1. — \"Gerenciamento de capacidade\" corresponde a Entrega; \"Gerenciamento de incidente\" corresponde a Resolução; \"Gerenciamento de liberação\" corresponde a Liberação; \"Gerenciamento do relacionamento com o negócio\" corresponde a Relacionamento.\n- 1 – 2 – 3 – 4. — \"Gerenciamento de capacidade\" corresponde a Entrega; \"Gerenciamento de incidente\" corresponde a Resolução; \"Gerenciamento de liberação\" corresponde a Liberação; \"Gerenciamento do relacionamento com o negócio\" corresponde a Relacionamento."
   },
   {
     "id": "G207",
     "capitulo": "03-iso-iec-20000",
     "enunciado": "Na ISO/IEC 20000-1:2005, NÃO faz parte do grupo de processos de entrega o gerenciamento de:",
     "alternativas": [
-      "Orçamento e contabilização dos serviços de TI.",
-      "Capacidade.",
-      "Segurança da informação.",
       "Mudança.",
-      "Continuidade e disponibilidade."
+      "Segurança da informação.",
+      "Continuidade e disponibilidade.",
+      "Capacidade.",
+      "Orçamento e contabilização dos serviços de TI."
     ],
-    "correta": 3,
+    "correta": 0,
     "comentario": "Fato: o grupo de entrega reúne nível de serviço, relatórios, continuidade e disponibilidade, orçamento e contabilização, capacidade e segurança da informação; mudança é do grupo de controle.\nPor que as demais estão erradas:\n- Capacidade. — capacidade é processo de entrega.\n- Segurança da informação. — segurança da informação é processo de entrega.\n- Continuidade e disponibilidade. — continuidade e disponibilidade é processo de entrega.\n- Orçamento e contabilização dos serviços de TI. — orçamento e contabilização é processo de entrega."
   },
   {
@@ -858,11 +858,11 @@
     "capitulo": "03-iso-iec-20000",
     "enunciado": "Um provedor entrega ao cliente, todo mês, um documento com o desempenho alcançado frente às metas acordadas e as tendências observadas. Na ISO/IEC 20000-1:2005, essa atividade pertence ao processo de:",
     "alternativas": [
+      "nível de serviço, do grupo de relacionamento.",
       "configuração, do grupo de controle.",
-      "liberação, do grupo de liberação.",
       "relacionamento com o negócio, do grupo de controle.",
       "relatórios de serviço, do grupo de entrega.",
-      "nível de serviço, do grupo de relacionamento."
+      "liberação, do grupo de liberação."
     ],
     "correta": 3,
     "comentario": "Fato: relatórios de serviço produzem e entregam resultados e tendências em relação aos níveis de serviço; o processo está no grupo de entrega.\nErro comum: marcar nível de serviço: ele negocia os acordos, e o relatório é processo próprio na norma.\nPor que as demais estão erradas:\n- nível de serviço, do grupo de relacionamento. — o gerenciamento de nível de serviço está no grupo de entrega, e a atividade descrita é o relatório.\n- relacionamento com o negócio, do grupo de controle. — esse processo é do grupo de relacionamento e cuida da relação com o cliente.\n- configuração, do grupo de controle. — trata dos itens de configuração e de suas relações.\n- liberação, do grupo de liberação. — trata da implantação conjunta de itens novos ou alterados."
@@ -874,9 +874,9 @@
     "alternativas": [
       "Documento é emitido em papel, e registro, em meio eletrônico.",
       "Registro é evidência de atividades realizadas, e documento é evidência de intenções.",
-      "Documento serve à auditoria externa, e registro, ao uso interno.",
       "Registro é evidência de intenções, e documento é evidência de atividades realizadas.",
-      "Documento é exigido pela norma, e registro fica a critério da equipe."
+      "Documento é exigido pela norma, e registro fica a critério da equipe.",
+      "Documento serve à auditoria externa, e registro, ao uso interno."
     ],
     "correta": 1,
     "comentario": "Fato: a norma distingue registro (evidência de atividades realizadas, como relatórios de incidente e requisições de mudança) de documento (evidência de intenções, como políticas, planos e SLAs).\nErro comum: trocar os dois conceitos.\nPor que as demais estão erradas:\n- Documento é exigido pela norma, e registro fica a critério da equipe. — a norma exige os dois.\n- Documento serve à auditoria externa, e registro, ao uso interno. — a norma não separa os dois pelo destinatário.\n- Registro é evidência de intenções, e documento é evidência de atividades realizadas. — a troca está invertida: documento mostra intenção, registro mostra atividade.\n- Documento é emitido em papel, e registro, em meio eletrônico. — o meio não define o tipo; a diferença é intenção contra evidência."
@@ -886,11 +886,11 @@
     "capitulo": "03-iso-iec-20000",
     "enunciado": "Um órgão público quer exigir de uma empresa contratada a comprovação, por certificação, de que a gestão de serviços da própria empresa atende a requisitos auditáveis. A referência correta é a:",
     "alternativas": [
-      "Certificação COBIT de cada colaborador.",
+      "Certificação ITIL Foundation dos técnicos da empresa.",
       "Certificação da organização na ISO/IEC 20000-1.",
-      "Parte 2 da ISO/IEC 20000, por conter o código de prática.",
+      "Certificação COBIT de cada colaborador.",
       "Certificação PMP do gerente do contrato.",
-      "Certificação ITIL Foundation dos técnicos da empresa."
+      "Parte 2 da ISO/IEC 20000, por conter o código de prática."
     ],
     "correta": 1,
     "comentario": "Fato: a ISO/IEC 20000-1 contém os requisitos auditáveis e permite certificar a organização; a certificação ITIL é individual.\nPor que as demais estão erradas:\n- Certificação ITIL Foundation dos técnicos da empresa. — a certificação ITIL é de pessoas e não comprova a conformidade da organização.\n- Certificação PMP do gerente do contrato. — a certificação PMP é individual e trata de projetos.\n- Parte 2 da ISO/IEC 20000, por conter o código de prática. — a Parte 2 só traz orientações, e não é critério de certificação.\n- Certificação COBIT de cada colaborador. — a certificação é de pessoas, e o COBIT não é norma certificável de serviços."
@@ -900,13 +900,13 @@
     "capitulo": "03-iso-iec-20000",
     "enunciado": "Na série ISO/IEC 20000, a parte que trata da definição do escopo e da aplicabilidade da Parte 1 é a:",
     "alternativas": [
-      "Parte 1.",
       "Parte 10.",
-      "Parte 3.",
       "Parte 9126.",
+      "Parte 1.",
+      "Parte 3.",
       "Parte 2."
     ],
-    "correta": 2,
+    "correta": 3,
     "comentario": "Fato: a série cresceu depois de 2005: a Parte 3 trata de escopo e aplicabilidade, e a Parte 10 dá a visão das partes, com termos e definições.\nErro comum: achar que a série tem só as duas partes da edição 2005.\nPor que as demais estão erradas:\n- Parte 1. — traz os requisitos; a orientação sobre escopo é de outra parte.\n- Parte 2. — traz orientações para aplicar o sistema de gestão de serviços.\n- Parte 10. — apresenta a visão das partes da série, com termos e definições.\n- Parte 9126. — 9126 é outra norma, de qualidade de produto de software, e não uma parte da série."
   },
   {
@@ -914,13 +914,13 @@
     "capitulo": "03-iso-iec-20000",
     "enunciado": "Na ISO/IEC 20000-1:2005, a CMDB é definida como:",
     "alternativas": [
-      "A base de conhecimento com as soluções para os incidentes.",
-      "O banco de dados dos itens de configuração e das suas relações.",
       "O registro das requisições de mudança aprovadas pelo comitê de mudanças.",
       "O retrato do estado de um serviço em um instante, usado como linha de base.",
-      "O conjunto de relatórios de serviço entregues mensalmente ao cliente."
+      "O banco de dados dos itens de configuração e das suas relações.",
+      "O conjunto de relatórios de serviço entregues mensalmente ao cliente.",
+      "A base de conhecimento com as soluções para os incidentes."
     ],
-    "correta": 1,
+    "correta": 2,
     "comentario": "Fato: CMDB é o banco de dados com todos os detalhes relevantes de cada item de configuração e das relações importantes entre eles; ela apoia o gerenciamento de configuração.\nPor que as demais estão erradas:\n- O conjunto de relatórios de serviço entregues mensalmente ao cliente. — isso é produto do processo de relatórios de serviço.\n- O retrato do estado de um serviço em um instante, usado como linha de base. — isso define linha de base (baseline).\n- O registro das requisições de mudança aprovadas pelo comitê de mudanças. — as requisições de mudança são registradas à parte, e não definem a CMDB.\n- A base de conhecimento com as soluções para os incidentes. — a definição de CMDB na norma trata de itens de configuração, não de soluções."
   },
   {
@@ -929,9 +929,9 @@
     "enunciado": "Na ISO/IEC 20000-1:2005, liberação (release) é:",
     "alternativas": [
       "A coleção de itens de configuração novos ou alterados, testados e implantados juntos.",
-      "A autorização formal, assinada pelo patrocinador, para iniciar um projeto de TI da organização.",
-      "A divulgação periódica do relatório de serviço ao cliente.",
       "A restauração do serviço depois de um incidente grave.",
+      "A divulgação periódica do relatório de serviço ao cliente.",
+      "A autorização formal, assinada pelo patrocinador, para iniciar um projeto de TI da organização.",
       "O encerramento do contrato firmado com um fornecedor de TI."
     ],
     "correta": 0,
@@ -942,24 +942,24 @@
     "capitulo": "03-iso-iec-20000",
     "enunciado": "É INCORRETO afirmar, sobre a ISO/IEC 20000, edição 2005:",
     "alternativas": [
-      "A norma tem origem na BS 15000.",
       "A Parte 2 traz os requisitos que o auditor cobra para certificar.",
-      "A Parte 1 é o critério usado pelo auditor na avaliação de conformidade.",
-      "A norma é baseada em processos e não se destina à avaliação de produtos.",
-      "A norma pode ser usada com a ITIL ou com outros modelos de boas práticas."
+      "A norma tem origem na BS 15000.",
+      "A norma pode ser usada com a ITIL ou com outros modelos de boas práticas.",
+      "A lista de objetivos e controles da Parte 1 não é exaustiva.",
+      "A Parte 1 é o critério usado pelo auditor na avaliação de conformidade."
     ],
-    "correta": 1,
-    "comentario": "Fato: a Parte 1 traz os requisitos auditáveis, e a Parte 2 é código de prática, com orientações.\nErro comum: achar que a certificação é feita pela Parte 2.\nPor que as demais estão erradas:\n- A Parte 1 é o critério usado pelo auditor na avaliação de conformidade. — afirmação correta.\n- A norma tem origem na BS 15000. — afirmação correta.\n- A norma é baseada em processos e não se destina à avaliação de produtos. — afirmação correta.\n- A norma pode ser usada com a ITIL ou com outros modelos de boas práticas. — afirmação correta."
+    "correta": 0,
+    "comentario": "Fato: a Parte 1 traz os requisitos auditáveis, e a Parte 2 é código de prática, com orientações.\nErro comum: achar que a certificação é feita pela Parte 2.\nPor que as demais estão erradas:\n- A Parte 1 é o critério usado pelo auditor na avaliação de conformidade. — afirmação correta.\n- A norma tem origem na BS 15000. — afirmação correta.\n- A lista de objetivos e controles da Parte 1 não é exaustiva. — afirmação correta: a organização pode acrescentar os que precisar.\n- A norma pode ser usada com a ITIL ou com outros modelos de boas práticas. — afirmação correta."
   },
   {
     "id": "G021",
     "capitulo": "04-cobit-4-1",
     "enunciado": "A estrutura do COBIT 4.1 é composta por:",
     "alternativas": [
-      "6 domínios e 37 processos.",
-      "4 domínios e 40 processos.",
       "5 domínios e 34 processos.",
+      "6 domínios e 37 processos.",
       "3 domínios e 27 processos.",
+      "4 domínios e 40 processos.",
       "4 domínios e 34 processos."
     ],
     "correta": 4,
@@ -970,41 +970,41 @@
     "capitulo": "04-cobit-4-1",
     "enunciado": "Uma organização que adota o COBIT 4.1 está definindo o plano estratégico de TI, a arquitetura da informação e a avaliação de riscos de TI. Esses processos pertencem ao domínio:",
     "alternativas": [
-      "Planejar e Organizar (PO).",
       "Entregar e Suportar (DS).",
+      "Planejar e Organizar (PO).",
       "Monitorar e Avaliar (ME).",
       "Avaliar, Dirigir e Monitorar (EDM).",
       "Adquirir e Implementar (AI)."
     ],
-    "correta": 0,
+    "correta": 1,
     "comentario": "Fato: plano estratégico de TI (PO1), arquitetura da informação (PO2) e riscos (PO9) são processos do domínio Planejar e Organizar.\nPor que as demais estão erradas:\n- Adquirir e Implementar (AI). — trata de identificar, adquirir, implementar e manter soluções e mudanças.\n- Entregar e Suportar (DS). — trata da entrega dos serviços e do suporte, como service desk, continuidade e segurança.\n- Monitorar e Avaliar (ME). — trata de monitoração de desempenho, controles internos e conformidade.\n- Avaliar, Dirigir e Monitorar (EDM). — é domínio do COBIT 5; o COBIT 4.1 não o possui."
   },
   {
     "id": "G023",
     "capitulo": "04-cobit-4-1",
-    "enunciado": "Associe os processos da coluna 2 aos domínios do COBIT 4.1 da coluna 1.\n\nColuna 1\n1. Planejar e Organizar\n2. Adquirir e Implementar\n3. Entregar e Suportar\n4. Monitorar e Avaliar\n\nColuna 2\n( ) Gerenciar mudanças.\n( ) Gerenciar o service desk e os incidentes.\n( ) Gerenciar projetos.\n( ) Prover governança de TI.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
+    "enunciado": "Associe os processos da coluna 2 aos domínios do COBIT 4.1 da coluna 1.\n\nColuna 1\n1. Planejar e Organizar\n2. Adquirir e Implementar\n3. Entregar e Suportar\n4. Monitorar e Avaliar\n\nColuna 2\n( ) Gerenciar projetos.\n( ) Gerenciar mudanças.\n( ) Prover governança de TI.\n( ) Gerenciar o service desk e os incidentes.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
     "alternativas": [
-      "4 – 2 – 3 – 1.",
-      "3 – 2 – 4 – 1.",
-      "1 – 3 – 2 – 4.",
-      "2 – 3 – 1 – 4.",
-      "4 – 1 – 3 – 2."
+      "3 – 4 – 2 – 1.",
+      "4 – 1 – 2 – 3.",
+      "1 – 2 – 4 – 3.",
+      "3 – 4 – 1 – 2.",
+      "1 – 4 – 2 – 3."
     ],
-    "correta": 3,
-    "comentario": "Fato: mudanças = AI6; service desk e incidentes = DS8; projetos = PO10; governança de TI = ME4.\nPor que as demais estão erradas:\n- 3 – 2 – 4 – 1. — \"Gerenciar mudanças\" corresponde a Adquirir e Implementar; \"Gerenciar o service desk e os incidentes\" corresponde a Entregar e Suportar; \"Gerenciar projetos\" corresponde a Planejar e Organizar; \"Prover governança de TI\" corresponde a Monitorar e Avaliar.\n- 1 – 3 – 2 – 4. — \"Gerenciar mudanças\" corresponde a Adquirir e Implementar; \"Gerenciar projetos\" corresponde a Planejar e Organizar.\n- 4 – 1 – 3 – 2. — \"Gerenciar mudanças\" corresponde a Adquirir e Implementar; \"Gerenciar o service desk e os incidentes\" corresponde a Entregar e Suportar; \"Gerenciar projetos\" corresponde a Planejar e Organizar; \"Prover governança de TI\" corresponde a Monitorar e Avaliar.\n- 4 – 2 – 3 – 1. — \"Gerenciar mudanças\" corresponde a Adquirir e Implementar; \"Gerenciar o service desk e os incidentes\" corresponde a Entregar e Suportar; \"Gerenciar projetos\" corresponde a Planejar e Organizar; \"Prover governança de TI\" corresponde a Monitorar e Avaliar."
+    "correta": 2,
+    "comentario": "Fato: mudanças = AI6; service desk e incidentes = DS8; projetos = PO10; governança de TI = ME4.\nPor que as demais estão erradas:\n- 1 – 4 – 2 – 3. — \"Gerenciar mudanças\" corresponde a Adquirir e Implementar; \"Prover governança de TI\" corresponde a Monitorar e Avaliar.\n- 3 – 4 – 1 – 2. — \"Gerenciar projetos\" corresponde a Planejar e Organizar; \"Gerenciar mudanças\" corresponde a Adquirir e Implementar; \"Prover governança de TI\" corresponde a Monitorar e Avaliar; \"Gerenciar o service desk e os incidentes\" corresponde a Entregar e Suportar.\n- 3 – 4 – 2 – 1. — \"Gerenciar projetos\" corresponde a Planejar e Organizar; \"Gerenciar mudanças\" corresponde a Adquirir e Implementar; \"Prover governança de TI\" corresponde a Monitorar e Avaliar; \"Gerenciar o service desk e os incidentes\" corresponde a Entregar e Suportar.\n- 4 – 1 – 2 – 3. — \"Gerenciar projetos\" corresponde a Planejar e Organizar; \"Gerenciar mudanças\" corresponde a Adquirir e Implementar; \"Prover governança de TI\" corresponde a Monitorar e Avaliar."
   },
   {
     "id": "G024",
     "capitulo": "04-cobit-4-1",
     "enunciado": "Os critérios de informação do COBIT 4.1 são os seguintes, EXCETO:",
     "alternativas": [
-      "Conformidade.",
       "Disponibilidade.",
-      "Integridade.",
       "Escalabilidade.",
+      "Conformidade.",
+      "Integridade.",
       "Eficácia."
     ],
-    "correta": 3,
+    "correta": 1,
     "comentario": "Fato: os sete critérios são eficácia, eficiência, confidencialidade, integridade, disponibilidade, conformidade e confiabilidade.\nPor que as demais estão erradas:\n- Eficácia. — é um dos sete critérios.\n- Integridade. — é um dos sete critérios.\n- Disponibilidade. — é um dos sete critérios.\n- Conformidade. — é um dos sete critérios."
   },
   {
@@ -1026,13 +1026,13 @@
     "capitulo": "04-cobit-4-1",
     "enunciado": "É INCORRETO afirmar, sobre o COBIT 4.1:",
     "alternativas": [
-      "Os recursos de TI são o hardware, o software e as redes de dados.",
-      "Cada processo apresenta objetivos de controle e modelo de maturidade.",
-      "A matriz RACI é usada para atribuir responsabilidades nos processos.",
       "A cascata de metas liga as metas do negócio às de TI e às dos processos.",
-      "Os processos se agrupam em quatro domínios, de planejar até monitorar."
+      "Os recursos de TI são o hardware, o software e as redes de dados.",
+      "A matriz RACI é usada para atribuir responsabilidades nos processos.",
+      "Os processos se agrupam em quatro domínios, de planejar até monitorar.",
+      "Cada processo apresenta objetivos de controle e modelo de maturidade."
     ],
-    "correta": 0,
+    "correta": 1,
     "comentario": "Fato: os quatro recursos de TI do COBIT são aplicativos, informações, infraestrutura e pessoas.\nErro comum: reduzir os recursos de TI a hardware e software.\nPor que as demais estão erradas:\n- Os processos se agrupam em quatro domínios, de planejar até monitorar. — afirmação correta: os domínios são PO, AI, DS e ME.\n- A cascata de metas liga as metas do negócio às de TI e às dos processos. — afirmação correta.\n- A matriz RACI é usada para atribuir responsabilidades nos processos. — afirmação correta.\n- Cada processo apresenta objetivos de controle e modelo de maturidade. — afirmação correta."
   },
   {
@@ -1040,11 +1040,11 @@
     "capitulo": "04-cobit-4-1",
     "enunciado": "No COBIT 4.1, pertence ao domínio Monitorar e Avaliar (ME) o processo:",
     "alternativas": [
-      "Instalar e homologar soluções e mudanças.",
-      "Assegurar a conformidade com requisitos externos.",
-      "Definir e gerenciar níveis de serviço.",
       "Gerenciar a qualidade.",
-      "Avaliar e gerenciar os riscos de TI."
+      "Assegurar a conformidade com requisitos externos.",
+      "Instalar e homologar soluções e mudanças.",
+      "Avaliar e gerenciar os riscos de TI.",
+      "Definir e gerenciar níveis de serviço."
     ],
     "correta": 1,
     "comentario": "Fato: o domínio ME tem quatro processos: desempenho de TI, controles internos, conformidade com requisitos externos e governança de TI.\nErro comum: levar para o ME tudo o que parece verificação ou controle.\nPor que as demais estão erradas:\n- Gerenciar a qualidade. — é o PO8, do domínio Planejar e Organizar.\n- Avaliar e gerenciar os riscos de TI. — é o PO9, do domínio Planejar e Organizar.\n- Instalar e homologar soluções e mudanças. — é o AI7, do domínio Adquirir e Implementar.\n- Definir e gerenciar níveis de serviço. — é o DS1, do domínio Entregar e Suportar."
@@ -1055,12 +1055,12 @@
     "enunciado": "No COBIT 4.1, o processo \"Gerenciar problemas\" pertence ao domínio:",
     "alternativas": [
       "Avaliar, Dirigir e Monitorar (EDM).",
-      "Adquirir e Implementar (AI).",
-      "Entregar e Suportar (DS).",
       "Monitorar e Avaliar (ME).",
-      "Planejar e Organizar (PO)."
+      "Planejar e Organizar (PO).",
+      "Adquirir e Implementar (AI).",
+      "Entregar e Suportar (DS)."
     ],
-    "correta": 2,
+    "correta": 4,
     "comentario": "Fato: gerenciar problemas é o processo DS10, do domínio Entregar e Suportar, junto de DS8 (service desk e incidentes) e DS9 (configuração).\nErro comum: confundir problemas (DS10) com projetos (PO10) por causa do número parecido; projetos pertencem ao domínio Planejar e Organizar.\nPor que as demais estão erradas:\n- Planejar e Organizar (PO). — o domínio PO trata de estratégia, arquitetura, organização, investimentos, riscos e projetos, não da operação de problemas.\n- Adquirir e Implementar (AI). — o domínio AI trata de identificar, adquirir, implementar e manter soluções e mudanças.\n- Monitorar e Avaliar (ME). — o domínio ME trata de monitorar desempenho, controles internos, conformidade e governança de TI.\n- Avaliar, Dirigir e Monitorar (EDM). — EDM é domínio do COBIT 5, não do COBIT 4.1."
   },
   {
@@ -1069,10 +1069,10 @@
     "enunciado": "A sequência que traz as siglas dos quatro domínios do COBIT 4.1 é:",
     "alternativas": [
       "EDM, APO, BAI e DSS.",
-      "PO, BAI, DS e MEA.",
+      "PO, AI, DS e EDM.",
       "APO, BAI, DSS e MEA.",
       "PO, AI, DS e ME.",
-      "PO, AI, DS e EDM."
+      "PO, BAI, DS e MEA."
     ],
     "correta": 3,
     "comentario": "Fato: os domínios são Planejar e Organizar (PO), Adquirir e Implementar (AI), Entregar e Suportar (DS) e Monitorar e Avaliar (ME).\nErro comum: levar para o 4.1 as siglas do COBIT 5 (EDM, APO, BAI, DSS e MEA).\nPor que as demais estão erradas:\n- APO, BAI, DSS e MEA. — são os domínios de gestão do COBIT 5.\n- EDM, APO, BAI e DSS. — mistura os domínios do COBIT 5.\n- PO, AI, DS e EDM. — EDM é do COBIT 5; o quarto domínio do 4.1 é ME.\n- PO, BAI, DS e MEA. — BAI e MEA são siglas do COBIT 5."
@@ -1083,10 +1083,10 @@
     "enunciado": "Um sistema novo vai entrar em uso, e a equipe precisa entregar manuais de usuário e de operação e o material de treinamento. No COBIT 4.1, essa entrega é do processo:",
     "alternativas": [
       "AI4 – Habilitar a operação e o uso.",
-      "DS7 – Educar e treinar usuários.",
       "AI2 – Adquirir e manter software aplicativo.",
       "PO7 – Gerenciar os recursos humanos de TI.",
-      "DS13 – Gerenciar as operações."
+      "DS13 – Gerenciar as operações.",
+      "DS7 – Educar e treinar usuários."
     ],
     "correta": 0,
     "comentario": "Fato: o AI4 entrega manuais de usuário e de operação e material de treinamento.\nErro comum: marcar DS7, que cuida de executar o treinamento dos usuários, e não de produzir a documentação da solução nova.\nPor que as demais estão erradas:\n- DS7 – Educar e treinar usuários. — entende as necessidades de treinamento e executa a estratégia de treinamento.\n- AI2 – Adquirir e manter software aplicativo. — cuida do desenvolvimento ou aquisição do aplicativo.\n- DS13 – Gerenciar as operações. — cuida do processamento agendado e da infraestrutura no dia a dia.\n- PO7 – Gerenciar os recursos humanos de TI. — trata da contratação e do desenvolvimento do pessoal de TI."
@@ -1096,14 +1096,14 @@
     "capitulo": "04-cobit-4-1",
     "enunciado": "Associe os códigos de processo da coluna 1 aos processos da coluna 2, no COBIT 4.1.\n\nColuna 1\n1. DS4\n2. DS5\n3. PO9\n4. ME3\n\nColuna 2\n( ) Garantir a segurança dos sistemas.\n( ) Assegurar a conformidade com requisitos externos.\n( ) Assegurar a continuidade dos serviços.\n( ) Avaliar e gerenciar os riscos de TI.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
     "alternativas": [
-      "1 – 4 – 3 – 2.",
+      "3 – 2 – 4 – 1.",
+      "4 – 2 – 3 – 1.",
       "2 – 4 – 1 – 3.",
-      "4 – 2 – 1 – 3.",
-      "1 – 2 – 4 – 3.",
-      "3 – 2 – 1 – 4."
+      "1 – 3 – 2 – 4.",
+      "4 – 1 – 3 – 2."
     ],
-    "correta": 1,
-    "comentario": "Fato: segurança dos sistemas = DS5; conformidade com requisitos externos = ME3; continuidade dos serviços = DS4; riscos de TI = PO9.\nPor que as demais estão erradas:\n- 4 – 2 – 1 – 3. — \"Garantir a segurança dos sistemas\" corresponde a DS5; \"Assegurar a conformidade com requisitos externos\" corresponde a ME3.\n- 1 – 4 – 3 – 2. — \"Garantir a segurança dos sistemas\" corresponde a DS5; \"Assegurar a continuidade dos serviços\" corresponde a DS4; \"Avaliar e gerenciar os riscos de TI\" corresponde a PO9.\n- 1 – 2 – 4 – 3. — \"Garantir a segurança dos sistemas\" corresponde a DS5; \"Assegurar a conformidade com requisitos externos\" corresponde a ME3; \"Assegurar a continuidade dos serviços\" corresponde a DS4.\n- 3 – 2 – 1 – 4. — \"Garantir a segurança dos sistemas\" corresponde a DS5; \"Assegurar a conformidade com requisitos externos\" corresponde a ME3; \"Avaliar e gerenciar os riscos de TI\" corresponde a PO9."
+    "correta": 2,
+    "comentario": "Fato: segurança dos sistemas = DS5; conformidade com requisitos externos = ME3; continuidade dos serviços = DS4; riscos de TI = PO9.\nPor que as demais estão erradas:\n- 3 – 2 – 4 – 1. — \"Garantir a segurança dos sistemas\" corresponde a DS5; \"Assegurar a conformidade com requisitos externos\" corresponde a ME3; \"Assegurar a continuidade dos serviços\" corresponde a DS4; \"Avaliar e gerenciar os riscos de TI\" corresponde a PO9.\n- 1 – 3 – 2 – 4. — \"Garantir a segurança dos sistemas\" corresponde a DS5; \"Assegurar a conformidade com requisitos externos\" corresponde a ME3; \"Assegurar a continuidade dos serviços\" corresponde a DS4; \"Avaliar e gerenciar os riscos de TI\" corresponde a PO9.\n- 4 – 1 – 3 – 2. — \"Garantir a segurança dos sistemas\" corresponde a DS5; \"Assegurar a conformidade com requisitos externos\" corresponde a ME3; \"Assegurar a continuidade dos serviços\" corresponde a DS4; \"Avaliar e gerenciar os riscos de TI\" corresponde a PO9.\n- 4 – 2 – 3 – 1. — \"Garantir a segurança dos sistemas\" corresponde a DS5; \"Assegurar a conformidade com requisitos externos\" corresponde a ME3; \"Assegurar a continuidade dos serviços\" corresponde a DS4; \"Avaliar e gerenciar os riscos de TI\" corresponde a PO9."
   },
   {
     "id": "G305",
@@ -1117,20 +1117,20 @@
       "I, II, III e IV."
     ],
     "correta": 4,
-    "comentario": "Assertiva I: correta. É a definição do critério.\nAssertiva II: correta. É a definição do critério.\nAssertiva III: correta. Eficácia é a informação relevante e entregue em tempo.\nAssertiva IV: correta. É a definição do critério.\nPor isso, as quatro estão corretas; os demais conjuntos incluem uma afirmativa errada ou deixam de fora uma correta."
+    "comentario": "Assertiva I: correta. É a definição do critério.\nAssertiva II: correta. É a definição do critério.\nAssertiva III: correta. É a definição do critério; informação relevante e entregue em tempo é a eficácia.\nAssertiva IV: correta. É a definição do critério.\nPor isso, as quatro estão corretas; os demais conjuntos incluem uma afirmativa errada ou deixam de fora uma correta."
   },
   {
     "id": "G306",
     "capitulo": "04-cobit-4-1",
     "enunciado": "Um portal de serviços precisa estar no ar quando o cidadão precisa dele, hoje e no futuro, com os recursos necessários salvaguardados. No COBIT 4.1, o critério de informação atendido é o de:",
     "alternativas": [
+      "integridade.",
+      "conformidade.",
       "confiabilidade.",
       "disponibilidade.",
-      "eficácia.",
-      "conformidade.",
-      "integridade."
+      "eficácia."
     ],
-    "correta": 1,
+    "correta": 3,
     "comentario": "Fato: disponibilidade é ter a informação quando o processo precisa, agora e no futuro, com a salvaguarda dos recursos.\nErro comum: trocar disponibilidade por confiabilidade, que trata da informação apropriada para a administração.\nPor que as demais estão erradas:\n- confiabilidade. — é a informação apropriada para a administração exercer suas responsabilidades.\n- integridade. — trata de exatidão, completude e validade.\n- eficácia. — trata de informação relevante, correta e utilizável para o processo.\n- conformidade. — trata do cumprimento de leis, regulamentos e contratos."
   },
   {
@@ -1138,13 +1138,13 @@
     "capitulo": "04-cobit-4-1",
     "enunciado": "Sobre as áreas de foco da governança de TI descritas no COBIT 4.1, é correto afirmar que:",
     "alternativas": [
-      "a entrega de valor liga os planos de negócio e de TI e alinha as operações de TI às da empresa.",
-      "a gestão de riscos exige que a alta direção tenha consciência do risco e entenda o apetite a risco da empresa.",
-      "o alinhamento estratégico acompanha a conclusão de projetos, o uso de recursos e o desempenho dos processos.",
       "a mensuração de desempenho trata do investimento ótimo em aplicativos, informações, infraestrutura e pessoas.",
+      "a entrega de valor liga os planos de negócio e de TI e alinha as operações de TI às da empresa.",
+      "o alinhamento estratégico acompanha a conclusão de projetos, o uso de recursos e o desempenho dos processos.",
+      "a gestão de riscos exige que a alta direção tenha consciência do risco e entenda o apetite a risco da empresa.",
       "a gestão de recursos executa a proposta de valor ao longo do ciclo de entrega, garantindo os benefícios prometidos."
     ],
-    "correta": 1,
+    "correta": 3,
     "comentario": "Fato: a gestão de riscos pede consciência do risco pela alta direção, entendimento claro do apetite a risco da empresa e dos requisitos de conformidade, e responsabilidades de risco incorporadas à organização.\nErro comum: trocar as definições das cinco áreas de foco (alinhamento estratégico, entrega de valor, gestão de recursos, gestão de riscos e mensuração de desempenho) entre si.\nPor que as demais estão erradas:\n- a gestão de recursos executa a proposta de valor ao longo do ciclo de entrega, garantindo os benefícios prometidos. — isso é a entrega de valor; a gestão de recursos trata do investimento ótimo e da boa gestão de aplicativos, informações, infraestrutura e pessoas.\n- a entrega de valor liga os planos de negócio e de TI e alinha as operações de TI às da empresa. — isso é o alinhamento estratégico; a entrega de valor executa a proposta de valor, garantindo os benefícios prometidos e otimizando custos.\n- o alinhamento estratégico acompanha a conclusão de projetos, o uso de recursos e o desempenho dos processos. — isso é a mensuração de desempenho; o alinhamento estratégico liga os planos de negócio e de TI.\n- a mensuração de desempenho trata do investimento ótimo em aplicativos, informações, infraestrutura e pessoas. — isso é a gestão de recursos; a mensuração de desempenho acompanha estratégia, projetos, recursos, processos e serviços, por exemplo com balanced scorecards."
   },
   {
@@ -1152,13 +1152,13 @@
     "capitulo": "04-cobit-4-1",
     "enunciado": "Em um processo, a gerência monitora e mede o cumprimento dos procedimentos e age quando algo não funciona bem. No modelo de maturidade do COBIT 4.1, ele está no nível:",
     "alternativas": [
-      "2 – Repetível, porém intuitivo.",
       "4 – Gerenciado e mensurável.",
-      "5 – Otimizado.",
       "1 – Inicial/ad hoc.",
+      "5 – Otimizado.",
+      "2 – Repetível, porém intuitivo.",
       "3 – Processo definido."
     ],
-    "correta": 1,
+    "correta": 0,
     "comentario": "Fato: no nível 4, a gerência monitora e mede a conformidade com os procedimentos e atua quando o processo não funciona.\nErro comum: marcar o nível 5 porque há ação sobre o processo; o 5 refina até a boa prática, com comparação com outras empresas.\nPor que as demais estão erradas:\n- 1 – Inicial/ad hoc. — não há processos padronizados; as abordagens são caso a caso.\n- 2 – Repetível, porém intuitivo. — há procedimentos parecidos sem treinamento formal nem medição.\n- 3 – Processo definido. — há procedimentos documentados e treinados, mas é improvável detectar desvios.\n- 5 – Otimizado. — vai além de medir: refina ao nível de boa prática, com melhoria contínua."
   },
   {
@@ -1166,13 +1166,13 @@
     "capitulo": "04-cobit-4-1",
     "enunciado": "Sobre medidas de resultado (outcome measures) e indicadores de desempenho (performance indicators) no COBIT 4.1, é correto afirmar:",
     "alternativas": [
-      "As medidas de resultado, antes chamadas de KGI, indicam se a meta foi atingida.",
-      "Os indicadores de desempenho são medidos depois do fato.",
       "As medidas de resultado, antes chamadas de KPI, indicam se a meta será atingida.",
+      "Os indicadores de desempenho são medidos depois do fato.",
+      "Os dois tipos de métrica deixaram de existir e foram trocados pelos CSFs.",
       "Os indicadores de desempenho, antes chamados de KGI, indicam o resultado final.",
-      "Os dois tipos de métrica deixaram de existir e foram trocados pelos CSFs."
+      "As medidas de resultado, antes chamadas de KGI, indicam se a meta foi atingida."
     ],
-    "correta": 0,
+    "correta": 4,
     "comentario": "Fato: no COBIT 4.1, medidas de resultado (antes KGIs) indicam se as metas foram atingidas e só podem ser medidas depois do fato (indicadores de resultado); indicadores de desempenho (antes KPIs) indicam se as metas provavelmente serão atingidas e podem ser medidos antes (indicadores de tendência).\nErro comum: trocar os pares KGI e KPI entre os dois novos nomes.\nPor que as demais estão erradas:\n- Os indicadores de desempenho são medidos depois do fato. — quem só se mede depois do fato é a medida de resultado.\n- As medidas de resultado, antes chamadas de KPI, indicam se a meta será atingida. — KPI é o nome antigo dos indicadores de desempenho, e não das medidas de resultado.\n- Os indicadores de desempenho, antes chamados de KGI, indicam o resultado final. — KGI é o nome antigo das medidas de resultado, e não dos indicadores de desempenho.\n- Os dois tipos de métrica deixaram de existir e foram trocados pelos CSFs. — as duas métricas continuam no COBIT 4.1; os CSFs viraram direcionadores de valor e de risco."
   },
   {
@@ -1180,11 +1180,11 @@
     "capitulo": "04-cobit-4-1",
     "enunciado": "Na matriz RACI do COBIT 4.1, o papel Accountable corresponde a quem:",
     "alternativas": [
-      "recebe notícias sobre o andamento e o resultado.",
-      "responde pelo resultado, dá a direção e autoriza a atividade.",
       "é consultado antes de a atividade começar e opina na decisão.",
+      "responde pelo resultado, dá a direção e autoriza a atividade.",
+      "executa a tarefa e responde por concluí-la dentro do prazo.",
       "atua como auditor externo e emite parecer sobre o processo.",
-      "executa a tarefa e responde por concluí-la dentro do prazo."
+      "recebe notícias sobre o andamento e o resultado."
     ],
     "correta": 1,
     "comentario": "Fato: Accountable é quem responde pelo resultado (\"a responsabilidade final\"): fornece a direção e autoriza a atividade. Responsible é quem faz a tarefa; Consulted e Informed garantem que quem precisa participar esteja envolvido.\nErro comum: tratar Accountable e Responsible como sinônimos.\nPor que as demais estão erradas:\n- executa a tarefa e responde por concluí-la dentro do prazo. — executar a tarefa é o papel Responsible.\n- é consultado antes de a atividade começar e opina na decisão. — ser consultado é o papel Consulted.\n- recebe notícias sobre o andamento e o resultado. — esse é o papel Informed.\n- atua como auditor externo e emite parecer sobre o processo. — a matriz RACI não prevê o papel de auditor externo do processo."
@@ -1195,12 +1195,12 @@
     "enunciado": "Segundo o COBIT 4.1, são recursos de TI, EXCETO:",
     "alternativas": [
       "Pessoas.",
-      "Aplicativos.",
-      "Eficácia.",
+      "Infraestrutura.",
       "Informações.",
-      "Infraestrutura."
+      "Eficácia.",
+      "Aplicativos."
     ],
-    "correta": 2,
+    "correta": 3,
     "comentario": "Fato: os quatro recursos de TI do COBIT são aplicativos, informações, infraestrutura e pessoas. Eficácia é um dos sete critérios de informação.\nErro comum: misturar os sete critérios de informação com os quatro recursos de TI.\nPor que as demais estão erradas:\n- Aplicativos. — são os sistemas automatizados e os procedimentos manuais que processam a informação, e fazem parte dos recursos.\n- Infraestrutura. — é a tecnologia e as instalações que abrigam e suportam os aplicativos, e faz parte dos recursos.\n- Pessoas. — são o pessoal necessário para planejar, entregar, suportar e avaliar os sistemas, e fazem parte dos recursos.\n- Informações. — são os dados em todas as formas, e fazem parte dos recursos."
   },
   {
@@ -1210,26 +1210,26 @@
     "alternativas": [
       "a ITIL é o arcabouço geral de controle de TI, e o COBIT trata da segurança da informação.",
       "o COBIT descreve o passo a passo do service desk, e a ITIL trata de governança.",
-      "o COBIT age em alto nível, definindo o que controlar, e a ITIL detalha como gerir os serviços.",
       "o COBIT ocupa o lugar da ITIL nos processos de entrega de serviços.",
-      "o COBIT e a ITIL são concorrentes, e adotar um deles impede o uso do outro."
+      "o COBIT e a ITIL são concorrentes, e adotar um deles impede o uso do outro.",
+      "o COBIT age em alto nível, definindo o que controlar, e a ITIL detalha como gerir os serviços."
     ],
-    "correta": 2,
+    "correta": 4,
     "comentario": "Fato: o COBIT é posicionado em alto nível, no que deve ser alcançado, e é complementar a padrões mais detalhados; o COBIT 4.1 indica a ITIL para entrega de serviços. Um guia do ITGI com a OGC, de 2008, propõe usar o COBIT como arcabouço geral de controle e a ITIL e a ISO/IEC 27002 para orientação detalhada.\nErro comum: achar que o COBIT detalha como executar as atividades.\nPor que as demais estão erradas:\n- o COBIT descreve o passo a passo do service desk, e a ITIL trata de governança. — os papéis estão invertidos.\n- o COBIT e a ITIL são concorrentes, e adotar um deles impede o uso do outro. — COBIT e ITIL são complementares e podem ser usados juntos.\n- a ITIL é o arcabouço geral de controle de TI, e o COBIT trata da segurança da informação. — o arcabouço geral de controle é o COBIT.\n- o COBIT ocupa o lugar da ITIL nos processos de entrega de serviços. — os dois são complementares."
   },
   {
     "id": "G313",
     "capitulo": "04-cobit-4-1",
-    "enunciado": "No COBIT 4.1, o processo que define um sistema de gestão da qualidade, monitora o desempenho e mantém a melhoria contínua é:",
+    "enunciado": "No COBIT 4.1, o processo que estabelece padrões e procedimentos para que as entregas de TI atendam aos requisitos, mede esse atendimento e promove a melhoria contínua é:",
     "alternativas": [
-      "ME1 – Monitorar e avaliar o desempenho de TI.",
-      "PO4 – Definir os processos, a organização e os relacionamentos de TI.",
       "PO8 – Gerenciar a qualidade.",
       "ME2 – Monitorar e avaliar os controles internos.",
+      "PO4 – Definir os processos, a organização e os relacionamentos de TI.",
+      "ME1 – Monitorar e avaliar o desempenho de TI.",
       "DS1 – Definir e gerenciar níveis de serviço."
     ],
-    "correta": 2,
-    "comentario": "Fato: o PO8 define o sistema de gestão da qualidade (QMS), monitora o desempenho e mantém a melhoria contínua.\nErro comum: escolher um processo de ME porque o enunciado fala em monitorar.\nPor que as demais estão erradas:\n- ME1 – Monitorar e avaliar o desempenho de TI. — reporta métricas dos processos e identifica melhorias, sem definir o sistema da qualidade.\n- DS1 – Definir e gerenciar níveis de serviço. — acorda e monitora níveis de serviço.\n- ME2 – Monitorar e avaliar os controles internos. — acompanha os processos de controle interno.\n- PO4 – Definir os processos, a organização e os relacionamentos de TI. — trata de estruturas, donos e papéis."
+    "correta": 0,
+    "comentario": "Fato: o PO8 define o sistema de gestão da qualidade (QMS), monitora o desempenho e mantém a melhoria contínua.\nErro comum: escolher um processo de ME porque o enunciado fala em medir.\nPor que as demais estão erradas:\n- ME1 – Monitorar e avaliar o desempenho de TI. — reporta métricas dos processos e identifica melhorias, sem estabelecer os padrões das entregas.\n- DS1 – Definir e gerenciar níveis de serviço. — acorda e monitora níveis de serviço.\n- ME2 – Monitorar e avaliar os controles internos. — acompanha os processos de controle interno.\n- PO4 – Definir os processos, a organização e os relacionamentos de TI. — trata de estruturas, donos e papéis."
   },
   {
     "id": "G314",
@@ -1237,12 +1237,12 @@
     "enunciado": "Uma autarquia precisa acordar com as áreas usuárias o prazo de resposta de cada serviço de TI e acompanhar se ele é cumprido. No COBIT 4.1, o processo é:",
     "alternativas": [
       "PO5 – Gerenciar o investimento em TI.",
+      "DS2 – Gerenciar serviços de terceiros.",
       "DS1 – Definir e gerenciar níveis de serviço.",
-      "DS3 – Gerenciar desempenho e capacidade.",
       "AI1 – Identificar soluções automatizadas.",
-      "DS2 – Gerenciar serviços de terceiros."
+      "DS3 – Gerenciar desempenho e capacidade."
     ],
-    "correta": 1,
+    "correta": 2,
     "comentario": "Fato: o DS1 identifica requisitos de serviço, acorda níveis e monitora o cumprimento.\nErro comum: marcar DS2, que trata dos serviços de fornecedores externos.\nPor que as demais estão erradas:\n- DS2 – Gerenciar serviços de terceiros. — cuida de provedores contratados, e o enunciado fala das áreas usuárias.\n- DS3 – Gerenciar desempenho e capacidade. — cuida de tempos de resposta técnicos e capacidade, sem acordar os níveis.\n- PO5 – Gerenciar o investimento em TI. — decide investimentos e orçamento.\n- AI1 – Identificar soluções automatizadas. — traduz requisitos em desenho de soluções."
   },
   {
@@ -1250,13 +1250,13 @@
     "capitulo": "04-cobit-4-1",
     "enunciado": "Sobre a cascata de metas do COBIT 4.1, assinale a alternativa correta.",
     "alternativas": [
-      "A meta de negócio determina metas de TI, que definem metas de processo e de atividade.",
       "As metas de processo são definidas antes das metas de TI e as determinam por completo.",
       "Cada nível de meta tem métrica própria, sem relação com os demais níveis.",
-      "As metas de atividade definem as metas de processo, e estas definem as metas de TI e de negócio.",
-      "Há metas de negócio e de TI, e as metas de processo ficam fora do modelo."
+      "A meta de negócio determina metas de TI, que definem metas de processo e de atividade.",
+      "Há metas de negócio e de TI, e as metas de processo ficam fora do modelo.",
+      "As metas de atividade definem as metas de processo, e estas definem as metas de TI e de negócio."
     ],
-    "correta": 0,
+    "correta": 2,
     "comentario": "Fato: as metas são definidas de cima para baixo: uma meta de negócio determina metas de TI; estas definem metas de processo; e cada meta de processo exige atividades, com metas de atividade. Cada métrica é medida de resultado da sua meta e indicador de desempenho da meta do nível acima.\nErro comum: inverter o sentido da cascata, partindo das atividades.\nPor que as demais estão erradas:\n- As metas de atividade definem as metas de processo, e estas definem as metas de TI e de negócio. — a cascata desce do negócio para a TI, e não sobe das atividades.\n- Há metas de negócio e de TI, e as metas de processo ficam fora do modelo. — as metas de processo e de atividade fazem parte da cascata.\n- As metas de processo são definidas antes das metas de TI e as determinam por completo. — as metas de TI vêm das metas de negócio e é a partir delas que se definem as de processo.\n- Cada nível de meta tem métrica própria, sem relação com os demais níveis. — a métrica de um nível também indica o desempenho da meta do nível acima."
   },
   {
@@ -1264,13 +1264,13 @@
     "capitulo": "04-cobit-4-1",
     "enunciado": "O ITGI publicou documentos de mapeamento do COBIT com padrões mais detalhados. A associação correta entre o padrão e o tema é:",
     "alternativas": [
-      "PMBOK para segurança da informação e ISO 17799 para gerenciamento de projetos.",
-      "ITIL para serviços, ISO 17799 para segurança e PMBOK para projetos.",
-      "CMM para entrega de serviços e ITIL para segurança da informação corporativa.",
       "ITIL para gerenciamento de projetos e CMM para segurança da informação.",
-      "PRINCE2 para segurança da informação e PMBOK para entrega de serviços de TI."
+      "PRINCE2 para segurança da informação e PMBOK para entrega de serviços de TI.",
+      "PMBOK para segurança da informação e ISO 17799 para gerenciamento de projetos.",
+      "CMM para entrega de serviços e ITIL para segurança da informação corporativa.",
+      "ITIL para serviços, ISO 17799 para segurança e PMBOK para projetos."
     ],
-    "correta": 1,
+    "correta": 4,
     "comentario": "Fato: o ITGI publicou mapeamentos do COBIT com a ITIL (serviços), a ISO 17799 (hoje ISO/IEC 27002, renumerada em 2007; segurança da informação), o PMBOK e o PRINCE2 (gerenciamento de projetos) e o CMM for Software (desenvolvimento de software).\nPor que as demais estão erradas:\n- PMBOK para segurança da informação e ISO 17799 para gerenciamento de projetos. — PMBOK é referência de projetos e ISO 17799 é de segurança da informação; a associação está trocada.\n- ITIL para gerenciamento de projetos e CMM para segurança da informação. — ITIL é referência de serviços e o CMM for Software é de desenvolvimento de software; nenhuma das duas associações está certa.\n- CMM para entrega de serviços e ITIL para segurança da informação corporativa. — o CMM for Software trata de desenvolvimento de software, e a ITIL, de serviços; as associações estão trocadas.\n- PRINCE2 para segurança da informação e PMBOK para entrega de serviços de TI. — PRINCE2 e PMBOK são de gerenciamento de projetos, e não de segurança ou de serviços."
   },
   {
@@ -1279,12 +1279,12 @@
     "enunciado": "Segundo o PMBOK 5, o gerenciamento de projetos é organizado em:",
     "alternativas": [
       "10 áreas de conhecimento, 5 grupos de processos e 49 processos.",
-      "5 áreas de conhecimento, 10 grupos de processos e 47 processos.",
-      "10 áreas de conhecimento, 5 grupos de processos e 47 processos.",
       "9 áreas de conhecimento, 5 grupos de processos e 42 processos.",
-      "8 áreas de conhecimento, 4 grupos de processos e 40 processos."
+      "8 áreas de conhecimento, 4 grupos de processos e 40 processos.",
+      "10 áreas de conhecimento, 5 grupos de processos e 47 processos.",
+      "5 áreas de conhecimento, 10 grupos de processos e 47 processos."
     ],
-    "correta": 2,
+    "correta": 3,
     "comentario": "Fato: o PMBOK 5 tem 10 áreas, 5 grupos (iniciação, planejamento, execução, monitoramento e controle, encerramento) e 47 processos.\nPor que as demais estão erradas:\n- 9 áreas de conhecimento, 5 grupos de processos e 42 processos. — são números da 4ª edição; a 5ª acrescentou a área de partes interessadas.\n- 10 áreas de conhecimento, 5 grupos de processos e 49 processos. — o número de 49 processos é do PMBOK 6.\n- 5 áreas de conhecimento, 10 grupos de processos e 47 processos. — os números de áreas e de grupos estão trocados.\n- 8 áreas de conhecimento, 4 grupos de processos e 40 processos. — os números não correspondem a nenhuma edição do guia."
   },
   {
@@ -1292,13 +1292,13 @@
     "capitulo": "05-pmbok-5",
     "enunciado": "Qual área de conhecimento foi acrescentada na quinta edição do PMBOK, em relação à quarta?",
     "alternativas": [
-      "Gerenciamento da Integração do Projeto.",
       "Gerenciamento das Comunicações do Projeto.",
+      "Gerenciamento das Partes Interessadas.",
+      "Gerenciamento da Integração do Projeto.",
       "Gerenciamento de Riscos do Projeto.",
-      "Gerenciamento das Aquisições do Projeto.",
-      "Gerenciamento das Partes Interessadas."
+      "Gerenciamento das Aquisições do Projeto."
     ],
-    "correta": 4,
+    "correta": 1,
     "comentario": "Fato: a área de Partes Interessadas, com 4 processos, foi a novidade do PMBOK 5.\nPor que as demais estão erradas:\n- Gerenciamento da Integração do Projeto. — já existia na 4ª edição.\n- Gerenciamento de Riscos do Projeto. — já existia na 4ª edição.\n- Gerenciamento das Aquisições do Projeto. — já existia na 4ª edição.\n- Gerenciamento das Comunicações do Projeto. — já existia na 4ª edição."
   },
   {
@@ -1306,42 +1306,42 @@
     "capitulo": "05-pmbok-5",
     "enunciado": "Ao fim de uma fase, o patrocinador inspeciona as entregas, já verificadas pela equipe, e formaliza a aceitação. No PMBOK 5, esse processo é:",
     "alternativas": [
-      "Validar o escopo.",
-      "Controlar o escopo.",
-      "Encerrar o projeto.",
       "Definir o escopo.",
-      "Controlar a qualidade."
+      "Validar o escopo.",
+      "Controlar a qualidade.",
+      "Controlar o escopo.",
+      "Encerrar o projeto."
     ],
-    "correta": 0,
+    "correta": 1,
     "comentario": "Fato: validar o escopo formaliza a aceitação das entregas concluídas; ele recebe as entregas verificadas em Controlar a qualidade.\nErro comum: confundir validar o escopo (aceitar) com controlar a qualidade (conferir se está correto).\nPor que as demais estão erradas:\n- Controlar o escopo. — acompanha o andamento do escopo e gerencia mudanças na linha de base.\n- Controlar a qualidade. — confere a correção das entregas, antes da aceitação.\n- Encerrar o projeto. — finaliza o projeto ou a fase, depois de as entregas serem aceitas.\n- Definir o escopo. — é do planejamento e descreve o projeto e o produto."
   },
   {
     "id": "G031",
     "capitulo": "05-pmbok-5",
-    "enunciado": "Associe os processos da coluna 2 aos grupos de processos do PMBOK 5 da coluna 1.\n\nColuna 1\n1. Iniciação\n2. Planejamento\n3. Execução\n4. Monitoramento e Controle\n\nColuna 2\n( ) Desenvolver o termo de abertura do projeto.\n( ) Criar a estrutura analítica do projeto (EAP).\n( ) Gerenciar a equipe do projeto.\n( ) Controlar o cronograma.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
+    "enunciado": "Associe os processos da coluna 2 aos grupos de processos do PMBOK 5 da coluna 1.\n\nColuna 1\n1. Iniciação\n2. Planejamento\n3. Execução\n4. Monitoramento e Controle\n\nColuna 2\n( ) Criar a estrutura analítica do projeto (EAP).\n( ) Controlar o cronograma.\n( ) Desenvolver o termo de abertura do projeto.\n( ) Gerenciar a equipe do projeto.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
     "alternativas": [
-      "1 – 3 – 2 – 4.",
-      "1 – 3 – 4 – 2.",
-      "3 – 1 – 4 – 2.",
+      "1 – 4 – 2 – 3.",
+      "2 – 4 – 3 – 1.",
+      "4 – 2 – 3 – 1.",
       "3 – 4 – 2 – 1.",
-      "1 – 2 – 3 – 4."
+      "2 – 4 – 1 – 3."
     ],
     "correta": 4,
-    "comentario": "Fato: termo de abertura = Iniciação; EAP = Planejamento; gerenciar a equipe = Execução; controlar o cronograma = Monitoramento e Controle.\nPor que as demais estão erradas:\n- 3 – 1 – 4 – 2. — \"Desenvolver o termo de abertura do projeto\" corresponde a Iniciação; \"Criar a estrutura analítica do projeto (EAP)\" corresponde a Planejamento; \"Gerenciar a equipe do projeto\" corresponde a Execução; \"Controlar o cronograma\" corresponde a Monitoramento e Controle.\n- 1 – 3 – 4 – 2. — \"Criar a estrutura analítica do projeto (EAP)\" corresponde a Planejamento; \"Gerenciar a equipe do projeto\" corresponde a Execução; \"Controlar o cronograma\" corresponde a Monitoramento e Controle.\n- 1 – 3 – 2 – 4. — \"Criar a estrutura analítica do projeto (EAP)\" corresponde a Planejamento; \"Gerenciar a equipe do projeto\" corresponde a Execução.\n- 3 – 4 – 2 – 1. — \"Desenvolver o termo de abertura do projeto\" corresponde a Iniciação; \"Criar a estrutura analítica do projeto (EAP)\" corresponde a Planejamento; \"Gerenciar a equipe do projeto\" corresponde a Execução; \"Controlar o cronograma\" corresponde a Monitoramento e Controle."
+    "comentario": "Fato: termo de abertura = Iniciação; EAP = Planejamento; gerenciar a equipe = Execução; controlar o cronograma = Monitoramento e Controle.\nPor que as demais estão erradas:\n- 3 – 4 – 2 – 1. — \"Criar a estrutura analítica do projeto (EAP)\" corresponde a Planejamento; \"Desenvolver o termo de abertura do projeto\" corresponde a Iniciação; \"Gerenciar a equipe do projeto\" corresponde a Execução.\n- 2 – 4 – 3 – 1. — \"Desenvolver o termo de abertura do projeto\" corresponde a Iniciação; \"Gerenciar a equipe do projeto\" corresponde a Execução.\n- 4 – 2 – 3 – 1. — \"Criar a estrutura analítica do projeto (EAP)\" corresponde a Planejamento; \"Controlar o cronograma\" corresponde a Monitoramento e Controle; \"Desenvolver o termo de abertura do projeto\" corresponde a Iniciação; \"Gerenciar a equipe do projeto\" corresponde a Execução.\n- 1 – 4 – 2 – 3. — \"Criar a estrutura analítica do projeto (EAP)\" corresponde a Planejamento; \"Desenvolver o termo de abertura do projeto\" corresponde a Iniciação."
   },
   {
     "id": "G032",
     "capitulo": "05-pmbok-5",
     "enunciado": "Analise as afirmativas sobre gerenciamento de projetos e assinale V, se verdadeiras, ou F, se falsas.\n\n( ) Projeto é um esforço temporário para criar um produto, serviço ou resultado exclusivo.\n( ) As atividades do caminho crítico podem atrasar sem afetar o término do projeto.\n( ) Portfólio reúne projetos, programas e operações geridos em grupo para objetivos estratégicos.\n( ) Elaboração progressiva é fixar todos os detalhes do plano antes de começar.\n\nA ordem correta de preenchimento, de cima para baixo, é:",
     "alternativas": [
-      "F – V – F – F.",
-      "F – V – V – V.",
+      "V – F – V – F.",
       "F – F – V – V.",
-      "F – F – V – F.",
-      "V – F – V – F."
+      "F – V – F – V.",
+      "V – F – F – F.",
+      "F – F – V – F."
     ],
-    "correta": 4,
-    "comentario": "Fato: o caminho crítico é o mais longo e atrasá-lo atrasa o projeto; elaboração progressiva aumenta o detalhe do plano à medida que surgem informações.\nErro comum: achar que atividade crítica tem folga para atrasar.\nPor que as demais estão erradas:\n- F – V – F – F. — \"Projeto é um esforço temporário para criar um produto, serviço ou resultado exclusivo\" é verdadeira; \"As atividades do caminho crítico podem atrasar sem afetar o término do projeto\" é falsa; \"Portfólio reúne projetos, programas e operações geridos em grupo para objetivos estratégicos\" é verdadeira.\n- F – F – V – V. — \"Projeto é um esforço temporário para criar um produto, serviço ou resultado exclusivo\" é verdadeira; \"Elaboração progressiva é fixar todos os detalhes do plano antes de começar\" é falsa.\n- F – F – V – F. — \"Projeto é um esforço temporário para criar um produto, serviço ou resultado exclusivo\" é verdadeira.\n- F – V – V – V. — \"Projeto é um esforço temporário para criar um produto, serviço ou resultado exclusivo\" é verdadeira; \"As atividades do caminho crítico podem atrasar sem afetar o término do projeto\" é falsa; \"Elaboração progressiva é fixar todos os detalhes do plano antes de começar\" é falsa."
+    "correta": 0,
+    "comentario": "Fato: o caminho crítico é o mais longo e atrasá-lo atrasa o projeto; elaboração progressiva aumenta o detalhe do plano à medida que surgem informações.\nErro comum: achar que atividade crítica tem folga para atrasar.\nPor que as demais estão erradas:\n- F – V – F – V. — \"Projeto é um esforço temporário para criar um produto, serviço ou resultado exclusivo\" é verdadeira; \"As atividades do caminho crítico podem atrasar sem afetar o término do projeto\" é falsa; \"Portfólio reúne projetos, programas e operações geridos em grupo para objetivos estratégicos\" é verdadeira; \"Elaboração progressiva é fixar todos os detalhes do plano antes de começar\" é falsa.\n- F – F – V – V. — \"Projeto é um esforço temporário para criar um produto, serviço ou resultado exclusivo\" é verdadeira; \"Elaboração progressiva é fixar todos os detalhes do plano antes de começar\" é falsa.\n- F – F – V – F. — \"Projeto é um esforço temporário para criar um produto, serviço ou resultado exclusivo\" é verdadeira.\n- V – F – F – F. — \"Portfólio reúne projetos, programas e operações geridos em grupo para objetivos estratégicos\" é verdadeira."
   },
   {
     "id": "G033",
@@ -1349,12 +1349,12 @@
     "enunciado": "As áreas de conhecimento do PMBOK 5 incluem as seguintes, EXCETO:",
     "alternativas": [
       "Gerenciamento das Partes Interessadas.",
-      "Gerenciamento da Governança de TI.",
+      "Gerenciamento das Comunicações.",
       "Gerenciamento do Escopo.",
-      "Gerenciamento dos Riscos.",
-      "Gerenciamento das Comunicações."
+      "Gerenciamento da Governança de TI.",
+      "Gerenciamento dos Riscos."
     ],
-    "correta": 1,
+    "correta": 3,
     "comentario": "Fato: as dez áreas são integração, escopo, tempo, custos, qualidade, recursos humanos, comunicações, riscos, aquisições e partes interessadas; governança de TI não é uma delas.\nPor que as demais estão erradas:\n- Gerenciamento do Escopo. — é área de conhecimento.\n- Gerenciamento das Comunicações. — é área de conhecimento.\n- Gerenciamento das Partes Interessadas. — é área de conhecimento.\n- Gerenciamento dos Riscos. — é área de conhecimento."
   },
   {
@@ -1362,13 +1362,13 @@
     "capitulo": "05-pmbok-5",
     "enunciado": "O patrocinador assina um documento que reconhece o projeto e libera o gerente para usar pessoas e verba da organização. No PMBOK 5, esse documento é:",
     "alternativas": [
-      "o termo de abertura.",
       "o registro das partes.",
       "o plano de gerenciamento.",
-      "a estrutura analítica.",
-      "a declaração do escopo."
+      "o termo de abertura.",
+      "a declaração do escopo.",
+      "a estrutura analítica."
     ],
-    "correta": 0,
+    "correta": 2,
     "comentario": "Fato: o termo de abertura, emitido pelo iniciador ou patrocinador, autoriza o projeto e dá autoridade ao gerente.\nErro comum: confundir com o plano de gerenciamento, que diz como o projeto será executado e controlado.\nPor que as demais estão erradas:\n- a declaração do escopo. — descreve o escopo do projeto e do produto, depois de o projeto estar autorizado.\n- o plano de gerenciamento. — diz como o projeto será executado, monitorado e controlado.\n- a estrutura analítica. — decompõe o escopo do trabalho.\n- o registro das partes. — lista as partes interessadas e suas informações."
   },
   {
@@ -1376,13 +1376,13 @@
     "capitulo": "05-pmbok-5",
     "enunciado": "No gerenciamento do valor agregado, um projeto tem VP = 80, VA = 60 e CR = 75 (em milhares de reais). A variação de custos (VC) e a variação de prazos (VPR) são, respectivamente:",
     "alternativas": [
+      "+15 e +20.",
       "+5 e −20.",
-      "−20 e −15.",
-      "−15 e −20.",
       "−15 e +5.",
-      "+15 e +20."
+      "−15 e −20.",
+      "−20 e −15."
     ],
-    "correta": 2,
+    "correta": 3,
     "comentario": "Fato: VC = VA − CR = 60 − 75 = −15 (acima do orçamento). VPR = VA − VP = 60 − 80 = −20 (atrasado).\nErro comum: subtrair o custo real do valor planejado; toda variação parte do valor agregado.\nPor que as demais estão erradas:\n- +15 e +20. — inverte a ordem das subtrações e troca o sinal.\n- −20 e −15. — troca as fórmulas: custo se compara com CR e prazo com VP.\n- +5 e −20. — o +5 vem de VP − CR, que não é fórmula do valor agregado.\n- −15 e +5. — a variação de prazos é VA − VP, e não VP − CR."
   },
   {
@@ -1391,12 +1391,12 @@
     "enunciado": "Um projeto apresenta IDC = 1,2 e IDP = 0,9. Ele está:",
     "alternativas": [
       "acima do orçamento e atrasado.",
-      "abaixo do orçamento e atrasado.",
       "dentro do orçamento e no prazo.",
+      "abaixo do orçamento e adiantado.",
       "acima do orçamento e adiantado.",
-      "abaixo do orçamento e adiantado."
+      "abaixo do orçamento e atrasado."
     ],
-    "correta": 1,
+    "correta": 4,
     "comentario": "Fato: IDC = VA ÷ CR acima de 1: o trabalho vale mais do que se gastou. IDP = VA ÷ VP abaixo de 1: andou menos que o plano.\nErro comum: ler índice maior que 1 como gasto maior.\nPor que as demais estão erradas:\n- acima do orçamento e adiantado. — inverte os dois índices.\n- acima do orçamento e atrasado. — o IDC acima de 1 indica que se gastou menos do que se agregou.\n- abaixo do orçamento e adiantado. — o IDP abaixo de 1 indica atraso.\n- dentro do orçamento e no prazo. — isso exigiria os dois índices iguais a 1; a média deles não é medida do método."
   },
   {
@@ -1404,13 +1404,13 @@
     "capitulo": "05-pmbok-5",
     "enunciado": "Uma atividade tem estimativas otimista de 3 dias, mais provável de 5 dias e pessimista de 13 dias. Pela distribuição beta (PERT), a duração esperada é de:",
     "alternativas": [
+      "5 dias.",
       "13 dias.",
       "6 dias.",
       "8 dias.",
-      "7 dias.",
-      "5 dias."
+      "7 dias."
     ],
-    "correta": 1,
+    "correta": 2,
     "comentario": "Fato: na beta (PERT), tE = (O + 4M + P) ÷ 6 = (3 + 20 + 13) ÷ 6 = 6 dias.\nErro comum: usar a média simples, que é a distribuição triangular.\nPor que as demais estão erradas:\n- 5 dias. — é só a estimativa mais provável, sem ponderar as outras duas.\n- 7 dias. — é a média simples (3 + 5 + 13) ÷ 3, da distribuição triangular.\n- 8 dias. — é a média entre a otimista e a pessimista, que despreza o valor mais provável.\n- 13 dias. — é a estimativa pessimista, e não a duração esperada."
   },
   {
@@ -1418,13 +1418,13 @@
     "capitulo": "05-pmbok-5",
     "enunciado": "Para encurtar o cronograma, o gerente passa a executar em paralelo atividades planejadas em sequência, aceitando mais risco de retrabalho. Essa técnica é o:",
     "alternativas": [
-      "compressão (crashing).",
       "planejamento em ondas sucessivas.",
-      "nivelamento de recursos.",
+      "compressão (crashing).",
       "paralelismo (fast tracking).",
+      "nivelamento de recursos.",
       "decomposição do escopo."
     ],
-    "correta": 3,
+    "correta": 2,
     "comentario": "Fato: o paralelismo faz em paralelo o que era em sequência e aumenta o risco.\nErro comum: confundir com a compressão, que acrescenta recursos e aumenta o custo.\nPor que as demais estão erradas:\n- compressão (crashing). — encurta o prazo acrescentando recursos, ao menor custo extra.\n- nivelamento de recursos. — ajusta datas para equilibrar demanda e disponibilidade de recursos.\n- planejamento em ondas sucessivas. — detalha o trabalho próximo e deixa o futuro em nível mais alto.\n- decomposição do escopo. — divide o escopo e as entregas em partes menores."
   },
   {
@@ -1432,13 +1432,13 @@
     "capitulo": "05-pmbok-5",
     "enunciado": "Para uma ameaça, a contratação de um seguro que repassa a terceiros o impacto financeiro corresponde, no PMBOK 5, à estratégia de:",
     "alternativas": [
-      "transferir.",
       "compartilhar.",
+      "transferir.",
       "mitigar.",
-      "evitar.",
-      "aceitar."
+      "aceitar.",
+      "evitar."
     ],
-    "correta": 0,
+    "correta": 1,
     "comentario": "Fato: transferir repassa o impacto e a responsabilidade da resposta a terceiros; o risco continua existindo.\nErro comum: marcar mitigar: mitigar reduz a probabilidade ou o impacto, sem repassá-lo.\nPor que as demais estão erradas:\n- mitigar. — reduz a probabilidade ou o impacto da ameaça.\n- evitar. — muda o plano para eliminar a ameaça.\n- aceitar. — reconhece o risco sem agir de forma antecipada, com ou sem reserva.\n- compartilhar. — é resposta a oportunidade: divide o ganho com um parceiro."
   },
   {
@@ -1447,12 +1447,12 @@
     "enunciado": "Uma equipe de projeto tem 8 pessoas. Pela fórmula dos canais de comunicação, há:",
     "alternativas": [
       "36 canais.",
-      "64 canais.",
+      "16 canais.",
       "56 canais.",
-      "28 canais.",
-      "16 canais."
+      "64 canais.",
+      "28 canais."
     ],
-    "correta": 3,
+    "correta": 4,
     "comentario": "Fato: canais = n(n − 1) ÷ 2 = 8 × 7 ÷ 2 = 28.\nErro comum: esquecer de dividir por 2 e contar cada par duas vezes.\nPor que as demais estão erradas:\n- 16 canais. — multiplica o número de pessoas por 2, o que não é a fórmula.\n- 36 canais. — é o resultado para 9 pessoas, somando uma a mais.\n- 56 canais. — é 8 × 7 sem dividir por 2.\n- 64 canais. — é 8 ao quadrado, que conta cada pessoa falando consigo mesma e repete os pares."
   },
   {
@@ -1460,11 +1460,11 @@
     "capitulo": "05-pmbok-5",
     "enunciado": "No custo da qualidade, o gasto com treinamento da equipe e com testes antes da entrega é custo de:",
     "alternativas": [
+      "apoio, por despesa indireta da sede.",
       "não conformidade, por falha interna.",
-      "não conformidade, por falha externa.",
       "conformidade, por prevenção e avaliação.",
       "contingência, por risco identificado.",
-      "apoio, por despesa indireta da sede."
+      "não conformidade, por falha externa."
     ],
     "correta": 2,
     "comentario": "Fato: treinamento é prevenção e teste é avaliação; os dois são custo de conformidade, pago para evitar falhas.\nErro comum: classificar o teste como falha interna; falha é o retrabalho do defeito achado.\nPor que as demais estão erradas:\n- não conformidade, por falha interna. — falha interna é o defeito achado pela equipe e seu retrabalho.\n- não conformidade, por falha externa. — falha externa é o que o cliente encontra, como garantia e reclamação.\n- contingência, por risco identificado. — reserva de contingência serve a riscos, não classifica treinamento e testes.\n- apoio, por despesa indireta da sede. — o custo da qualidade é parte do custo do projeto."
@@ -1475,12 +1475,12 @@
     "enunciado": "Um projeto tem orçamento no término (ONT) de R$ 200 mil e IDC atual de 0,8. Mantido esse desempenho, a estimativa no término (ENT) é de:",
     "alternativas": [
       "R$ 240 mil.",
-      "R$ 160 mil.",
       "R$ 250 mil.",
-      "R$ 200 mil.",
-      "R$ 280 mil."
+      "R$ 280 mil.",
+      "R$ 160 mil.",
+      "R$ 200 mil."
     ],
-    "correta": 2,
+    "correta": 1,
     "comentario": "Fato: com desempenho típico, ENT = ONT ÷ IDC = 200 ÷ 0,8 = 250; a variação no término é de −50.\nErro comum: multiplicar em vez de dividir: IDC abaixo de 1 faz o custo final subir.\nPor que as demais estão erradas:\n- R$ 160 mil. — multiplica o ONT pelo IDC.\n- R$ 200 mil. — repete o orçamento e ignora o desempenho de custos.\n- R$ 240 mil. — soma 20% ao orçamento, mas a conta é uma divisão.\n- R$ 280 mil. — não sai da fórmula: 200 ÷ 0,8 é 250."
   },
   {
@@ -1490,11 +1490,11 @@
     "alternativas": [
       "encerramento.",
       "iniciação.",
-      "monitoramento e controle.",
       "planejamento.",
+      "monitoramento e controle.",
       "execução."
     ],
-    "correta": 3,
+    "correta": 2,
     "comentario": "Fato: desenvolver o cronograma, estimar custos e planejar respostas aos riscos são processos de planejamento.\nErro comum: colocar na iniciação tudo o que vem antes da construção; a iniciação define e autoriza o projeto.\nPor que as demais estão erradas:\n- iniciação. — tem o termo de abertura e a identificação das partes interessadas.\n- execução. — realiza o trabalho definido no plano.\n- monitoramento e controle. — acompanha o progresso e trata as mudanças.\n- encerramento. — finaliza o projeto, a fase e as aquisições."
   },
   {
@@ -1502,13 +1502,13 @@
     "capitulo": "05-pmbok-5",
     "enunciado": "Complete: no ciclo de vida __________, o escopo é em geral definido cedo e prazo e custo são revistos a cada repetição; no ciclo de vida __________, as iterações são muito rápidas, com tempo e recursos fixos, e há forte envolvimento das partes interessadas.\n\nAs lacunas são preenchidas, respectivamente, por:",
     "alternativas": [
-      "adaptativo – preditivo",
-      "adaptativo – iterativo e incremental",
-      "iterativo e incremental – adaptativo",
       "preditivo – adaptativo",
-      "preditivo – iterativo e incremental"
+      "iterativo e incremental – adaptativo",
+      "adaptativo – preditivo",
+      "preditivo – iterativo e incremental",
+      "adaptativo – iterativo e incremental"
     ],
-    "correta": 2,
+    "correta": 1,
     "comentario": "Fato: no iterativo e incremental, o escopo sai cedo e as estimativas de prazo e custo são revistas; o adaptativo (ágil) facilita a mudança, com iterações de 2 a 4 semanas.\nErro comum: chamar de preditivo o ciclo em que as estimativas são revistas a cada repetição.\nPor que as demais estão erradas:\n- preditivo – adaptativo — no preditivo, escopo, prazo e custo são determinados o mais cedo possível.\n- adaptativo – preditivo — as duas lacunas ficam trocadas ou erradas: iteração rápida é do adaptativo.\n- adaptativo – iterativo e incremental — as duas lacunas ficam trocadas: a iteração muito rápida é do ciclo adaptativo.\n- preditivo – iterativo e incremental — a primeira lacuna descreve revisão a cada repetição, o que o preditivo não faz."
   },
   {
@@ -1516,11 +1516,11 @@
     "capitulo": "05-pmbok-5",
     "enunciado": "Para mostrar à diretoria quando cada atividade começa e termina, em barras sobre uma linha de datas, o gerente usa:",
     "alternativas": [
-      "a matriz de responsabilidades.",
       "a estrutura analítica.",
-      "o diagrama de Pareto.",
+      "a matriz de responsabilidades.",
+      "o diagrama de rede.",
       "o gráfico de Gantt.",
-      "o diagrama de rede."
+      "o diagrama de Pareto."
     ],
     "correta": 3,
     "comentario": "Fato: o gráfico de Gantt lista as atividades na vertical, as datas na horizontal e desenha barras com as durações.\nErro comum: confundir com o diagrama de rede, que destaca as dependências entre as atividades.\nPor que as demais estão erradas:\n- o diagrama de rede. — mostra as atividades ligadas pelas dependências, sem barras sobre datas.\n- a estrutura analítica. — decompõe o escopo do trabalho, sem datas.\n- o diagrama de Pareto. — ordena causas por frequência de ocorrência.\n- a matriz de responsabilidades. — liga trabalho a responsáveis, sem linha do tempo."
@@ -1530,25 +1530,25 @@
     "capitulo": "05-pmbok-5",
     "enunciado": "A pintura de uma sala só pode começar depois que o reboco terminar. No diagrama de rede, a relação entre as duas atividades é de:",
     "alternativas": [
-      "término para término.",
-      "término para início.",
       "início para início.",
-      "dependência discricionária.",
-      "início para término."
+      "término para término.",
+      "início para término.",
+      "término para início.",
+      "dependência discricionária."
     ],
-    "correta": 1,
+    "correta": 3,
     "comentario": "Fato: no término para início, a sucessora só começa quando a predecessora termina.\nErro comum: confundir com início para início, em que basta a predecessora começar.\nPor que as demais estão erradas:\n- início para início. — a sucessora começaria quando a predecessora começasse.\n- término para término. — ligaria o fim de uma ao fim da outra.\n- início para término. — a sucessora só terminaria depois do início da predecessora.\n- dependência discricionária. — é classificação da origem da dependência, e aqui ela é obrigatória pela natureza do trabalho; não nomeia a relação entre início e fim."
   },
   {
     "id": "G615",
     "capitulo": "05-pmbok-5",
-    "enunciado": "A equipe quer ordenar as causas de defeitos pela frequência, para atacar primeiro as que geram mais resultados. A ferramenta da qualidade indicada é:",
+    "enunciado": "A equipe quer ordenar as causas de defeitos pelo número de ocorrências de cada uma, para atacar primeiro as mais frequentes. A ferramenta da qualidade indicada é:",
     "alternativas": [
       "o fluxograma do processo.",
       "o diagrama de Pareto.",
       "o gráfico de controle.",
-      "a folha de verificação.",
-      "o diagrama de dispersão."
+      "o diagrama de dispersão.",
+      "a folha de verificação."
     ],
     "correta": 1,
     "comentario": "Fato: o diagrama de Pareto é um histograma ordenado por frequência de ocorrência.\nErro comum: marcar o gráfico de controle, que acompanha o processo no tempo contra limites.\nPor que as demais estão erradas:\n- o gráfico de controle. — mostra os dados do processo no tempo, com linha central e limites.\n- o diagrama de dispersão. — relaciona duas variáveis para explicar ou prever mudanças.\n- o fluxograma do processo. — representa entradas, ações e saídas de um processo.\n- a folha de verificação. — é uma lista para registrar dados na coleta, sem ordenar causas."
@@ -1560,9 +1560,9 @@
     "alternativas": [
       "forte.",
       "funcional.",
-      "balanceada.",
+      "projetizada.",
       "fraca.",
-      "projetizada."
+      "balanceada."
     ],
     "correta": 0,
     "comentario": "Fato: na matriz forte, o gerente de projetos tem dedicação integral e mais autoridade, em geral com um escritório de projetos; na fraca, o gerente funcional manda mais.\nErro comum: chamar essa estrutura de projetizada: na matriz, o gerente funcional continua existindo.\nPor que as demais estão erradas:\n- fraca. — nela o gerente de projetos tem pouca autoridade.\n- balanceada. — nela a autoridade fica no meio-termo, e o gerente funcional ainda pesa muito.\n- funcional. — é outra estrutura, em que o gerente de projetos tem autoridade limitada.\n- projetizada. — é outra estrutura, em que o gerente de projetos tem autoridade total."
@@ -1573,9 +1573,9 @@
     "enunciado": "No PMBOK 5, a linha de base do escopo é a versão aprovada do conjunto formado por:",
     "alternativas": [
       "declaração do escopo, EAP e dicionário da EAP.",
+      "termo de abertura, EAP e cronograma do projeto.",
       "declaração do escopo, riscos e matriz de papéis.",
       "EAP, orçamento e linha de base do cronograma.",
-      "termo de abertura, EAP e cronograma do projeto.",
       "requisitos, registro das partes e plano do projeto."
     ],
     "correta": 0,
