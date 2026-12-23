@@ -148,6 +148,70 @@ nav a:hover { color: green; }  /* 0-1-2: pseudoclasse + 2 tipos */
 <li>Recursos do CSS3: border-radius, sombras (box-shadow), gradientes, transições, animações (@keyframes), fontes externas (@font-face) e variáveis (--cor).</li>
 </ul>
 
+<h3>A sintaxe: display flex e grid</h3>
+<pre><code>.barra {
+  display: flex;                    /* vira contêiner flex */
+  flex-direction: row;              /* padrão: eixo principal horizontal */
+  justify-content: space-between;   /* no eixo principal */
+  align-items: center;              /* no eixo cruzado */
+  flex-wrap: wrap;                  /* padrão é nowrap: tudo numa linha */
+}
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* três colunas iguais */
+  gap: 16px;
+}</code></pre>
+<svg viewBox="0 0 620 140" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Com flex-direction row, o eixo principal é horizontal, justify-content age na horizontal e align-items na vertical. Com column, o eixo principal é vertical: justify-content age na vertical e align-items na horizontal.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">flex-direction decide os eixos</text>
+<rect x="0" y="32" width="305" height="104" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="305" height="30" rx="8" fill="#0b4f8f"/>
+<text x="152.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">row (padrão)</text>
+<text x="152.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">principal: horizontal</text>
+<text x="152.5" y="102" font-size="12" fill="#17202a" text-anchor="middle">justify-content: lados</text>
+<text x="152.5" y="122" font-size="12" fill="#17202a" text-anchor="middle">align-items: altura</text>
+<rect x="315" y="32" width="305" height="104" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="315" y="32" width="305" height="30" rx="8" fill="#2e7d32"/>
+<text x="467.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">column</text>
+<text x="467.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">principal: vertical</text>
+<text x="467.5" y="102" font-size="12" fill="#17202a" text-anchor="middle">justify-content: altura</text>
+<text x="467.5" y="122" font-size="12" fill="#17202a" text-anchor="middle">align-items: lados</text>
+</svg>
+<ul>
+<li><code>display: flex</code> vale no pai; quem se arruma são os filhos diretos.</li>
+<li><code>align-items</code> começa em <code>stretch</code>: os itens esticam no eixo cruzado.</li>
+<li><code>fr</code> é uma fração do espaço livre do grid.</li>
+</ul>
+
+<h3>Colapso de margem</h3>
+<p>Margens <strong>verticais</strong> de blocos que se encostam podem virar uma só, do tamanho da maior.</p>
+<pre><code>h2 { margin-bottom: 30px; }
+p  { margin-top: 20px; }
+/* distância entre o h2 e o p: 30px, e não 50px */</code></pre>
+<svg viewBox="0 0 620 120" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Colapso de margem. Entre blocos irmãos no fluxo normal, fica a maior margem: 30 e 20 dão 30. Entre itens flex ou grid, as margens somam: 30 e 20 dão 50. Margens laterais nunca colapsam.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Margem vertical: colapsa ou soma?</text>
+<rect x="0" y="32" width="200" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="30" rx="8" fill="#0b4f8f"/>
+<text x="100" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">blocos irmãos</text>
+<text x="100" y="82" font-size="12" fill="#17202a" text-anchor="middle">30px e 20px</text>
+<text x="100" y="102" font-size="12" fill="#17202a" text-anchor="middle">ficam 30px</text>
+<rect x="210" y="32" width="200" height="84" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="30" rx="8" fill="#2e7d32"/>
+<text x="310" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">itens flex ou grid</text>
+<text x="310" y="82" font-size="12" fill="#17202a" text-anchor="middle">30px e 20px</text>
+<text x="310" y="102" font-size="12" fill="#17202a" text-anchor="middle">somam 50px</text>
+<rect x="420" y="32" width="200" height="84" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="30" rx="8" fill="#b5562b"/>
+<text x="520" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">esquerda/direita</text>
+<text x="520" y="82" font-size="12" fill="#17202a" text-anchor="middle">nunca</text>
+<text x="520" y="102" font-size="12" fill="#17202a" text-anchor="middle">colapsam</text>
+</svg>
+<ul>
+<li>Acontece entre irmãos e também entre o pai e o primeiro (ou último) filho sem borda, padding ou conteúdo entre eles.</li>
+<li>Elementos flutuantes, posicionados de forma absoluta e itens flex ou grid não colapsam.</li>
+</ul>
+
 <h3>Bootstrap</h3>
 <p>O Bootstrap é um framework de componentes prontos. A página do grid fala em "mobile-first flexbox grid", com "a twelve column system, six default responsive tiers".</p>
 <pre><code>&lt;div class="container"&gt;
@@ -212,6 +276,17 @@ nav a:hover { color: green; }  /* 0-1-2: pseudoclasse + 2 tipos */
 </ul>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Procergs 2025 (Fundatec, Analista, outro cargo) trouxe doctype, <code>nav</code>, tipos de <code>input</code>, colapso de margem e <code>display: flex</code>. Na PGE-RS 2021, HTML e CSS não apareceram nas questões levantadas.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "margens verticais de 30px e 20px somam 50px". ✔ <strong>Certo:</strong> entre blocos, colapsam em 30px.</li>
+<li>✘ <strong>Errado:</strong> "justify-content é sempre horizontal". ✔ <strong>Certo:</strong> segue o eixo principal; com column, é vertical.</li>
+<li>✘ <strong>Errado:</strong> "o doctype do HTML5 cita uma DTD". ✔ <strong>Certo:</strong> é só &lt;!DOCTYPE html&gt;.</li>
+<li>✘ <strong>Errado:</strong> "col-md-6 vale só entre 768 e 991px". ✔ <strong>Certo:</strong> vale de 768px para cima, até outra classe mandar o contrário.</li>
+</ul>
+</div>
+
 <div class="resumo">
 <ul>
 <li>HTML estrutura, CSS apresenta, JavaScript dá comportamento.</li>
@@ -219,5 +294,6 @@ nav a:hover { color: green; }  /* 0-1-2: pseudoclasse + 2 tipos */
 <li>Caixa: conteúdo, padding, borda, margem.</li>
 <li>Flexbox: uma dimensão; Grid: duas.</li>
 <li>Bootstrap: container, row, col; xs, sm, md, lg, xl, xxl.</li>
+<li>display: flex no pai; margens verticais de blocos colapsam na maior.</li>
 </ul>
 </div>

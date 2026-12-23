@@ -1,6 +1,6 @@
 <h2>XML, XML Schema e JSON</h2>
 
-<p>Sistemas trocam dados o tempo todo. Os dois formatos de texto mais cobrados são o <strong>XML</strong>, com tags e validação por <strong>XML Schema</strong>, e o <strong>JSON</strong>, mais enxuto e nativo do JavaScript. Os web services do capítulo 16 usam os dois.</p>
+<p>Sistemas trocam dados o tempo todo. Os dois formatos de texto do edital são o <strong>XML</strong>, com tags e validação por <strong>XML Schema</strong>, e o <strong>JSON</strong>, mais enxuto e nativo do JavaScript. Os web services do capítulo 16 usam os dois.</p>
 
 <h3>XML: bem formado</h3>
 <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
@@ -60,7 +60,7 @@
 <li>Regras de documento <strong>bem formado</strong>: uma raiz; toda tag aberta é fechada (ou é vazia, como &lt;br/&gt;); aninhamento correto, sem cruzar tags; maiúsculas e minúsculas diferem (&lt;Nome&gt; não fecha com &lt;/nome&gt;); valores de atributo entre aspas; atributo sem repetição no mesmo elemento.</li>
 <li>Entidades que não precisam ser declaradas: "amp, lt, gt, apos, quot" (&amp;amp; &amp;lt; &amp;gt; &amp;apos; &amp;quot;). No exemplo, Ana &amp;amp; Bia vira "Ana &amp; Bia".</li>
 <li>A primeira linha (prólogo) &lt;?xml version="1.0" encoding="UTF-8"?&gt; é opcional, mas recomendada. Comentários: &lt;!-- ... --&gt;. Trecho literal: &lt;![CDATA[ ... ]]&gt;.</li>
-<li>Teste com xmllint: &lt;a&gt;&lt;b&gt;&lt;/a&gt;&lt;/b&gt; dá "Opening and ending tag mismatch". Documento malformado não é XML: o parser para no primeiro erro.</li>
+<li>Exemplo: &lt;a&gt;&lt;b&gt;&lt;/a&gt;&lt;/b&gt; dá "Opening and ending tag mismatch". Documento malformado não é XML: o parser para no primeiro erro.</li>
 </ul>
 
 <h3>Válido: DTD e XML Schema</h3>
@@ -92,7 +92,7 @@
 <li>xs:complexType descreve elemento com filhos ou atributos; elemento simples "can contain only text". xs:sequence exige os filhos naquela ordem; xs:choice pede um entre vários; xs:all aceita qualquer ordem.</li>
 <li>minOccurs e maxOccurs dizem quantas vezes o elemento aparece; o padrão é 1 e 1. maxOccurs="unbounded" libera repetição; minOccurs="0" torna opcional (o email no exemplo).</li>
 <li>Atributos: use="required" obriga; default dá valor quando nenhum é informado; fixed impõe um valor que não pode ser outro.</li>
-<li>Teste com xmllint: o turma.xml passou ("validates"); trocando a nota para "sete", deu "'sete' is not a valid value of the atomic type 'xs:decimal'".</li>
+<li>Validando com o xmllint, o turma.xml passa; trocando a nota para "sete", dá "'sete' is not a valid value of the atomic type 'xs:decimal'".</li>
 <li><strong>Namespace</strong> evita conflito de nomes: xmlns:xs liga o prefixo xs ao endereço do XML Schema.</li>
 </ul>
 
@@ -158,7 +158,61 @@
 <li>Objeto: "an unordered collection of zero or more name/value pairs", entre chaves. Array: "an ordered sequence of zero or more values", entre colchetes.</li>
 <li>Os nomes "SHOULD be unique", e os literais "MUST be lowercase": true, false e null.</li>
 <li>Em JSON, nome e texto usam <strong>aspas duplas</strong>. Não há comentários, vírgula sobrando no fim, undefined nem datas como tipo (data vira texto).</li>
-<li>Teste no Node 22: JSON.parse("{'nome':'Ana'}") lança SyntaxError por causa das aspas simples. JSON.stringify converte objeto em texto.</li>
+<li>Exemplo: JSON.parse("{'nome':'Ana'}") lança SyntaxError por causa das aspas simples. JSON.stringify converte objeto em texto.</li>
+</ul>
+
+<h3>JSON em Python: o módulo json</h3>
+<p><code>json.loads</code> lê um <strong>texto</strong> JSON e devolve objetos Python; <code>json.dumps</code> faz o caminho de volta.</p>
+<table>
+<thead><tr><th>No JSON</th><th>Vira em Python</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>objeto <code>{}</code></td><td><code>dict</code></td><td><code>{"a": 1}</code></td></tr>
+<tr><td>array <code>[]</code></td><td><code>list</code></td><td><code>[1, 2]</code></td></tr>
+<tr><td>string</td><td><code>str</code></td><td><code>"oi"</code></td></tr>
+<tr><td>número inteiro</td><td><code>int</code></td><td><code>10</code></td></tr>
+<tr><td>número com ponto ou expoente</td><td><code>float</code></td><td><code>8.5</code>, <code>1e3</code></td></tr>
+<tr><td><code>true</code> / <code>false</code></td><td><code>True</code> / <code>False</code> (<code>bool</code>)</td><td><code>true</code></td></tr>
+<tr><td><code>null</code></td><td><code>None</code></td><td><code>null</code></td></tr>
+</tbody>
+</table>
+<svg viewBox="0 0 620 100" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Tradução feita por json.loads: chaves viram dict, colchetes viram list, número inteiro vira int, número com ponto vira float, true e false viram bool e null vira None. Nunca voltam tuple, set, array nem object.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">json.loads: o que volta</text>
+<rect x="0" y="32" width="147" height="64" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="147" height="30" rx="8" fill="#0b4f8f"/>
+<text x="73.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">{ }</text>
+<text x="73.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">dict</text>
+<rect x="157" y="32" width="147" height="64" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="157" y="32" width="147" height="30" rx="8" fill="#2e7d32"/>
+<text x="230.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">[ ]</text>
+<text x="230.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">list</text>
+<rect x="314" y="32" width="147" height="64" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="314" y="32" width="147" height="30" rx="8" fill="#b5562b"/>
+<text x="387.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">8 / 8.0</text>
+<text x="387.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">int / float</text>
+<rect x="471" y="32" width="147" height="64" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="471" y="32" width="147" height="30" rx="8" fill="#6a3d9a"/>
+<text x="544.5" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">true / null</text>
+<text x="544.5" y="82" font-size="12" fill="#17202a" text-anchor="middle">True / None</text>
+</svg>
+<pre><code>import json
+texto = '{"nome": "Ana", "idade": 30, "nota": 8.5, "ativo": true, "tags": ["a"], "chefe": null}'
+dados = json.loads(texto)
+for chave, valor in dados.items():
+    print(chave, type(valor).__name__)
+# nome str / idade int / nota float / ativo bool / tags list / chefe NoneType
+
+print(json.dumps({"a": (1, 2), "b": None, "c": False}))
+# {"a": [1, 2], "b": null, "c": false}   -&gt; a tupla sai como array
+print(json.loads('{"a": 1, "a": 2}'))    # {'a': 2}  o último nome repetido vence
+
+try:
+    json.loads("{'a': 1}")               # aspas simples
+except json.JSONDecodeError:
+    print("JSONDecodeError")</code></pre>
+<ul>
+<li><code>load</code> e <code>dump</code> (sem o s) trabalham com <strong>arquivos</strong>; o s é de <em>string</em>.</li>
+<li>Quem perde a ida e volta: tupla volta como <code>list</code>; chave numérica de dict volta como <code>str</code>.</li>
 </ul>
 
 <h3>XML × JSON</h3>
@@ -183,6 +237,17 @@
 </ul>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>A Fundatec cobrou na PGE-RS 2021 (Q37) os tipos que <code>json.loads</code> devolve em Python 3.7.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "um array JSON vira array ou tuple". ✔ <strong>Certo:</strong> vira list.</li>
+<li>✘ <strong>Errado:</strong> "um objeto JSON vira object ou map". ✔ <strong>Certo:</strong> vira dict.</li>
+<li>✘ <strong>Errado:</strong> "todo número JSON vira float". ✔ <strong>Certo:</strong> inteiro vira int; com ponto ou expoente, float.</li>
+<li>✘ <strong>Errado:</strong> "null vira Null". ✔ <strong>Certo:</strong> vira None.</li>
+</ul>
+</div>
+
 <div class="resumo">
 <ul>
 <li>XML: uma raiz, tags fechadas e bem aninhadas, atributos com aspas.</li>
@@ -190,5 +255,6 @@
 <li>XSD: complexType, sequence, tipos xs:, minOccurs e maxOccurs.</li>
 <li>DOM carrega a árvore; SAX lê por eventos.</li>
 <li>JSON: quatro primitivos e dois estruturados.</li>
+<li>json.loads: objeto vira dict, array vira list, número vira int ou float, null vira None.</li>
 </ul>
 </div>

@@ -86,6 +86,7 @@ fimalgoritmo</code></pre>
 
 <h4>Em C: só existe passagem por valor</h4>
 <p>Para alterar a variável de quem chama, o C passa o <strong>endereço</strong> (<code>&amp;x</code>) e a função mexe no conteúdo com <code>*</code>. O ponteiro também é copiado, mas a cópia aponta para o mesmo lugar. Em C:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>#include &lt;stdio.h&gt;
 
 void trocaValor(int a, int b) {
@@ -236,7 +237,7 @@ fat(4) devolve 24</code></pre>
 </svg>
 
 <h4>Fibonacci: a recursão que repete trabalho</h4>
-<p>fib(0) = 0, fib(1) = 1 e fib(n) = fib(n − 1) + fib(n − 2). A versão recursiva direta recalcula os mesmos valores muitas vezes. O número de chamadas cresce de forma exponencial. Contado rodando o código:</p>
+<p>fib(0) = 0, fib(1) = 1 e fib(n) = fib(n − 1) + fib(n − 2). A versão recursiva direta recalcula os mesmos valores muitas vezes. O número de chamadas cresce de forma exponencial. Contando as chamadas:</p>
 <table>
 <thead><tr><th>Chamada</th><th>Resultado</th><th>Nº de chamadas</th></tr></thead>
 <tbody>
@@ -299,7 +300,7 @@ print(fibm(30), fibm.cache_info())</code></pre>
 <ul>
 <li>Versão simples: b<sup>n</sup> = b × b<sup>n−1</sup>, com b<sup>0</sup> = 1. Faz n multiplicações e n + 1 chamadas.</li>
 <li>Versão rápida: calcula m = b<sup>n div 2</sup> uma vez e devolve m × m (vezes b se n for ímpar). O expoente cai pela metade a cada chamada.</li>
-<li>Rodando com n = 64: a simples fez 64 multiplicações; a rápida, 8.</li>
+<li>Com n = 64: a simples fez 64 multiplicações; a rápida, 8.</li>
 </ul>
 
 <h4>Torre de Hanói</h4>
@@ -310,6 +311,7 @@ print(fibm(30), fibm.cache_info())</code></pre>
 <li>Leve n − 1 discos de B para C (usando A).</li>
 </ol>
 <p>Em C:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>void hanoi(int n, char ori, char dest, char aux) {
     if (n == 0)
         return;
@@ -319,7 +321,7 @@ print(fibm(30), fibm.cache_info())</code></pre>
 }</code></pre>
 <p>Com <code>hanoi(3, 'A', 'C', 'B')</code>, saem 7 linhas: disco 1 de A para C; 2 de A para B; 1 de C para B; 3 de A para C; 1 de B para A; 2 de B para C; 1 de A para C.</p>
 <div class="exemplo">
-<p>Quantos movimentos? M(n) = 2·M(n − 1) + 1, com M(1) = 1. Isso dá <strong>M(n) = 2<sup>n</sup> − 1</strong>. Conferido com contador para n de 1 a 20: n = 3 dá 7; n = 4 dá 15; n = 10 dá 1.023; n = 20 dá 1.048.575. Com 64 discos, 2<sup>64</sup> − 1 ≈ 1,8 × 10<sup>19</sup> movimentos.</p>
+<p>Quantos movimentos? M(n) = 2·M(n − 1) + 1, com M(1) = 1. Isso dá <strong>M(n) = 2<sup>n</sup> − 1</strong>. Por exemplo: n = 3 dá 7; n = 4 dá 15; n = 10 dá 1.023; n = 20 dá 1.048.575. Com 64 discos, 2<sup>64</sup> − 1 ≈ 1,8 × 10<sup>19</sup> movimentos.</p>
 </div>
 
 <h4>Recursão de cauda</h4>
@@ -335,6 +337,47 @@ def soma_cauda(n, acc=0):  # é de cauda
     return soma_cauda(n - 1, acc + n)</code></pre>
 <p>As duas dão 5050 para n = 100. Em <code>soma</code>, a soma <code>n + ...</code> ainda espera a volta. O limite padrão de recursão do Python (<code>sys.getrecursionlimit()</code>) é 1000, e <code>soma_cauda(5000)</code> dá <code>RecursionError</code>: o Python não faz a otimização de cauda.</p>
 
+<h3>Passagem de vetor em Python, JavaScript e PHP</h3>
+<p>Python e JavaScript passam a referência por valor: mudar o conteúdo aparece fora, reatribuir o parâmetro não.</p>
+<pre><code>def altera(v):
+    v.append(9)
+    v = [0]
+a = [1]
+altera(a)
+print(a)        # [1, 9]</code></pre>
+<pre><code>function altera(v) { v.push(9); v = [0]; }
+const a = [1];
+altera(a);
+console.log(a.join(','));   // 1,9</code></pre>
+<p>No PHP o array é <strong>copiado</strong>; para alterar o original, o parâmetro leva <code>&amp;</code>.</p>
+<pre><code>&lt;?php
+function copia($v) { $v[] = 9; }
+function referencia(&amp;$v) { $v[] = 9; }
+$a = [1];
+copia($a);
+echo implode(",", $a), " / ";   // 1 /
+referencia($a);
+echo implode(",", $a);          // 1,9</code></pre>
+<svg viewBox="0 0 620 120" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Em Python e JavaScript, mudar o conteúdo do vetor aparece fora e reatribuir o parâmetro não aparece. No PHP o array é copiado e nada aparece fora, a não ser que o parâmetro leve o e comercial.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">A função muda o vetor de quem chamou?</text>
+<rect x="0" y="32" width="200" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="0" y="32" width="200" height="30" rx="8" fill="#0b4f8f"/>
+<text x="100" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Python e JavaScript</text>
+<text x="100" y="82" font-size="12" fill="#17202a" text-anchor="middle">mudar o conteúdo: sim</text>
+<text x="100" y="102" font-size="12" fill="#17202a" text-anchor="middle">reatribuir o parâmetro: não</text>
+<rect x="210" y="32" width="200" height="84" rx="8" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2"/>
+<rect x="210" y="32" width="200" height="30" rx="8" fill="#2e7d32"/>
+<text x="310" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">PHP: f($v)</text>
+<text x="310" y="82" font-size="12" fill="#17202a" text-anchor="middle">o array é copiado</text>
+<text x="310" y="102" font-size="12" fill="#17202a" text-anchor="middle">original não muda</text>
+<rect x="420" y="32" width="200" height="84" rx="8" fill="#fbeee6" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="32" width="200" height="30" rx="8" fill="#b5562b"/>
+<text x="520" y="52" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">PHP: f(&amp;$v)</text>
+<text x="520" y="82" font-size="12" fill="#17202a" text-anchor="middle">passa por referência</text>
+<text x="520" y="102" font-size="12" fill="#17202a" text-anchor="middle">original muda</text>
+</svg>
+
 <div class="atencao">
 <ul>
 <li>Java não tem passagem por referência: objetos e vetores vão com a referência copiada.</li>
@@ -343,6 +386,17 @@ def soma_cauda(n, acc=0):  # é de cauda
 <li>Toda recursão precisa de caso base alcançável; sem ele, estouro de pilha.</li>
 <li>Hanói: 2<sup>n</sup> − 1 movimentos, não 2<sup>n</sup>.</li>
 <li>Fibonacci recursivo puro é exponencial; com memoização, cada valor é calculado uma vez.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas questões da Fundatec levantadas para este cargo (PGE-RS 2021), este assunto não apareceu; os erros abaixo são os que o formato da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "reatribuir o parâmetro muda a variável de quem chamou". ✔ <strong>Certo:</strong> em Java, Python e JavaScript, não muda.</li>
+<li>✘ <strong>Errado:</strong> "no PHP, a função altera o array recebido". ✔ <strong>Certo:</strong> só com &amp; no parâmetro; sem ele, é cópia.</li>
+<li>✘ <strong>Errado:</strong> "basta ter caso base para a recursão parar". ✔ <strong>Certo:</strong> ele precisa ser alcançado a partir de toda entrada válida.</li>
+<li>✘ <strong>Errado:</strong> "recursão sempre é mais eficiente". ✔ <strong>Certo:</strong> gasta pilha e pode repetir cálculos, como no Fibonacci simples.</li>
 </ul>
 </div>
 

@@ -33,12 +33,14 @@ test('banco recusa citação de posição e id repetido', () => {
     'a alternativa C está errada', 'Letra (b)', 'todas as anteriores', 'a primeira opção', 'a última alternativa',
     'A ÚLTIMA alternativa', 'as opções B e C', 'a alternativa correta é a C.', 'as alternativas anteriores',
     'nenhuma das alternativas acima',
+    'x; a última troca as duas estruturas', 'y; a última mistura os filhos.', 'A última inverte o classpath.',
   ]) {
     assert.ok(citaPosicao(ruim), ruim);
   }
   for (const bom of [
     'o item essencial', 'a opção é válida', 'a letra inicial', 'a primeira oração', 'escreve-se com a letra e no fim',
     'revisar item a item', 'assinale a alternativa a seguir', 'entre as alternativas abaixo', 'A frase correta é a seguinte.',
+    'só faz a última troca.', 'apaga a última linha', 'a última etapa do ciclo', 'acorda a primeira, não a última;',
   ]) {
     assert.ok(!citaPosicao(bom), bom);
   }

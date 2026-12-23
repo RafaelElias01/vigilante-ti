@@ -10,6 +10,8 @@ const POSICOES = [
   /(?<![\p{L}])(primeira|segunda|terceira|quarta|quinta|(ú|u)ltima) (alternativa|op(ç|c)(ã|a)o)/iu,
   /(alternativas?|op(ç|c)(ã|a)o|op(ç|c)(õ|o)es) +(anterior(es)?|acima)(?![\p{L}])/iu,
   /(todas|nenhuma) (as|das) anteriores|(duas|tr(ê|e)s) anteriores/iu,
+  // "a última" sozinha, sem substantivo: começa a oração e vem antes de um verbo ("a última troca as duas").
+  /(^|[;:.] +| e )a (ú|u)ltima +((só|também|já|não|ainda) +)?(troca +(o|a|os|as) |(inverte|mistura|retira|coloca|põe|erra|confunde|ignora|esquece|supõe|soma|conta|usa|junta|trata|diz|acha|toma|é|está|faz|dá)(?![\p{L}]))/iu,
 ];
 export const citaPosicao = (texto) => POSICOES.some((regra) => regra.test(texto));
 

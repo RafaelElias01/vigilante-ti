@@ -11,7 +11,7 @@
 <p>Uma boa função hash é rápida de calcular e <strong>espalha</strong> as chaves por igual. Se ela jogar quase tudo na mesma posição, a tabela vira uma lista e a busca volta a custar O(n).</p>
 
 <h4>Método da divisão</h4>
-<p><strong>h(k) = k mod m</strong>. É o mais cobrado. Exemplo com m = 11: h(29) = 29 mod 11 = 7, porque 29 = 2 × 11 + 7.</p>
+<p><strong>h(k) = k mod m</strong>. É o método da divisão. Exemplo com m = 11: h(29) = 29 mod 11 = 7, porque 29 = 2 × 11 + 7.</p>
 <ul>
 <li>Recomenda-se m <strong>primo</strong> e longe de potências de 2. Isso tende a reduzir colisões.</li>
 <li>Com m = 10, só o último dígito da chave importa. Chaves terminadas no mesmo dígito colidem sempre.</li>
@@ -79,6 +79,7 @@
 </svg>
 
 <p>Em C (o mesmo exemplo do esquema):</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>#define M 7
 typedef struct no {
     int chave;
@@ -164,7 +165,7 @@ carga = 0.86</code></pre>
 <text x="310" y="252" font-size="12" fill="#17202a" text-anchor="middle">mesmas chaves, mesma h1: só muda o caminho depois da colisão</text>
 </svg>
 
-<p>Rastreio da sondagem linear (conferido com um programa em Python que imprime cada inserção):</p>
+<p>Rastreio da sondagem linear (uma linha por inserção):</p>
 <table>
 <thead><tr><th>Chave e h(k)</th><th>Posições tentadas</th><th>Ficou em</th></tr></thead>
 <tbody>
@@ -287,6 +288,17 @@ null
 Pelotas</code></pre>
 <p>A chave repetida "ana" substituiu o valor, sem aumentar o tamanho. Chave inexistente devolve <code>null</code>. O terceiro <code>null</code> é o problema: os dois objetos <code>Cpf("123")</code> são iguais pelo <code>equals</code>, mas sem <code>hashCode</code> próprio cada um usa o da classe <code>Object</code>, que em geral difere. O segundo objeto é procurado no compartimento errado. O <code>record</code> gera <code>equals</code> e <code>hashCode</code> automaticamente, por isso "Pelotas" foi achado.</p>
 <p><strong>Hash de tabela × hash criptográfico:</strong> a função de uma tabela só precisa ser rápida e espalhar bem; SHA-256 e afins, do módulo <code>hashlib</code>, precisam também ser difíceis de inverter e de forjar (assunto da apostila 05). Não se usa um no lugar do outro.</p>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas questões da Fundatec levantadas para este cargo (PGE-RS 2021), este assunto não apareceu; os erros abaixo são os que o formato da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "uma boa função hash elimina colisões". ✔ <strong>Certo:</strong> reduz; o tratamento continua necessário.</li>
+<li>✘ <strong>Errado:</strong> "a busca em hash é sempre O(1)". ✔ <strong>Certo:</strong> é O(1) em média; o pior caso é O(n).</li>
+<li>✘ <strong>Errado:</strong> "na sondagem, basta esvaziar a posição removida". ✔ <strong>Certo:</strong> é preciso marcar como removida.</li>
+<li>✘ <strong>Errado:</strong> "uma lista pode ser chave de dict". ✔ <strong>Certo:</strong> não é hasheável; a tupla de imutáveis pode.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>

@@ -528,3 +528,20 @@ Páginas baixadas inteiras com curl em 22/12/2026 e buscadas com grep (não só 
 - WS-Security, WS-Addressing e WS-ReliableMessaging como "normas de apoio" do SOAP e SOAP por SMTP (cap. 16): nomes de especificações conhecidas, não abertos nesta revisão.
 - Exemplos de Spring (cap. 19) e de Vue (cap. 18) não executados; saídas de PHP 8.3 e xmllint do cap. 15 e 17 vieram da execução dos escritores (sem PHP nem xmllint nesta máquina).
 - Programas em C e em Python dos caps. 01 a 12: não reexecutados (sem gcc nem Python); rastreados à mão nesta revisão, e executados pelos revisores de 15/12.
+
+## Acréscimos da auditoria de 23/12/2026
+
+Páginas baixadas em 23/12/2026. Código executado em PHP 5.6.40 (windows.php.net), Python 3.7.9
+(python.org), Node 24 e JDK 21, todos fora do repositório.
+
+- json.loads, tabela de conversão, nomes repetidos: https://docs.python.org/3.7/library/json.html
+- Módulos, `__name__`, arquivos, depurador: https://docs.python.org/3.7/tutorial/modules.html , https://docs.python.org/3.7/tutorial/inputoutput.html , https://docs.python.org/3.7/library/pdb.html
+- Exceções e finally no PHP: https://raw.githubusercontent.com/php/doc-en/master/language/error-handling.xml (a página de exceções do php.net respondeu 404); `finally` entrou no PHP 5.5 (https://www.php.net/ChangeLog-5.php, "Added finally keyword"); executado no 5.6
+- final, abstract, include, sessões: https://www.php.net/manual/en/language.oop5.final.php , https://www.php.net/manual/en/language.oop5.abstract.php , https://www.php.net/manual/en/function.include.php , https://www.php.net/manual/en/function.session-start.php , https://www.php.net/manual/en/session.security.ini.php
+- Novidades do PHP 7.0 (tipos escalares, tipo de retorno, `??`): https://www.php.net/manual/en/migration70.new-features.php ; o erro de sintaxe no 5.6 foi executado
+- splice, forEach, arguments, resto, comentários, protótipos: MDN (`Global_Objects/Array/splice`, `Array/forEach`, `Functions/arguments`, `Operators/Remainder`, `Lexical_grammar`, `Inheritance_and_the_prototype_chain`)
+- Colapso de margem, flexbox e grid: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Mastering_margin_collapsing , https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox ; itens flex não colapsam: https://www.w3.org/TR/css-flexbox-1/
+- Status HTTP: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/102 , /302 , /503 ; /204 e /401
+- java -cp, -jar, Main-Class, pilha de erro: https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html , https://docs.oracle.com/javase/tutorial/deployment/jar/run.html ; sealed e yield compilados com `--release 17` / executados no JDK 21
+- Ember: https://guides.emberjs.com/v5.12.0/components/component-state-and-actions/ , https://guides.emberjs.com/release/routing/defining-your-routes/ , https://guides.emberjs.com/release/routing/specifying-a-routes-model/ , https://guides.emberjs.com/release/components/looping-through-lists/ . Os exemplos de Ember NÃO foram executados
+- O que caiu na PGE-RS 2021 e na Procergs 2025: docs/auditorias/auditoria-10.md e provas-fundatec.json

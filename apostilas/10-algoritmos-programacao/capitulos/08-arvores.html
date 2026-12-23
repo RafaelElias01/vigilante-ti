@@ -1,6 +1,6 @@
 <h2>Árvores</h2>
 
-<p>Lista, pilha e fila são lineares: cada elemento tem no máximo um sucessor. Na <strong>árvore</strong>, um elemento pode ter vários filhos. É assim que se organizam pastas de arquivos, índices de banco de dados e expressões aritméticas. Em prova caem os termos, os quatro percursos, a árvore binária de busca, a AVL e o heap.</p>
+<p>Lista, pilha e fila são lineares: cada elemento tem no máximo um sucessor. Na <strong>árvore</strong>, um elemento pode ter vários filhos. É assim que se organizam pastas de arquivos, índices de banco de dados e expressões aritméticas. O capítulo cobre os termos, os quatro percursos, a árvore binária de busca, a AVL e o heap.</p>
 
 <h3>Vocabulário</h3>
 <ul>
@@ -21,7 +21,7 @@
 <li><strong>Completa</strong>: todos os níveis cheios, menos talvez o último, que é preenchido da esquerda para a direita.</li>
 <li><strong>Cheia</strong> (perfeita): todos os níveis cheios; todas as folhas na mesma profundidade.</li>
 </ul>
-<p>Contas que caem muito (profundidade e altura começando em 0):</p>
+<p>Contas úteis (profundidade e altura começando em 0):</p>
 <ul>
 <li>No nível k cabem no máximo <strong>2<sup>k</sup></strong> nós: 1, 2, 4, 8...</li>
 <li>Uma árvore binária de altura h tem no máximo <strong>2<sup>h+1</sup> − 1</strong> nós (a cheia). Altura 3: até 15 nós.</li>
@@ -80,6 +80,7 @@
 </svg>
 
 <p>Em C, os três percursos são a mesma função recursiva; só muda a linha do <code>printf</code>:</p>
+<p><em>Exemplo em C, que não está no edital da PGE-RS 2021 (PHP, Java, JavaScript e Python): acompanhe só a lógica.</em></p>
 <pre><code>void pre(No *r) {
     if (r == NULL) return;
     printf("%d ", r-&gt;chave);   /* raiz primeiro */
@@ -248,7 +249,7 @@ altura: 3</code></pre>
 <text x="310" y="210" font-size="13" fill="#17202a" text-anchor="middle">Sinais iguais (+2 e +1): simples. Sinais trocados (+2 e −1): dupla.</text>
 </svg>
 
-<p>Rodando a AVL (código em Python com as quatro rotações) para quatro ordens de inserção das mesmas chaves, a pré-ordem final e a rotação usada saem assim:</p>
+<p>Numa AVL com as quatro rotações, para quatro ordens de inserção das mesmas chaves, a pré-ordem final e a rotação usada saem assim:</p>
 <pre><code>[10, 20, 30] -&gt; [20, 10, 30] 10: simples a esquerda (RR)
 [30, 20, 10] -&gt; [20, 10, 30] 30: simples a direita (LL)
 [30, 10, 20] -&gt; [20, 10, 30] 30: dupla esq.-dir. (LR)
@@ -345,6 +346,17 @@ print(heapq.heappop(v), v)</code></pre>
 <li>Na definição clássica de ordem m: cada nó interno tem no máximo m filhos e, fora a raiz, no mínimo ⌈m/2⌉. A raiz pode ter só 2 filhos.</li>
 <li>É a estrutura por trás de muitos bancos de dados e sistemas de arquivos. No PostgreSQL, o <code>CREATE INDEX</code> cria B-tree por padrão.</li>
 </ul>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Nas questões da Fundatec levantadas para este cargo (PGE-RS 2021), este assunto não apareceu; os erros abaixo são os que o formato da banca permite montar.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "toda árvore binária de busca tem busca O(log n)". ✔ <strong>Certo:</strong> desbalanceada, chega a O(n).</li>
+<li>✘ <strong>Errado:</strong> "o percurso em pré-ordem lista as chaves ordenadas". ✔ <strong>Certo:</strong> quem lista em ordem é o em-ordem.</li>
+<li>✘ <strong>Errado:</strong> "o heap é uma árvore de busca". ✔ <strong>Certo:</strong> só garante a relação entre pai e filho.</li>
+<li>✘ <strong>Errado:</strong> "árvore B tem no máximo dois filhos". ✔ <strong>Certo:</strong> um nó de ordem m tem até m filhos.</li>
+</ul>
+</div>
 
 <div class="resumo">
 <ul>
