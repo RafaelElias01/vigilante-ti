@@ -305,7 +305,7 @@
    "{cpf} é chave estrangeira, e {titulo, nome} é chave candidata"
   ],
   "correta": 1,
-  "comentario": "Certa: título e CPF, cada um sozinho, não se repetem e são mínimos, então são chaves candidatas; {titulo, nome} também não se repete, por isso é superchave, mas não é mínima. As outras: {titulo, nome} não é candidata, pois tirando nome continua identificando; nome e zona podem se repetir juntos, então não formam superchave; uma relação pode ter várias candidatas, e uma delas é escolhida como primária; chave estrangeira é a que referencia outra tabela do banco, e não a origem do dado."
+  "comentario": "Certa: título e CPF, cada um sozinho, não se repetem e são mínimos, então são chaves candidatas; {titulo, nome} também não se repete, por isso é superchave, mas não é mínima. As outras: {titulo, nome} não é candidata, pois tirando nome continua identificando; nome e zona podem se repetir juntos, então não formam superchave; uma relação pode ter várias candidatas, e uma delas é escolhida como primária; chave estrangeira é a que referencia uma chave de outra tabela ou da própria tabela."
  },
  {
   "id": "B023",
@@ -1187,7 +1187,7 @@
    "2 linhas: a matrícula 1 com 5000 e a matrícula 4"
   ],
   "correta": 4,
-  "comentario": "Certa: a segunda matrícula 1 viola a chave primária, a sigla SEMA viola a chave estrangeira e o salário 0 viola o CHECK; a matrícula 4 entra, pois chave estrangeira NULL não precisa de pai. Ficam 2 linhas, como no teste. As outras: as restrições são conferidas em cada comando; a matrícula 4 com sigla NULL é aceita; a PK e a FK também recusam linhas; a FK e o CHECK também recusam linhas."
+  "comentario": "Certa: a segunda matrícula 1 viola a chave primária, a sigla SEMA viola a chave estrangeira e o salário 0 viola o CHECK; a matrícula 4 entra, pois chave estrangeira NULL não precisa de pai. Ficam 2 linhas. As outras: as restrições são conferidas em cada comando; a matrícula 4 com sigla NULL é aceita; a PK e a FK também recusam linhas; a FK e o CHECK também recusam linhas."
  },
  {
   "id": "B086",
