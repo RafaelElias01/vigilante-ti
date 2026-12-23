@@ -100,30 +100,30 @@
   {
     "id": "S008",
     "capitulo": "01-conceitos-e-principios",
-    "enunciado": "Um tribunal protege seus processos com crachá na portaria, firewall na rede, antivírus nas estações, senha no sistema e criptografia nos dados, de modo que, se uma barreira falhar, a seguinte ainda protege. Essa estratégia é chamada de",
+    "enunciado": "Preencha, correta e respectivamente, as lacunas: \"Uma ameaça explora uma ______ de um ativo; dessa combinação nasce o ______, medido em termos de ______.\" Considere os conceitos do Glossário de Segurança da Informação do GSI e da cadeia do risco estudada no capítulo.",
     "alternativas": [
-      "menor privilégio",
-      "necessidade de conhecer",
-      "defesa em profundidade",
-      "não repúdio",
-      "classificação da informação"
+      "ameaça – incidente – custo e prazo",
+      "vulnerabilidade – incidente – sigilo e integridade",
+      "vulnerabilidade – risco – probabilidade e impacto",
+      "salvaguarda – risco – autoria e origem",
+      "exposição – evento – probabilidade e custo"
     ],
     "correta": 2,
-    "comentario": "Certa: defesa em profundidade é a estratégia de criar barreiras em várias camadas, combinando pessoas, tecnologia e operações. As outras: menor privilégio limita cada usuário aos privilégios mínimos da tarefa; necessidade de conhecer libera a informação classificada só a quem precisa dela; não repúdio impede o autor de negar a autoria; classificação da informação atribui níveis de proteção conforme a sensibilidade, sem tratar de camadas de barreiras."
+    "comentario": "Certa: a ameaça (fator externo) explora a vulnerabilidade (fator interno); o resultado é o risco, medido por probabilidade e impacto. As outras: incidente é o evento adverso já confirmado ou suspeito, não o potencial; custo, prazo, sigilo e origem não são as medidas do risco; salvaguarda é o controle que protege, não a fraqueza; \"exposição\" e \"evento\" não ocupam esses lugares na definição do glossário."
   },
   {
     "id": "S009",
     "capitulo": "01-conceitos-e-principios",
-    "enunciado": "Sobre os princípios da segurança da informação, assinale a INCORRETA.",
+    "enunciado": "A RFC 4949 define serviço de segurança como um serviço de processamento ou comunicação que dá um tipo específico de proteção a recursos do sistema, implementado por mecanismos. Todas as alternativas abaixo citam serviços de segurança, EXCETO:",
     "alternativas": [
-      "Irretratabilidade é outro nome para não repúdio.",
-      "A assinatura digital garante a confidencialidade do documento assinado.",
-      "Autenticidade garante que a informação foi produzida ou enviada por quem se declara autor.",
-      "Disponibilidade é a informação estar acessível e utilizável, sob demanda, por quem é autorizado.",
-      "Pela LAI, primariedade é a qualidade da informação coletada na fonte, com o máximo de detalhamento, sem modificações."
+      "criptografia",
+      "autenticação",
+      "controle de acesso",
+      "confidencialidade dos dados",
+      "não repúdio"
     ],
-    "correta": 1,
-    "comentario": "Certa: esta é a afirmação incorreta, porque a assinatura digital garante autenticidade, integridade e não repúdio, mas não dá sigilo; o conteúdo continua legível. As outras estão corretas: irretratabilidade é sinônimo de não repúdio; a LAI (art. 4º, IX) define primariedade exatamente assim; autenticidade trata da origem e da autoria; disponibilidade é estar acessível e utilizável sob demanda por quem tem autorização."
+    "correta": 0,
+    "comentario": "Certa: criptografia é um mecanismo, o meio usado para entregar serviços como confidencialidade e integridade; não é o serviço. As outras: autenticação, controle de acesso, confidencialidade dos dados e não repúdio aparecem como serviços de segurança no glossário. A pegadinha é trocar o \"o que se garante\" (serviço) pelo \"com o que se garante\" (mecanismo)."
   },
   {
     "id": "S010",
@@ -240,16 +240,16 @@
   {
     "id": "S018",
     "capitulo": "02-codigos-maliciosos",
-    "enunciado": "Durante uma auditoria no sistema de folha de uma autarquia, descobriu-se um trecho de código, inserido de propósito por um ex-programador, que apagaria a base de dados se o nome dele deixasse de constar na folha. Esse código é um(a)",
+    "enunciado": "Sobre a prevenção contra códigos maliciosos (malware), considere as afirmativas:\nI. Manter programas com as correções aplicadas reduz a infecção por exploração de vulnerabilidades.\nII. Como o antimalware atualizado detecta todos os códigos novos, o usuário pode abrir qualquer anexo examinado por ele.\nIII. Desligar a auto-execução de mídias removíveis fecha uma das vias de infecção.\nIV. O firewall pessoal ajuda a barrar ataques que chegam pela rede, mas não substitui o antimalware.\nQuais estão corretas?",
     "alternativas": [
-      "backdoor",
-      "Trojan Downloader",
-      "worm",
-      "spyware",
-      "bomba lógica"
+      "Apenas I e II",
+      "Apenas II e IV",
+      "Todas estão corretas",
+      "Apenas I, III e IV",
+      "Apenas III"
     ],
-    "correta": 4,
-    "comentario": "Certa: bomba lógica é código inserido intencionalmente que dispara uma função maliciosa quando uma condição especificada é satisfeita, aqui a saída do nome da folha. As outras: backdoor garante o acesso de retorno do invasor; Trojan Downloader baixa outros malwares da internet; worm se propaga sozinho pela rede; spyware monitora atividades e envia dados a terceiros. Nenhum deles é definido por esperar uma condição para disparar."
+    "correta": 3,
+    "comentario": "Certa: I, III e IV. I fecha a via das vulnerabilidades; III fecha a da mídia removível; IV descreve o papel do firewall. II é falsa: a Cartilha do CERT.br avisa que códigos novos podem surgir mais rápido que a atualização dos mecanismos, então antimalware não dispensa cuidado. As combinações com II ou que deixam de fora uma das verdadeiras estão erradas."
   },
   {
     "id": "S019",
@@ -296,16 +296,16 @@
   {
     "id": "S022",
     "capitulo": "03-ataques-e-golpes",
-    "enunciado": "Um servidor digitou corretamente o endereço do portal do banco no navegador, mas foi levado a uma página falsa idêntica, porque o cache do servidor DNS da rede tinha sido envenenado com dados fraudulentos. Esse golpe é o",
+    "enunciado": "Sobre a prevenção de ataques na internet, considere as afirmativas:\nI. Desconfiar quando, ao digitar o endereço correto, o navegador é levado a outra página que pede uma ação suspeita é um cuidado contra pharming.\nII. A varredura de redes (scan) é sempre ilegal, por isso não existe uso legítimo dela.\nIII. Cifrar o que trafega, com HTTPS, SSH ou VPN, deixa ilegível o conteúdo capturado por um sniffer.\nIV. Senha longa e única, bloqueio após várias falhas e dois fatores dificultam o ataque de força bruta.\nQuais estão corretas?",
     "alternativas": [
-      "spear phishing",
-      "defacement",
-      "CSRF",
-      "pharming",
-      "sniffing"
+      "Apenas I e II",
+      "Apenas II e III",
+      "Todas estão corretas",
+      "Apenas I, III e IV",
+      "Apenas IV"
     ],
     "correta": 3,
-    "comentario": "Certa: pharming é o tipo de phishing que redireciona a navegação para sites falsos por meio de alterações no DNS; a vítima digita o endereço certo e cai na página falsa. As outras: spear phishing é mensagem direcionada a um alvo específico, que leva a vítima a clicar; defacement altera o conteúdo do site verdadeiro; CSRF força um usuário autenticado a executar ação indesejada; sniffing é a captura do tráfego que passa pela rede."
+    "comentario": "Certa: I, III e IV. I é o sinal de pharming que a Cartilha descreve; III: a criptografia não impede a captura, mas impede a leitura; IV são barreiras contra tentativa e erro. II é falsa: o scan também é usado por pessoas autorizadas, para conferir a segurança da rede. Qualquer conjunto com II está errado."
   },
   {
     "id": "S023",
@@ -380,16 +380,16 @@
   {
     "id": "S028",
     "capitulo": "03-ataques-e-golpes",
-    "enunciado": "Na sede do Tribunal, um desconhecido com um crachá falso passou pela catraca colado a um servidor que tinha acesso, entrando na área restrita sem se identificar. A técnica de engenharia social é o",
+    "enunciado": "Preencha, correta e respectivamente, as lacunas: \"Um e-mail personalizado, com dados reais de uma servidora do setor de compras, é um caso de ______. A mesma técnica dirigida ao secretário municipal é chamada de ______. Quando a vítima digita o endereço certo e é desviada para um site falso, trata-se de ______.\"",
     "alternativas": [
-      "dumpster diving",
-      "tailgating (carona)",
-      "shoulder surfing",
-      "baiting",
-      "vishing"
+      "smishing – vishing – phishing",
+      "spear phishing – whaling – pharming",
+      "whaling – spear phishing – smishing",
+      "phishing comum – smishing – spoofing de ARP",
+      "spear phishing – vishing – defacement"
     ],
     "correta": 1,
-    "comentario": "Certa: tailgating, ou carona, é ganhar acesso a área restrita seguindo uma pessoa autorizada. As outras: dumpster diving é vasculhar o lixo da organização atrás de informações; shoulder surfing é observar a tela ou o teclado da vítima, estando fisicamente presente; baiting atrai a vítima com uma isca, como um pendrive deixado à vista; vishing é o golpe por ligação de voz."
+    "comentario": "Certa: spear phishing tem alvo específico; whaling é o direcionado ao alto escalão; pharming desvia a navegação por alteração no DNS. As outras: smishing é por SMS e vishing por voz, sem relação com o alvo; a ordem whaling/spear phishing está invertida; ARP spoofing falsifica endereço na rede local; defacement altera a página de um site."
   },
   {
     "id": "S029",
@@ -520,16 +520,16 @@
   {
     "id": "S038",
     "capitulo": "04-criptografia",
-    "enunciado": "A palavra PROVA foi transformada em AVORP. Essa transformação é exemplo de",
+    "enunciado": "Sobre a troca de chaves e a criptografia híbrida, considere as afirmativas:\nI. O Diffie-Hellman permite que duas partes combinem uma chave secreta por um canal inseguro.\nII. Sem um mecanismo que autentique as partes, o Diffie-Hellman pode ser vulnerável a um atacante no meio da comunicação.\nIII. No TLS 1.3, o certificado e a assinatura do servidor servem para autenticá-lo na negociação.\nIV. Por ser assimétrico, o Diffie-Hellman é usado para cifrar diretamente os arquivos grandes transferidos.\nQuais estão corretas?",
     "alternativas": [
-      "cifra de fluxo, pois cada letra foi processada isoladamente",
-      "substituição, pois cada letra foi trocada por outra",
-      "cifra de César com deslocamento de 3 letras",
-      "transposição, pois as mesmas letras mudaram de posição",
-      "função hash, pois a saída tem o mesmo tamanho da entrada"
+      "Apenas I e IV",
+      "Apenas II e IV",
+      "Todas estão corretas",
+      "Apenas III",
+      "Apenas I, II e III"
     ],
-    "correta": 3,
-    "comentario": "Certa: AVORP tem exatamente as mesmas letras de PROVA, só em outra ordem (invertida); mudar a posição sem trocar as letras é transposição. As outras: na substituição as letras seriam trocadas por outras, o que não ocorreu; na cifra de César com deslocamento 3, PROVA viraria SURYD; cifra de fluxo combina uma sequência de chave com o texto, e aqui não há chave nem troca de símbolos; hash gera resumo de tamanho fixo e não preserva as letras da entrada."
+    "correta": 4,
+    "comentario": "Certa: I, II e III. I é o papel do DH; II: sem autenticação, o atacante pode combinar uma chave com cada lado (RFC 4949); III: é o que o TLS faz. IV é falsa: o DH só combina a chave; quem cifra os dados é o algoritmo simétrico, mais rápido. Os conjuntos com IV erram por isso."
   },
   {
     "id": "S039",
@@ -562,16 +562,16 @@
   {
     "id": "S041",
     "capitulo": "05-hash-e-assinatura-digital",
-    "enunciado": "Uma função hash criptográfica tem, entre outras, a propriedade de",
+    "enunciado": "São propriedades esperadas de uma função hash criptográfica, EXCETO:",
     "alternativas": [
-      "permitir recuperar a mensagem original a partir do resumo, com a chave pública",
+      "permitir recuperar a mensagem original a partir do resumo, usando a chave correta",
       "gerar resumo de tamanho fixo, qualquer que seja o tamanho da entrada",
-      "gerar resumo proporcional ao tamanho do arquivo de entrada",
-      "tornar o arquivo ilegível, garantindo o seu sigilo",
-      "produzir resumos diferentes para a mesma entrada a cada execução"
+      "ser resistente a colisões, na prática",
+      "produzir o mesmo resumo para a mesma entrada",
+      "mudar muito o resumo quando a entrada muda pouco"
     ],
-    "correta": 1,
-    "comentario": "Certa: a função hash recebe entrada de qualquer tamanho e devolve saída de tamanho fixo; um texto curto e um arquivo de 4 GB geram SHA-256 com os mesmos 256 bits. As outras: o hash é de mão única e não tem chave, então não há como voltar ao original; o tamanho do resumo não acompanha o da entrada; o hash não cifra nada, o arquivo continua legível; a função é determinística, a mesma entrada gera sempre o mesmo resumo."
+    "correta": 0,
+    "comentario": "Certa a exceção: hash é de mão única e não tem chave nem \"decifrar\"; recuperar a mensagem é o que se faz na cifragem, não no hash. As outras são propriedades corretas: tamanho fixo, resistência a colisão, determinismo e efeito avalanche."
   },
   {
     "id": "S042",
@@ -618,16 +618,16 @@
   {
     "id": "S045",
     "capitulo": "05-hash-e-assinatura-digital",
-    "enunciado": "Assinale a alternativa INCORRETA sobre a assinatura digital.",
+    "enunciado": "Sobre a assinatura digital, considere as afirmativas:\nI. O autor assina com a sua chave privada e a verificação usa a chave pública dele.\nII. Ela dá integridade, autenticidade e não repúdio ao documento.\nIII. Por usar criptografia assimétrica, ela torna o conteúdo do documento sigiloso.\nIV. Quem tem a chave pública do autor consegue gerar assinaturas em nome dele.\nQuais estão corretas?",
     "alternativas": [
-      "O autor gera a assinatura com a sua chave privada",
-      "O destinatário verifica com a chave pública do autor",
-      "Qualquer alteração no documento após a assinatura é detectada",
-      "Assina-se o resumo do documento, e não o documento inteiro",
-      "A assinatura digital torna sigiloso o conteúdo do documento"
+      "Apenas I e III",
+      "Apenas II e IV",
+      "Apenas I e II",
+      "Todas estão corretas",
+      "Apenas III e IV"
     ],
-    "correta": 4,
-    "comentario": "Certa: esta é a afirmação incorreta, porque a assinatura digital não dá sigilo; o documento segue legível e quem o tiver lê o conteúdo. Para sigilo é preciso cifrar. As outras estão corretas: a assinatura é gerada com a chave privada do autor; a verificação usa a chave pública do autor; se o documento mudar, o hash recalculado não bate com o da assinatura, e a alteração é detectada; assina-se o resumo, menor e mais rápido de processar."
+    "correta": 2,
+    "comentario": "Certa: I e II. III é falsa: assinar não esconde o documento; para sigilo é preciso cifrar com a chave pública do destinatário. IV é falsa: a chave pública só verifica; gerar assinatura exige a privada. Os conjuntos que incluem III ou IV estão errados."
   },
   {
     "id": "S046",
@@ -716,16 +716,16 @@
   {
     "id": "S052",
     "capitulo": "06-certificado-digital-e-icp-brasil",
-    "enunciado": "Na ICP-Brasil, a entidade que faz a interface com o usuário, identificando e cadastrando o titular e encaminhando o pedido à AC, sem emitir o certificado, é a",
+    "enunciado": "Preencha, correta e respectivamente, as lacunas sobre a ICP-Brasil: \"A ______ identifica e cadastra o titular e encaminha o pedido; a ______ emite e revoga o certificado; a ______, o ITI, credencia e fiscaliza as demais e não emite certificado para usuário final.\"",
     "alternativas": [
-      "AC Raiz",
-      "Autoridade Certificadora",
-      "Autoridade de Carimbo do Tempo",
-      "Autoridade de Registro",
-      "Comissão Gestora de Chaves"
+      "Autoridade Certificadora – Autoridade de Registro – AC Raiz",
+      "Autoridade de Registro – AC Raiz – Autoridade Certificadora",
+      "Autoridade de Carimbo do Tempo – Autoridade de Registro – AC Raiz",
+      "AC Raiz – Autoridade Certificadora – Autoridade de Registro",
+      "Autoridade de Registro – Autoridade Certificadora – AC Raiz"
     ],
-    "correta": 3,
-    "comentario": "Certa: a Autoridade de Registro (AR) é a interface entre o usuário e a AC; identifica e cadastra usuários e encaminha as solicitações às ACs. As outras: a AC Raiz credencia, audita e fiscaliza e não pode emitir para usuário final; a AC é quem emite, revoga e gerencia os certificados; a Autoridade de Carimbo do Tempo emite carimbos do tempo; não existe \"Comissão Gestora de Chaves\" na estrutura, que tem um Comitê Gestor de políticas."
+    "correta": 4,
+    "comentario": "Certa: a AR é a porta de entrada do usuário; a AC emite, revoga e publica a lista de revogados; a AC Raiz (ITI) está no topo e é vedada de emitir para usuário final. As outras trocam os papéis; a Autoridade de Carimbo do Tempo trata de data e hora, não de cadastro."
   },
   {
     "id": "S053",
@@ -744,16 +744,16 @@
   {
     "id": "S054",
     "capitulo": "06-certificado-digital-e-icp-brasil",
-    "enunciado": "Uma servidora quer um certificado ICP-Brasil em que a chave privada fique em cartão ou token, sem poder ser copiada como arquivo. Pela classificação tradicional A1 × A3, ela deve pedir o",
+    "enunciado": "Uma servidora perdeu o token A3 em 10/03 e pediu a revogação no mesmo dia. Sobre a validade do certificado, considere as afirmativas:\nI. Mesmo dentro do período de validade, o certificado revogado não deve ser aceito para assinaturas novas.\nII. A consulta à LCR ou ao OCSP permite saber que ele foi revogado.\nIII. Basta verificar as datas de início e fim do certificado para saber se está válido.\nIV. A verificação precisa validar também a cadeia de certificação até uma raiz confiável.\nQuais estão corretas?",
     "alternativas": [
-      "A1, guardado em token, com validade de 1 ano",
-      "A1, com validade de até 5 anos",
-      "A3, com validade de até 5 anos",
-      "A3, guardado no computador, com validade de 1 ano",
-      "S1, de sigilo, guardado em cartão"
+      "Apenas I e III",
+      "Apenas I, II e IV",
+      "Apenas II e III",
+      "Todas estão corretas",
+      "Apenas III"
     ],
-    "correta": 2,
-    "comentario": "Certa: no A3 a chave fica em cartão inteligente, token criptográfico ou nuvem (HSM remoto), e a validade máxima é de 5 anos (DOC-ICP-04, tabela 6). As outras: o A1 tem validade de 1 ano; o A1 é um arquivo no computador ou celular, não fica em token; o A3 não fica como arquivo no computador; os certificados de sigilo S1 a S4 servem para cifrar, não para assinar, e foram extintos pela Resolução CG ICP-Brasil nº 211/2024."
+    "correta": 1,
+    "comentario": "Certa: I, II e IV. Revogado é cancelado antes do vencimento; a LCR (lista periódica) e o OCSP (consulta online) informam a situação; e a validação sobe a cadeia até a raiz. III é falsa: as datas não mostram a revogação. Os conjuntos com III estão errados."
   },
   {
     "id": "S055",
@@ -842,30 +842,30 @@
   {
     "id": "S061",
     "capitulo": "07-autenticacao-e-controle-de-acesso",
-    "enunciado": "Na Prefeitura de Canoas, para usar o sistema de protocolo, a servidora digita a matrícula, depois a senha; o sistema libera a consulta de processos, mas não a exclusão, e grava tudo o que ela faz em log. As etapas ocorreram nesta ordem:",
+    "enunciado": "Preencha, correta e respectivamente, as lacunas: \"A servidora digita a matrícula (______), depois a senha (______); o sistema libera só a leitura dos processos (______) e registra cada acesso (______).\"",
     "alternativas": [
-      "identificação, autenticação, autorização e auditoria",
-      "identificação, autorização, autenticação e auditoria",
-      "autenticação, identificação, auditoria e autorização",
-      "autorização, autenticação, identificação e auditoria",
-      "identificação, autenticação, auditoria e autorização"
+      "autenticação – identificação – auditoria – autorização",
+      "identificação – autorização – autenticação – auditoria",
+      "auditoria – autenticação – autorização – identificação",
+      "identificação – autenticação – autorização – auditoria",
+      "identificação – autenticação – auditoria – autorização"
     ],
-    "correta": 0,
-    "comentario": "Certa: digitar a matrícula é identificação (declarar quem é); a senha é autenticação (provar); liberar a consulta e negar a exclusão é autorização (decidir o que pode); o log é auditoria (registrar para responsabilizar). As outras: começar pela autenticação inverte a lógica, pois só se prova uma identidade já declarada; autorizar antes de autenticar daria direitos a quem ainda não provou quem é; começar pela autorização é impossível sem saber quem pede; pôr a auditoria antes da autorização ignora que o log registra as ações feitas depois que o acesso foi decidido."
+    "correta": 3,
+    "comentario": "Certa: declarar quem é = identificação; provar = autenticação; decidir o que pode = autorização; registrar = auditoria. As outras trocam a ordem: autenticar vem antes de autorizar, e o registro não é a concessão de permissão."
   },
   {
     "id": "S062",
     "capitulo": "07-autenticacao-e-controle-de-acesso",
-    "enunciado": "Pela definição do NIST, autenticação multifator usa dois ou mais fatores diferentes. Configura autenticação multifator o login que exige",
+    "enunciado": "Sobre autenticação multifator (MFA), considere as afirmativas:\nI. Senha mais PIN configura MFA, pois são dois segredos diferentes.\nII. Senha mais código gerado por aplicativo autenticador no celular usa dois fatores diferentes.\nIII. Digital mais cartão inteligente usa os fatores \"algo que você é\" e \"algo que você tem\".\nQuais estão corretas?",
     "alternativas": [
-      "senha e PIN de quatro dígitos",
-      "senha e código gerado por aplicativo autenticador no celular",
-      "senha e resposta a uma pergunta secreta cadastrada",
-      "duas senhas diferentes, digitadas em telas sucessivas",
-      "PIN e frase secreta"
+      "Apenas II e III",
+      "Apenas I",
+      "Apenas I e II",
+      "Todas estão corretas",
+      "Apenas III"
     ],
-    "correta": 1,
-    "comentario": "Certa: a senha é algo que você sabe e o celular com o aplicativo autenticador é algo que você tem; são fatores diferentes, logo é MFA. As outras: senha e PIN são dois itens do mesmo fator (sabe), só duas etapas; senha e pergunta secreta também são conhecimento; duas senhas repetem o mesmo fator; PIN e frase secreta são, ambos, algo que você sabe."
+    "correta": 0,
+    "comentario": "Certa: II e III. A MFA exige fatores de categorias diferentes (saber, ter, ser). I é falsa: senha e PIN são dois itens do mesmo fator, saber. Por isso não servem os conjuntos que incluem I nem os que deixam II ou III de fora."
   },
   {
     "id": "S063",
@@ -982,16 +982,16 @@
   {
     "id": "S071",
     "capitulo": "08-seguranca-de-redes",
-    "enunciado": "O firewall que acompanha o estado das conexões em uma tabela e só deixa entrar a resposta que pertence a uma conexão aberta de dentro da rede é o",
+    "enunciado": "Sobre os mecanismos de proteção de rede, considere as afirmativas:\nI. O firewall com estado (stateful) acompanha as conexões e só deixa entrar a resposta que pertence a uma delas.\nII. O IDS detecta e alerta, normalmente recebendo uma cópia do tráfego; o IPS fica em linha e pode bloquear.\nIII. A DMZ é um segmento entre a rede externa e a interna onde ficam os servidores que a internet precisa alcançar.\nQuais estão corretas?",
     "alternativas": [
-      "filtro de pacotes sem estado",
-      "honeypot",
-      "WAF",
-      "firewall stateful (inspeção de estado)",
-      "IDS baseado em host, instalado no servidor"
+      "Todas estão corretas",
+      "Todas estão incorretas",
+      "Apenas I",
+      "Apenas II e III",
+      "Apenas I e III"
     ],
-    "correta": 3,
-    "comentario": "Certa: o firewall stateful melhora o filtro de pacotes ao acompanhar o estado das conexões e bloquear pacotes que fogem do estado esperado. As outras: o filtro de pacotes simples decide por campos do cabeçalho de cada pacote, sem guardar estado; o WAF fica na frente do servidor web e filtra ataques ao HTTP; o honeypot é uma isca para atrair e estudar invasores; o IDS de host monitora eventos dentro de um único computador e não decide a passagem do tráfego."
+    "correta": 0,
+    "comentario": "Certa: as três. I define o stateful; II distingue detecção de prevenção; III define a DMZ. Marcar \"todas incorretas\" ou só parte delas ignora que cada frase corresponde à definição estudada."
   },
   {
     "id": "S072",
@@ -1164,16 +1164,16 @@
   {
     "id": "S084",
     "capitulo": "09-backup-e-continuidade",
-    "enunciado": "Um servidor de arquivos usa RAID 1 com dois discos. Um analista apagou por engano uma pasta de processos. É correto afirmar que",
+    "enunciado": "Um analista apagou por engano uma pasta num servidor com RAID 1. Considere as afirmativas:\nI. O espelhamento replica a exclusão no outro disco, por isso o RAID 1 não recupera a pasta.\nII. O RAID 1 protege contra a falha de um disco do par.\nIII. O RAID dispensa backup, pois mantém duas cópias dos dados.\nIV. Um backup separado e anterior ao erro permite restaurar a pasta.\nQuais estão corretas?",
     "alternativas": [
-      "a pasta sumiu também no disco espelho, porque o RAID protege da falha de disco, não da exclusão",
-      "a pasta pode ser recuperada do segundo disco, que guarda a versão anterior",
-      "o RAID 1 funciona como um backup imutável",
-      "bastaria ter usado RAID 0 para manter uma cópia da pasta",
-      "o RAID 1 tolera a perda de quaisquer dois discos"
+      "Apenas I e III",
+      "Apenas II e III",
+      "Todas estão corretas",
+      "Apenas IV",
+      "Apenas I, II e IV"
     ],
-    "correta": 0,
-    "comentario": "Certa: no RAID 1, o que é gravado num disco vai ao mesmo tempo para o outro, inclusive a exclusão; o RAID protege contra a falha de disco, mas não contra exclusão acidental ou sobrescrita, por isso não é backup. As outras: o disco espelho não guarda versão anterior, ele repete a mudança; imutável é a cópia que não aceita alteração, o oposto de um espelho; o RAID 0 apenas distribui os dados, sem nenhuma redundância; quem aguenta a perda de quaisquer dois discos é o RAID 6, e o RAID 1 de dois discos aguenta a perda de um."
+    "correta": 4,
+    "comentario": "Certa: I, II e IV. O espelho copia tudo, inclusive o erro; protege contra disco queimado; e só uma cópia separada de um momento anterior desfaz a exclusão. III é falsa: redundância não é backup. Os conjuntos com III estão errados."
   },
   {
     "id": "S085",
@@ -1248,30 +1248,30 @@
   {
     "id": "S090",
     "capitulo": "09-backup-e-continuidade",
-    "enunciado": "Um órgão contratou um local alternativo com espaço físico, energia e refrigeração, mas sem servidores instalados; em caso de desastre, o hardware ainda precisa ser levado e configurado. Esse local é um site",
+    "enunciado": "Preencha, correta e respectivamente, as lacunas: \"Um local com espaço, energia e refrigeração, sem os equipamentos de TI, é um site ______. A perda máxima de dados aceitável é o ______, e o tempo máximo em que o sistema pode ficar parado é o ______.\"",
     "alternativas": [
-      "quente",
-      "frio",
-      "espelhado",
-      "morno",
-      "em RAID 10"
+      "quente – RTO – RPO",
+      "morno – MTD – RPO",
+      "frio – RPO – RTO",
+      "frio – RTO – RPO",
+      "espelhado – RPO – BIA"
     ],
-    "correta": 1,
-    "comentario": "Certa: o site frio tem espaço e infraestrutura adequados, sem os equipamentos de TI; é o mais barato e o mais lento para recuperar. As outras: o site quente já está dimensionado e configurado com hardware, infraestrutura e pessoal de apoio; o site espelhado é totalmente redundante, com espelhamento automático em tempo real; o site morno é parcialmente equipado, com parte ou todo o hardware do sistema; RAID 10 é uma organização de discos, não um tipo de site alternativo."
+    "correta": 2,
+    "comentario": "Certa: o site frio tem só espaço e infraestrutura; RPO mede dados perdidos (para trás no tempo) e RTO mede tempo parado (para a frente). As outras: o quente já vem pronto, o morno tem parte do hardware e o espelhado é redundante; trocar RPO por RTO é o erro clássico; o MTD é o limite total do negócio e a BIA é a análise, não uma medida de perda."
   },
   {
     "id": "S091",
     "capitulo": "10-normas-iso-27001-e-27002",
-    "enunciado": "A Secretaria de Fazenda de um município gaúcho quer obter uma certificação internacional que comprove que seu sistema de gestão da segurança da informação atende a requisitos auditáveis. A norma em que o órgão deve buscar a certificação é a",
+    "enunciado": "Sobre a seção de segurança em recursos humanos da ISO/IEC 27002 (versão 2005), conforme o resumo do TCU, considere as afirmativas:\nI. Orienta a definição de papéis e responsabilidades, a seleção de pessoal e os termos e condições de contratação.\nII. Inclui conscientização, educação e treinamento, além de processo disciplinar.\nIII. No encerramento ou mudança da contratação, trata de devolução de ativos e retirada de direitos de acesso.\nIV. Não alcança fornecedores nem terceiros, apenas servidores efetivos.\nQuais estão corretas?",
     "alternativas": [
-      "ISO/IEC 27002:2022",
-      "ISO/IEC 27001:2022",
-      "ISO/IEC 27005:2022",
-      "ISO/IEC 27000:2018",
-      "ISO 31000:2018"
+      "Apenas I e IV",
+      "Apenas I, II e III",
+      "Apenas III",
+      "Todas estão corretas",
+      "Apenas II e IV"
     ],
     "correta": 1,
-    "comentario": "Certa: a ISO/IEC 27001 traz os requisitos do Sistema de Gestão da Segurança da Informação (SGSI) e é a norma da família em que uma organização se certifica. As outras: a 27002 é guia de boas práticas de controles e a própria ISO informa que não se certifica nela; a 27005 orienta a gestão de riscos de segurança da informação, sem certificação; a 27000:2018 traz visão geral e vocabulário; a ISO 31000 dá diretrizes de gestão de riscos para qualquer tipo de risco, não requisitos certificáveis de SGSI."
+    "comentario": "Certa: I, II e III descrevem o antes, o durante e a saída ou mudança. IV é falsa: a seção busca que funcionários, fornecedores e terceiros entendam suas responsabilidades. Os conjuntos com IV estão errados e os que omitem I, II ou III ficam incompletos."
   },
   {
     "id": "S092",
@@ -1304,16 +1304,16 @@
   {
     "id": "S094",
     "capitulo": "10-normas-iso-27001-e-27002",
-    "enunciado": "Na ISO/IEC 27001:2022, a auditoria interna e a análise crítica pela direção são requisitos da cláusula",
+    "enunciado": "Sobre a gestão de ativos na ISO/IEC 27002 (versão 2005), conforme o resumo do TCU, considere as afirmativas:\nI. Prevê o inventário dos ativos e a definição de seus proprietários.\nII. Inclui regras para o uso dos ativos.\nIII. Trata da classificação da informação e de procedimentos de rotulação e tratamento.\nIV. Dispensa a definição de proprietário quando o ativo já está no inventário.\nQuais estão corretas?",
     "alternativas": [
-      "10, Melhoria",
-      "8, Operação",
-      "9, Avaliação de desempenho",
-      "5, Liderança",
-      "7, Apoio"
+      "Apenas I e IV",
+      "Apenas I, II e III",
+      "Apenas II e IV",
+      "Todas estão corretas",
+      "Apenas III"
     ],
-    "correta": 2,
-    "comentario": "Certa: a cláusula 9 (Avaliação de desempenho) reúne monitoramento e medição, auditoria interna (9.2) e análise crítica pela direção (9.3). As outras: a cláusula 10 trata de melhoria contínua, não conformidade e ação corretiva; a 8 executa o planejado, como a avaliação e o tratamento de riscos; a 5 trata do comprometimento da alta direção, da política e dos papéis; a 7 trata de recursos, competência, conscientização, comunicação e informação documentada."
+    "correta": 1,
+    "comentario": "Certa: I, II e III. O inventário vem junto com o proprietário e as regras de uso; a classificação orienta rótulo e tratamento. IV é falsa: estar listado não basta, o ativo precisa de um responsável. Os conjuntos com IV estão errados."
   },
   {
     "id": "S095",
@@ -1374,16 +1374,16 @@
   {
     "id": "S099",
     "capitulo": "10-normas-iso-27001-e-27002",
-    "enunciado": "Usando o ciclo PDCA como ideia para ler a ISO/IEC 27001:2022, a fase \"Checar\" corresponde à cláusula",
+    "enunciado": "Na seção de segurança física e do ambiente da ISO/IEC 27002 (versão 2005), conforme o resumo do TCU, são tratados todos os temas abaixo, EXCETO:",
     "alternativas": [
-      "8, Operação",
-      "4, Contexto da organização",
-      "10, Melhoria",
-      "9, Avaliação de desempenho",
-      "6, Planejamento"
+      "perímetro de segurança física e controles de entrada",
+      "proteção contra ameaças externas e do meio ambiente",
+      "proteção de equipamentos contra falta de energia e a segurança do cabeamento",
+      "gerenciamento de privilégios de usuários nos sistemas",
+      "reutilização e descarte seguro de equipamentos"
     ],
     "correta": 3,
-    "comentario": "Certa: checar é medir e auditar, o que a cláusula 9 faz com monitoramento, auditoria interna e análise crítica pela direção. As outras: a cláusula 8 é o \"fazer\", executar o planejado; a 10 é o \"agir\", com ação corretiva e melhoria contínua; a 4 e a 6 ficam no \"planejar\", junto com liderança e apoio."
+    "comentario": "Certa a exceção: gerenciamento de privilégios pertence à seção de controle de acessos. As outras estão na segurança física: perímetro e entrada (áreas seguras), ameaças do ambiente, energia e cabeamento, e reutilização ou alienação de equipamentos (segurança de equipamentos)."
   },
   {
     "id": "S100",
@@ -1430,30 +1430,30 @@
   {
     "id": "S103",
     "capitulo": "11-gestao-de-riscos-e-incidentes",
-    "enunciado": "Uma autarquia estadual contratou um seguro cibernético que cobre prejuízos financeiros decorrentes de vazamento de dados. Essa decisão é um exemplo de tratamento de risco do tipo",
+    "enunciado": "Preencha, correta e respectivamente, as lacunas sobre o tratamento de riscos: \"Contratar um seguro cibernético é ______ o risco; desligar o sistema antigo que o gera é ______; instalar MFA é ______.\"",
     "alternativas": [
-      "evitar o risco",
-      "compartilhar (transferir) o risco",
-      "mitigar o risco com controle técnico",
-      "reter o risco residual",
-      "aceitar o risco"
+      "evitar – compartilhar – aceitar",
+      "aceitar – mitigar – evitar",
+      "mitigar – aceitar – compartilhar",
+      "compartilhar – aceitar – evitar",
+      "compartilhar – evitar – mitigar"
     ],
-    "correta": 1,
-    "comentario": "Certa: o seguro passa parte do risco (o prejuízo financeiro) a um terceiro, a seguradora, o que é compartilhar ou transferir. As outras: evitar seria descontinuar a atividade que gera o risco; aceitar ou reter seria assumir o risco sem nova medida, o contrário de contratar seguro; mitigar com controle técnico seria reduzir probabilidade ou impacto com medidas como MFA, backup ou patch, e o seguro não reduz a chance do vazamento."
+    "correta": 4,
+    "comentario": "Certa: seguro passa parte da perda a terceiros (compartilhar ou transferir); descontinuar a atividade é evitar; controle que reduz probabilidade ou impacto é mitigar. As outras trocam os conceitos: aceitar é assumir o risco sem medida nova."
   },
   {
     "id": "S104",
     "capitulo": "11-gestao-de-riscos-e-incidentes",
-    "enunciado": "Durante um ataque de ransomware, a equipe de resposta desconecta da rede as estações infectadas para impedir que o código malicioso alcance outros computadores. Pelo ciclo do NIST SP 800-61 revisão 2, essa ação pertence à fase de",
+    "enunciado": "Ransomware numa prefeitura, pelo ciclo do NIST SP 800-61 revisão 2, considere as afirmativas:\nI. Manter backups offline testados e um plano escrito é parte da preparação.\nII. Isolar as máquinas infectadas da rede é parte da contenção.\nIII. A reunião de lições aprendidas é a atividade pós-incidente.\nIV. A detecção e análise só começa depois de concluída a recuperação.\nQuais estão corretas?",
     "alternativas": [
-      "atividade pós-incidente",
-      "detecção e análise",
-      "preparação",
-      "contenção, erradicação e recuperação",
-      "identificação"
+      "Apenas I e IV",
+      "Apenas II e IV",
+      "Apenas I, II e III",
+      "Todas estão corretas",
+      "Apenas III"
     ],
-    "correta": 3,
-    "comentario": "Certa: isolar máquinas para limitar o estrago é contenção, que forma uma fase junto com erradicação (remover o malware) e recuperação (restaurar). As outras: detecção e análise é confirmar que há incidente e medir o alcance; preparação é o que se faz antes (equipe, plano, backups testados); atividade pós-incidente é a reunião de lições aprendidas; identificação não é fase do ciclo da revisão 2, que tem preparação, detecção e análise, contenção/erradicação/recuperação e pós-incidente."
+    "correta": 2,
+    "comentario": "Certa: I, II e III. IV é falsa: a sequência é preparação; detecção e análise; contenção, erradicação e recuperação; e atividade pós-incidente, que realimenta a preparação. Os conjuntos com IV estão errados."
   },
   {
     "id": "S105",
@@ -1682,380 +1682,380 @@
   {
     "id": "S121",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "A norma ISO/IEC 27011 trata de:",
+    "enunciado": "Sobre a ISO/IEC 27011, considere as afirmativas:\nI. É um código de prática de controles de segurança baseados na ISO/IEC 27002 para organizações de telecomunicações.\nII. É publicada em conjunto com a UIT, onde recebe o nome ITU-T X.1051.\nIII. Estabelece os requisitos certificáveis de um sistema de gestão que substitui a ISO/IEC 27001 nas telecomunicações.\nIV. A segurança da informação no setor de saúde é objeto da ISO 27799, não da 27011.\nQuais estão corretas?",
     "alternativas": [
-      "Requisitos de um sistema de gestão de continuidade de negócios.",
-      "Controles de segurança da informação baseados na ISO/IEC 27002 para organizações de telecomunicações.",
-      "Segurança da informação no setor de saúde.",
-      "Proteção de dados pessoais em nuvem pública.",
-      "Gestão de riscos de segurança da informação."
+      "Apenas I, II e IV",
+      "Apenas I e III",
+      "Apenas III e IV",
+      "Todas estão corretas",
+      "Apenas II"
     ],
-    "correta": 1,
-    "comentario": "Certa: a 27011, publicada também como ITU-T X.1051, adapta os controles da 27002 às organizações de telecomunicações. Continuidade de negócios é a ISO 22301. Dados pessoais em nuvem pública é a 27018. Saúde é a 27799. Gestão de riscos é a 27005."
+    "correta": 0,
+    "comentario": "Certa: I, II e IV. A 27011 adapta os controles da 27002 à telecom (ITU-T X.1051) e não cria um sistema de gestão novo nem substitui a 27001, por isso III é falsa. IV é verdadeira: saúde é a 27799. Os conjuntos com III estão errados e os outros ficam incompletos. Para guardar: 27011 = 27002 aplicada a telecom; 27017 é nuvem e 27018 é dado pessoal em nuvem."
   },
   {
     "id": "S122",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "Na implantação da segurança da informação, é considerado um fator crítico de sucesso:",
+    "enunciado": "Preencha, correta e respectivamente, as lacunas sobre fatores críticos de sucesso: \"Para implantar a segurança são decisivos o apoio visível da ______, a ______ dos usuários e um sistema de ______ que permita avaliar o desempenho e sugerir melhorias.\"",
     "alternativas": [
-      "Adotar controles iguais aos de outra organização, sem análise de riscos.",
-      "Evitar gastos com treinamento dos usuários.",
-      "O apoio e o comprometimento visíveis da alta direção.",
-      "Manter a política de segurança restrita à equipe de TI.",
-      "Dispensar a medição dos resultados."
+      "equipe de TI – substituição – backup",
+      "direção – conscientização – medição",
+      "fornecedora – terceirização – certificação",
+      "auditoria externa – punição – criptografia",
+      "ouvidoria – dispensa – inventário"
     ],
-    "correta": 2,
-    "comentario": "Certa: sem o apoio visível da direção, a política perde força. Restringir a política à TI, copiar controles sem análise de riscos, cortar treinamento e não medir resultados contrariam fatores de sucesso como divulgação, entendimento dos riscos, conscientização e medição."
+    "correta": 1,
+    "comentario": "Certa: sem a direção a política não se sustenta; sem usuários conscientes as regras são ignoradas; sem medição não se sabe se funciona. As outras trocam por áreas ou técnicas que não são os fatores citados: segurança não se apoia só na TI ou num fornecedor, e certificação, criptografia ou inventário não substituem a medição de desempenho. Para guardar: os três pilares da frase são quem manda (direção), quem usa (conscientização) e como se sabe se deu certo (medição)."
   },
   {
     "id": "S123",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "Segundo a lógica das normas ISO/IEC 27001 e 27002, os requisitos que orientam a seleção de controles vêm principalmente de:",
+    "enunciado": "Sobre a seleção de controles de segurança, considere as afirmativas:\nI. Os requisitos vêm da avaliação de riscos, de obrigações legais, regulatórias e contratuais e dos objetivos do negócio.\nII. Todos os controles do Anexo A da ISO/IEC 27001 devem ser implantados, sem exceção.\nIII. A exclusão de um controle do Anexo A precisa ser justificada na Declaração de Aplicabilidade.\nIV. A organização pode adotar controles de outras fontes ou criados por ela.\nQuais estão corretas?",
     "alternativas": [
-      "Lista de produtos e serviços ofertados pelo fornecedor de antivírus contratado pelo órgão.",
-      "Exigência de aplicar todos os controles do Anexo A, um por um, sem nenhuma exceção ou justificativa.",
-      "Apenas da legislação trabalhista e das normas internas de recursos humanos do órgão, sem outras fontes de requisitos.",
-      "Avaliação de riscos, requisitos legais, regulatórios e contratuais e princípios e objetivos do negócio.",
-      "Preferências pessoais do administrador de rede e da equipe que opera os equipamentos do órgão."
+      "Apenas I e II",
+      "Apenas II e III",
+      "Todas estão corretas",
+      "Apenas IV",
+      "Apenas I, III e IV"
     ],
-    "correta": 3,
-    "comentario": "Certa: riscos, leis e contratos, e objetivos do negócio são as três fontes de requisitos. Gosto pessoal e catálogo de fornecedor não são critério. O Anexo A serve para conferir, e controles podem ser excluídos com justificativa. Legislação trabalhista sozinha é só uma parte dos requisitos legais."
+    "correta": 4,
+    "comentario": "Certa: I, III e IV. São as três fontes de requisitos, a justificativa de exclusão na SoA e a liberdade de usar outras fontes. II é falsa: o Anexo A serve para conferir se nada necessário ficou de fora, não para obrigar item por item. Conjuntos com II estão errados. Na prova, desconfie de \"todos\", \"sem exceção\" e \"somente\": a seleção de controles é guiada por risco."
   },
   {
     "id": "S124",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "O documento em que a organização registra os controles do Anexo A da ISO/IEC 27001 que adotou e os que excluiu, com as justificativas, é a:",
+    "enunciado": "A Declaração de Aplicabilidade (SoA) da ISO/IEC 27001 registra, entre outros pontos, os itens abaixo, EXCETO:",
     "alternativas": [
-      "Análise de impacto no negócio.",
-      "Política de backup.",
-      "Ata de reunião da CIPA.",
-      "Declaração de Aplicabilidade.",
-      "Matriz RACI."
+      "os controles necessários para o tratamento dos riscos",
+      "a justificativa para incluir cada controle",
+      "se cada controle já está implementado ou não",
+      "o valor em reais de cada ativo e a expectativa de perda anual (ALE)",
+      "a justificativa para excluir controles do Anexo A"
     ],
     "correta": 3,
-    "comentario": "Certa: a Declaração de Aplicabilidade (SoA) lista controles incluídos e excluídos e por quê. Política de backup trata de cópias. A BIA mede o impacto da parada de processos. Matriz RACI define papéis. A CIPA trata de acidentes de trabalho."
+    "comentario": "Certa a exceção: valor de ativo e ALE pertencem à análise quantitativa de riscos, não à SoA. As outras são o conteúdo da SoA: controles necessários, justificativa de inclusão, situação de implementação e justificativa de exclusão. Para não confundir: a SoA diz quais controles e por quê; a análise de risco diz quanto vale e quanto se perde."
   },
   {
     "id": "S125",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "Sobre o plano de contingência de TI, é correto afirmar:",
+    "enunciado": "Sobre o plano de contingência de TI, considere as afirmativas:\nI. Descreve como manter ou restabelecer um serviço de TI durante uma falha.\nII. A análise de impacto no negócio (BIA) é feita depois do plano, que a alimenta.\nIII. Testes, treinamentos e exercícios fazem parte do trabalho com o plano.\nIV. Aplica-se somente a ataques de negação de serviço.\nQuais estão corretas?",
     "alternativas": [
-      "É o mesmo documento que a política de senhas, pois as duas tratam do acesso dos usuários aos sistemas e da autenticação.",
-      "Substitui a análise de impacto no negócio, porque já traz o tempo máximo de parada de cada sistema.",
-      "Dispensa testes e revisões, porque só será usado em emergências raras e todos já conhecem o procedimento.",
-      "Descreve como manter ou restabelecer um serviço de TI durante uma falha e deve ser testado e mantido atualizado.",
-      "Só se aplica a ataques de negação de serviço, pois as demais falhas são tratadas pelo plano de backup."
+      "Apenas II e IV",
+      "Apenas I e II",
+      "Apenas I e III",
+      "Todas estão corretas",
+      "Apenas III e IV"
     ],
-    "correta": 3,
-    "comentario": "Certa: o plano diz como manter ou restabelecer o serviço, e testes e manutenção fazem parte dele. Plano sem teste é hipótese. A BIA vem antes e alimenta o plano. Política de senhas é outra coisa. A contingência cobre qualquer falha, não só ataques."
+    "correta": 2,
+    "comentario": "Certa: I e III. II é falsa: a BIA vem antes e define prioridades e tempos que o plano usa. IV é falsa: queima de servidor, alagamento e queda de energia também são contingências. Os conjuntos com II ou IV estão errados. Ordem útil: a BIA diz o que é crítico e em quanto tempo volta; o plano diz como voltar; o teste prova que funciona."
   },
   {
     "id": "S126",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "No guia NIST SP 800-34, a etapa que identifica os processos e sistemas críticos e por quanto tempo eles podem ficar parados é a:",
+    "enunciado": "No guia NIST SP 800-34, o planejamento de contingência começa pela política, segue para a análise de impacto no negócio (BIA) e tem como etapa seguinte à BIA:",
     "alternativas": [
-      "Escolha do antivírus.",
-      "Análise de impacto no negócio (BIA).",
-      "Elaboração da política de contingência.",
-      "Manutenção do plano.",
-      "Execução de exercícios."
+      "criar as estratégias de recuperação",
+      "escrever o plano de contingência",
+      "identificar controles preventivos",
+      "realizar testes, treinamentos e exercícios",
+      "fazer a manutenção periódica do plano"
     ],
-    "correta": 1,
-    "comentario": "Certa: a BIA mede impacto e tempo tolerável de parada. A política define escopo e responsabilidades. A manutenção revisa o plano. Os exercícios testam o plano. Escolher antivírus é um controle preventivo, não a etapa que mede criticidade."
+    "correta": 2,
+    "comentario": "Certa: depois da BIA vêm os controles preventivos, que reduzem a chance ou o efeito da interrupção. As outras etapas existem, mas vêm depois, nesta ordem: estratégias, plano, testes e exercícios, manutenção. A ordem completa é política, BIA, controles preventivos, estratégias, plano, testes e manutenção. A lógica da ordem: primeiro se descobre o que importa, depois se tenta evitar a parada e só então se prepara a recuperação."
   },
   {
     "id": "S127",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "Um site alternativo já dimensionado e configurado com hardware, infraestrutura (energia e comunicação) e pessoal de apoio, pronto para assumir a operação em pouco tempo, é classificado como:",
+    "enunciado": "Sobre os sites alternativos, considere as afirmativas:\nI. O site quente está dimensionado e configurado com hardware, infraestrutura e pessoal de apoio.\nII. O site morno não tem nenhum equipamento instalado.\nIII. O site frio tem espaço e infraestrutura, como energia e comunicação, sem os equipamentos de TI.\nIV. O site espelhado é totalmente redundante, com espelhamento automático em tempo real.\nQuais estão corretas?",
     "alternativas": [
-      "Site quente.",
-      "Site estático.",
-      "Site espelho de DNS.",
-      "Site frio.",
-      "Site morno."
+      "Apenas I, III e IV",
+      "Apenas I e II",
+      "Apenas II e III",
+      "Todas estão corretas",
+      "Apenas IV"
     ],
     "correta": 0,
-    "comentario": "Certa: o site quente está pronto para assumir rapidamente. O morno é parcialmente equipado, com parte ou todo o hardware, e leva mais tempo para assumir. O frio tem espaço e infraestrutura (energia, comunicação e climatização), mas não tem os equipamentos. Espelho de DNS e site estático não são classificações de site alternativo de contingência."
+    "comentario": "Certa: I, III e IV. II é falsa: o morno é parcialmente equipado, com parte ou todo o hardware; sem equipamento é o frio. Os conjuntos com II estão errados. Escada para memorizar, do mais lento ao mais rápido: frio, morno, quente, espelhado; o custo sobe junto."
   },
   {
     "id": "S128",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "Na seleção de controles de segurança, um critério adequado é:",
+    "enunciado": "A expectativa de perda anual (ALE) de um risco é R$ 40.000. O controle A custa R$ 25.000 por ano e reduz o ALE para R$ 8.000; o controle B custa R$ 45.000 por ano e reduz o ALE para R$ 2.000. Considerando só o custo e o benefício anuais, a decisão coerente é:",
     "alternativas": [
-      "Ignorar requisitos contratuais.",
-      "Adotar apenas controles que não exijam mudança de procedimento.",
-      "Escolher sempre o controle mais caro.",
-      "Implantar controles apenas depois de um incidente.",
-      "Comparar o custo do controle com o dano que ele evita, considerando o risco."
+      "adotar B, que reduz o ALE em R$ 38.000, o maior corte possível",
+      "adotar B, pois o controle mais caro protege mais",
+      "não adotar nenhum, pois ambos custam mais que o ALE inicial",
+      "adotar os dois, pois a soma das reduções supera R$ 40.000",
+      "adotar A, que reduz o ALE em R$ 32.000 ao custo de R$ 25.000"
     ],
     "correta": 4,
-    "comentario": "Certa: o controle deve ser proporcional ao risco e ao valor protegido. O mais caro não é necessariamente o melhor. Evitar mudança de procedimento, ignorar contratos ou esperar um incidente contrariam a seleção baseada em riscos e requisitos."
+    "comentario": "Certa: A dá ganho líquido de 32.000 − 25.000 = R$ 7.000. As outras: B reduz 38.000 mas custa 45.000, perda de 7.000; preço alto não garante vantagem; A custa menos que o ALE inicial; e os efeitos não se somam livremente acima do próprio risco (R$ 40.000). Regra: ganho anual = ALE antes − ALE depois − custo anual do controle; só compensa se for positivo."
   },
   {
     "id": "S129",
     "capitulo": "13-implantacao-controles-e-contingencia",
-    "enunciado": "A relação entre plano de continuidade de negócios (PCN) e plano de contingência de TI é que:",
+    "enunciado": "Preencha, correta e respectivamente: \"O ______ mantém o órgão funcionando, olhando os processos de negócio; o ______ restabelece a infraestrutura de TI em local alternativo após um desastre; o ______ orienta detectar, conter e erradicar um ataque.\"",
     "alternativas": [
-      "O PCN só trata de ataques cibernéticos, e por isso não se aplica a desastres naturais nem a falhas de equipamento.",
-      "O plano de contingência é mais amplo que o PCN, pois abrange todos os processos do órgão, e não apenas os que dependem de TI, e por isso o substitui.",
-      "São sinônimos exatos: os dois planos têm o mesmo escopo, o mesmo foco e o mesmo conteúdo, e só mudam de nome.",
-      "O plano de contingência dispensa o PCN, já que restabelecer o serviço de TI basta para garantir o negócio.",
-      "O PCN trata dos processos do órgão como um todo; o plano de contingência trata da retomada de um serviço de TI, como parte desse esforço."
+      "PRD – PCN – plano de contingência",
+      "PCN – PRD – plano de resposta a incidentes",
+      "PCN – plano de resposta a incidentes – PRD",
+      "PSI – PRD – PCN",
+      "PRD – plano de resposta a incidentes – PCN"
     ],
-    "correta": 4,
-    "comentario": "Certa: o PCN olha o negócio inteiro e a contingência olha o serviço de TI, como peça da continuidade. Não são sinônimos, a contingência não é mais ampla, o PCN não se limita a ataques e um não dispensa o outro."
+    "correta": 1,
+    "comentario": "Certa: PCN olha o negócio, PRD recupera sistemas em local alternativo e o plano de resposta trata o ataque. As outras trocam os papéis: a PSI é a política de segurança (diretrizes), não um plano de recuperação, e o plano de contingência cuida de um serviço de TI. Pergunta para identificar cada um: o órgão segue atendendo (PCN)? o sistema volta (PRD)? o ataque foi contido (resposta a incidentes)?"
   },
   {
     "id": "S130",
     "capitulo": "14-golpes-na-internet",
-    "enunciado": "Segundo a Cartilha de Segurança para Internet do CERT.br, o ato pelo qual uma pessoa tenta se passar por outra, atribuindo-se uma falsa identidade para obter vantagens indevidas, é chamado:",
+    "enunciado": "Sobre o furto de identidade, considere as afirmativas:\nI. É o ato pelo qual uma pessoa tenta se passar por outra, para obter vantagem.\nII. Os dados podem vir de vazamentos, phishing, códigos maliciosos ou do que a própria pessoa publica.\nIII. A melhor forma de prevenção é evitar que o impostor tenha acesso aos seus dados e contas.\nIV. É o mesmo que redirecionar o DNS para levar a vítima a um site falso.\nQuais estão corretas?",
     "alternativas": [
-      "Furto de identidade.",
-      "Negação de serviço.",
-      "Pharming.",
-      "Sniffing.",
-      "Boato."
+      "Apenas I e IV",
+      "Apenas II e IV",
+      "Todas estão corretas",
+      "Apenas I, II e III",
+      "Apenas III"
     ],
-    "correta": 0,
-    "comentario": "Certa: furto de identidade (identity theft). Pharming redireciona a navegação para sites falsos. Boato é mensagem alarmante ou falsa. Negação de serviço tira um serviço do ar. Sniffing é a interceptação do tráfego da rede."
+    "correta": 3,
+    "comentario": "Certa: I, II e III seguem a Cartilha do CERT.br. IV é falsa: redirecionar o DNS é pharming, um meio que pode servir ao golpe, mas não é o furto de identidade. Os conjuntos com IV estão errados e os demais deixam de fora afirmativa verdadeira. Sinais de alerta: cobrança de compra que você não fez, conta que não abriu e amigos recebendo pedidos de dinheiro do seu perfil."
   },
   {
     "id": "S131",
     "capitulo": "14-golpes-na-internet",
-    "enunciado": "Um usuário recebe e-mail informando que herdou uma grande quantia de um desconhecido no exterior, mas precisa pagar antes uma taxa para liberar o valor. Trata-se de:",
+    "enunciado": "Preencha, correta e respectivamente: \"Pagar uma taxa antes para liberar uma herança desconhecida é ______. Uma loja falsa com preço muito baixo que nunca entrega é golpe de ______. Mensagem alarmante que pede para ser repassada é ______.\"",
     "alternativas": [
-      "Fraude de antecipação de recursos.",
-      "Desfiguração de página.",
-      "Spoofing de ARP.",
-      "Ransomware.",
-      "Ataque de força bruta."
+      "comércio eletrônico – antecipação de recursos – phishing",
+      "furto de identidade – boato – pharming",
+      "antecipação de recursos – furto de identidade – vishing",
+      "antecipação de recursos – comércio eletrônico – boato",
+      "phishing – comércio eletrônico – pharming"
     ],
-    "correta": 0,
-    "comentario": "Certa: promessa de vantagem que exige pagamento adiantado é fraude de antecipação de recursos, como o Golpe da Nigéria. Força bruta tenta adivinhar senhas. Desfiguração altera o conteúdo de um site. Spoofing de ARP falsifica endereços na rede local. Ransomware sequestra dados e cobra resgate depois de infectar."
+    "correta": 3,
+    "comentario": "Certa: pagar antes por uma vantagem é antecipação de recursos (como o Golpe da Nigéria); a loja que não entrega é golpe de comércio eletrônico; o repasse alarmante é boato. As outras trocam os golpes: pharming redireciona a navegação, vishing é por voz e furto de identidade é passar-se pela vítima. Truque: olhe o que o golpista pede (dinheiro antes, compra numa loja falsa ou repasse) para achar o nome do golpe."
   },
   {
     "id": "S132",
     "capitulo": "14-golpes-na-internet",
-    "enunciado": "Mensagem com conteúdo alarmante ou falso, que geralmente cita uma instituição importante como remetente e pede para ser repassada ao maior número de pessoas, é um:",
+    "enunciado": "Um servidor recebeu e-mail do \"banco\" com link; outro digitou o endereço certo e caiu em página falsa. Considere as afirmativas:\nI. O primeiro caso é phishing: a mensagem se passa por instituição para colher dados.\nII. O segundo caso é pharming: a navegação foi redirecionada, por exemplo por alteração no DNS.\nIII. O remetente conhecido garante que a mensagem é verdadeira.\nQuais estão corretas?",
     "alternativas": [
-      "Rootkit.",
-      "Backdoor.",
-      "Cookie.",
-      "Certificado digital.",
-      "Boato (hoax)."
+      "Apenas I e II",
+      "Apenas I",
+      "Apenas III",
+      "Apenas II e III",
+      "I, II e III"
     ],
-    "correta": 4,
-    "comentario": "Certa: boato, ou hoax. Cookie é um pequeno arquivo do navegador. Certificado digital associa uma chave pública a um titular. Rootkit esconde a presença do invasor. Backdoor é uma porta de retorno ao sistema invadido."
+    "correta": 0,
+    "comentario": "Certa: I e II. III é falsa: a mensagem pode vir de conta invadida, de perfil falso ou ter o cabeçalho forjado. Os conjuntos com III estão errados e \"Apenas I\" deixa o pharming de fora. Para guardar: no phishing a vítima clica; no pharming ela digita o endereço certo."
   },
   {
     "id": "S133",
     "capitulo": "14-golpes-na-internet",
-    "enunciado": "Sobre os riscos de um boato, assinale a alternativa INCORRETA.",
+    "enunciado": "A Cartilha do CERT.br descreve problemas que um boato (hoax) pode causar. Todas as alternativas apresentam danos possíveis, EXCETO:",
     "alternativas": [
-      "Por ser apenas texto, nunca causa qualquer prejuízo.",
-      "Pode fazer o usuário desacreditar de avisos verdadeiros.",
-      "Pode conter códigos maliciosos.",
-      "Pode espalhar desinformação.",
-      "Pode comprometer a reputação de pessoas ou entidades citadas."
+      "fazer o usuário desacreditar de avisos verdadeiros",
+      "conter códigos maliciosos",
+      "fechar vulnerabilidades dos computadores que o repassam",
+      "espalhar desinformação",
+      "comprometer a reputação de pessoas ou entidades citadas"
     ],
-    "correta": 0,
-    "comentario": "Certa a incorreta: \"Por ser apenas texto, nunca causa qualquer prejuízo.\" Boatos podem levar código malicioso, ferir a reputação de quem é citado, espalhar desinformação e fazer as pessoas desconfiarem de alertas legítimos."
+    "correta": 2,
+    "comentario": "Certa a exceção: boato não corrige falha nenhuma. As outras são danos citados: descrédito de alertas legítimos, código malicioso junto da mensagem, desinformação e prejuízo à reputação de quem é citado. Ele também sobrecarrega redes e caixas de correio. Antes de repassar, procure a informação em fonte oficial ou em site de checagem; na dúvida, não repasse."
   },
   {
     "id": "S134",
     "capitulo": "14-golpes-na-internet",
-    "enunciado": "Em um site de leilão e venda de produtos, o golpe descrito pela Cartilha do CERT.br pode ser praticado:",
+    "enunciado": "Sobre golpes em sites de leilão e venda de produtos, considere as afirmativas:\nI. A má-fé pode partir tanto do comprador quanto do vendedor.\nII. Um comprovante de pagamento enviado pela outra parte deve ser conferido no banco, pois pode ser falso.\nIII. Se o site aparece como link patrocinado no buscador, o negócio está garantido.\nQuais estão corretas?",
     "alternativas": [
-      "Apenas pelo próprio site de leilão.",
-      "Somente pelo comprador.",
-      "Apenas por códigos maliciosos, sem participação humana.",
-      "Somente pelo vendedor.",
-      "Por comprador ou vendedor que age de má-fé."
+      "Apenas I",
+      "Apenas III",
+      "Apenas II e III",
+      "I, II e III",
+      "Apenas I e II"
     ],
     "correta": 4,
-    "comentario": "Certa: tanto o comprador (que não paga ou manda comprovante falso) quanto o vendedor (que não entrega) podem agir de má-fé. Restringir a um dos lados, ao site ou a malware sem pessoa envolvida está errado."
+    "comentario": "Certa: I e II. III é falsa: link patrocinado é anúncio pago, sem garantia de confiança. Conjuntos com III estão errados, e \"Apenas I\" deixa de fora o comprovante falso. Proteção recomendada: usar a intermediação do próprio site e conferir o pagamento direto no banco."
   },
   {
     "id": "S135",
     "capitulo": "14-golpes-na-internet",
-    "enunciado": "Uma medida recomendada para evitar golpes de comércio eletrônico é:",
+    "enunciado": "Sobre a prevenção contra golpes de comércio eletrônico, assinale a alternativa INCORRETA.",
     "alternativas": [
-      "Pagar sempre por depósito para pessoa física desconhecida.",
-      "Enviar os dados do cartão por e-mail ao vendedor.",
-      "Confiar automaticamente em lojas que aparecem como links patrocinados nos buscadores.",
-      "Pesquisar a reputação da loja e desconfiar de preços muito abaixo do mercado.",
-      "Escolher sempre a loja com o menor preço, mesmo muito abaixo do mercado."
+      "Pesquisar a reputação da loja antes de comprar.",
+      "Desconfiar de preço muito abaixo do mercado.",
+      "Preferir meios de pagamento que permitam contestação.",
+      "Não enviar dados do cartão por e-mail ou mensagem.",
+      "Quem vende pode confiar no comprovante enviado pelo comprador e despachar o produto sem olhar a conta."
     ],
-    "correta": 3,
-    "comentario": "Certa: reputação e desconfiança de preço baixo demais são as defesas básicas. Preço muito abaixo do mercado é sinal de golpe. Link patrocinado é anúncio pago, não garantia. Dados de cartão nunca vão por e-mail, e depósito para desconhecido não permite contestação."
+    "correta": 4,
+    "comentario": "Certa a incorreta: comprovante pode ser falsificado; o pagamento se confere no extrato. As outras são cuidados corretos: reputação, desconfiança de preço baixo demais, contestação e não mandar cartão por mensagem. Para vender ou comprar, confirme na fonte: extrato do banco, área do próprio site ou canal oficial, nunca o anexo recebido."
   },
   {
     "id": "S136",
     "capitulo": "14-golpes-na-internet",
-    "enunciado": "Programa ou técnica desenvolvida especificamente para tirar proveito de uma vulnerabilidade de um sistema é chamado:",
+    "enunciado": "Preencha, correta e respectivamente: \"O ______ é o programa ou técnica que aproveita uma falha; o ______ é a correção publicada pelo fabricante; a falha explorada antes de existir correção é chamada de ______.\"",
     "alternativas": [
-      "Backup.",
-      "Exploit.",
-      "Patch.",
-      "Firewall.",
-      "Hash."
+      "patch – exploit – rootkit",
+      "exploit – patch – dia zero",
+      "exploit – firewall – botnet",
+      "backdoor – patch – pharming",
+      "patch – hash – dia zero"
     ],
     "correta": 1,
-    "comentario": "Certa: exploit. Patch é a correção que fecha a vulnerabilidade. Firewall filtra conexões. Hash gera um resumo para conferir integridade. Backup é cópia de segurança."
+    "comentario": "Certa: exploit aproveita a vulnerabilidade, patch a corrige, dia zero é a explorada sem correção. As outras trocam conceitos: rootkit esconde o invasor, firewall filtra conexões, backdoor é porta de retorno e hash é resumo de integridade. Sequência para lembrar: a falha existe, o exploit a usa, o fabricante publica o patch; enquanto não há patch, é dia zero."
   },
   {
     "id": "S137",
     "capitulo": "14-golpes-na-internet",
-    "enunciado": "A principal medida preventiva contra a exploração de vulnerabilidades conhecidas é:",
+    "enunciado": "Sobre a exploração de vulnerabilidades e outros ataques, considere as afirmativas:\nI. Manter programas atualizados e desativar o que não é usado reduz a exposição a falhas conhecidas.\nII. Uma vulnerabilidade pode estar no projeto, na implementação ou na configuração de um programa.\nIII. Depois que o fabricante publica a correção, o computador que não a instalou fica protegido do mesmo jeito.\nIV. Varredura em redes pode ser feita por pessoa autorizada para descobrir falhas e corrigi-las.\nQuais estão corretas?",
     "alternativas": [
-      "Usar sempre a mesma senha em todos os serviços.",
-      "Instalar programas de fontes desconhecidas.",
-      "Desativar as atualizações automáticas.",
-      "Manter sistemas e programas atualizados com as correções do fabricante.",
-      "Compartilhar pastas com todos os usuários da rede."
+      "Apenas I, II e IV",
+      "Apenas I e III",
+      "Apenas II e III",
+      "Todas estão corretas",
+      "Apenas III e IV"
     ],
-    "correta": 3,
-    "comentario": "Certa: aplicar as correções fecha as falhas conhecidas. Desativar atualizações deixa a falha aberta. Repetir senha, compartilhar tudo e instalar programas de origem duvidosa aumentam o risco."
+    "correta": 0,
+    "comentario": "Certa: I, II e IV. III é falsa: a correção só protege quem a instala, e a falha publicada atrai atacantes. Os conjuntos com III estão errados. Repare na diferença: publicar a correção não protege ninguém, instalar protege."
   },
   {
     "id": "S138",
     "capitulo": "14-golpes-na-internet",
-    "enunciado": "Um perfil falso em rede social, com foto e nome de uma servidora, passa a pedir dinheiro emprestado aos contatos dela. A servidora é vítima de:",
+    "enunciado": "Numa prova discursiva, pede-se a definição e a prevenção de phishing. Assinale a alternativa que apresenta o par correto.",
     "alternativas": [
-      "Varredura de portas.",
-      "Força bruta.",
-      "Negação de serviço distribuída.",
-      "Defacement.",
-      "Furto de identidade."
+      "Alteração do DNS que desvia o usuário do endereço certo; instalar apenas um firewall de rede no provedor",
+      "Mensagem alarmante que pede repasse; repassar apenas a contatos conhecidos e de confiança",
+      "Alguém se passa pela vítima com os dados dela; publicar menos fotos, mas manter a mesma senha em tudo",
+      "Fraude em que mensagens se passam por instituição para colher dados; digitar o endereço no navegador e desconfiar de links",
+      "Pagamento antecipado por vantagem falsa; exigir que o golpista pague a primeira taxa"
     ],
-    "correta": 4,
-    "comentario": "Certa: alguém se passa por ela usando seus dados, o que é furto de identidade. DDoS derruba serviços. Defacement altera um site. Varredura de portas procura serviços abertos. Força bruta tenta adivinhar senhas."
+    "correta": 3,
+    "comentario": "Certa: é a definição de phishing e uma prevenção da Cartilha. As outras trocam o golpe (pharming, boato, furto de identidade, antecipação de recursos) e trazem cuidados errados: firewall sozinho não impede o desvio, repassar boato não previne nada, repetir senha é risco e exigir pagamento do golpista não é prevenção. Nas discursivas, cite o golpe, defina em uma frase e dê a prevenção que combate exatamente aquele golpe."
   },
   {
     "id": "S139",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "Programas e scripts como Java, JavaScript e ActiveX, que acompanham páginas web e são executados no navegador do usuário para dar mais funcionalidade ao site, são chamados pela Cartilha do CERT.br de:",
+    "enunciado": "Sobre os códigos móveis, considere as afirmativas:\nI. São programas e scripts, como JavaScript, que acompanham páginas web e rodam no navegador.\nII. ActiveX, tecnologia antiga do Internet Explorer, após aceito o certificado do componente pode agir com permissão ampla.\nIII. São o mesmo que cookies: arquivos de dados que nunca são executados.\nQuais estão corretas?",
     "alternativas": [
-      "Códigos móveis.",
-      "Certificados raiz.",
-      "Cookies de sessão.",
-      "Filtros antispam.",
-      "Logs de auditoria."
+      "Apenas III",
+      "Apenas I e II",
+      "Apenas I",
+      "Apenas II e III",
+      "I, II e III"
     ],
-    "correta": 0,
-    "comentario": "Certa: códigos móveis. Cookies são pequenos arquivos de dados, não programas executados. Certificados raiz são de autoridades certificadoras. Filtro antispam separa mensagens indesejadas. Logs registram eventos."
+    "correta": 1,
+    "comentario": "Certa: I e II. III é falsa: cookie é um arquivo de dados reenviado ao site; código móvel é executado. Os conjuntos com III estão errados. Para guardar: código móvel roda, cookie só é guardado e reenviado."
   },
   {
     "id": "S140",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "Sobre os componentes ActiveX, é correto afirmar:",
+    "enunciado": "Sobre cuidados com códigos móveis, são recomendações adequadas, EXCETO:",
     "alternativas": [
-      "São componentes usados apenas para bloquear janelas de pop-up e anúncios nas páginas visitadas pelo usuário.",
-      "São um tipo de filtro antispam instalado no leitor de e-mail para separar as mensagens indesejadas.",
-      "Depois que o usuário aceita o certificado do componente, ele é executado e pode realizar qualquer ação no computador.",
-      "Rodam sempre isolados do sistema, sem permissão para acessar arquivos ou instalar programas, mesmo com o certificado aceito.",
-      "Substituem o firewall pessoal, pois já bloqueiam as conexões não autorizadas que chegam pela rede."
+      "manter o navegador atualizado",
+      "bloquear o que não for necessário",
+      "aceitar qualquer pedido de instalação de componente, desde que venha com um certificado",
+      "desconfiar de páginas que pedem a instalação de componentes",
+      "lembrar que um ActiveX aceito pode fazer muita coisa no computador"
     ],
     "correta": 2,
-    "comentario": "Certa: aceito o certificado, o ActiveX roda com permissão ampla. Ele não é isolado, não serve para bloquear pop-ups, não é filtro antispam e não substitui o firewall."
+    "comentario": "Certa a exceção: o certificado identifica quem publicou o componente, mas não prova que ele é inofensivo; aceitar tudo abre o computador. As outras são cuidados corretos. Certificado aceito não é selo de segurança: ele permite ao componente agir com as permissões que pedir."
   },
   {
     "id": "S141",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "Programas geralmente desenvolvidos por terceiros, instalados no navegador para acrescentar funcionalidades, e que podem representar risco se forem maliciosos, são:",
+    "enunciado": "Uma extensão de \"cupom de desconto\" pede permissão para ler e alterar os dados de todos os sites visitados. Considere as afirmativas:\nI. Extensões são programas, em geral de terceiros, instalados no navegador para acrescentar funções.\nII. Como roda com as permissões do navegador, uma extensão maliciosa pode ler o que o usuário digita.\nIII. Instalar da loja oficial elimina por completo o risco, sem necessidade de conferir permissões.\nIV. Remover as extensões que não se usam reduz a exposição.\nQuais estão corretas?",
     "alternativas": [
-      "Chaves privadas.",
-      "Tabelas de roteamento.",
-      "Plug-ins, complementos e extensões.",
-      "Registros DNS.",
-      "Drivers de impressora."
+      "Apenas I e III",
+      "Apenas III",
+      "Todas estão corretas",
+      "Apenas I, II e IV",
+      "Apenas II e III"
     ],
-    "correta": 2,
-    "comentario": "Certa: plug-ins, complementos e extensões. Drivers de impressora controlam o dispositivo. Tabelas de roteamento orientam pacotes na rede. Chave privada é da criptografia. Registros DNS traduzem nomes em endereços."
+    "correta": 3,
+    "comentario": "Certa: I, II e IV. III é falsa: a loja oficial reduz o risco, mas é preciso conferir as permissões pedidas. Os conjuntos com III estão errados. Regra prática: instalar da loja oficial, ler as permissões e remover o que não usa."
   },
   {
     "id": "S142",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "Um usuário pesquisa o nome do seu banco e clica no primeiro resultado, marcado como anúncio, que leva a um site falso. O risco envolvido está ligado a:",
+    "enunciado": "Preencha, correta e respectivamente: \"O anunciante paga o site de busca para destacar seu endereço: é o ______. O uso de anúncios para espalhar código malicioso ou levar a golpes chama-se ______.\"",
     "alternativas": [
-      "Links patrocinados.",
-      "Backup diferencial.",
-      "Memória virtual.",
-      "Assinatura digital.",
-      "Criptografia simétrica."
+      "pop-up – pharming",
+      "banner – sniffing",
+      "link patrocinado – defacement",
+      "plug-in – malvertising",
+      "link patrocinado – malvertising"
     ],
-    "correta": 0,
-    "comentario": "Certa: links patrocinados são anúncios pagos que golpistas podem comprar para levar a sites falsos. Backup, assinatura digital, criptografia simétrica e memória virtual não têm relação com esse risco."
+    "correta": 4,
+    "comentario": "Certa: link patrocinado é o anúncio pago na busca; malvertising é a propaganda maliciosa. As outras trocam: pop-up é a janela que abre sozinha, pharming altera o destino da navegação, sniffing intercepta tráfego, defacement altera a página de um site e plug-in é programa no navegador. Na dúvida, digite o endereço oficial em vez de clicar no anúncio do topo da busca."
   },
   {
     "id": "S143",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "Entre os riscos do uso de programas de distribuição de arquivos P2P, NÃO se inclui:",
+    "enunciado": "São riscos do uso de programas de distribuição de arquivos P2P, EXCETO:",
     "alternativas": [
-      "Garantir automaticamente a autenticidade de todos os arquivos recebidos.",
-      "Baixar arquivos com códigos maliciosos.",
-      "Violar direitos autorais.",
-      "Expor pastas do computador a desconhecidos por configuração errada.",
-      "Consumir banda de rede do órgão."
+      "a garantia de que o arquivo recebido é autêntico e livre de malware",
+      "receber arquivos com códigos maliciosos disfarçados",
+      "violar direitos autorais",
+      "expor pastas do computador por configuração errada",
+      "consumir a banda da rede do órgão"
     ],
     "correta": 0,
-    "comentario": "Certa a que não é risco: \"Garantir automaticamente a autenticidade de todos os arquivos recebidos.\" O P2P não garante isso, e esse é justamente um dos problemas. Malware, pirataria, pastas expostas e consumo de banda são riscos reais."
+    "comentario": "Certa a exceção: o P2P não garante autenticidade nem ausência de malware, por isso isso não é um risco e sim uma garantia que não existe. As outras são riscos reais do compartilhamento ponto a ponto. Em órgão público, a política de segurança costuma proibir esses programas."
   },
   {
     "id": "S144",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "Uma recomendação de segurança para o compartilhamento de recursos (pastas e impressoras) em rede é:",
+    "enunciado": "Sobre o compartilhamento de recursos na rede, considere as afirmativas:\nI. Desabilitar o compartilhamento quando não for usado é recomendado.\nII. Compartilhar pelo tempo mínimo necessário e com permissão somente a quem precisa reduz o risco.\nIII. Dar permissão de gravação ao grupo \"Todos\" é o padrão seguro, porque evita senhas esquecidas.\nIV. Preferir somente leitura, quando basta, limita o estrago de um invasor ou de um malware.\nQuais estão corretas?",
     "alternativas": [
-      "Aceitar pedidos de compartilhamento de qualquer pessoa que ofereça ajuda ou diga ser do suporte de TI.",
-      "Compartilhar todas as pastas do computador com permissão total de leitura e gravação para o grupo Todos.",
-      "Desabilitar o compartilhamento quando não for usado e compartilhar pelo tempo mínimo necessário.",
-      "Deixar os compartilhamentos sem senha e sem prazo para facilitar o acesso de colegas de qualquer setor.",
-      "Desativar o antimalware durante a cópia dos arquivos para que a transferência na rede fique mais rápida."
+      "Apenas I e III",
+      "Apenas III",
+      "Apenas I, II e IV",
+      "Todas estão corretas",
+      "Apenas II e III"
     ],
     "correta": 2,
-    "comentario": "Certa: desabilitar o que não se usa e compartilhar pelo tempo mínimo são recomendações da Cartilha. Permissão total para todos, ausência de senha, aceitar estranhos e desligar o antimalware aumentam o risco."
+    "comentario": "Certa: I, II e IV. III é falsa: acesso total a qualquer um permite apagar e alterar arquivos e espalhar código malicioso. Os conjuntos com III estão errados. Ideia central: menor privilégio também vale para pastas e impressoras."
   },
   {
     "id": "S145",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "O mecanismo de segurança que consiste em registrar atividades (data, hora, origem e ação) para permitir detectar uso indevido e investigar incidentes é:",
+    "enunciado": "Sobre o registro de eventos (logs), considere as afirmativas:\nI. Registra data, hora, origem e ação realizada.\nII. Relógio sincronizado ajuda a correlacionar eventos de máquinas diferentes.\nIII. Precisa ser protegido contra alteração, para servir na investigação.\nIV. Impede o ataque, como faz o firewall ao filtrar conexões.\nQuais estão corretas?",
     "alternativas": [
-      "O bloqueador de pop-ups.",
-      "O filtro antispam.",
-      "O compartilhamento de recursos.",
-      "O registro de eventos (logs).",
-      "A desfragmentação."
+      "Apenas I e IV",
+      "Apenas I, II e III",
+      "Apenas IV",
+      "Todas estão corretas",
+      "Apenas II e IV"
     ],
-    "correta": 3,
-    "comentario": "Certa: registro de eventos, os logs. Filtro antispam separa mensagens indesejadas. Bloqueador de pop-ups impede janelas automáticas. Desfragmentação reorganiza o disco. Compartilhamento de recursos é um risco a controlar, não um mecanismo de registro."
+    "correta": 1,
+    "comentario": "Certa: I, II e III. IV é falsa: log registra, para detectar e investigar; quem filtra conexões é o firewall. Os conjuntos com IV estão errados. Junto dos logs, guarde a ideia de auditoria: eles permitem saber quem fez o quê e quando."
   },
   {
     "id": "S146",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "Janelas de pop-up são:",
+    "enunciado": "Sobre janelas de pop-up, considere as afirmativas:\nI. São janelas que aparecem automaticamente e sem permissão do usuário.\nII. Podem exibir propaganda ou levar a sites maliciosos.\nIII. O bloqueador de pop-ups do navegador ajuda a evitá-las.\nQuais estão corretas?",
     "alternativas": [
-      "Programas de troca de arquivos entre usuários, como o BitTorrent, que abrem uma janela a cada download.",
-      "Janelas abertas apenas pelo sistema operacional, com a permissão do usuário, para instalar as atualizações.",
-      "Janelas que aparecem automaticamente e sem permissão, podendo exibir propaganda ou levar a sites maliciosos.",
-      "Certificados digitais exibidos pelo navegador para provar a identidade do site ao usuário, antes de abrir a página.",
-      "Registros de eventos do firewall pessoal, com data, hora e origem das conexões bloqueadas no computador."
+      "Todas estão corretas",
+      "Todas estão incorretas",
+      "Apenas I",
+      "Apenas II e III",
+      "Apenas I e III"
     ],
-    "correta": 2,
-    "comentario": "Certa: abrem sozinhas e podem levar a propaganda ou a golpes. Não são exclusivas de atualizações do sistema, não são certificados, não são programas P2P e não são registros de firewall."
+    "correta": 0,
+    "comentario": "Certa: as três seguem a Cartilha e o capítulo. Dizer que todas estão incorretas, ou escolher só parte delas, deixa de fora uma frase verdadeira. O bloqueador do navegador é a defesa que a Cartilha indica para esse risco."
   },
   {
     "id": "S147",
     "capitulo": "15-outros-riscos-e-mecanismos",
-    "enunciado": "O mecanismo que protege o computador contra ataques vindos pela rede, filtrando conexões, é o:",
+    "enunciado": "Preencha, correta e respectivamente: \"O ______ protege o computador contra ataques vindos pela rede; o ______ separa mensagens indesejadas; o ______ permite recuperar dados sequestrados por ransomware.\"",
     "alternativas": [
-      "Hash.",
-      "Proxy reverso do provedor de e-mail.",
-      "Filtro antispam.",
-      "Firewall pessoal.",
-      "Backup."
+      "filtro antispam – firewall pessoal – log",
+      "proxy – hash – backup",
+      "firewall pessoal – bloqueador de pop-ups – hash",
+      "log – filtro antispam – criptografia",
+      "firewall pessoal – filtro antispam – backup"
     ],
-    "correta": 3,
-    "comentario": "Certa: o firewall pessoal protege contra ataques que chegam pela rede. Filtro antispam trata mensagens. Backup recupera dados. Hash confere integridade. Proxy reverso do provedor não é o mecanismo pessoal de filtragem do computador."
+    "correta": 4,
+    "comentario": "Certa: firewall filtra conexões, antispam trata e-mails e backup recupera dados. As outras trocam as funções: log só registra, hash confere integridade, criptografia dá sigilo (não recupera dados perdidos) e bloqueador de pop-ups cuida de janelas. Cada mecanismo combate um risco: rede, mensagem indesejada e perda de dados."
   },
   {
     "id": "S148",

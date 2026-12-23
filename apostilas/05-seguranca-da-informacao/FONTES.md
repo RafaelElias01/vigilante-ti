@@ -1017,8 +1017,41 @@ Tudo abaixo foi aberto em 22/12/2026 (curl; texto integral extraído com pdftote
 - ISO/IEC 27000:2026, 27005, 22301 (nova edição) e 27011:2024: página da própria ISO bloqueada (Cloudflare); só catálogos e buscas.
 - Texto da ISO/IEC 27002:2013/2022 e a tabela oficial de correspondência 2013 → 2022 (norma paga).
 - Ano da tradução ABNT NBR ISO/IEC 27001 correspondente à 2022: continua não conferido (o capítulo só cita a ABNT NBR ISO/IEC 27002:2022).
-- Nome comercial/ano de WPA3 (2018), validade "1 ano" do A1 antes da Res. 211: só fontes anteriores (FAQ do ITI); não reabertos.
+- Nome comercial/ano de WPA3 (2018): só fonte anterior; não reaberto. (A validade do A1 foi confirmada depois, no DOC-ICP-04.)
 
 ## Questões novas e complemento (22/12/2026)
 
 - S148 a S152 (cookies, cap. 15): só o texto da Cartilha do CERT.br 6.1, já registrado acima. Capítulo não alterado.
+
+## Correções da auditoria de 22/12/2026 (acesso em 22/12/2026)
+
+- **Prova do cargo** (PGE-RS 2021, Analista de Informática, Fundatec), Q31, Q32 e Q35, e discursiva (Scrum) —
+  https://arquivos.qconcursos.com/prova/arquivo_prova/86091/fundatec-2021-pge-rs-analista-de-informatica-prova.pdf
+- **Gabarito definitivo** (Q31 E, Q32 C, Q35 A; Analista Jurídico Q17 anulada; Técnico Administrativo Q36 D; Técnico
+  em Informática Q24 B e Q36 C) — https://www.pge.rs.gov.br/upload/arquivos/202202/17085257-626-edital-02-2022-gabaritos-definitivos.pdf
+- **Provas dos outros cargos** (só formato e tema; nada copiado) — https://eticaconcursos.com.br/provas/arquivos/prova/
+  (`fundatec-2021-pge-rs-tecnico-em-informatica-prova.pdf`, `...-tecnico-administrativo-...`, `...-analista-juridico-...`).
+  A discursiva do Técnico em Informática pede definição e prevenção de golpes, entre eles phishing e boato.
+- **Edital 01/2021**, item 4 (programa de Segurança) e item 1.17 do Analista Jurídico (LAI) — cópia do Diário Oficial de
+  15/10/2021 — https://dhg1h5j42swfq.cloudfront.net/2021/10/15085228/doe_2021-10-15-paginas-7-47-2.pdf
+- **Áreas da ISO/IEC 27002:2005 (cap. 10, questões S091, S094, S099)** — TCU, "Boas Práticas em Segurança da
+  Informação", 4ª ed., 2012, itens 4.4 a 4.14 (publicação oficial do TCU, reprodução permitida com a fonte; cópia no
+  portal do TCE-TO) — https://www.tceto.tc.br/profissaogestor/images/governancaTI/2511466.pdf — "A NBR ISO/IEC 27002,
+  versão 2005, está dividida em 11 seções"; 4.8 "funcionários, fornecedores e terceiros compreendam suas
+  responsabilidades"; 4.9 "áreas seguras" e "segurança de equipamentos". É resumo de órgão público, não a norma (paga).
+- **Serviços de segurança e Diffie-Hellman** — RFC 4949 — https://www.rfc-editor.org/rfc/rfc4949.txt — "security
+  service: A processing or communication service that is provided by a system to give a specific kind of protection to
+  system resources"; "without additional mechanisms to authenticate each party to the other, a protocol based on the
+  algorithm may be vulnerable to a man-in-the-middle attack". A coluna "mecanismo típico" da tabela do cap. 1 é
+  didática, não vem da RFC.
+- **PKIX** — RFC 5280 — https://www.rfc-editor.org/rfc/rfc5280.txt — "the Public-Key Infrastructure using X.509 (PKIX)
+  specifications".
+- **SPF e DKIM** — https://www.rfc-editor.org/rfc/rfc7208.txt e https://www.rfc-editor.org/rfc/rfc6376.txt
+- **Spam, prevenção de phishing (2.3), pharming (2.3.1), malware (4.8), ataques (3.2 a 3.8)** — Cartilha do CERT.br,
+  livro — https://cartilha.cert.br/livro/cartilha-seguranca-internet.pdf — a linha "como prevenir" de cada ataque junta a
+  prevenção geral (3.8) e os mecanismos; para scan, desfiguração e falsificação de e-mail ela é dedução didática das
+  causas que a Cartilha descreve, não lista literal dela.
+- **Validade do A1 (até 1 ano) e do A3 (até 5 anos) antes da Res. 211** — DOC-ICP-04 v8.1, Tabela 6 (ITI) —
+  https://www.gov.br/iti/pt-br/assuntos/legislacao/resolucoes/resolucoes-old/resolucao179_doc-icp-04_compilada.pdf
+- **Doutrina / fonte secundária**, marcada no texto: ciclo de vida em quatro momentos, controles físicos, lógicos e
+  administrativos, escala pública a confidencial (cap. 1) e fatores críticos de sucesso (cap. 13, artigo de 2007).
