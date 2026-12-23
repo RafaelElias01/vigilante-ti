@@ -1,5 +1,7 @@
 <h2>Administração, organização física e lógica e segurança</h2>
 
+<p><strong>○ Não caiu na prova do cargo de 2021.</strong> Ordem de estudo: 10º.</p>
+
 <p>O fim do item 7.4 do edital da PGE-RS cobra o lado do <strong>DBA</strong>: instalar o SGBD, entender como ele guarda os dados (organização lógica e física), fazer backup e manutenção, e proteger o banco. O edital cita <strong>Oracle 11g, MySQL Community Server 5 e PostgreSQL 9, ou versões superiores</strong>. Por isso, este capítulo compara os três lado a lado.</p>
 
 <svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -268,6 +270,31 @@ SELECT tablespace_name FROM dba_tablespaces;</code></pre>
 <li>O <strong>autovacuum</strong>, recomendado, roda VACUUM e ANALYZE sozinho.</li>
 </ul>
 
+<h4>Oracle: recuperação e réplica (apareceu no BRDE 2025, cargo de DBA; peso menor)</h4>
+<svg viewBox="0 0 620 150" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Caminho do redo no Oracle: a mudança é gravada no redo log online; em modo ARCHIVELOG, cada arquivo cheio é copiado para o arquivo morto antes de ser reutilizado; o Data Guard envia o redo a um banco reserva, de forma assíncrona ou síncrona.</title>
+<defs><marker id="o14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4a5868"/></marker></defs>
+<rect x="10" y="20" width="170" height="50" rx="8" fill="#0b4f8f"/><text x="95" y="50" font-size="13" fill="#ffffff" text-anchor="middle">redo log online</text>
+<rect x="225" y="20" width="170" height="50" rx="8" fill="#2e7d32"/><text x="310" y="50" font-size="13" fill="#ffffff" text-anchor="middle">archived redo log</text>
+<rect x="440" y="20" width="170" height="50" rx="8" fill="#6a3d9a"/><text x="525" y="50" font-size="13" fill="#ffffff" text-anchor="middle">banco reserva</text>
+<path d="M180 45H223" stroke="#4a5868" stroke-width="2" marker-end="url(#o14)"/><path d="M95 70V100H525V72" fill="none" stroke="#4a5868" stroke-width="2" marker-end="url(#o14)"/>
+<text x="310" y="122" font-size="13" fill="#17202a" text-anchor="middle">Data Guard envia o redo ao reserva</text>
+<text x="310" y="142" font-size="13" fill="#17202a" text-anchor="middle">Archive só em modo ARCHIVELOG</text>
+</svg>
+<ul>
+<li><strong>ARCHIVELOG:</strong> o redo cheio é copiado antes de ser sobrescrito. Permite recuperar até um ponto no tempo com um backup.</li>
+<li><strong>Rollforward:</strong> na recuperação, o Oracle reaplica as mudanças do redo (inclusive não confirmadas) e depois desfaz o que não teve COMMIT.</li>
+<li><strong>Flashback Database:</strong> volta o banco a um momento anterior, para corrigir erro lógico ou de usuário.</li>
+<li><strong>Data Guard, Maximum Performance</strong> (padrão): o COMMIT não espera o reserva (<strong>assíncrono</strong>).</li>
+<li><strong>Maximum Protection</strong> e <strong>Maximum Availability:</strong> o COMMIT espera o redo chegar ao reserva (<strong>síncrono</strong>).</li>
+<li><strong>V$LOCK</strong> lista os bloqueios em uso e os pedidos de bloqueio.</li>
+<li><strong>CREATE SESSION</strong> é o privilégio de sistema que permite conectar ao banco.</li>
+<li><strong>Autenticação</strong> confere quem é o usuário; <strong>autorização</strong> define o que ele pode fazer.</li>
+</ul>
+<div class="exemplo">
+<p><code>GRANT CREATE SESSION TO bia;</code> deixa Bia entrar. A senha dela é autenticação; o <code>GRANT SELECT</code> numa tabela é autorização.</p>
+</div>
+
 <h3>6. Segurança</h3>
 <ul>
 <li><strong>Usuário</strong>: conta que se conecta. <strong>Role</strong> (papel): grupo de privilégios dado a usuários ou a outros roles. No PostgreSQL, <code>CREATE USER</code> é um <code>CREATE ROLE</code> que já vem com LOGIN.</li>
@@ -294,7 +321,7 @@ host    all    all      0.0.0.0/0       reject</code></pre>
 
 <h4>Auditoria e criptografia</h4>
 <ul>
-<li><strong>Auditoria</strong>: monitorar e registrar a atividade no banco, para responsabilizar e investigar. No Oracle, a auditoria unificada é lida na visão <code>UNIFIED_AUDIT_TRAIL</code>.</li>
+<li><strong>Auditoria</strong>: monitorar e registrar a atividade no banco, para responsabilizar e investigar. No Oracle, a auditoria unificada é lida na visão <code>UNIFIED_AUDIT_TRAIL</code>. Atenção à versão: ela surgiu no <strong>Oracle 12c</strong>, depois do 11g do edital.</li>
 <li><strong>Em repouso</strong> (no disco): o Oracle tem o <strong>TDE</strong> (Transparent Data Encryption), por coluna ou por tablespace, com decifragem transparente para quem tem acesso. No PostgreSQL, a documentação aponta criptografia do sistema de arquivos ou do disco e o módulo <code>pgcrypto</code> para colunas.</li>
 <li><strong>Em trânsito</strong> (na rede): SSL/TLS. No PostgreSQL, <code>ssl = on</code> e linhas <code>hostssl</code> no pg_hba.conf.</li>
 </ul>
@@ -312,7 +339,6 @@ EXECUTE busca('x'' OR ''1''=''1');    -- 0 linhas</code></pre>
 
 <div class="atencao">
 <ul>
-<li>O que mais cai: portas padrão, hierarquia de armazenamento do Oracle, USER_/ALL_/DBA_, tipos de backup e pg_hba.conf.</li>
 <li>Portas: Oracle 1521, MySQL 3306, PostgreSQL 5432.</li>
 <li>Ordem no Oracle: bloco &lt; extensão &lt; segmento &lt; tablespace; tablespace vive em datafiles.</li>
 <li>Instância é memória e processos; banco é o conjunto de arquivos.</li>
@@ -321,6 +347,16 @@ EXECUTE busca('x'' OR ''1''=''1');    -- 0 linhas</code></pre>
 <li>Diferencial: desde o último completo; incremental: desde o último backup.</li>
 <li>pg_hba.conf: vale a primeira linha que casar; trust dispensa senha.</li>
 <li>ANALYZE atualiza estatísticas; VACUUM FULL trava a tabela.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ incremental copia desde o último completo → ✓ isso é o <strong>diferencial</strong>.</li>
+<li>✗ instância são os arquivos do banco → ✓ instância é memória e processos.</li>
+<li>✗ autenticação define o que o usuário pode fazer → ✓ isso é <strong>autorização</strong>.</li>
 </ul>
 </div>
 

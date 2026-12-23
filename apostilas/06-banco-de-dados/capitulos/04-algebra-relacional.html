@@ -1,6 +1,8 @@
 <h2>Álgebra relacional</h2>
 
-<p>A álgebra relacional é o conjunto de operações que recebem tabelas (relações) e devolvem outra tabela. Ela foi a base que Codd usou em 1970 para o modelo relacional. Em prova, caem três coisas: o símbolo de cada operação, o resultado calculado em tabelas pequenas e o comando SQL equivalente.</p>
+<p><strong>○ Não caiu na prova do cargo de 2021 e não é citada no item 7 do edital.</strong> Ordem de estudo: 15º, por último.</p>
+
+<p>A álgebra relacional é o conjunto de operações que recebem tabelas (relações) e devolvem outra tabela. Ela foi a base que Codd usou em 1970 para o modelo relacional. Domine três coisas: o símbolo de cada operação, o resultado calculado em tabelas pequenas e o comando SQL equivalente.</p>
 
 <svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Mapa do capítulo 4, álgebra relacional. No centro: Álgebra relacional. Seis ramos coloridos saem do centro. Unárias: seleção σ: linhas, projeção π: colunas, renomeação ρ. Conjuntos: união ∪, interseção ∩, diferença −, compatíveis para união. Produto cartesiano: R × S, linhas multiplicam, colunas somam. Junções: theta e equijunção, natural ⋈, externas. Divisão ÷: responde "para todos", quem fez todos os cursos. Ligação com SQL: σ vira WHERE, π vira SELECT, operações primitivas.</title>
@@ -187,6 +189,16 @@ HAVING COUNT(DISTINCT curso) =
 <li>Compatibilidade de união exige mesmo grau e domínios; não exige mesmo número de linhas nem mesmos nomes.</li>
 <li>A − B é diferente de B − A.</li>
 <li>Divisão = "para todos"; o SQL não tem operador próprio para ela.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ σ escolhe colunas → ✓ σ escolhe <strong>linhas</strong>; π escolhe colunas.</li>
+<li>✗ junção natural sem atributo comum dá tabela vazia → ✓ vira produto cartesiano.</li>
+<li>✗ A − B é igual a B − A → ✓ a ordem muda o resultado.</li>
 </ul>
 </div>
 

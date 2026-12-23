@@ -1,5 +1,7 @@
 <h2>SQL: DML e visões</h2>
 
+<p><strong>● CAIU na prova do cargo de 2021: questão 34 (junto com o capítulo 6).</strong> Ordem de estudo: 5º.</p>
+
 <p>DML (linguagem de manipulação de dados) muda o conteúdo das tabelas: <code>INSERT</code> põe linhas, <code>UPDATE</code> altera, <code>DELETE</code> apaga. Depois vêm as visões, que são consultas guardadas com nome. Usamos SERVIDOR e SETOR do capítulo 7.</p>
 
 <svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -49,6 +51,14 @@ WHERE id_setor IS NULL;       -- só Elisa sai</code></pre>
 <li><strong>Sem WHERE, o DELETE apaga todas as linhas</strong>. A tabela continua existindo, vazia.</li>
 <li>Para esvaziar a tabela inteira, o <code>TRUNCATE</code> é mais rápido (assunto do capítulo 6).</li>
 </ul>
+
+<h4>A DML que a banca cobrou (questão 34 de 2021)</h4>
+<ul>
+<li>✓ DML: <code>INSERT</code>, <code>UPDATE</code> e <code>DELETE</code> (com SELECT, para quem não separa a DQL).</li>
+<li>✗ <code>TRUNCATE</code> também tira linhas, mas a Fundatec <strong>não</strong> aceitou a afirmativa que o punha na DML.</li>
+</ul>
+<pre><code>DELETE FROM log_acesso;     -- DML: linha a linha, aceita WHERE
+TRUNCATE TABLE log_acesso;  -- esvazia tudo, sem WHERE</code></pre>
 
 <h3>Quando o SGBD recusa: violação de restrição</h3>
 <table>
@@ -176,6 +186,16 @@ REFRESH MATERIALIZED VIEW mv_qtd;  -- recalcula</code></pre>
 <li>CHECK deixa passar NULL.</li>
 <li>Visão comum não guarda dados; a materializada guarda e precisa de REFRESH.</li>
 <li>Visão com GROUP BY, DISTINCT ou agregação não é atualizável automaticamente.</li>
+</ul>
+</div>
+
+<h3>Pegadinhas: errado → certo</h3>
+<p>A banca troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
+<div class="atencao">
+<ul>
+<li>✗ TRUNCATE é DML → ✓ a Fundatec não aceitou (questão 34 de 2021).</li>
+<li>✗ DELETE sem WHERE apaga a tabela → ✓ apaga as linhas; a tabela fica.</li>
+<li>✗ visão comum guarda os dados → ✓ guarda a consulta.</li>
 </ul>
 </div>
 
