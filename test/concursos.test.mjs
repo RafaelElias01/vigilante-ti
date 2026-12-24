@@ -39,7 +39,7 @@ test('cada vaga aberta tem a própria página, ligada da inicial e com volta', (
   const vaga = (uf, url) => ({ uf, url, orgao: `Órgão ${uf}`, titulo: 't', vagas: [{ nome: 'Analista', situacao: 'conferir' }] });
   const abertosTI = [vaga('SC', 'https://x.test/noticias/mesmo'), vaga('PR', 'https://x.test/outra/mesmo')];
   const site = gerarSite({ abertosTI, talvez: [], pendentes: 0 }, '2026-12-16');
-  assert.deepEqual(Object.keys(site).sort(), ['concurso-mesmo-2.html', 'concurso-mesmo.html', 'index.html']);
+  assert.deepEqual(Object.keys(site).sort(), ['404.html', 'concurso-mesmo-2.html', 'concurso-mesmo.html', 'index.html']);
   for (const nome of ['concurso-mesmo.html', 'concurso-mesmo-2.html']) {
     assert.ok(site['index.html'].includes(`href="${nome}"`), nome);
   }
