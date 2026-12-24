@@ -21,6 +21,7 @@ test('todo link de apostila da página existe no site montado', async () => {
   for (const nome of new Set(internas)) {
     const interna = await readFile(path.join(site, nome), 'utf8');
     assert.ok(interna.includes('href="index.html#'), nome);
+    assert.ok(interna.includes('<a class="nome" href="index.html">'), `${nome}: o nome no topo não volta à inicial`);
     links.push(...[...interna.matchAll(/href="(apostilas\/[^"#]+)/g)].map((m) => m[1]));
   }
   // As imagens que o estilo usa (o fundo) também vão para o site montado.
@@ -29,5 +30,7 @@ test('todo link de apostila da página existe no site montado', async () => {
   assert.ok(imagens.includes('fundo.webp'));
   links.push(...imagens);
   assert.ok(links.includes('apostilas/baixar.html'));
+  // A 404 é servida em qualquer caminho: o nome no topo precisa do endereço a partir da raiz do site.
+  assert.ok((await readFile(path.join(site, '404.html'), 'utf8')).includes('<a class="nome" href="/vigilante-ti/index.html">'));
   for (const link of new Set(links)) await access(path.join(site, link));
 });
