@@ -60,3 +60,10 @@ Conteúdo criado em 17/12/2026 com base na Lei Orgânica municipal e em fontes o
 - **ADT:** só os artigos 1, 6, 9 e 13 foram apresentados; os demais são prazos de transição.
 - SVGs novos não foram renderizados como imagem; só há conferência de largura de texto por estimativa.
 - `apostilas/publicado/` não foi regerado e a suíte de testes não foi rodada.
+
+## Auditoria de 24/12/2026 (Sonnet 5.6, a pedido do dono)
+
+- Questões: as 170 respondidas às cegas. Onde a resposta divergiu do gabarito, o texto literal da fonte confirmou o gabarito. Nenhum gabarito errado achado.
+- Corrigido: cap. 05 não dizia que os arts. 9º e 10 da Lei 8.429 levam à perda da função pública e dos bens acrescidos (tabela, esquema novo e caixa). Cap. 12 citava o art. 206 sem dizer do que trata. Cap. 16 não apresentava as vantagens do art. 110 do Estatuto (seção nova com esquema e tabela).
+- Ficou aberto: nenhuma das 170 questões tem nível de dificuldade nem formato de assertivas I a III; quase nenhuma é caso prático; os capítulos não têm quadro "errado → certo"; há um esquema por capítulo (o mínimo). Regimento da Câmara continua de fora.
+- Não verificado: texto das leis federais além dos trechos; PDF e esquemas renderizados; emendas à LOM depois de 22/12/2026.

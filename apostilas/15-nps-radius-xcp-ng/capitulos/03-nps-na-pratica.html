@@ -35,7 +35,7 @@
 <p>Para ler as <strong>propriedades de discagem (dial-in)</strong> das contas, o NPS precisa de permissão no domínio. <strong>Registrar o servidor</strong> o coloca no grupo <strong>RAS and IAS Servers</strong>. No console, clica-se com o botão direito em "NPS (Local)" e em "Registrar servidor no Active Directory". Para autenticar contas de <strong>outro domínio</strong>, o NPS é incluído no grupo RAS and IAS Servers <strong>daquele domínio</strong>.</p>
 
 <h3>Passo 3: cadastrar os clientes RADIUS</h3>
-<p>Cada equipamento de acesso entra com nome amigável, endereço (IP ou DNS), fabricante e <strong>segredo compartilhado</strong>, que pode ser digitado (manual) ou gerado pelo próprio console. Na edição <strong>Datacenter</strong> é possível cadastrar uma <strong>faixa de endereços em notação CIDR</strong> (ex.: <code>10.10.0.0/16</code>) como um só cliente; todos os equipamentos da faixa usam a mesma configuração e o mesmo segredo. A edição Standard não oferece a faixa.</p>
+<p>Cada equipamento de acesso entra com nome amigável, endereço (IP ou DNS), fabricante e <strong>segredo compartilhado</strong>, que pode ser digitado (manual) ou gerado pelo próprio console. No Windows Server 2016, a documentação reserva à edição <strong>Datacenter</strong> o cadastro de uma <strong>faixa de endereços em notação CIDR</strong> (ex.: <code>10.10.0.0/16</code>) como um só cliente; todos os equipamentos da faixa usam a mesma configuração e o mesmo segredo. A Standard do 2016 não oferece a faixa. A visão geral atual do NPS já fala em clientes ilimitados e em faixa de endereços sem citar edição: se a questão contrapuser Standard e Datacenter, a faixa é da Datacenter.</p>
 <pre><code>New-NpsRadiusClient -Name "WirelessAP" -Address "10.0.0.200" -SharedSecret "segredo-longo"</code></pre>
 <p>Depois desse cmdlet, a documentação manda <strong>reiniciar o serviço do NPS</strong>.</p>
 
@@ -81,7 +81,7 @@ Import-NpsConfiguration -Path c:\config.xml</code></pre>
 <div class="atencao">
 <ul>
 <li>Registrar o NPS no AD significa incluí-lo no grupo RAS and IAS Servers.</li>
-<li>Faixa de clientes em CIDR só na edição Datacenter.</li>
+<li>Faixa de clientes em CIDR: no Windows Server 2016, só na edição Datacenter.</li>
 <li>Falha de log pode derrubar o acesso de todos.</li>
 <li>Importar configuração substitui tudo, e o XML tem segredos em claro.</li>
 </ul>

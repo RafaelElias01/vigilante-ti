@@ -69,3 +69,15 @@ Páginas baixadas nesta data com curl e conferidas por busca no texto (trechos p
 
 - CVS 1.12.13 (https://sources.debian.org/data/main/c/cvs/2:1.12.13%2Breal-31/doc/cvs.texinfo): "Unresolved Conflict" é arquivo novo com o mesmo nome de um adicionado de outra cópia; conflito pendente é "File had conflicts on merge"; "branch numbers consist of an odd number of dot-separated decimal integers".
 - Apache (https://httpd.apache.org/docs/2.4/sections.html): as seções <If> são mescladas depois de <Location>.
+
+## Conferido em 24/12/2026 (auditoria, por WebFetch)
+
+- https://www.rfc-editor.org/rfc/rfc2849.txt: `mod-spec = ("add:" / "delete:" / "replace:") FILL AttributeDescription SEP *attrval-spec "-" SEP`.
+- https://www.rfc-editor.org/rfc/rfc854.txt: códigos 240 a 255 (242 Data Mark, 243 Break, 249 Go Ahead).
+- https://www.rfc-editor.org/rfc/rfc1091.txt: "Only the server may send requests" (SEND); só o cliente envia IS.
+- https://www.rfc-editor.org/rfc/rfc4516.txt: gramática da URL LDAP (atributos, escopo, filtro, extensões).
+- https://httpd.apache.org/docs/2.4/: sections.html (ordem de mesclagem), rewrite/flags.html (R é 302 por padrão), logs.html (common, combined, LogLevel warn), mod/mod_proxy_balancer.html, mod/core.html (AllowOverride None).
+- https://nginx.org/en/docs/http/: ngx_http_core_module.html (ordem do location, client_max_body_size 1m), server_names.html, ngx_http_upstream_module.html (backup, down).
+- https://www.openldap.org/doc/admin26/: access-control.html, replication.html.
+- https://man7.org/linux/man-pages/man1/ldapsearch.1.html: -x, -W, -w, -s, -Z, -ZZ.
+- https://www.gnu.org/software/trans-coord/manual/cvs/html_node/export.html: "requires that you specify a date or tag (with ‘-D’ or ‘-r’)".

@@ -34,3 +34,9 @@ Páginas baixadas nesta data com curl e conferidas por busca no texto (trechos p
 ## Correções da auditoria (22/12/2026)
 
 - Jakarta Persistence 3.1: "If X is a detached entity, an IllegalArgumentException will be thrown by the remove operation (or the transaction commit will fail)".
+
+## Auditoria de 24/12/2026
+
+- Don Wells, http://www.extremeprogramming.org/rules/planninggame.html: "there are only 3 variables that you actually want to change. Management can set 2 of those variables and the third will be set by the development team."
+- Martin Fowler, trecho do PoEAA em https://www.informit.com/articles/article.aspx?p=1398618&seqNum=2: "A Row Data Gateway should contain only database access logic and no domain logic" e "if there is [domain logic], you have an Active Record".
+- Vlad Mihalcea, https://vladmihalcea.com/bulk-update-optimistic-locking (fonte secundária): o update em massa em JPQL ignora a coluna de versão.

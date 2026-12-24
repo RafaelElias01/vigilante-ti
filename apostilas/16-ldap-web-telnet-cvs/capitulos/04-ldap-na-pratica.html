@@ -48,14 +48,15 @@ ldappasswd -x -D "cn=admin,dc=camara,dc=rs" -W -S "uid=ana,ou=pessoas,dc=camara,
 <tr><td>-f</td><td>lê de um arquivo</td><td></td></tr>
 </table>
 <p><code>ldapadd</code> é o <code>ldapmodify</code> com <code>-a</code> sempre ligado. Sem <code>-c</code>, o <code>ldapmodify</code> para no primeiro erro.</p>
-<p>Uma alteração em LDIF separa as mudanças do mesmo registro com um hífen:</p>
+<p>Numa alteração em LDIF, cada mudança do registro termina com uma linha só com um hífen, inclusive a última (RFC 2849):</p>
 <pre><code>dn: uid=ana,ou=pessoas,dc=camara,dc=rs
 changetype: modify
 replace: mail
 mail: ana@camara.rs
 -
 add: telephoneNumber
-telephoneNumber: 3000-0000</code></pre>
+telephoneNumber: 3000-0000
+-</code></pre>
 
 <h3>A URL LDAP (RFC 4516)</h3>
 <p>Uma única linha pode descrever a pesquisa, com os campos separados por interrogação:</p>

@@ -236,3 +236,22 @@ Revisão independente, capítulo por capítulo e questão por questão. Todas as
 ## Pendente: revisão dos capítulos de aprofundamento (22/12/2026)
 
 Os capítulos 03 e 04 e questões N027 a N046 foram escritos por Claude Sonnet 5.6 e passaram só pelas conferências automáticas (formato, equilíbrio do gabarito e test/previas.test.mjs). Falta revisão independente de fatos.
+
+## Auditoria de 24/12/2026
+
+Cobre o que faltava revisar (capítulos 03 e 04, N027 a N046) e reconfere os pontos sensíveis dos capítulos 01 e 02. Fontes lidas em 24/12/2026 com a ferramenta de leitura de páginas (trechos curtos, não o texto inteiro).
+
+**Resultado:** 46 respostas às cegas iguais ao gabarito. Nenhum gabarito errado.
+
+**Corrigido**
+- Cap. 03 e N030 (médio): a restrição "só Datacenter" à faixa de endereços está documentada para o Windows Server 2016; o texto e o enunciado agora dizem a versão. A visão geral atual do NPS fala em faixa de endereços sem citar edição.
+- Cap. 04 (médio): faltava dizer que `vm-clone` e `vm-copy` partem de VM desligada (ou de um snapshot).
+
+**Conferido e mantido:** Server Core sem NPAS; instalação e portas; `sc sidtype IAS unrestricted`; registro no AD; quatro opções de contabilização e a parada quando o log falha; exportação (leva a configuração, não leva o log SQL, XML sem cifra, importação sobrescreve); `New-NpsRadiusClient`; atributos de VLAN (RFC 3580); HA e desligamento por dentro do convidado; instalação, redes, migração e Rolling Pool Update do XCP-ng.
+
+**Continua aberto**
+- Nenhuma questão de afirmativas I, II e III (formato comum em banca) nas 46.
+- Capítulos 02 a 04 sem caixas "errado → certo" ligadas à banca; o cap. 04 quase não traz exemplos resolvidos.
+- Limite antigo da edição Standard (número máximo de clientes) não aparece na documentação atual: não incluído.
+- Nenhum comando executado; esquemas não vistos renderizados.
+

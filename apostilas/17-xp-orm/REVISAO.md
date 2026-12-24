@@ -144,3 +144,12 @@ Revisor independente (Opus), revisão completa como prova. Método: todas as fon
 ## Pendente: revisão dos capítulos de aprofundamento (22/12/2026)
 
 Os capítulos 03 e 04 e questões X029 a X048 foram escritos por Claude Sonnet 5.6 e passaram só pelas conferências automáticas (formato, equilíbrio do gabarito e test/previas.test.mjs). Falta revisão independente de fatos.
+
+## Auditoria de 24/12/2026 (Claude Sonnet)
+
+- Questões: as 48 resolvidas às cegas, 48 iguais ao gabarito.
+- Corrigido, cap. 3: "a gestão fixa duas e a equipe determina a terceira" vinha depois de quatro variáveis; agora diz que só três se negociam (escopo, recursos, tempo), como em Don Wells.
+- Corrigido, cap. 2: a linha Row Data Gateway estava sem exemplo.
+- Conferido nas páginas (WebFetch): planninggame, iterationplanning, releaseoften, velocity, spike, unittests (Don Wells); orphanRemoval (Jakarta Persistence 3.1); update em massa sem @Version (Vlad Mihalcea, fonte secundária).
+- Sem conferir nesta rodada: userstories e functionaltests de Don Wells (site sem resposta); seção 4.10 e a de versão da especificação (a leitura da página corta antes).
+- Em aberto: X040, X041, X046, X047 e X048 repetem o ponto de X026, X023, X028, X027 e X018; só 4 questões fáceis em 48 e poucas no estilo de assertivas; os capítulos não têm quadro "errado → certo".

@@ -216,3 +216,21 @@ Feita por Claude Opus em 22/12/2026, capítulo por capítulo e questão por ques
 ## Pendente: revisão dos capítulos de aprofundamento (22/12/2026)
 
 Os capítulos 04 a 08 e questões D038 a D083 foram escritos por Claude Sonnet 5.6 e passaram só pelas conferências automáticas (formato, equilíbrio do gabarito e test/previas.test.mjs). Falta revisão independente de fatos.
+
+## Auditoria de 24/12/2026
+
+Feita por Claude Sonnet, sobre `main` em 346dcad. Cobre os capítulos 04 a 08 e as questões D038 a D083, que ainda não tinham revisão independente, e relê o resto.
+
+### Conferido
+- 83 de 83 questões resolvidas sem ver o gabarito: todas iguais ao gabarito.
+- Certa estritamente mais longa: no máximo 3 em 10 por capítulo.
+- Capítulos, alternativas e comentários lidos; pontos conferidos na documentação oficial (lista em FONTES.md).
+
+### Corrigido
+- **Baixa, cap. 04, LDIF de alteração:** o exemplo terminava sem o hífen depois da última mudança. A RFC 2849 exige "-" no fim de cada `mod-spec`. Exemplo e frase de abertura corrigidos.
+- **Baixa, cap. 07, bytes de comando:** a tabela pulava 242 (DM), 243 (BRK) e 249 (GA), embora DM apareça no texto e numa questão (D072) e GA na tabela de opções do cap. 03. Três linhas acrescentadas.
+
+### Continua aberto
+- Pelo `docs/padrao-conteudo.md`: não há seção de pegadinha "errado → certo" ligada à banca (há caixas de atenção) e só 3 das 83 questões são de nível fácil.
+- Não relidos hoje na fonte: padrões de KeepAlive, KeepAliveTimeout, MaxKeepAliveRequests e ServerTokens do Apache; códigos de resultado do LDAP (RFC 4511, apêndice A); rótulos de `cvs status` (valem os lidos em 22/12 no texinfo 1.12.13).
+- PDF e simulado não gerados aqui; o workflow da branch gera.

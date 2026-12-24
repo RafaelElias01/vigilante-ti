@@ -644,3 +644,10 @@ Planalto, https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, l
 - LC 133/1985, texto consolidado SIREL (URL na seção dos caps. 15 a 19):
   - art. 8º: "São requisitos para ingresso no serviço público municipal: I - ser brasileiro; II - ter dezoito anos de idade; III - estar quite com as obrigações militares e eleitorais; IV - ter boa conduta; V - gozar de boa saúde física e mental; VI - ter atendido as condições prescritas para o cargo."
   - art. 10, parágrafo único: "De acordo com a natureza das respectivas atribuições, serão indicados em lei os cargos para os quais será realizado exame psicológico para ingresso, em caráter seletivo."
+
+## Auditoria de 24/12/2026
+
+- Lei 8.429/1992, art. 12, I a III (redação da Lei 14.230/2021): https://www.planalto.gov.br/ccivil_03/leis/l8429.htm, lido em 24/12/2026 pela ferramenta de leitura de páginas (resumo, não literal). I e II trazem perda dos bens ou valores acrescidos (no II, se ocorrer) e perda da função pública; III traz só multa e proibição de contratar.
+- LC 133, art. 110 (vantagens): página SIREL do portal oficial (a mesma dos caps. 15 a 19), lida em 24/12/2026 pela ferramenta de leitura de páginas (resumo). O inciso VII aparece corrompido na página; "Diárias" vem do texto original em `concursos/camara-porto-alegre-2026/fontes/LC-133.txt`. Inciso VI: "Salário-família", redação da LC 957/2022.
+- LC 133, arts. 139 e 140 (diárias e jeton): texto original em `LC-133.txt`.
+- LOM, art. 206, caput: trecho literal já registrado na seção do cap. 12.
