@@ -29,7 +29,7 @@ a fonte de cada fato está no `FONTES.md` da pasta e a história das revisões n
 ## Como cada uma foi conferida (repetir ao mudar)
 
 - **01 Português:** 17 capítulos desde 15/12/2026 (entraram 05 fonologia e 06 formação de palavras; os antigos 05–15 viraram 07–17).
-- **02 Raciocínio Lógico:** sem fonte externa (exceto unidades de medida); contas em Python e, em 22/12/2026, refeitas em Node.
+- **02 Raciocínio Lógico:** sem fonte externa (exceto unidades de medida); contas em Python. Desde 23/12/2026 a ordem dos 14 capítulos segue a amostra de 39 questões da FCC da auditoria (números primeiro, lógica formal no fim); o que se diz da FCC cita só essa contagem.
 - **03 Direito Constitucional, Administrativo e Legislação do RS** (pasta `03-direito-administrativo`): cada regra de lei com trecho literal no `FONTES.md`.
 - **04 Informática Básica:** fórmulas calculadas no LibreOffice Calc sem tela (headless).
 - **05 Segurança:** aprofunda o cap. 11 da 04 sem repetir.

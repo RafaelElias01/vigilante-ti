@@ -1,0 +1,249 @@
+<h2>Tabela-verdade, tautologia e contradição</h2>
+
+<p class="marca">◐ Prioridade 3 · base do item 7 do programa (o programa não escreve "tabela-verdade") · na amostra da FCC: nenhuma questão de lógica formal · ordem de estudo: 11º.</p>
+
+<h3>Como a banca cobra</h3>
+<ul>
+<li>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, nenhuma foi de lógica formal; nenhuma pediu tabela-verdade.</li>
+<li>O capítulo fica como base do item 7 do programa (conclusões válidas a partir de hipóteses): a tabela-verdade é a ferramenta que prova se uma conclusão vale.</li>
+<li>As questões deste capítulo seguem o formato da amostra sempre que dá: situação de trabalho (regras de acesso, alertas de sistema) e alternativas numéricas (quantas linhas, quantas linhas verdadeiras).</li>
+</ul>
+
+<p>A tabela-verdade é a "conta completa" de uma proposição composta: ela testa <strong>todas</strong> as combinações de V e F das proposições simples e mostra o resultado em cada uma. Com ela você descobre quando a proposição é verdadeira, compara proposições e reconhece tautologias e contradições.</p>
+
+<h3>Quantas linhas a tabela tem</h3>
+<p>Cada proposição simples tem 2 valores possíveis (V ou F). Com n proposições simples <strong>diferentes</strong>, o número de linhas é <strong>2<sup>n</sup></strong>, isto é, 2 multiplicado por ele mesmo n vezes (é o princípio multiplicativo do capítulo 07).</p>
+<table>
+<thead><tr><th>Proposições simples diferentes</th><th>Conta</th><th>Linhas</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>2</td></tr>
+<tr><td>2</td><td>2 × 2</td><td>4</td></tr>
+<tr><td>3</td><td>2 × 2 × 2</td><td>8</td></tr>
+<tr><td>4</td><td>2 × 2 × 2 × 2</td><td>16</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p><strong>Quantas linhas tem (p ∧ q) → [(r ∨ ~p) ∨ (q ↔ r)]?</strong></p>
+<ol>
+<li>Liste as letras sem repetir: p, q, r. A negação ~p não cria letra nova.</li>
+<li>São 3 letras diferentes (embora apareçam 6 vezes).</li>
+<li>Linhas: 2 × 2 × 2 = <strong>8</strong>.</li>
+</ol>
+</div>
+
+<h3>Como preencher as colunas das proposições simples</h3>
+<p>Para não esquecer nenhuma combinação, use a regra das metades:</p>
+<ol>
+<li>Na primeira coluna, a metade de cima é V e a metade de baixo é F.</li>
+<li>Na coluna seguinte, os blocos têm a metade do tamanho: V e F se alternam em blocos menores.</li>
+<li>Na última coluna, V e F se alternam um a um.</li>
+</ol>
+<table>
+<thead><tr><th>p</th><th>q</th><th>r</th></tr></thead>
+<tbody>
+<tr><td>V</td><td>V</td><td>V</td></tr>
+<tr><td>V</td><td>V</td><td>F</td></tr>
+<tr><td>V</td><td>F</td><td>V</td></tr>
+<tr><td>V</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>V</td><td>V</td></tr>
+<tr><td>F</td><td>V</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>V</td></tr>
+<tr><td>F</td><td>F</td><td>F</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 128" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Regra das metades com três proposições e oito linhas. Coluna p: blocos de 4, quatro V e depois quatro F. Coluna q: blocos de 2, V V F F V V F F. Coluna r: blocos de 1, V F alternando.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">8 linhas: cada coluna corta o bloco pela metade</text>
+<rect x="10" y="34" width="190" height="88" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<rect x="10" y="34" width="190" height="32" rx="8" fill="#0b4f8f"/>
+<text x="105" y="56" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">p: blocos de 4</text>
+<text x="105" y="86" font-size="13" fill="#17202a" text-anchor="middle">V V V V</text>
+<text x="105" y="108" font-size="13" fill="#17202a" text-anchor="middle">F F F F</text>
+<rect x="215" y="34" width="190" height="88" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<rect x="215" y="34" width="190" height="32" rx="8" fill="#2e7d32"/>
+<text x="310" y="56" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">q: blocos de 2</text>
+<text x="310" y="86" font-size="13" fill="#17202a" text-anchor="middle">V V F F</text>
+<text x="310" y="108" font-size="13" fill="#17202a" text-anchor="middle">V V F F</text>
+<rect x="420" y="34" width="190" height="88" rx="8" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<rect x="420" y="34" width="190" height="32" rx="8" fill="#b5562b"/>
+<text x="515" y="56" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">r: blocos de 1</text>
+<text x="515" y="86" font-size="13" fill="#17202a" text-anchor="middle">V F V F</text>
+<text x="515" y="108" font-size="13" fill="#17202a" text-anchor="middle">V F V F</text>
+</svg>
+
+<h3>Ordem de precedência: resolva de dentro para fora</h3>
+<p>Assim como na conta 2 + 3 × 4 a multiplicação vem antes da soma, na lógica alguns conectivos são resolvidos primeiro. A ordem mais usada é: 1º parênteses (de dentro para fora); 2º negação (~); 3º conjunção (∧); 4º disjunções (∨ e ⊻); 5º condicional (→); 6º bicondicional (↔). Alguns livros dão o mesmo peso a ∧ e ∨; por isso as questões bem escritas usam parênteses, e quando há parênteses, eles mandam.</p>
+
+<svg viewBox="0 0 620 272" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>A fórmula til abre parêntese p e q fecha parêntese ou r seta q, com p verdadeira, q falsa e r falsa, resolvida em camadas de cima para baixo. Linha 0, troque as letras: til abre parêntese V e F fecha parêntese ou F seta F. Linha 1, parênteses, em azul: V e F dá F. Linha 2, negação, em vermelho: til F dá V. Linha 3, disjunção, em verde: V ou F dá V. Linha 4, condicional, em laranja: V seta F dá F. Resposta: F.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Cada camada resolve um conectivo e passa o resultado para baixo</text>
+<rect x="10" y="34" width="150" height="40" rx="8" fill="#455a64"/>
+<text x="85" y="59" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Troque as letras</text>
+<rect x="170" y="34" width="440" height="40" rx="8" fill="#eceff1" stroke="#455a64"/>
+<text x="185" y="59" font-size="15" fill="#17202a">~(V ∧ F) ∨ F → F</text>
+<text x="598" y="59" font-size="13" fill="#455a64" text-anchor="end">p = V, q = F, r = F</text>
+<rect x="10" y="82" width="150" height="40" rx="8" fill="#0b4f8f"/>
+<text x="85" y="107" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1º parênteses</text>
+<rect x="170" y="82" width="440" height="40" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="185" y="107" font-size="15" fill="#17202a">~(<tspan fill="#0b4f8f" font-weight="bold">V ∧ F</tspan>) ∨ F → F</text>
+<text x="598" y="107" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="end">V ∧ F = F</text>
+<rect x="10" y="130" width="150" height="40" rx="8" fill="#b3261e"/>
+<text x="85" y="155" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2º negação ~</text>
+<rect x="170" y="130" width="440" height="40" rx="8" fill="#fbe7e6" stroke="#b3261e"/>
+<text x="185" y="155" font-size="15" fill="#17202a"><tspan fill="#b3261e" font-weight="bold">~F</tspan> ∨ F → F</text>
+<text x="598" y="155" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="end">~F = V</text>
+<rect x="10" y="178" width="150" height="40" rx="8" fill="#2e7d32"/>
+<text x="85" y="203" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4º disjunção ∨</text>
+<rect x="170" y="178" width="440" height="40" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+<text x="185" y="203" font-size="15" fill="#17202a"><tspan fill="#2e7d32" font-weight="bold">V ∨ F</tspan> → F</text>
+<text x="598" y="203" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="end">V ∨ F = V</text>
+<rect x="10" y="226" width="150" height="40" rx="8" fill="#b5562b"/>
+<text x="85" y="251" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5º condicional →</text>
+<rect x="170" y="226" width="440" height="40" rx="8" fill="#fdecd9" stroke="#b5562b"/>
+<text x="185" y="251" font-size="15" fill="#b5562b" font-weight="bold">V → F</text>
+<text x="598" y="251" font-size="14" font-weight="bold" fill="#b5562b" text-anchor="end">V → F = F (resposta)</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Resolva ~(p ∧ q) ∨ r → q</strong> com p = V, q = F e r = F (é o esquema acima).</p>
+<ol>
+<li>Troque as letras: ~(V ∧ F) ∨ F → F.</li>
+<li>1º, o parêntese: V ∧ F = F. Fica ~F ∨ F → F.</li>
+<li>2º, a negação: ~F = V. Fica V ∨ F → F.</li>
+<li>3º, conjunção: não sobrou nenhum ∧ fora do parêntese; pule.</li>
+<li>4º, a disjunção: V ∨ F = V. Fica V → F.</li>
+<li>5º, o condicional: V → F = <strong>F</strong>.</li>
+</ol>
+<p>Compare: ~(p ∧ q) nega o bloco inteiro; ~p ∧ q nega só o p. Com p = F e q = F, ~(p ∧ q) = ~F = V, mas ~p ∧ q = V ∧ F = F.</p>
+</div>
+
+<h3>Montando a tabela passo a passo</h3>
+<p>Faça uma coluna para cada pedaço da proposição, do menor para o maior. A última coluna é a resposta.</p>
+<div class="exemplo">
+<p><strong>Monte a tabela de ~p ∨ q.</strong></p>
+<ol>
+<li>Duas letras: 2 × 2 = 4 linhas.</li>
+<li>Preencha p (V, V, F, F) e q (V, F, V, F).</li>
+<li>Calcule ~p invertendo p: F, F, V, V.</li>
+<li>Faça ~p ∨ q linha a linha: F ∨ V = V; F ∨ F = F; V ∨ V = V; V ∨ F = V.</li>
+</ol>
+</div>
+<table>
+<thead><tr><th>p, q</th><th>~p</th><th>~p ∨ q</th></tr></thead>
+<tbody>
+<tr><td>V, V</td><td>F</td><td>V</td></tr>
+<tr><td>V, F</td><td>F</td><td>F</td></tr>
+<tr><td>F, V</td><td>V</td><td>V</td></tr>
+<tr><td>F, F</td><td>V</td><td>V</td></tr>
+</tbody>
+</table>
+<p>O resultado (V, F, V, V) é igual ao de p → q. Não é coincidência: as duas proposições são <strong>equivalentes</strong>, assunto do próximo capítulo.</p>
+
+<h3>Contando as linhas verdadeiras</h3>
+<p>Muitas questões não pedem a tabela, e sim quantas linhas dão V (ou F). Em vez de montar tudo, descubra quais combinações deixam a proposição verdadeira e conte.</p>
+<div class="exemplo">
+<p><strong>Em quantas linhas p ∧ (q ∨ r) é verdadeira?</strong></p>
+<ol>
+<li>São 3 letras: 2 × 2 × 2 = 8 linhas no total.</li>
+<li>O "e" exige as duas partes V: p tem de ser V, o que deixa só as 4 linhas de cima.</li>
+<li>Nessas 4 linhas, q ∨ r só é F quando q = F e r = F (uma linha).</li>
+<li>Sobram 4 − 1 = <strong>3 linhas V</strong> (e 8 − 3 = 5 linhas F).</li>
+</ol>
+</div>
+<div class="exemplo">
+<p><strong>Em quantas linhas (p ∧ q) → r é verdadeira?</strong> Conte pelo lado mais fácil: as falsas.</p>
+<ol>
+<li>O condicional só é F com antecedente V e consequente F.</li>
+<li>Antecedente V: p = V e q = V. Consequente F: r = F. Uma linha só: (V, V, F).</li>
+<li>Verdadeiras: 8 − 1 = <strong>7</strong>. Como há V e F, é contingência.</li>
+</ol>
+</div>
+
+<h3>Tautologia, contradição e contingência</h3>
+<table>
+<thead><tr><th>Nome</th><th>Última coluna</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Tautologia</td><td>Só V</td><td>p ∨ ~p ("O sistema está no ar ou não está")</td></tr>
+<tr><td>Contradição</td><td>Só F</td><td>p ∧ ~p ("O sistema está no ar e não está")</td></tr>
+<tr><td>Contingência</td><td>V e F misturados</td><td>p → q</td></tr>
+</tbody>
+</table>
+
+<svg viewBox="0 0 620 128" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Classificação pela última coluna da tabela-verdade. Tautologia: só V, exemplo p ou não p. Contradição: só F, exemplo p e não p. Contingência: V e F misturados, exemplo p então q.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Olhe só a última coluna</text>
+<rect x="10" y="34" width="190" height="88" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<rect x="10" y="34" width="190" height="32" rx="8" fill="#2e7d32"/>
+<text x="105" y="56" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Tautologia</text>
+<text x="105" y="86" font-size="13" fill="#17202a" text-anchor="middle">última coluna: só V</text>
+<text x="105" y="108" font-size="13" fill="#17202a" text-anchor="middle">p ∨ ~p</text>
+<rect x="215" y="34" width="190" height="88" rx="8" fill="#fbe7e6" stroke="#b3261e" stroke-width="2"/>
+<rect x="215" y="34" width="190" height="32" rx="8" fill="#b3261e"/>
+<text x="310" y="56" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Contradição</text>
+<text x="310" y="86" font-size="13" fill="#17202a" text-anchor="middle">última coluna: só F</text>
+<text x="310" y="108" font-size="13" fill="#17202a" text-anchor="middle">p ∧ ~p</text>
+<rect x="420" y="34" width="190" height="88" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<rect x="420" y="34" width="190" height="32" rx="8" fill="#6a3d9a"/>
+<text x="515" y="56" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Contingência</text>
+<text x="515" y="86" font-size="13" fill="#17202a" text-anchor="middle">V e F misturados</text>
+<text x="515" y="108" font-size="13" fill="#17202a" text-anchor="middle">p → q</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Mostre que (p ∧ q) → p é tautologia.</strong></p>
+<ol>
+<li>p = V, q = V: p ∧ q = V; V → V = V.</li>
+<li>p = V, q = F: p ∧ q = F; F → V = V.</li>
+<li>p = F, q = V: p ∧ q = F; F → F = V.</li>
+<li>p = F, q = F: p ∧ q = F; F → F = V.</li>
+<li>Todas as linhas deram V: <strong>tautologia</strong>.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p><strong>Mostre que (p → q) ∧ (p ∧ ~q) é contradição.</strong></p>
+<ol>
+<li>Para o "e" dar V, a parte p ∧ ~q precisa ser V: só com p = V e q = F.</li>
+<li>Nessa linha, p → q = V → F = F, e o "e" dá F.</li>
+<li>Nas outras três linhas, p ∧ ~q já é F, e o "e" dá F.</li>
+<li>Todas as linhas deram F: <strong>contradição</strong>. Faz sentido: p ∧ ~q descreve justamente o caso em que p → q é falsa.</li>
+</ol>
+</div>
+
+<h3>Atalho: tente tornar o condicional falso</h3>
+<p>Para saber se um condicional é tautologia, não é preciso montar a tabela inteira. Procure o único jeito de ele ser falso: antecedente V e consequente F. Se esse caso for impossível, é tautologia.</p>
+<div class="exemplo">
+<p><strong>[(p → q) ∧ p] → q é tautologia?</strong></p>
+<ol>
+<li>Para ser F, o consequente q precisa ser F.</li>
+<li>E o antecedente (p → q) ∧ p precisa ser V; então p = V e p → q = V.</li>
+<li>Mas, com p = V e q = F, p → q = F. Isso contradiz o passo 2.</li>
+<li>Nenhuma linha torna a proposição falsa: <strong>tautologia</strong>.</li>
+</ol>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, nenhuma foi de lógica formal. Se a tabela-verdade aparecer pelo item 7 do programa, estes são os enganos que viram alternativa errada.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "(p ∧ q) → (p ∨ ~q) tem 16 linhas, porque as letras aparecem 4 vezes". ✔ <strong>Certo:</strong> conte as letras diferentes, p e q: 2 × 2 = 4 linhas.</li>
+<li>✘ <strong>Errado:</strong> "com 3 letras, a tabela tem 2 × 3 = 6 linhas". ✔ <strong>Certo:</strong> é potência: 2 × 2 × 2 = 8 linhas.</li>
+<li>✘ <strong>Errado:</strong> "em ~p ∧ q, o ~ nega o bloco inteiro". ✔ <strong>Certo:</strong> sem parênteses, o ~ pega só o p; para negar o bloco, escreve-se ~(p ∧ q).</li>
+<li>✘ <strong>Errado:</strong> "(p ∨ q) → r é falsa em toda linha com r = F". ✔ <strong>Certo:</strong> com p = q = F, o antecedente é F e o condicional é V, mesmo com r = F.</li>
+<li>✘ <strong>Errado:</strong> "é tautologia, porque dá V na maioria das linhas". ✔ <strong>Certo:</strong> uma única linha F já impede a tautologia.</li>
+<li>✘ <strong>Errado:</strong> "contingência é erro de cálculo". ✔ <strong>Certo:</strong> contingência (V e F misturados) é a proposição comum, cujo valor depende das letras.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Linhas da tabela = 2<sup>n</sup>, com n = número de proposições simples diferentes.</li>
+<li>Preencha as colunas pela regra das metades: blocos de 4, de 2 e de 1 (com 3 letras).</li>
+<li>Precedência: parênteses, ~, ∧, ∨, →, ↔; resolva de dentro para fora, uma camada por vez.</li>
+<li>Para contar linhas V, às vezes é mais rápido contar as F e subtrair do total.</li>
+<li>Tautologia: só V. Contradição: só F. Contingência: V e F.</li>
+<li>Um condicional é tautologia quando é impossível ter antecedente V e consequente F.</li>
+<li>Uma linha F derruba a tautologia; uma linha V derruba a contradição.</li>
+</ul>
+</div>

@@ -1,0 +1,472 @@
+<h2>Números, frações, medidas e orientação</h2>
+
+<p class="marca">★ Prioridade 1 · itens 1, 2 e 4 do programa (Câmara de Porto Alegre, edital de 2022) · na amostra da FCC: 6 de 39 (3 de múltiplos e divisores, 3 de frações e expressões) · ordem de estudo: 1º.</p>
+
+<h3>Como usar esta apostila</h3>
+<ul>
+<li>Cada capítulo abre com a <strong>marca de prioridade</strong>, contada na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026: ★ prioridade 1, assunto de 6 ou mais questões da amostra; ● prioridade 2, de 1 a 3 questões; ◐ prioridade 3, nenhuma questão na amostra, mas está no programa ou é a base de um item dele.</li>
+<li>A ordem dos capítulos é a ordem de estudo: comece pelos números e problemas; a lógica formal (capítulos 10 a 14) fica no fim.</li>
+</ul>
+
+<h3>Como a banca cobra</h3>
+<ul>
+<li>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 3 foram de múltiplos, divisores, MMC e MDC, e 3 foram de frações e expressões.</li>
+<li>A tabela da auditoria não tem um assunto só de medidas, tempo ou dinheiro: essas contas aparecem dentro dos problemas. Orientação por pontos cardeais: nenhuma questão desse tipo na amostra.</li>
+<li>Formato da amostra: enunciado longo (mediana de 286 caracteres), com uma situação de trabalho; alternativas com números em 35 de 39 questões.</li>
+<li>As questões deste capítulo são inéditas, escritas no formato da amostra.</li>
+</ul>
+
+<p>Este capítulo é a base de toda a matemática da prova: a ordem das contas, potências, múltiplos e divisores (MMC, MDC, quantidade de divisores, divisão com resto), frações, medidas, tempo, dinheiro e orientação. Problemas que pedem uma equação ficam no capítulo 02.</p>
+
+<h3>Expressões numéricas: a ordem manda</h3>
+<ol>
+<li>Primeiro os parênteses ( ), depois os colchetes [ ] e por último as chaves { }, sempre de dentro para fora.</li>
+<li>Dentro de cada um: potências e raízes.</li>
+<li>Depois multiplicações e divisões, na ordem em que aparecem (da esquerda para a direita).</li>
+<li>Por fim somas e subtrações, também da esquerda para a direita.</li>
+</ol>
+<p>Truque para não se perder: reescreva a expressão inteira a cada passo, trocando só o pedaço que você calculou. Uma conta por linha.</p>
+
+<svg viewBox="0 0 620 262" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>A expressão 20 menos 3 vezes o colchete de 8 menos 2 entre parênteses, dividido por 3, mais 2 ao quadrado, resolvida em cinco linhas. Linha 1, parênteses: 8 menos 2 dá 6. Linha 2, potência: 2 ao quadrado dá 4. Linha 3, divisão: 6 dividido por 3 dá 2. Linha 4, colchete: 2 mais 4 dá 6. Linha 5, multiplicação antes da subtração: 3 vezes 6 dá 18. Resultado: 20 menos 18 igual a 2.</title>
+<rect x="0" y="10" width="150" height="32" rx="6" fill="#0b4f8f"/>
+<text x="75" y="31" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. parênteses</text>
+<text x="165" y="32" font-size="15" fill="#17202a">20 − 3 × [<tspan fill="#0b4f8f" font-weight="bold">(8 − 2)</tspan> ÷ 3 + 2²]</text>
+<text x="450" y="32" font-size="14" font-weight="bold" fill="#0b4f8f">8 − 2 = 6</text>
+<rect x="0" y="52" width="150" height="32" rx="6" fill="#6a3d9a"/>
+<text x="75" y="73" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. potência</text>
+<text x="165" y="74" font-size="15" fill="#17202a">20 − 3 × [6 ÷ 3 + <tspan fill="#6a3d9a" font-weight="bold">2²</tspan>]</text>
+<text x="450" y="74" font-size="14" font-weight="bold" fill="#6a3d9a">2² = 2 × 2 = 4</text>
+<rect x="0" y="94" width="150" height="32" rx="6" fill="#b5562b"/>
+<text x="75" y="115" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. divisão</text>
+<text x="165" y="116" font-size="15" fill="#17202a">20 − 3 × [<tspan fill="#b5562b" font-weight="bold">6 ÷ 3</tspan> + 4]</text>
+<text x="450" y="116" font-size="14" font-weight="bold" fill="#b5562b">6 ÷ 3 = 2</text>
+<rect x="0" y="136" width="150" height="32" rx="6" fill="#2e7d32"/>
+<text x="75" y="157" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4. colchete</text>
+<text x="165" y="158" font-size="15" fill="#17202a">20 − 3 × <tspan fill="#2e7d32" font-weight="bold">[2 + 4]</tspan></text>
+<text x="450" y="158" font-size="14" font-weight="bold" fill="#2e7d32">2 + 4 = 6</text>
+<rect x="0" y="178" width="150" height="32" rx="6" fill="#b3261e"/>
+<text x="75" y="199" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5. × antes do −</text>
+<text x="165" y="200" font-size="15" fill="#17202a">20 − <tspan fill="#b3261e" font-weight="bold">3 × 6</tspan></text>
+<text x="450" y="200" font-size="14" font-weight="bold" fill="#b3261e">3 × 6 = 18</text>
+<rect x="160" y="220" width="300" height="36" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="310" y="244" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">resultado: 20 − 18 = 2</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Calcule</strong> 3<sup>2</sup> × 4 − [36 ÷ (8 − 2 × 2) + 2<sup>3</sup>] ÷ 17.</p>
+<ol>
+<li>Parênteses, com a multiplicação antes: 2 × 2 = 4 e 8 − 4 = 4.</li>
+<li>Colchete: 36 ÷ 4 = 9; 2<sup>3</sup> = 2 × 2 × 2 = 8; 9 + 8 = 17.</li>
+<li>Potência de fora: 3<sup>2</sup> = 3 × 3 = 9.</li>
+<li>Multiplicação e divisão: 9 × 4 = 36 e 17 ÷ 17 = 1.</li>
+<li>Subtração por último: 36 − 1 = <strong>35</strong>.</li>
+</ol>
+</div>
+
+<h4>Sinais e potências</h4>
+<ul>
+<li>Na multiplicação e na divisão, sinais iguais dão +; sinais diferentes dão −. Ex.: (−4) × (−5) = 20; (−12) ÷ 3 = −4.</li>
+<li>Potência é multiplicação repetida: 2<sup>3</sup> = 2 × 2 × 2 = 8 (e não 2 × 3).</li>
+<li>Qualquer número diferente de zero elevado a 0 dá 1: 7<sup>0</sup> = 1.</li>
+<li>O expoente vale só para o que está colado nele: −3<sup>2</sup> = −(3 × 3) = −9; já (−3)<sup>2</sup> = (−3) × (−3) = 9.</li>
+<li>Base negativa: expoente par dá resultado positivo, (−2)<sup>4</sup> = 16; expoente ímpar dá negativo, (−2)<sup>3</sup> = −8.</li>
+<li>Mesma base: na multiplicação somam-se os expoentes (2<sup>3</sup> × 2<sup>2</sup> = 2<sup>5</sup> = 32); na divisão, subtraem-se (2<sup>5</sup> ÷ 2<sup>2</sup> = 2<sup>3</sup> = 8).</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Calcule</strong> −2<sup>2</sup> + (−3)<sup>2</sup> − 5<sup>0</sup>.</p>
+<ol>
+<li>−2<sup>2</sup> = −4 (o expoente pega só o 2).</li>
+<li>(−3)<sup>2</sup> = 9 (base negativa, expoente par).</li>
+<li>5<sup>0</sup> = 1.</li>
+<li>Juntando: −4 + 9 − 1 = <strong>4</strong>.</li>
+</ol>
+</div>
+
+<h3>Múltiplos, divisores e números primos</h3>
+<p>Os <strong>múltiplos</strong> de 6 são 0, 6, 12, 18, ... (a tabuada). Os <strong>divisores</strong> de 12 são os números que dividem 12 sem sobra: 1, 2, 3, 4, 6 e 12. Número <strong>primo</strong> tem exatamente dois divisores, 1 e ele mesmo: 2, 3, 5, 7, 11, 13... (o 1 não é primo).</p>
+<table>
+<thead><tr><th>Divisível por</th><th>Quando</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>termina em 0, 2, 4, 6 ou 8</td><td>358</td></tr>
+<tr><td>3</td><td>a soma dos algarismos é divisível por 3</td><td>471 (4 + 7 + 1 = 12)</td></tr>
+<tr><td>5</td><td>termina em 0 ou 5</td><td>935</td></tr>
+<tr><td>6</td><td>é divisível por 2 e por 3 ao mesmo tempo</td><td>354 (par; 3 + 5 + 4 = 12)</td></tr>
+<tr><td>9</td><td>a soma dos algarismos é divisível por 9</td><td>738 (7 + 3 + 8 = 18)</td></tr>
+<tr><td>10</td><td>termina em 0</td><td>1.240</td></tr>
+</tbody>
+</table>
+<p><strong>Fatorar</strong> é escrever o número como produto de primos. Divida pelo menor primo que der, repita até chegar a 1: 180 ÷ 2 = 90; ÷ 2 = 45; ÷ 3 = 15; ÷ 3 = 5; ÷ 5 = 1. Logo 180 = 2<sup>2</sup> × 3<sup>2</sup> × 5.</p>
+
+<h3>MMC e MDC pela fatoração em colunas</h3>
+<p>O <strong>MMC</strong> (mínimo múltiplo comum) é o menor número, maior que zero, que é múltiplo de todos. O <strong>MDC</strong> (máximo divisor comum) é o maior número que divide todos. Um jeito só resolve os dois: escreva os números lado a lado e divida pelos primos, de cima para baixo.</p>
+
+<svg viewBox="0 0 620 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Fatoração em colunas de 12 e 18. Linha 1: 12 e 18 divididos por 2, o 2 divide os dois, linha verde. Linha 2: 6 e 9 divididos por 2, o 2 divide só o 6, linha laranja, o 9 desce igual. Linha 3: 3 e 9 divididos por 3, divide os dois, linha verde. Linha 4: 1 e 3 divididos por 3, divide só o 3, linha laranja. Linha 5: 1 e 1, acabou. MMC igual a 2 vezes 2 vezes 3 vezes 3, igual a 36, com todos os primos da coluna. MDC igual a 2 vezes 3, igual a 6, só com os primos das linhas verdes.</title>
+<text x="60" y="22" font-size="13" font-weight="bold" fill="#455a64" text-anchor="middle">nº 1</text>
+<text x="130" y="22" font-size="13" font-weight="bold" fill="#455a64" text-anchor="middle">nº 2</text>
+<text x="205" y="22" font-size="13" font-weight="bold" fill="#455a64" text-anchor="middle">primo</text>
+<rect x="20" y="32" width="580" height="34" rx="6" fill="#e4f4ea"/>
+<rect x="20" y="72" width="580" height="34" rx="6" fill="#fdecd9"/>
+<rect x="20" y="112" width="580" height="34" rx="6" fill="#e4f4ea"/>
+<rect x="20" y="152" width="580" height="34" rx="6" fill="#fdecd9"/>
+<line x1="170" y1="30" x2="170" y2="226" stroke="#17202a" stroke-width="2"/>
+<text x="60" y="55" font-size="15" fill="#17202a" text-anchor="middle">12</text>
+<text x="130" y="55" font-size="15" fill="#17202a" text-anchor="middle">18</text>
+<text x="205" y="55" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">2</text>
+<text x="245" y="55" font-size="13" fill="#2e7d32">o 2 divide 12 e 18: linha verde, entra no MDC</text>
+<text x="60" y="95" font-size="15" fill="#17202a" text-anchor="middle">6</text>
+<text x="130" y="95" font-size="15" fill="#17202a" text-anchor="middle">9</text>
+<text x="205" y="95" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="middle">2</text>
+<text x="245" y="95" font-size="13" fill="#b5562b">o 2 divide só o 6; o 9 desce igual</text>
+<text x="60" y="135" font-size="15" fill="#17202a" text-anchor="middle">3</text>
+<text x="130" y="135" font-size="15" fill="#17202a" text-anchor="middle">9</text>
+<text x="205" y="135" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">3</text>
+<text x="245" y="135" font-size="13" fill="#2e7d32">o 3 divide 3 e 9: linha verde, entra no MDC</text>
+<text x="60" y="175" font-size="15" fill="#17202a" text-anchor="middle">1</text>
+<text x="130" y="175" font-size="15" fill="#17202a" text-anchor="middle">3</text>
+<text x="205" y="175" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="middle">3</text>
+<text x="245" y="175" font-size="13" fill="#b5562b">o 3 divide só o 3; o 1 desce igual</text>
+<text x="60" y="215" font-size="15" fill="#17202a" text-anchor="middle">1</text>
+<text x="130" y="215" font-size="15" fill="#17202a" text-anchor="middle">1</text>
+<text x="245" y="215" font-size="13" fill="#455a64">tudo virou 1: acabou</text>
+<rect x="0" y="236" width="305" height="60" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="152" y="260" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">MMC = 2 × 2 × 3 × 3 = 36</text>
+<text x="152" y="282" font-size="12" fill="#17202a" text-anchor="middle">todos os primos da coluna</text>
+<rect x="315" y="236" width="305" height="60" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="468" y="260" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">MDC = 2 × 3 = 6</text>
+<text x="468" y="282" font-size="12" fill="#17202a" text-anchor="middle">só os primos das linhas verdes</text>
+</svg>
+
+<ul>
+<li>Pela fatoração escrita, dá no mesmo: 12 = 2<sup>2</sup> × 3 e 18 = 2 × 3<sup>2</sup>. MMC: todos os primos, cada um com o <strong>maior</strong> expoente: 2<sup>2</sup> × 3<sup>2</sup> = 36. MDC: só os primos comuns, com o <strong>menor</strong> expoente: 2 × 3 = 6.</li>
+<li>Conferência para dois números: MMC × MDC = produto dos números (36 × 6 = 216 = 12 × 18).</li>
+<li>Com três números, todos entram na mesma tabela; a linha só é verde se o primo dividir os três.</li>
+</ul>
+
+<table>
+<thead><tr><th>O enunciado diz</th><th>Use</th><th>A resposta é</th></tr></thead>
+<tbody>
+<tr><td>"voltam a coincidir", "juntos de novo", "ao mesmo tempo"</td><td>MMC</td><td>maior ou igual ao maior número</td></tr>
+<tr><td>"partes iguais", "o maior tamanho possível", "sem sobra"</td><td>MDC</td><td>menor ou igual ao menor número</td></tr>
+</tbody>
+</table>
+
+<div class="exemplo">
+<p><strong>MMC:</strong> três alarmes tocam a cada 8, 12 e 20 minutos e tocaram juntos às 9h15. Quando tocam juntos de novo?</p>
+<ol>
+<li>Colunas 8, 12, 20 ÷ 2 → 4, 6, 10 (o 2 dividiu os três: verde).</li>
+<li>4, 6, 10 ÷ 2 → 2, 3, 5 (os três: verde). Depois ÷ 2 → 1, 3, 5 (só o 2). Depois ÷ 3 → 1, 1, 5. Depois ÷ 5 → 1, 1, 1.</li>
+<li>MMC = 2 × 2 × 2 × 3 × 5 = 120 minutos = 2 h.</li>
+<li>9h15 + 2 h = <strong>11h15</strong>.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p><strong>MDC:</strong> cabos de 84 m e 60 m serão cortados em pedaços iguais, do maior tamanho possível, sem sobra. Quantos pedaços?</p>
+<ol>
+<li>84 = 2<sup>2</sup> × 3 × 7 e 60 = 2<sup>2</sup> × 3 × 5.</li>
+<li>Primos comuns com o menor expoente: MDC = 2<sup>2</sup> × 3 = 12 m (tamanho de cada pedaço).</li>
+<li>Pedaços: 84 ÷ 12 = 7 e 60 ÷ 12 = 5.</li>
+<li>Total: 7 + 5 = <strong>12 pedaços</strong>. Cuidado: 12 m é o tamanho; a pergunta era a quantidade.</li>
+</ol>
+</div>
+
+<h3>Quantos divisores um número tem</h3>
+<p>Todo divisor de 180 = 2<sup>2</sup> × 3<sup>2</sup> × 5 é feito com os mesmos primos, cada um com um expoente que vai de 0 até o expoente de 180. Basta contar as escolhas e multiplicar.</p>
+
+<svg viewBox="0 0 620 196" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Contagem dos divisores de 180, que é 2 ao quadrado vezes 3 ao quadrado vezes 5. Expoente do 2: 0, 1 ou 2, três escolhas. Expoente do 3: 0, 1 ou 2, três escolhas. Expoente do 5: 0 ou 1, duas escolhas. Divisores: 3 vezes 3 vezes 2 igual a 18. Só os múltiplos de 6, em que o 2 e o 3 são obrigatórios: 2 vezes 2 vezes 2 igual a 8.</title>
+<text x="310" y="22" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">180 = 2² × 3² × 5¹</text>
+<rect x="0" y="36" width="185" height="84" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="92" y="60" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">expoente do 2</text>
+<text x="92" y="84" font-size="14" fill="#17202a" text-anchor="middle">0, 1 ou 2</text>
+<text x="92" y="108" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">3 escolhas</text>
+<text x="210" y="84" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">×</text>
+<rect x="235" y="36" width="150" height="84" rx="8" fill="#efe6f6" stroke="#6a3d9a" stroke-width="2"/>
+<text x="310" y="60" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">expoente do 3</text>
+<text x="310" y="84" font-size="14" fill="#17202a" text-anchor="middle">0, 1 ou 2</text>
+<text x="310" y="108" font-size="14" font-weight="bold" fill="#6a3d9a" text-anchor="middle">3 escolhas</text>
+<text x="410" y="84" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">×</text>
+<rect x="435" y="36" width="185" height="84" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="528" y="60" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">expoente do 5</text>
+<text x="528" y="84" font-size="14" fill="#17202a" text-anchor="middle">0 ou 1</text>
+<text x="528" y="108" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">2 escolhas</text>
+<text x="310" y="148" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">todos os divisores: 3 × 3 × 2 = 18</text>
+<text x="310" y="180" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">só múltiplos de 6 (o 2 e o 3 obrigatórios): 2 × 2 × 2 = 8</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Quantos divisores de 180 são múltiplos de 6?</strong></p>
+<ol>
+<li>Fatore: 180 = 2<sup>2</sup> × 3<sup>2</sup> × 5.</li>
+<li>Ser múltiplo de 6 = ter pelo menos um 2 e pelo menos um 3.</li>
+<li>Expoente do 2: 1 ou 2 (2 escolhas; o 0 sai). Expoente do 3: 1 ou 2 (2 escolhas; o 0 sai). Expoente do 5: 0 ou 1 (2 escolhas, nada mudou).</li>
+<li>Multiplique: 2 × 2 × 2 = <strong>8 divisores</strong> (são 6, 12, 18, 30, 36, 60, 90 e 180).</li>
+</ol>
+<p>Regra geral: some 1 a cada expoente e multiplique. 72 = 2<sup>3</sup> × 3<sup>2</sup> tem (3 + 1) × (2 + 1) = 12 divisores.</p>
+</div>
+
+<h3>Divisão com resto</h3>
+<p>Em toda divisão de números naturais vale a <strong>relação fundamental</strong>: <strong>dividendo = divisor × quociente + resto</strong>, com o resto sempre menor que o divisor. O maior resto possível é o divisor menos 1.</p>
+
+<svg viewBox="0 0 620 186" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Divisão de 259 por 13 na chave. Dividendo 259, em azul; divisor 13, em verde; quociente 19, em laranja; 13 vezes 19 dá 247, que se tira de 259; resto 12, em roxo. Relação: dividendo igual a divisor vezes quociente mais resto, 259 igual a 13 vezes 19 mais 12. O resto é sempre menor que o divisor; com divisor 13, o maior resto é 12.</title>
+<text x="230" y="40" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="end">dividendo</text>
+<text x="270" y="40" font-size="15" font-weight="bold" fill="#0b4f8f" text-anchor="middle">259</text>
+<line x1="305" y1="20" x2="305" y2="104" stroke="#17202a" stroke-width="2"/>
+<line x1="305" y1="48" x2="375" y2="48" stroke="#17202a" stroke-width="2"/>
+<text x="340" y="40" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">13</text>
+<text x="385" y="40" font-size="13" font-weight="bold" fill="#2e7d32">divisor</text>
+<text x="340" y="70" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="middle">19</text>
+<text x="385" y="70" font-size="13" font-weight="bold" fill="#b5562b">quociente</text>
+<text x="270" y="66" font-size="14" fill="#455a64" text-anchor="middle">− 247</text>
+<line x1="240" y1="74" x2="295" y2="74" stroke="#455a64" stroke-width="1.5"/>
+<text x="230" y="94" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="end">resto</text>
+<text x="270" y="94" font-size="15" font-weight="bold" fill="#6a3d9a" text-anchor="middle">12</text>
+<rect x="40" y="114" width="540" height="34" rx="8" fill="#e3eef9" stroke="#0b4f8f" stroke-width="2"/>
+<text x="310" y="136" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">dividendo = divisor × quociente + resto → 259 = 13 × 19 + 12</text>
+<text x="310" y="174" font-size="13" fill="#b3261e" text-anchor="middle">o resto é sempre menor que o divisor: com divisor 13, o maior resto é 12</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Mesmo resto em duas divisões:</strong> há entre 120 e 140 crachás; agrupados de 4 em 4 sobram 3, e de 10 em 10 também sobram 3. Quantos são?</p>
+<ol>
+<li>Tire o resto: n − 3 é múltiplo de 4 e de 10 ao mesmo tempo.</li>
+<li>MMC(4, 10) = 20. Então n − 3 é 20, 40, ..., 100, 120, 140...</li>
+<li>Devolva o resto: n = 103, 123, 143...</li>
+<li>Entre 120 e 140, só <strong>123</strong>. Conferência: 123 = 4 × 30 + 3 = 10 × 12 + 3.</li>
+</ol>
+</div>
+
+<h3>Frações</h3>
+<p>Na fração a/b, o denominador b diz em quantas partes iguais o inteiro foi dividido, e o numerador a diz quantas partes foram tomadas. Multiplicar ou dividir os dois pelo mesmo número dá uma fração <strong>equivalente</strong>: 12/18 = 2/3 (dividindo por 6, o MDC).</p>
+<ul>
+<li><strong>Somar ou subtrair:</strong> com denominadores diferentes, iguale-os pelo MMC. 1/4 + 2/3 = 3/12 + 8/12 = <strong>11/12</strong>. Nunca some denominador com denominador.</li>
+<li><strong>Multiplicar:</strong> numerador com numerador, denominador com denominador. 2/3 × 3/5 = 6/15 = <strong>2/5</strong>.</li>
+<li><strong>Dividir:</strong> mantenha a primeira e multiplique pelo inverso da segunda. 3/4 ÷ 1/2 = 3/4 × 2/1 = <strong>3/2</strong>.</li>
+<li><strong>Fração de uma quantidade:</strong> divida pelo denominador e multiplique pelo numerador. 3/5 de 40 = 40 ÷ 5 × 3 = <strong>24</strong>.</li>
+<li><strong>Fração de fração:</strong> "3/8 dos 2/3" é multiplicação: 3/8 × 2/3 = 6/24 = 1/4.</li>
+<li><strong>Decimal:</strong> 3/4 = 3 ÷ 4 = 0,75; 0,2 = 2/10 = 1/5.</li>
+</ul>
+
+<svg viewBox="0 0 620 150" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Soma de frações com barras cortadas em 12 partes iguais: um quarto ocupa 3 partes, dois terços ocupam 8 partes, e a soma ocupa 11 partes, onze doze avos; sobra uma parte.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">1/4 + 2/3: corte tudo em 12 partes iguais (MMC de 4 e 3)</text>
+<text x="4" y="54" font-size="13" fill="#0b4f8f" font-weight="bold">1/4 = 3/12</text>
+<rect x="110" y="38" width="105" height="24" fill="#0b4f8f"/>
+<rect x="110" y="38" width="420" height="24" fill="none" stroke="#455a64"/>
+<text x="4" y="92" font-size="13" fill="#2e7d32" font-weight="bold">2/3 = 8/12</text>
+<rect x="110" y="76" width="280" height="24" fill="#2e7d32"/>
+<rect x="110" y="76" width="420" height="24" fill="none" stroke="#455a64"/>
+<text x="4" y="130" font-size="13" font-weight="bold" fill="#17202a">soma = 11/12</text>
+<rect x="110" y="114" width="105" height="24" fill="#0b4f8f"/>
+<rect x="215" y="114" width="280" height="24" fill="#2e7d32"/>
+<rect x="110" y="114" width="420" height="24" fill="none" stroke="#455a64"/>
+<g stroke="#ffffff" stroke-width="1">
+<line x1="145" y1="38" x2="145" y2="62"/><line x1="180" y1="38" x2="180" y2="62"/>
+<line x1="145" y1="76" x2="145" y2="100"/><line x1="180" y1="76" x2="180" y2="100"/><line x1="215" y1="76" x2="215" y2="100"/><line x1="250" y1="76" x2="250" y2="100"/><line x1="285" y1="76" x2="285" y2="100"/><line x1="320" y1="76" x2="320" y2="100"/><line x1="355" y1="76" x2="355" y2="100"/>
+<line x1="145" y1="114" x2="145" y2="138"/><line x1="180" y1="114" x2="180" y2="138"/><line x1="215" y1="114" x2="215" y2="138"/><line x1="250" y1="114" x2="250" y2="138"/><line x1="285" y1="114" x2="285" y2="138"/><line x1="320" y1="114" x2="320" y2="138"/><line x1="355" y1="114" x2="355" y2="138"/><line x1="390" y1="114" x2="390" y2="138"/><line x1="425" y1="114" x2="425" y2="138"/><line x1="460" y1="114" x2="460" y2="138"/>
+</g>
+<text x="542" y="131" font-size="12" fill="#455a64">sobra 1/12</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Expressão com frações:</strong> (2/3 − 1/4) ÷ 5/6 + 1/2.</p>
+<ol>
+<li>Parênteses, MMC de 3 e 4 = 12: 2/3 = 8/12 e 1/4 = 3/12; 8/12 − 3/12 = 5/12.</li>
+<li>Divisão antes da soma, pelo inverso: 5/12 × 6/5 = 30/60 = 1/2.</li>
+<li>Soma: 1/2 + 1/2 = 2/2 = <strong>1</strong>.</li>
+</ol>
+</div>
+
+<h4>Comparar frações</h4>
+<ul>
+<li>O caminho mais seguro: divida numerador por denominador e compare os decimais. 3/5 = 0,6 e 4/7 ≈ 0,571, então 3/5 é maior.</li>
+<li>Outro caminho: ponha todas no mesmo denominador (MMC) e compare os numeradores.</li>
+<li>Comparar só os numeradores, ou só os denominadores, engana: 4/7 tem numerador maior que 3/5 e mesmo assim é menor.</li>
+<li>"Denominador menor, fração maior" só vale quando os numeradores são iguais: 1/3 é maior que 1/5.</li>
+</ul>
+
+<h4>"Do restante": desenhe a barra</h4>
+<p>Quando a segunda fração é "do restante", ela incide sobre o que sobrou, e não sobre o total. Uma barra dividida em partes iguais resolve o problema e ainda devolve o total.</p>
+
+<svg viewBox="0 0 620 200" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Barra que resolve um problema de fração do restante. A barra do total tem 4 partes iguais. Primeira semana: 1 parte, um quarto, em azul. Restam 3 partes; a segunda semana leva um terço delas, 1 parte, em laranja. Sobram 2 partes, em verde, que valem 90 chamados. Então 1 parte vale 90 dividido por 2, igual a 45, e o total, 4 partes, vale 4 vezes 45, igual a 180 chamados.</title>
+<text x="310" y="22" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">1ª semana: 1/4 · 2ª semana: 1/3 do restante · sobram 90 chamados</text>
+<rect x="30" y="40" width="140" height="40" fill="#0b4f8f" stroke="#ffffff" stroke-width="2"/>
+<rect x="170" y="40" width="140" height="40" fill="#b5562b" stroke="#ffffff" stroke-width="2"/>
+<rect x="310" y="40" width="140" height="40" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/>
+<rect x="450" y="40" width="140" height="40" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/>
+<text x="100" y="65" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">1ª semana</text>
+<text x="240" y="65" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">2ª semana</text>
+<text x="380" y="65" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">sobra</text>
+<text x="520" y="65" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">sobra</text>
+<text x="100" y="102" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">1/4 do total</text>
+<text x="240" y="102" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="middle">1/3 das 3 partes</text>
+<text x="450" y="102" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">2 partes = 90</text>
+<text x="310" y="140" font-size="14" fill="#17202a" text-anchor="middle">1 parte = 90 ÷ 2 = 45</text>
+<text x="310" y="172" font-size="15" font-weight="bold" fill="#17202a" text-anchor="middle">total = 4 partes = 4 × 45 = 180 chamados</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Achar o total pela sobra:</strong> de uma verba, 1/3 foi para equipamentos e 1/4 do restante para treinamento. Sobraram R$ 18.000,00. Qual era a verba?</p>
+<ol>
+<li>Depois dos equipamentos resta 1 − 1/3 = 2/3.</li>
+<li>Treinamento: 1/4 de 2/3 = 2/12 = 1/6 da verba.</li>
+<li>Sobra: 2/3 − 1/6 = 4/6 − 1/6 = 3/6 = 1/2 da verba, que vale 18.000.</li>
+<li>A verba inteira vale 2 × 18.000 = <strong>R$ 36.000,00</strong>.</li>
+<li>Conferência: 12.000 + 6.000 + 18.000 = 36.000.</li>
+</ol>
+</div>
+
+<h3>Unidades de medida, tempo e dinheiro</h3>
+<p>No sistema decimal, cada degrau da escada vale 10 vezes o de baixo: km, hm, dam, <strong>m</strong>, dm, cm, mm (o mesmo vale para litro e grama). Descendo um degrau, multiplique por 10; subindo, divida por 10.</p>
+
+<svg viewBox="0 0 620 112" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Escada do metro: quilômetro, hectômetro, decâmetro, metro, decímetro, centímetro e milímetro. Para a direita multiplica por 10 a cada degrau; para a esquerda divide por 10. Área: 100 a cada degrau; volume: 1000 a cada degrau; 1 decímetro cúbico igual a 1 litro; 1 metro cúbico igual a 1000 litros.</title>
+<rect x="0" y="8" width="80" height="36" rx="6" fill="#455a64"/>
+<text x="40" y="31" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">km</text>
+<rect x="90" y="8" width="80" height="36" rx="6" fill="#455a64"/>
+<text x="130" y="31" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">hm</text>
+<rect x="180" y="8" width="80" height="36" rx="6" fill="#455a64"/>
+<text x="220" y="31" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">dam</text>
+<rect x="270" y="8" width="80" height="36" rx="6" fill="#b3261e"/>
+<text x="310" y="31" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">m</text>
+<rect x="360" y="8" width="80" height="36" rx="6" fill="#0b4f8f"/>
+<text x="400" y="31" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">dm</text>
+<rect x="450" y="8" width="80" height="36" rx="6" fill="#0b4f8f"/>
+<text x="490" y="31" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">cm</text>
+<rect x="540" y="8" width="80" height="36" rx="6" fill="#0b4f8f"/>
+<text x="580" y="31" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">mm</text>
+<text x="310" y="66" font-size="13" fill="#17202a" text-anchor="middle">para a direita: × 10 a cada degrau · para a esquerda: ÷ 10</text>
+<text x="310" y="88" font-size="13" fill="#17202a" text-anchor="middle">área (m²): × 100 por degrau · volume (m³): × 1.000 por degrau</text>
+<text x="310" y="108" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">1 dm³ = 1 litro · 1 m³ = 1.000 litros · 1 litro = 1.000 cm³</text>
+</svg>
+
+<ul>
+<li>2,5 km = 2.500 m; 340 cm = 3,4 m; 1.250 g = 1,25 kg; 750 mL = 0,75 L.</li>
+<li>Volume de uma caixa = comprimento × largura × altura (multiplica as três medidas, na mesma unidade).</li>
+<li><strong>Tempo não é decimal:</strong> 1 h = 60 min e 1 min = 60 s, então 1 h = 3.600 s; 1 dia = 24 h.</li>
+<li>Decimal de hora vira minuto multiplicando por 60: 1,5 h = 1 h 30 min; 2,25 h = 2 h 15 min; 0,1 h = 6 min.</li>
+<li>Minuto que passa de 60 vira hora: 85 min = 60 min + 25 min = 1 h 25 min ("vai 1" na hora).</li>
+<li><strong>Intervalos:</strong> da 1ª à 6ª execução de uma rotina há 5 intervalos (como 6 postes têm 5 vãos entre eles).</li>
+<li><strong>Dinheiro:</strong> R$ 1,00 = 100 centavos; some e subtraia alinhando a vírgula.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Volume em litros:</strong> tanque de 1,5 m × 1 m × 0,6 m.</p>
+<ol>
+<li>Volume: 1,5 × 1 = 1,5; 1,5 × 0,6 = 0,9 m³.</li>
+<li>1 m³ = 1.000 L, então 0,9 × 1.000 = <strong>900 litros</strong>.</li>
+<li>Conferência em decímetros: 15 dm × 10 dm × 6 dm = 900 dm³ = 900 L.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p><strong>Hora decimal:</strong> um serviço começou às 8h40 e durou 3,75 h. A que horas terminou?</p>
+<ol>
+<li>0,75 h × 60 = 45 min, então 3,75 h = 3 h 45 min.</li>
+<li>Minutos: 40 + 45 = 85 min = 1 h 25 min.</li>
+<li>Horas: 8 + 3 + 1 = 12. Termina às <strong>12h25</strong>.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p><strong>Intervalos:</strong> uma rotina roda a cada 1h50min; a 1ª execução foi às 21h30 de quinta. Quando é a 6ª?</p>
+<ol>
+<li>Da 1ª à 6ª: 6 − 1 = 5 intervalos.</li>
+<li>5 × 1h50min = 5h250min = 5 h + 4 h 10 min = 9h10min.</li>
+<li>21h30 + 9h10 = 30h40min.</li>
+<li>30 h − 24 h = 6 h do dia seguinte: <strong>6h40 de sexta</strong>.</li>
+</ol>
+</div>
+
+<div class="exemplo">
+<p><strong>Troco:</strong> 4 canetas a R$ 3,75 e 3 cadernos a R$ 12,90, pagos com R$ 100,00.</p>
+<ol>
+<li>Canetas: 4 × 3,75 = 15,00.</li>
+<li>Cadernos: 3 × 12,90 = 38,70.</li>
+<li>Compra: 15,00 + 38,70 = 53,70.</li>
+<li>Troco: 100,00 − 53,70 = <strong>R$ 46,30</strong>.</li>
+</ol>
+</div>
+
+<h3>Orientação espacial: pontos cardeais e giros</h3>
+<p>Os pontos cardeais, no sentido horário, são Norte, Leste, Sul e Oeste. Entre eles ficam os pontos colaterais: Nordeste, Sudeste, Sudoeste e Noroeste. Truque: conte em graus no sentido horário a partir do Norte (N = 0°, NE = 45°, L = 90°, SE = 135°, S = 180°, SO = 225°, O = 270°, NO = 315°). Giro à direita soma graus; giro à esquerda subtrai; passou de 360°, tire 360°.</p>
+
+<svg viewBox="0 0 620 222" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Rosa dos ventos com oito pontos: Norte em cima, Leste à direita, Sul embaixo, Oeste à esquerda, e os colaterais Nordeste, Sudeste, Sudoeste e Noroeste entre eles. Girar 90 graus para a direita avança um ponto cardeal no sentido horário; girar 45 graus para no colateral do meio; 180 graus é meia-volta; 360 graus é a volta completa.</title>
+<circle cx="150" cy="111" r="74" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<line x1="150" y1="37" x2="150" y2="185" stroke="#b5562b" stroke-width="2"/>
+<line x1="76" y1="111" x2="224" y2="111" stroke="#b5562b" stroke-width="2"/>
+<line x1="98" y1="59" x2="202" y2="163" stroke="#b5562b" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="202" y1="59" x2="98" y2="163" stroke="#b5562b" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="133" y="4" width="34" height="24" rx="5" fill="#b3261e"/>
+<text x="150" y="21" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">N</text>
+<rect x="230" y="99" width="34" height="24" rx="5" fill="#0b4f8f"/>
+<text x="247" y="116" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">L</text>
+<rect x="133" y="194" width="34" height="24" rx="5" fill="#0b4f8f"/>
+<text x="150" y="211" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+<rect x="36" y="99" width="34" height="24" rx="5" fill="#0b4f8f"/>
+<text x="53" y="116" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">O</text>
+<text x="218" y="46" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">NE</text>
+<text x="218" y="186" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">SE</text>
+<text x="82" y="186" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">SO</text>
+<text x="82" y="46" font-size="13" font-weight="bold" fill="#6a3d9a" text-anchor="middle">NO</text>
+<rect x="300" y="14" width="320" height="196" rx="8" fill="#e4f4ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="460" y="42" font-size="13" fill="#17202a" text-anchor="middle">90° à direita: N → L → S → O → N</text>
+<text x="460" y="66" font-size="13" fill="#17202a" text-anchor="middle">90° à esquerda: N → O → S → L → N</text>
+<text x="460" y="90" font-size="13" fill="#17202a" text-anchor="middle">45°: para no colateral do meio</text>
+<text x="460" y="114" font-size="13" fill="#6a3d9a" text-anchor="middle">entre N e L: NE · entre L e S: SE</text>
+<text x="460" y="138" font-size="13" fill="#6a3d9a" text-anchor="middle">entre S e O: SO · entre O e N: NO</text>
+<text x="460" y="162" font-size="13" fill="#17202a" text-anchor="middle">180°: meia-volta</text>
+<text x="460" y="186" font-size="13" fill="#17202a" text-anchor="middle">360°: volta completa</text>
+</svg>
+
+<div class="exemplo">
+<p>Uma pessoa está de frente para o Leste. Dá meia-volta (180°), depois gira 90° para a direita e depois 45° para a direita. Para onde fica de frente?</p>
+<ol>
+<li>Começa em 90° (Leste).</li>
+<li>Meia-volta: 90 + 180 = 270° (Oeste).</li>
+<li>90° à direita: 270 + 90 = 360°; passou de 360°, tire 360°: 0° (Norte).</li>
+<li>45° à direita: 0 + 45 = 45°, que é o <strong>Nordeste</strong>.</li>
+</ol>
+<p>Para orientação no tempo (dias da semana, datas), use os ciclos e restos do capítulo de sequências.</p>
+</div>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 6 foram deste capítulo: 3 de múltiplos e divisores e 3 de frações e expressões. As alternativas erradas das questões deste capítulo nascem dos enganos abaixo.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "20 − 3 × 6 = 17 × 6". ✔ <strong>Certo:</strong> multiplicação antes da subtração: 20 − 18 = 2.</li>
+<li>✘ <strong>Errado:</strong> "−3² = 9" e "2³ = 6". ✔ <strong>Certo:</strong> −3² = −9 (o expoente pega só o 3) e 2³ = 2 × 2 × 2 = 8.</li>
+<li>✘ <strong>Errado:</strong> "voltam a rodar juntas: uso o MDC". ✔ <strong>Certo:</strong> coincidir é MMC (resposta maior ou igual ao maior número); partes iguais sem sobra é MDC.</li>
+<li>✘ <strong>Errado:</strong> "MMC de 8, 12 e 20 = MMC de 8 e 20". ✔ <strong>Certo:</strong> todos os números da lista entram nas colunas.</li>
+<li>✘ <strong>Errado:</strong> "o MDC dá a resposta: 12 pedaços de 12 m". ✔ <strong>Certo:</strong> o MDC é o tamanho; a quantidade é a soma das divisões (84 ÷ 12 + 60 ÷ 12).</li>
+<li>✘ <strong>Errado:</strong> "o maior resto na divisão por 13 é 13". ✔ <strong>Certo:</strong> o resto é menor que o divisor: o maior é 12.</li>
+<li>✘ <strong>Errado:</strong> "1/3 + 1/4 = 2/7". ✔ <strong>Certo:</strong> iguale os denominadores pelo MMC: 4/12 + 3/12 = 7/12.</li>
+<li>✘ <strong>Errado:</strong> "1/3 do restante é 1/3 do total". ✔ <strong>Certo:</strong> ache primeiro o restante; depois tire a fração dele.</li>
+<li>✘ <strong>Errado:</strong> "4/7 é maior que 3/5, porque 4 é maior que 3". ✔ <strong>Certo:</strong> compare em decimal: 0,571 é menor que 0,6.</li>
+<li>✘ <strong>Errado:</strong> "3,75 h = 3 h 75 min". ✔ <strong>Certo:</strong> 0,75 × 60 = 45 min: 3 h 45 min.</li>
+<li>✘ <strong>Errado:</strong> "1 m³ = 100 litros". ✔ <strong>Certo:</strong> 1 m³ = 1.000 litros (o degrau do volume é 1.000).</li>
+<li>✘ <strong>Errado:</strong> "da 1ª à 6ª execução são 6 intervalos". ✔ <strong>Certo:</strong> são 6 − 1 = 5 intervalos.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Ordem: ( ), [ ], { }; potência; × e ÷ da esquerda para a direita; + e − por último. Uma conta por linha.</li>
+<li>−3<sup>2</sup> = −9, mas (−3)<sup>2</sup> = 9; 2<sup>3</sup> = 8; a<sup>0</sup> = 1 para a diferente de zero.</li>
+<li>MMC e MDC pelas colunas: MMC multiplica todos os primos; MDC só os das linhas em que o primo dividiu todos.</li>
+<li>"Coincidir" pede MMC; "partes iguais, maior possível, sem sobra" pede MDC.</li>
+<li>Quantidade de divisores: some 1 a cada expoente da fatoração e multiplique.</li>
+<li>Dividendo = divisor × quociente + resto; resto menor que o divisor. Mesmo resto em duas divisões: tire o resto, use o MMC e devolva o resto.</li>
+<li>Frações: some com o MMC; multiplique em linha; divida pelo inverso; compare em decimal.</li>
+<li>"Do restante": desenhe a barra em partes iguais; a sobra dá o valor de uma parte e, daí, o total.</li>
+<li>Medidas: degrau de 10 (comprimento), 100 (área), 1.000 (volume); 1 m³ = 1.000 L.</li>
+<li>Tempo é base 60: 3,75 h = 3 h 45 min; da 1ª à 6ª execução há 5 intervalos.</li>
+<li>Giros: conte graus no sentido horário a partir do Norte (L = 90°, S = 180°, O = 270°; colaterais a cada 45°).</li>
+</ul>
+</div>

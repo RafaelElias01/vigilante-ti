@@ -1,0 +1,237 @@
+<h2>Probabilidade</h2>
+
+<p class="marca">● Prioridade 2 · não está escrita no programa de 2022 · na amostra da FCC: 1 de 39 · ordem de estudo: 8º.</p>
+
+<h3>Como a banca cobra</h3>
+<ul>
+<li>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 1 foi de probabilidade.</li>
+<li>O programa de 2022 da Câmara não escreve "probabilidade"; o assunto entra aqui porque usa a contagem do capítulo 07 e as frações do capítulo 01.</li>
+<li>O formato da amostra: enunciado longo, com situação de trabalho, e alternativas numéricas (aqui, frações ou decimais).</li>
+</ul>
+
+<p>Probabilidade mede a <strong>chance</strong> de algo acontecer, com um número entre 0 e 1 (ou entre 0% e 100%). Quase tudo se resolve com uma fração, <strong>casos favoráveis sobre casos possíveis</strong>, e com cinco palavras-chave: "não", "ou", "e", "sabendo que" e "pelo menos". A contagem do capítulo anterior ajuda a achar o número de casos.</p>
+
+<h3>Experimento, espaço amostral e evento</h3>
+<ul>
+<li><strong>Experimento aleatório:</strong> repetido nas mesmas condições, pode dar resultados diferentes. Ex.: lançar um dado, sortear um servidor.</li>
+<li><strong>Espaço amostral</strong> (Ω; alguns livros usam S): o conjunto de <strong>todos</strong> os resultados possíveis. Dado: {1, 2, 3, 4, 5, 6}. Duas moedas, com C = cara e K = coroa: {CC, CK, KC, KK}.</li>
+<li><strong>Evento:</strong> a parte do espaço amostral que interessa. "Sair número par" no dado = {2, 4, 6}.</li>
+</ul>
+
+<h3>A fórmula básica</h3>
+<p>Quando todos os resultados têm a mesma chance (dado honesto, moeda honesta, sorteio justo):</p>
+<p><strong>P(A) = número de casos favoráveis ÷ número de casos possíveis</strong></p>
+<ul>
+<li>P = 0: evento impossível. P = 1: evento certo.</li>
+<li>A resposta pode vir como fração, decimal ou porcentagem: 1/4 = 0,25 = 25%.</li>
+</ul>
+<div class="exemplo">
+<ol>
+<li>Dado, sair número par: favoráveis {2, 4, 6} = 3; possíveis = 6. P = 3/6 = <strong>1/2</strong>.</li>
+<li>Urna com 4 bolas azuis e 6 brancas, sair azul: P = 4/10 = 2/5 = <strong>40%</strong>.</li>
+<li>Dois dados, soma 7: possíveis = 6 × 6 = 36 pares, porque (1,6) e (6,1) são casos diferentes (um dado é o primeiro, o outro é o segundo).</li>
+<li>Favoráveis, listados em ordem: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6. P = 6/36 = <strong>1/6</strong>.</li>
+</ol>
+</div>
+
+<h3>Evento complementar: o "não"</h3>
+<p>O complementar de A ("não A") é tudo o que está fora de A. Como as duas chances somam 1: <strong>P(não A) = 1 − P(A)</strong>.</p>
+<div class="exemplo">
+<p><strong>Dado, não sair 6.</strong></p>
+<ol>
+<li>Chance de sair 6: 1/6.</li>
+<li>Chance de não sair: 1 − 1/6 = 6/6 − 1/6 = <strong>5/6</strong>.</li>
+</ol>
+</div>
+
+<h3>União: o "ou"</h3>
+<p>"A ou B" quer dizer A, B ou os dois. Somar P(A) e P(B) conta duas vezes a parte comum, então ela é tirada uma vez:</p>
+<p><strong>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</strong></p>
+
+<svg viewBox="0 0 620 232" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Diagrama de Venn do sorteio de um número de 1 a 20. Círculo A, múltiplos de 2, e círculo B, múltiplos de 3, se cruzam. Só em A ficam 7 números, na parte comum ficam 3 (6, 12 e 18), só em B ficam 3, e fora dos dois ficam 7. A conta: 10/20 mais 6/20 menos 3/20 dá 13/20, porque o 3 do meio entrou duas vezes na soma.</title>
+<rect x="10" y="10" width="600" height="190" rx="6" fill="none" stroke="#455a64"/>
+<text x="22" y="30" font-size="12" fill="#455a64">Ω: números de 1 a 20 (20 casos)</text>
+<text x="598" y="30" font-size="12" fill="#455a64" text-anchor="end">fora dos dois: 7</text>
+<circle cx="250" cy="112" r="72" fill="#e3eef9" fill-opacity="0.85" stroke="#0b4f8f" stroke-width="2"/>
+<circle cx="360" cy="112" r="72" fill="#fdecd9" fill-opacity="0.85" stroke="#b5562b" stroke-width="2"/>
+<text x="172" y="117" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="end">A: múltiplos de 2</text>
+<text x="440" y="117" font-size="13" font-weight="bold" fill="#b5562b" text-anchor="start">B: múltiplos de 3</text>
+<text x="222" y="118" font-size="15" font-weight="bold" fill="#0b4f8f" text-anchor="middle">7</text>
+<text x="305" y="118" font-size="15" font-weight="bold" fill="#b3261e" text-anchor="middle">3</text>
+<text x="388" y="118" font-size="15" font-weight="bold" fill="#b5562b" text-anchor="middle">3</text>
+<text x="305" y="196" font-size="12" fill="#b3261e" text-anchor="middle">comum: 6, 12, 18</text>
+<text x="310" y="222" font-size="12" fill="#17202a" text-anchor="middle">P(A ou B) = 10/20 + 6/20 − 3/20 = 13/20: o 3 do meio entrou duas vezes na soma.</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Problema:</strong> sorteia-se um número de 1 a 20. Qual a chance de ser múltiplo de 2 <strong>ou</strong> de 3?</p>
+<ol>
+<li>Múltiplos de 2: 10 números. Múltiplos de 3: 3, 6, 9, 12, 15, 18 = 6 números.</li>
+<li>Múltiplos dos dois (de 6): 6, 12, 18 = 3 números.</li>
+<li>P = 10/20 + 6/20 − 3/20 = <strong>13/20</strong> (65%).</li>
+<li>Se A e B não podem acontecer juntos (<strong>mutuamente exclusivos</strong>), a parte comum é vazia e basta somar. Ex.: dado, sair 1 ou 6: 1/6 + 1/6 = 1/3.</li>
+</ol>
+</div>
+
+<h3>Eventos independentes: o "e"</h3>
+<p>Dois eventos são <strong>independentes</strong> quando um não muda a chance do outro (duas moedas, um dado e uma moeda). Aí: <strong>P(A ∩ B) = P(A) × P(B)</strong>.</p>
+<div class="exemplo">
+<ol>
+<li>Duas moedas, duas caras: 1/2 × 1/2 = <strong>1/4</strong> (confira: só CC entre CC, CK, KC, KK).</li>
+<li>Uma moeda e um dado, cara e 6: 1/2 × 1/6 = <strong>1/12</strong>.</li>
+</ol>
+</div>
+
+<h3>Com reposição e sem reposição: a árvore</h3>
+<p>Ao retirar dois itens, pergunte: o primeiro <strong>volta</strong> antes da segunda retirada? A árvore mostra as duas situações. Em cada galho vai a fração daquela retirada; <strong>no mesmo caminho, multiplique</strong>; <strong>entre caminhos diferentes, some</strong>.</p>
+
+<svg viewBox="0 0 620 400" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Duas árvores para uma urna com 3 bolas vermelhas e 2 azuis, com duas retiradas. Em cima, com reposição: na 1ª retirada, vermelha 3/5 e azul 2/5; na 2ª, de novo 3/5 e 2/5. Caminhos: vermelha e vermelha 9/25; vermelha e azul 6/25; azul e vermelha 6/25; azul e azul 4/25. Uma de cada cor: 6/25 mais 6/25, 12/25. Embaixo, sem reposição: na 1ª retirada, 3/5 e 2/5; depois de uma vermelha sobram 2 vermelhas e 2 azuis em 4, 2/4 e 2/4; depois de uma azul sobram 3 vermelhas e 1 azul, 3/4 e 1/4. Caminhos: 6/20, 6/20, 6/20 e 2/20. Uma de cada cor: 12/20, que é 3/5; as duas vermelhas: 6/20, que é 3/10.</title>
+<text x="10" y="22" font-size="14" font-weight="bold" fill="#0b4f8f">Com reposição: a bola volta</text>
+<text x="610" y="22" font-size="12" fill="#455a64" text-anchor="end">Urna: 3 V (vermelhas) e 2 A (azuis)</text>
+<g stroke="#455a64" stroke-width="1.5">
+<line x1="66" y1="102" x2="130" y2="62"/><line x1="66" y1="102" x2="130" y2="142"/>
+<line x1="170" y1="62" x2="250" y2="44"/><line x1="170" y1="62" x2="250" y2="80"/>
+<line x1="170" y1="142" x2="250" y2="124"/><line x1="170" y1="142" x2="250" y2="160"/>
+</g>
+<rect x="10" y="89" width="56" height="26" rx="6" fill="#eceff1" stroke="#455a64"/>
+<text x="38" y="107" font-size="13" fill="#17202a" text-anchor="middle">Urna</text>
+<g font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">
+<text x="92" y="72">3/5</text><text x="92" y="140">2/5</text>
+<text x="206" y="46">3/5</text><text x="206" y="88">2/5</text>
+<text x="206" y="126">3/5</text><text x="206" y="168">2/5</text>
+</g>
+<rect x="130" y="49" width="40" height="26" rx="5" fill="#fbe7e6" stroke="#b3261e"/>
+<text x="150" y="67" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">V</text>
+<rect x="130" y="129" width="40" height="26" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="150" y="147" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">A</text>
+<rect x="250" y="32" width="40" height="24" rx="5" fill="#fbe7e6" stroke="#b3261e"/>
+<text x="270" y="49" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">V</text>
+<rect x="250" y="68" width="40" height="24" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="270" y="85" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">A</text>
+<rect x="250" y="112" width="40" height="24" rx="5" fill="#fbe7e6" stroke="#b3261e"/>
+<text x="270" y="129" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">V</text>
+<rect x="250" y="148" width="40" height="24" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="270" y="165" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">A</text>
+<text x="304" y="49" font-size="13" fill="#17202a">V, V: 3/5 × 3/5 = 9/25</text>
+<text x="304" y="85" font-size="13" font-weight="bold" fill="#b5562b">V, A: 3/5 × 2/5 = 6/25</text>
+<text x="304" y="129" font-size="13" font-weight="bold" fill="#b5562b">A, V: 2/5 × 3/5 = 6/25</text>
+<text x="304" y="165" font-size="13" fill="#17202a">A, A: 2/5 × 2/5 = 4/25</text>
+<text x="310" y="192" font-size="12" fill="#b5562b" text-anchor="middle">Uma de cada cor: soma os caminhos laranja = 6/25 + 6/25 = 12/25</text>
+<line x1="10" y1="203" x2="610" y2="203" stroke="#455a64" stroke-dasharray="4 4"/>
+<text x="10" y="224" font-size="14" font-weight="bold" fill="#6a3d9a">Sem reposição: a bola não volta (sobram 4)</text>
+<g stroke="#455a64" stroke-width="1.5">
+<line x1="66" y1="304" x2="130" y2="264"/><line x1="66" y1="304" x2="130" y2="344"/>
+<line x1="170" y1="264" x2="250" y2="246"/><line x1="170" y1="264" x2="250" y2="282"/>
+<line x1="170" y1="344" x2="250" y2="326"/><line x1="170" y1="344" x2="250" y2="362"/>
+</g>
+<rect x="10" y="291" width="56" height="26" rx="6" fill="#eceff1" stroke="#455a64"/>
+<text x="38" y="309" font-size="13" fill="#17202a" text-anchor="middle">Urna</text>
+<g font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">
+<text x="92" y="274">3/5</text><text x="92" y="342">2/5</text>
+<text x="206" y="248">2/4</text><text x="206" y="290">2/4</text>
+<text x="206" y="328">3/4</text><text x="206" y="370">1/4</text>
+</g>
+<rect x="130" y="251" width="40" height="26" rx="5" fill="#fbe7e6" stroke="#b3261e"/>
+<text x="150" y="269" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">V</text>
+<rect x="130" y="331" width="40" height="26" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="150" y="349" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">A</text>
+<rect x="250" y="234" width="40" height="24" rx="5" fill="#fbe7e6" stroke="#b3261e"/>
+<text x="270" y="251" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">V</text>
+<rect x="250" y="270" width="40" height="24" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="270" y="287" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">A</text>
+<rect x="250" y="314" width="40" height="24" rx="5" fill="#fbe7e6" stroke="#b3261e"/>
+<text x="270" y="331" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">V</text>
+<rect x="250" y="350" width="40" height="24" rx="5" fill="#e3eef9" stroke="#0b4f8f"/>
+<text x="270" y="367" font-size="13" font-weight="bold" fill="#0b4f8f" text-anchor="middle">A</text>
+<text x="304" y="251" font-size="13" fill="#17202a">V, V: 3/5 × 2/4 = 6/20</text>
+<text x="304" y="287" font-size="13" font-weight="bold" fill="#b5562b">V, A: 3/5 × 2/4 = 6/20</text>
+<text x="304" y="331" font-size="13" font-weight="bold" fill="#b5562b">A, V: 2/5 × 3/4 = 6/20</text>
+<text x="304" y="367" font-size="13" fill="#17202a">A, A: 2/5 × 1/4 = 2/20</text>
+<text x="310" y="394" font-size="12" fill="#b5562b" text-anchor="middle">Uma de cada cor: 6/20 + 6/20 = 12/20 = 3/5. As duas vermelhas: 6/20 = 3/10.</text>
+</svg>
+
+<div class="exemplo">
+<p><strong>Urna:</strong> 3 bolas vermelhas e 2 azuis. Retiram-se duas bolas, sem reposição. Qual a chance de saírem uma de cada cor?</p>
+<ol>
+<li>Caminho V, A: 3/5 na 1ª retirada; sobram 4 bolas, 2 azuis: 2/4. Multiplique: 3/5 × 2/4 = 6/20.</li>
+<li>Caminho A, V: 2/5 na 1ª; sobram 4 bolas, 3 vermelhas: 3/4. Multiplique: 2/5 × 3/4 = 6/20.</li>
+<li>Os dois caminhos servem: some. 6/20 + 6/20 = 12/20 = <strong>3/5</strong>.</li>
+<li>Com reposição, a 2ª fração repetiria a 1ª: 3/5 × 2/5 + 2/5 × 3/5 = 12/25.</li>
+<li>Confira: os quatro caminhos de cada árvore somam 1 (20/20 e 25/25).</li>
+</ol>
+</div>
+
+<h3>Probabilidade condicional: "sabendo que..."</h3>
+<p>Quando o problema dá uma informação ("sabendo que saiu par", "dado que é mulher"), o espaço amostral <strong>encolhe</strong> para os casos dessa informação:</p>
+<p><strong>P(A | B) = casos de A dentro de B ÷ casos de B</strong> (lê-se "probabilidade de A dado B").</p>
+<div class="exemplo">
+<p><strong>Dado:</strong> sabendo que saiu par, qual a chance de ser maior que 3?</p>
+<ol>
+<li>Novo espaço, só os pares: {2, 4, 6}, 3 casos.</li>
+<li>Maiores que 3 dentro dele: {4, 6}, 2 casos.</li>
+<li>P = <strong>2/3</strong>.</li>
+</ol>
+</div>
+<table>
+<thead><tr><th>Setor</th><th>Homens</th><th>Mulheres</th></tr></thead>
+<tbody>
+<tr><td>TI</td><td>10</td><td>6</td></tr>
+<tr><td>Administração</td><td>9</td><td>15</td></tr>
+</tbody>
+</table>
+<div class="exemplo">
+<p>Os 40 servidores da tabela participam de um sorteio.</p>
+<ol>
+<li>Sabendo que o sorteado é mulher, chance de ser da TI: mulheres = 6 + 15 = 21; da TI = 6. P = 6/21 = <strong>2/7</strong>.</li>
+<li>Sabendo que o sorteado é da TI, chance de ser mulher: TI = 10 + 6 = 16; mulheres = 6. P = 6/16 = <strong>3/8</strong>.</li>
+<li>A ordem muda a resposta: o que vem depois do "sabendo que" é o novo total.</li>
+</ol>
+</div>
+
+<h3>"Pelo menos um": use o complementar</h3>
+<p>O contrário de "pelo menos um" é <strong>"nenhum"</strong>. Calcule a chance de nenhum e tire de 1.</p>
+<div class="exemplo">
+<ol>
+<li>Três moedas, pelo menos uma cara: nenhuma cara = KKK = 1/2 × 1/2 × 1/2 = 1/8. P = 1 − 1/8 = <strong>7/8</strong>.</li>
+<li>Dado lançado duas vezes, pelo menos um 6: nenhum 6 = 5/6 × 5/6 = 25/36. P = 1 − 25/36 = <strong>11/36</strong>.</li>
+<li>Confira pela união: 6/36 + 6/36 − 1/36 = 11/36 (o par (6,6) entrou duas vezes).</li>
+</ol>
+</div>
+
+<h3>Roteiro para resolver qualquer questão</h3>
+<ol>
+<li>Descreva o espaço amostral e conte os casos possíveis (liste ou use as caixinhas do capítulo anterior).</li>
+<li>Procure a palavra-chave do enunciado: "não", "ou", "e", "sabendo que" ou "pelo menos".</li>
+<li>Escolha a ferramenta: complementar, união, multiplicação, condicional ou "1 − nenhum".</li>
+<li>Se houver retiradas, desenhe a árvore e pergunte se o item volta (com reposição) ou não volta (sem reposição).</li>
+<li>Simplifique a fração e, se as alternativas pedirem, converta para decimal ou porcentagem.</li>
+<li>Confira o bom senso: a resposta fica entre 0 e 1, e "pelo menos um" nunca dá menos que a chance de uma tentativa só.</li>
+</ol>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 1 foi de probabilidade. Nas questões deste capítulo, as alternativas erradas saem de enganos de leitura ou de conta como os abaixo.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "com dois dados, (1,6) e (6,1) são o mesmo caso: o total é 21". ✔ <strong>Certo:</strong> os dados são diferentes (primeiro e segundo); o total é 6 × 6 = 36.</li>
+<li>✘ <strong>Errado:</strong> "sem reposição, a 2ª retirada tem a mesma fração da 1ª". ✔ <strong>Certo:</strong> sobra um item a menos no total e, se ele era do tipo pedido, um a menos em cima: 3/5 e depois 2/4.</li>
+<li>✘ <strong>Errado:</strong> "uma de cada cor é 3/5 × 2/4". ✔ <strong>Certo:</strong> esse é só o caminho V, A; some também o caminho A, V.</li>
+<li>✘ <strong>Errado:</strong> "pelo menos um 6 em dois lançamentos é 1/6 + 1/6". ✔ <strong>Certo:</strong> essa soma conta o (6,6) duas vezes; faça 1 − 25/36 = 11/36.</li>
+<li>✘ <strong>Errado:</strong> "sabendo que é mulher, divido pelo total de servidores". ✔ <strong>Certo:</strong> o que vem depois do "sabendo que" vira o novo total: divida pelo número de mulheres.</li>
+<li>✘ <strong>Errado:</strong> "múltiplos de 3 ou de 5: somo as duas contagens". ✔ <strong>Certo:</strong> tire uma vez os múltiplos dos dois (de 15), que entraram duas vezes.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>P = favoráveis ÷ possíveis, sempre entre 0 e 1.</li>
+<li>"Não": 1 − P(A).</li>
+<li>"Ou": P(A) + P(B) − P(A ∩ B); se não podem acontecer juntos, só some.</li>
+<li>"E" com eventos independentes: P(A) × P(B).</li>
+<li>Árvore: fração em cada galho; multiplica no caminho, soma os caminhos que servem.</li>
+<li>Sem reposição: a 2ª fração muda (um item a menos no total).</li>
+<li>"Sabendo que": o total passa a ser só os casos da informação dada.</li>
+<li>"Pelo menos um": 1 − P(nenhum).</li>
+</ul>
+</div>

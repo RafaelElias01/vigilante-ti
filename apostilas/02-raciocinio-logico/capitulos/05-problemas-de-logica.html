@@ -1,0 +1,431 @@
+<h2>Problemas de lógica: verdades, mentiras e associações</h2>
+
+<p class="marca">● Prioridade 2 · itens 5 e 6 do programa · na amostra da FCC: 1 de 39 (associação lógica) · ordem de estudo: 5º.</p>
+
+<h3>Como a banca cobra</h3>
+<ul>
+<li>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 1 foi de associação lógica (ligar pessoas a características a partir de pistas). Pela classificação da auditoria, nenhuma das 39 foi de verdades e mentiras.</li>
+<li>Montar número ou tabela por pistas, que usa o mesmo jeito de pensar, teve 6 das 39 questões: está no capítulo 04.</li>
+<li>Formato da amostra: enunciado longo, com situação de trabalho; alternativas com números. Por isso várias questões deste capítulo pedem um número: o andar, a cadeira, o dia, a posição na fila.</li>
+</ul>
+
+<p>Estes problemas não pedem fórmula: pedem <strong>organização</strong>. Há dois tipos. No primeiro, algumas pessoas mentem e outras falam a verdade, e você descobre quem é quem. No segundo, é preciso <strong>associar</strong> pessoas a setores, andares, turnos ou cadeiras a partir de pistas. Nos dois, o segredo é o mesmo: desenhar, testar com calma e anotar tudo.</p>
+
+<h3>Verdades e mentiras: testar hipóteses uma a uma</h3>
+<p>O método que sempre funciona é a <strong>tentativa organizada</strong>:</p>
+<ol>
+<li>Liste as hipóteses possíveis (quem é o culpado, ou quem fala a verdade).</li>
+<li>Para cada hipótese, marque cada frase como V ou F.</li>
+<li>Compare com a regra do enunciado (por exemplo, "só um fala a verdade").</li>
+<li>Descarte as hipóteses que quebram a regra. A que sobra é a resposta.</li>
+</ol>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Uma impressora foi quebrada por uma só pessoa entre Ana, Bruno e Carla. Ana diz: "Foi o Bruno." Bruno diz: "Não fui eu." Carla diz: "Não fui eu." Só um deles fala a verdade. Quem quebrou?</p>
+<ol>
+<li>Hipótese "foi a Ana": Ana F, Bruno V, Carla V. Duas verdades: descarta.</li>
+<li>Hipótese "foi o Bruno": Ana V, Bruno F, Carla V. Duas verdades: descarta.</li>
+<li>Hipótese "foi a Carla": Ana F, Bruno V, Carla F. Uma verdade: serve.</li>
+<li>Resposta: <strong>Carla</strong>.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 620 232" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Grade de hipóteses do caso da impressora, com a regra só um fala a verdade. Colunas: a frase de Ana, foi o Bruno; a de Bruno, não fui eu; a de Carla, não fui eu; o número de verdades; e o resultado. Linha culpada Ana: F, V, V, duas verdades, descarta. Linha culpado Bruno: V, F, V, duas verdades, descarta. Linha culpada Carla: F, V, F, uma verdade, serve. Resposta: Carla.</title>
+<text x="310" y="20" font-size="14" font-weight="bold" fill="#17202a" text-anchor="middle">Regra: só um fala a verdade</text>
+<g font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<rect x="10" y="32" width="120" height="44" fill="#17202a"/><text x="70" y="58">Hipótese</text>
+<rect x="130" y="32" width="115" height="44" fill="#0b4f8f"/><text x="187" y="50">Ana:</text><text x="187" y="68">"Foi o Bruno"</text>
+<rect x="245" y="32" width="115" height="44" fill="#0b4f8f"/><text x="302" y="50">Bruno:</text><text x="302" y="68">"Não fui eu"</text>
+<rect x="360" y="32" width="115" height="44" fill="#0b4f8f"/><text x="417" y="50">Carla:</text><text x="417" y="68">"Não fui eu"</text>
+<rect x="475" y="32" width="65" height="44" fill="#17202a"/><text x="507" y="58">Nº de V</text>
+<rect x="540" y="32" width="70" height="44" fill="#17202a"/><text x="575" y="58">Fica?</text>
+</g>
+<g stroke="#455a64">
+<rect x="10" y="76" width="120" height="40" fill="#ffffff"/><rect x="10" y="116" width="120" height="40" fill="#ffffff"/><rect x="10" y="156" width="120" height="40" fill="#e4f4ea"/>
+<rect x="130" y="76" width="115" height="40" fill="#fdecd9"/><rect x="245" y="76" width="115" height="40" fill="#e4f4ea"/><rect x="360" y="76" width="115" height="40" fill="#e4f4ea"/>
+<rect x="130" y="116" width="115" height="40" fill="#e4f4ea"/><rect x="245" y="116" width="115" height="40" fill="#fdecd9"/><rect x="360" y="116" width="115" height="40" fill="#e4f4ea"/>
+<rect x="130" y="156" width="115" height="40" fill="#fdecd9"/><rect x="245" y="156" width="115" height="40" fill="#e4f4ea"/><rect x="360" y="156" width="115" height="40" fill="#fdecd9"/>
+<rect x="475" y="76" width="65" height="40" fill="#ffffff"/><rect x="475" y="116" width="65" height="40" fill="#ffffff"/><rect x="475" y="156" width="65" height="40" fill="#e4f4ea"/>
+<rect x="540" y="76" width="70" height="40" fill="#ffffff"/><rect x="540" y="116" width="70" height="40" fill="#ffffff"/><rect x="540" y="156" width="70" height="40" fill="#e4f4ea"/>
+</g>
+<g font-size="13" fill="#17202a">
+<text x="20" y="101">foi a Ana</text><text x="20" y="141">foi o Bruno</text><text x="20" y="181" font-weight="bold">foi a Carla</text>
+</g>
+<g font-size="15" font-weight="bold" text-anchor="middle">
+<text x="187" y="102" fill="#b3261e">F</text><text x="302" y="102" fill="#2e7d32">V</text><text x="417" y="102" fill="#2e7d32">V</text>
+<text x="187" y="142" fill="#2e7d32">V</text><text x="302" y="142" fill="#b3261e">F</text><text x="417" y="142" fill="#2e7d32">V</text>
+<text x="187" y="182" fill="#b3261e">F</text><text x="302" y="182" fill="#2e7d32">V</text><text x="417" y="182" fill="#b3261e">F</text>
+<text x="507" y="102" fill="#17202a">2</text><text x="507" y="142" fill="#17202a">2</text><text x="507" y="182" fill="#2e7d32">1</text>
+</g>
+<g font-size="13" font-weight="bold" text-anchor="middle">
+<text x="575" y="101" fill="#b3261e">✗ sai</text><text x="575" y="141" fill="#b3261e">✗ sai</text><text x="575" y="181" fill="#2e7d32">✓ serve</text>
+</g>
+<text x="10" y="222" font-size="13" fill="#17202a">Verde: frase V; laranja: frase F. <tspan font-weight="bold">Resposta: Carla.</tspan></text>
+</svg>
+
+<h4>Atalho: frases que se contradizem</h4>
+<p>Se uma pessoa diz "foi a Dani" e outra diz "o que ele disse é mentira", uma das duas frases é V e a outra é F, sempre. O par já "gasta" uma verdade e uma mentira, e isso decide o valor das outras frases.</p>
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Um só entre Caio, Dani, Eli e Fábio apagou um arquivo, e exatamente um deles mente. Caio: "Foi a Dani." Dani: "O Caio está mentindo." Eli: "Não fui eu." Fábio: "Não fui eu nem a Dani." Quem apagou?</p>
+<ol>
+<li>Caio e Dani se contradizem: a única mentira está entre os dois.</li>
+<li>Então Eli e Fábio falam a verdade: não foi Eli, nem Fábio, nem Dani.</li>
+<li>Sobra <strong>Caio</strong>.</li>
+<li>Confira: Caio mente ("foi a Dani" é F); Dani, Eli e Fábio dizem V. Uma mentira só.</li>
+</ol>
+</div>
+
+<h4>Verazes e mentirosos</h4>
+<p>Outro formato: cada pessoa é <strong>veraz</strong> (sempre fala a verdade) ou <strong>mentirosa</strong> (sempre mente). Teste o tipo de uma pessoa e siga as consequências até achar uma contradição ou uma solução que fecha.</p>
+<ul>
+<li>A frase de um mentiroso é falsa <strong>inteira</strong>: a negação de "A e B" é "não A ou não B".</li>
+<li>Ninguém consegue dizer "eu sou mentiroso": o veraz estaria mentindo, e o mentiroso estaria falando a verdade.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Marta diz: "Nós dois somos do mesmo tipo." Nilo diz: "Marta é mentirosa." Qual é o tipo de cada um?</p>
+<ol>
+<li>Hipótese 1, Marta veraz: a frase dela é V, então Nilo também é veraz.</li>
+<li>Mas Nilo diz que Marta mente, o que seria F. Um veraz não diz F: <strong>descarta</strong>.</li>
+<li>Hipótese 2, Marta mentirosa: a frase dela é F, então os dois são de tipos diferentes, e Nilo é veraz.</li>
+<li>Confira Nilo: "Marta é mentirosa" é V. Combina.</li>
+<li>Resposta única: <strong>Marta é mentirosa e Nilo é veraz</strong>.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 620 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>As duas hipóteses do caso Marta e Nilo, cada uma numa linha de quatro caixas ligadas por setas. Hipótese 1, Marta veraz: a frase dela é verdadeira, os dois são do mesmo tipo e Nilo é veraz; Nilo diz Marta mente, o que seria falso; veraz não diz falso, então a hipótese é descartada. Hipótese 2, Marta mentirosa: a frase dela é falsa, os tipos são diferentes e Nilo é veraz; Nilo diz Marta mente, o que é verdadeiro; tudo combina. Resposta: Marta é mentirosa e Nilo é veraz.</title>
+<defs><marker id="c05-seta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#455a64"/></marker></defs>
+<g stroke-width="2">
+<rect x="10" y="10" width="138" height="92" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="163" y="10" width="138" height="92" rx="8" fill="#ffffff" stroke="#455a64"/>
+<rect x="316" y="10" width="138" height="92" rx="8" fill="#ffffff" stroke="#455a64"/>
+<rect x="469" y="10" width="141" height="92" rx="8" fill="#fdecd9" stroke="#b3261e"/>
+<rect x="10" y="118" width="138" height="92" rx="8" fill="#e3eef9" stroke="#0b4f8f"/>
+<rect x="163" y="118" width="138" height="92" rx="8" fill="#ffffff" stroke="#455a64"/>
+<rect x="316" y="118" width="138" height="92" rx="8" fill="#ffffff" stroke="#455a64"/>
+<rect x="469" y="118" width="141" height="92" rx="8" fill="#e4f4ea" stroke="#2e7d32"/>
+</g>
+<g stroke="#455a64" stroke-width="2">
+<line x1="148" y1="56" x2="160" y2="56" marker-end="url(#c05-seta)"/><line x1="301" y1="56" x2="313" y2="56" marker-end="url(#c05-seta)"/><line x1="454" y1="56" x2="466" y2="56" marker-end="url(#c05-seta)"/>
+<line x1="148" y1="164" x2="160" y2="164" marker-end="url(#c05-seta)"/><line x1="301" y1="164" x2="313" y2="164" marker-end="url(#c05-seta)"/><line x1="454" y1="164" x2="466" y2="164" marker-end="url(#c05-seta)"/>
+</g>
+<g font-size="12" fill="#17202a" text-anchor="middle">
+<text x="79" y="44" font-weight="bold" fill="#0b4f8f">Hipótese 1</text><text x="79" y="64">Marta é veraz</text>
+<text x="232" y="36">A frase dela é V:</text><text x="232" y="54">os dois são do</text><text x="232" y="72">mesmo tipo</text><text x="232" y="90" font-weight="bold">Nilo veraz</text>
+<text x="385" y="44">Nilo diz</text><text x="385" y="62">"Marta mente":</text><text x="385" y="80">isso seria F</text>
+<text x="539" y="48" font-weight="bold" fill="#b3261e">✗ veraz não diz F</text><text x="539" y="68" fill="#b3261e">descarta</text>
+<text x="79" y="152" font-weight="bold" fill="#0b4f8f">Hipótese 2</text><text x="79" y="172">Marta é mentirosa</text>
+<text x="232" y="146">A frase dela é F:</text><text x="232" y="164">tipos diferentes</text><text x="232" y="184" font-weight="bold">Nilo veraz</text>
+<text x="385" y="152">Nilo diz</text><text x="385" y="170">"Marta mente":</text><text x="385" y="188">isso é V</text>
+<text x="539" y="156" font-weight="bold" fill="#2e7d32">✓ combina</text><text x="539" y="176" fill="#2e7d32">fica esta</text>
+</g>
+<text x="310" y="238" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Resposta: Marta é mentirosa e Nilo é veraz</text>
+</svg>
+
+<h3>Associações: a grade de eliminação</h3>
+<p>Nos problemas de associação, cada pessoa tem exatamente uma característica de cada tipo, sem repetir. A ferramenta é uma <strong>grade</strong>: uma linha por pessoa, uma coluna por opção. Pista negativa vira ✗; quando sobra uma só opção na linha (ou na coluna), ela vira ✓ e risca a mesma coluna nas outras linhas.</p>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Joana, Lucas e Mara trabalham, cada um, em um setor diferente: Protocolo, Compras ou TI. Pistas: (1) Joana não trabalha em Compras. (2) Lucas não trabalha em TI nem em Compras. Onde trabalha cada um?</p>
+<ol>
+<li>Pistas na grade: ✗ em Joana–Compras; ✗ em Lucas–TI e Lucas–Compras.</li>
+<li>Lucas ficou só com Protocolo: ✓. Risque Protocolo de Joana e de Mara.</li>
+<li>Joana ficou só com TI: ✓. Risque TI de Mara: sobra Compras, ✓.</li>
+<li>Resposta: Joana, TI; Lucas, Protocolo; Mara, Compras. Confira as duas pistas.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 620 230" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Grade de eliminação do exemplo de Joana, Lucas e Mara nos setores Protocolo, Compras e TI. Linha Joana: Protocolo com X do passo 2, Compras com X da pista 1, TI com visto do passo 3. Linha Lucas: Protocolo com visto do passo 2, Compras e TI com X da pista 2. Linha Mara: Protocolo com X do passo 2, Compras com visto do passo 3, TI com X do passo 3. À direita, os três passos: aplicar as pistas; Lucas só tem Protocolo; Joana só tem TI e Mara fica com Compras.</title>
+<g font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<rect x="10" y="10" width="90" height="36" fill="#17202a"/>
+<rect x="100" y="10" width="80" height="36" fill="#0b4f8f"/><text x="140" y="33">Protocolo</text>
+<rect x="180" y="10" width="80" height="36" fill="#0b4f8f"/><text x="220" y="33">Compras</text>
+<rect x="260" y="10" width="80" height="36" fill="#0b4f8f"/><text x="300" y="33">TI</text>
+</g>
+<g fill="#ffffff" stroke="#455a64">
+<rect x="10" y="46" width="90" height="50"/><rect x="10" y="96" width="90" height="50"/><rect x="10" y="146" width="90" height="50"/>
+</g>
+<g stroke="#455a64">
+<rect x="100" y="46" width="80" height="50" fill="#fdecd9"/><rect x="180" y="46" width="80" height="50" fill="#fdecd9"/><rect x="260" y="46" width="80" height="50" fill="#e4f4ea"/>
+<rect x="100" y="96" width="80" height="50" fill="#e4f4ea"/><rect x="180" y="96" width="80" height="50" fill="#fdecd9"/><rect x="260" y="96" width="80" height="50" fill="#fdecd9"/>
+<rect x="100" y="146" width="80" height="50" fill="#fdecd9"/><rect x="180" y="146" width="80" height="50" fill="#e4f4ea"/><rect x="260" y="146" width="80" height="50" fill="#fdecd9"/>
+</g>
+<g font-size="14" fill="#17202a"><text x="20" y="76">Joana</text><text x="20" y="126">Lucas</text><text x="20" y="176">Mara</text></g>
+<g font-size="18" font-weight="bold" text-anchor="middle">
+<text x="140" y="70" fill="#b3261e">✗</text><text x="220" y="70" fill="#b3261e">✗</text><text x="300" y="70" fill="#2e7d32">✓</text>
+<text x="140" y="120" fill="#2e7d32">✓</text><text x="220" y="120" fill="#b3261e">✗</text><text x="300" y="120" fill="#b3261e">✗</text>
+<text x="140" y="170" fill="#b3261e">✗</text><text x="220" y="170" fill="#2e7d32">✓</text><text x="300" y="170" fill="#b3261e">✗</text>
+</g>
+<g font-size="12" fill="#17202a" text-anchor="middle">
+<text x="140" y="88">passo 2</text><text x="220" y="88">pista 1</text><text x="300" y="88">passo 3</text>
+<text x="140" y="138">passo 2</text><text x="220" y="138">pista 2</text><text x="300" y="138">pista 2</text>
+<text x="140" y="188">passo 2</text><text x="220" y="188">passo 3</text><text x="300" y="188">passo 3</text>
+</g>
+<g font-size="12">
+<text x="358" y="30" font-weight="bold" fill="#b3261e">1. Pistas viram ✗</text>
+<text x="358" y="48" fill="#17202a">Joana: ✗ Compras.</text>
+<text x="358" y="66" fill="#17202a">Lucas: ✗ TI e ✗ Compras.</text>
+<text x="358" y="94" font-weight="bold" fill="#2e7d32">2. Opção única vira ✓</text>
+<text x="358" y="112" fill="#17202a">Lucas só tem Protocolo: ✓.</text>
+<text x="358" y="130" fill="#17202a">Risque Protocolo de Joana e Mara.</text>
+<text x="358" y="158" font-weight="bold" fill="#2e7d32">3. Repita</text>
+<text x="358" y="176" fill="#17202a">Joana só tem TI: ✓.</text>
+<text x="358" y="194" fill="#17202a">Mara: ✗ TI, sobra Compras: ✓.</text>
+</g>
+<text x="10" y="220" font-size="12" fill="#17202a">Cada linha e cada coluna termina com exatamente um ✓.</text>
+</svg>
+
+<h3>Pistas de ordem: fila, andares, dias</h3>
+<p>Quando as pessoas ocupam posições em fila (1º, 2º, 3º...), andares ou dias seguidos, desenhe uma <strong>linha de posições</strong> e leia cada pista com cuidado:</p>
+<ul>
+<li>"Logo acima", "imediatamente depois", "no dia seguinte": as duas formam um <strong>bloco</strong> de posições vizinhas, na ordem dita.</li>
+<li>"Acima de", "antes de" (não necessariamente vizinho): só a ordem importa; pode haver gente entre elas.</li>
+<li>"Não é vizinho de": as duas não ficam lado a lado.</li>
+<li>Comece pela pista que fixa uma posição e pelos blocos: eles só cabem em poucos lugares.</li>
+<li>Se travar, teste os lugares possíveis do bloco, um de cada vez.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Os setores RH, TI, Protocolo, Compras e Jurídico ficam num prédio de 5 andares, um por andar. Pistas: (1) o Protocolo fica no 1º andar; (2) a TI fica no andar imediatamente abaixo do RH; (3) o RH não fica no 5º andar; (4) Compras não fica em andar vizinho ao do Protocolo; (5) o Jurídico fica acima de Compras. Em que andar fica cada setor?</p>
+<ol>
+<li>Protocolo no 1º. O bloco TI–RH (TI embaixo) cabe no 2º–3º, no 3º–4º ou no 4º–5º.</li>
+<li>O RH não fica no 5º: sai o 4º–5º.</li>
+<li>Teste o bloco no 3º–4º: sobram o 2º e o 5º. Compras no 2º é vizinha do Protocolo; Compras no 5º não deixa o Jurídico acima. <strong>Não serve.</strong></li>
+<li>Bloco no 2º–3º: TI no 2º e RH no 3º. Sobram o 4º e o 5º.</li>
+<li>O Jurídico fica acima de Compras: Compras no 4º e Jurídico no 5º.</li>
+<li>Confira as cinco pistas: todas valem.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 620 290" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Dois prédios de 5 andares com as duas tentativas do exemplo. Tentativa A, bloco TI e RH no 3º e no 4º andar, com Protocolo no 1º: sobram o 2º e o 5º; Compras no 2º seria vizinha do Protocolo, e Compras no 5º não deixa o Jurídico acima; não serve. Tentativa B, bloco no 2º e no 3º: TI no 2º, RH no 3º, Compras no 4º e Jurídico no 5º; todas as pistas valem.</title>
+<text x="95" y="22" font-size="14" font-weight="bold" fill="#b3261e" text-anchor="middle">Tentativa A ✗</text>
+<text x="405" y="22" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">Tentativa B ✓</text>
+<g stroke="#455a64">
+<rect x="40" y="40" width="110" height="40" fill="#ffffff"/>
+<rect x="40" y="80" width="110" height="40" fill="#e3eef9"/>
+<rect x="40" y="120" width="110" height="40" fill="#e3eef9"/>
+<rect x="40" y="160" width="110" height="40" fill="#ffffff"/>
+<rect x="40" y="200" width="110" height="40" fill="#efe6f6"/>
+<rect x="350" y="40" width="110" height="40" fill="#e4f4ea"/>
+<rect x="350" y="80" width="110" height="40" fill="#e4f4ea"/>
+<rect x="350" y="120" width="110" height="40" fill="#e3eef9"/>
+<rect x="350" y="160" width="110" height="40" fill="#e3eef9"/>
+<rect x="350" y="200" width="110" height="40" fill="#efe6f6"/>
+</g>
+<g font-size="12" fill="#455a64" text-anchor="end">
+<text x="34" y="65">5º</text><text x="34" y="105">4º</text><text x="34" y="145">3º</text><text x="34" y="185">2º</text><text x="34" y="225">1º</text>
+<text x="344" y="65">5º</text><text x="344" y="105">4º</text><text x="344" y="145">3º</text><text x="344" y="185">2º</text><text x="344" y="225">1º</text>
+</g>
+<g font-size="13" fill="#17202a" text-anchor="middle">
+<text x="95" y="65" fill="#b3261e">?</text><text x="95" y="105" font-weight="bold">RH</text><text x="95" y="145" font-weight="bold">TI</text><text x="95" y="185" fill="#b3261e">?</text><text x="95" y="225">Protocolo</text>
+<text x="405" y="65" font-weight="bold">Jurídico</text><text x="405" y="105" font-weight="bold">Compras</text><text x="405" y="145" font-weight="bold">RH</text><text x="405" y="185" font-weight="bold">TI</text><text x="405" y="225">Protocolo</text>
+</g>
+<g font-size="12">
+<text x="162" y="62" fill="#17202a">Sobram o 2º e o 5º.</text>
+<text x="162" y="90" fill="#b3261e">Compras no 2º:</text>
+<text x="162" y="108" fill="#b3261e">vizinha do</text>
+<text x="162" y="126" fill="#b3261e">Protocolo ✗</text>
+<text x="162" y="154" fill="#b3261e">Compras no 5º:</text>
+<text x="162" y="172" fill="#b3261e">Jurídico não fica</text>
+<text x="162" y="190" fill="#b3261e">acima dela ✗</text>
+<text x="472" y="62" fill="#17202a">Bloco TI–RH no</text>
+<text x="472" y="80" fill="#17202a">2º e no 3º.</text>
+<text x="472" y="108" fill="#2e7d32">Sobram 4º e 5º:</text>
+<text x="472" y="126" fill="#2e7d32">Jurídico acima</text>
+<text x="472" y="144" fill="#2e7d32">de Compras.</text>
+<text x="472" y="172" fill="#17202a">Confira as</text>
+<text x="472" y="190" fill="#17202a">5 pistas ✓</text>
+</g>
+<text x="310" y="272" font-size="12" fill="#17202a" text-anchor="middle">Azul: o bloco TI–RH (TI logo abaixo); roxo: Protocolo, fixo no 1º pela pista 1.</text>
+</svg>
+
+<h3>Duas características ao mesmo tempo</h3>
+<p>Se cada pessoa tem setor <strong>e</strong> turno, não tente pôr tudo numa tabela larga. Faça uma grade para cada característica e uma <strong>lista de ligações</strong>:</p>
+<ul>
+<li>Grade 1: pessoa × setor. Grade 2: pessoa × turno.</li>
+<li>Lista de ligações: as pistas que unem as duas características, como "quem trabalha no RH é da manhã".</li>
+<li>Cada vez que uma pessoa ganha ✓ numa grade, leia a lista de ligações e leve a consequência para a outra grade.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Ana, Beto e Caio trabalham, cada um, em um setor (RH, TI ou Compras) e em um turno (manhã, tarde ou noite), sem repetir. Pistas: (1) quem trabalha no RH é da manhã; (2) Ana trabalha à noite; (3) Beto não trabalha na TI; (4) Caio não trabalha à tarde. Qual é o setor e o turno de cada um?</p>
+<ol>
+<li>Lista de ligações: <strong>RH ↔ manhã</strong> (pista 1).</li>
+<li>Pista 2: Ana ✓ noite. Risque a noite de Beto e de Caio.</li>
+<li>Ligação: Ana é da noite, então Ana não é do RH (✗).</li>
+<li>Pista 4: Caio ✗ tarde; como a noite é de Ana, Caio ✓ manhã, e Beto ✓ tarde.</li>
+<li>Ligação: quem é da manhã é do RH. Caio ✓ RH; risque o RH de Beto.</li>
+<li>Pista 3: Beto ✗ TI; sem RH e sem TI, Beto ✓ Compras, e Ana ✓ TI.</li>
+<li>Resposta: Ana, TI, noite; Beto, Compras, tarde; Caio, RH, manhã.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 620 340" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Duas grades do exemplo de Ana, Beto e Caio, com a lista de ligações RH igual a manhã. Grade pessoa por setor: Ana com X no RH pelo passo 3, visto na TI e X em Compras pelo passo 6; Beto com X no RH pelo passo 5, X na TI pela pista 3 e visto em Compras pelo passo 6; Caio com visto no RH e X na TI e em Compras pelo passo 5. Grade pessoa por turno: Ana com visto na noite pela pista 2 e X na manhã e na tarde pelo passo 2; Beto com X na noite pelo passo 2, visto na tarde e X na manhã pelo passo 4; Caio com X na noite pelo passo 2, X na tarde pela pista 4 e visto na manhã pelo passo 4.</title>
+<text x="154" y="20" font-size="14" font-weight="bold" fill="#0b4f8f" text-anchor="middle">Pessoa × setor</text>
+<text x="469" y="20" font-size="14" font-weight="bold" fill="#6a3d9a" text-anchor="middle">Pessoa × turno</text>
+<g font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<rect x="10" y="30" width="72" height="34" fill="#17202a"/>
+<rect x="82" y="30" width="72" height="34" fill="#0b4f8f"/><text x="118" y="52">RH</text>
+<rect x="154" y="30" width="72" height="34" fill="#0b4f8f"/><text x="190" y="52">TI</text>
+<rect x="226" y="30" width="72" height="34" fill="#0b4f8f"/><text x="262" y="52">Compras</text>
+<rect x="325" y="30" width="72" height="34" fill="#17202a"/>
+<rect x="397" y="30" width="72" height="34" fill="#6a3d9a"/><text x="433" y="52">manhã</text>
+<rect x="469" y="30" width="72" height="34" fill="#6a3d9a"/><text x="505" y="52">tarde</text>
+<rect x="541" y="30" width="72" height="34" fill="#6a3d9a"/><text x="577" y="52">noite</text>
+</g>
+<g stroke="#455a64" fill="#ffffff">
+<rect x="10" y="64" width="72" height="48"/><rect x="10" y="112" width="72" height="48"/><rect x="10" y="160" width="72" height="48"/>
+<rect x="325" y="64" width="72" height="48"/><rect x="325" y="112" width="72" height="48"/><rect x="325" y="160" width="72" height="48"/>
+</g>
+<g stroke="#455a64">
+<rect x="82" y="64" width="72" height="48" fill="#fdecd9"/><rect x="154" y="64" width="72" height="48" fill="#e4f4ea"/><rect x="226" y="64" width="72" height="48" fill="#fdecd9"/>
+<rect x="82" y="112" width="72" height="48" fill="#fdecd9"/><rect x="154" y="112" width="72" height="48" fill="#fdecd9"/><rect x="226" y="112" width="72" height="48" fill="#e4f4ea"/>
+<rect x="82" y="160" width="72" height="48" fill="#e4f4ea"/><rect x="154" y="160" width="72" height="48" fill="#fdecd9"/><rect x="226" y="160" width="72" height="48" fill="#fdecd9"/>
+<rect x="397" y="64" width="72" height="48" fill="#fdecd9"/><rect x="469" y="64" width="72" height="48" fill="#fdecd9"/><rect x="541" y="64" width="72" height="48" fill="#e4f4ea"/>
+<rect x="397" y="112" width="72" height="48" fill="#fdecd9"/><rect x="469" y="112" width="72" height="48" fill="#e4f4ea"/><rect x="541" y="112" width="72" height="48" fill="#fdecd9"/>
+<rect x="397" y="160" width="72" height="48" fill="#e4f4ea"/><rect x="469" y="160" width="72" height="48" fill="#fdecd9"/><rect x="541" y="160" width="72" height="48" fill="#fdecd9"/>
+</g>
+<g font-size="14" fill="#17202a">
+<text x="20" y="93">Ana</text><text x="20" y="141">Beto</text><text x="20" y="189">Caio</text>
+<text x="335" y="93">Ana</text><text x="335" y="141">Beto</text><text x="335" y="189">Caio</text>
+</g>
+<g font-size="17" font-weight="bold" text-anchor="middle">
+<text x="118" y="87" fill="#b3261e">✗</text><text x="190" y="87" fill="#2e7d32">✓</text><text x="262" y="87" fill="#b3261e">✗</text>
+<text x="118" y="135" fill="#b3261e">✗</text><text x="190" y="135" fill="#b3261e">✗</text><text x="262" y="135" fill="#2e7d32">✓</text>
+<text x="118" y="183" fill="#2e7d32">✓</text><text x="190" y="183" fill="#b3261e">✗</text><text x="262" y="183" fill="#b3261e">✗</text>
+<text x="433" y="87" fill="#b3261e">✗</text><text x="505" y="87" fill="#b3261e">✗</text><text x="577" y="87" fill="#2e7d32">✓</text>
+<text x="433" y="135" fill="#b3261e">✗</text><text x="505" y="135" fill="#2e7d32">✓</text><text x="577" y="135" fill="#b3261e">✗</text>
+<text x="433" y="183" fill="#2e7d32">✓</text><text x="505" y="183" fill="#b3261e">✗</text><text x="577" y="183" fill="#b3261e">✗</text>
+</g>
+<g font-size="12" fill="#17202a" text-anchor="middle">
+<text x="118" y="104">passo 3</text><text x="190" y="104">passo 6</text><text x="262" y="104">passo 6</text>
+<text x="118" y="152">passo 5</text><text x="190" y="152">pista 3</text><text x="262" y="152">passo 6</text>
+<text x="118" y="200">passo 5</text><text x="190" y="200">passo 5</text><text x="262" y="200">passo 5</text>
+<text x="433" y="104">passo 2</text><text x="505" y="104">passo 2</text><text x="577" y="104">pista 2</text>
+<text x="433" y="152">passo 4</text><text x="505" y="152">passo 4</text><text x="577" y="152">passo 2</text>
+<text x="433" y="200">passo 4</text><text x="505" y="200">pista 4</text><text x="577" y="200">passo 2</text>
+</g>
+<rect x="10" y="222" width="600" height="108" rx="8" fill="#efe6f6" stroke="#6a3d9a"/>
+<text x="25" y="244" font-size="13" font-weight="bold" fill="#6a3d9a">Lista de ligações: RH ↔ manhã (pista 1)</text>
+<g font-size="12" fill="#17202a">
+<text x="25" y="264">Passo 3: Ana é da noite, então não é do RH.</text>
+<text x="25" y="282">Passo 5: Caio é da manhã, então é do RH (✓); risque o RH de Beto.</text>
+<text x="25" y="300">Passo 6: Beto não é da TI (pista 3) nem do RH: Compras. Ana fica com a TI.</text>
+<text x="25" y="320" font-weight="bold">Ana: TI, noite · Beto: Compras, tarde · Caio: RH, manhã</text>
+</g>
+</svg>
+
+<h3>Mesa circular</h3>
+<ul>
+<li>Os lugares são igualmente espaçados e <strong>todos olham para o centro</strong> da mesa.</li>
+<li><strong>À direita</strong> de uma pessoa é o lugar seguinte no sentido <strong>anti-horário</strong>, visto de cima. <strong>À esquerda</strong> é o sentido horário.</li>
+<li>"Ao lado" (vizinho) vale para os dois lados: direita ou esquerda.</li>
+<li><strong>Diametralmente oposto</strong> é o lugar do outro lado do centro, a meia volta: com 6 lugares, 3 lugares adiante; com 8, 4 adiante. Só existe com número par de lugares.</li>
+<li>Girar a mesa não muda quem está ao lado de quem. Por isso, fixe uma pessoa num lugar e numere os outros a partir dela.</li>
+</ul>
+
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Ana, Bia, Caio, Davi, Edu e Fábio sentam-se em 6 lugares igualmente espaçados ao redor de uma mesa circular. Pistas: (1) Davi está diametralmente oposto a Ana; (2) Bia está imediatamente à direita de Ana; (3) Caio está imediatamente à direita de Davi; (4) Edu não está ao lado de Bia. Quem está imediatamente à direita de Fábio?</p>
+<ol>
+<li>Fixe Ana no lugar 1 e numere os lugares no sentido anti-horário (1, 2, 3, 4, 5, 6).</li>
+<li>Davi, oposto a Ana: 1 + 3 = lugar <strong>4</strong>.</li>
+<li>Bia, à direita de Ana: lugar <strong>2</strong>. Caio, à direita de Davi: lugar <strong>5</strong>.</li>
+<li>Sobram os lugares 3 e 6. O lugar 3 é vizinho de Bia (lugar 2): Edu fica no <strong>6</strong>.</li>
+<li>Fábio fica no lugar <strong>3</strong>. À direita dele está o lugar 4: <strong>Davi</strong>.</li>
+</ol>
+</div>
+
+<svg viewBox="0 0 620 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Mesa circular com 6 lugares numerados no sentido anti-horário a partir de Ana, que está embaixo, no lugar 1. Lugar 2, embaixo à direita: Bia. Lugar 3, em cima à direita: Fábio. Lugar 4, no alto: Davi, ligado a Ana por uma linha tracejada, porque são diametralmente opostos. Lugar 5, em cima à esquerda: Caio. Lugar 6, embaixo à esquerda: Edu. Uma seta curva no centro indica que à direita é o sentido anti-horário. Ao lado do desenho, os seis passos da resolução: à direita de Fábio está Davi, e à esquerda de Ana está Edu.</title>
+<defs><marker id="c05-seta2" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b5562b"/></marker></defs>
+<circle cx="180" cy="165" r="88" fill="#fdecd9" stroke="#b5562b" stroke-width="2"/>
+<line x1="180" y1="264" x2="180" y2="66" stroke="#455a64" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="126" y="124" width="108" height="70" fill="#fdecd9"/>
+<path d="M 135 215 A 62 62 0 0 0 235 195" fill="none" stroke="#b5562b" stroke-width="3" marker-end="url(#c05-seta2)"/>
+<text x="180" y="142" font-size="12" font-weight="bold" fill="#b5562b" text-anchor="middle">à direita =</text>
+<text x="180" y="160" font-size="12" font-weight="bold" fill="#b5562b" text-anchor="middle">anti-horário</text>
+<text x="180" y="184" font-size="12" fill="#455a64" text-anchor="middle">opostos: 1 e 4</text>
+<g stroke-width="2">
+<circle cx="180" cy="292" r="28" fill="#e3eef9" stroke="#0b4f8f"/>
+<circle cx="293" cy="230" r="28" fill="#ffffff" stroke="#455a64"/>
+<circle cx="293" cy="100" r="28" fill="#e4f4ea" stroke="#2e7d32"/>
+<circle cx="180" cy="38" r="28" fill="#e3eef9" stroke="#0b4f8f"/>
+<circle cx="67" cy="100" r="28" fill="#ffffff" stroke="#455a64"/>
+<circle cx="67" cy="230" r="28" fill="#ffffff" stroke="#455a64"/>
+</g>
+<g font-size="12" fill="#455a64" text-anchor="middle">
+<text x="180" y="287">1</text><text x="293" y="225">2</text><text x="293" y="95">3</text><text x="180" y="33">4</text><text x="67" y="95">5</text><text x="67" y="225">6</text>
+</g>
+<g font-size="13" font-weight="bold" fill="#17202a" text-anchor="middle">
+<text x="180" y="304">Ana</text><text x="293" y="242">Bia</text><text x="293" y="112">Fábio</text><text x="180" y="50">Davi</text><text x="67" y="112">Caio</text><text x="67" y="242">Edu</text>
+</g>
+<g font-size="12" fill="#17202a">
+<text x="345" y="40" font-weight="bold">Todos olham para o centro.</text>
+<text x="345" y="66">1. Ana fica no lugar 1.</text>
+<text x="345" y="88">2. Davi, oposto a Ana: lugar 4.</text>
+<text x="345" y="110">3. Bia, à direita de Ana: lugar 2.</text>
+<text x="345" y="132">4. Caio, à direita de Davi: lugar 5.</text>
+<text x="345" y="154">5. Edu não fica ao lado de Bia:</text>
+<text x="345" y="172">o lugar 3 é vizinho dela, então</text>
+<text x="345" y="190">Edu fica no 6.</text>
+<text x="345" y="212">6. Fábio fica no lugar 3.</text>
+<text x="345" y="244" font-weight="bold" fill="#2e7d32">À direita de Fábio: lugar 4,</text>
+<text x="345" y="262" font-weight="bold" fill="#2e7d32">Davi.</text>
+<text x="345" y="290" fill="#455a64">À esquerda de Ana: lugar 6, Edu.</text>
+</g>
+</svg>
+
+<h3>Distribuir em grupos: o que é obrigatório</h3>
+<p>Quando pessoas ou tarefas são divididas em grupos com regras ("não podem ficar juntos", "só pode ficar no grupo A"), <strong>liste todas as divisões possíveis</strong>. O que aparece em todas elas é obrigatório; o que muda de uma para outra não dá para determinar.</p>
+<div class="exemplo">
+<p><strong>Exemplo resolvido.</strong> Seis servidores, Ana, Bia, Caio, Davi, Edu e Fábio, serão divididos em duas equipes de 3, manhã e tarde. Regras: Ana e Bia não ficam na mesma equipe; Caio e Davi ficam juntos; Edu só pode trabalhar de manhã. Quantas divisões são possíveis, e quem fica obrigatoriamente de manhã?</p>
+<ol>
+<li>Caio e Davi juntos de manhã, com Edu: a manhã fecha com Caio, Davi e Edu, e Ana e Bia ficariam juntas à tarde. <strong>Não serve.</strong></li>
+<li>Então Caio e Davi ficam à tarde, com mais uma pessoa. Edu fica de manhã.</li>
+<li>A terceira pessoa da tarde tem de separar Ana e Bia: é Ana ou Bia.</li>
+<li>Divisões: tarde com Caio, Davi e Ana (manhã com Edu, Bia e Fábio) ou tarde com Caio, Davi e Bia (manhã com Edu, Ana e Fábio). São <strong>2</strong>.</li>
+<li>Nas duas, Edu e <strong>Fábio</strong> ficam de manhã: isso é obrigatório. A equipe de Ana e a de Bia não dá para determinar.</li>
+</ol>
+</div>
+
+<h3>Dicas de organização</h3>
+<ul>
+<li>Leia todas as pistas uma vez antes de começar.</li>
+<li>Comece pelas pistas <strong>fortes</strong>: as que fixam uma resposta ou eliminam várias opções de uma vez.</li>
+<li>Toda vez que uma linha da grade ficar com uma única opção, risque essa opção das outras linhas.</li>
+<li>Se travar, escolha uma pessoa com duas opções e teste uma delas. Se der contradição, a certa é a outra.</li>
+<li>No fim, confira a resposta com <strong>cada pista</strong>. Uma pista não usada é sinal de erro.</li>
+<li>Nas alternativas, "não é possível determinar" só é certa quando você acha duas soluções diferentes que respeitam todas as pistas.</li>
+</ul>
+
+<h3>Pegadinhas: errado e certo</h3>
+<p>Na amostra de 39 questões da FCC (2022 a 2025) conferida na auditoria de 22/12/2026, 1 foi de associação lógica. Os enganos abaixo são os que levam às alternativas erradas das questões deste capítulo.</p>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "Sônia fica logo abaixo de Tiago, então pode haver alguém entre os dois". ✔ <strong>Certo:</strong> "logo abaixo" forma bloco de andares vizinhos; só "abaixo de" admite gente no meio.</li>
+<li>✘ <strong>Errado:</strong> "à direita de quem está na mesa é o sentido horário". ✔ <strong>Certo:</strong> todos olham para o centro; a direita de cada um é o sentido anti-horário, visto de cima.</li>
+<li>✘ <strong>Errado:</strong> "diametralmente oposto é o vizinho do vizinho". ✔ <strong>Certo:</strong> é a meia volta: 3 lugares adiante numa mesa de 6, 4 numa mesa de 8.</li>
+<li>✘ <strong>Errado:</strong> "o mentiroso disse 'A e B'; então A é falso e B é falso". ✔ <strong>Certo:</strong> a frase inteira é falsa: basta A ser falso ou B ser falso.</li>
+<li>✘ <strong>Errado:</strong> "achei uma solução, logo não preciso conferir as outras pistas". ✔ <strong>Certo:</strong> volte a cada pista; uma que ficou sem uso costuma esconder o erro.</li>
+<li>✘ <strong>Errado:</strong> "não consegui decidir, então a resposta é 'não é possível determinar'". ✔ <strong>Certo:</strong> só marque isso depois de achar duas soluções diferentes que obedecem a todas as pistas.</li>
+</ul>
+</div>
+
+<div class="resumo">
+<ul>
+<li>Verdades e mentiras: liste as hipóteses e teste cada uma contra a regra do enunciado.</li>
+<li>Duas frases que se contradizem: uma é V e a outra é F; isso fixa as demais.</li>
+<li>Veraz sempre diz V; mentiroso sempre diz F, e a frase dele é falsa inteira.</li>
+<li>Associação: grade pessoa × opção; ✗ das pistas, ✓ da opção única, que risca a coluna nas outras linhas.</li>
+<li>Duas características: uma grade para cada uma e a lista de ligações entre elas.</li>
+<li>Ordem: "logo acima" forma bloco; "acima de" só dá a ordem. Comece pelo que é fixo e pelos blocos.</li>
+<li>Mesa circular: todos olham para o centro; direita = anti-horário; oposto = meia volta.</li>
+<li>Grupos: liste todas as divisões; obrigatório é o que aparece em todas.</li>
+<li>Confira a resposta com todas as pistas.</li>
+</ul>
+</div>
