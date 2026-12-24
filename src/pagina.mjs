@@ -178,13 +178,13 @@ const milhar = (n) => n.toLocaleString('pt-BR');
 
 function cartaoBanco(b, nome, nivel) {
   const de = `<span class="oculto"> de ${escapar(nome)}</span>`;
-  const caiu = b.jaCaiu ? `${milhar(b.jaCaiu)} já caíram em prova` : 'só inéditas por enquanto';
+  const caiu = b.jaCaiu ? `${milhar(b.jaCaiu)} já caíram em prova` : b.provas ? 'as de prova real ficam na página ao lado' : 'só inéditas por enquanto';
   return `<article class="cartao destaque">
 <p class="topo"><span class="uf">Banco de questões</span></p>
 <${nivel}>Todas as questões, por item do edital</${nivel}>
 <ul class="fatos"><li>${milhar(b.questoes)} questões comentadas (${milhar(b.novas)} novas com esquema)</li><li>Filtros por matéria, item do edital, dificuldade e já caiu ou inédita (${caiu})</li></ul>
 <p class="nota">O banco, os PDFs e os simulados pedem a senha das apostilas.</p>
-<div class="acoes"><a class="botao" href="apostilas/${escapar(b.arquivo)}">Abrir o banco de questões${de}</a></div>
+<div class="acoes"><a class="botao" href="apostilas/${escapar(b.arquivo)}">Abrir o banco de questões${de}</a>${b.provas ? `\n<a class="secundario" href="apostilas/${escapar(b.provas.arquivo)}">${milhar(b.provas.questoes)} questões de provas reais${de}</a>` : ''}</div>
 </article>`;
 }
 
@@ -197,7 +197,7 @@ function cartoesDePreparo(apostilas, concursos, bancos = []) {
 <h3>${escapar(c.nome)}</h3>
 <p class="nota">${escapar(c.nota)}</p>
 <ul class="fatos"><li>${quantas} ${quantas === 1 ? 'apostila' : 'apostilas'} com simulado</li>${banco ? `<li>Banco com ${milhar(banco.questoes)} questões</li>` : ''}</ul>
-<div class="acoes"><a class="botao" href="preparo-${escapar(c.id)}.html">Ver apostilas${de}</a>${banco ? `\n<a class="secundario" href="apostilas/${escapar(banco.arquivo)}">Banco de questões${de}</a>` : ''}</div>
+<div class="acoes"><a class="botao" href="preparo-${escapar(c.id)}.html">Ver apostilas${de}</a>${banco ? `\n<a class="secundario" href="apostilas/${escapar(banco.arquivo)}">Banco de questões${de}</a>` : ''}${banco?.provas ? `\n<a class="secundario" href="apostilas/${escapar(banco.provas.arquivo)}">Provas reais${de}</a>` : ''}</div>
 </article>`;
   });
   return `<div class="grade">${cartoes.join('\n')}</div>`;

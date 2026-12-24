@@ -139,6 +139,9 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
   await writeFile(path.join(destino, 'banco.json'), `${JSON.stringify(listaBancos, null, 2)}\n`, 'utf8');
   await writeFile(path.join(destino, 'baixar.html'), await montarBaixar(chave, lista), 'utf8');
   await writeFile(path.join(destino, 'lista.json'), `${JSON.stringify(lista, null, 2)}\n`, 'utf8');
+  // Provas reais (provas.mjs): são geradas fora daqui, a partir de um JSON que não entra no git. Ficam.
+  const provas = await readFile(path.join(destino, 'provas.json'), 'utf8').then(JSON.parse).catch(() => []);
+  if (provas.length) ['provas.json', ...provas.map((p) => p.arquivo)].forEach((nome) => escritos.add(nome));
   // Some o que não é mais publicado (ex.: PDF em claro de antes do cofre).
   for (const nome of await readdir(destino)) if (!escritos.has(nome)) await rm(path.join(destino, nome));
 }
