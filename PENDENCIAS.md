@@ -13,6 +13,6 @@ Cada item tem de ter dono do próximo passo: **dono** (decidir) ou **Claude** (f
 | 2026-12-22 | Link salvo de concurso encerrado dá erro 404 | Corrigir | Claude |
 | 2026-12-22 | Classificador pode esconder cargo "Agente" ou "Assistente" de nível superior | Decidir se muda a regra | dono |
 | 2026-12-23 | Qual é a prefeitura que o dono vai prestar | Informar o nome | dono |
-| 2026-12-23 | Apostilas 13 a 17 (só Câmara): auditar agora ou depois | Decidir | dono |
+| 2026-12-24 | Apostilas 13 a 17 no estilo da banca: poucas questões fáceis (13 sem níveis), poucas com afirmativas I a III, sem quadros "errado → certo" | Dizer se quer completar | dono |
 | 2026-12-23 | Questões quase copiadas da prova ficaram visíveis no rascunho do PR 83 (fora do site e da main) | Dizer se quer tentar apagar | dono |
 | 2026-12-23 | Proteção da branch main (impedir mesclar com teste falhando) | Autorizar ("proteja a main") | dono |
