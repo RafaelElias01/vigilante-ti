@@ -587,32 +587,32 @@
   {
     "id": "X040",
     "capitulo": "04-orm-na-pratica",
-    "dificuldade": "dificil",
-    "enunciado": "Sobre EntityManager.merge(obj), em que obj está desanexado, é correto afirmar:",
+    "dificuldade": "media",
+    "enunciado": "Em um @OneToMany da JPA, declarar cascade = CascadeType.ALL equivale a propagar do pai para os filhos as operações",
     "alternativas": [
-      "torna o próprio obj gerenciado e não retorna valor algum.",
-      "ignora a versão do objeto e sempre sobrescreve o banco.",
-      "só funciona com objetos que nunca foram gravados antes.",
-      "copia o estado para uma instância gerenciada e devolve essa instância.",
-      "apaga a linha do banco e insere outra com nova chave primária."
+      "PERSIST, MERGE e REMOVE, deixando REFRESH e DETACH de fora.",
+      "PERSIST, MERGE, REMOVE, REFRESH e DETACH.",
+      "FIND, PERSIST, UPDATE e DELETE, como em um cadastro comum.",
+      "apenas REMOVE, que também apaga o filho retirado da coleção.",
+      "COMMIT, ROLLBACK e FLUSH, que são controlados pela transação."
     ],
-    "correta": 3,
-    "comentario": "Certa: \"copia o estado para uma instância gerenciada e devolve essa instância.\" O argumento continua desanexado. Sobre as demais: \"torna o próprio obj gerenciado e não retorna valor algum.\": Ele retorna a instância gerenciada. \"ignora a versão do objeto e sempre sobrescreve o banco.\": Com @Version, a cópia desatualizada gera OptimisticLockException. \"só funciona com objetos que nunca foram gravados antes.\": É justamente para reanexar estado existente. \"apaga a linha do banco e insere outra com nova chave primária.\": merge não recria a linha dessa forma."
+    "correta": 1,
+    "comentario": "Certa: \"PERSIST, MERGE, REMOVE, REFRESH e DETACH.\" São os cinco tipos que ALL reúne na Jakarta Persistence 3.1. Sobre as demais: \"PERSIST, MERGE e REMOVE, deixando REFRESH e DETACH de fora.\": ALL inclui também REFRESH e DETACH. \"FIND, PERSIST, UPDATE e DELETE, como em um cadastro comum.\": Não são tipos de cascade: CascadeType não tem FIND, UPDATE nem DELETE. \"apenas REMOVE, que também apaga o filho retirado da coleção.\": Apagar o filho retirado é papel de orphanRemoval, e ALL não se limita a REMOVE. \"COMMIT, ROLLBACK e FLUSH, que são controlados pela transação.\": São operações de transação e de contexto, não tipos de cascade."
   },
   {
     "id": "X041",
     "capitulo": "04-orm-na-pratica",
     "dificuldade": "media",
-    "enunciado": "Dentro de uma transação, um objeto gerenciado tem um atributo alterado por um setter, sem outra chamada. No commit:",
+    "enunciado": "Um atributo @Id é anotado apenas com @GeneratedValue, sem o elemento strategy. A estratégia de geração adotada é",
     "alternativas": [
-      "nada é gravado, pois falta chamar o método update.",
-      "ocorre erro, pois entidades gerenciadas são imutáveis.",
-      "é inserida uma segunda linha com o valor novo.",
-      "a alteração é detectada e gravada no banco.",
-      "o objeto passa para o estado removed e é apagado."
+      "IDENTITY, baseada em coluna de identidade do banco.",
+      "SEQUENCE, baseada em uma sequência criada no banco de dados.",
+      "TABLE, que reserva os valores em uma tabela auxiliar.",
+      "UUID, introduzida como novo padrão na versão 3.1 da especificação.",
+      "AUTO, em que o provedor escolhe como gerar."
     ],
-    "correta": 3,
-    "comentario": "Certa: \"a alteração é detectada e gravada no banco.\" É o dirty checking sobre entidades gerenciadas. Sobre as demais: \"nada é gravado, pois falta chamar o método update.\": Não é necessário um update explícito. \"ocorre erro, pois entidades gerenciadas são imutáveis.\": Elas podem ser alteradas. \"é inserida uma segunda linha com o valor novo.\": A alteração vira UPDATE na linha existente. \"o objeto passa para o estado removed e é apagado.\": Alterar não remove."
+    "correta": 4,
+    "comentario": "Certa: \"AUTO, em que o provedor escolhe como gerar.\" AUTO é o padrão da anotação. Sobre as demais: \"IDENTITY, baseada em coluna de identidade do banco.\": IDENTITY existe, mas precisa ser declarada. \"SEQUENCE, baseada em uma sequência criada no banco de dados.\": SEQUENCE precisa ser declarada; só com AUTO o provedor poderia optar por ela. \"TABLE, que reserva os valores em uma tabela auxiliar.\": TABLE precisa ser declarada. \"UUID, introduzida como novo padrão na versão 3.1 da especificação.\": UUID é novidade da 3.1, mas não virou o padrão."
   },
   {
     "id": "X042",
@@ -677,46 +677,226 @@
   {
     "id": "X046",
     "capitulo": "04-orm-na-pratica",
-    "dificuldade": "media",
-    "enunciado": "Sobre JPQL, é correto afirmar que a consulta é escrita com:",
+    "dificuldade": "dificil",
+    "enunciado": "Um programa chama entityManager.remove(obj), em que obj é uma entidade desanexada. Segundo a Jakarta Persistence 3.1, o resultado é",
     "alternativas": [
-      "apenas métodos Java encadeados, sem texto.",
-      "nomes de entidades e de seus atributos.",
-      "os números das colunas retornadas pelo driver.",
-      "nomes físicos das tabelas e colunas do banco.",
-      "arquivos XML que descrevem cada junção."
+      "um erro: IllegalArgumentException ou falha no commit.",
+      "a exclusão da linha no commit, como ocorre com uma entidade gerenciada.",
+      "a reanexação automática do objeto e, em seguida, a exclusão da linha.",
+      "nada, pois a chamada é ignorada em silêncio pelo provedor de persistência.",
+      "a passagem do objeto ao estado new, pronto para um persist posterior."
     ],
-    "correta": 1,
-    "comentario": "Certa: \"nomes de entidades e de seus atributos.\" Ela opera sobre o modelo de objetos. Sobre as demais: \"apenas métodos Java encadeados, sem texto.\": Essa é a Criteria API. \"os números das colunas retornadas pelo driver.\": JPQL não referencia posições de colunas. \"nomes físicos das tabelas e colunas do banco.\": Isso é SQL nativo. \"arquivos XML que descrevem cada junção.\": XML pode descrever mapeamento, não é a linguagem."
+    "correta": 0,
+    "comentario": "Certa: \"um erro: IllegalArgumentException ou falha no commit.\" A especificação manda lançar IllegalArgumentException no remove (ou o commit falha). Sobre as demais: \"a exclusão da linha no commit, como ocorre com uma entidade gerenciada.\": Só a entidade gerenciada é apagada assim. \"a reanexação automática do objeto e, em seguida, a exclusão da linha.\": O remove não reanexa; para isso existe o merge, que devolve outra instância. \"nada, pois a chamada é ignorada em silêncio pelo provedor de persistência.\": Não é ignorada: é erro. \"a passagem do objeto ao estado new, pronto para um persist posterior.\": O remove não transforma desanexada em nova."
   },
   {
     "id": "X047",
     "capitulo": "04-orm-na-pratica",
-    "dificuldade": "dificil",
-    "enunciado": "Em um mapeamento bidirecional entre Secretaria e Servidor, o atributo que leva mappedBy é:",
+    "dificuldade": "media",
+    "enunciado": "Em uma rotina com muitos conflitos de gravação, a equipe quer travar a linha no banco enquanto a transação trabalha com ela. Na JPA, usa-se",
     "alternativas": [
-      "nenhum, pois o padrão exige tabela associativa.",
-      "o @ManyToOne em Servidor, que é o lado dono.",
-      "a coleção em Secretaria, que é o lado inverso.",
-      "o campo @Id das duas entidades envolvidas.",
-      "os dois lados, para que ambos gravem a relação."
+      "apenas o atributo @Version, que impede a leitura da linha por outros.",
+      "o atributo @Transient, que retém o valor somente em memória.",
+      "o fetch = FetchType.EAGER, que reserva a linha na consulta.",
+      "bloqueio pessimista (PESSIMISTIC_WRITE).",
+      "o método detach, que isola o objeto das demais transações."
     ],
-    "correta": 2,
-    "comentario": "Certa: \"a coleção em Secretaria, que é o lado inverso.\" O lado N, com a chave estrangeira, é o dono. Sobre as demais: \"nenhum, pois o padrão exige tabela associativa.\": Há chave estrangeira no lado N. \"o @ManyToOne em Servidor, que é o lado dono.\": mappedBy não existe no @ManyToOne. \"o campo @Id das duas entidades envolvidas.\": Identificador não define o dono. \"os dois lados, para que ambos gravem a relação.\": Só o lado inverso o declara."
+    "correta": 3,
+    "comentario": "Certa: \"bloqueio pessimista (PESSIMISTIC_WRITE).\" O bloqueio pessimista trava a linha no banco e convém quando o conflito é frequente. Sobre as demais: \"apenas o atributo @Version, que impede a leitura da linha por outros.\": @Version é controle otimista: não trava, só confere a versão ao gravar. \"o atributo @Transient, que retém o valor somente em memória.\": @Transient marca campo não persistente. \"o fetch = FetchType.EAGER, que reserva a linha na consulta.\": EAGER só define quando carregar, não trava nada. \"o método detach, que isola o objeto das demais transações.\": detach tira o objeto do contexto e não trava linha nenhuma."
   },
   {
     "id": "X048",
     "capitulo": "04-orm-na-pratica",
-    "dificuldade": "media",
-    "enunciado": "A diferença entre Active Record e Data Mapper é que no Active Record:",
+    "dificuldade": "dificil",
+    "enunciado": "Sobre o cache de segundo nível na Jakarta Persistence, é correto afirmar:",
     "alternativas": [
-      "não há relação entre classes e tabelas do banco relacional.",
-      "as consultas só podem ser feitas por procedimentos armazenados.",
-      "o objeto de domínio não sabe que existe um banco de dados.",
-      "o próprio objeto de domínio tem os métodos que gravam no banco.",
-      "toda gravação exige um EntityManager injetado pela aplicação."
+      "é obrigatório e substitui o contexto de persistência em toda aplicação.",
+      "dura somente enquanto durar o contexto de persistência que o criou.",
+      "é opcional e pode devolver dado desatualizado.",
+      "garante que os dados lidos sejam sempre os mais recentes do banco.",
+      "só armazena as instruções SQL geradas, nunca os dados das entidades."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"é opcional e pode devolver dado desatualizado.\" A especificação não obriga o provedor a oferecê-lo, e o banco pode mudar sem o cache saber. Sobre as demais: \"é obrigatório e substitui o contexto de persistência em toda aplicação.\": Não é obrigatório e não substitui o contexto, que é o primeiro nível. \"dura somente enquanto durar o contexto de persistência que o criou.\": Essa é a vida do cache de primeiro nível. \"garante que os dados lidos sejam sempre os mais recentes do banco.\": O risco é justamente a leitura de dado velho. \"só armazena as instruções SQL geradas, nunca os dados das entidades.\": Ele é um armazenamento local de dados de entidades."
+  },
+  {
+    "id": "X049",
+    "capitulo": "01-xp",
+    "dificuldade": "facil",
+    "enunciado": "No XP, a prática de toda a equipe escrever o código no mesmo estilo, o que ajuda a propriedade coletiva, chama-se",
+    "alternativas": [
+      "metáfora do sistema.",
+      "integração contínua.",
+      "padrão de codificação.",
+      "refatoração do código.",
+      "releases curtos e frequentes."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"padrão de codificação.\" Com o mesmo estilo, qualquer par consegue mexer em qualquer parte do código. Sobre as demais: \"metáfora do sistema.\": Metáfora é a visão comum de como o sistema funciona. \"integração contínua.\": É integrar e testar várias vezes ao dia. \"refatoração do código.\": É melhorar a estrutura sem mudar o comportamento. \"releases curtos e frequentes.\": É entregar software funcionando com frequência."
+  },
+  {
+    "id": "X050",
+    "capitulo": "01-xp",
+    "dificuldade": "facil",
+    "enunciado": "A prática do XP em que um representante do negócio faz parte da equipe e responde dúvidas na hora é a de",
+    "alternativas": [
+      "cliente presente.",
+      "programação em par.",
+      "propriedade coletiva.",
+      "jogo do planejamento.",
+      "ritmo sustentável."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"cliente presente.\" Em inglês, On-site Customer. Sobre as demais: \"programação em par.\": São dois programadores no mesmo computador. \"propriedade coletiva.\": Trata de quem pode alterar o código. \"jogo do planejamento.\": É a divisão entre prioridade (cliente) e estimativa (programadores), não a presença diária. \"ritmo sustentável.\": Trata de evitar a hora extra constante."
+  },
+  {
+    "id": "X051",
+    "capitulo": "01-xp",
+    "dificuldade": "media",
+    "enunciado": "Sobre a segunda edição de Extreme Programming Explained, considere: I. As práticas foram divididas em primárias e corolárias. II. As práticas primárias podem ser adotadas uma de cada vez, em qualquer ordem. III. O respeito já era um dos quatro valores da primeira edição. Está correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "I e II, apenas.",
+      "III, apenas.",
+      "II e III, apenas.",
+      "I, II e III."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"I e II, apenas.\" III está errada: o respeito é o valor novo; os quatro antigos são comunicação, simplicidade, feedback e coragem. Sobre as demais: \"I, apenas.\": II também está correta. \"III, apenas.\": III é a errada. \"II e III, apenas.\": III está errada e I está correta. \"I, II e III.\": III está errada."
+  },
+  {
+    "id": "X052",
+    "capitulo": "02-mapeamento-objeto-relacional",
+    "dificuldade": "facil",
+    "enunciado": "No mapeamento objeto-relacional básico, um objeto (instância de uma classe persistente) corresponde, no banco, a",
+    "alternativas": [
+      "uma tabela.",
+      "uma coluna.",
+      "uma chave estrangeira.",
+      "um esquema do banco.",
+      "uma linha."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"uma linha.\" Classe vira tabela, objeto vira linha e atributo simples vira coluna. Sobre as demais: \"uma tabela.\": A tabela corresponde à classe. \"uma coluna.\": A coluna corresponde a um atributo simples. \"uma chave estrangeira.\": Ela representa a referência a outro objeto. \"um esquema do banco.\": Um esquema reúne várias tabelas."
+  },
+  {
+    "id": "X053",
+    "capitulo": "02-mapeamento-objeto-relacional",
+    "dificuldade": "facil",
+    "enunciado": "A classe Cliente tem um atributo do tipo Endereco, objeto pequeno e sem identidade própria. Pelo padrão Embedded Value (@Embeddable na JPA), o endereço é gravado",
+    "alternativas": [
+      "em uma tabela própria, com chave primária.",
+      "em colunas da tabela de Cliente.",
+      "em uma tabela associativa entre os dois.",
+      "em uma coluna discriminadora da tabela.",
+      "somente em memória, sem ir para o banco."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"em colunas da tabela de Cliente.\" Os atributos do objeto embutido viram colunas na tabela do dono. Sobre as demais: \"em uma tabela própria, com chave primária.\": Objeto embutido não tem identidade nem chave própria. \"em uma tabela associativa entre os dois.\": Tabela associativa serve ao N-N. \"em uma coluna discriminadora da tabela.\": A discriminadora indica a subclasse na tabela única. \"somente em memória, sem ir para o banco.\": Isso é o efeito de @Transient."
+  },
+  {
+    "id": "X054",
+    "capitulo": "02-mapeamento-objeto-relacional",
+    "dificuldade": "media",
+    "enunciado": "Sobre herança na Jakarta Persistence 3.1, considere: I. Sem indicar a estratégia, vale SINGLE_TABLE. II. O suporte a TABLE_PER_CLASS é obrigatório para todo provedor. III. Na tabela única, as colunas dos atributos das subclasses precisam aceitar NULL. Está correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "II, apenas.",
+      "I e III, apenas.",
+      "II e III, apenas.",
+      "I, II e III."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"I e III, apenas.\" II está errada: a especificação obriga SINGLE_TABLE e JOINED; TABLE_PER_CLASS é opcional. Sobre as demais: \"I, apenas.\": III também está correta. \"II, apenas.\": II é a errada. \"II e III, apenas.\": II está errada e I está correta. \"I, II e III.\": II está errada."
+  },
+  {
+    "id": "X055",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "facil",
+    "enunciado": "Os cartões CRC, usados em equipes XP para projetar objetos em grupo, registram",
+    "alternativas": [
+      "código, revisão e compilação de cada módulo.",
+      "cliente, requisito e contrato de cada entrega.",
+      "custo, risco e cronograma de cada história do usuário.",
+      "classe, responsabilidades e colaboradores.",
+      "casos de teste, resultados e cobertura de cada classe."
     ],
     "correta": 3,
-    "comentario": "Certa: \"o próprio objeto de domínio tem os métodos que gravam no banco.\" No Data Mapper a persistência fica em um objeto separado. Sobre as demais: \"não há relação entre classes e tabelas do banco relacional.\": Em geral a classe corresponde a uma tabela. \"as consultas só podem ser feitas por procedimentos armazenados.\": Não há essa restrição. \"o objeto de domínio não sabe que existe um banco de dados.\": Essa é a característica do Data Mapper. \"toda gravação exige um EntityManager injetado pela aplicação.\": EntityManager é da JPA, um Data Mapper."
+    "comentario": "Certa: \"classe, responsabilidades e colaboradores.\" A sigla vem de Class, Responsibilities, Collaborators. Sobre as demais: \"código, revisão e compilação de cada módulo.\": Não é o significado da sigla. \"cliente, requisito e contrato de cada entrega.\": CRC trata de projeto de objetos, não de contrato. \"custo, risco e cronograma de cada história do usuário.\": Não é técnica de estimativa. \"casos de teste, resultados e cobertura de cada classe.\": Não registra testes."
+  },
+  {
+    "id": "X056",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "facil",
+    "enunciado": "No XP, os testes de unidade são escritos",
+    "alternativas": [
+      "pelos programadores, antes do código.",
+      "pelo cliente, ao final de cada versão.",
+      "por uma equipe de qualidade separada.",
+      "pelo tracker, depois da integração.",
+      "pelo coach, somente quando há defeitos."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"pelos programadores, antes do código.\" É o teste antes (test-first); código sem teste não é liberado. Sobre as demais: \"pelo cliente, ao final de cada versão.\": O cliente define os testes de aceitação, não os de unidade. \"por uma equipe de qualidade separada.\": No XP não se entrega o teste a outra equipe. \"pelo tracker, depois da integração.\": O tracker acompanha métricas. \"pelo coach, somente quando há defeitos.\": O coach orienta a equipe."
+  },
+  {
+    "id": "X057",
+    "capitulo": "03-xp-planejamento-e-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre o planejamento no XP, segundo Don Wells, considere: I. Uma história estimada em menos de uma semana ideal deve ser dividida. II. Na iteração, as histórias são quebradas em tarefas de 1 a 3 dias ideais. III. Das quatro variáveis do projeto, a qualidade não é sacrificada na negociação. Está correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "II, apenas.",
+      "I e III, apenas.",
+      "II e III, apenas.",
+      "I, II e III."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"II e III, apenas.\" I está errada: abaixo de uma semana, juntam-se histórias; divide-se a que passa de três. Sobre as demais: \"I, apenas.\": I é a errada. \"II, apenas.\": III também está correta. \"I e III, apenas.\": I está errada e II está correta. \"I, II e III.\": I está errada."
+  },
+  {
+    "id": "X058",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "Em uma entidade JPA, a anotação que marca o atributo correspondente à chave primária é",
+    "alternativas": [
+      "@Entity.",
+      "@Table.",
+      "@Column.",
+      "@Version.",
+      "@Id."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"@Id.\" Toda entidade precisa de chave primária, marcada com @Id. Sobre as demais: \"@Entity.\": Marca a classe como entidade. \"@Table.\": Indica a tabela. \"@Column.\": Ajusta uma coluna. \"@Version.\": Marca o atributo de controle otimista."
+  },
+  {
+    "id": "X059",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "Um atributo de uma entidade JPA não deve ser gravado no banco. A anotação indicada é",
+    "alternativas": [
+      "@Embedded.",
+      "@Transient.",
+      "@Embeddable.",
+      "@JoinColumn.",
+      "@GeneratedValue."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"@Transient.\" O atributo anotado não é persistente. Sobre as demais: \"@Embedded.\": Grava um objeto embutido nas colunas da entidade dona. \"@Embeddable.\": Declara uma classe que pode ser embutida. \"@JoinColumn.\": Define a coluna da chave estrangeira. \"@GeneratedValue.\": Define a geração da chave."
+  },
+  {
+    "id": "X060",
+    "capitulo": "04-orm-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre o EntityManager, considere: I. persist deixa uma entidade nova no estado desanexado. II. Alterações em uma entidade desanexada são gravadas sozinhas no commit. III. find busca uma entidade pela chave primária. Está correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "I e II, apenas.",
+      "III, apenas.",
+      "II e III, apenas.",
+      "I, II e III."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"III, apenas.\" persist torna a entidade gerenciada, e a desanexada não é acompanhada pelo contexto. Sobre as demais: \"I, apenas.\": I está errada: persist gera entidade gerenciada. \"I e II, apenas.\": I e II estão erradas. \"II e III, apenas.\": II está errada. \"I, II e III.\": I e II estão erradas."
   }
 ]

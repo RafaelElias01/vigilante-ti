@@ -107,6 +107,16 @@
 <h3>Backup</h3>
 <p>O <strong>Xen Orchestra</strong> faz backup <strong>sem agente</strong> nas VMs: snapshots rotativos, backup completo e incremental, replicação e restauração de arquivos, em destinos NFS, SMB ou compatíveis com S3. Todo tipo de backup parte de um <strong>snapshot</strong>, então a VM pode continuar ligada; desligá-la antes (backup "offline") é uma opção para garantir a consistência do disco. Os metadados do pool também devem ser salvos (<code>xe pool-dump-database</code>).</p>
 
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o dom0 é o hipervisor". ✔ <strong>Certo:</strong> o hipervisor é o Xen; o dom0 é o domínio de controle que roda sobre ele.</li>
+<li>✘ <strong>Errado:</strong> "o Xen é de tipo 2". ✔ <strong>Certo:</strong> é de tipo 1: arranca direto no hardware.</li>
+<li>✘ <strong>Errado:</strong> "SR local serve para HA". ✔ <strong>Certo:</strong> a HA exige armazenamento compartilhado.</li>
+<li>✘ <strong>Errado:</strong> "na atualização do pool, os membros vão primeiro". ✔ <strong>Certo:</strong> o master (coordenador) vem primeiro.</li>
+</ul>
+</div>
+
 <div class="atencao">
 <ul>
 <li>Xen é tipo 1; o dom0 é o domínio de controle, não o hipervisor.</li>

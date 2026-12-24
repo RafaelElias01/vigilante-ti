@@ -151,12 +151,14 @@ watchEffect(() =&gt; console.log('effect', x.value))</code></pre>
 <h3>Além do componente: rotas e estado compartilhado</h3>
 <p><strong>Vue Router</strong> troca componentes conforme o endereço, sem recarregar a página (SPA). <strong>Pinia</strong> é a biblioteca de estado compartilhado recomendada. <code>provide</code> e <code>inject</code> entregam um valor a descendentes distantes sem repassar props em cada nível.</p>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>Não há aqui contagem de quantas vezes a FCC cobrou cada ponto; os erros abaixo são os que o formato de múltipla escolha permite montar.</p>
 <div class="atencao">
 <ul>
-<li>No script, o valor de um <code>ref</code> está em <code>.value</code>; no template, o ref principal dispensa.</li>
-<li><code>v-show</code> mantém o elemento no DOM; <code>v-if</code> o remove.</li>
-<li><code>computed</code> tem cache; método não tem.</li>
-<li>O filho não altera a prop: emite um evento e o pai decide.</li>
+<li>✘ <strong>Errado:</strong> "no <code>script</code>, o <code>ref</code> é lido sem <code>.value</code>". ✔ <strong>Certo:</strong> no script usa-se <code>.value</code>; no template, o ref principal dispensa.</li>
+<li>✘ <strong>Errado:</strong> "<code>v-show</code> remove o elemento do DOM". ✔ <strong>Certo:</strong> <code>v-show</code> só o esconde; quem remove é <code>v-if</code>.</li>
+<li>✘ <strong>Errado:</strong> "um método tem cache como <code>computed</code>". ✔ <strong>Certo:</strong> só <code>computed</code> tem cache.</li>
+<li>✘ <strong>Errado:</strong> "o filho altera a prop recebida". ✔ <strong>Certo:</strong> o filho emite um evento e o pai decide.</li>
 </ul>
 </div>
 

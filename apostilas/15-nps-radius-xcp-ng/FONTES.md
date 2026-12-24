@@ -54,3 +54,8 @@ Páginas baixadas nesta data com curl e conferidas por busca no texto (trechos p
 - .../nps/nps-top : "You can also configure RADIUS clients by specifying an IP address range." (sem citar edição)
 - https://docs.xcp-ng.org/vms/vm-lifecycle/ : clone ou cópia: "The source VM must be halted" (ou usar um snapshot da VM ligada como origem).
 
+
+## Estilo da banca, 24/12/2026
+
+- https://docs.xcp-ng.org/appendix/cli_reference/ (lida em 24/12/2026 com a ferramenta de leitura de páginas; só os primeiros 100 mil caracteres): `host-disable` impede que novas VMs iniciem no host; `host-evacuate` migra ao vivo as VMs em execução para outros hosts adequados do pool, depois do `host-disable`; `host-enable` volta a permitir novas VMs.
+- As demais questões e quadros repetem fatos já anotados acima e nos capítulos.

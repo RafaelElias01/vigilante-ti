@@ -106,6 +106,18 @@ sn: Silva
 uid: ana</code></pre>
 <p>Uma entrada vem separada da seguinte por linha em branco. Para alterar, usa-se <code>changetype</code> (add, delete, modify, modrdn; <code>moddn</code> é sinônimo de modrdn). Dois pontos duplos (<code>::</code>) indicam valor em <strong>base64</strong>, que é codificação e <strong>não</strong> cifra.</p>
 
+<h3>Pegadinhas: errado e certo</h3>
+<table>
+<thead><tr><th>Errado (a troca que engana)</th><th>Certo</th></tr></thead>
+<tbody>
+<tr><td>✗ LDAP é um banco de dados ou um produto da Microsoft</td><td>✓ É um protocolo aberto; quem guarda os dados é o servidor de diretório</td></tr>
+<tr><td>✗ O DN se lê da raiz para a folha</td><td>✓ O DN vai da folha para a raiz</td></tr>
+<tr><td>✗ A pesquisa de um nível inclui a entrada base</td><td>✓ Só os filhos diretos</td></tr>
+<tr><td>✗ Há uma operação Read para ler uma entrada</td><td>✓ Lê-se com Search de escopo base</td></tr>
+<tr><td>✗ Base64 no LDIF protege o valor</td><td>✓ É codificação, não cifra</td></tr>
+</tbody>
+</table>
+
 <div class="atencao">
 <ul>
 <li>LDAP é protocolo, não banco de dados.</li>

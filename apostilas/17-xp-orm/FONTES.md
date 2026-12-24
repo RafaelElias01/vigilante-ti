@@ -40,3 +40,8 @@ Páginas baixadas nesta data com curl e conferidas por busca no texto (trechos p
 - Don Wells, http://www.extremeprogramming.org/rules/planninggame.html: "there are only 3 variables that you actually want to change. Management can set 2 of those variables and the third will be set by the development team."
 - Martin Fowler, trecho do PoEAA em https://www.informit.com/articles/article.aspx?p=1398618&seqNum=2: "A Row Data Gateway should contain only database access logic and no domain logic" e "if there is [domain logic], you have an Active Record".
 - Vlad Mihalcea, https://vladmihalcea.com/bulk-update-optimistic-locking (fonte secundária): o update em massa em JPQL ignora a coluna de versão.
+
+## Estilo da banca, 24/12/2026
+
+- Jakarta EE Tutorial 9.1, "Using a Second-Level Cache with Jakarta Persistence Applications" (WebFetch, resumo): https://jakarta.ee/learn/docs/jakartaee-tutorial/9.1/persist/persistence-cache/persistence-cache.html: "Persistence providers are not required to support a second-level cache"; "the underlying data may have changed in the database tables, while the value in the cache has not". Base da X048.
+- As demais questões novas e trocadas usam fatos já registrados acima e no texto dos capítulos; nenhuma página nova além dessa.

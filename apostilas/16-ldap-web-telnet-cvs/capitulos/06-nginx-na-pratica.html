@@ -114,6 +114,18 @@ deny all;</code></pre>
 <p>Para <code>/</code>, o <strong>exato</strong>. Para <code>/a.html</code>, o prefixo <code>/</code> é guardado, a <strong>regex</strong> casa e vence.</p>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<table>
+<thead><tr><th>Errado (a troca que engana)</th><th>Certo</th></tr></thead>
+<tbody>
+<tr><td>✗ root substitui a parte casada no location</td><td>✓ Quem substitui é o alias; root acrescenta a URI inteira</td></tr>
+<tr><td>✗ Entre prefixos vence o primeiro do arquivo</td><td>✓ Vence o mais longo; a ordem importa entre regex</td></tr>
+<tr><td>✗ rewrite com permanent gera 302</td><td>✓ permanent é 301; redirect é 302</td></tr>
+<tr><td>✗ proxy_pass com ou sem URI dá no mesmo</td><td>✓ Com URI, o trecho do location é trocado; sem URI, o caminho segue igual</td></tr>
+<tr><td>✗ worker_connections é o total do servidor</td><td>✓ É o máximo por processo worker</td></tr>
+</tbody>
+</table>
+
 <div class="atencao">
 <ul>
 <li>alias substitui o trecho do location; root concatena a URI inteira.</li>

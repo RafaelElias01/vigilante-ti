@@ -320,12 +320,14 @@ Concurso.includes(:cargos).each { |c| puts c.cargos.size }</code></pre>
 </table>
 <p>Nas views, um <strong>partial</strong> (arquivo iniciado por <code>_</code>) reaproveita um trecho; o <strong>layout</strong> é a moldura comum das páginas.</p>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>Não há aqui contagem de quantas vezes a FCC cobrou cada ponto; os erros abaixo são os que o formato de múltipla escolha permite montar.</p>
 <div class="atencao">
 <ul>
-<li><code>find</code> dispara erro quando não acha; <code>find_by</code> devolve <code>nil</code>.</li>
-<li><code>edit</code> só mostra o formulário; quem grava é <code>update</code>.</li>
-<li>A chave estrangeira fica na tabela do model que tem <code>belongs_to</code>.</li>
-<li>Migration muda o <strong>esquema</strong>; não é uma consulta executada a cada requisição.</li>
+<li>✘ <strong>Errado:</strong> "<code>find</code> devolve <code>nil</code> quando não acha". ✔ <strong>Certo:</strong> <code>find</code> dispara erro; quem devolve <code>nil</code> é <code>find_by</code>.</li>
+<li>✘ <strong>Errado:</strong> "<code>edit</code> grava a alteração". ✔ <strong>Certo:</strong> <code>edit</code> só mostra o formulário; quem grava é <code>update</code>.</li>
+<li>✘ <strong>Errado:</strong> "a chave estrangeira fica na tabela do model com <code>has_many</code>". ✔ <strong>Certo:</strong> ela fica na tabela do model que tem <code>belongs_to</code>.</li>
+<li>✘ <strong>Errado:</strong> "a migration é uma consulta executada a cada requisição". ✔ <strong>Certo:</strong> ela muda o <strong>esquema</strong> do banco.</li>
 </ul>
 </div>
 

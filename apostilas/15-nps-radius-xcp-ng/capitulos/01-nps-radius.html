@@ -158,6 +158,16 @@
 </table>
 <p>Erro comum: dizer que o TACACS+ usa criptografia forte. A RFC 8907 chama o mecanismo de <strong>ofuscação</strong> (um XOR com uma sequência gerada por MD5 e pelo segredo) e explica que deixou de chamá-lo de "encryption" porque o algoritmo não atende aos padrões modernos. Já o NPS é a implementação Microsoft do <strong>RADIUS</strong>.</p>
 
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o computador do usuário é o cliente RADIUS". ✔ <strong>Certo:</strong> cliente RADIUS é o equipamento de acesso (ponto de acesso, switch, VPN).</li>
+<li>✘ <strong>Errado:</strong> "o RADIUS cifra a mensagem inteira". ✔ <strong>Certo:</strong> na RFC 2865 só o atributo da senha é ocultado (veja acima as duas redações oficiais).</li>
+<li>✘ <strong>Errado:</strong> "restrição não atendida leva à próxima política". ✔ <strong>Certo:</strong> quem leva à próxima é a condição; a restrição não atendida nega o acesso.</li>
+<li>✘ <strong>Errado:</strong> "o TACACS+ usa UDP". ✔ <strong>Certo:</strong> ele usa TCP, porta 49.</li>
+</ul>
+</div>
+
 <div class="atencao">
 <ul>
 <li>O cliente RADIUS é o equipamento de acesso, não o computador do usuário.</li>

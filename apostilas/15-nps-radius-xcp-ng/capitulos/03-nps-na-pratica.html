@@ -78,6 +78,16 @@ Import-NpsConfiguration -Path c:\config.xml</code></pre>
 <p>A falha de contabilização. Sem conseguir gravar o log, o NPS deixa de processar os pedidos. Libera-se espaço, move-se o log para outra partição e revê-se a ação em caso de falha.</p>
 </div>
 
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "o suplicante fala RADIUS com o NPS". ✔ <strong>Certo:</strong> ele fala EAP com o autenticador, que é quem fala RADIUS.</li>
+<li>✘ <strong>Errado:</strong> "importar a configuração mescla com a atual". ✔ <strong>Certo:</strong> a importação substitui a configuração existente.</li>
+<li>✘ <strong>Errado:</strong> "o XML exportado vai cifrado". ✔ <strong>Certo:</strong> ele não é cifrado e traz segredos.</li>
+<li>✘ <strong>Errado:</strong> "se o log falhar, o NPS continua atendendo normalmente". ✔ <strong>Certo:</strong> por padrão ele para de processar os pedidos de conexão.</li>
+</ul>
+</div>
+
 <div class="atencao">
 <ul>
 <li>Registrar o NPS no AD significa incluí-lo no grupo RAS and IAS Servers.</li>

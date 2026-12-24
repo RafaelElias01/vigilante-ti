@@ -104,6 +104,18 @@ ProxyPassReverse "/app" "balancer://app"</code></pre>
 <p>A de <strong>Location</strong>, porque é mesclada depois. Por isso não se usa Location para proteger arquivos.</p>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<table>
+<thead><tr><th>Errado (a troca que engana)</th><th>Certo</th></tr></thead>
+<tbody>
+<tr><td>✗ Location protege um arquivo do disco</td><td>✓ Para o disco usa-se Directory; Location olha a URL</td></tr>
+<tr><td>✗ A flag R sozinha gera 301</td><td>✓ Gera 302</td></tr>
+<tr><td>✗ htpasswd -c só acrescenta um usuário</td><td>✓ Recria o arquivo e apaga os que havia</td></tr>
+<tr><td>✗ A autenticação Basic cifra a senha</td><td>✓ Apenas codifica; precisa de HTTPS</td></tr>
+<tr><td>✗ httpd -l lista todos os módulos carregados</td><td>✓ -l lista os compilados dentro; -M lista os carregados</td></tr>
+</tbody>
+</table>
+
 <div class="atencao">
 <ul>
 <li>Directory é caminho no disco; Location é caminho na URL.</li>

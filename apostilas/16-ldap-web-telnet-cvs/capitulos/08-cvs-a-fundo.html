@@ -92,6 +92,18 @@ cvs commit -m "mescla rel-1-0-fix"</code></pre>
 <p>A cópia ficou com uma tag <strong>sticky</strong>, presa àquela revisão. <code>cvs update -A</code> remove a marca e volta à linha principal.</p>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<table>
+<thead><tr><th>Errado (a troca que engana)</th><th>Certo</th></tr></thead>
+<tbody>
+<tr><td>✗ Depois do import, a pasta de origem já é cópia de trabalho</td><td>✓ É preciso fazer checkout em outro lugar</td></tr>
+<tr><td>✗ cvs tag -b muda a cópia para o ramo</td><td>✓ Só cria o ramo; para mudar, cvs update -r</td></tr>
+<tr><td>✗ cvs update -j grava a mesclagem no repositório</td><td>✓ Mescla na cópia; grava só com o commit</td></tr>
+<tr><td>✗ pserver protege bem a senha</td><td>✓ A codificação é trivial; para segurança, ext com SSH</td></tr>
+<tr><td>✗ cvs export funciona sem tag nem data</td><td>✓ Exige uma tag (-r) ou uma data (-D)</td></tr>
+</tbody>
+</table>
+
 <div class="atencao">
 <ul>
 <li>import não cria cópia de trabalho; checkout cria.</li>

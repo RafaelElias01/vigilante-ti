@@ -154,12 +154,14 @@ setLista(lista);</code></pre>
 </ol>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>Não há aqui contagem de quantas vezes a FCC cobrou cada ponto; os erros abaixo são os que o formato de múltipla escolha permite montar.</p>
 <div class="atencao">
 <ul>
-<li>Passe a função ao evento; com parênteses ela roda na renderização.</li>
-<li>O estado só muda na tela pela função atualizadora.</li>
-<li>Duas chamadas com o mesmo valor não somam duas vezes.</li>
-<li>Hook não entra em <code>if</code> nem em laço.</li>
+<li>✘ <strong>Errado:</strong> "<code>onClick={salvar()}</code> roda só no clique". ✔ <strong>Certo:</strong> com parênteses a função roda na renderização; passe <code>onClick={salvar}</code>.</li>
+<li>✘ <strong>Errado:</strong> "atribuir direto à variável de estado atualiza a tela". ✔ <strong>Certo:</strong> o estado só muda na tela pela função atualizadora.</li>
+<li>✘ <strong>Errado:</strong> "<code>setN(n + 1)</code> duas vezes soma 2". ✔ <strong>Certo:</strong> as duas leem o mesmo <code>n</code> e somam 1; para somar 2, use <code>setN(c =&gt; c + 1)</code>.</li>
+<li>✘ <strong>Errado:</strong> "um Hook pode ser chamado dentro de <code>if</code>". ✔ <strong>Certo:</strong> Hook não entra em <code>if</code> nem em laço.</li>
 </ul>
 </div>
 

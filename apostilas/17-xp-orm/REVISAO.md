@@ -153,3 +153,13 @@ Os capítulos 03 e 04 e questões X029 a X048 foram escritos por Claude Sonnet 5
 - Conferido nas páginas (WebFetch): planninggame, iterationplanning, releaseoften, velocity, spike, unittests (Don Wells); orphanRemoval (Jakarta Persistence 3.1); update em massa sem @Version (Vlad Mihalcea, fonte secundária).
 - Sem conferir nesta rodada: userstories e functionaltests de Don Wells (site sem resposta); seção 4.10 e a de versão da especificação (a leitura da página corta antes).
 - Em aberto: X040, X041, X046, X047 e X048 repetem o ponto de X026, X023, X028, X027 e X018; só 4 questões fáceis em 48 e poucas no estilo de assertivas; os capítulos não têm quadro "errado → certo".
+
+## Estilo da banca, 24/12/2026 (Claude)
+
+- Questões novas: X049 a X060 (em cada capítulo, 2 fáceis e 1 de afirmativas I, II e III). O banco passa de 48 para 60.
+- Trocadas (repetiam X026, X023, X028, X027 e X018): X040 (cascade ALL), X041 (estratégia padrão de @GeneratedValue), X046 (remove em desanexada), X047 (bloqueio pessimista), X048 (cache de segundo nível). Isso fecha o item em aberto da auditoria desta data.
+- Quadro "Pegadinhas: errado → certo" nos quatro capítulos, no lugar da lista simples que havia antes do resumo, sem afirmar frequência da banca.
+- Fonte nova anotada em FONTES.md (cache de segundo nível).
+- Testes: `node --test test/previas.test.mjs apostilas/test/estilo.test.mjs apostilas/test/textos-base.test.mjs`: 8 de 8. Equilíbrio (`apostilas/modelo/equilibrio.mjs`) sem problemas; a certa é a mais longa em 2/16, 2/18, 4/13 e 2/13 por capítulo.
+- Não rodado: `apostilas/test/apostila.test.mjs` e `gerar.mjs` (faltam dependências); a aparência dos quadros não foi conferida em imagem.
+- Sem revisão independente das 17 questões novas ou trocadas.

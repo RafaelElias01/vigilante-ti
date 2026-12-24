@@ -1243,5 +1243,365 @@
     ],
     "correta": 1,
     "comentario": "Certa: \"cvs edit\" O arquivo sai somente leitura, e edit avisa os observadores. Sobre as demais: \"cvs release\": Encerra a cópia de trabalho. \"cvs admin -kb\": Ajusta o modo binário. \"cvs rdiff\": Gera diferenças entre versões. \"cvs init\": Cria um repositório."
+  },
+  {
+    "id": "D084",
+    "capitulo": "01-ldap",
+    "dificuldade": "facil",
+    "enunciado": "O nome que identifica uma entrada na árvore inteira de um diretório LDAP é o:",
+    "alternativas": [
+      "RDN (Relative Distinguished Name).",
+      "atributo objectClass.",
+      "DN (Distinguished Name).",
+      "esquema (schema).",
+      "componente dc."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"DN (Distinguished Name).\" O DN reúne os RDNs da folha até a raiz, por exemplo uid=ana,ou=pessoas,dc=camara,dc=rs. Sobre as demais: \"RDN (Relative Distinguished Name).\": identifica a entrada apenas entre as irmãs, abaixo do mesmo pai. \"atributo objectClass.\": diz a que classes de objeto a entrada pertence. \"esquema (schema).\": define os atributos e as classes permitidos. \"componente dc.\": é só uma parte do nome, a que representa o domínio."
+  },
+  {
+    "id": "D085",
+    "capitulo": "01-ldap",
+    "dificuldade": "facil",
+    "enunciado": "A porta TCP padrão do LDAP, na qual também se pode pedir o StartTLS, é a:",
+    "alternativas": [
+      "23",
+      "80",
+      "443",
+      "636",
+      "389"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"389\" É a porta do LDAP; o StartTLS sobe o TLS na própria conexão dela. Sobre as demais: \"23\": é a porta do TELNET. \"80\": é a porta do HTTP. \"443\": é a porta do HTTPS. \"636\": é a do LDAPS, em que o TLS começa antes das mensagens LDAP."
+  },
+  {
+    "id": "D086",
+    "capitulo": "01-ldap",
+    "dificuldade": "media",
+    "enunciado": "Sobre o LDAP e seus formatos, considere:\n\nI. No LDIF, uma linha em branco separa uma entrada da seguinte.\nII. Uma pesquisa com escopo de um nível (singleLevel) inclui a própria entrada base.\nIII. No filtro de pesquisa, o operador vem antes dos operandos, como em (|(ou=ti)(ou=rh)).\n\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I e III, apenas.",
+      "I, apenas.",
+      "II e III, apenas.",
+      "I e II, apenas.",
+      "I, II e III."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"I e III, apenas.\" A I descreve o separador do LDIF e a III a notação prefixada dos filtros. A II é falsa: no escopo de um nível entram só os filhos diretos. Sobre as demais: \"I, apenas.\": deixa de fora a III, que é verdadeira. \"II e III, apenas.\": inclui a II, falsa, e deixa de fora a I. \"I e II, apenas.\": inclui a II, falsa, e deixa de fora a III. \"I, II e III.\": a II é falsa, porque a base fica de fora no escopo de um nível."
+  },
+  {
+    "id": "D087",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "facil",
+    "enunciado": "No Nginx, o processo que lê a configuração e controla os demais é o:",
+    "alternativas": [
+      "worker.",
+      "prefork.",
+      "upstream.",
+      "master.",
+      "location."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"master.\" O master lê a configuração e cuida dos processos worker. Sobre as demais: \"worker.\": é quem atende as requisições, sob o controle do master. \"prefork.\": é um MPM do Apache, não um processo do Nginx. \"upstream.\": é o bloco que agrupa servidores de destino. \"location.\": é um bloco de configuração que casa URIs."
+  },
+  {
+    "id": "D088",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "facil",
+    "enunciado": "Nos hosts virtuais por nome, o servidor web escolhe o site de acordo com o cabeçalho:",
+    "alternativas": [
+      "Referer",
+      "User-Agent",
+      "Host",
+      "Server",
+      "Location"
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"Host\" O cliente informa no cabeçalho Host o nome do site que quer acessar. Sobre as demais: \"Referer\": indica a página de onde o cliente veio. \"User-Agent\": identifica o programa cliente. \"Server\": é cabeçalho de resposta, em que o servidor se identifica. \"Location\": é cabeçalho de resposta usado em redirecionamentos."
+  },
+  {
+    "id": "D089",
+    "capitulo": "02-apache-nginx",
+    "dificuldade": "media",
+    "enunciado": "Sobre o Apache e o Nginx, considere:\n\nI. No Apache, apenas um MPM fica carregado por vez.\nII. O Nginx não lê arquivos .htaccess: a mudança de configuração vale depois do recarregamento.\nIII. A diretiva ProxyPassReverse dispensa a ProxyPass, pois sozinha repassa o pedido ao servidor interno.\n\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "I e II, apenas.",
+      "II e III, apenas.",
+      "I e III, apenas.",
+      "I, II e III."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"I e II, apenas.\" A I e a II estão certas. A III é falsa: quem repassa é o ProxyPass; o ProxyPassReverse só ajusta cabeçalhos de redirecionamento na volta. Sobre as demais: \"I, apenas.\": deixa de fora a II, que é verdadeira. \"II e III, apenas.\": inclui a III, falsa, e deixa de fora a I. \"I e III, apenas.\": inclui a III, falsa, e deixa de fora a II. \"I, II e III.\": a III é falsa, porque o ProxyPassReverse não cria o repasse."
+  },
+  {
+    "id": "D090",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "facil",
+    "enunciado": "Como o TELNET básico envia usuário e senha em texto claro, o acesso remoto seguro é feito com o:",
+    "alternativas": [
+      "FTP.",
+      "HTTP.",
+      "SMTP.",
+      "DNS.",
+      "SSH."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"SSH.\" O SSH cifra a sessão e usa, por padrão, a porta TCP 22. Sobre as demais: \"FTP.\": é de transferência de arquivos e, na forma básica, também não cifra. \"HTTP.\": é o protocolo da Web, sem cifra na forma básica. \"SMTP.\": serve para enviar correio eletrônico. \"DNS.\": traduz nomes em endereços."
+  },
+  {
+    "id": "D091",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "facil",
+    "enunciado": "No CVS, o comando que grava no repositório as mudanças feitas na cópia de trabalho é:",
+    "alternativas": [
+      "cvs checkout",
+      "cvs update",
+      "cvs commit",
+      "cvs diff",
+      "cvs log"
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"cvs commit\" O commit envia as mudanças e exige que a cópia esteja atualizada. Sobre as demais: \"cvs checkout\": obtém um módulo do repositório pela primeira vez. \"cvs update\": traz e mescla mudanças dos outros, sem gravar no repositório. \"cvs diff\": apenas mostra diferenças. \"cvs log\": apenas mostra o histórico."
+  },
+  {
+    "id": "D092",
+    "capitulo": "03-telnet-cvs",
+    "dificuldade": "media",
+    "enunciado": "Sobre o TELNET e o CVS, considere:\n\nI. Segundo a RFC 854, um pedido para desligar uma opção do TELNET pode ser recusado.\nII. O byte 255 (IAC) marca os comandos, e um byte de dado com esse valor é enviado duplicado.\nIII. No CVS, a numeração de revisões é de cada arquivo, e não do repositório inteiro.\n\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "I e II, apenas.",
+      "I, II e III.",
+      "II e III, apenas.",
+      "I e III, apenas."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"II e III, apenas.\" A II e a III estão certas. A I é falsa: pode-se recusar um pedido para ligar, nunca um pedido para desligar, porque todos precisam suportar o NVT básico. Sobre as demais: \"I, apenas.\": a I é falsa. \"I e II, apenas.\": inclui a I, falsa, e deixa de fora a III. \"I, II e III.\": a I é falsa. \"I e III, apenas.\": inclui a I, falsa, e deixa de fora a II."
+  },
+  {
+    "id": "D093",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "A ferramenta de linha de comando do OpenLDAP usada para pesquisar entradas no diretório é:",
+    "alternativas": [
+      "ldapsearch",
+      "ldapadd",
+      "ldapmodify",
+      "ldappasswd",
+      "slapd"
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"ldapsearch\" Recebe a base, o escopo e o filtro da pesquisa. Sobre as demais: \"ldapadd\": acrescenta entradas. \"ldapmodify\": altera entradas a partir de LDIF. \"ldappasswd\": troca a senha de uma entrada. \"slapd\": é o servidor do OpenLDAP, não uma ferramenta de pesquisa."
+  },
+  {
+    "id": "D094",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "No comando ldapsearch, a opção que informa a base da pesquisa é:",
+    "alternativas": [
+      "-H",
+      "-D",
+      "-W",
+      "-s",
+      "-b"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"-b\" Em seguida vem o DN a partir do qual se pesquisa. Sobre as demais: \"-H\": informa a URL do servidor. \"-D\": informa o DN usado no Bind. \"-W\": faz o programa perguntar a senha. \"-s\": informa o escopo (base, one, sub)."
+  },
+  {
+    "id": "D095",
+    "capitulo": "04-ldap-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre o OpenLDAP, considere:\n\nI. No ldapsearch, a opção -W faz o programa perguntar a senha, sem que ela seja escrita na linha de comando.\nII. No slapd, quando várias regras de acesso combinam, vale sempre a mais generosa.\nIII. No syncrepl, o modo refreshOnly mantém a conexão aberta para o provider enviar as mudanças.\n\nEstá correto o que se afirma em",
+    "alternativas": [
+      "II, apenas.",
+      "I e II, apenas.",
+      "I, apenas.",
+      "I e III, apenas.",
+      "I, II e III."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"I, apenas.\" A I descreve a opção -W. A II é falsa: o slapd para na primeira regra cujo alvo combina. A III é falsa: a descrição é do refreshAndPersist; no refreshOnly o consumer consulta de tempos em tempos. Sobre as demais: \"II, apenas.\": a II é falsa. \"I e II, apenas.\": inclui a II, falsa. \"I e III, apenas.\": inclui a III, falsa. \"I, II e III.\": a II e a III são falsas."
+  },
+  {
+    "id": "D096",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "No Apache, a seção de configuração que se aplica a um caminho do sistema de arquivos é:",
+    "alternativas": [
+      "<Location>",
+      "<Directory>",
+      "<VirtualHost>",
+      "<Proxy>",
+      "<If>"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"<Directory>\" Ela olha o disco, por isso é a indicada para proteger arquivos. Sobre as demais: \"<Location>\": olha a URL, não o caminho no disco. \"<VirtualHost>\": define um site virtual. \"<Proxy>\": trata de recursos acessados por proxy. \"<If>\": aplica diretivas conforme uma condição."
+  },
+  {
+    "id": "D097",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "O utilitário do Apache usado para criar o arquivo de senhas da autenticação básica é o:",
+    "alternativas": [
+      "apxs",
+      "apachectl",
+      "httpd",
+      "htpasswd",
+      "mod_rewrite"
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"htpasswd\" Com -c ele cria o arquivo; sem -c acrescenta ou altera usuários. Sobre as demais: \"apxs\": compila módulos fora da árvore do servidor. \"apachectl\": controla o servidor, como parar e recarregar. \"httpd\": é o programa do servidor; com -t, por exemplo, testa a sintaxe. \"mod_rewrite\": é o módulo que reescreve URLs."
+  },
+  {
+    "id": "D098",
+    "capitulo": "05-apache-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre a configuração do Apache 2.4, considere:\n\nI. Uma RewriteCond vale apenas para a RewriteRule que vem logo depois dela.\nII. As seções <Location> são mescladas depois das seções <Directory>.\nIII. O comando httpd -S mostra como os VirtualHosts foram entendidos.\n\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "II e III, apenas.",
+      "I, II e III.",
+      "I e III, apenas.",
+      "I e II, apenas."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"I, II e III.\" As três estão certas: a condição liga-se só à regra seguinte, Location é aplicada depois de Directory e httpd -S resume os hosts virtuais. Sobre as demais: \"I, apenas.\": deixa de fora a II e a III, verdadeiras. \"II e III, apenas.\": deixa de fora a I, verdadeira. \"I e III, apenas.\": deixa de fora a II, verdadeira. \"I e II, apenas.\": deixa de fora a III, verdadeira."
+  },
+  {
+    "id": "D099",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "No Nginx, a forma de location que casa somente a URI idêntica é:",
+    "alternativas": [
+      "location = /x",
+      "location /x",
+      "location ^~ /x",
+      "location ~ /x",
+      "location ~* /x"
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"location = /x\" O sinal de igual exige casamento exato. Sobre as demais: \"location /x\": é prefixo comum: casa o que começa com /x. \"location ^~ /x\": é prefixo que, sendo o mais longo, dispensa as regex. \"location ~ /x\": é expressão regular que diferencia maiúsculas. \"location ~* /x\": é expressão regular que ignora maiúsculas."
+  },
+  {
+    "id": "D100",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "No Nginx, a diretiva que define o máximo de conexões simultâneas de cada processo worker é:",
+    "alternativas": [
+      "worker_processes",
+      "server_name",
+      "listen",
+      "worker_connections",
+      "client_max_body_size"
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"worker_connections\" Fica no bloco events e conta também as conexões com os servidores de trás. Sobre as demais: \"worker_processes\": define quantos processos worker existem. \"server_name\": define os nomes do site virtual. \"listen\": indica em que porta o site atende. \"client_max_body_size\": limita o tamanho do corpo da requisição."
+  },
+  {
+    "id": "D101",
+    "capitulo": "06-nginx-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre o Nginx, considere:\n\nI. Entre locations de prefixo, vence o que aparece primeiro no arquivo.\nII. No rewrite, a flag permanent produz um redirecionamento 302.\nIII. As regras allow e deny são testadas em sequência, e vale a primeira que casar.\n\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "I e II, apenas.",
+      "II e III, apenas.",
+      "I, II e III.",
+      "III, apenas."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"III, apenas.\" Só a III está certa. A I é falsa: entre prefixos vence o mais longo, não importa a posição. A II é falsa: permanent gera 301, e redirect gera 302. Sobre as demais: \"I, apenas.\": a I é falsa. \"I e II, apenas.\": as duas são falsas. \"II e III, apenas.\": inclui a II, falsa. \"I, II e III.\": a I e a II são falsas."
+  },
+  {
+    "id": "D102",
+    "capitulo": "07-telnet-a-fundo",
+    "dificuldade": "facil",
+    "enunciado": "No TELNET, o byte de valor 255 que marca o início de um comando chama-se:",
+    "alternativas": [
+      "NOP.",
+      "SB.",
+      "IAC.",
+      "GA.",
+      "SE."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"IAC.\" IAC significa Interpret As Command. Sobre as demais: \"NOP.\": é o comando 241, que não faz nada. \"SB.\": é o código 250, que inicia a subnegociação. \"GA.\": é o código 249, Go Ahead. \"SE.\": é o código 240, que encerra a subnegociação."
+  },
+  {
+    "id": "D103",
+    "capitulo": "07-telnet-a-fundo",
+    "dificuldade": "facil",
+    "enunciado": "A porta TCP padrão do SSH, protocolo usado no lugar do TELNET para acesso remoto seguro, é a:",
+    "alternativas": [
+      "22",
+      "23",
+      "25",
+      "80",
+      "443"
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"22\" O servidor SSH normalmente escuta na porta 22. Sobre as demais: \"23\": é a do TELNET. \"25\": é a do SMTP. \"80\": é a do HTTP. \"443\": é a do HTTPS."
+  },
+  {
+    "id": "D104",
+    "capitulo": "07-telnet-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "Sobre o TELNET, considere:\n\nI. O comando Abort Output (AO) encerra o processo remoto.\nII. A subnegociação, usada para enviar parâmetros de uma opção, fica entre SB e SE.\nIII. O teste de porta feito com o cliente telnet serve igualmente para portas UDP.\n\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "I e II, apenas.",
+      "III, apenas.",
+      "II, apenas.",
+      "II e III, apenas."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"II, apenas.\" Só a II está certa. A I é falsa: AO descarta a saída, e quem interrompe o processo é o IP. A III é falsa: o telnet usa TCP, então o teste não vale para UDP. Sobre as demais: \"I, apenas.\": a I é falsa. \"I e II, apenas.\": inclui a I, falsa. \"III, apenas.\": a III é falsa. \"II e III, apenas.\": inclui a III, falsa."
+  },
+  {
+    "id": "D105",
+    "capitulo": "08-cvs-a-fundo",
+    "dificuldade": "facil",
+    "enunciado": "No CVS, o comando que cria um repositório, com o diretório administrativo CVSROOT, é:",
+    "alternativas": [
+      "cvs import",
+      "cvs init",
+      "cvs checkout",
+      "cvs add",
+      "cvs export"
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"cvs init\" É o passo anterior à primeira importação de fontes. Sobre as demais: \"cvs import\": leva a primeira carga de fontes para um repositório que já existe. \"cvs checkout\": cria uma cópia de trabalho. \"cvs add\": marca um arquivo para inclusão. \"cvs export\": gera uma cópia sem os diretórios CVS."
+  },
+  {
+    "id": "D106",
+    "capitulo": "08-cvs-a-fundo",
+    "dificuldade": "facil",
+    "enunciado": "Na saída de cvs update, o símbolo que indica arquivo desconhecido pelo repositório é:",
+    "alternativas": [
+      "M",
+      "C",
+      "U",
+      "A",
+      "?"
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"?\" O CVS vê o arquivo na cópia de trabalho, mas ele não está no repositório. Sobre as demais: \"M\": indica arquivo modificado localmente. \"C\": indica conflito. \"U\": indica arquivo atualizado. \"A\": indica adição pendente de commit."
+  },
+  {
+    "id": "D107",
+    "capitulo": "08-cvs-a-fundo",
+    "dificuldade": "media",
+    "enunciado": "Sobre o CVS, considere:\n\nI. O cvs import não transforma o diretório de origem em cópia de trabalho.\nII. Criar um ramo com cvs tag -b não muda a cópia de trabalho para ele.\nIII. O método de acesso pserver protege a senha com criptografia forte.\n\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I e II, apenas.",
+      "I, apenas.",
+      "III, apenas.",
+      "I e III, apenas.",
+      "I, II e III."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"I e II, apenas.\" A I e a II estão certas. A III é falsa: o pserver usa uma codificação trivial, que o próprio manual diz não proteger de um atacante. Sobre as demais: \"I, apenas.\": deixa de fora a II, verdadeira. \"III, apenas.\": a III é falsa. \"I e III, apenas.\": inclui a III, falsa. \"I, II e III.\": a III é falsa."
   }
 ]

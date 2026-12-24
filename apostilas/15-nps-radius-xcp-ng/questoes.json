@@ -688,5 +688,245 @@
     ],
     "correta": 3,
     "comentario": "Certa: \"Incremental replication\" É o nome atual do trabalho que o XO 5 ainda mostra como Continuous Replication. Sobre as demais: \"Full Backup\": Exporta a VM inteira para um repositório. \"Rolling Pool Update\": É a atualização dos hosts do pool. \"Full replication\": É a replicação completa da VM (antes chamada Disaster Recovery). \"XO Metadata backup\": Salva a configuração do próprio Xen Orchestra."
+  },
+  {
+    "id": "N047",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "facil",
+    "enunciado": "No protocolo RADIUS, a mensagem que o servidor envia ao cliente para liberar o acesso é a",
+    "alternativas": [
+      "Access-Request.",
+      "Access-Reject.",
+      "Access-Accept.",
+      "Accounting-Request.",
+      "Accounting-Response."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"Access-Accept.\" É a resposta de código 2: o acesso foi liberado. Sobre as demais: \"Access-Request.\": É o pedido, enviado pelo cliente ao servidor. \"Access-Reject.\": É a resposta que nega o acesso. \"Accounting-Request.\": Registra o uso e vai do cliente para o servidor. \"Accounting-Response.\": Só confirma que o registro de contabilização foi recebido."
+  },
+  {
+    "id": "N048",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "facil",
+    "enunciado": "O Network Policy Server (NPS) do Windows Server é a implementação da Microsoft do protocolo",
+    "alternativas": [
+      "TACACS+.",
+      "Kerberos.",
+      "LDAP.",
+      "SNMP.",
+      "RADIUS."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"RADIUS.\" O NPS atua como servidor e proxy RADIUS. Sobre as demais: \"TACACS+.\": É outro protocolo AAA, descrito na RFC 8907; o NPS implementa o RADIUS. \"Kerberos.\": É um protocolo de autenticação do domínio, não o que o NPS implementa como servidor de acesso. \"LDAP.\": É protocolo de acesso a diretórios. \"SNMP.\": É protocolo de gerência de rede."
+  },
+  {
+    "id": "N049",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "media",
+    "enunciado": "Sobre RADIUS e TACACS+, considere:\nI. O RADIUS clássico é transportado sobre UDP.\nII. Na RFC 2865, apenas o atributo da senha do usuário é ocultado.\nIII. O TACACS+ usa a porta 49 sobre UDP.\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I e II, apenas.",
+      "I, apenas.",
+      "II, apenas.",
+      "I e III, apenas.",
+      "I, II e III."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"I e II, apenas.\" I e II são verdadeiras. A III é falsa: o TACACS+ usa TCP, porta 49. Sobre as demais: \"I, apenas.\": A II também é verdadeira. \"II, apenas.\": A I também é verdadeira. \"I e III, apenas.\": A III é falsa (o transporte é TCP) e falta a II. \"I, II e III.\": A III é falsa: TACACS+ é TCP."
+  },
+  {
+    "id": "N050",
+    "capitulo": "01-nps-radius",
+    "dificuldade": "media",
+    "enunciado": "Sobre as políticas de rede do NPS, considere:\nI. Se uma condição não é atendida, o NPS passa à política seguinte.\nII. Se uma restrição não é atendida, o NPS passa à política seguinte.\nIII. Se nenhuma política de rede corresponde ao pedido, ele é rejeitado.\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "I e II, apenas.",
+      "II e III, apenas.",
+      "I e III, apenas.",
+      "I, II e III."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"I e III, apenas.\" I e III são verdadeiras. A II é falsa: restrição não atendida nega o acesso na hora. Sobre as demais: \"I, apenas.\": A III também é verdadeira. \"I e II, apenas.\": A II é falsa e falta a III. \"II e III, apenas.\": A II é falsa e a I é verdadeira. \"I, II e III.\": A II é falsa: a restrição encerra a avaliação com negação."
+  },
+  {
+    "id": "N051",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "facil",
+    "enunciado": "O XCP-ng é uma plataforma de virtualização construída sobre o hipervisor",
+    "alternativas": [
+      "KVM.",
+      "Xen.",
+      "Hyper-V.",
+      "ESXi.",
+      "VirtualBox."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"Xen.\" O XCP-ng é construído sobre o Xen, hipervisor de tipo 1. Sobre as demais: \"KVM.\": É o hipervisor do núcleo Linux, não a base do XCP-ng. \"Hyper-V.\": É o hipervisor da Microsoft. \"ESXi.\": É o hipervisor da VMware. \"VirtualBox.\": É um hipervisor de tipo 2, instalado sobre um sistema operacional."
+  },
+  {
+    "id": "N052",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "facil",
+    "enunciado": "No XCP-ng, a sigla que designa um disco virtual é",
+    "alternativas": [
+      "SR.",
+      "PBD.",
+      "VIF.",
+      "PIF.",
+      "VDI."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"VDI.\" VDI é o disco virtual, guardado em um SR. Sobre as demais: \"SR.\": Storage Repository é o local onde ficam os discos virtuais. \"PBD.\": É a ligação entre um host e um SR. \"VIF.\": É a placa de rede virtual da VM. \"PIF.\": É a interface física de rede do host."
+  },
+  {
+    "id": "N053",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "media",
+    "enunciado": "Sobre a arquitetura do XCP-ng, considere:\nI. O dom0 é o próprio hipervisor.\nII. O Xen é um hipervisor de tipo 2.\nIII. Toda VM arranca como HVM, e os drivers PV substituem os emulados depois de instaladas as ferramentas.\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "II, apenas.",
+      "III, apenas.",
+      "I e II, apenas.",
+      "II e III, apenas."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"III, apenas.\" Só a III é verdadeira. O hipervisor é o Xen (o dom0 roda sobre ele) e o Xen é de tipo 1. Sobre as demais: \"I, apenas.\": A I é falsa: o dom0 é o domínio de controle. \"II, apenas.\": A II é falsa: o Xen é de tipo 1. \"I e II, apenas.\": As duas são falsas. \"II e III, apenas.\": A II é falsa: o Xen é de tipo 1."
+  },
+  {
+    "id": "N054",
+    "capitulo": "02-xcp-ng",
+    "dificuldade": "media",
+    "enunciado": "Sobre armazenamento no XCP-ng, considere:\nI. Um SR local EXT é compartilhado entre os hosts do pool.\nII. Um SR NFS é compartilhado e usa provisionamento fino.\nIII. A alta disponibilidade (HA) exige armazenamento compartilhado.\nEstá correto o que se afirma em",
+    "alternativas": [
+      "II e III, apenas.",
+      "I, apenas.",
+      "I e II, apenas.",
+      "I e III, apenas.",
+      "I, II e III."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"II e III, apenas.\" II e III são verdadeiras. A I é falsa: SR local, EXT ou LVM, não é compartilhado. Sobre as demais: \"I, apenas.\": A I é falsa: o SR é local. \"I e II, apenas.\": A I é falsa e falta a III. \"I e III, apenas.\": A I é falsa e falta a II. \"I, II e III.\": A I é falsa."
+  },
+  {
+    "id": "N055",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "No padrão 802.1X, o computador que pede para entrar na rede é chamado de",
+    "alternativas": [
+      "autenticador.",
+      "servidor de autenticação.",
+      "cliente RADIUS.",
+      "proxy RADIUS.",
+      "suplicante."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"suplicante.\" O suplicante fala EAP com o autenticador. Sobre as demais: \"autenticador.\": É o switch ou o ponto de acesso. \"servidor de autenticação.\": É o NPS, que responde ao autenticador. \"cliente RADIUS.\": É o autenticador (switch ou ponto de acesso), não o computador. \"proxy RADIUS.\": É o servidor que encaminha pedidos a outros servidores."
+  },
+  {
+    "id": "N056",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "O cmdlet do PowerShell usado para gravar a configuração do NPS em um arquivo XML, a fim de copiá-la para outro servidor, é",
+    "alternativas": [
+      "Import-NpsConfiguration.",
+      "New-NpsRadiusClient.",
+      "Install-WindowsFeature NPAS.",
+      "Export-NpsConfiguration.",
+      "sc sidtype IAS unrestricted."
+    ],
+    "correta": 3,
+    "comentario": "Certa: \"Export-NpsConfiguration.\" Exporta a configuração; no destino usa-se Import-NpsConfiguration. Sobre as demais: \"Import-NpsConfiguration.\": Faz o caminho inverso: carrega o XML e substitui a configuração. \"New-NpsRadiusClient.\": Cadastra um cliente RADIUS. \"Install-WindowsFeature NPAS.\": Instala a função, não exporta configuração. \"sc sidtype IAS unrestricted.\": É o ajuste de firewall do serviço IAS no Windows Server 2019, e nem é um cmdlet."
+  },
+  {
+    "id": "N057",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre o 802.1X com o NPS, considere:\nI. O autenticador fala EAP com o suplicante e RADIUS com o servidor.\nII. A VLAN do usuário pode ser informada com os atributos Tunnel-Type, Tunnel-Medium-Type e Tunnel-Private-Group-ID.\nIII. O suplicante envia mensagens RADIUS diretamente ao NPS.\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "I e II, apenas.",
+      "I e III, apenas.",
+      "II e III, apenas.",
+      "I, II e III."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"I e II, apenas.\" I e II são verdadeiras. A III é falsa: quem fala RADIUS é o autenticador. Sobre as demais: \"I, apenas.\": A II também é verdadeira. \"I e III, apenas.\": A III é falsa e falta a II. \"II e III, apenas.\": A III é falsa e falta a I. \"I, II e III.\": A III é falsa: o suplicante não fala RADIUS."
+  },
+  {
+    "id": "N058",
+    "capitulo": "03-nps-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre a contabilização e a cópia de configuração do NPS, considere:\nI. Na opção SQL com backup, o arquivo de texto é usado se o SQL Server falhar.\nII. A importação de uma configuração é mesclada com a que já existe.\nIII. O XML exportado é cifrado pelo NPS.\nEstá correto o que se afirma em",
+    "alternativas": [
+      "II, apenas.",
+      "III, apenas.",
+      "I e II, apenas.",
+      "I e III, apenas.",
+      "I, apenas."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"I, apenas.\" Só a I é verdadeira. A importação substitui a configuração e o XML não é cifrado. Sobre as demais: \"II, apenas.\": A II é falsa: a importação substitui. \"III, apenas.\": A III é falsa: o XML não é cifrado. \"I e II, apenas.\": A II é falsa. \"I e III, apenas.\": A III é falsa."
+  },
+  {
+    "id": "N059",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "No XCP-ng, uma network criada sem nenhuma PIF, que liga apenas VMs do mesmo host, é uma rede",
+    "alternativas": [
+      "interna.",
+      "externa.",
+      "em bond.",
+      "com VLAN 802.1Q.",
+      "LACP."
+    ],
+    "correta": 0,
+    "comentario": "Certa: \"interna.\" Sem PIF não há saída para a rede física. Sobre as demais: \"externa.\": A rede externa é justamente a que tem PIF. \"em bond.\": Bond agrega duas ou mais placas físicas. \"com VLAN 802.1Q.\": A VLAN no host marca o tráfego que passa por uma PIF. \"LACP.\": É um modo de bond, que também usa placas físicas."
+  },
+  {
+    "id": "N060",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "facil",
+    "enunciado": "Qual operação do XCP-ng registra os discos e também a memória da VM, permitindo retomar o estado em execução?",
+    "alternativas": [
+      "Snapshot.",
+      "Clone.",
+      "Checkpoint.",
+      "Copy.",
+      "Cold migration."
+    ],
+    "correta": 2,
+    "comentario": "Certa: \"Checkpoint.\" O checkpoint inclui a memória além dos discos. Sobre as demais: \"Snapshot.\": O snapshot retrata os discos da VM, sem a memória. \"Clone.\": Cria uma nova VM, usando a clonagem rápida quando há. \"Copy.\": Cria uma nova VM com discos completos. \"Cold migration.\": É a migração com a VM desligada."
+  },
+  {
+    "id": "N061",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre cópias e migração no XCP-ng, considere:\nI. O vm-clone sempre gera uma VM independente dos discos da origem.\nII. Para usar vm-copy, a origem deve estar desligada, ou usa-se um snapshot como origem.\nIII. A migração fria mantém a VM ligada durante todo o processo.\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I, apenas.",
+      "III, apenas.",
+      "I e II, apenas.",
+      "II e III, apenas.",
+      "II, apenas."
+    ],
+    "correta": 4,
+    "comentario": "Certa: \"II, apenas.\" Só a II é verdadeira. O clone pode depender da cadeia copy-on-write e a migração fria é feita com a VM desligada. Sobre as demais: \"I, apenas.\": A I é falsa: o clone pode depender da origem (copy-on-write). \"III, apenas.\": A III é falsa: na fria a VM está desligada. \"I e II, apenas.\": A I é falsa. \"II e III, apenas.\": A III é falsa."
+  },
+  {
+    "id": "N062",
+    "capitulo": "04-xcp-ng-na-pratica",
+    "dificuldade": "media",
+    "enunciado": "Sobre a operação de um pool XCP-ng, considere:\nI. O modo de bond balance-slb, que é o padrão, não exige configuração no switch.\nII. O comando xe pool-join é executado no host que vai entrar no pool.\nIII. Na atualização do pool, o coordenador (master) é atualizado primeiro.\nEstá correto o que se afirma em",
+    "alternativas": [
+      "I e II, apenas.",
+      "I, II e III.",
+      "I, apenas.",
+      "I e III, apenas.",
+      "II e III, apenas."
+    ],
+    "correta": 1,
+    "comentario": "Certa: \"I, II e III.\" As três são verdadeiras. Sobre as demais: \"I e II, apenas.\": Deixa de fora a III, também verdadeira. \"I, apenas.\": A II e a III também são verdadeiras. \"I e III, apenas.\": A II também é verdadeira. \"II e III, apenas.\": A I também é verdadeira."
   }
 ]

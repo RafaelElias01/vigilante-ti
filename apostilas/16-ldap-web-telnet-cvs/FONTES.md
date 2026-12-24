@@ -81,3 +81,9 @@ Páginas baixadas nesta data com curl e conferidas por busca no texto (trechos p
 - https://www.openldap.org/doc/admin26/: access-control.html, replication.html.
 - https://man7.org/linux/man-pages/man1/ldapsearch.1.html: -x, -W, -w, -s, -Z, -ZZ.
 - https://www.gnu.org/software/trans-coord/manual/cvs/html_node/export.html: "requires that you specify a date or tag (with ‘-D’ or ‘-r’)".
+
+## Estilo da banca (24/12/2026)
+
+- https://www.rfc-editor.org/rfc/rfc4253.txt, 4.1 (WebFetch): "When used over TCP/IP, the server normally listens for connections on port 22."
+- As questões D084 a D107 e os quadros "errado e certo" usam fatos dos capítulos já conferidos nas seções acima.
+- Sem releitura na fonte (conhecimento geral, só em alternativas erradas de D084 a D107): para que servem FTP, HTTP, SMTP e DNS, as portas 25, 80 e 443 e os cabeçalhos Referer, User-Agent, Server e Location.

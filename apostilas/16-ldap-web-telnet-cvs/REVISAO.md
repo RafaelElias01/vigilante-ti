@@ -234,3 +234,10 @@ Feita por Claude Sonnet, sobre `main` em 346dcad. Cobre os capítulos 04 a 08 e 
 - Pelo `docs/padrao-conteudo.md`: não há seção de pegadinha "errado → certo" ligada à banca (há caixas de atenção) e só 3 das 83 questões são de nível fácil.
 - Não relidos hoje na fonte: padrões de KeepAlive, KeepAliveTimeout, MaxKeepAliveRequests e ServerTokens do Apache; códigos de resultado do LDAP (RFC 4511, apêndice A); rótulos de `cvs status` (valem os lidos em 22/12 no texinfo 1.12.13).
 - PDF e simulado não gerados aqui; o workflow da branch gera.
+
+## Estilo da banca, 24/12/2026
+
+- 24 questões novas, D084 a D107: em cada capítulo, 2 de nível fácil e 1 de afirmativas I, II e III.
+- 1 quadro "Pegadinhas: errado e certo" por capítulo (8), com a mesma marcação das apostilas 01 a 12. Sem afirmar frequência da banca.
+- Isso atende o item "Continua aberto" da auditoria de 24/12 sobre pegadinhas e questões fáceis.
+- Sem revisão independente das 24 questões novas. PDF e simulado não gerados aqui.

@@ -269,13 +269,15 @@ muda(a, b)</code></pre>
 </div>
 <p><code>freeze</code> impede alterações no objeto: tentar modificá-lo gera <code>FrozenError</code>. Visibilidade de métodos: <code>public</code> (padrão), <code>protected</code> (pode ser chamado com receptor explícito, como <code>outro.m</code>, mas só de dentro de métodos da classe que o define ou de suas subclasses) e <code>private</code> (sem indicar outro receptor).</p>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>Não há aqui contagem de quantas vezes a FCC cobrou cada ponto; os erros abaixo são os que o formato de múltipla escolha permite montar.</p>
 <div class="atencao">
 <ul>
-<li>Somente <code>false</code> e <code>nil</code> são falsos: <code>0</code> é verdadeiro.</li>
-<li>A interpolação <code>#{ }</code> precisa de aspas duplas.</li>
-<li>O método devolve a última expressão avaliada, mesmo sem <code>return</code>.</li>
-<li>Três pontos no intervalo excluem o limite final.</li>
-<li><code>include</code> leva os métodos para as instâncias; <code>extend</code>, para o próprio objeto.</li>
+<li>✘ <strong>Errado:</strong> "<code>0</code> é falso em Ruby". ✔ <strong>Certo:</strong> só <code>false</code> e <code>nil</code> são falsos; <code>0</code> é verdadeiro.</li>
+<li>✘ <strong>Errado:</strong> "a interpolação <code>#{ }</code> funciona entre aspas simples". ✔ <strong>Certo:</strong> ela precisa de aspas duplas.</li>
+<li>✘ <strong>Errado:</strong> "sem <code>return</code>, o método devolve <code>nil</code>". ✔ <strong>Certo:</strong> ele devolve a última expressão avaliada.</li>
+<li>✘ <strong>Errado:</strong> "o intervalo <code>1...4</code> inclui o 4". ✔ <strong>Certo:</strong> três pontos excluem o limite final.</li>
+<li>✘ <strong>Errado:</strong> "<code>include</code> leva os métodos para o próprio objeto". ✔ <strong>Certo:</strong> <code>include</code> leva para as instâncias; <code>extend</code>, para o próprio objeto.</li>
 </ul>
 </div>
 
