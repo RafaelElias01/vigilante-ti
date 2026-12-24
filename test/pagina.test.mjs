@@ -72,11 +72,19 @@ test('cada página tem um só h1, e nas internas ele é o assunto da página', (
   const apostilas = [1, 2].map((numero) => ({ numero, titulo: 'Português', paginas: 1, questoes: 1, simulado: 'S.html' }));
   const todas = site([concurso('Alfa', '11/01/2027')], apostilas, [{ id: 'x', nome: 'Concurso X', nota: 'n', apostilas: [1, 2] }]);
   const titulos = Object.fromEntries(Object.entries(todas).map(([nome, html]) => [nome, [...html.matchAll(/<h1[^>]*>([^<]+)/g)].map((m) => m[1].trim())]));
-  assert.deepEqual(titulos, { 'index.html': ['Vigilante TI'], 'concurso-alfa.html': ['Alfa'], 'preparo-x.html': ['Concurso X'] });
+  assert.deepEqual(titulos, { 'index.html': ['Vigilante TI'], '404.html': ['Página não encontrada'], 'concurso-alfa.html': ['Alfa'], 'preparo-x.html': ['Concurso X'] });
   assert.equal(todas['preparo-x.html'].split('a senha das').length - 1, 1, 'aviso da senha uma vez só');
   const banco = [{ id: 'x', arquivo: 'B.html', questoes: 1, novas: 0, jaCaiu: 0 }];
   const comBanco = site([], apostilas, [{ id: 'x', nome: 'Concurso X', nota: 'n', apostilas: [1, 2] }], banco)['preparo-x.html'];
   assert.equal(comBanco.split('a senha das').length - 1, 1, 'com banco, também uma vez só');
+});
+
+// O GitHub Pages serve a 404 em qualquer caminho que não exista, inclusive dentro de pastas.
+test('link de concurso que saiu da lista: página 404 com caminho do site, não relativo', () => {
+  const html = site([])['404.html'];
+  assert.match(html, /href="\/vigilante-ti\/estilo\.css"/);
+  assert.match(html, /href="\/vigilante-ti\/index\.html">Ver concursos abertos/);
+  assert.doesNotMatch(html, /href="(estilo\.css|index\.html)/);
 });
 
 test('arte 3D: fundo de todas as páginas, liberado pela CSP e com o arquivo no repositório', () => {

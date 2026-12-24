@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
-import { ARQUIVOS_DA_ARTE, ESTILO, gerarSite } from '../src/pagina.mjs';
+import { ARQUIVOS_DA_ARTE, ESTILO, gerarSite, RAIZ_DO_SITE } from '../src/pagina.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PASTA = path.join(RAIZ, 'saida', 'prints');
@@ -43,7 +43,8 @@ const site = gerarSite(dados, '2026-12-09',
   [{ id: 'exemplo', nome: `Concurso de exemplo ${longo}`, nota: `Baseado no edital ${longo}.`, apostilas: [1] }],
   [{ id: 'exemplo', arquivo: 'Banco-exemplo.html', questoes: 1627, novas: 138, jaCaiu: 0 }],
   [{ uf: 'RS', palavrasDoOrgao: ['nenhum órgão'], orgao: longo, cargo: longo, nivel: 'nível superior', vagas: longo, banca: longo, conferidoEm: '2026-12-09', documentos: 'https://orgao.exemplo.br/', rotuloDocumentos: 'Documentos', preparo: 'exemplo' }]);
-for (const [nome, html] of Object.entries(site)) await writeFile(path.join(PASTA, nome), html);
+// A 404 usa o caminho do site publicado; aqui ela abre de um arquivo local.
+for (const [nome, html] of Object.entries(site)) await writeFile(path.join(PASTA, nome), html.replaceAll(RAIZ_DO_SITE, ''));
 // Todas as páginas: a inicial, a de cada concurso (com e sem edital) e a de preparação.
 const paginas = Object.keys(site);
 await writeFile(path.join(PASTA, 'estilo.css'), ESTILO);
