@@ -265,7 +265,7 @@ function moldura({ titulo, hoje, atalhos, interna = false, miolo, raiz = '' }) {
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="cabecalho${interna ? ' interno' : ''}">
 <div class="faixa">
-<div class="marca">${ICONE_MARCA}<div>${interna ? '<a class="nome" href="${raiz}index.html">Vigilante TI</a>' : '<h1 class="nome">Vigilante TI</h1>'}
+<div class="marca">${ICONE_MARCA}<div>${interna ? `<a class="nome" href="${raiz}index.html">Vigilante TI</a>` : '<h1 class="nome">Vigilante TI</h1>'}
 <p class="lema">Concursos de nível superior em TI para tecnólogo no RS, SC e PR.</p></div></div>
 <p class="atualizado">Atualizado em <time datetime="${escapar(hoje)}">${dataBr(hoje)}</time></p>
 <nav class="${interna ? 'voltar' : 'placar'}" aria-label="Atalhos">${atalhos}</nav>
