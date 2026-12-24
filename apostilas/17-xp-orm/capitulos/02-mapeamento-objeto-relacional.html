@@ -142,7 +142,7 @@ SELECT * FROM autor WHERE id IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10);</code></pre>
 <tr><td><strong>Unit of Work</strong></td><td>mantém a lista dos objetos afetados numa transação de negócio e coordena a gravação das mudanças</td><td>contexto de persistência da JPA</td></tr>
 <tr><td><strong>Identity Map</strong></td><td>garante que cada objeto seja carregado <strong>uma só vez</strong>, guardando os já lidos num mapa</td><td>cache de primeiro nível do Hibernate</td></tr>
 </table>
-<p>Diferença que mais cai: no <strong>Active Record</strong> a classe de domínio conhece o banco (acoplamento, simples para modelos parecidos com as tabelas); no <strong>Data Mapper</strong> o domínio fica isolado do banco (mais trabalho, melhor para domínio complexo e diferente do esquema).</p>
+<p>Diferença principal: no <strong>Active Record</strong> a classe de domínio conhece o banco (acoplamento, simples para modelos parecidos com as tabelas); no <strong>Data Mapper</strong> o domínio fica isolado do banco (mais trabalho, melhor para domínio complexo e diferente do esquema).</p>
 
 <h3>Unit of Work, contexto de persistência e transações</h3>
 <p>Gravar no banco a cada mudança de atributo geraria muitas chamadas pequenas e lentas. O <strong>Unit of Work</strong> anota tudo o que mudou na transação de negócio (objetos novos, alterados e removidos) e, no fim, decide o que precisa ir ao banco.</p>
@@ -218,17 +218,19 @@ confirmar transação                  // flush: UPDATE servidor ...; INSERT INT
 <p>É o <strong>problema N+1</strong>: 1 consulta para os 50 processos + 50 consultas, uma por relator, por causa da carga sob demanda. Resolve-se buscando o relator junto: com <strong>junção</strong> (<code>join fetch</code> na JPA ou <code>eager_load</code> no Rails, 1 consulta) ou com <strong>uma segunda consulta em lote</strong> (<code>includes</code> ou <code>preload</code> no Rails, 2 consultas, a segunda com <code>WHERE id IN (...)</code>). O <code>includes</code> só vira junção quando a consulta filtra pela tabela associada.</p>
 </div>
 
+<h3>Pegadinhas: errado → certo</h3>
+<p>Cada linha troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
 <div class="atencao">
 <ul>
-<li>1-N: a chave estrangeira fica no lado N (no Rails, no <code>belongs_to</code>).</li>
-<li>N-N exige tabela associativa.</li>
-<li>Tabela única: coluna discriminadora e muitos NULL; tabela por classe: junções; tabela por classe concreta: atributos repetidos.</li>
-<li>Padrão da JPA: SINGLE_TABLE; <code>@ManyToOne</code> e <code>@OneToOne</code> EAGER, coleções LAZY.</li>
-<li>No 1-N bidirecional da JPA, o dono é o lado N; <code>mappedBy</code> fica no lado inverso.</li>
-<li>Estados: nova, gerenciada, desanexada, removida; <code>merge</code> devolve uma cópia gerenciada.</li>
-<li>Active Record: o objeto se grava. Data Mapper: um mapeador grava; o objeto não conhece o banco.</li>
-<li>Busca em lote atenua o N+1; junção resolve.</li>
-<li>Flush envia ao banco; commit confirma.</li>
+<li>✗ no 1-N a chave estrangeira fica no lado 1 → ✓ fica no <strong>lado N</strong> (no Rails, no <code>belongs_to</code>).</li>
+<li>✗ N-N se resolve com uma chave estrangeira em um dos lados → ✓ exige <strong>tabela associativa</strong>.</li>
+<li>✗ tabela única faz junções → ✓ quem faz junções é a <strong>tabela por classe</strong>; a única tem coluna discriminadora e muitos NULL.</li>
+<li>✗ o padrão da JPA para herança é JOINED → ✓ é <strong>SINGLE_TABLE</strong>.</li>
+<li>✗ toda associação da JPA é LAZY por padrão → ✓ <code>@ManyToOne</code> e <code>@OneToOne</code> são <strong>EAGER</strong>; coleções são LAZY.</li>
+<li>✗ <code>mappedBy</code> fica no <code>@ManyToOne</code> → ✓ fica no lado <strong>inverso</strong>; o dono é o lado N.</li>
+<li>✗ no Data Mapper o objeto se grava → ✓ isso é <strong>Active Record</strong>; no Data Mapper um mapeador grava.</li>
+<li>✗ busca em lote resolve o N+1 → ✓ a busca em lote <strong>atenua</strong>; a junção resolve.</li>
+<li>✗ flush confirma a transação → ✓ flush só <strong>envia</strong> ao banco; quem confirma é o commit.</li>
 </ul>
 </div>
 <div class="resumo">

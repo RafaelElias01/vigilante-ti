@@ -209,12 +209,14 @@ total = precos.select { |_, v| v &lt; 50 }.sum { |_, v| v }</code></pre>
 </div>
 <p>Cuidado com <code>Array.new(3, [])</code>: as três posições apontam para o <strong>mesmo</strong> Array. Com bloco, <code>Array.new(3) { [] }</code> cria três objetos distintos.</p>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>Não há aqui contagem de quantas vezes a FCC cobrou cada ponto; os erros abaixo são os que o formato de múltipla escolha permite montar.</p>
 <div class="atencao">
 <ul>
-<li><code>each</code> devolve a coleção original; quem cria a lista transformada é <code>map</code>.</li>
-<li><code>find</code> devolve um elemento (ou <code>nil</code>); <code>select</code> devolve uma coleção: Array quando aplicado a Array, Hash quando aplicado a Hash.</li>
-<li><code>:nome</code> e <code>"nome"</code> são chaves diferentes em um Hash.</li>
-<li><code>Gemfile</code> declara; <code>Gemfile.lock</code> fixa as versões.</li>
+<li>✘ <strong>Errado:</strong> "<code>each</code> devolve a lista transformada". ✔ <strong>Certo:</strong> <code>each</code> devolve a coleção original; quem cria a lista transformada é <code>map</code>.</li>
+<li>✘ <strong>Errado:</strong> "<code>find</code> devolve todos os elementos que atendem". ✔ <strong>Certo:</strong> <code>find</code> devolve um elemento (ou <code>nil</code>); <code>select</code> devolve uma coleção: Array quando aplicado a Array, Hash quando aplicado a Hash.</li>
+<li>✘ <strong>Errado:</strong> "<code>:nome</code> e <code>"nome"</code> são a mesma chave". ✔ <strong>Certo:</strong> são chaves diferentes em um Hash.</li>
+<li>✘ <strong>Errado:</strong> "o <code>Gemfile</code> fixa as versões instaladas". ✔ <strong>Certo:</strong> o <code>Gemfile</code> declara; o <code>Gemfile.lock</code> fixa as versões.</li>
 </ul>
 </div>
 

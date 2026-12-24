@@ -105,12 +105,14 @@ do { n++; } while (n &lt; 5);</code></pre>
   console.log("fim");
 }</code></pre>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>Não há aqui contagem de quantas vezes a FCC cobrou cada ponto; os erros abaixo são os que o formato de múltipla escolha permite montar.</p>
 <div class="atencao">
 <ul>
-<li><code>for ... of</code> entrega valores; <code>for ... in</code> entrega chaves, como texto.</li>
-<li>Sem <code>break</code>, o <code>switch</code> continua no caso de baixo.</li>
-<li><code>??</code> preserva <code>0</code> e <code>""</code>; <code>||</code> os troca.</li>
-<li><code>[]</code> e <code>{}</code> são verdadeiros.</li>
+<li>✘ <strong>Errado:</strong> "<code>for ... in</code> entrega os valores". ✔ <strong>Certo:</strong> <code>for ... of</code> entrega valores; <code>for ... in</code> entrega chaves, como texto.</li>
+<li>✘ <strong>Errado:</strong> "o <code>switch</code> para sozinho ao fim do <code>case</code>". ✔ <strong>Certo:</strong> sem <code>break</code>, ele continua no caso de baixo.</li>
+<li>✘ <strong>Errado:</strong> "<code>??</code> e <code>||</code> são iguais". ✔ <strong>Certo:</strong> <code>??</code> preserva <code>0</code> e <code>""</code>; <code>||</code> os troca.</li>
+<li>✘ <strong>Errado:</strong> "<code>[]</code> e <code>{}</code> são falsos". ✔ <strong>Certo:</strong> os dois são verdadeiros.</li>
 </ul>
 </div>
 

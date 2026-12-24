@@ -123,6 +123,18 @@ access to *
 <p>Não. Senha errada daria <strong>49</strong>. O código <strong>50</strong> mostra que o Bind funcionou, mas as regras de acesso não permitem a alteração.</p>
 </div>
 
+<h3>Pegadinhas: errado e certo</h3>
+<table>
+<thead><tr><th>Errado (a troca que engana)</th><th>Certo</th></tr></thead>
+<tbody>
+<tr><td>✗ Código 50 é senha errada</td><td>✓ Senha errada é 49; 50 é falta de permissão</td></tr>
+<tr><td>✗ -Z e -ZZ são iguais</td><td>✓ -ZZ exige que o StartTLS dê certo; -Z apenas pede</td></tr>
+<tr><td>✗ Nas ACLs vence a regra mais generosa</td><td>✓ Vale a primeira que combina</td></tr>
+<tr><td>✗ refreshOnly mantém a conexão aberta</td><td>✓ Quem mantém é o refreshAndPersist</td></tr>
+<tr><td>✗ O Catálogo Global usa 389 e 636</td><td>✓ Usa 3268 e, com TLS, 3269</td></tr>
+</tbody>
+</table>
+
 <div class="atencao">
 <ul>
 <li>49 é credencial inválida; 50 é falta de permissão.</li>

@@ -125,13 +125,15 @@
 </tbody>
 </table>
 
+<h3>Pegadinhas: errado e certo</h3>
+<p>Não há aqui contagem de quantas vezes a FCC cobrou cada ponto; os erros abaixo são os que o formato de múltipla escolha permite montar.</p>
 <div class="atencao">
 <ul>
-<li>XML-RPC usa XML, mas não usa o envelope SOAP.</li>
-<li>Valor sem elemento de tipo é <code>string</code>.</li>
-<li>Booleano é 1 ou 0.</li>
-<li>Falha do método vem no <code>fault</code>, com HTTP 200.</li>
-<li>A especificação é de Dave Winer (1999), não do W3C.</li>
+<li>✘ <strong>Errado:</strong> "XML-RPC usa o envelope SOAP". ✔ <strong>Certo:</strong> usa XML, mas sem o envelope SOAP.</li>
+<li>✘ <strong>Errado:</strong> "um valor sem elemento de tipo é inválido". ✔ <strong>Certo:</strong> é lido como <code>string</code>.</li>
+<li>✘ <strong>Errado:</strong> "o booleano é escrito <code>true</code> ou <code>false</code>". ✔ <strong>Certo:</strong> é escrito <code>1</code> ou <code>0</code>.</li>
+<li>✘ <strong>Errado:</strong> "a falha do método chega como HTTP 500". ✔ <strong>Certo:</strong> ela vem no <code>fault</code>, com HTTP 200.</li>
+<li>✘ <strong>Errado:</strong> "a especificação é do W3C". ✔ <strong>Certo:</strong> é de Dave Winer (1999).</li>
 </ul>
 </div>
 

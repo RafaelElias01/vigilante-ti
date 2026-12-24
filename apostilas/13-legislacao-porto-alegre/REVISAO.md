@@ -67,3 +67,22 @@ Conteúdo criado em 17/12/2026 com base na Lei Orgânica municipal e em fontes o
 - Corrigido: cap. 05 não dizia que os arts. 9º e 10 da Lei 8.429 levam à perda da função pública e dos bens acrescidos (tabela, esquema novo e caixa). Cap. 12 citava o art. 206 sem dizer do que trata. Cap. 16 não apresentava as vantagens do art. 110 do Estatuto (seção nova com esquema e tabela).
 - Ficou aberto: nenhuma das 170 questões tem nível de dificuldade nem formato de assertivas I a III; quase nenhuma é caso prático; os capítulos não têm quadro "errado → certo"; há um esquema por capítulo (o mínimo). Regimento da Câmara continua de fora.
 - Não verificado: texto das leis federais além dos trechos; PDF e esquemas renderizados; emendas à LOM depois de 22/12/2026.
+
+## Estilo da banca, 24/12/2026
+
+Complemento no formato da FCC, sem contagem de provas da banca: nada aqui afirma com que frequência um ponto é cobrado.
+
+**Critério de dificuldade** (campo `dificuldade` nas 206 questões; classificação editorial, sem teste com alunos):
+
+- `facil` (62): lembrar uma regra ou definição central, com alternativas bem distintas entre si.
+- `media` (102): número, prazo, quórum ou redação exata, com alternativas próximas.
+- `dificil` (42): afirmativas I, II e III, comando negativo, exceção, distinção entre institutos parecidos ou aplicação de mais de uma regra a um caso.
+
+**O que entrou**
+
+- 36 questões novas (L171 a L206): em cada capítulo de 01 a 05 e de 07 a 19, uma de afirmativas I, II e III e uma de caso prático, apoiadas em trechos registrados em FONTES.md.
+- 18 quadros "Pegadinhas: errado e certo", antes da caixa de atenção, nos mesmos capítulos.
+
+**Ficou de fora:** o capítulo 06 (Regimento), porque o texto do Regimento ainda não foi obtido.
+
+**Limite conhecido:** os trechos da LC 133 vêm da cópia registrada em FONTES.md; as ressalvas de redação e de alterações posteriores anotadas lá continuam valendo.

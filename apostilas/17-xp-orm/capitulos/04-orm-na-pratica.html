@@ -118,12 +118,16 @@ UPDATE Servidor s SET s.nome = UPPER(s.nome)</code></pre>
 <tr><td>Combina com</td><td>domínio simples, próximo das tabelas</td><td>domínio complexo</td></tr>
 </table>
 
+<h3>Pegadinhas: errado → certo</h3>
+<p>Cada linha troca um termo por outro parecido. Leia o errado, ache a troca e grave o certo.</p>
 <div class="atencao">
 <ul>
-<li>merge devolve a cópia gerenciada; o argumento não passa a ser gerenciado.</li>
-<li>cascade propaga operações; orphanRemoval apaga o filho retirado da coleção.</li>
-<li>UPDATE em massa ignora a versão e o contexto.</li>
-<li>JPQL consulta entidades, não tabelas.</li>
+<li>✗ depois do <code>merge</code>, o argumento fica gerenciado → ✓ gerenciada é a cópia <strong>devolvida</strong>.</li>
+<li>✗ <code>cascade</code> apaga o filho retirado da coleção → ✓ isso é <strong>orphanRemoval</strong>; cascade propaga operações.</li>
+<li>✗ UPDATE em massa confere a versão → ✓ vai direto ao banco, <strong>sem</strong> conferir versão nem atualizar o contexto.</li>
+<li>✗ JPQL usa nomes de tabelas → ✓ usa <strong>entidades e atributos</strong>.</li>
+<li>✗ <code>@Version</code> trava a linha → ✓ <strong>@Version é otimista</strong>; quem trava é o bloqueio pessimista.</li>
+<li>✗ cache de segundo nível é obrigatório → ✓ é <strong>opcional</strong> e pode ter dado desatualizado.</li>
 </ul>
 </div>
 <div class="resumo">

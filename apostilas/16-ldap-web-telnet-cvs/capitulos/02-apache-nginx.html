@@ -1,6 +1,6 @@
 <h2>Servidores web: Apache HTTP Server e Nginx</h2>
 
-<p>Um servidor web recebe requisições <strong>HTTP</strong> e devolve respostas: entrega arquivos estáticos ou repassa o pedido a uma aplicação. Os dois mais cobrados são o <strong>Apache HTTP Server</strong> (processo <code>httpd</code>) e o <strong>Nginx</strong>. Ambos são livres, rodam em Linux e Windows, hospedam vários sites e funcionam como <strong>proxy reverso</strong>.</p>
+<p>Um servidor web recebe requisições <strong>HTTP</strong> e devolve respostas: entrega arquivos estáticos ou repassa o pedido a uma aplicação. Os dois desta apostila são o <strong>Apache HTTP Server</strong> (processo <code>httpd</code>) e o <strong>Nginx</strong>. Ambos são livres, rodam em Linux e Windows, hospedam vários sites e funcionam como <strong>proxy reverso</strong>.</p>
 
 <h3>Arquitetura: a diferença central</h3>
 <p>O Apache é <strong>modular</strong> e escolhe como atender conexões por meio de um <strong>MPM</strong> (Multi-Processing Module). Apenas <strong>um MPM</strong> fica carregado por vez.</p>
@@ -113,6 +113,18 @@ server {
 <tr><td>Parar já</td><td>stop (TERM)</td><td>nginx -s stop (TERM)</td></tr>
 </table>
 <p>Atenção ao sinal <strong>HUP</strong>: no Nginx é recarga suave; no Apache é o <code>restart</code>, que <strong>encerra os processos filhos</strong> sem esperar as requisições em andamento. No Nginx, se a configuração nova tiver erro, o master <strong>mantém a antiga</strong>.</p>
+
+<h3>Pegadinhas: errado e certo</h3>
+<table>
+<thead><tr><th>Errado (a troca que engana)</th><th>Certo</th></tr></thead>
+<tbody>
+<tr><td>✗ O Apache cria um processo a cada conexão</td><td>✓ Depende do MPM; no prefork o processo já existe antes e é reaproveitado</td></tr>
+<tr><td>✗ O Nginx também lê .htaccess</td><td>✓ Não lê: a mudança vale após recarregar</td></tr>
+<tr><td>✗ ProxyPassReverse repassa o pedido</td><td>✓ Quem repassa é o ProxyPass</td></tr>
+<tr><td>✗ HUP faz a mesma coisa nos dois</td><td>✓ No Nginx é recarga suave; no Apache é reinício</td></tr>
+<tr><td>✗ Erro na configuração nova derruba o Nginx no reload</td><td>✓ O master mantém a configuração anterior</td></tr>
+</tbody>
+</table>
 
 <div class="atencao">
 <ul>

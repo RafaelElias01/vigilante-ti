@@ -225,3 +225,20 @@ Feita pelo Claude Sonnet 5.6, a pedido do dono. Nenhum capítulo nem questão de
 - Rails, Vue e React não foram rodados de novo (valem as execuções de 22/12/2026).
 - As demais páginas de documentação não foram relidas nesta passada (valem as conferências de 22/12/2026).
 - O PDF gerado e o desenho dos esquemas em imagem.
+
+## Estilo da banca, 24/12/2026
+
+Feito pelo Claude Sonnet 5.6, a pedido do dono. Fecha as duas faltas apontadas na auditoria acima.
+
+### Entrou
+- 15 questões (W073 a W087): 14 de nível fácil, 2 por capítulo, e 1 de afirmativas I, II e III no cap. 07 (W087, média). Total: 87.
+- Em cada um dos 7 capítulos, o quadro "Pegadinhas: errado e certo". Ele substitui a caixa de atenção anterior e mantém os pontos dela. O texto avisa que não há contagem de cobrança da FCC.
+
+### Conferido
+- `node --test test/previas.test.mjs apostilas/test/estilo.test.mjs apostilas/test/textos-base.test.mjs`: 8 de 8.
+- `problemasDeEquilibrio` e `problemasDeTamanhoPorCapitulo`: sem achados.
+- Rodado em Ruby e Node: valores falsos em Ruby, interpolação, `map`, `do...while`, chaves do `for...in`, queda no `switch` e `forEach` em array vazio.
+
+### Não conferido
+- As questões novas não passaram por revisão independente.
+- `apostilas/test/apostila.test.mjs` não rodou (dependência não instalada); o PDF não foi gerado e os quadros não foram vistos em navegador.

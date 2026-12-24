@@ -255,3 +255,11 @@ Cobre o que faltava revisar (capítulos 03 e 04, N027 a N046) e reconfere os pon
 - Limite antigo da edição Standard (número máximo de clientes) não aparece na documentação atual: não incluído.
 - Nenhum comando executado; esquemas não vistos renderizados.
 
+
+## Estilo da banca, 24/12/2026
+
+- 16 questões novas, N047 a N062 (por capítulo: 2 de nível fácil e 2 de afirmativas I, II e III).
+- Um quadro "errado → certo" em cada um dos 4 capítulos. Nenhuma frequência de cobrança pela banca foi contada ou afirmada.
+- Cap. 04: exemplo resolvido de manutenção de host, com desenho de 4 passos.
+- Fica resolvido o que a auditoria deixou aberto sobre afirmativas, quadros e exemplo resolvido.
+- Sem revisão independente das novidades; comandos não executados; desenho não visto renderizado.

@@ -1078,5 +1078,230 @@
   ],
   "correta": 2,
   "comentario": "Certa: \"head :no_content\" head envia só o status, aqui o 204, sem corpo. Sobre as demais: \"render json: nil, status: :created\": 201 informa criação, não exclusão. \"redirect_to :back\": Redirecionamento é resposta para navegador. \"render :destroy\": Procuraria um template de tela. \"head :not_found\": 404 informaria que o recurso não existe."
+ },
+ {
+  "id": "W073",
+  "capitulo": "01-ruby-fundamentos",
+  "dificuldade": "facil",
+  "enunciado": "Em uma condição em Ruby, são tratados como falsos somente os valores",
+  "alternativas": [
+   "false, nil e 0",
+   "false e nil",
+   "false e 0",
+   "0 e nil",
+   "false, nil e a String vazia"
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"false e nil\" Só esses dois são falsos; qualquer outro objeto é verdadeiro. Sobre as demais: \"false, nil e 0\": O número 0 é verdadeiro em Ruby. \"false e 0\": Deixa nil de fora e inclui 0, que é verdadeiro. \"0 e nil\": Deixa false de fora e inclui 0, que é verdadeiro. \"false, nil e a String vazia\": A String vazia é verdadeira."
+ },
+ {
+  "id": "W074",
+  "capitulo": "01-ruby-fundamentos",
+  "dificuldade": "facil",
+  "enunciado": "Em Ruby, para que o trecho #{nome} seja substituído pelo valor da variável, o texto deve ser delimitado por",
+  "alternativas": [
+   "aspas simples",
+   "barras verticais",
+   "colchetes",
+   "aspas duplas",
+   "sinais de menor e maior"
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"aspas duplas\" A interpolação é feita nas Strings entre aspas duplas. Sobre as demais: \"aspas simples\": Entre aspas simples o trecho aparece literalmente. \"barras verticais\": Barras verticais cercam os parâmetros de um bloco. \"colchetes\": Colchetes criam um Array. \"sinais de menor e maior\": Essa marcação não cria uma String."
+ },
+ {
+  "id": "W075",
+  "capitulo": "02-ruby-colecoes-gems-api",
+  "dificuldade": "facil",
+  "enunciado": "O método de Array que devolve uma nova lista com o resultado do bloco aplicado a cada elemento é",
+  "alternativas": [
+   "map",
+   "each",
+   "select",
+   "find",
+   "count"
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"map\" map transforma cada elemento e reúne os resultados em um Array novo. Sobre as demais: \"each\": each percorre e devolve a coleção original. \"select\": select filtra os elementos, sem transformá-los. \"find\": find devolve o primeiro elemento que atende à condição. \"count\": count devolve uma quantidade."
+ },
+ {
+  "id": "W076",
+  "capitulo": "02-ruby-colecoes-gems-api",
+  "dificuldade": "facil",
+  "enunciado": "Em um projeto Ruby que usa o Bundler, o arquivo em que o programador declara as gems de que o projeto precisa é o",
+  "alternativas": [
+   "Gemfile.lock",
+   "Rakefile",
+   "Gemfile",
+   "config.ru",
+   "package.json"
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"Gemfile\" O Gemfile lista as dependências e, se preciso, as restrições de versão. Sobre as demais: \"Gemfile.lock\": O Gemfile.lock é gerado pelo Bundler e registra as versões resolvidas. \"Rakefile\": O Rakefile define tarefas do Rake. \"config.ru\": O config.ru configura a inicialização de uma aplicação Rack. \"package.json\": É o arquivo de dependências do ecossistema JavaScript."
+ },
+ {
+  "id": "W077",
+  "capitulo": "03-rails-mvc-dados-e-rotas",
+  "dificuldade": "facil",
+  "enunciado": "No padrão MVC adotado pelo Rails, a camada que recebe a requisição, aciona o model e define a resposta é",
+  "alternativas": [
+   "o Model",
+   "o Controller",
+   "a View",
+   "a Migration",
+   "o arquivo config/routes.rb"
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"o Controller\" O controller coordena: recebe o pedido, consulta o model e responde. Sobre as demais: \"o Model\": O model cuida dos dados e das regras de negócio. \"a View\": A view cuida da apresentação. \"a Migration\": A migration altera o esquema do banco. \"o arquivo config/routes.rb\": As rotas só ligam o verbo e o caminho à ação de um controller."
+ },
+ {
+  "id": "W078",
+  "capitulo": "03-rails-mvc-dados-e-rotas",
+  "dificuldade": "facil",
+  "enunciado": "O comando que aplica ao banco de dados as migrations pendentes de uma aplicação Rails é",
+  "alternativas": [
+   "bin/rails db:rollback",
+   "bin/rails db:seed",
+   "bin/rails routes",
+   "bin/rails db:migrate:status",
+   "bin/rails db:migrate"
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"bin/rails db:migrate\" db:migrate executa as migrations que ainda não foram aplicadas. Sobre as demais: \"bin/rails db:rollback\": rollback desfaz a última migration. \"bin/rails db:seed\": db:seed carrega os dados iniciais. \"bin/rails routes\": routes apenas lista as rotas. \"bin/rails db:migrate:status\": migrate:status só mostra quais estão aplicadas e quais faltam."
+ },
+ {
+  "id": "W079",
+  "capitulo": "04-vuejs",
+  "dificuldade": "facil",
+  "enunciado": "Em um template Vue, o atalho @click equivale a",
+  "alternativas": [
+   "v-bind:click",
+   "v-model:click",
+   "v-if:click",
+   "v-show:click",
+   "v-on:click"
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"v-on:click\" O sinal @ abrevia v-on, a diretiva que trata eventos. Sobre as demais: \"v-bind:click\": v-bind liga atributos a dados e é abreviado por dois-pontos. \"v-model:click\": v-model faz a ligação nos dois sentidos com um campo. \"v-if:click\": v-if cria ou remove o elemento conforme uma condição. \"v-show:click\": v-show esconde ou mostra o elemento."
+ },
+ {
+  "id": "W080",
+  "capitulo": "04-vuejs",
+  "dificuldade": "facil",
+  "enunciado": "A diretiva do Vue que faz a ligação nos dois sentidos entre um campo de formulário e um dado é",
+  "alternativas": [
+   "v-model",
+   "v-bind",
+   "v-on",
+   "v-for",
+   "v-else-if"
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"v-model\" v-model atualiza o dado quando o campo muda e o campo quando o dado muda. Sobre as demais: \"v-bind\": v-bind liga só do dado para o atributo. \"v-on\": v-on trata eventos. \"v-for\": v-for repete o elemento para cada item. \"v-else-if\": v-else-if é um ramo de uma condição."
+ },
+ {
+  "id": "W081",
+  "capitulo": "05-reactjs",
+  "dificuldade": "facil",
+  "enunciado": "Em JSX, no React, a propriedade que corresponde ao atributo class do HTML é",
+  "alternativas": [
+   "classList",
+   "htmlClass",
+   "cssClass",
+   "className",
+   "styleClass"
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"className\" O JSX segue os nomes de propriedade do DOM, por isso usa className. Sobre as demais: \"classList\": classList é uma propriedade do elemento no DOM, não a usada no JSX. \"htmlClass\": htmlClass não existe; o nome parecido é htmlFor, que corresponde a for. \"cssClass\": cssClass não é propriedade do React. \"styleClass\": styleClass não é propriedade do React; estilo em linha usa style."
+ },
+ {
+  "id": "W082",
+  "capitulo": "05-reactjs",
+  "dificuldade": "facil",
+  "enunciado": "No React, o Hook usado para que um componente de função guarde um valor de estado que, ao ser atualizado, provoca nova renderização é",
+  "alternativas": [
+   "useRef",
+   "useEffect",
+   "useState",
+   "useMemo",
+   "useContext"
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"useState\" useState devolve o valor atual e a função que o atualiza e renderiza de novo. Sobre as demais: \"useRef\": useRef guarda um valor que muda sem renderizar. \"useEffect\": useEffect sincroniza o componente com algo externo. \"useMemo\": useMemo memoriza o resultado de um cálculo. \"useContext\": useContext lê o valor de um contexto, sem criar o estado."
+ },
+ {
+  "id": "W083",
+  "capitulo": "06-xml-rpc",
+  "dificuldade": "facil",
+  "enunciado": "No XML-RPC, o elemento raiz do documento que o cliente envia para invocar um método é",
+  "alternativas": [
+   "methodResponse",
+   "methodCall",
+   "methodName",
+   "params",
+   "Envelope"
+  ],
+  "correta": 1,
+  "comentario": "Certa: \"methodCall\" A requisição é um methodCall, que contém methodName e params. Sobre as demais: \"methodResponse\": methodResponse é a raiz da resposta do servidor. \"methodName\": methodName fica dentro de methodCall e traz o nome do método. \"params\": params fica dentro de methodCall e reúne os parâmetros. \"Envelope\": Envelope é a raiz de uma mensagem SOAP."
+ },
+ {
+  "id": "W084",
+  "capitulo": "06-xml-rpc",
+  "dificuldade": "facil",
+  "enunciado": "Conforme a especificação do XML-RPC, a chamada é enviada ao servidor por",
+  "alternativas": [
+   "HTTP, com o método GET",
+   "SMTP, por mensagem de e-mail",
+   "FTP, por transferência de arquivo",
+   "HTTP, com o método POST",
+   "UDP, sem confirmação de entrega"
+  ],
+  "correta": 3,
+  "comentario": "Certa: \"HTTP, com o método POST\" O documento XML vai no corpo de uma requisição HTTP POST. Sobre as demais: \"HTTP, com o método GET\": A chamada vai no corpo de um POST, não em um GET. \"SMTP, por mensagem de e-mail\": A especificação não usa e-mail. \"FTP, por transferência de arquivo\": A especificação não usa transferência de arquivo. \"UDP, sem confirmação de entrega\": O transporte definido é o HTTP, não datagramas UDP."
+ },
+ {
+  "id": "W085",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "facil",
+  "enunciado": "O laço de JavaScript que executa o corpo ao menos uma vez, porque testa a condição depois, é",
+  "alternativas": [
+   "do...while",
+   "while",
+   "for...of",
+   "for...in",
+   "Array.prototype.forEach"
+  ],
+  "correta": 0,
+  "comentario": "Certa: \"do...while\" No do...while o corpo roda antes do primeiro teste. Sobre as demais: \"while\": while testa antes e pode não executar nenhuma vez. \"for...of\": for...of não executa se não houver valores a percorrer. \"for...in\": for...in não executa se não houver chaves. \"Array.prototype.forEach\": forEach não chama a função em um array vazio."
+ },
+ {
+  "id": "W086",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "facil",
+  "enunciado": "Dentro de um laço em JavaScript, o comando que encerra somente a volta atual e passa para a próxima é",
+  "alternativas": [
+   "break",
+   "return",
+   "continue",
+   "next",
+   "process.exit"
+  ],
+  "correta": 2,
+  "comentario": "Certa: \"continue\" continue pula o restante do corpo e segue para a próxima volta. Sobre as demais: \"break\": break encerra o laço inteiro. \"return\": return sai da função. \"next\": next é a palavra usada em Ruby; não é comando de JavaScript. \"process.exit\": process.exit encerra o programa no Node."
+ },
+ {
+  "id": "W087",
+  "capitulo": "07-javascript-conceitos-e-controle",
+  "dificuldade": "media",
+  "enunciado": "Sobre estruturas de controle em JavaScript:\n\nI. No switch, sem break, a execução segue para o case seguinte.\nII. O laço for...in entrega as chaves como texto.\nIII. O laço do...while testa a condição antes da primeira execução do corpo.\n\nEstá correto o que se afirma em",
+  "alternativas": [
+   "III, apenas.",
+   "I, apenas.",
+   "I e III, apenas.",
+   "II e III, apenas.",
+   "I e II, apenas."
+  ],
+  "correta": 4,
+  "comentario": "Certa: \"I e II, apenas.\" I: verdadeira — a execução cai no caso de baixo. II: verdadeira — até os índices de um array chegam como texto. III: falsa — o teste vem depois do corpo. Sobre as demais: \"III, apenas.\": A III é falsa. \"I, apenas.\": Deixa de fora a II, verdadeira. \"I e III, apenas.\": Inclui a III, falsa, e deixa de fora a II. \"II e III, apenas.\": Inclui a III, falsa, e deixa de fora a I."
  }
 ]

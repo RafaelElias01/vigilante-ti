@@ -82,6 +82,41 @@ xe bond-create network-uuid=REDE pif-uuids=PIF1,PIF2 mode=balance-slb</code></pr
 <p>Para esvaziar um host antes da manutenção: <code>xe host-disable</code> (impede novas VMs) e depois <code>xe host-evacuate</code> (migra ao vivo as que estão rodando).</p>
 <p>Cuidado com a memória dinâmica: durante a migração ao vivo, a RAM da VM é reduzida ao <strong>mínimo dinâmico</strong> configurado; um mínimo baixo demais pode travar o sistema convidado.</p>
 
+<h3>Exemplo resolvido: manutenção sem parar as VMs</h3>
+<div class="exemplo">
+<p><strong>Um pool tem três hosts e um SR NFS compartilhado. É preciso desligar o segundo host para trocar uma peça, sem interromper as VMs que rodam nele. O que fazer?</strong></p>
+<svg viewBox="0 0 620 118" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Manutenção de um host em quatro passos: desabilitar, evacuar, fazer a manutenção e reabilitar.</title>
+<rect x="0" y="8" width="146" height="102" rx="8" fill="#0b4f8f"/>
+<text x="73" y="34" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Desabilitar</text>
+<text x="73" y="66" font-size="11" fill="#ffffff" text-anchor="middle">xe host-disable</text>
+<text x="73" y="88" font-size="11" fill="#ffffff" text-anchor="middle">sem VMs novas</text>
+<rect x="156" y="8" width="146" height="102" rx="8" fill="#12603a"/>
+<text x="229" y="34" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">2. Evacuar</text>
+<text x="229" y="66" font-size="11" fill="#ffffff" text-anchor="middle">xe host-evacuate</text>
+<text x="229" y="88" font-size="11" fill="#ffffff" text-anchor="middle">migra ao vivo</text>
+<rect x="312" y="8" width="146" height="102" rx="8" fill="#7a4b00"/>
+<text x="385" y="34" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">3. Manutenção</text>
+<text x="385" y="66" font-size="11" fill="#ffffff" text-anchor="middle">atualizar, trocar</text>
+<text x="385" y="88" font-size="11" fill="#ffffff" text-anchor="middle">peça, reiniciar</text>
+<rect x="468" y="8" width="146" height="102" rx="8" fill="#0b4f8f"/>
+<text x="541" y="34" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">4. Reabilitar</text>
+<text x="541" y="66" font-size="11" fill="#ffffff" text-anchor="middle">xe host-enable</text>
+<text x="541" y="88" font-size="11" fill="#ffffff" text-anchor="middle">volta a receber</text>
+</svg>
+<ol>
+<li><strong>Desabilitar o host</strong>, para que nenhuma VM nova seja iniciada nele.</li>
+<li><strong>Evacuar:</strong> as VMs em execução são migradas ao vivo para outros hosts do pool que possam recebê-las.</li>
+<li><strong>Fazer a manutenção</strong> com o host já vazio.</li>
+<li><strong>Reabilitar</strong>, para ele voltar a aceitar VMs.</li>
+</ol>
+<pre><code>xe host-disable  uuid=HOST2
+xe host-evacuate uuid=HOST2
+# desligar, trocar a peça e religar
+xe host-enable   uuid=HOST2</code></pre>
+<p>Por que nessa ordem? Se o host não for desabilitado antes, uma VM nova pode começar nele enquanto é esvaziado. A migração ao vivo aproveita o SR compartilhado: os discos não precisam sair do lugar.</p>
+</div>
+
 <h3>Atualizações</h3>
 <p>Atualiza-se por repositórios <code>yum</code> ou, de preferência, pelo Xen Orchestra. A função <strong>Rolling Pool Update</strong> migra as VMs, atualiza e reinicia os hosts um a um, sem desligar as VMs; exige pool com pelo menos 2 hosts e armazenamento compartilhado. Regra que não muda: <strong>primeiro o coordenador (master)</strong>. Desativa-se o HA durante a atualização para evitar fencing acidental.</p>
 
@@ -94,6 +129,16 @@ xe bond-create network-uuid=REDE pif-uuids=PIF1,PIF2 mode=balance-slb</code></pr
 <tr><td>Incremental replication</td><td>replica por incrementos para outro SR ou pool</td><td>Continuous Replication</td></tr>
 </table>
 <p>Além dos discos, salvam-se os <strong>metadados do pool</strong>: pelo Xen Orchestra ou com <code>xe pool-dump-database file-name=pool-backup.db</code>.</p>
+
+<h3>Pegadinhas: errado → certo</h3>
+<div class="atencao">
+<ul>
+<li>✘ <strong>Errado:</strong> "snapshot é backup". ✔ <strong>Certo:</strong> ele fica no mesmo armazenamento da VM e se perde junto com ele.</li>
+<li>✘ <strong>Errado:</strong> "pool-join roda no coordenador". ✔ <strong>Certo:</strong> roda no host que vai entrar, apontando para o coordenador.</li>
+<li>✘ <strong>Errado:</strong> "todo bond exige configuração no switch". ✔ <strong>Certo:</strong> dos três modos, só o LACP exige.</li>
+<li>✘ <strong>Errado:</strong> "clone e copy são a mesma coisa". ✔ <strong>Certo:</strong> a copy tem discos completos; o clone pode depender da origem.</li>
+</ul>
+</div>
 
 <div class="atencao">
 <ul>
