@@ -249,7 +249,7 @@ function secaoPrevistos(previstos, preparos) {
 }
 
 // Moldura comum a todas as páginas.
-function moldura({ titulo, hoje, atalhos, interna = false, miolo }) {
+function moldura({ titulo, hoje, atalhos, interna = false, miolo, raiz = '' }) {
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -259,13 +259,13 @@ function moldura({ titulo, hoje, atalhos, interna = false, miolo }) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>${titulo}</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="${raiz}estilo.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="cabecalho${interna ? ' interno' : ''}">
 <div class="faixa">
-<div class="marca">${ICONE_MARCA}<div>${interna ? '<a class="nome" href="index.html">Vigilante TI</a>' : '<h1 class="nome">Vigilante TI</h1>'}
+<div class="marca">${ICONE_MARCA}<div>${interna ? '<a class="nome" href="${raiz}index.html">Vigilante TI</a>' : '<h1 class="nome">Vigilante TI</h1>'}
 <p class="lema">Concursos de nível superior em TI para tecnólogo no RS, SC e PR.</p></div></div>
 <p class="atualizado">Atualizado em <time datetime="${escapar(hoje)}">${dataBr(hoje)}</time></p>
 <nav class="${interna ? 'voltar' : 'placar'}" aria-label="Atalhos">${atalhos}</nav>
@@ -313,9 +313,30 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
   });
 }
 
+// Endereço do site no GitHub Pages. A página 404 é servida em qualquer caminho que não exista,
+// inclusive dentro de pastas, então os links dela não podem ser relativos.
+export const RAIZ_DO_SITE = '/vigilante-ti/';
+
+// Quem guardou o link de um concurso que já saiu da lista cai aqui.
+function paginaNaoEncontrada(hoje) {
+  return moldura({
+    titulo: 'Página não encontrada - Vigilante TI',
+    hoje,
+    interna: true,
+    raiz: RAIZ_DO_SITE,
+    atalhos: `<a href="${RAIZ_DO_SITE}index.html">Voltar aos concursos</a>`,
+    miolo: `<section class="bloco" aria-labelledby="t-404"><h1 id="t-404">Página não encontrada</h1>
+<p>Se era um concurso, a inscrição dele pode ter encerrado e ele saiu da lista.</p>
+<div class="acoes"><a class="botao" href="${RAIZ_DO_SITE}index.html">Ver concursos abertos</a></div></section>`,
+  });
+}
+
 // Todas as páginas do site: { nome do arquivo: HTML }.
 export function gerarSite(resultado, hoje, apostilas = [], concursos = [], bancos = [], previstos = []) {
-  const site = { 'index.html': gerarPagina(resultado, hoje, apostilas, concursos, bancos, previstos) };
+  const site = {
+    'index.html': gerarPagina(resultado, hoje, apostilas, concursos, bancos, previstos),
+    '404.html': paginaNaoEncontrada(hoje),
+  };
   const voltar = (ancora, texto = 'Voltar aos concursos') => `<a href="index.html#${escapar(ancora)}">${texto}</a>`;
   for (const [c, nome] of paginasDosConcursos([...resultado.abertosTI].sort(porUfEOrgao))) {
     site[nome] = moldura({
