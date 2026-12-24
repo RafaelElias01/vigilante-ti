@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITULO__</title>
+<style>
+:root{color-scheme:light dark;--fundo:#f3f4fa;--cartao:#fff;--texto:#14162e;--suave:#4b5071;--borda:#dadeee;--borda-forte:#8088ad;--acento:#2138c8;--acento-fundo:#e7eaff;--sobre:#fff;--marca:#ffe35a;--ok:#0a6540;--ok-fundo:#dcf5e8;--erro:#a01530;--erro-fundo:#ffe6ea;--topo:#2138c8;--topo-suave:#dfe4ff;--topo-linha:#6f80ea}
+@media screen and (prefers-color-scheme:dark){:root{--fundo:#0c0e1c;--cartao:#15182c;--texto:#e9ebf8;--suave:#aab0d0;--borda:#2a2f4e;--borda-forte:#6b73a0;--acento:#a5b4ff;--acento-fundo:#222a57;--sobre:#0c0e1c;--ok:#8be6b8;--ok-fundo:#10382a;--erro:#ffb3bf;--erro-fundo:#4a1a28;--topo:#18226b;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font:1rem/1.55 "Segoe UI Variable Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+/* Mesma cara da página de vagas: faixa azul no topo e miolo centralizado (--largura) */
+main{--margem:max(1.25rem,calc((100% - var(--largura))/2));padding-bottom:3rem}
+.volta,.cabeca{margin:0;padding-inline:var(--margem);background:var(--topo);color:#fff}
+.volta{padding-top:.75rem}
+.volta a{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;color:#fff;font-weight:650;text-decoration-color:var(--topo-linha);text-decoration-thickness:2px;text-underline-offset:.2em}
+.volta a::before{content:"";margin-left:.2rem;width:.6rem;height:.6rem;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+.volta a:hover{text-decoration-color:currentColor}
+.volta :focus-visible{outline-color:var(--marca)}
+.cabeca{padding-top:.75rem;padding-bottom:1.75rem}
+h1,h2{line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+h1{margin:0;font-size:clamp(1.75rem,1.4rem + 1.8vw,2.5rem);font-weight:800}
+h2{margin:0;font-size:1.4rem;font-weight:750}
+.cabeca p{margin:.5rem 0 0;color:var(--topo-suave);font-size:1.1rem}
+.miolo{margin:0 var(--margem)}
+button,select,input[type=search],input[type=password],input:where(#senha){font:inherit;min-height:44px;min-width:44px;padding:0 .9rem;border:1.5px solid var(--borda-forte);border-radius:.7rem;background:var(--cartao);color:var(--texto)}
+button{padding:0 1.2rem;background:var(--acento);color:var(--sobre);border-color:var(--acento);font-weight:650;cursor:pointer}
+@media (hover:hover){button:hover:not(:disabled){background:var(--texto);border-color:var(--texto);color:var(--cartao)}}
+button.leve{background:transparent;color:var(--acento)}
+@media (hover:hover){button.leve:hover:not(:disabled){background:var(--acento-fundo);border-color:var(--acento);color:var(--acento)}}
+select:hover,input:hover{border-color:var(--acento)}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+#entrar{max-width:28rem;margin:1.75rem 0 0;padding:1.5rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao)}
+#entrar p{margin:.5rem 0 1rem}
+#entrar label{display:block;font-weight:650}
+#entrar :is(input,select){display:block;width:100%;margin:.4rem 0 1.1rem}
+#entrar button{width:100%}
+#entrar .senha{display:flex;gap:.5rem;margin:.4rem 0 1.1rem}
+#entrar .senha input{flex:1;min-width:0;margin:0}
+#entrar .senha button{flex:none;width:48px;padding:0;display:grid;place-items:center;background:var(--cartao);color:var(--acento);border-color:var(--borda-forte)}
+@media (hover:hover){#entrar .senha button:hover{background:var(--acento-fundo);border-color:var(--acento)}}
+#entrar .senha button[hidden]{display:none}
+#olho .risco{display:none}
+#olho[aria-pressed="true"] .risco{display:inline}
+#entrar #aviso{margin:.9rem 0 0;font-weight:600}
+#entrar #aviso:empty{margin:0}
+fieldset{margin:0 0 1rem;padding:1.25rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao);min-width:0}
+legend{float:left;width:100%;margin:0 0 .6rem;padding:0;font-size:1.15rem;font-weight:750;letter-spacing:-.015em}
+legend+*{clear:both}
+.enunciado{white-space:pre-wrap;margin:0 0 1rem}
+/* Alternativa com bolinha de folha de respostas; a certa e a errada também mudam de sinal, não só de cor */
+.alt{display:flex;gap:.8rem;align-items:center;min-height:48px;margin:0 -.5rem;padding:.5rem .75rem;border-radius:.7rem;cursor:pointer}
+@media (hover:hover){.alt:not(:has(input:disabled)):hover{background:var(--acento-fundo)}}
+.alt:where(:has(input:checked)){background:var(--acento-fundo)}
+.alt:has(input:disabled){cursor:default}
+.alt input:disabled:not(:checked){background:var(--borda)}
+.alt input{appearance:none;flex:none;width:1.4rem;height:1.4rem;margin:0;border:2px solid var(--borda-forte);border-radius:50%;background:var(--cartao);cursor:inherit}
+.alt input:checked{border:.45rem solid var(--acento)}
+.alt span{flex:1;min-width:0;white-space:pre-wrap}
+.alt.certa{background:var(--ok-fundo);color:var(--ok);font-weight:600}
+.alt.errada{background:var(--erro-fundo);color:var(--erro)}
+.alt.certa input{border-color:var(--ok)}
+.alt.errada input{border-color:var(--erro)}
+.alt.certa::after{content:"✓";font-weight:800}
+.alt.errada::after{content:"✕";font-weight:800}
+.comentario{margin:1rem 0 0;padding:1rem 1.1rem;border-radius:.7rem;background:var(--fundo);white-space:pre-wrap}
+.comentario::first-line{font-weight:700}
+main{--largura:75rem}
+#aviso{color:var(--erro)}
+button:disabled{border-color:var(--borda);background:var(--borda);color:var(--suave);cursor:default}
+#filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem .75rem;margin:1.25rem 0;padding:1.25rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao)}
+#filtros label{display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;font-weight:650;line-height:1.3}
+#filtros select,#filtros input{width:100%;padding:0 .7rem;font-weight:400;text-overflow:ellipsis}
+#filtros .largo{grid-column:1/-1}
+@media (max-width:30rem){#filtros{grid-template-columns:minmax(0,1fr)}}
+::placeholder{color:var(--suave);opacity:1}
+.linha{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.linha>#resumo{text-wrap:balance;flex:1 1 18rem;margin:0;font-weight:700}
+.estado{margin:1.25rem 0}
+.paginas{justify-content:space-between}
+.dica{margin:0;color:var(--suave)}
+#lista>p{margin:0 0 1rem;padding:1rem 1.25rem;border:1.5px dashed var(--borda-forte);border-radius:1rem;color:var(--suave)}
+.selos{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;margin:0 0 1rem;padding:0;list-style:none;color:var(--suave)}
+.selos .facil{color:var(--ok);font-weight:600}
+.selos .dificil{color:var(--erro);font-weight:600}
+fieldset .linha{margin-top:1rem}
+pre{margin:0 0 1rem;padding:.75rem;border:1px solid var(--borda);border-left:5px solid var(--acento);border-radius:.6rem;background:var(--fundo);font:.8rem/1.45 ui-monospace,Consolas,Menlo,monospace;overflow-x:auto;overflow-wrap:normal;tab-size:4}
+.enunciado{margin:0 0 .75rem}
+details{margin:0 0 1rem;border:1px solid var(--borda);border-radius:.7rem;padding:0 .9rem}
+summary{min-height:44px;display:flex;align-items:center;font-weight:650;cursor:pointer;color:var(--acento)}
+details p{white-space:pre-wrap;font-size:.95rem}
+.figura{display:block;width:100%;max-width:640px;height:auto;margin:0 0 1rem;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
+.esquema{display:block;width:100%;max-width:640px;height:auto;margin:1rem 0 0;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
+[hidden]{display:none!important}
+@media (min-width:600px){fieldset{padding:1.5rem 1.75rem}#filtros{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){
+#conteudo{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:0 2rem;align-items:start}
+#filtros{grid-template-columns:1fr;position:sticky;top:1.25rem;max-height:calc(100vh - 2.5rem);overflow:auto}
+.coluna{padding-top:1.25rem}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="cabeca">
+<h1>Provas reais</h1>
+<p>__TITULO__</p>
+</div>
+<div class="miolo">
+<form id="entrar" hidden>
+<h2>Entrar</h2>
+<p>As provas são protegidas pela mesma senha das apostilas.</p>
+<label for="senha">Senha</label>
+<div class="senha"><input id="senha" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" id="olho" aria-label="Mostrar senha" title="Mostrar senha" aria-pressed="false" aria-controls="senha"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.4-4.3 5.7-6.5 10-6.5s7.6 2.2 10 6.5c-2.4 4.3-5.7 6.5-10 6.5S4.4 16.3 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 20 20 4"/></svg></button></div>
+<button type="submit">Entrar</button>
+<p id="aviso" role="alert"></p>
+</form>
+<div id="conteudo">
+<form id="filtros">
+<label>Matéria <select id="f-materia"></select></label>
+<label>Situação <select id="f-situacao"></select></label>
+<label class="largo">Buscar no texto <input id="f-busca" type="search" placeholder="Ex.: crase, HashSet, GROUP BY"></label>
+</form>
+<div class="coluna">
+<p class="dica" id="sobre-origem"></p>
+<div class="linha estado"><p id="resumo" role="status"></p><button type="button" class="leve" id="sortear">Embaralhar</button><button type="button" class="leve" id="zerar">Apagar meu histórico</button></div>
+<div id="lista"></div>
+<div class="linha paginas"><button type="button" class="leve" id="anterior">Anteriores</button><span id="pagina"></span><button type="button" class="leve" id="proxima">Próximas</button></div>
+</div>
+</div>
+</div>
+</main>
+<script>
+// Olho da senha: mostra o que foi digitado; volta a esconder ao enviar.
+{
+  const senha = document.getElementById('senha');
+  const olho = document.getElementById('olho');
+  const mostrar = (sim) => {
+    senha.type = sim ? 'text' : 'password';
+    olho.setAttribute('aria-pressed', String(sim));
+  };
+  olho.addEventListener('click', () => mostrar(senha.type === 'password'));
+  document.getElementById('entrar').addEventListener('submit', () => mostrar(false));
+}
+__SORTEIO__
+__COFRE__
+let BANCO = __BANCO__;
+const CIFRADO = __CIFRADO__;
+const POR_PAGINA = 10;
+const LETRAS = 'ABCDE';
+const NOMES = { facil: 'Fácil', media: 'Média', dificil: 'Difícil', inedita: 'Inédita', 'ja-caiu': 'Já caiu' };
+let filtradas = [];
+let pagina = 0;
+let ordem = new Map();
+const el = (tag, texto, classe) => {
+  const e = document.createElement(tag);
+  if (texto !== undefined) e.textContent = texto;
+  if (classe) e.className = classe;
+  return e;
+};
+const $ = (id) => document.getElementById(id);
+// Histórico de respostas neste aparelho. Com o armazenamento bloqueado, segue sem lembrar.
+const CHAVE_HISTORICO = 'vigilante-provas-__ID__';
+const historico = {
+  dados: {},
+  carregar() { try { this.dados = JSON.parse(localStorage.getItem(CHAVE_HISTORICO) || '{}') || {}; } catch { this.dados = {}; } },
+  gravar(id, acertou) { if (this.dados[id] !== undefined) return; this.dados[id] = acertou ? 1 : 0; try { localStorage.setItem(CHAVE_HISTORICO, JSON.stringify(this.dados)); } catch {} },
+  zerar() { this.dados = {}; try { localStorage.removeItem(CHAVE_HISTORICO); } catch {} },
+};
+function opcoes(select, lista) {
+  const atual = select.value;
+  select.replaceChildren(...lista.map(([valor, texto]) => {
+    const o = el('option', texto);
+    o.value = valor;
+    return o;
+  }));
+  if (lista.some(([v]) => v === atual)) select.value = atual;
+}
+const itemDe = new Map();
+function montarFiltros() {
+  BANCO.itens.forEach((i) => itemDe.set(i.id, i));
+  const conta = (f) => BANCO.questoes.filter(f).length;
+  opcoes($('f-materia'), [['', `Todas (${BANCO.questoes.length})`], ...BANCO.itens.map((i) => [i.id, `${i.materia} (${conta((q) => q.item === i.id)})`])]);
+  opcoes($('f-situacao'), [['', 'Todas'], ['nao', 'Ainda não respondi'], ['errei', 'Errei da última vez'], ['acertei', 'Acertei da última vez']]);
+  $('sobre-origem').textContent = BANCO.nota;
+}
+const semAcento = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function filtrar() {
+  const f = { materia: $('f-materia').value, situacao: $('f-situacao').value };
+  const busca = semAcento($('f-busca').value.trim());
+  filtradas = BANCO.questoes.filter((q) => {
+    if (f.materia && q.item !== f.materia) return false;
+    const h = historico.dados[q.id];
+    if (f.situacao === 'nao' && h !== undefined) return false;
+    if (f.situacao === 'errei' && h !== 0) return false;
+    if (f.situacao === 'acertei' && h !== 1) return false;
+    if (busca && !semAcento([q.enunciado, ...q.alternativas, q.comentario].join(' ')).includes(busca)) return false;
+    return true;
+  });
+  filtradas.sort((a, b) => ordem.get(a.id) - ordem.get(b.id));
+  pagina = 0;
+  mostrar();
+}
+function resumo() {
+  const respondidas = filtradas.filter((q) => historico.dados[q.id] !== undefined);
+  const certas = respondidas.filter((q) => historico.dados[q.id] === 1).length;
+  $('resumo').textContent = `${filtradas.length} questões · você já respondeu ${respondidas.length} e acertou ${certas}.`;
+}
+// Enunciado com trechos de código entre ``` vira parágrafos e blocos <pre>.
+function enunciado(texto) {
+  return texto.split(/```\n?/).map((parte, i) => (parte.trim() ? el(i % 2 ? 'pre' : 'p', parte.replace(/\n$/, ''), i % 2 ? undefined : 'enunciado') : null)).filter(Boolean);
+}
+function cartao(q) {
+  const caixa = el('fieldset');
+  const item = itemDe.get(q.item);
+  caixa.append(el('legend', `Questão ${q.numero}`));
+  const selos = el('ul', undefined, 'selos');
+  selos.append(el('li', item.materia), el('li', `Já caiu: ${q.fonte.banca} ${q.fonte.ano}`), el('li', q.fonte.prova));
+  if (q.anulada) selos.append(el('li', 'Anulada', 'dificil'));
+  caixa.append(selos);
+  if (q.textoBase) {
+    const base = el('details');
+    base.append(el('summary', 'Ler o texto da prova'), el('p', q.textoBase));
+    caixa.append(base);
+  }
+  if (q.figura) {
+    const figura = el('img', undefined, 'figura');
+    figura.src = BANCO.figuras[q.figura];
+    figura.alt = 'Figura da prova: modelo entidade-relacionamento';
+    caixa.append(figura);
+  }
+  caixa.append(...enunciado(q.enunciado));
+  // Ordem original: as letras são as do gabarito oficial.
+  const alternativas = q.alternativas.map((texto, i) => ({ texto, certa: i === q.correta }));
+  const rotulos = alternativas.map((a, i) => {
+    const rotulo = el('label', undefined, 'alt');
+    const marca = el('input');
+    marca.type = 'radio';
+    marca.name = `r-${q.id}`;
+    marca.value = i;
+    rotulo.append(marca, el('span', `${LETRAS[i]}) ${a.texto}`));
+    caixa.append(rotulo);
+    return rotulo;
+  });
+  const botao = el('button', q.anulada ? 'Ver o comentário' : 'Responder');
+  botao.type = 'button';
+  botao.disabled = !q.anulada; // só responde quem marcou uma alternativa
+  caixa.addEventListener('change', () => { botao.disabled = false; });
+  if (historico.dados[q.id] !== undefined) {
+    // Já respondida: vale só a 1ª resposta (use "Zerar histórico" para refazer).
+    caixa.querySelectorAll('input').forEach((i) => (i.disabled = true));
+    botao.textContent = historico.dados[q.id] === 1 ? 'Você já acertou esta' : 'Você já errou esta';  }
+  const linha = el('div', undefined, 'linha');
+  linha.append(botao);
+  caixa.append(linha);
+  botao.addEventListener('click', () => {
+    const marcada = caixa.querySelector('input:checked');
+    if (!marcada && !q.anulada) return;
+    // Vale só a 1ª resposta: depois de ver o gabarito, trava as alternativas e o botão.
+    caixa.querySelectorAll('input').forEach((i) => (i.disabled = true));
+    botao.disabled = true;
+    let texto = 'Questão anulada: o ponto foi para todos os candidatos.';
+    if (!q.anulada) {
+      const certa = alternativas.findIndex((a) => a.certa);
+      rotulos.forEach((r) => (r.className = 'alt'));
+      rotulos[certa].className = 'alt certa';
+      const acertou = Number(marcada.value) === certa;
+      if (!acertou) rotulos[Number(marcada.value)].className = 'alt errada';
+      historico.gravar(q.id, acertou);
+      texto = acertou ? 'Você acertou.' : `Você marcou ${LETRAS[Number(marcada.value)]}. Gabarito definitivo: ${LETRAS[certa]}.`;
+    }
+    resumo();
+    const resposta = el('div', undefined, 'resposta');
+    resposta.append(el('p', `${texto}\n${q.comentario}`, 'comentario'));
+    if (q.esquema) {
+      const imagem = el('img', undefined, 'esquema');
+      const titulo = (/<title>([^<]*)<\/title>/.exec(q.esquema) || [])[1] || 'Esquema da resposta';
+      const ponto = (n) => (n <= 0x10ffff ? String.fromCodePoint(n) : '');
+      imagem.alt = titulo
+        .replace(/&#x([0-9a-f]+);/gi, (_, h) => ponto(parseInt(h, 16)))
+        .replace(/&#(\d+);/g, (_, d) => ponto(Number(d)))
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+      imagem.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(q.esquema)}`;
+      resposta.append(imagem);
+    }
+    caixa.append(resposta);
+  });
+  return caixa;
+}
+function mostrar() {
+  resumo();
+  const total = Math.max(1, Math.ceil(filtradas.length / POR_PAGINA));
+  const parte = filtradas.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA);
+  $('lista').replaceChildren(...parte.map((q) => cartao(q)));
+  if (!parte.length) $('lista').append(el('p', 'Nenhuma questão com esses filtros.'));
+  $('pagina').textContent = `Página ${pagina + 1} de ${total}`;
+  $('anterior').disabled = pagina === 0;
+  $('proxima').disabled = pagina >= total - 1;
+}
+function irPara(nova) {
+  pagina = nova;
+  mostrar();
+  $('resumo').scrollIntoView({ block: 'start' });
+}
+function sortearOrdem() {
+  ordem = new Map(BANCO.questoes.map((q) => q.id).map((id, i) => [id, i]));
+}
+function iniciar() {
+  historico.carregar();
+  sortearOrdem();
+  montarFiltros();
+  for (const id of ['f-materia', 'f-situacao']) $(id).addEventListener('change', filtrar);
+  $('f-busca').addEventListener('input', filtrar);
+  $('filtros').addEventListener('submit', (e) => e.preventDefault());
+  $('sortear').addEventListener('click', () => { ordem = new Map(embaralhar(BANCO.questoes.map((q) => q.id)).map((id, i) => [id, i])); filtrar(); });
+  $('zerar').addEventListener('click', () => { historico.zerar(); filtrar(); });
+  $('anterior').addEventListener('click', () => irPara(pagina - 1));
+  $('proxima').addEventListener('click', () => irPara(pagina + 1));
+  filtrar();
+}
+// Versão da página: o banco vem cifrado e só abre com a senha (guardada só nesta aba).
+const memoria = {
+  ler() { try { return sessionStorage.getItem('vigilante-senha') || ''; } catch { return ''; } },
+  gravar(senha) { try { sessionStorage.setItem('vigilante-senha', senha); } catch {} },
+  apagar() { try { sessionStorage.removeItem('vigilante-senha'); } catch {} },
+};
+async function destrancar(senha) {
+  const privada = await abrirPrivada(CIFRADO.chave, senha);
+  BANCO = JSON.parse(new TextDecoder().decode(await abrir(deB64(CIFRADO.dados), privada)));
+  memoria.gravar(senha);
+  $('entrar').hidden = true;
+  $('conteudo').hidden = false;
+  iniciar();
+}
+if (BANCO) iniciar();
+else {
+  $('conteudo').hidden = true;
+  $('entrar').hidden = false;
+  const aviso = $('aviso');
+  $('entrar').addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    aviso.textContent = 'Conferindo a senha...';
+    destrancar($('senha').value).then(
+      () => (aviso.textContent = ''),
+      () => (aviso.textContent = 'Senha errada. Confira e tente de novo.'),
+    );
+  });
+  const guardada = memoria.ler();
+  if (guardada) destrancar(guardada).catch(() => memoria.apagar());
+}
+</script>
+</body>
+</html>

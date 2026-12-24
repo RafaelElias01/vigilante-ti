@@ -170,6 +170,14 @@ export async function principal(args = process.argv.slice(2)) {
     if (!/^Banco-[\w-]+\.html$/.test(b.arquivo)) throw new Error(`banco.json: nome de arquivo inválido: ${b.arquivo}`);
     await copyFile(path.join(publicado, b.arquivo), path.join(pastaSite, 'apostilas', b.arquivo));
   }
+  // Provas reais (cifradas); o botão sai junto do banco do mesmo concurso.
+  const provas = JSON.parse(await readFile(path.join(publicado, 'provas.json'), 'utf8').catch((e) => { if (e.code === 'ENOENT') return '[]'; throw e; }));
+  for (const p of provas) {
+    if (!/^Provas-[\w-]+\.html$/.test(p.arquivo)) throw new Error(`provas.json: nome de arquivo inválido: ${p.arquivo}`);
+    await copyFile(path.join(publicado, p.arquivo), path.join(pastaSite, 'apostilas', p.arquivo));
+    const banco = bancos.find((b) => b.id === p.id);
+    if (banco) banco.provas = p;
+  }
   for (const [nome, html] of Object.entries(gerarSite(resultado, hoje, apostilas, concursos, bancos, previstos))) {
     await gravarSeguro(path.join(pastaSite, nome), html);
   }
