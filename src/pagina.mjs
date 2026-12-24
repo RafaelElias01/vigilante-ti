@@ -215,12 +215,12 @@ function blocosPorConcurso(apostilas, concursos, bancos = []) {
 
 function secaoApostilas(apostilas, concursos, bancos = []) {
   if (!apostilas.length) return '';
-  const titulo = concursos.length ? 'Apostilas grátis por concurso' : 'Apostilas grátis';
+  const titulo = concursos.length ? 'Apostilas por concurso' : 'Apostilas';
   const corpo = concursos.length ? blocosPorConcurso(apostilas, concursos, bancos) : lista(apostilas, 'h3');
   return `<section class="bloco bloco-lado" id="apostilas" aria-labelledby="t-apostilas"><h2 id="t-apostilas">${titulo} ${conta(apostilas.length, 'apostilas')}</h2><div>${corpo}</div></section>`;
 }
 
-const AVISO = `<details class="aviso"><summary>${ICONE_AVISO}<span><strong>Confira sempre o edital.</strong> <span class="abrir">Entenda os dados</span></span></summary><p>Cartão marcado como conferido traz os dados do cargo de TI lidos no edital oficial; os demais trazem textos copiados de notícias do PCI Concursos. O edital pode ser retificado depois da conferência. Vaga que exige bacharelado, nível médio ou de professor fica de fora quando a notícia deixa isso claro.</p></details>`;
+const AVISO = `<details class="aviso"><summary>${ICONE_AVISO}<span><strong>Confira sempre o edital.</strong> <span class="abrir">Entenda os dados</span></span></summary><p>Cartão conferido: dados lidos no edital oficial. Os demais vêm de notícias do PCI Concursos. Vaga de bacharelado, nível médio ou professor fica de fora quando a notícia diz.</p></details>`;
 
 // Concurso anunciado e ainda sem edital (config/previstos.json, mantido à mão com fonte oficial).
 function cartaoPrevisto(p, temPreparo) {
