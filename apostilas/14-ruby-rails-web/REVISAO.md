@@ -205,3 +205,23 @@ Feito por Claude Sonnet 5.6. **As pendências de execução acima estão encerra
 ### Continua sem verificar
 - PATCH na RFC 5789.
 - Fora desta pasta: o título da apostila em gerar.mjs não cita JavaScript; COBERTURA.md ainda diz que nenhum código foi executado e não lista o cap. 07.
+
+## Auditoria de 24/12/2026 (apostilas 13 a 17)
+
+Feita pelo Claude Sonnet 5.6, a pedido do dono. Nenhum capítulo nem questão desta apostila foi alterado: não achei erro comprovado.
+
+### Conferido
+- 72 gabaritos resolvidos às cegas: 72 de 72 iguais.
+- Código rodado de novo (Ruby 3.3.6 e Node 22): W001 a W006, W010 a W015, W063 a W065, W067, W070 e os exemplos Ruby e JavaScript dos capítulos 01, 02 e 07. Todas as saídas bateram.
+- Capítulo 07 (ainda sem revisão independente antes desta): fatos de JavaScript lidos e exemplos rodados, sem erro.
+- PATCH: RFC 5789, seção 2.1, usa 204 e admite outros códigos de sucesso. Encerra a pendência.
+- Todos os capítulos têm esquema SVG com `<title>`.
+
+### Falta frente a `docs/padrao-conteudo.md`
+- Nenhuma questão de nível fácil (46 médias, 26 difíceis).
+- As caixas de atenção não estão no formato "errado → certo" nem ligadas à FCC.
+
+### Não conferido
+- Rails, Vue e React não foram rodados de novo (valem as execuções de 22/12/2026).
+- As demais páginas de documentação não foram relidas nesta passada (valem as conferências de 22/12/2026).
+- O PDF gerado e o desenho dos esquemas em imagem.

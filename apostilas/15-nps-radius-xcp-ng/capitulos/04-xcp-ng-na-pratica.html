@@ -65,9 +65,10 @@ xe bond-create network-uuid=REDE pif-uuids=PIF1,PIF2 mode=balance-slb</code></pr
 <tr><th>Operação</th><th>O que gera</th><th>Ponto de prova</th></tr>
 <tr><td>snapshot</td><td>retrato dos discos da VM</td><td>permite reverter</td></tr>
 <tr><td>checkpoint</td><td>retrato dos discos <strong>e da memória</strong></td><td>permite retomar o estado em execução</td></tr>
-<tr><td>clone</td><td>nova VM usando a clonagem rápida do armazenamento, quando há</td><td>depende da cadeia copy-on-write</td></tr>
-<tr><td>copy</td><td>nova VM com discos <strong>completos</strong></td><td>independente da origem</td></tr>
+<tr><td>clone</td><td>nova VM usando a clonagem rápida do armazenamento, quando há</td><td>depende da cadeia copy-on-write; parte de VM desligada</td></tr>
+<tr><td>copy</td><td>nova VM com discos <strong>completos</strong></td><td>independente da origem; parte de VM desligada</td></tr>
 </table>
+<p>Para <code>vm-clone</code> ou <code>vm-copy</code> a VM de origem precisa estar desligada; com ela ligada, tire um snapshot e use o snapshot como origem.</p>
 <p>Snapshot não é backup: ele fica no mesmo armazenamento da VM e some junto se o armazenamento for perdido.</p>
 
 <h3>Tipos de migração</h3>

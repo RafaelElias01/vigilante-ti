@@ -138,7 +138,7 @@ SELECT * FROM autor WHERE id IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10);</code></pre>
 <tr><td><strong>Active Record</strong></td><td>objeto que embrulha uma linha de tabela, <strong>encapsula o acesso ao banco</strong> e ainda tem a lógica de negócio; o objeto sabe se gravar e se ler</td><td>Active Record do Rails: <code>Book.create(...)</code>, <code>book.save</code>, <code>Book.find_by(...)</code></td></tr>
 <tr><td><strong>Data Mapper</strong></td><td>camada de mapeadores que move dados entre objetos e banco, mantendo os dois <strong>independentes</strong>; o objeto nem sabe que há banco</td><td>JPA/Hibernate: o <code>EntityManager</code> grava a entidade</td></tr>
 <tr><td>Table Data Gateway</td><td>um objeto por <strong>tabela</strong>; uma instância cuida de todas as linhas</td><td>classe com <code>buscarPorId</code>, <code>inserir</code></td></tr>
-<tr><td>Row Data Gateway</td><td>um objeto por <strong>linha</strong>: uma instância para cada registro</td><td></td></tr>
+<tr><td>Row Data Gateway</td><td>um objeto por <strong>linha</strong>: uma instância para cada registro; só acessa o banco, sem regra de negócio (com regra, vira Active Record)</td><td><code>ServidorGateway</code> de um registro, com <code>inserir</code> e <code>atualizar</code></td></tr>
 <tr><td><strong>Unit of Work</strong></td><td>mantém a lista dos objetos afetados numa transação de negócio e coordena a gravação das mudanças</td><td>contexto de persistência da JPA</td></tr>
 <tr><td><strong>Identity Map</strong></td><td>garante que cada objeto seja carregado <strong>uma só vez</strong>, guardando os já lidos num mapa</td><td>cache de primeiro nível do Hibernate</td></tr>
 </table>

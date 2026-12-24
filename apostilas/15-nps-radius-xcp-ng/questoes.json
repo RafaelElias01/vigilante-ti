@@ -438,7 +438,7 @@
     "id": "N030",
     "capitulo": "03-nps-na-pratica",
     "dificuldade": "dificil",
-    "enunciado": "Sobre o cadastro de clientes RADIUS no NPS por faixa de endereços (ex.: 10.10.0.0/16), é correto afirmar:",
+    "enunciado": "No Windows Server 2016, sobre o cadastro de clientes RADIUS no NPS por faixa de endereços (ex.: 10.10.0.0/16), é correto afirmar:",
     "alternativas": [
       "existe na edição Datacenter e os equipamentos da faixa usam o mesmo segredo.",
       "existe em qualquer edição e cada equipamento da faixa tem o próprio segredo.",
@@ -447,7 +447,7 @@
       "existe apenas no Server Core e dispensa a configuração de segredo compartilhado."
     ],
     "correta": 0,
-    "comentario": "Certa: \"existe na edição Datacenter e os equipamentos da faixa usam o mesmo segredo.\" A faixa em CIDR é um único cadastro, com a mesma configuração e o mesmo segredo. Sobre as demais: \"existe em qualquer edição e cada equipamento da faixa tem o próprio segredo.\": A Standard não oferece a faixa, e o segredo é comum a ela toda. \"não existe: cada equipamento precisa ser cadastrado por nome DNS próprio.\": A edição Datacenter permite a faixa de endereços. \"serve só para proxies RADIUS remotos, nunca para pontos de acesso sem fio.\": A documentação dá justamente os pontos de acesso como exemplo. \"existe apenas no Server Core e dispensa a configuração de segredo compartilhado.\": O NPS nem é oferecido no Server Core, e o segredo é obrigatório."
+    "comentario": "Certa: \"existe na edição Datacenter e os equipamentos da faixa usam o mesmo segredo.\" A faixa em CIDR é um único cadastro, com a mesma configuração e o mesmo segredo. Sobre as demais: \"existe em qualquer edição e cada equipamento da faixa tem o próprio segredo.\": No 2016 a Standard não oferece a faixa, e o segredo é comum a ela toda. \"não existe: cada equipamento precisa ser cadastrado por nome DNS próprio.\": A edição Datacenter permite a faixa de endereços. \"serve só para proxies RADIUS remotos, nunca para pontos de acesso sem fio.\": A documentação dá justamente os pontos de acesso como exemplo. \"existe apenas no Server Core e dispensa a configuração de segredo compartilhado.\": O NPS nem é oferecido no Server Core, e o segredo é obrigatório."
   },
   {
     "id": "N031",
