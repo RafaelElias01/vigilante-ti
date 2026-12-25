@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITULO__</title>
 <style>
-:root{color-scheme:light dark;--fundo:#f3f4fa;--cartao:#fff;--texto:#14162e;--suave:#4b5071;--borda:#dadeee;--borda-forte:#8088ad;--acento:#2138c8;--acento-fundo:#e7eaff;--sobre:#fff;--marca:#ffe35a;--ok:#0a6540;--ok-fundo:#dcf5e8;--erro:#a01530;--erro-fundo:#ffe6ea;--topo:#2138c8;--topo-suave:#dfe4ff;--topo-linha:#6f80ea}
-@media screen and (prefers-color-scheme:dark){:root{--fundo:#0c0e1c;--cartao:#15182c;--texto:#e9ebf8;--suave:#aab0d0;--borda:#2a2f4e;--borda-forte:#6b73a0;--acento:#a5b4ff;--acento-fundo:#222a57;--sobre:#0c0e1c;--ok:#8be6b8;--ok-fundo:#10382a;--erro:#ffb3bf;--erro-fundo:#4a1a28;--topo:#18226b;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8}}
+:root{color-scheme:light dark;--fundo:#f3f4fa;--cartao:#fff;--texto:#14162e;--suave:#4b5071;--borda:#dadeee;--borda-forte:#8088ad;--acento:#2138c8;--acento-fundo:#e7eaff;--sobre:#fff;--marca:#ffe35a;--ok:#0a6540;--ok-fundo:#dcf5e8;--erro:#a01530;--erro-fundo:#ffe6ea;--topo:#2138c8;--topo-suave:#dfe4ff;--topo-linha:#6f80ea;--banca-2:#8a2a86;--banca-3:#8a4b00}
+@media screen and (prefers-color-scheme:dark){:root{--fundo:#0c0e1c;--cartao:#15182c;--texto:#e9ebf8;--suave:#aab0d0;--borda:#2a2f4e;--borda-forte:#6b73a0;--acento:#a5b4ff;--acento-fundo:#222a57;--sobre:#0c0e1c;--ok:#8be6b8;--ok-fundo:#10382a;--erro:#ffb3bf;--erro-fundo:#4a1a28;--topo:#18226b;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8;--banca-2:#f0a8e8;--banca-3:#ffcc80}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fundo);color:var(--texto);font:1rem/1.55 "Segoe UI Variable Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
@@ -93,6 +93,15 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:650;cursor:p
 details p{white-space:pre-wrap;font-size:.95rem}
 .figura{display:block;width:auto;max-width:min(100%,640px);height:auto;margin:0 0 1rem;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
 .esquema{display:block;width:100%;max-width:640px;height:auto;margin:1rem 0 0;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
+/* Separação por banca: cada uma com a sua cor, sempre junto do nome */
+.b0{--cor:var(--acento)}.b1{--cor:var(--banca-2)}.b2{--cor:var(--banca-3)}
+#bancas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem}
+#bancas strong{flex:1 0 100%;font-weight:650;line-height:1.3}
+#bancas button{flex:1 1 auto;padding:0 .8rem;border:2px solid var(--cor,var(--acento));background:transparent;color:var(--cor,var(--acento))}
+#bancas button[aria-pressed="true"]{background:var(--cor,var(--acento));color:var(--sobre)}
+.grupo{margin:1.5rem 0 .75rem;padding:.65rem 1rem;border-radius:.7rem;background:var(--cor);color:var(--sobre);font-size:1.1rem}
+.grupo:first-child{margin-top:0}
+fieldset[class]{border-left:6px solid var(--cor)}
 [hidden]{display:none!important}
 @media (min-width:600px){fieldset{padding:1.5rem 1.75rem}#filtros{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1024px){
@@ -119,6 +128,7 @@ details p{white-space:pre-wrap;font-size:.95rem}
 </form>
 <div id="conteudo">
 <form id="filtros">
+<div id="bancas" role="group" aria-label="Banca" hidden></div>
 <label>Matéria <select id="f-materia"></select></label>
 <label id="l-prova" hidden>Prova <select id="f-prova"></select></label>
 <label>Situação <select id="f-situacao"></select></label>
@@ -155,6 +165,9 @@ const NOMES = { facil: 'Fácil', media: 'Média', dificil: 'Difícil', inedita: 
 let filtradas = [];
 let pagina = 0;
 let ordem = new Map();
+let bancas = [];
+let banca = ''; // '' = todas
+let embaralhada = false;
 const el = (tag, texto, classe) => {
   const e = document.createElement(tag);
   if (texto !== undefined) e.textContent = texto;
@@ -182,13 +195,35 @@ function opcoes(select, lista) {
 const itemDe = new Map();
 function montarFiltros() {
   BANCO.itens.forEach((i) => itemDe.set(i.id, i));
-  const conta = (f) => BANCO.questoes.filter(f).length;
-  opcoes($('f-materia'), [['', `Todas (${BANCO.questoes.length})`], ...BANCO.itens.map((i) => [i.id, `${i.materia} (${conta((q) => q.item === i.id)})`])]);
-  const provas = [...new Set(BANCO.questoes.map(provaDe))];
-  $('l-prova').hidden = provas.length < 2;
-  opcoes($('f-prova'), [['', 'Todas'], ...provas.map((p) => [p, `${p} (${conta((q) => provaDe(q) === p)})`])]);
+  bancas = [...new Set(BANCO.questoes.map((q) => q.fonte.banca))];
+  const botoes = [['', 'Todas'], ...bancas.map((b) => [b, b])].map(([valor, nome]) => {
+    const total = BANCO.questoes.filter((q) => !valor || q.fonte.banca === valor).length;
+    const botao = el('button', `${nome} (${total})`, valor ? `b${bancas.indexOf(valor)}` : undefined);
+    botao.type = 'button';
+    botao.setAttribute('aria-pressed', String(valor === banca));
+    botao.addEventListener('click', () => {
+      banca = valor;
+      botoes.forEach((outro) => outro.setAttribute('aria-pressed', String(outro === botao)));
+      sortearOrdem(); // escolher a banca volta à ordem da prova
+      opcoesDaBanca();
+      filtrar();
+    });
+    return botao;
+  });
+  $('bancas').replaceChildren(el('strong', 'Banca'), ...botoes);
+  $('bancas').hidden = bancas.length < 2;
+  opcoesDaBanca();
   opcoes($('f-situacao'), [['', 'Todas'], ['nao', 'Ainda não respondi'], ['errei', 'Errei da última vez'], ['acertei', 'Acertei da última vez']]);
   $('sobre-origem').textContent = BANCO.nota;
+}
+// Matéria e prova mostram só o que existe na banca escolhida.
+function opcoesDaBanca() {
+  const daBanca = BANCO.questoes.filter((q) => !banca || q.fonte.banca === banca);
+  const conta = (f) => daBanca.filter(f).length;
+  opcoes($('f-materia'), [['', `Todas (${daBanca.length})`], ...BANCO.itens.filter((i) => conta((q) => q.item === i.id)).map((i) => [i.id, `${i.materia} (${conta((q) => q.item === i.id)})`])]);
+  const provas = [...new Set(daBanca.map(provaDe))];
+  $('l-prova').hidden = provas.length < 2;
+  opcoes($('f-prova'), [['', 'Todas'], ...provas.map((p) => [p, `${p} (${conta((q) => provaDe(q) === p)})`])]);
 }
 const provaDe = (q) => `${q.fonte.prova.split(' - ')[0]} ${q.fonte.ano}`;
 const semAcento = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -196,6 +231,7 @@ function filtrar() {
   const f = { materia: $('f-materia').value, prova: $('f-prova').value, situacao: $('f-situacao').value };
   const busca = semAcento($('f-busca').value.trim());
   filtradas = BANCO.questoes.filter((q) => {
+    if (banca && q.fonte.banca !== banca) return false;
     if (f.materia && q.item !== f.materia) return false;
     if (f.prova && provaDe(q) !== f.prova) return false;
     const h = historico.dados[q.id];
@@ -219,7 +255,7 @@ function enunciado(texto) {
   return texto.split(/```\n?/).map((parte, i) => (parte.trim() ? el(i % 2 ? 'pre' : 'p', parte.replace(/\n$/, ''), i % 2 ? undefined : 'enunciado') : null)).filter(Boolean);
 }
 function cartao(q) {
-  const caixa = el('fieldset');
+  const caixa = el('fieldset', undefined, `b${bancas.indexOf(q.fonte.banca)}`);
   const item = itemDe.get(q.item);
   caixa.append(el('legend', q.discursiva ? 'Prova discursiva' : `Questão ${q.numero}`));
   const selos = el('ul', undefined, 'selos');
@@ -307,7 +343,14 @@ function mostrar() {
   resumo();
   const total = Math.max(1, Math.ceil(filtradas.length / POR_PAGINA));
   const parte = filtradas.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA);
-  $('lista').replaceChildren(...parte.map((q) => cartao(q)));
+  // Cabeçalho a cada troca de banca ou prova; embaralhadas, ficam só as cores.
+  const grupoDe = (q) => `${q.fonte.banca} · ${provaDe(q)}`;
+  $('lista').replaceChildren(...parte.flatMap((q, i) => {
+    const grupo = grupoDe(q);
+    if (embaralhada || (i && grupoDe(parte[i - 1]) === grupo)) return [cartao(q)];
+    const total = filtradas.filter((o) => grupoDe(o) === grupo).length;
+    return [el('h2', `${grupo} (${total})`, `grupo b${bancas.indexOf(q.fonte.banca)}`), cartao(q)];
+  }));
   if (!parte.length) $('lista').append(el('p', 'Nenhuma questão com esses filtros.'));
   $('pagina').textContent = `Página ${pagina + 1} de ${total}`;
   $('anterior').disabled = pagina === 0;
@@ -318,8 +361,11 @@ function irPara(nova) {
   mostrar();
   $('resumo').scrollIntoView({ block: 'start' });
 }
+// Ordem da prova, com as bancas separadas.
 function sortearOrdem() {
-  ordem = new Map(BANCO.questoes.map((q) => q.id).map((id, i) => [id, i]));
+  embaralhada = false;
+  const lugar = (q) => BANCO.questoes.findIndex((o) => o.fonte.banca === q.fonte.banca);
+  ordem = new Map([...BANCO.questoes].sort((a, b) => lugar(a) - lugar(b)).map((q, i) => [q.id, i]));
 }
 function iniciar() {
   historico.carregar();
@@ -328,7 +374,7 @@ function iniciar() {
   for (const id of ['f-materia', 'f-prova', 'f-situacao']) $(id).addEventListener('change', filtrar);
   $('f-busca').addEventListener('input', filtrar);
   $('filtros').addEventListener('submit', (e) => e.preventDefault());
-  $('sortear').addEventListener('click', () => { ordem = new Map(embaralhar(BANCO.questoes.map((q) => q.id)).map((id, i) => [id, i])); filtrar(); });
+  $('sortear').addEventListener('click', () => { embaralhada = true; ordem = new Map(embaralhar(BANCO.questoes.map((q) => q.id)).map((id, i) => [id, i])); filtrar(); });
   $('zerar').addEventListener('click', () => { historico.zerar(); filtrar(); });
   $('anterior').addEventListener('click', () => irPara(pagina - 1));
   $('proxima').addEventListener('click', () => irPara(pagina + 1));
