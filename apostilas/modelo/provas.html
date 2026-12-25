@@ -66,10 +66,6 @@ legend+*{clear:both}
 .alt.errada::after{content:"✕";font-weight:800}
 .comentario{margin:1rem 0 0;padding:1rem 1.1rem;border-radius:.7rem;background:var(--fundo);white-space:pre-wrap}
 .comentario::first-line{font-weight:700}
-/* Questão sem o texto: link para o caderno oficial e só as letras, lado a lado */
-.caderno{display:flex;align-items:center;min-height:48px;margin:0 0 .75rem;padding:.5rem .9rem;border:1.5px solid var(--acento);border-radius:.7rem;color:var(--acento);font-weight:650}
-.letras{display:flex;flex-wrap:wrap;gap:.5rem}
-.letras .alt{margin:0;min-width:4rem;padding:.5rem .7rem;border:1.5px solid var(--borda)}
 main{--largura:75rem}
 #aviso{color:var(--erro)}
 button:disabled{border-color:var(--borda);background:var(--borda);color:var(--suave);cursor:default}
@@ -94,7 +90,7 @@ pre{margin:0 0 1rem;padding:.75rem;border:1px solid var(--borda);border-left:5px
 details{margin:0 0 1rem;border:1px solid var(--borda);border-radius:.7rem;padding:0 .9rem}
 summary{min-height:44px;display:flex;align-items:center;font-weight:650;cursor:pointer;color:var(--acento)}
 details p{white-space:pre-wrap;font-size:.95rem}
-.figura{display:block;width:100%;max-width:640px;height:auto;margin:0 0 1rem;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
+.figura{display:block;width:auto;max-width:min(100%,640px);height:auto;margin:0 0 1rem;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
 .esquema{display:block;width:100%;max-width:640px;height:auto;margin:1rem 0 0;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
 [hidden]{display:none!important}
 @media (min-width:600px){fieldset{padding:1.5rem 1.75rem}#filtros{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -205,7 +201,7 @@ function filtrar() {
     if (f.situacao === 'nao' && h !== undefined) return false;
     if (f.situacao === 'errei' && h !== 0) return false;
     if (f.situacao === 'acertei' && h !== 1) return false;
-    if (busca && !semAcento([q.enunciado ?? '', ...(q.alternativas ?? []), q.comentario].join(' ')).includes(busca)) return false;
+    if (busca && !semAcento([q.enunciado, ...q.alternativas, q.comentario].join(' ')).includes(busca)) return false;
     return true;
   });
   filtradas.sort((a, b) => ordem.get(a.id) - ordem.get(b.id));
@@ -234,33 +230,26 @@ function cartao(q) {
     base.append(el('summary', 'Ler o texto da prova'), el('p', q.textoBase));
     caixa.append(base);
   }
+  // A figura fica onde o enunciado diz [figura]; sem a marca, antes do enunciado.
+  const [antes, depois] = q.enunciado.includes('[figura]') ? q.enunciado.split('[figura]\n') : ['', q.enunciado];
+  caixa.append(...enunciado(antes));
   if (q.figura) {
     const figura = el('img', undefined, 'figura');
     figura.src = BANCO.figuras[q.figura];
-    figura.alt = 'Figura da prova: modelo entidade-relacionamento';
+    figura.alt = 'Figura da prova';
     caixa.append(figura);
   }
-  if (q.consulta) {
-    // O caderno proíbe cópia: o texto fica na fonte oficial e aqui entra só a resposta.
-    const link = el('a', `Ler a questão ${q.numero} no caderno oficial (página ${q.consulta.pagina})`, 'caderno');
-    link.href = q.fonte.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    caixa.append(link);
-  } else caixa.append(...enunciado(q.enunciado));
+  caixa.append(...enunciado(depois));
   // Ordem original: as letras são as do gabarito oficial.
-  const textos = q.consulta ? [...LETRAS].map(() => '') : q.alternativas;
-  const alternativas = textos.map((texto, i) => ({ texto, certa: i === q.correta }));
-  const grupo = q.consulta ? el('div', undefined, 'letras') : caixa;
-  if (q.consulta) caixa.append(grupo);
+  const alternativas = q.alternativas.map((texto, i) => ({ texto, certa: i === q.correta }));
   const rotulos = alternativas.map((a, i) => {
     const rotulo = el('label', undefined, 'alt');
     const marca = el('input');
     marca.type = 'radio';
     marca.name = `r-${q.id}`;
     marca.value = i;
-    rotulo.append(marca, el('span', q.consulta ? LETRAS[i] : `${LETRAS[i]}) ${a.texto}`));
-    grupo.append(rotulo);
+    rotulo.append(marca, el('span', `${LETRAS[i]}) ${a.texto}`));
+    caixa.append(rotulo);
     return rotulo;
   });
   const botao = el('button', q.anulada ? 'Ver o comentário' : 'Responder');

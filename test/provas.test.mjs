@@ -4,7 +4,7 @@ import { mkdtemp, readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { conferirProvas, marcaDaChave, publicarProvas } from '../apostilas/provas.mjs';
+import { marcaDaChave, publicarProvas } from '../apostilas/provas.mjs';
 import { abrir, abrirPrivada, criarChave, deB64 } from '../apostilas/modelo/cofre.mjs';
 import { gerarSite } from '../src/pagina.mjs';
 
@@ -32,12 +32,6 @@ test('as provas publicadas estão com a chave atual e só rodam o próprio scrip
     assert.ok(html.includes(`script-src 'sha256-${createHash('sha256').update(script).digest('base64')}'`));
     assert.doesNotMatch(html, /"enunciado"|"comentario"/, 'questão em claro');
   }
-});
-
-test('questão sem o texto da prova pede link e página do caderno', () => {
-  const semTexto = { id: 'x2', numero: 2, item: 'A', fonte: { banca: 'Banca', ano: 2000, prova: 'Teste', url: 'https://exemplo.invalid/caderno.pdf' }, consulta: { pagina: 3 }, correta: 1, comentario: 'c' };
-  assert.deepEqual(conferirProvas({ ...dados, questoes: [semTexto] }), []);
-  assert.equal(conferirProvas({ ...dados, questoes: [{ ...semTexto, fonte: { ...semTexto.fonte, url: undefined } }] }).length, 1);
 });
 
 test('o concurso leva às provas reais', () => {
