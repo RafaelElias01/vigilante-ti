@@ -74,3 +74,8 @@ Cada pasta tem capítulos HTML, `questoes.json`, `FONTES.md` (fonte de cada fato
 - `gerar.mjs --publicar` grava `publicado/Banco-<id>.html` (cifrado, mesma senha) e `publicado/banco.json` (contagens atuais); o site liga o banco no cartão do concurso e na página `preparo-<id>.html`. Questão nova ou reclassificada: mudar o JSON e deixar o workflow publicar.
 - Pendências do banco PGE-RS (edital 01/2021) em `banco/pge-rs/REVISAO.md`.
 - Provas reais: `apostilas/provas.mjs <json fora do repo>` grava `publicado/Provas-<id>.html` cifrado (só chave pública). O texto das provas não entra no git; o JSON e o gerador das questões ficam na pasta do projeto do Claude (`banco-provas/`). Trocou a senha: rodar de novo.
+
+## PGE (`PGE/`)
+Projeto de estudo do concurso da PGE/RS (Analista de Informática, Fundatec), juntado ao main em 2026-12-25 com o histórico do branch `pge-codigo`.
+Regras e estado em `PGE/README.md`, `PGE/ESTADO.md` e `PGE/docs/PARA-DUET.md`; validador: `node PGE/ferramentas/conferir.mjs --concurso pge-rs-analista-informatica`.
+Provas e fontes de terceiros ficam só no PC (`PGE/.gitignore`); não entram no git nem no site.

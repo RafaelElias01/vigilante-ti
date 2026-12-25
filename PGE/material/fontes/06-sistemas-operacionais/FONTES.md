@@ -1,0 +1,212 @@
+# Fontes: 6 Sistemas Operacionais
+
+Coletado em 2026-12-15. Programa: ../../concursos/pge-rs-analista-informatica/edital/programa-especificos-analista-informatica-2021.txt. Arquivos .txt ao lado dos PDFs foram extraidos com pdftotext -layout -enc UTF-8.
+
+## Baixados (33)
+
+- **ostep-intro.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 160 KB (160075 bytes)
+  - sha256: 98e68cadc18468deed74e490b40aa6d414f1536d3ec8e5dc25b156603edf2a19
+  - Serve para: 6.1 SO (capitulo intro)
+- **ostep-cpu-intro.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 107 KB (106900 bytes)
+  - sha256: d4c7a5200fa104f6d5af7d845dc65b99b17ea55fb1fed6a151a7c4d1353bd6e8
+  - Serve para: 6.1 SO (capitulo cpu-intro)
+- **ostep-cpu-api.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 122 KB (122017 bytes)
+  - sha256: 00aa608424bbdf5e9d6ef17d47e7595a5455a42e74ad3e6c5913603aa7e8ea7b
+  - Serve para: 6.1 SO (capitulo cpu-api)
+- **ostep-cpu-mechanisms.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 135 KB (134592 bytes)
+  - sha256: ad9c3ae46f0d695744008a0faa1dd104ebf033eb0d5a0e14411146b2d53d9054
+  - Serve para: 6.1 SO (capitulo cpu-mechanisms)
+- **ostep-cpu-sched.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 118 KB (118326 bytes)
+  - sha256: 0912b1a34977a70704b921ecfdf0dd65300e038a3eb4e5e57b2d9c38f66b63c3
+  - Serve para: 6.1 SO (capitulo cpu-sched)
+- **ostep-cpu-sched-mlfq.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 116 KB (115638 bytes)
+  - sha256: 96241b4e6708991740560334a1f67516c3c68eb3e6a570af7b03cdb4b32918db
+  - Serve para: 6.1 SO (capitulo cpu-sched-mlfq)
+- **ostep-vm-intro.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 95 KB (95320 bytes)
+  - sha256: c57de8420ea7bc8afbca5ce3ba92bcc0b32d5f719f4ab613dd9ceb698d537acc
+  - Serve para: 6.1 SO (capitulo vm-intro)
+- **ostep-vm-api.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-api.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 97 KB (97113 bytes)
+  - sha256: 959dba1dbd41e3e18e3d97269cc405dcc9ea0872d761d09bf3eec14f3f8273f3
+  - Serve para: 6.1 SO (capitulo vm-api)
+- **ostep-vm-mechanism.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 130 KB (130259 bytes)
+  - sha256: 38d81af0ae91743ee39c08c71be620d244b73496536c68c22ccebc2b8a0344a7
+  - Serve para: 6.1 SO (capitulo vm-mechanism)
+- **ostep-vm-segmentation.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 107 KB (106854 bytes)
+  - sha256: f9511d43148cc005e9c2d992deff04c16eecbee7269e7568e4b50ab49ddbb2e8
+  - Serve para: 6.1 SO (capitulo vm-segmentation)
+- **ostep-vm-paging.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 117 KB (117219 bytes)
+  - sha256: 0307d990a5638c37d59fb8ca67de75a0afc439461239fa660a7c948dce3bc6d5
+  - Serve para: 6.1 SO (capitulo vm-paging)
+- **ostep-vm-tlbs.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 151 KB (150670 bytes)
+  - sha256: 202953f283487b812a9a97c17f4a3cb3a9b3e80a300cc6467c3080ffb0be013e
+  - Serve para: 6.1 SO (capitulo vm-tlbs)
+- **ostep-vm-smalltables.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 140 KB (139762 bytes)
+  - sha256: 45eced8581a51497919ed170b4b8631b5ab7ecbad5c77387d0868f52cec6c43f
+  - Serve para: 6.1 SO (capitulo vm-smalltables)
+- **ostep-vm-beyondphys.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 108 KB (107756 bytes)
+  - sha256: 2d59f70e76be4e9a78eec457b8e20e9941c0c6ec91bb158297695900415459d3
+  - Serve para: 6.1 SO (capitulo vm-beyondphys)
+- **ostep-vm-beyondphys-policy.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 199 KB (199152 bytes)
+  - sha256: a6f13af44cae11965876f652e836a1a40603be3e8dfd5336568b69a6007ca4c3
+  - Serve para: 6.1 SO (capitulo vm-beyondphys-policy)
+- **ostep-threads-intro.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 125 KB (125231 bytes)
+  - sha256: 04eebf12233463d54c6b39352bbea644241b308312cabd568b24b9aa3b7e4d1e
+  - Serve para: 6.1 SO (capitulo threads-intro)
+- **ostep-threads-locks.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 172 KB (171902 bytes)
+  - sha256: 349b3b3251a178e8bd725dc710cd2b9a4d30f34a7491390bc7c1b53c015d1515
+  - Serve para: 6.1 SO (capitulo threads-locks)
+- **ostep-threads-sema.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 150 KB (150277 bytes)
+  - sha256: 991a6a2edbd604c6e2c9b52c9505ff63db92fd2bca4c294a252bdfc0dbed38fb
+  - Serve para: 6.1 SO (capitulo threads-sema)
+- **ostep-threads-bugs.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 131 KB (130552 bytes)
+  - sha256: dc8c3a7b64ff35fe626838a877cc1759d33bce6104ab30a0221268b3ee9859d4
+  - Serve para: 6.1 SO (capitulo threads-bugs)
+- **ostep-file-devices.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 120 KB (119742 bytes)
+  - sha256: 08546bc068699f5a8be8df72417bd2b4e282b08f8c2a1fe056ca09bfdf0533d5
+  - Serve para: 6.1 SO (capitulo file-devices)
+- **ostep-file-disks.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 155 KB (154732 bytes)
+  - sha256: 8bebaab15858c28b7d70c72d97d685103714f423b4581b2e0d5fbb1671764e2b
+  - Serve para: 6.1 SO (capitulo file-disks)
+- **ostep-file-raid.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/file-raid.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 170 KB (170255 bytes)
+  - sha256: 3d88a8b2d47247572a6d424f9b6f5789a6f0b8a39ce1bb8d9f6ef4403fd9e340
+  - Serve para: 6.1 SO (capitulo file-raid)
+- **ostep-file-intro.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 212 KB (212094 bytes)
+  - sha256: 35b66794d013dd6d117fba1094256ecb94a488d4c7f852b23903dbf47d987704
+  - Serve para: 6.1 SO (capitulo file-intro)
+- **ostep-file-implementation.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 161 KB (160738 bytes)
+  - sha256: f47b3394d05648303f957234dcdc980023ef7d9e11d2b4d02fc042e7d3e3aef7
+  - Serve para: 6.1 SO (capitulo file-implementation)
+- **ostep-file-ffs.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/file-ffs.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 127 KB (126553 bytes)
+  - sha256: 95b4b1fd00463e78837c1101f1dc0f9416848025eaffdb2a69c3894d5e5f422a
+  - Serve para: 6.1 SO (capitulo file-ffs)
+- **ostep-file-journaling.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 179 KB (178600 bytes)
+  - sha256: ea284e285705454787f6ea2804af6f62c42839a8bfa58e5ded307961ef459a11
+  - Serve para: 6.1 SO (capitulo file-journaling)
+- **ostep-file-ssd.pdf**
+  - URL: https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf
+  - Licenca/condicao: (c) Arpaci-Dusseau; gratuito para leitura (ostep.org)
+  - Data: 2026-12-15 | Tamanho: 201 KB (200630 bytes)
+  - sha256: e8de0c6036d75cfb175166c8701055f75c11b576d8283a101ce09bedaf80b223
+  - Serve para: 6.1 SO (capitulo file-ssd)
+- **tldp-bash-beginners-guide.pdf**
+  - URL: https://tldp.org/LDP/Bash-Beginners-Guide/Bash-Beginners-Guide.pdf
+  - Licenca/condicao: LDP (GNU FDL/ver documento)
+  - Data: 2026-12-15 | Tamanho: 1.2 MB (1198170 bytes)
+  - sha256: d08f2c7b8492c574239ca3be131fb8cffe39e36262d6b24a20cb5abae4d4402c
+  - Serve para: 6.2 shell scripts bash
+- **tldp-abs-guide.pdf**
+  - URL: https://tldp.org/LDP/abs/abs-guide.pdf
+  - Licenca/condicao: LDP (GNU FDL)
+  - Data: 2026-12-15 | Tamanho: 2.7 MB (2741648 bytes)
+  - sha256: e36fca77351b221715567db4700cdb0041c8558d8db5c022e5dc2e2d35be4199
+  - Serve para: 6.2 bash avancado
+- **tldp-intro-linux.pdf**
+  - URL: https://tldp.org/LDP/intro-linux/intro-linux.pdf
+  - Licenca/condicao: LDP (conferir)
+  - Data: 2026-12-15 | Tamanho: 1.6 MB (1600364 bytes)
+  - sha256: 2ae0fe6fd7711b47869d528797627eefba4617b2ddf3151bfcabb1520a349fc0
+  - Serve para: 6.2 Linux uso
+- **tldp-sag-system-admin-guide.pdf**
+  - URL: https://tldp.org/LDP/sag/sag.pdf
+  - Licenca/condicao: LDP (conferir)
+  - Data: 2026-12-15 | Tamanho: 869 KB (869300 bytes)
+  - sha256: 6880c9a5c0b4a4fd1bd1fa86c58e249dbc10e84d1d9657e72bb78f0eed435ba1
+  - Serve para: 6.2 administracao Linux
+- **tldp-linux-filesystem-hierarchy.pdf**
+  - URL: https://tldp.org/LDP/Linux-Filesystem-Hierarchy/Linux-Filesystem-Hierarchy.pdf
+  - Licenca/condicao: LDP (conferir)
+  - Data: 2026-12-15 | Tamanho: 615 KB (615203 bytes)
+  - sha256: 4f226d35908fbe8b0ad50dabf3dd613b44fed7acad4559e44dea9e04a553ece9
+  - Serve para: 6.1/6.2 sistemas de arquivos Linux
+- **tldp-pocket-linux-guide.pdf**
+  - URL: https://tldp.org/LDP/Pocket-Linux-Guide/Pocket-Linux-Guide.pdf
+  - Licenca/condicao: LDP (conferir)
+  - Data: 2026-12-15 | Tamanho: 590 KB (589867 bytes)
+  - sha256: 3e4468a0e29af922c7fbb58ce90be0a4361c8764320c3dc01441a3f8934fe021
+  - Serve para: 6.2 Linux basico
+
+## Pago ou bloqueado (nao baixado)
+
+- Windows 8 / Windows Server 2008 / Android 8: documentacao da Microsoft e Google so online (https://learn.microsoft.com/ , https://developer.android.com/); nao baixada
+
+## Tentado e nao obtido / lacunas
+
+- Ubuntu 18 / man pages: online em https://manpages.ubuntu.com/ e https://man7.org/linux/man-pages/; nao baixadas

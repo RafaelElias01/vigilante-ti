@@ -1,0 +1,130 @@
+# Fontes: 3 Desenvolvimento de Software
+
+Coletado em 2026-12-15. Programa: ../../concursos/pge-rs-analista-informatica/edital/programa-especificos-analista-informatica-2021.txt. Arquivos .txt ao lado dos PDFs foram extraidos com pdftotext -layout -enc UTF-8.
+
+## Baixados (19)
+
+- **pro-git-pt-br.pdf**
+  - URL: https://github.com/progit/progit2-pt-br/releases/download/2.1.50/progit.pdf
+  - Licenca/condicao: CC BY-NC-SA 3.0 (Pro Git)
+  - Data: 2026-12-15 | Tamanho: 18.4 MB (18382677 bytes)
+  - sha256: 105994542c233f5928eb5fa98f8629129911839e6276bd2ea9de4dac5a514e8d
+  - Serve para: 3.7 Git, branches
+- **fielding-dissertacao-rest.pdf**
+  - URL: https://ics.uci.edu/~fielding/pubs/dissertation/fielding_dissertation.pdf
+  - Licenca/condicao: (c) Roy Fielding; acesso publico
+  - Data: 2026-12-15 | Tamanho: 1.3 MB (1346194 bytes)
+  - sha256: 871b31586549bd32f41c3961ef97acd933270ce7f971efa7991f2490862d17f1
+  - Serve para: 3.5 REST
+- **rfc6265.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc6265.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 80 KB (79724 bytes)
+  - sha256: dc4177094813e85a44a7897b892b76bc09160b3a03aea44f0f511f3a98f91933
+  - Serve para: 3.4 cookies HTTP
+- **rfc9110.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc9110.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 503 KB (502941 bytes)
+  - sha256: 21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a
+  - Serve para: 3.5/5.5 HTTP semantica
+- **rfc9112.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc9112.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 110 KB (109913 bytes)
+  - sha256: e4f426bac6206b67fdf9e0da826154f70588db2133a0a86b15cde4ff725d8937
+  - Serve para: 5.5 HTTP/1.1
+- **rfc3986.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc3986.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 142 KB (141811 bytes)
+  - sha256: 3102dae4b68cebe40337730312fcb612297b8928547267e8b3d1ee6002b2d683
+  - Serve para: 3.5 URI
+- **rfc7519.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc7519.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 63 KB (63039 bytes)
+  - sha256: fecd930e9ccf2276b95c0017c6c4ff5d09352e4bc3c7629946447894e0f97248
+  - Serve para: 3.4 JWT
+- **rfc8259.txt**
+  - URL: https://www.rfc-editor.org/rfc/rfc8259.txt
+  - Licenca/condicao: IETF Trust (RFC; livre para leitura/distribuicao)
+  - Data: 2026-12-15 | Tamanho: 28 KB (28360 bytes)
+  - sha256: 61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7
+  - Serve para: 3.5 JSON
+- **marco-civil-lei-12965.html**
+  - URL: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm
+  - Licenca/condicao: Texto legal, dominio publico (Planalto)
+  - Data: 2026-12-15 | Tamanho: 120 KB (119976 bytes)
+  - sha256: c61ec0729a86ac4aff82398e7816fe40a9f894ab1914c6ab4e55f60eb4bb9a8a
+  - Serve para: Marco-Civil
+- **w3c-soap12-part1.html**
+  - URL: https://www.w3.org/TR/soap12-part1/
+  - Licenca/condicao: W3C Document License
+  - Data: 2026-12-15 | Tamanho: 167 KB (166947 bytes)
+  - sha256: 1dd0df06385c7c18fc186feb6d7c434a7f1eb6cfc5afe1cbb41ecc0a6599d95a
+  - Serve para: 3.5 SOAP
+- **w3c-wsdl20-core.html**
+  - URL: https://www.w3.org/TR/wsdl20/
+  - Licenca/condicao: W3C Document License
+  - Data: 2026-12-15 | Tamanho: 432 KB (432287 bytes)
+  - sha256: f6379b0a686acc25e4665fa7509fd232fbbc1fc042b99a7d8f4ef6ce822d5390
+  - Serve para: 3.5 WSDL
+- **w3c-xmlschema11-part1.html**
+  - URL: https://www.w3.org/TR/xmlschema11-1/
+  - Licenca/condicao: W3C Document License
+  - Data: 2026-12-15 | Tamanho: 2.0 MB (2021328 bytes)
+  - sha256: 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a
+  - Serve para: 3.5/3.1 XML Schema
+- **w3c-xml-1.0.html**
+  - URL: https://www.w3.org/TR/xml/
+  - Licenca/condicao: W3C Document License
+  - Data: 2026-12-15 | Tamanho: 220 KB (219926 bytes)
+  - sha256: f58a4b9e1e5b8bac13fb55c4e5c7c8c5e2c176aa45ee68e2f1ab2498511927ec
+  - Serve para: 3.1 XML
+- **w3c-html52.html**
+  - URL: https://www.w3.org/TR/html52/
+  - Licenca/condicao: W3C Document License
+  - Data: 2026-12-15 | Tamanho: 155 KB (155355 bytes)
+  - sha256: e623434ba533fd0ce0a74ad4a43001a14e638312b3a76a4b9cd8a8e5b86d0a27
+  - Serve para: 3.1 HTML5 (W3C Rec. 5.2)
+- **graphql-spec-october2021.html**
+  - URL: https://spec.graphql.org/October2021/
+  - Licenca/condicao: OWFa 1.0 (GraphQL Foundation)
+  - Data: 2026-12-15 | Tamanho: 922 KB (922322 bytes)
+  - sha256: 4f556e7bc74ffcdf6ba3c6a4d1f541bd736492db47e97349200a8dfcb80e0ad1
+  - Serve para: 3.5 GraphQL
+- **python-3.12-tutorial-pt-br.pdf**
+  - URL: https://docs.python.org/pt-br/3.12/archives/python-3.12-docs-pdf-a4.zip (extraido)
+  - Licenca/condicao: PSF License / docs Python
+  - Data: 2026-12-15 | Tamanho: 726 KB (726377 bytes)
+  - sha256: ae72373e1586c708698aaa246953a385d6eb7d0c34b9420a84955beda18443c4
+  - Serve para: 3.3 Python: Tutorial
+- **python-3.12-referencia-linguagem-pt-br.pdf**
+  - URL: https://docs.python.org/pt-br/3.12/archives/python-3.12-docs-pdf-a4.zip (extraido)
+  - Licenca/condicao: PSF License / docs Python
+  - Data: 2026-12-15 | Tamanho: 1.0 MB (1033987 bytes)
+  - sha256: e5b9f5a9c9c98be87108caf4e1488d6db80367bfaa4d0fb4a52664f46fc0e2ac
+  - Serve para: 3.3 Python: Referencia da linguagem
+- **maven-getting-started.html**
+  - URL: https://maven.apache.org/guides/getting-started/
+  - Licenca/condicao: Apache License 2.0
+  - Data: 2026-12-15 | Tamanho: 73 KB (73096 bytes)
+  - sha256: 9cc310f466f426e9e70d6e7848c221c095ef973a7189709abc0dbb84360e9fb4
+  - Serve para: 3.6 Apache Maven
+- **php-manual-pt_BR.html.gz**
+  - URL: https://php.net/distributions/manual/php_manual_pt_BR.html.gz
+  - Licenca/condicao: CC BY 3.0 (PHP Documentation Group)
+  - Data: 2026-12-15 | Tamanho: 6.7 MB (6696853 bytes)
+  - sha256: 2af2342301432e231eeb7bc1fa1f7b410baf1ec348635db333a99c2a2ae49010
+  - Serve para: 3.3 PHP
+
+## Pago ou bloqueado (nao baixado)
+
+- (nenhum)
+
+## Tentado e nao obtido / lacunas
+
+- MDN (HTML/CSS/JS), Spring Framework, Node.js, Vue, Bootstrap, GitLab, Mocha/PHPUnit: so documentacao online (sem PDF oficial); consulte direto: https://developer.mozilla.org/ , https://docs.spring.io/ , https://docs.gitlab.com/ , https://mochajs.org/ , https://docs.phpunit.de/
+- Java JDK: tutoriais oficiais online em https://docs.oracle.com/javase/tutorial/ (sem PDF baixado)
+- Software Engineering at Google (CC BY-NC-ND, HTML): https://abseil.io/resources/swe-book (nao baixado)
