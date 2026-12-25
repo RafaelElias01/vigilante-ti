@@ -1,0 +1,16 @@
+# fontes marcadas como "uso pessoal / nao redistribuir" (ver pge-rs/material/fontes/*/FONTES.md)
+material/fontes/02-engenharia-software/xp-*.html
+material/fontes/07-bancos-dados/dynamo-*
+material/fontes/07-bancos-dados/brewer-cap-twelve-years-later-infoq.html
+# estado local do vigia (por PC)
+ALERTA-EDITAL.txt
+ferramentas/estado-vigia.json
+ferramentas/vigia.log
+*.tmp
+gerado/
+
+# D2: material de terceiros fica so no PC; rebaixar pelos manifests (material/*/manifest.tsv)
+material/estilo-fundatec/provas/
+material/estilo-fundatec/txt/
+material/fontes/*/*
+!material/fontes/*/FONTES.md

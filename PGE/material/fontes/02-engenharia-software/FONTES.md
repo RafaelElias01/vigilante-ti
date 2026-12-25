@@ -1,0 +1,221 @@
+# Fontes: 2 Engenharia de Software
+
+Coletado em 2026-12-15. Programa: ../../concursos/pge-rs-analista-informatica/edital/programa-especificos-analista-informatica-2021.txt. Arquivos .txt ao lado dos PDFs foram extraidos com pdftotext -layout -enc UTF-8.
+
+## Baixados (34)
+
+- **uml-2.5.1-omg-formal-17-12-05.pdf**
+  - URL: https://www.omg.org/spec/UML/2.5.1/PDF
+  - Licenca/condicao: OMG (gratuita; ver termos da OMG)
+  - Data: 2026-12-15 | Tamanho: 18.1 MB (18069510 bytes)
+  - sha256: 416b57e1933780eb48bd60fe513e031da220c28a521bdd334a366bebc78a463e
+  - Serve para: 2.5 UML OO
+- **xp-extremeprogramming-org-home.html**
+  - URL: http://www.extremeprogramming.org/
+  - Licenca/condicao: (c) Don Wells; sem licenca explicita - uso pessoal
+  - Data: 2026-12-15 | Tamanho: 9 KB (9152 bytes)
+  - sha256: cf049325261fce7bdbfaed0b458e2a82777ac3a2304ea072f86b090ebca5e48b
+  - Serve para: 1.3 XP
+- **xp-rules.html**
+  - URL: http://www.extremeprogramming.org/rules.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 11 KB (10745 bytes)
+  - sha256: 2030d479e7c6b98c6f088dfb0e78215b630a1895529042e2159f3c3340a98a8e
+  - Serve para: 1.3 XP: regras e praticas
+- **xp-values.html**
+  - URL: http://www.extremeprogramming.org/values.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 6 KB (6236 bytes)
+  - sha256: 3c384e32371a4d682a13217614061250273f87b1ffda39ac8fce24524261b7af
+  - Serve para: 1.3 XP: valores
+- **xp-bugs.html**
+  - URL: http://www.extremeprogramming.org/rules/bugs.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 5 KB (4917 bytes)
+  - sha256: 10d4ebae61e8cbe74a0f1b03b6c6b321642e1da58316526ae9dd3cfeac989eb1
+  - Serve para: 1.3 XP: pratica bugs
+- **xp-collective.html**
+  - URL: http://www.extremeprogramming.org/rules/collective.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 7 KB (6993 bytes)
+  - sha256: b6823d5e5f47ab2657ac9990a4fce5c3cf959886b722ae4316e8fda8813416fc
+  - Serve para: 1.3 XP: pratica collective
+- **xp-commit.html**
+  - URL: http://www.extremeprogramming.org/rules/commit.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 6 KB (5598 bytes)
+  - sha256: 547914bc2f098428355159aa32cf3d1ca0207c675bdd5f9fd1f4e0059f968da0
+  - Serve para: 1.3 XP: pratica commit
+- **xp-crccards.html**
+  - URL: http://www.extremeprogramming.org/rules/crccards.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 7 KB (6864 bytes)
+  - sha256: e353c393de566194d375cf1fb89a52732f8237fddc7ae35be5a8729b5db1c1c8
+  - Serve para: 1.3 XP: pratica crccards
+- **xp-customer.html**
+  - URL: http://www.extremeprogramming.org/rules/customer.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 7 KB (6828 bytes)
+  - sha256: e212533cedf7790a7e90db4f801158d54133eb79db3575151b8c08bd47f05862
+  - Serve para: 1.3 XP: pratica customer
+- **xp-dedicated.html**
+  - URL: http://www.extremeprogramming.org/rules/dedicated.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 5 KB (4522 bytes)
+  - sha256: 6ce3d6d7d8d18bc25dc4e7f5681a6bb97ca3ddcd41b584307698554ef1a9cea9
+  - Serve para: 1.3 XP: pratica dedicated
+- **xp-early.html**
+  - URL: http://www.extremeprogramming.org/rules/early.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 5 KB (4974 bytes)
+  - sha256: dde405ff6aa36c43a4287426a001d3e62e9a689f3d74744fcf14f342a03e89cf
+  - Serve para: 1.3 XP: pratica early
+- **xp-fixit.html**
+  - URL: http://www.extremeprogramming.org/rules/fixit.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 4 KB (4254 bytes)
+  - sha256: 4762731c019ccabf637357b5e7518c8b1f46c514e65dac7713d1594bbc874dce
+  - Serve para: 1.3 XP: pratica fixit
+- **xp-functionaltests.html**
+  - URL: http://www.extremeprogramming.org/rules/functionaltests.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 7 KB (7071 bytes)
+  - sha256: c3d017347e2353711596abbd869d047f32a641840d85e59cfa649b39bbdbf094
+  - Serve para: 1.3 XP: pratica functionaltests
+- **xp-integrateoften.html**
+  - URL: http://www.extremeprogramming.org/rules/integrateoften.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 7 KB (6625 bytes)
+  - sha256: e6f2059e8454ab019f26168a8d5018fddb7e7ab099d30b2fd4a0ee17d5e446c6
+  - Serve para: 1.3 XP: pratica integrateoften
+- **xp-iterationplanning.html**
+  - URL: http://www.extremeprogramming.org/rules/iterationplanning.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 9 KB (9218 bytes)
+  - sha256: f6161d414f29b3625cd0f58b7894766b536884e309b763d2f3136847e58cb768
+  - Serve para: 1.3 XP: pratica iterationplanning
+- **xp-iterative.html**
+  - URL: http://www.extremeprogramming.org/rules/iterative.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 6 KB (6499 bytes)
+  - sha256: ad740334a7e8c9b6542edce1208b04ab90685580127056630ba80e89ff4f4d1c
+  - Serve para: 1.3 XP: pratica iterative
+- **xp-metaphor.html**
+  - URL: http://www.extremeprogramming.org/rules/metaphor.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 6 KB (6044 bytes)
+  - sha256: 0dda7ca1ff0993b091726769e6ccf79f534e662c22cddf654f1ee7adfa9238a9
+  - Serve para: 1.3 XP: pratica metaphor
+- **xp-movepeople.html**
+  - URL: http://www.extremeprogramming.org/rules/movepeople.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 6 KB (5943 bytes)
+  - sha256: af44b80b5b75aa349e7ccaa7975c7d741bed265846be458a101b4b4b8cfacff1
+  - Serve para: 1.3 XP: pratica movepeople
+- **xp-overtime.html**
+  - URL: http://www.extremeprogramming.org/rules/overtime.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 5 KB (5259 bytes)
+  - sha256: 030bdf397123bb2aedf92368098c8a53dbe42c6faad2c89074edbc54085b435b
+  - Serve para: 1.3 XP: pratica overtime
+- **xp-pair.html**
+  - URL: http://www.extremeprogramming.org/rules/pair.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 7 KB (6679 bytes)
+  - sha256: 016ef5d7a27186497c08101384b79beee1b15d4198e4c97f68ce00db62d0f053
+  - Serve para: 1.3 XP: pratica pair
+- **xp-planninggame.html**
+  - URL: http://www.extremeprogramming.org/rules/planninggame.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 10 KB (9915 bytes)
+  - sha256: 7db6f664fa30a066147a11ad73efbb50d955342a721c97d632caf07c044aa595
+  - Serve para: 1.3 XP: pratica planninggame
+- **xp-refactor.html**
+  - URL: http://www.extremeprogramming.org/rules/refactor.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 7 KB (6576 bytes)
+  - sha256: b239d54c7653bcb261b6b04f8c93210e87bdcc33ea7aa7aa9cd1bcafee7b3648
+  - Serve para: 1.3 XP: pratica refactor
+- **xp-releaseoften.html**
+  - URL: http://www.extremeprogramming.org/rules/releaseoften.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 5 KB (5195 bytes)
+  - sha256: 2a5069e9b6cdf9259e648958cc6d579ba25a4f49b04106907426f98d89f6ab2c
+  - Serve para: 1.3 XP: pratica releaseoften
+- **xp-sequential.html**
+  - URL: http://www.extremeprogramming.org/rules/sequential.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 8 KB (8057 bytes)
+  - sha256: ffc4f5d8f0cc846d4ed37c042a33134134712370baa9adc1f632592d3426a4ad
+  - Serve para: 1.3 XP: pratica sequential
+- **xp-simple.html**
+  - URL: http://www.extremeprogramming.org/rules/simple.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 8 KB (8201 bytes)
+  - sha256: 2049cb11afcb334985d810593352e4c70bf4a8006682b38276b73f79511790b0
+  - Serve para: 1.3 XP: pratica simple
+- **xp-space.html**
+  - URL: http://www.extremeprogramming.org/rules/space.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 6 KB (5729 bytes)
+  - sha256: 63b5c020bd31a02634968c115d3ece3dcd10033faa496ef4f3123b861a38f2e6
+  - Serve para: 1.3 XP: pratica space
+- **xp-spike.html**
+  - URL: http://www.extremeprogramming.org/rules/spike.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 5 KB (4940 bytes)
+  - sha256: e7a8b98fb6fd3988547272cf806e31cc73e06b7b382f022dbe2eacccdb516646
+  - Serve para: 1.3 XP: pratica spike
+- **xp-standards.html**
+  - URL: http://www.extremeprogramming.org/rules/standards.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 5 KB (4936 bytes)
+  - sha256: 9035a72b8603c7f0dff35a011ca2b272d3513157664ba84d8480b9ca817e3576
+  - Serve para: 1.3 XP: pratica standards
+- **xp-standupmeeting.html**
+  - URL: http://www.extremeprogramming.org/rules/standupmeeting.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 6 KB (6070 bytes)
+  - sha256: d2267abcbfe08e4b281abe84f1f4df58455fd9ea10ed91a895e35594d0b978d9
+  - Serve para: 1.3 XP: pratica standupmeeting
+- **xp-testfirst.html**
+  - URL: http://www.extremeprogramming.org/rules/testfirst.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 8 KB (7506 bytes)
+  - sha256: 9fc7ae108ddee15af67bb2e5e92f96116de3bd585b4fd69f7fd96c1b86b659fe
+  - Serve para: 1.3 XP: pratica testfirst
+- **xp-unittestframework.html**
+  - URL: http://www.extremeprogramming.org/rules/unittestframework.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 5 KB (5301 bytes)
+  - sha256: 0b0c6cb84491fbb8d62f3e185d7e6d09857d1c40691b55fa9932eb9f55c43d7f
+  - Serve para: 1.3 XP: pratica unittestframework
+- **xp-unittests.html**
+  - URL: http://www.extremeprogramming.org/rules/unittests.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 10 KB (9906 bytes)
+  - sha256: 4c97cf6ede9dd3879aeccf5d6ed0925a509dbd19feaa21bde2d04588eb12d40c
+  - Serve para: 1.3 XP: pratica unittests
+- **xp-userstories.html**
+  - URL: http://www.extremeprogramming.org/rules/userstories.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 7 KB (7434 bytes)
+  - sha256: cb9605ea507ccc9b7540c47370d05be2940513a5440e13d826d36cded0968c1a
+  - Serve para: 1.3 XP: pratica userstories
+- **xp-velocity.html**
+  - URL: http://www.extremeprogramming.org/rules/velocity.html
+  - Licenca/condicao: idem
+  - Data: 2026-12-15 | Tamanho: 7 KB (7251 bytes)
+  - sha256: 60da3f676f79584be22ad0689e05b48950c2d523dd4b66552cf58ad2f20146f3
+  - Serve para: 1.3 XP: pratica velocity
+
+## Pago ou bloqueado (nao baixado)
+
+- ISO/IEC 9126 (substituida por ISO/IEC 25010), 12207, 15504/33000 (ISO/ABNT): https://www.iso.org/standard/78176.html (25010), https://www.iso.org/standard/63712.html (12207); pagas
+- ISO/IEC 25010: pagina publica com resumo em https://iso25000.com/index.php/en/iso-25000-standards/iso-25010 (site de terceiro; nao baixado)
+- SWEBOK v3 (IEEE CS): https://www.computer.org/education/bodies-of-knowledge/software-engineering/v3 (gratuito, mas a pagina nao expos link direto sem formulario/JS; nao baixado)
+
+## Tentado e nao obtido / lacunas
+
+- CMMI-DEV v1.3 (CMU/SEI-2010-TR-033): copia DTIC https://apps.dtic.mil/sti/pdfs/ADA532839.pdf retornou 403 e KiltHub (https://kilthub.cmu.edu/articles/report/CMMI_for_Development_Version_1_3/6572342) retornou 403/202; nao contornado
+- MPS.BR Guia Geral MPS de Software 2024: https://mpsbr.softex.br/download/guia-geral-mps-de-software2024/ devolve pagina HTML com formulario/captcha, sem arquivo direto; nao baixado (versoes antigas so em copias de universidades, nao usadas)

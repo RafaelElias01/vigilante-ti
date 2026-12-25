@@ -1,0 +1,197 @@
+<h2>ISO/IEC 20000</h2>
+
+<h3>Objetivo e mapa do capítulo</h3>
+<p>Item do programa que este capítulo cobre: 1.2 (conceitos e fundamentos da <strong>ISO/IEC 20.000</strong>). O edital não informa a edição; por isso o capítulo ensina a <strong>edição 2005</strong>, a que organiza os processos em cinco grupos, e mostra o que mudou nas edições seguintes.</p>
+<p>Ao terminar, você deve saber: (1) o que é a norma e de onde ela veio; (2) a diferença entre a Parte 1 e a Parte 2; (3) o papel do ciclo PDCA; (4) os requisitos gerais do sistema de gestão de serviços; (5) os cinco grupos de processos e o que cada processo faz; (6) a diferença entre a norma e a ITIL; (7) o que significa certificação.</p>
+<ol>
+<li>Visão geral e história.</li>
+<li>Estrutura em partes e o ciclo PDCA.</li>
+<li>Requisitos gerais do sistema de gestão.</li>
+<li>Os cinco grupos de processos, processo a processo.</li>
+<li>Relação com a ITIL e certificação.</li>
+<li>Versões: o que mudou depois de 2005.</li>
+</ol>
+
+<h3>1. O que é a ISO/IEC 20000</h3>
+<p>A ISO/IEC 20000 é a norma internacional de <strong>gestão de serviços de TI</strong>. Na edição 2005, a Parte 1 define "os requisitos para um provedor de serviço entregar serviços gerenciados de qualidade aceitável aos seus clientes". Na própria norma, <strong>provedor de serviço</strong> é a organização que pretende obter a conformidade com a ISO/IEC 20000.</p>
+<p>A norma é baseada em <strong>processos</strong> e <strong>não serve para avaliar produtos</strong>: ela avalia como a organização gerencia seus serviços. Empresas que desenvolvem ferramentas e sistemas de gestão de serviços podem usá-la como referência, mas o objeto da norma é o processo.</p>
+<p>A Parte 1 de 2005 lista usos possíveis, entre eles: empresas que contratam seus serviços por concorrência ("going out to tender"); empresas que querem uma abordagem consistente de todos os fornecedores de uma cadeia; provedores que querem comparar sua gestão de serviços com um referencial (benchmark); base de uma avaliação independente; e organizações que querem demonstrar capacidade de atender aos requisitos do cliente ou melhorar seus serviços.</p>
+
+<h4>Exemplo do dia a dia</h4>
+<p>Imagine um órgão público que terceiriza o suporte de TI. No edital, exige que a contratada comprove que gerencia incidentes, mudanças e níveis de serviço segundo a ISO/IEC 20000. A contratada apresenta o certificado da <strong>organização</strong>. Isso é diferente de apresentar o certificado ITIL de seus técnicos, que prova o conhecimento de pessoas, não a conformidade da empresa.</p>
+
+<h3>2. História</h3>
+<table>
+<thead><tr><th>Ano</th><th>Marco</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Anos 1980 a 1998</td><td>O comitê de gestão de serviços da BSI faz um código de prática com 4 processos centrais; a segunda edição (1998) cobre 13 processos</td><td>Relato do BCS</td></tr>
+<tr><td>2000</td><td>1ª edição da BS 15000, junto com o caderno de autoavaliação (Self-Assessment Workbook, PD 0015)</td><td>Norma britânica da BSI</td></tr>
+<tr><td>2002</td><td>BS 15000 republicada depois de testada com 16 adotantes iniciais</td><td>Relato do BCS</td></tr>
+<tr><td>15/12/2005</td><td>Publicada a ISO/IEC 20000-1:2005, 1ª edição</td><td>Preparada pela BSI como BS 15000-1 e adotada por procedimento "fast-track" da ISO/IEC JTC 1</td></tr>
+<tr><td>2011</td><td>ISO/IEC 20000-1:2011 (2ª edição)</td><td>Parte 1 passa a se chamar "Service management system requirements"; exige o PDCA</td></tr>
+<tr><td>2018</td><td>ISO/IEC 20000-1:2018 (3ª edição)</td><td>Estrutura do Anexo SL; retirou as referências ao PDCA</td></tr>
+</tbody>
+</table>
+<p>Em resumo: <strong>BS 15000 (Reino Unido, 2000) → ISO/IEC 20000-1:2005 → edições 2011 e 2018</strong>. Um acordo entre a BSI e os donos da ITIL deu impulso ao alinhamento entre os dois documentos, e um acordo formal (concordat) entre BSI, OGC e itSMF alinhou a BS 15000 e a ITIL. O esquema de certificação do itSMF, lançado em 2003, foi convertido em certificação ISO/IEC 20000. Organizações certificadas na BS 15000 deveriam migrar para a ISO/IEC 20000 até 15 de junho de 2007.</p>
+
+<h3>3. Estrutura em partes</h3>
+<p>Na edição 2005, a série "Tecnologia da informação: gestão de serviços" tem duas partes:</p>
+<table>
+<thead><tr><th>Parte</th><th>Título (2005)</th><th>Função</th></tr></thead>
+<tbody>
+<tr><td>Parte 1</td><td>Specification (especificação)</td><td>Requisitos obrigatórios, usados como critério de auditoria e de certificação</td></tr>
+<tr><td>Parte 2</td><td>Code of practice (código de prática)</td><td>Orientações de como aplicar; não é critério de certificação</td></tr>
+</tbody>
+</table>
+<p>A <strong>Parte 1</strong> é a que contém os verbos "deve" (shall): a organização que quer a certificação precisa atender a eles, e o auditor os usa como critério da avaliação de conformidade. A <strong>Parte 2</strong> é guia: descreve boas práticas de implementação. Um artigo do BCS, escrito pela presidente do comitê de gestão de serviços da BSI, descreve o mesmo par na BS 15000: a Parte 1 é a especificação formal contra a qual as auditorias são feitas, e a Parte 2 é um código de prática de apoio que não é, em si, requisito.</p>
+<p>A lista de objetivos e controles da Parte 1 <strong>não é exaustiva</strong>: a organização pode considerar necessários objetivos e controles adicionais para suas necessidades de negócio.</p>
+
+<h3>4. O ciclo PDCA</h3>
+<p>A edição 2005 diz que a metodologia <strong>PDCA</strong> (Plan-Do-Check-Act) pode ser aplicada a todos os processos. A norma a descreve assim:</p>
+<ul>
+<li><strong>Plan (planejar):</strong> estabelecer os objetivos e os processos necessários para entregar resultados de acordo com os requisitos do cliente e as políticas da organização.</li>
+<li><strong>Do (executar):</strong> implementar os processos.</li>
+<li><strong>Check (verificar):</strong> monitorar e medir processos e serviços em relação às políticas, aos objetivos e aos requisitos, e relatar os resultados.</li>
+<li><strong>Act (agir):</strong> tomar ações para melhorar continuamente o desempenho dos processos.</li>
+</ul>
+<p>O PDCA aparece na própria estrutura da cláusula 4 da norma:</p>
+<table>
+<thead><tr><th>Cláusula</th><th>Fase</th><th>O que trata</th></tr></thead>
+<tbody>
+<tr><td>4.1</td><td>Plan</td><td>Planejar a gestão de serviços</td></tr>
+<tr><td>4.2</td><td>Do</td><td>Implementar a gestão de serviços e prestar os serviços</td></tr>
+<tr><td>4.3</td><td>Check</td><td>Monitorar, medir e analisar criticamente</td></tr>
+<tr><td>4.4</td><td>Act</td><td>Melhoria contínua: política, gestão das melhorias e atividades</td></tr>
+</tbody>
+</table>
+<p>No <strong>Plan</strong>, o plano de gestão de serviços deve definir, no mínimo: o escopo; os objetivos e requisitos; os processos a executar; o arcabouço de papéis e responsabilidades (incluindo o responsável sênior, o dono do processo e a gestão de fornecedores); as interfaces entre processos; a abordagem de riscos; a interface com projetos que criam ou alteram serviços; recursos, instalações e orçamento; ferramentas; e como a qualidade do serviço será gerenciada, auditada e melhorada.</p>
+
+<h4>Exemplo do dia a dia</h4>
+<p>Uma equipe de suporte percebe (Check) que 30% dos chamados são pedidos de reinício de senha. Ela planeja (Plan) uma ferramenta de autoatendimento, implanta (Do) e, depois, mede (Check) se o volume caiu, ajustando (Act) o que for preciso. O ciclo recomeça: é isso que se entende por melhoria contínua.</p>
+
+<h3>5. Requisitos gerais do sistema de gestão (cláusula 3)</h3>
+<p>Antes dos processos, a norma exige um <strong>sistema de gestão</strong> com políticas e um arcabouço para gerenciar e implementar de forma efetiva todos os serviços de TI. Ele tem três blocos:</p>
+<ul>
+<li><strong>Responsabilidade da direção (3.1):</strong> a alta direção deve evidenciar comprometimento. Cabe a ela estabelecer a política, os objetivos e os planos de gestão de serviços; comunicar a importância de cumprir os objetivos e de melhorar continuamente; garantir que os requisitos do cliente sejam determinados e atendidos; <strong>designar um membro da gerência</strong> responsável pela coordenação e gestão de todos os serviços; prover recursos; gerenciar os riscos; e conduzir análises críticas em intervalos planejados.</li>
+<li><strong>Requisitos de documentação (3.2):</strong> o provedor deve ter <strong>documentos</strong> (políticas e planos de gestão de serviços, acordos de nível de serviço, processos e procedimentos exigidos pela norma) e <strong>registros</strong> (evidência de atividades realizadas). Documento é evidência de intenção; registro é evidência de atividade. Exemplos de registros: relatórios de auditoria, requisições de mudança, relatórios de incidente, registros de treinamento. Exemplos de documentos: políticas, planos, procedimentos, SLAs e contratos.</li>
+<li><strong>Competência, conscientização e treinamento (3.3):</strong> papéis e responsabilidades definidos, com as competências exigidas; competências e necessidades de treinamento revisadas; e funcionários cientes da importância de suas atividades.</li>
+</ul>
+<p>Depois do sistema de gestão, a norma trata do planejamento e implementação de <strong>serviços novos ou alterados</strong> e dos processos propriamente ditos, agrupados como mostra a seção seguinte.</p>
+
+<h3>6. Os cinco grupos de processos (edição 2005)</h3>
+<p>A norma agrupa os processos em cinco grupos. Os nomes dos grupos e dos processos abaixo são os do sumário da norma (cláusulas 6 a 10). O glossário ITIL 2011 confirma três desses nomes de grupo: controle (mudança e configuração), relacionamento (relacionamento com o negócio e fornecedores) e resolução (incidente e problema). A coluna "Ideia central" é um resumo didático, não texto da norma.</p>
+<table>
+<thead><tr><th>Grupo (cláusula)</th><th>Processos</th><th>Ideia central (didática)</th></tr></thead>
+<tbody>
+<tr><td>Entrega (6)</td><td>Nível de serviço, relatórios, continuidade e disponibilidade, orçamento e contabilização, capacidade, segurança da informação</td><td>Entregar o serviço combinado</td></tr>
+<tr><td>Relacionamento (7)</td><td>Relacionamento com o negócio, gerenciamento de fornecedores</td><td>Alinhar cliente e fornecedor</td></tr>
+<tr><td>Resolução (8)</td><td>Incidente, problema</td><td>Restaurar o serviço e eliminar as causas</td></tr>
+<tr><td>Controle (9)</td><td>Configuração, mudança</td><td>Controlar o ambiente</td></tr>
+<tr><td>Liberação (10)</td><td>Gerenciamento de liberação</td><td>Colocar em produção</td></tr>
+</tbody>
+</table>
+
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> a amostra gratuita da ISO/IEC 20000-1:2005 traz o sumário com os nomes dos processos e as definições da cláusula 2, mas não o texto das cláusulas 6 a 10, que é pago.</li>
+<li><strong>Fato:</strong> por isso, nas listas abaixo, o que vem marcado "Na norma" é texto da ISO/IEC 20000-1:2005, e o que vem marcado "Glossário ITIL 2011" é a definição da ITIL para o processo de mesmo nome, não o texto da ISO.</li>
+<li>Erro comum: citar uma frase do glossário ITIL como se fosse requisito da ISO/IEC 20000; a ITIL descreve boas práticas, e os requisitos estão na Parte 1 da norma.</li>
+</ul>
+</div>
+
+<h4>6.1 Processos de entrega</h4>
+<ul>
+<li><strong>Gerenciamento de nível de serviço.</strong> Na norma (definição 2.13): SLA é o <strong>acordo escrito entre o provedor de serviço e o cliente que documenta os serviços e os níveis de serviço acordados</strong>. Glossário ITIL 2011: o processo negocia SLAs que possam ser cumpridos e garante que sejam cumpridos; monitora e relata os níveis de serviço e faz revisões periódicas com os clientes.</li>
+<li><strong>Relatórios de serviço.</strong> Glossário ITIL 2011: atividades que produzem e entregam relatórios de resultados e de tendências em relação aos níveis de serviço; formato, conteúdo e frequência devem ser combinados com os clientes.</li>
+<li><strong>Gerenciamento de continuidade e disponibilidade.</strong> Na norma (definição 2.1): <strong>disponibilidade</strong> é a capacidade de um componente ou serviço executar sua função exigida em um instante ou período; costuma ser expressa como razão entre o tempo em que o serviço esteve de fato disponível para o negócio e o horário de serviço acordado. Glossário ITIL 2011: a gestão de continuidade trata dos riscos que podem afetar seriamente os serviços de TI e garante que o provedor consiga entregar ao menos os níveis mínimos acordados, reduzindo o risco e planejando a recuperação.</li>
+<li><strong>Orçamento e contabilização dos serviços de TI.</strong> Glossário ITIL 2011: orçamento é prever e controlar o gasto de dinheiro; contabilização é identificar os custos reais de entregar os serviços, compará-los com os custos orçados e gerenciar as variações. No glossário, a gestão financeira de serviços de TI abrange orçamento, contabilização e cobrança (charging).</li>
+<li><strong>Gerenciamento de capacidade.</strong> Glossário ITIL 2011: garante que a capacidade dos serviços e da infraestrutura atenda aos requisitos acordados de capacidade e desempenho, de forma econômica e no prazo, considerando necessidades atuais e futuras.</li>
+<li><strong>Gerenciamento de segurança da informação.</strong> Glossário ITIL 2011: garante que confidencialidade, integridade e disponibilidade dos ativos, das informações, dos dados e dos serviços de TI da organização correspondam às necessidades acordadas do negócio.</li>
+</ul>
+<p>Cálculo simples de disponibilidade: se o horário de serviço acordado é de 200 horas no mês e o serviço ficou fora por 2 horas, ele esteve disponível por 198 horas, ou seja, 198 / 200 = 99%.</p>
+
+<h4>6.2 Processos de relacionamento</h4>
+<ul>
+<li><strong>Gerenciamento do relacionamento com o negócio.</strong> Glossário ITIL 2011: mantém relação positiva com os clientes, identifica suas necessidades e garante que o provedor consiga atendê-las com um catálogo adequado de serviços; tem forte ligação com o gerenciamento de nível de serviço.</li>
+<li><strong>Gerenciamento de fornecedores.</strong> Glossário ITIL 2011: busca valor pelo dinheiro pago aos fornecedores, garante que contratos e acordos com fornecedores apoiem as necessidades do negócio e que os fornecedores cumpram seus compromissos contratuais.</li>
+</ul>
+
+<h4>6.3 Processos de resolução</h4>
+<ul>
+<li><strong>Gerenciamento de incidente.</strong> Na norma (definição 2.7): <strong>incidente</strong> é qualquer evento que não faz parte da operação padrão de um serviço e que causa, ou pode causar, interrupção ou redução da qualidade desse serviço; a nota da definição diz que isso pode incluir perguntas do tipo "como eu faço...?". Glossário ITIL 2011: o processo garante que a operação normal do serviço seja restaurada o mais rápido possível e que o impacto no negócio seja minimizado.</li>
+<li><strong>Gerenciamento de problema.</strong> Na norma (definição 2.8): <strong>problema</strong> é a <strong>causa subjacente desconhecida de um ou mais incidentes</strong>. Glossário ITIL 2011: o processo previne, de forma proativa, a ocorrência de incidentes e minimiza o impacto dos que não podem ser evitados.</li>
+</ul>
+<p>Exemplo: o e-mail corporativo fica fora do ar e a equipe o restabelece reiniciando um servidor (incidente resolvido). Se isso acontece toda semana, abre-se um problema para descobrir por que o servidor trava, por exemplo uma rotina de backup mal configurada.</p>
+
+<h4>6.4 Processos de controle</h4>
+<ul>
+<li><strong>Gerenciamento de configuração.</strong> Na norma (definições 2.4, 2.5 e 2.2): <strong>item de configuração (IC ou CI)</strong> é componente de uma infraestrutura, ou item, que está ou estará sob o controle da gestão de configuração; pode ir de um sistema inteiro até um único módulo de software ou um pequeno componente de hardware. <strong>CMDB</strong> é o banco de dados com todos os detalhes relevantes de cada item de configuração e das relações importantes entre eles. <strong>Linha de base (baseline)</strong> é o retrato do estado de um serviço ou de itens de configuração em um momento. Glossário ITIL 2011 (gestão de ativos de serviço e configuração): garante que os ativos necessários para entregar os serviços sejam controlados e que haja informação precisa e confiável sobre eles, inclusive como foram configurados e como se relacionam.</li>
+<li><strong>Gerenciamento de mudança.</strong> Na norma (definições 2.11 e 2.3): <strong>requisição de mudança (RFC)</strong> é o formulário ou tela que registra os detalhes do pedido de mudança em qualquer item de configuração de um serviço ou infraestrutura; o <strong>registro de mudança</strong> traz os detalhes de quais itens de configuração são afetados por uma mudança autorizada e como. Glossário ITIL 2011: o processo controla o ciclo de vida de todas as mudanças, permitindo mudanças benéficas com o mínimo de interrupção dos serviços.</li>
+</ul>
+
+<h4>6.5 Processo de liberação</h4>
+<ul>
+<li><strong>Gerenciamento de liberação.</strong> Na norma (definição 2.10): <strong>liberação (release)</strong> é a coleção de itens de configuração novos ou alterados que são testados e introduzidos juntos no ambiente de produção. Glossário ITIL 2011 (gerenciamento de liberação e implantação): o processo planeja, programa e controla a construção, o teste e a implantação das liberações, entregando a funcionalidade nova sem comprometer a integridade dos serviços existentes.</li>
+</ul>
+
+<h4>Esquema: como os grupos se encadeiam</h4>
+<ol>
+<li>Relacionamento: o negócio pede um serviço e fornecedores o apoiam.</li>
+<li>Entrega: o nível de serviço é acordado e a capacidade, a disponibilidade e a segurança são planejadas.</li>
+<li>Controle e liberação: a mudança é aprovada, os itens de configuração são atualizados e a liberação vai para produção.</li>
+<li>Resolução: se algo falha, o incidente restaura o serviço e o problema elimina a causa.</li>
+<li>Entrega: os relatórios de serviço mostram os resultados, e o PDCA recomeça.</li>
+</ol>
+<p>A própria norma ressalta que as relações entre os processos dependem da aplicação em cada organização e são em geral complexas demais para modelar: o esquema acima é didático.</p>
+
+<h3>7. Relação com a ITIL e certificação</h3>
+<table>
+<thead><tr><th>Aspecto</th><th>ISO/IEC 20000</th><th>ITIL</th></tr></thead>
+<tbody>
+<tr><td>Natureza</td><td>Norma internacional, com requisitos auditáveis</td><td>Conjunto de boas práticas</td></tr>
+<tr><td>Pergunta que responde</td><td>O que o provedor precisa cumprir</td><td>Como fazer a gestão de serviços</td></tr>
+<tr><td>Certificação</td><td>Da organização</td><td>De pessoas</td></tr>
+</tbody>
+</table>
+<p>A ISO/IEC 20000 pode ser implementada com a ITIL ou com outros modelos de boas práticas: a ITIL é um caminho possível, não uma obrigação. A BS 15000 e a ITIL foram alinhadas por um acordo (concordat) entre BSI, OGC e itSMF. Segundo o BCS, isso não as torna intercambiáveis: a ITIL descreve boas práticas que ajudam a atingir a qualidade de gestão de serviços exigida pela BS 15000, e a norma define o padrão que os processos devem atingir e testa, de forma objetiva, se as boas práticas foram de fato adotadas. Sobre a ISO/IEC 20000, o BCS registra que ela é a base das auditorias de certificação e da avaliação de quanto das orientações da ITIL foi adotado.</p>
+<p>Não existem certificados ITIL para empresas: a certificação ITIL é individual, e a ISO/IEC 20000 é certificação em nível de organização. A norma cita, entre os usos da Parte 1, a base de uma avaliação independente.</p>
+
+<h3>8. Versões: o que mudou depois de 2005</h3>
+<div class="atencao">
+<ul>
+<li><strong>Fato:</strong> a edição 2005 tem a Parte 1 "Specification" e a Parte 2 "Code of practice"; organiza a cláusula 4 em Plan, Do, Check e Act e diz que o PDCA pode ser aplicado a todos os processos.</li>
+<li><strong>Fato:</strong> a edição 2011 exige a metodologia PDCA em todas as partes do sistema de gestão de serviços e dos serviços.</li>
+<li><strong>Fato:</strong> a edição 2018 foi reestruturada na estrutura de alto nível das normas ISO de sistemas de gestão (Anexo SL) e <strong>retirou a figura e as referências ao PDCA</strong>.</li>
+<li>Erro comum: achar que todas as edições tratam o PDCA do mesmo jeito; a de 2011 o exige em todo o sistema, e a de 2018 retirou as referências a ele.</li>
+<li>Erro comum: achar que a Parte 2 é requisito de certificação. Ela só traz orientações.</li>
+<li><strong>Fato:</strong> o edital da prova de 2021 cita apenas "ISO/IEC 20.000"; na dúvida, leia o enunciado para ver qual edição ele pressupõe.</li>
+</ul>
+</div>
+<p>A série cresceu depois de 2005: inclui, entre outras, a Parte 2 (orientação para a aplicação do sistema de gestão de serviços, revisão do código de prática de 2005), a Parte 3 (definição de escopo e aplicabilidade da Parte 1) e a Parte 10 (visão das partes da série, com termos e definições). Para a prova, concentre-se em Parte 1 e Parte 2.</p>
+
+<h3>O que a banca cobra</h3>
+<p>Na prova de 2021 da PGE/RS (Fundatec, Analista de Informática), a ISO/IEC 20.000 apareceu como alternativa da Questão 35, que pedia a norma útil para avaliar as características de qualidade de um software antes da entrega. Ela não serve para isso: a própria norma diz que é baseada em processos e não se destina à avaliação de produtos. Os demais pontos abaixo são os conceitos centrais deste capítulo, prováveis em questões de conceito:</p>
+<ul>
+<li>Parte 1 = requisitos, base da certificação; Parte 2 = orientações.</li>
+<li>Os cinco grupos de processos e o grupo de cada processo (associação de colunas).</li>
+<li>Diferença entre ISO/IEC 20000 (norma certificável da organização) e ITIL (boas práticas, certificação de pessoas).</li>
+<li>Origem na BS 15000 e uso do PDCA.</li>
+</ul>
+
+<div class="resumo">
+<ul>
+<li>A ISO/IEC 20000 é a norma internacional de gestão de serviços de TI e certifica organizações.</li>
+<li>A origem é a norma britânica BS 15000 (2000); a ISO/IEC 20000-1 foi publicada em 15/12/2005.</li>
+<li>Há edições de 2005, 2011 e 2018.</li>
+<li>A Parte 1 traz os requisitos auditáveis e a Parte 2 traz as orientações (código de prática na edição 2005).</li>
+<li>As edições 2005 e 2011 adotam o PDCA, e a de 2018 retirou as referências a ele.</li>
+<li>O sistema de gestão exige responsabilidade da direção, documentação e competência dos profissionais.</li>
+<li>Os grupos de processos de 2005 são entrega, relacionamento, resolução, controle e liberação.</li>
+<li>Entrega reúne nível de serviço, relatórios, continuidade e disponibilidade, orçamento e contabilização, capacidade e segurança.</li>
+<li>Relacionamento reúne negócio e fornecedores; resolução reúne incidente e problema; controle reúne configuração e mudança; liberação tem um só processo.</li>
+<li>Na norma, incidente é evento fora da operação padrão que causa, ou pode causar, interrupção ou redução da qualidade do serviço.</li>
+<li>Na norma, problema é a causa subjacente desconhecida de um ou mais incidentes.</li>
+<li>A ITIL é um conjunto de boas práticas e sua certificação é de pessoas.</li>
+<li>A norma pode ser implementada com a ITIL ou com outros modelos.</li>
+</ul>
+</div>
