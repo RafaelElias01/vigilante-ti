@@ -66,6 +66,10 @@ legend+*{clear:both}
 .alt.errada::after{content:"✕";font-weight:800}
 .comentario{margin:1rem 0 0;padding:1rem 1.1rem;border-radius:.7rem;background:var(--fundo);white-space:pre-wrap}
 .comentario::first-line{font-weight:700}
+/* Questão sem o texto: link para o caderno oficial e só as letras, lado a lado */
+.caderno{display:flex;align-items:center;min-height:48px;margin:0 0 .75rem;padding:.5rem .9rem;border:1.5px solid var(--acento);border-radius:.7rem;color:var(--acento);font-weight:650}
+.letras{display:flex;flex-wrap:wrap;gap:.5rem}
+.letras .alt{margin:0;min-width:4rem;padding:.5rem .7rem;border:1.5px solid var(--borda)}
 main{--largura:75rem}
 #aviso{color:var(--erro)}
 button:disabled{border-color:var(--borda);background:var(--borda);color:var(--suave);cursor:default}
@@ -119,6 +123,7 @@ details p{white-space:pre-wrap;font-size:.95rem}
 <div id="conteudo">
 <form id="filtros">
 <label>Matéria <select id="f-materia"></select></label>
+<label id="l-prova" hidden>Prova <select id="f-prova"></select></label>
 <label>Situação <select id="f-situacao"></select></label>
 <label class="largo">Buscar no texto <input id="f-busca" type="search" placeholder="Ex.: crase, HashSet, GROUP BY"></label>
 </form>
@@ -182,20 +187,25 @@ function montarFiltros() {
   BANCO.itens.forEach((i) => itemDe.set(i.id, i));
   const conta = (f) => BANCO.questoes.filter(f).length;
   opcoes($('f-materia'), [['', `Todas (${BANCO.questoes.length})`], ...BANCO.itens.map((i) => [i.id, `${i.materia} (${conta((q) => q.item === i.id)})`])]);
+  const provas = [...new Set(BANCO.questoes.map(provaDe))];
+  $('l-prova').hidden = provas.length < 2;
+  opcoes($('f-prova'), [['', 'Todas'], ...provas.map((p) => [p, `${p} (${conta((q) => provaDe(q) === p)})`])]);
   opcoes($('f-situacao'), [['', 'Todas'], ['nao', 'Ainda não respondi'], ['errei', 'Errei da última vez'], ['acertei', 'Acertei da última vez']]);
   $('sobre-origem').textContent = BANCO.nota;
 }
+const provaDe = (q) => `${q.fonte.banca} ${q.fonte.ano}`;
 const semAcento = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function filtrar() {
-  const f = { materia: $('f-materia').value, situacao: $('f-situacao').value };
+  const f = { materia: $('f-materia').value, prova: $('f-prova').value, situacao: $('f-situacao').value };
   const busca = semAcento($('f-busca').value.trim());
   filtradas = BANCO.questoes.filter((q) => {
     if (f.materia && q.item !== f.materia) return false;
+    if (f.prova && provaDe(q) !== f.prova) return false;
     const h = historico.dados[q.id];
     if (f.situacao === 'nao' && h !== undefined) return false;
     if (f.situacao === 'errei' && h !== 0) return false;
     if (f.situacao === 'acertei' && h !== 1) return false;
-    if (busca && !semAcento([q.enunciado, ...q.alternativas, q.comentario].join(' ')).includes(busca)) return false;
+    if (busca && !semAcento([q.enunciado ?? '', ...(q.alternativas ?? []), q.comentario].join(' ')).includes(busca)) return false;
     return true;
   });
   filtradas.sort((a, b) => ordem.get(a.id) - ordem.get(b.id));
@@ -230,17 +240,27 @@ function cartao(q) {
     figura.alt = 'Figura da prova: modelo entidade-relacionamento';
     caixa.append(figura);
   }
-  caixa.append(...enunciado(q.enunciado));
+  if (q.consulta) {
+    // O caderno proíbe cópia: o texto fica na fonte oficial e aqui entra só a resposta.
+    const link = el('a', `Ler a questão ${q.numero} no caderno oficial (página ${q.consulta.pagina})`, 'caderno');
+    link.href = q.fonte.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    caixa.append(link);
+  } else caixa.append(...enunciado(q.enunciado));
   // Ordem original: as letras são as do gabarito oficial.
-  const alternativas = q.alternativas.map((texto, i) => ({ texto, certa: i === q.correta }));
+  const textos = q.consulta ? [...LETRAS].map(() => '') : q.alternativas;
+  const alternativas = textos.map((texto, i) => ({ texto, certa: i === q.correta }));
+  const grupo = q.consulta ? el('div', undefined, 'letras') : caixa;
+  if (q.consulta) caixa.append(grupo);
   const rotulos = alternativas.map((a, i) => {
     const rotulo = el('label', undefined, 'alt');
     const marca = el('input');
     marca.type = 'radio';
     marca.name = `r-${q.id}`;
     marca.value = i;
-    rotulo.append(marca, el('span', `${LETRAS[i]}) ${a.texto}`));
-    caixa.append(rotulo);
+    rotulo.append(marca, el('span', q.consulta ? LETRAS[i] : `${LETRAS[i]}) ${a.texto}`));
+    grupo.append(rotulo);
     return rotulo;
   });
   const botao = el('button', q.anulada ? 'Ver o comentário' : 'Responder');
@@ -310,7 +330,7 @@ function iniciar() {
   historico.carregar();
   sortearOrdem();
   montarFiltros();
-  for (const id of ['f-materia', 'f-situacao']) $(id).addEventListener('change', filtrar);
+  for (const id of ['f-materia', 'f-prova', 'f-situacao']) $(id).addEventListener('change', filtrar);
   $('f-busca').addEventListener('input', filtrar);
   $('filtros').addEventListener('submit', (e) => e.preventDefault());
   $('sortear').addEventListener('click', () => { ordem = new Map(embaralhar(BANCO.questoes.map((q) => q.id)).map((id, i) => [id, i])); filtrar(); });

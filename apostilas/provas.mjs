@@ -22,7 +22,10 @@ export function conferirProvas(dados) {
   for (const q of dados.questoes) {
     if (ids.has(q.id)) erros.push(`${q.id}: id repetido`);
     ids.add(q.id);
-    if (q.alternativas?.length !== 5) erros.push(`${q.id}: precisa de 5 alternativas`);
+    // Com `consulta`, a questão vai sem o texto da prova: página e link do caderno oficial.
+    if (q.consulta) {
+      if (!q.fonte?.url?.startsWith('https://') || !Number.isInteger(q.consulta.pagina)) erros.push(`${q.id}: sem link ou página do caderno`);
+    } else if (q.alternativas?.length !== 5) erros.push(`${q.id}: precisa de 5 alternativas`);
     if (!q.anulada && !(q.correta >= 0 && q.correta < 5)) erros.push(`${q.id}: sem gabarito`);
     if (!q.fonte?.banca || !q.fonte?.ano || !q.fonte?.prova) erros.push(`${q.id}: sem fonte`);
     if (!dados.itens.some((i) => i.id === q.item)) erros.push(`${q.id}: matéria desconhecida`);
