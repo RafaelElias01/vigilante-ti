@@ -90,7 +90,7 @@ pre{margin:0 0 1rem;padding:.75rem;border:1px solid var(--borda);border-left:5px
 details{margin:0 0 1rem;border:1px solid var(--borda);border-radius:.7rem;padding:0 .9rem}
 summary{min-height:44px;display:flex;align-items:center;font-weight:650;cursor:pointer;color:var(--acento)}
 details p{white-space:pre-wrap;font-size:.95rem}
-.figura{display:block;width:100%;max-width:640px;height:auto;margin:0 0 1rem;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
+.figura{display:block;width:auto;max-width:min(100%,640px);height:auto;margin:0 0 1rem;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
 .esquema{display:block;width:100%;max-width:640px;height:auto;margin:1rem 0 0;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
 [hidden]{display:none!important}
 @media (min-width:600px){fieldset{padding:1.5rem 1.75rem}#filtros{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -119,6 +119,7 @@ details p{white-space:pre-wrap;font-size:.95rem}
 <div id="conteudo">
 <form id="filtros">
 <label>Matéria <select id="f-materia"></select></label>
+<label id="l-prova" hidden>Prova <select id="f-prova"></select></label>
 <label>Situação <select id="f-situacao"></select></label>
 <label class="largo">Buscar no texto <input id="f-busca" type="search" placeholder="Ex.: crase, HashSet, GROUP BY"></label>
 </form>
@@ -182,15 +183,20 @@ function montarFiltros() {
   BANCO.itens.forEach((i) => itemDe.set(i.id, i));
   const conta = (f) => BANCO.questoes.filter(f).length;
   opcoes($('f-materia'), [['', `Todas (${BANCO.questoes.length})`], ...BANCO.itens.map((i) => [i.id, `${i.materia} (${conta((q) => q.item === i.id)})`])]);
+  const provas = [...new Set(BANCO.questoes.map(provaDe))];
+  $('l-prova').hidden = provas.length < 2;
+  opcoes($('f-prova'), [['', 'Todas'], ...provas.map((p) => [p, `${p} (${conta((q) => provaDe(q) === p)})`])]);
   opcoes($('f-situacao'), [['', 'Todas'], ['nao', 'Ainda não respondi'], ['errei', 'Errei da última vez'], ['acertei', 'Acertei da última vez']]);
   $('sobre-origem').textContent = BANCO.nota;
 }
+const provaDe = (q) => `${q.fonte.banca} ${q.fonte.ano}`;
 const semAcento = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function filtrar() {
-  const f = { materia: $('f-materia').value, situacao: $('f-situacao').value };
+  const f = { materia: $('f-materia').value, prova: $('f-prova').value, situacao: $('f-situacao').value };
   const busca = semAcento($('f-busca').value.trim());
   filtradas = BANCO.questoes.filter((q) => {
     if (f.materia && q.item !== f.materia) return false;
+    if (f.prova && provaDe(q) !== f.prova) return false;
     const h = historico.dados[q.id];
     if (f.situacao === 'nao' && h !== undefined) return false;
     if (f.situacao === 'errei' && h !== 0) return false;
@@ -224,13 +230,16 @@ function cartao(q) {
     base.append(el('summary', 'Ler o texto da prova'), el('p', q.textoBase));
     caixa.append(base);
   }
+  // A figura fica onde o enunciado diz [figura]; sem a marca, antes do enunciado.
+  const [antes, depois] = q.enunciado.includes('[figura]') ? q.enunciado.split('[figura]\n') : ['', q.enunciado];
+  caixa.append(...enunciado(antes));
   if (q.figura) {
     const figura = el('img', undefined, 'figura');
     figura.src = BANCO.figuras[q.figura];
-    figura.alt = 'Figura da prova: modelo entidade-relacionamento';
+    figura.alt = 'Figura da prova';
     caixa.append(figura);
   }
-  caixa.append(...enunciado(q.enunciado));
+  caixa.append(...enunciado(depois));
   // Ordem original: as letras são as do gabarito oficial.
   const alternativas = q.alternativas.map((texto, i) => ({ texto, certa: i === q.correta }));
   const rotulos = alternativas.map((a, i) => {
@@ -310,7 +319,7 @@ function iniciar() {
   historico.carregar();
   sortearOrdem();
   montarFiltros();
-  for (const id of ['f-materia', 'f-situacao']) $(id).addEventListener('change', filtrar);
+  for (const id of ['f-materia', 'f-prova', 'f-situacao']) $(id).addEventListener('change', filtrar);
   $('f-busca').addEventListener('input', filtrar);
   $('filtros').addEventListener('submit', (e) => e.preventDefault());
   $('sortear').addEventListener('click', () => { ordem = new Map(embaralhar(BANCO.questoes.map((q) => q.id)).map((id, i) => [id, i])); filtrar(); });
