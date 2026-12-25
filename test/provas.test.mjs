@@ -4,7 +4,7 @@ import { mkdtemp, readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { marcaDaChave, publicarProvas } from '../apostilas/provas.mjs';
+import { conferirProvas, marcaDaChave, publicarProvas } from '../apostilas/provas.mjs';
 import { abrir, abrirPrivada, criarChave, deB64 } from '../apostilas/modelo/cofre.mjs';
 import { gerarSite } from '../src/pagina.mjs';
 
@@ -32,6 +32,12 @@ test('as provas publicadas estão com a chave atual e só rodam o próprio scrip
     assert.ok(html.includes(`script-src 'sha256-${createHash('sha256').update(script).digest('base64')}'`));
     assert.doesNotMatch(html, /"enunciado"|"comentario"/, 'questão em claro');
   }
+});
+
+test('discursiva dispensa alternativas, mas pede roteiro', () => {
+  const disc = { id: 'x2', numero: 2, item: 'A', fonte: q.fonte, discursiva: true, enunciado: 'Proposta inventada', comentario: 'roteiro' };
+  assert.deepEqual(conferirProvas({ ...dados, questoes: [disc] }), []);
+  assert.equal(conferirProvas({ ...dados, questoes: [{ ...disc, comentario: '' }] }).length, 1);
 });
 
 test('o concurso leva às provas reais', () => {

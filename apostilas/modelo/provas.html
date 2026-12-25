@@ -58,6 +58,7 @@ legend+*{clear:both}
 .alt input{appearance:none;flex:none;width:1.4rem;height:1.4rem;margin:0;border:2px solid var(--borda-forte);border-radius:50%;background:var(--cartao);cursor:inherit}
 .alt input:checked{border:.45rem solid var(--acento)}
 .alt span{flex:1;min-width:0;white-space:pre-wrap}
+.alt span.codigo{font:.8rem/1.45 ui-monospace,Consolas,Menlo,monospace}
 .alt.certa{background:var(--ok-fundo);color:var(--ok);font-weight:600}
 .alt.errada{background:var(--erro-fundo);color:var(--erro)}
 .alt.certa input{border-color:var(--ok)}
@@ -189,7 +190,7 @@ function montarFiltros() {
   opcoes($('f-situacao'), [['', 'Todas'], ['nao', 'Ainda não respondi'], ['errei', 'Errei da última vez'], ['acertei', 'Acertei da última vez']]);
   $('sobre-origem').textContent = BANCO.nota;
 }
-const provaDe = (q) => `${q.fonte.banca} ${q.fonte.ano}`;
+const provaDe = (q) => `${q.fonte.prova.split(' - ')[0]} ${q.fonte.ano}`;
 const semAcento = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function filtrar() {
   const f = { materia: $('f-materia').value, prova: $('f-prova').value, situacao: $('f-situacao').value };
@@ -201,7 +202,7 @@ function filtrar() {
     if (f.situacao === 'nao' && h !== undefined) return false;
     if (f.situacao === 'errei' && h !== 0) return false;
     if (f.situacao === 'acertei' && h !== 1) return false;
-    if (busca && !semAcento([q.enunciado, ...q.alternativas, q.comentario].join(' ')).includes(busca)) return false;
+    if (busca && !semAcento([q.enunciado, ...(q.alternativas ?? []), q.comentario].join(' ')).includes(busca)) return false;
     return true;
   });
   filtradas.sort((a, b) => ordem.get(a.id) - ordem.get(b.id));
@@ -220,14 +221,16 @@ function enunciado(texto) {
 function cartao(q) {
   const caixa = el('fieldset');
   const item = itemDe.get(q.item);
-  caixa.append(el('legend', `Questão ${q.numero}`));
+  caixa.append(el('legend', q.discursiva ? 'Prova discursiva' : `Questão ${q.numero}`));
   const selos = el('ul', undefined, 'selos');
   selos.append(el('li', item.materia), el('li', `Já caiu: ${q.fonte.banca} ${q.fonte.ano}`), el('li', q.fonte.prova));
   if (q.anulada) selos.append(el('li', 'Anulada', 'dificil'));
   caixa.append(selos);
   if (q.textoBase) {
     const base = el('details');
-    base.append(el('summary', 'Ler o texto da prova'), el('p', q.textoBase));
+    // Texto com código já vem aberto: sem ele não dá para responder.
+    base.open = q.textoBase.includes('```');
+    base.append(el('summary', 'Ler o texto da prova'), ...enunciado(q.textoBase));
     caixa.append(base);
   }
   // A figura fica onde o enunciado diz [figura]; sem a marca, antes do enunciado.
@@ -241,20 +244,22 @@ function cartao(q) {
   }
   caixa.append(...enunciado(depois));
   // Ordem original: as letras são as do gabarito oficial.
-  const alternativas = q.alternativas.map((texto, i) => ({ texto, certa: i === q.correta }));
+  const alternativas = (q.alternativas ?? []).map((texto, i) => ({ texto, certa: i === q.correta }));
   const rotulos = alternativas.map((a, i) => {
     const rotulo = el('label', undefined, 'alt');
     const marca = el('input');
     marca.type = 'radio';
     marca.name = `r-${q.id}`;
     marca.value = i;
-    rotulo.append(marca, el('span', `${LETRAS[i]}) ${a.texto}`));
+    rotulo.append(marca, el('span', `${LETRAS[i]}) ${a.texto}`, a.texto.includes('\n') ? 'codigo' : undefined));
     caixa.append(rotulo);
     return rotulo;
   });
-  const botao = el('button', q.anulada ? 'Ver o comentário' : 'Responder');
+  // Discursiva e anulada não têm o que marcar: o botão só abre o comentário.
+  const semMarcar = q.anulada || q.discursiva;
+  const botao = el('button', q.discursiva ? 'Ver o roteiro' : q.anulada ? 'Ver o comentário' : 'Responder');
   botao.type = 'button';
-  botao.disabled = !q.anulada; // só responde quem marcou uma alternativa
+  botao.disabled = !semMarcar; // só responde quem marcou uma alternativa
   caixa.addEventListener('change', () => { botao.disabled = false; });
   if (historico.dados[q.id] !== undefined) {
     // Já respondida: vale só a 1ª resposta (use "Zerar histórico" para refazer).
@@ -265,12 +270,13 @@ function cartao(q) {
   caixa.append(linha);
   botao.addEventListener('click', () => {
     const marcada = caixa.querySelector('input:checked');
-    if (!marcada && !q.anulada) return;
+    if (!marcada && !semMarcar) return;
     // Vale só a 1ª resposta: depois de ver o gabarito, trava as alternativas e o botão.
     caixa.querySelectorAll('input').forEach((i) => (i.disabled = true));
     botao.disabled = true;
     let texto = 'Questão anulada: o ponto foi para todos os candidatos.';
-    if (!q.anulada) {
+    if (q.discursiva) texto = 'Compare com o seu texto.';
+    else if (!q.anulada) {
       const certa = alternativas.findIndex((a) => a.certa);
       rotulos.forEach((r) => (r.className = 'alt'));
       rotulos[certa].className = 'alt certa';
