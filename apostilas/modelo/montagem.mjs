@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BANCOS } from '../banco/montar.mjs';
 
 const MODELO = path.dirname(fileURLToPath(import.meta.url));
 export const doisDigitos = (n) => String(n).padStart(2, '0');
@@ -52,6 +53,10 @@ export function inicioDosCapitulos(paginas, quantos) {
   });
 }
 
+// Atalhos para as outras áreas, no topo das páginas com senha (que ficam em apostilas/).
+export const BARRA_DE_AREAS = `<nav class="areas" aria-label="Áreas de estudo"><a href="../preparo-${BANCOS[0].id}.html">Apostilas</a><a class="a-videos" href="../videos.html">Vídeos</a><a class="a-banco" href="Banco-${BANCOS[0].id}.html">Banco</a><a class="a-provas" href="Provas-${BANCOS[0].id}.html">Provas</a></nav>
+<style>.areas{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:.5rem var(--margem) 0;background:var(--topo)}.areas a{flex:1 1 5.5rem;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 .6rem;border:1px solid #fff;border-radius:.7rem;background:#1d4ed8;color:#fff;font-weight:700;text-decoration:none}.areas .a-videos{background:#b91c1c}.areas .a-banco{background:#6d28d9}.areas .a-provas{background:#9a3412}.areas a:focus-visible{outline:3px solid var(--marca);outline-offset:2px}@media print{.areas{display:none}}</style>`;
+
 // Página pública: só roda o script que foi gerado aqui, e tem caminho de volta.
 // connect-src 'self' só na página de baixar, que busca o PDF cifrado no próprio site.
 export function paraPublicar(html, { busca = false } = {}) {
@@ -61,7 +66,7 @@ export function paraPublicar(html, { busca = false } = {}) {
   const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src data:;${conexao} base-uri 'none'; form-action 'none'">\n<meta name="robots" content="noindex">`;
   return html
     .replace('<meta charset="utf-8">', () => `<meta charset="utf-8">\n${csp}`)
-    .replace('<main>', '<main>\n<p class="volta"><a href="../">Voltar aos concursos</a></p>');
+    .replace('<main>', () => `<main>\n<p class="volta"><a href="../">Voltar aos concursos</a></p>\n${BARRA_DE_AREAS}`);
 }
 
 export const modelo = async (nome) => (await readFile(path.join(MODELO, nome), 'utf8')).replace(/\r\n/g, '\n');
