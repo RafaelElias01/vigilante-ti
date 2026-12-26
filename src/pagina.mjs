@@ -248,7 +248,7 @@ function secaoApostilas(apostilas, concursos, bancos = [], videos = null) {
   const titulo = concursos.length ? 'Apostilas por concurso' : 'Apostilas';
   const comVideo = comVideoaula(apostilas, videos);
   const corpo = concursos.length ? blocosPorConcurso(apostilas, concursos, bancos, comVideo) : lista(apostilas, 'h3', true, comVideo);
-  return `<section class="bloco bloco-lado" id="apostilas" aria-labelledby="t-apostilas"><h2 id="t-apostilas">${titulo} ${conta(apostilas.length, 'apostilas')}</h2><div>${corpo}</div></section>`;
+  return `<section class="bloco bloco-lado" id="apostilas" aria-labelledby="t-apostilas"><h2 id="t-apostilas">${titulo} ${conta(apostilas.length, 'apostilas')}</h2><div>${comVideo.size ? '<p class="nota"><a class="secundario" href="videos.html">Videoaulas por matéria</a></p>\n' : ''}${corpo}</div></section>`;
 }
 
 const AVISO = `<details class="aviso"><summary>${ICONE_AVISO}<span><strong>Confira sempre o edital.</strong> <span class="abrir">Entenda os dados</span></span></summary><p>Cartão conferido: dados lidos no edital oficial. Os demais vêm de notícias do PCI Concursos. Vaga de bacharelado, nível médio ou professor fica de fora quando a notícia diz.</p></details>`;
@@ -339,7 +339,7 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
   return moldura({
     titulo: 'Vigilante TI: vagas para tecnólogo no Sul',
     hoje,
-    atalhos: `${atalhos}${vaoAbrir.length ? `<a class="largo" href="#vao-abrir">Vão abrir ${conta(vaoAbrir.length, 'concursos')}</a>` : ''}${apostilas.length ? `<a class="largo" href="#apostilas">Apostilas ${conta(apostilas.length, 'apostilas')}</a>` : ''}${comVideoaula(apostilas, videos).size ? '<a class="largo" href="videos.html">Videoaulas</a>' : ''}`,
+    atalhos: `${atalhos}${vaoAbrir.length ? `<a class="largo" href="#vao-abrir">Vão abrir ${conta(vaoAbrir.length, 'concursos')}</a>` : ''}${apostilas.length ? `<a class="largo" href="#apostilas">Apostilas ${conta(apostilas.length, 'apostilas')}</a>` : ''}`,
     miolo: `${AVISO}\n${falta}\n${secaoPrazos(ordenados, hoje, paginas)}\n${secaoPrevistos(vaoAbrir, new Set(apostilas.length ? concursos.map((c) => c.id) : []))}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos, videos)}`,
   });
 }
