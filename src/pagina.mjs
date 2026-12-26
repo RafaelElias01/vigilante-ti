@@ -259,7 +259,7 @@ function atalhosDeEstudo(apostilas, concursos, bancos, videos, cartoes) {
   const comVideo = comVideoaula(apostilas, videos);
   const comCartao = cartoes?.apostilas.find((a) => a.cartoes.length && comVideo.has(a.numero));
   const areas = [
-    ['a-apostilas', concurso ? `preparo-${concurso.id}.html` : 'index.html#apostilas', 'Apostilas e simulados'],
+    ['a-apostilas', concurso ? `preparo-${concurso.id}.html` : 'index.html#apostilas', 'Apostilas'],
     comVideo.size && ['a-videos', 'videos.html', 'Vídeos'],
     comCartao && ['a-cartoes', `videos.html#a${comCartao.numero}`, 'Cartões visuais'],
     banco && ['a-banco', `apostilas/${banco.arquivo}`, 'Banco de questões'],
@@ -387,11 +387,14 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
 
   const vaoAbrir = previstos.filter((p) => !jaAbriu(p, [...abertosTI, ...talvez]));
 
+  // Com os botões de estudo no alto, o aviso desce para o primeiro prazo seguir na primeira tela.
+  const areas = atalhosDeEstudo(apostilas, concursos, bancos, videos, cartoes);
+
   return moldura({
     titulo: 'Vigilante TI: vagas para tecnólogo no Sul',
     hoje,
     atalhos: `${atalhos}${vaoAbrir.length ? `<a class="largo" href="#vao-abrir">Vão abrir ${conta(vaoAbrir.length, 'concursos')}</a>` : ''}${apostilas.length ? `<a class="largo" href="#apostilas">Apostilas ${conta(apostilas.length, 'apostilas')}</a>` : ''}`,
-    miolo: `${atalhosDeEstudo(apostilas, concursos, bancos, videos, cartoes)}\n${AVISO}\n${falta}\n${secaoPrazos(ordenados, hoje, paginas)}\n${secaoPrevistos(vaoAbrir, new Set(apostilas.length ? concursos.map((c) => c.id) : []))}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos, videos)}`,
+    miolo: `${areas || AVISO}\n${falta}\n${secaoPrazos(ordenados, hoje, paginas)}\n${areas ? AVISO : ''}\n${secaoPrevistos(vaoAbrir, new Set(apostilas.length ? concursos.map((c) => c.id) : []))}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos, videos)}`,
   });
 }
 
@@ -639,7 +642,7 @@ dd:last-child{margin-bottom:0}
 .pegadinhas .errado{border-color:#dc2626}.pegadinhas .certo{border-color:#15803d;font-weight:600}
 .questao{border-top:1px solid var(--borda);padding:.5rem 0}
 /* Um toque para cada área de estudo; o texto diz o nome, a cor só ajuda a achar. */
-main>nav.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;padding:.6rem}
+main>nav.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;padding:.45rem}
 .areas a{justify-content:center;padding:.35rem .2rem;border-radius:.7rem;background:var(--a,#1d4ed8);color:#fff;font-weight:700;line-height:1.2;text-align:center;text-decoration:none}
 @media (hover:hover){.areas a:hover{text-decoration:underline}}
 .areas .a-videos{--a:#b91c1c}.areas .a-cartoes{--a:#166534}.areas .a-banco{--a:#6d28d9}.areas .a-provas{--a:#9a3412}
@@ -685,7 +688,7 @@ body{--olho:19.9rem;--arte:max(1250px,130vh)}
 body::before{background-size:auto,auto var(--arte);background-position:0 0,50% calc(var(--olho) - .255*var(--arte))}
 .cabecalho:not(.interno)+main{padding-top:4.5rem}
 }
-@media (max-width:767px){.cabecalho:not(.interno)+main{padding-top:2rem}}
+@media (max-width:767px){.cabecalho:not(.interno)+main{padding-top:0}}
 /* Tela larga e deitada: o topo vira janela. Texto na parte sólida (até 36rem); à direita, o escudo da arte sem nada por cima. */
 @media (min-width:1024px) and (min-aspect-ratio:5/4){
 body::before{background-size:auto,max(130vw,178vh) auto;background-position:0 0,0 40%}
