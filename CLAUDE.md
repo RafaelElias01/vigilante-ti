@@ -34,6 +34,7 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
   novo: achar o edital no site da banca/órgão e conferir antes de gravar. Data que vem de TABELA de PDF: conferir na
   imagem da página (o texto extraído desalinha; já errou duas).
 - `config/videos.json` = página "Videoaulas por matéria": só aulas gratuitas do YouTube publicadas pelo próprio cursinho ou professor, com link visto na hora (dono, 2026-12-26: preferir cursinho). Cada vídeo pode ter `temas` (números dos tópicos, na ordem de `temas` da matéria); canal que só lê lei em áudio/IA não entra.
+- Acesso fácil (pedido do dono, 2026-12-26): a inicial, a de preparação e a de vídeos têm um botão colorido por área (`atalhosDeEstudo`, em `src/pagina.mjs`); as páginas com senha têm a `BARRA_DE_AREAS` (`apostilas/modelo/montagem.mjs`). Área nova entra nas duas.
 - `config/cartoes.json` = cartão visual dos tópicos sem videoaula, na mesma página (aberta, sem senha): esquema colorido, pegadinhas e 3 questões da própria apostila, citadas pelo id.
 - `config/previstos.json` = seção "Vão abrir", mantida à mão com fonte oficial; apagar o item quando o edital sair.
 - Página inicial: painel "Inscrições que encerram primeiro" (ordem de prazo; amarelo = 7 dias ou menos; dias contados da data da atualização). Selo verde só para "aceita/cita tecnólogo"; "Conferido no edital" fica em cor neutra. Testes em `test/pagina.test.mjs` e `visual/visual.mjs`.

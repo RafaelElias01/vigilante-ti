@@ -167,3 +167,19 @@ test('cartões visuais: só em tópico sem vídeo, com questões da própria apo
   assert.equal(pagina.match(/>cartão visual</g).length, 12);
   assert.match(pagina, /Ainda sem vídeo próprio: Regimento Interno da Câmara Municipal\./);
 });
+
+test('a página inicial leva a cada área de estudo com um toque', () => {
+  const apostilas = [{ numero: 13, titulo: 'Legislação', simulado: 's.html', paginas: 1, questoes: 1 }];
+  const concursos = [{ id: 'pge-rs', nome: 'PGE', nota: 'n', apostilas: [13] }];
+  const bancos = [{ id: 'pge-rs', arquivo: 'Banco-pge-rs.html', questoes: 1, novas: 0, jaCaiu: 0, provas: { arquivo: 'Provas-pge-rs.html', questoes: 1 } }];
+  const videos = { conferidoEm: '2026-12-26', apostilas: [{ numero: 13, temas: ['t'], videos: [{ titulo: 'a', canal: 'b', tipo: 'Aula', url: 'https://www.youtube.com/watch?v=x' }] }] };
+  const cartoes = { apostilas: [{ numero: 13, cartoes: [{ tema: 1, blocos: [], pegadinhas: [], questoes: [] }] }] };
+  const site = gerarSite({ abertosTI: [], talvez: [], pendentes: 0 }, '2026-12-26', apostilas, concursos, bancos, [], videos, cartoes);
+  for (const pagina of ['index.html', 'videos.html', 'preparo-pge-rs.html']) {
+    const barra = /<nav class="areas"[^>]*>(.*?)<\/nav>/.exec(site[pagina])[1];
+    assert.deepEqual([...barra.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['preparo-pge-rs.html', 'videos.html', 'videos.html#a13', 'apostilas/Banco-pge-rs.html', 'apostilas/Provas-pge-rs.html', 'apostilas/Banco-pge-rs.html'], pagina);
+  }
+  assert.match(site['videos.html'], /Voltar ao topo/);
+  const semMaterial = gerarSite({ abertosTI: [], talvez: [], pendentes: 0 }, '2026-12-26');
+  assert.doesNotMatch(semMaterial['index.html'], /class="areas"/);
+});

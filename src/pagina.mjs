@@ -146,7 +146,7 @@ function videosPorTopico(videos, numero, cartoes = []) {
   return `${gerais.length ? `<div class="grade">${gerais.map(cartaoVideo).join('\n')}</div>` : ''}${topicos ? `\n<h3 class="por-topico">Por tópico</h3>${topicos}` : ''}${semVideo.length ? `\n<p class="nota">Ainda sem vídeo próprio: ${semVideo.map(escapar).join('; ')}.</p>` : ''}`;
 }
 
-function paginaDeVideos(hoje, apostilas, videos, cartoes) {
+function paginaDeVideos(hoje, apostilas, videos, cartoes, areas = '') {
   const visuais = (a) => cartoes?.apostilas.find((x) => x.numero === a.numero)?.cartoes;
   const com = apostilas.filter((a) => videosDe(videos, a.numero).length);
   const sem = apostilas.filter((a) => !videosDe(videos, a.numero).length);
@@ -156,10 +156,10 @@ function paginaDeVideos(hoje, apostilas, videos, cartoes) {
     hoje,
     interna: true,
     atalhos: '<a href="index.html#apostilas">Voltar às apostilas</a>',
-    miolo: `<section class="bloco" aria-labelledby="t-videos"><h1 id="t-videos">Videoaulas por matéria</h1>
+    miolo: `${areas}\n<section class="bloco" aria-labelledby="t-videos"><h1 id="t-videos">Videoaulas por matéria</h1>
 <p class="nota">Aulas gratuitas no YouTube, de cursinhos e professores. Links vistos em ${dataBr(videos.conferidoEm)}; as aulas não foram assistidas nem conferidas. Toque num tópico para abrir a lista. Cartão azul é curso completo.${cartoes ? ' Onde ainda não há vídeo, o tópico abre um cartão visual feito a partir da apostila.' : ''}</p>
 <ul class="links">${com.map((a) => `<li><a href="#a${a.numero}">${nome(a)}</a></li>`).join('')}</ul></section>
-${com.map((a) => `<section class="bloco" id="a${a.numero}" aria-labelledby="t-a${a.numero}"><h2 id="t-a${a.numero}">${nome(a)}</h2>${videosPorTopico(videos, a.numero, visuais(a))}</section>`).join('\n')}${sem.length ? `\n<section class="bloco" aria-labelledby="t-sem"><h2 id="t-sem">Ainda sem videoaula</h2><ul class="links">${sem.map((a) => `<li>${nome(a)}</li>`).join('')}</ul></section>` : ''}`,
+${com.map((a) => `<section class="bloco" id="a${a.numero}" aria-labelledby="t-a${a.numero}"><h2 id="t-a${a.numero}">${nome(a)}</h2>${videosPorTopico(videos, a.numero, visuais(a))}\n<p class="ao-topo"><a class="secundario" href="#conteudo">Voltar ao topo</a></p></section>`).join('\n')}${sem.length ? `\n<section class="bloco" aria-labelledby="t-sem"><h2 id="t-sem">Ainda sem videoaula</h2><ul class="links">${sem.map((a) => `<li>${nome(a)}</li>`).join('')}</ul></section>` : ''}`,
   });
 }
 
@@ -249,6 +249,24 @@ function cartaoBanco(b, nome, nivel) {
 <p class="nota">O banco, os PDFs e os simulados pedem a senha das apostilas.</p>
 <div class="acoes"><a class="botao" href="apostilas/${escapar(b.arquivo)}">Abrir o banco de questões${de}</a>${b.provas ? `\n<a class="secundario" href="apostilas/${escapar(b.provas.arquivo)}">${milhar(b.provas.questoes)} questões de provas reais${de}</a>` : ''}</div>
 </article>`;
+}
+
+// Um toque para cada área de estudo, com cor própria. Só entra o que existe.
+function atalhosDeEstudo(apostilas, concursos, bancos, videos, cartoes) {
+  if (!apostilas.length) return '';
+  const concurso = concursos.find((c) => bancoDe(bancos, c)) ?? concursos[0];
+  const banco = concurso && bancoDe(bancos, concurso);
+  const comVideo = comVideoaula(apostilas, videos);
+  const comCartao = cartoes?.apostilas.find((a) => a.cartoes.length && comVideo.has(a.numero));
+  const areas = [
+    ['a-apostilas', concurso ? `preparo-${concurso.id}.html` : 'index.html#apostilas', 'Apostilas e simulados'],
+    comVideo.size && ['a-videos', 'videos.html', 'Vídeos'],
+    comCartao && ['a-cartoes', `videos.html#a${comCartao.numero}`, 'Cartões visuais'],
+    banco && ['a-banco', `apostilas/${banco.arquivo}`, 'Banco de questões'],
+    banco?.provas && ['a-provas', `apostilas/${banco.provas.arquivo}`, 'Provas reais'],
+    banco && ['a-erros', `apostilas/${banco.arquivo}`, 'Refazer erros'],
+  ].filter(Boolean);
+  return `<nav class="areas" aria-label="Estudar">${areas.map(([classe, destino, nome]) => `<a class="${classe}" href="${escapar(destino)}">${nome}</a>`).join('')}</nav>`;
 }
 
 function cartoesDePreparo(apostilas, concursos, bancos = []) {
@@ -344,7 +362,7 @@ ${miolo}
 `;
 }
 
-export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = [], concursos = [], bancos = [], previstos = [], videos = null) {
+export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = [], concursos = [], bancos = [], previstos = [], videos = null, cartoes = null) {
   const ordenados = [...abertosTI].sort(porUfEOrgao);
   const paginas = paginasDosConcursos(ordenados);
   const secoes = Object.entries(ESTADOS)
@@ -373,7 +391,7 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
     titulo: 'Vigilante TI: vagas para tecnólogo no Sul',
     hoje,
     atalhos: `${atalhos}${vaoAbrir.length ? `<a class="largo" href="#vao-abrir">Vão abrir ${conta(vaoAbrir.length, 'concursos')}</a>` : ''}${apostilas.length ? `<a class="largo" href="#apostilas">Apostilas ${conta(apostilas.length, 'apostilas')}</a>` : ''}`,
-    miolo: `${AVISO}\n${falta}\n${secaoPrazos(ordenados, hoje, paginas)}\n${secaoPrevistos(vaoAbrir, new Set(apostilas.length ? concursos.map((c) => c.id) : []))}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos, videos)}`,
+    miolo: `${atalhosDeEstudo(apostilas, concursos, bancos, videos, cartoes)}\n${AVISO}\n${falta}\n${secaoPrazos(ordenados, hoje, paginas)}\n${secaoPrevistos(vaoAbrir, new Set(apostilas.length ? concursos.map((c) => c.id) : []))}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos, videos)}`,
   });
 }
 
@@ -398,7 +416,7 @@ function paginaNaoEncontrada(hoje) {
 // Todas as páginas do site: { nome do arquivo: HTML }.
 export function gerarSite(resultado, hoje, apostilas = [], concursos = [], bancos = [], previstos = [], videos = null, cartoes = null) {
   const site = {
-    'index.html': gerarPagina(resultado, hoje, apostilas, concursos, bancos, previstos, videos),
+    'index.html': gerarPagina(resultado, hoje, apostilas, concursos, bancos, previstos, videos, cartoes),
     '404.html': paginaNaoEncontrada(hoje),
   };
   const voltar = (ancora, texto = 'Voltar aos concursos') => `<a href="index.html#${escapar(ancora)}">${texto}</a>`;
@@ -412,7 +430,8 @@ export function gerarSite(resultado, hoje, apostilas = [], concursos = [], banco
     });
   }
   const comVideo = comVideoaula(apostilas, videos);
-  if (comVideo.size) site['videos.html'] = paginaDeVideos(hoje, apostilas, videos, cartoes);
+  const areas = atalhosDeEstudo(apostilas, concursos, bancos, videos, cartoes);
+  if (comVideo.size) site['videos.html'] = paginaDeVideos(hoje, apostilas, videos, cartoes, areas);
   if (apostilas.length) {
     for (const c of concursos) {
       const doEdital = doConcurso(apostilas, c);
@@ -422,7 +441,7 @@ export function gerarSite(resultado, hoje, apostilas = [], concursos = [], banco
         hoje,
         interna: true,
         atalhos: voltar('apostilas', 'Voltar às apostilas'),
-        miolo: `<section class="bloco preparo" aria-labelledby="t-preparo"><h1 id="t-preparo">${escapar(c.nome)} ${conta(doEdital.length, 'apostilas')}</h1>
+        miolo: `${areas}\n<section class="bloco preparo" aria-labelledby="t-preparo"><h1 id="t-preparo">${escapar(c.nome)} ${conta(doEdital.length, 'apostilas')}</h1>
 <p class="nota">${escapar(c.nota)}</p>${banco ? `${cartaoBanco(banco, c.nome, 'h2')}` : ''}${lista(doEdital, 'h2', !banco, comVideo)}</section>`,
       });
     }
@@ -619,6 +638,14 @@ dd:last-child{margin-bottom:0}
 .pegadinhas span{display:block;padding:.3rem .6rem;border-left:6px solid}
 .pegadinhas .errado{border-color:#dc2626}.pegadinhas .certo{border-color:#15803d;font-weight:600}
 .questao{border-top:1px solid var(--borda);padding:.5rem 0}
+/* Um toque para cada área de estudo; o texto diz o nome, a cor só ajuda a achar. */
+main>nav.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;padding:.6rem}
+.areas a{justify-content:center;padding:.35rem .2rem;border-radius:.7rem;background:var(--a,#1d4ed8);color:#fff;font-weight:700;line-height:1.2;text-align:center;text-decoration:none}
+@media (hover:hover){.areas a:hover{text-decoration:underline}}
+.areas .a-videos{--a:#b91c1c}.areas .a-cartoes{--a:#166534}.areas .a-banco{--a:#6d28d9}.areas .a-provas{--a:#9a3412}
+.areas .a-erros{--a:var(--marca);color:var(--sobre-marca)}
+.ao-topo{margin:1rem 0 0}
+@media (min-width:768px){main>nav.areas{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* Rodapé */
 footer{padding:0 1.25rem .75rem;color:var(--suave)}
 footer .faixa{padding-top:1rem;padding-bottom:1rem;background:var(--painel);border-radius:1rem;box-shadow:var(--sombra-painel)}
@@ -658,6 +685,7 @@ body{--olho:19.9rem;--arte:max(1250px,130vh)}
 body::before{background-size:auto,auto var(--arte);background-position:0 0,50% calc(var(--olho) - .255*var(--arte))}
 .cabecalho:not(.interno)+main{padding-top:4.5rem}
 }
+@media (max-width:767px){.cabecalho:not(.interno)+main{padding-top:2rem}}
 /* Tela larga e deitada: o topo vira janela. Texto na parte sólida (até 36rem); à direita, o escudo da arte sem nada por cima. */
 @media (min-width:1024px) and (min-aspect-ratio:5/4){
 body::before{background-size:auto,max(130vw,178vh) auto;background-position:0 0,0 40%}
