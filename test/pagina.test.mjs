@@ -103,3 +103,32 @@ test('painéis sobre a arte são sólidos nos dois temas', () => {
     for (const v of valores) assert.match(v, /^#([\da-f]{3}|[\da-f]{6})$/, `${nome}: ${v}`);
   }
 });
+
+test('videoaulas: página própria, link no cartão da apostila e só endereço do YouTube', () => {
+  const apostilas = [1, 2].map((numero) => ({ numero, titulo: `Matéria ${numero}`, simulado: 's.html', paginas: 1, questoes: 1 }));
+  const videos = { conferidoEm: '2026-12-26', apostilas: [{ numero: 1, videos: [
+    { titulo: 'Aula <b>', canal: 'Cursinho', tipo: 'Aula avulsa', url: 'https://www.youtube.com/watch?v=abc-_1' },
+    { titulo: 'Outro lugar', canal: 'x', tipo: 'Aula avulsa', url: 'https://exemplo.com/watch?v=abc' },
+  ] }] };
+  const s = site([], apostilas, [], [], [], videos);
+  assert.match(s['videos.html'], /href="https:\/\/www\.youtube\.com\/watch\?v=abc-_1"/);
+  assert.match(s["videos.html"], /Aula &#60;b&#62;/);
+  assert.doesNotMatch(s['videos.html'], /exemplo\.com/);
+  assert.match(s['videos.html'], /Ainda sem videoaula[\s\S]*Matéria 2/);
+  assert.match(s['index.html'], /href="videos\.html#a1"/);
+  assert.doesNotMatch(s['index.html'], /href="videos\.html#a2"/);
+  assert.equal(site([], apostilas)['videos.html'], undefined);
+});
+
+test('config/videos.json: todo link é do YouTube e toda apostila citada existe', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { APOSTILAS } = await import('../apostilas/catalogo.mjs');
+  const { apostilas } = JSON.parse(await readFile(new URL('../config/videos.json', import.meta.url), 'utf8'));
+  for (const a of apostilas) {
+    assert.ok(APOSTILAS.some((x) => x.numero === a.numero), `apostila ${a.numero}`);
+    for (const v of a.videos) {
+      assert.match(v.url, /^https:\/\/www\.youtube\.com\/(watch\?v=|playlist\?list=)[\w-]+$/);
+      assert.ok(v.titulo && v.canal && v.tipo, v.url);
+    }
+  }
+});
