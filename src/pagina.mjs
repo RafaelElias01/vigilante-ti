@@ -114,6 +114,26 @@ function cartaoVideo(v) {
 </article>`;
 }
 
+// Uma matéria: as aulas gerais em cartões e, abaixo, um bloco que abre por tópico do conteúdo.
+function videosPorTopico(videos, numero) {
+  const temas = videos.apostilas.find((x) => x.numero === numero)?.temas ?? [];
+  const lista = videosDe(videos, numero);
+  const validos = (v) => (v.temas ?? []).filter((n) => temas[n - 1]);
+  const gerais = lista.filter((v) => !validos(v).length);
+  const semVideo = [];
+  const topicos = temas.map((tema, i) => {
+    const doTema = lista.filter((v) => validos(v).includes(i + 1));
+    if (!doTema.length) {
+      semVideo.push(tema);
+      return '';
+    }
+    return `<details class="tema"><summary><span>${escapar(tema)}</span>${conta(doTema.length, 'vídeos')}</summary><ul class="links">${doTema
+      .map((v) => `<li><a href="${escapar(v.url)}" rel="noopener noreferrer"><span>${escapar(v.titulo)} <span class="nota">· ${escapar(v.canal)}</span></span></a></li>`)
+      .join('')}</ul></details>`;
+  }).join('');
+  return `${gerais.length ? `<div class="grade">${gerais.map(cartaoVideo).join('\n')}</div>` : ''}${topicos ? `\n<h3 class="por-topico">Por tópico</h3>${topicos}` : ''}${semVideo.length ? `\n<p class="nota">Ainda sem vídeo próprio: ${semVideo.map(escapar).join('; ')}.</p>` : ''}`;
+}
+
 function paginaDeVideos(hoje, apostilas, videos) {
   const com = apostilas.filter((a) => videosDe(videos, a.numero).length);
   const sem = apostilas.filter((a) => !videosDe(videos, a.numero).length);
@@ -124,9 +144,9 @@ function paginaDeVideos(hoje, apostilas, videos) {
     interna: true,
     atalhos: '<a href="index.html#apostilas">Voltar às apostilas</a>',
     miolo: `<section class="bloco" aria-labelledby="t-videos"><h1 id="t-videos">Videoaulas por matéria</h1>
-<p class="nota">Aulas gratuitas no YouTube, a maioria no canal do próprio cursinho. Links vistos em ${dataBr(videos.conferidoEm)}; as aulas não foram assistidas nem conferidas. Cartão azul é curso completo.</p>
+<p class="nota">Aulas gratuitas no YouTube, de cursinhos e professores. Links vistos em ${dataBr(videos.conferidoEm)}; as aulas não foram assistidas nem conferidas. Toque num tópico para abrir a lista. Cartão azul é curso completo.</p>
 <ul class="links">${com.map((a) => `<li><a href="#a${a.numero}">${nome(a)}</a></li>`).join('')}</ul></section>
-${com.map((a) => `<section class="bloco" id="a${a.numero}" aria-labelledby="t-a${a.numero}"><h2 id="t-a${a.numero}">${nome(a)}</h2><div class="grade">${videosDe(videos, a.numero).map(cartaoVideo).join('\n')}</div></section>`).join('\n')}${sem.length ? `\n<section class="bloco" aria-labelledby="t-sem"><h2 id="t-sem">Ainda sem videoaula</h2><ul class="links">${sem.map((a) => `<li>${nome(a)}</li>`).join('')}</ul></section>` : ''}`,
+${com.map((a) => `<section class="bloco" id="a${a.numero}" aria-labelledby="t-a${a.numero}"><h2 id="t-a${a.numero}">${nome(a)}</h2>${videosPorTopico(videos, a.numero)}</section>`).join('\n')}${sem.length ? `\n<section class="bloco" aria-labelledby="t-sem"><h2 id="t-sem">Ainda sem videoaula</h2><ul class="links">${sem.map((a) => `<li>${nome(a)}</li>`).join('')}</ul></section>` : ''}`,
   });
 }
 
@@ -568,6 +588,14 @@ dd:last-child{margin-bottom:0}
 .links li{border-bottom:1px solid var(--borda)}
 .links a{width:100%;padding:.6rem 0;font-weight:550;text-decoration:none}
 .links a:hover{text-decoration:underline}
+.por-topico{margin:1.5rem 0 .25rem}
+.tema{border-bottom:1px solid var(--borda)}
+.tema summary{display:flex;gap:.8rem;align-items:center;min-height:44px;padding:.35rem 0;cursor:pointer;font-weight:600;list-style:none;overflow-wrap:anywhere}
+.tema summary::-webkit-details-marker{display:none}
+.tema summary::before{content:"\\25B8"}
+.tema[open] summary::before{content:"\\25BE"}
+.tema summary .conta{margin-left:auto}
+.tema .links{padding:0 0 .5rem 1.4rem;overflow-wrap:anywhere}
 /* Rodapé */
 footer{padding:0 1.25rem .75rem;color:var(--suave)}
 footer .faixa{padding-top:1rem;padding-bottom:1rem;background:var(--painel);border-radius:1rem;box-shadow:var(--sombra-painel)}

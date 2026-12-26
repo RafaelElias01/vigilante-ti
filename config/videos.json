@@ -3,306 +3,575 @@
   "apostilas": [
     {
       "numero": 1,
+      "temas": ["Interpretação de textos","Tipos e gêneros textuais","Coesão e coerência","Semântica","Fonologia: sons, letras e divisão silábica","Estrutura e formação de palavras","Ortografia e hífen","Acentuação gráfica","Classes de palavras","Verbos","Sintaxe","Pontuação","Concordância","Regência","Crase","Colocação pronominal","Redação oficial"],
       "videos": [
-        {
-          "titulo": "Português",
-          "canal": "TecConcursos",
-          "url": "https://www.youtube.com/playlist?list=PLX-4skTGVrWXn64wsZuZCbL4KRZuMcWV5",
-          "tipo": "Curso com 96 aulas"
-        },
-        {
-          "titulo": "Português para PC-RS/Fundatec: questões de provas anteriores",
-          "canal": "Professora Flávia Rita",
-          "url": "https://www.youtube.com/watch?v=_OKZFoWYVTc",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Português","canal":"TecConcursos","url":"https://www.youtube.com/playlist?list=PLX-4skTGVrWXn64wsZuZCbL4KRZuMcWV5","tipo":"Curso com 96 aulas"},
+        {"titulo":"Português para PC-RS/Fundatec: questões de provas anteriores","canal":"Professora Flávia Rita","url":"https://www.youtube.com/watch?v=_OKZFoWYVTc","tipo":"Aula avulsa"},
+        {"titulo":"Tipos de discurso","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=v8TkJ1thNwI","tipo":"Aula","temas":[1]},
+        {"titulo":"Paralelismo","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=qfMzyEXV7V8","tipo":"Aula","temas":[1]},
+        {"titulo":"Reescritura de frases, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=9c07EgmvYF8","tipo":"Aula","temas":[1]},
+        {"titulo":"Reescritura de frases, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=yK_apEeCpis","tipo":"Aula","temas":[1]},
+        {"titulo":"Ordenação de parágrafos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=ptCjD09tzx0","tipo":"Aula","temas":[1]},
+        {"titulo":"Tipologia textual, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=UZ5DJkUhMrM","tipo":"Aula","temas":[2]},
+        {"titulo":"Tipologia textual, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=2qLJkLfJiUk","tipo":"Aula","temas":[2]},
+        {"titulo":"Coesão e coerência","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=lsVWqWtuusI","tipo":"Aula","temas":[3]},
+        {"titulo":"Sinônimos e antônimos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=C_BYHYrwsMA","tipo":"Aula","temas":[4]},
+        {"titulo":"Homônimos e parônimos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=0mEaZtmwnEQ","tipo":"Aula","temas":[4]},
+        {"titulo":"Sentido denotativo e conotativo","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=w4--GIsPThQ","tipo":"Aula","temas":[4]},
+        {"titulo":"Polissemia","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=mE_ZVC9_s8Y","tipo":"Aula","temas":[4]},
+        {"titulo":"Figuras de linguagem","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=lbmMPDiIwWQ","tipo":"Aula","temas":[4]},
+        {"titulo":"Fonética e separação silábica, parte 1 (Luciane Sartori)","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=sMs_LQsJ0os","tipo":"Aula","temas":[5]},
+        {"titulo":"Fonética e separação silábica, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=7NzR9lzDxo0","tipo":"Aula","temas":[5]},
+        {"titulo":"Fonética e separação silábica, parte 3","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=ZIBlz-Yl7yc","tipo":"Aula","temas":[5]},
+        {"titulo":"Formação das palavras, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=gmz5HAnbeSw","tipo":"Aula","temas":[6]},
+        {"titulo":"Formação das palavras, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=bsD6SqI9lEg","tipo":"Aula","temas":[6]},
+        {"titulo":"Ortografia, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=KdzBlL6_LzA","tipo":"Aula","temas":[7]},
+        {"titulo":"Ortografia, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=IMEVLUzWnNs","tipo":"Aula","temas":[7]},
+        {"titulo":"Uso do hífen","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=I3qPFosdLiQ","tipo":"Aula","temas":[7]},
+        {"titulo":"Acentuação","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=WAk9zPI1w5g","tipo":"Aula","temas":[8]},
+        {"titulo":"Artigo","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=exGpdfjFuk4","tipo":"Aula","temas":[9]},
+        {"titulo":"Substantivo","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=ECuL6dVIoNI","tipo":"Aula","temas":[9]},
+        {"titulo":"Adjetivo","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Mean1P7vGIc","tipo":"Aula","temas":[9]},
+        {"titulo":"Pronomes pessoais, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=azt-hKvEXrs","tipo":"Aula","temas":[9]},
+        {"titulo":"Advérbio","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=92GlD6JnLGo","tipo":"Aula","temas":[9]},
+        {"titulo":"Preposição, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=70geTaOJruk","tipo":"Aula","temas":[9]},
+        {"titulo":"Conjunção","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=dqsrTdH9cjM","tipo":"Aula","temas":[9]},
+        {"titulo":"Modos e tempos verbais","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=xP8z8Z4bvPU","tipo":"Aula","temas":[10]},
+        {"titulo":"Correlação verbal","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=WkMXEiJpaMs","tipo":"Aula","temas":[10]},
+        {"titulo":"Vozes do verbo, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=FgFm5i8GnuE","tipo":"Aula","temas":[10]},
+        {"titulo":"Vozes do verbo, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=UrFSCOEHZjg","tipo":"Aula","temas":[10]},
+        {"titulo":"Frase, oração e período","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=uCjYzYQTptw","tipo":"Aula","temas":[11]},
+        {"titulo":"Sujeito, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Xw0KVQpZ0NU","tipo":"Aula","temas":[11]},
+        {"titulo":"Predicado","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=E5yQ3_NFPbo","tipo":"Aula","temas":[11]},
+        {"titulo":"Termos integrantes","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=kx2WgF72VRI","tipo":"Aula","temas":[11]},
+        {"titulo":"Orações coordenadas","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=xhj7GBCzzNI","tipo":"Aula","temas":[11]},
+        {"titulo":"Orações subordinadas substantivas","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=sIdAtfNthGg","tipo":"Aula","temas":[11]},
+        {"titulo":"Orações subordinadas adverbiais","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=3n0Np4rTicA","tipo":"Aula","temas":[11]},
+        {"titulo":"Vírgula, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=7pz10-tJ3cQ","tipo":"Aula","temas":[12]},
+        {"titulo":"Vírgula, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=mOAzWQSG978","tipo":"Aula","temas":[12]},
+        {"titulo":"Vírgula, parte 3","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=oQpybN_PlAE","tipo":"Aula","temas":[12]},
+        {"titulo":"Concordância verbal e nominal, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=e1sCHkszCzo","tipo":"Aula","temas":[13]},
+        {"titulo":"Concordância verbal e nominal, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=3mrx5rjCxCQ","tipo":"Aula","temas":[13]},
+        {"titulo":"Concordância verbal e nominal, parte 3","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=qYFTOvWthXs","tipo":"Aula","temas":[13]},
+        {"titulo":"Regência verbal e nominal","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=eIqM3pKh6a4","tipo":"Aula","temas":[14]},
+        {"titulo":"Crase, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=omiPzdC_W7M","tipo":"Aula","temas":[15]},
+        {"titulo":"Crase, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=r0STwG5gt8w","tipo":"Aula","temas":[15]},
+        {"titulo":"Crase, parte 3","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=OKc3oQ2p_Ts","tipo":"Aula","temas":[15]},
+        {"titulo":"Colocação pronominal","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=kJ25dMyo9tA","tipo":"Aula","temas":[16]},
+        {"titulo":"Curso de português para concurso do Banco do Brasil (11 aulas)","canal":"Direção Concursos","url":"https://www.youtube.com/playlist?list=PLf8SnkouFmb3GbulLruG0KRUsiuqIfDqu","tipo":"Curso em playlist"},
+        {"titulo":"Redação oficial em uma aula, com Prof. Luiz Felipe","canal":"Estratégia Concursos","url":"https://www.youtube.com/watch?v=QEKV2IL7yq8","tipo":"Aula","temas":[17]},
+        {"titulo":"Redação oficial, com Lucas Lemos","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=nALlH-J_Z6s","tipo":"Aula","temas":[17]},
+        {"titulo":"Redação oficial para concursos (19 aulas)","canal":"JUS POLIS","url":"https://www.youtube.com/playlist?list=PLUEG18fygJNIxUsnx5YnkGtKIyRJWsLh-","tipo":"Curso em playlist","temas":[17]}
       ]
     },
     {
       "numero": 2,
+      "temas": ["Números, frações, medidas e orientação","Equações, sistemas e médias","Razão, proporção, regra de três e porcentagem","Montar números e tabelas por pistas","Problemas de lógica: verdades, mentiras e associações","Conjuntos e diagramas de Venn","Princípio da contagem e análise combinatória","Probabilidade","Sequências e padrões","Proposições e conectivos lógicos","Tabela-verdade, tautologia e contradição","Equivalências lógicas e negações","Quantificadores e diagramas lógicos","Argumentos e validade"],
       "videos": [
-        {
-          "titulo": "Raciocínio Lógico",
-          "canal": "TecConcursos",
-          "url": "https://www.youtube.com/playlist?list=PLX-4skTGVrWU_DYF2rZMi70fm92C_xthI",
-          "tipo": "Curso com 39 aulas"
-        }
+        {"titulo":"Raciocínio Lógico","canal":"TecConcursos","url":"https://www.youtube.com/playlist?list=PLX-4skTGVrWU_DYF2rZMi70fm92C_xthI","tipo":"Curso com 39 aulas"},
+        {"titulo":"Lógica de argumentação, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=4qmIPPcKgg0","tipo":"Aula","temas":[5]},
+        {"titulo":"Sequências, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=-CKyLMxOF8o","tipo":"Aula","temas":[9]},
+        {"titulo":"Sequências, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=-kpWbQM3snU","tipo":"Aula","temas":[9]},
+        {"titulo":"Sequências, parte 3","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=re_GyQzfwtA","tipo":"Aula","temas":[9]},
+        {"titulo":"Proposições","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=xF6DUS-e0bU","tipo":"Aula","temas":[10]},
+        {"titulo":"Princípios lógicos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=PUSPY1lldlk","tipo":"Aula","temas":[10]},
+        {"titulo":"Conectivos, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=TSaumMWrBVw","tipo":"Aula","temas":[10]},
+        {"titulo":"Conectivos, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=ujYShi148KQ","tipo":"Aula","temas":[10]},
+        {"titulo":"Representação simbólica","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=7I-_Bv6oitU","tipo":"Aula","temas":[10]},
+        {"titulo":"Tabela-verdade: conjunção e disjunção","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=T1BNdsZO3dM","tipo":"Aula","temas":[11]},
+        {"titulo":"Tabela-verdade: condicional e bicondicional","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=gI6tIwo9Djo","tipo":"Aula","temas":[11]},
+        {"titulo":"Tabela-verdade com 3 proposições","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=xXLZU43SJcc","tipo":"Aula","temas":[11]},
+        {"titulo":"Tautologia, contradição e contingência","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=tMHiUq_vKJs","tipo":"Aula","temas":[11]},
+        {"titulo":"Negação","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=3f02lzOg9bc","tipo":"Aula","temas":[12]},
+        {"titulo":"Equivalências: introdução","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=ecrAkyBuX-4","tipo":"Aula","temas":[12]},
+        {"titulo":"Leis de De Morgan","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=bM9086MaNvw","tipo":"Aula","temas":[12]},
+        {"titulo":"Equivalências do condicional","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Gt_dsBpq1iQ","tipo":"Aula","temas":[12]},
+        {"titulo":"Equivalências do bicondicional","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=5gt9QCVvH8g","tipo":"Aula","temas":[12]},
+        {"titulo":"Diagramas lógicos: introdução","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=cTiji2hOo2A","tipo":"Aula","temas":[13]},
+        {"titulo":"Exercício de diagramas lógicos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=0m2ufjvv5OM","tipo":"Aula","temas":[13]},
+        {"titulo":"Negação das proposições categóricas","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=SdNjzzVu6iY","tipo":"Aula","temas":[13]},
+        {"titulo":"Análise de argumentos pela tabela-verdade","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=CYu7TTVswIo","tipo":"Aula","temas":[14]},
+        {"titulo":"Argumentação: caça ao tesouro","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=77Ryb2bQgMA","tipo":"Aula","temas":[14]},
+        {"titulo":"Tabela-verdade simplificada","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=3yz6QyVPflc","tipo":"Aula","temas":[14]},
+        {"titulo":"Regras de inferência, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=pq7hlh7RN3I","tipo":"Aula","temas":[14]},
+        {"titulo":"Frações","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=yMxBmBXtaUY","tipo":"Aula","temas":[1]},
+        {"titulo":"Operações com números decimais","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=dPMt2G7AQfA","tipo":"Aula","temas":[1]},
+        {"titulo":"Dízima periódica","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=VkZ7NigALlA","tipo":"Aula","temas":[1]},
+        {"titulo":"Unidades de medida, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=lr7CsuRGK7g","tipo":"Aula","temas":[1]},
+        {"titulo":"Unidades de medida, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=uNYfmOYlcvU","tipo":"Aula","temas":[1]},
+        {"titulo":"Equações de primeiro grau","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=jy4D0KZjD4I","tipo":"Aula","temas":[2]},
+        {"titulo":"Sistemas: método da substituição","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=j9AWq72YWco","tipo":"Aula","temas":[2]},
+        {"titulo":"Sistemas: método da adição","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=5SLRWvgl7m0","tipo":"Aula","temas":[2]},
+        {"titulo":"Equação de segundo grau","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=n_X_dBNrmSI","tipo":"Aula","temas":[2]},
+        {"titulo":"Proporções","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=2tWk7YOn_8I","tipo":"Aula","temas":[3]},
+        {"titulo":"Grandezas diretamente proporcionais","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=nPIL4_ZnLJY","tipo":"Aula","temas":[3]},
+        {"titulo":"Grandezas inversamente proporcionais","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=yXx_jSzCml8","tipo":"Aula","temas":[3]},
+        {"titulo":"Regra de três simples","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=XOCjRE4zDtY","tipo":"Aula","temas":[3]},
+        {"titulo":"Regra de três composta","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=-dx9iiqqoEg","tipo":"Aula","temas":[3]},
+        {"titulo":"Porcentagem, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=VHHTunyTbm4","tipo":"Aula","temas":[3]},
+        {"titulo":"Porcentagem, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=WYcuDIHN32I","tipo":"Aula","temas":[3]},
+        {"titulo":"Aumentos percentuais","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=GnbKvtodo0o","tipo":"Aula","temas":[3]},
+        {"titulo":"Redução percentual","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=EXdcxB9d7QM","tipo":"Aula","temas":[3]},
+        {"titulo":"Conjuntos: introdução","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=7YVeSJ7lnQk","tipo":"Aula","temas":[6]},
+        {"titulo":"União e intersecção","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=a6bIFzXtlbo","tipo":"Aula","temas":[6]},
+        {"titulo":"Análise combinatória: princípio multiplicativo","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=1bs8nkdY0Cc","tipo":"Aula","temas":[7]},
+        {"titulo":"Arranjos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=vfj15aH_eF4","tipo":"Aula","temas":[7]},
+        {"titulo":"Permutação","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=xwrq-mhhO18","tipo":"Aula","temas":[7]},
+        {"titulo":"Combinação","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=aly4voR9AQg","tipo":"Aula","temas":[7]},
+        {"titulo":"Permutação com repetição","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=KOuvfcbJD5U","tipo":"Aula","temas":[7]},
+        {"titulo":"Média","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=dmJJ2DAegMk","tipo":"Aula","temas":[2]},
+        {"titulo":"Média ponderada","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=GWKMiUL-kig","tipo":"Aula","temas":[2]},
+        {"titulo":"Probabilidade, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=9lFGDHu2xck","tipo":"Aula","temas":[8]},
+        {"titulo":"Probabilidade condicional","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=bui-UIvuonk","tipo":"Aula","temas":[8]}
       ]
     },
     {
       "numero": 3,
+      "temas": ["Princípios e regime jurídico-administrativo","Organização administrativa","Poderes administrativos","Atos administrativos","Agentes públicos","Processo administrativo (Lei 9.784/1999)","Licitações (Lei 14.133/2021)","Contratos administrativos","Controle da Administração Pública","Responsabilidade civil do Estado","Improbidade administrativa","Acesso à informação e proteção de dados","Teoria da Constituição, poder constituinte e controle de constitucionalidade","Princípios fundamentais e direitos fundamentais","Organização do Estado","Organização dos Poderes e funções essenciais à Justiça","Constituição do Rio Grande do Sul: administração pública e Advocacia-Geral do Estado","Legislação institucional da PGE-RS","Estatuto dos servidores civis do RS (LC 10.098/1994)","Serviços públicos, concessões e permissões (Lei 8.987/1995)","Processo administrativo do RS (Lei estadual 15.612/2021)","Equidade de gênero e igualdade racial"],
       "videos": [
-        {
-          "titulo": "Direito Constitucional para a PGE/RS (aula aberta)",
-          "canal": "GG Concursos",
-          "url": "https://www.youtube.com/watch?v=1b7fYAUXxl8",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Como a Fundatec cobra o Estatuto dos Servidores do RS (PGE e IPE Saúde)",
-          "canal": "GG Concursos",
-          "url": "https://www.youtube.com/watch?v=isu4KJ1eTz0",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Direito Constitucional para a banca Fundatec (aula aberta)",
-          "canal": "Ceisc Concursos",
-          "url": "https://www.youtube.com/watch?v=4Ahk6QeorA8",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Direito Constitucional",
-          "canal": "TecConcursos",
-          "url": "https://www.youtube.com/playlist?list=PLX-4skTGVrWUz1C9RfjsfliVCf94wbJOw",
-          "tipo": "Curso com 129 aulas"
-        },
-        {
-          "titulo": "Direito Administrativo",
-          "canal": "TecConcursos",
-          "url": "https://www.youtube.com/playlist?list=PLX-4skTGVrWXgb1TlLGExnF9MoIVjSH0M",
-          "tipo": "Curso com 228 aulas"
-        }
+        {"titulo":"Direito Constitucional para a PGE/RS (aula aberta)","canal":"GG Concursos","url":"https://www.youtube.com/watch?v=1b7fYAUXxl8","tipo":"Aula avulsa"},
+        {"titulo":"Como a Fundatec cobra o Estatuto dos Servidores do RS (PGE e IPE Saúde)","canal":"GG Concursos","url":"https://www.youtube.com/watch?v=isu4KJ1eTz0","tipo":"Aula avulsa"},
+        {"titulo":"Direito Constitucional para a banca Fundatec (aula aberta)","canal":"Ceisc Concursos","url":"https://www.youtube.com/watch?v=4Ahk6QeorA8","tipo":"Aula avulsa"},
+        {"titulo":"Direito Constitucional","canal":"TecConcursos","url":"https://www.youtube.com/playlist?list=PLX-4skTGVrWUz1C9RfjsfliVCf94wbJOw","tipo":"Curso com 129 aulas"},
+        {"titulo":"Direito Administrativo","canal":"TecConcursos","url":"https://www.youtube.com/playlist?list=PLX-4skTGVrWXgb1TlLGExnF9MoIVjSH0M","tipo":"Curso com 228 aulas"},
+        {"titulo":"Teoria geral do direito constitucional, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=ax-rtedhRZ4","tipo":"Aula","temas":[13]},
+        {"titulo":"Classificação das constituições","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=1Zm7bhBNumE","tipo":"Aula","temas":[13]},
+        {"titulo":"Poder constituinte","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=FZYMxJ6CeMQ","tipo":"Aula","temas":[13]},
+        {"titulo":"Eficácia das normas constitucionais","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Dh2k15hiP0I","tipo":"Aula","temas":[13]},
+        {"titulo":"Interpretação das normas constitucionais","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=z4OVU_BBIOE","tipo":"Aula","temas":[13]},
+        {"titulo":"Direitos e garantias fundamentais: introdução","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=tUBJRg7tZG8","tipo":"Aula","temas":[14]},
+        {"titulo":"Direitos e deveres individuais, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=x7B3Khb23AM","tipo":"Aula","temas":[14]},
+        {"titulo":"Remédios constitucionais: habeas corpus","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=rNx-mvw7RTQ","tipo":"Aula","temas":[14]},
+        {"titulo":"Mandado de segurança","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=QKt0IZgBwr4","tipo":"Aula","temas":[14]},
+        {"titulo":"Direitos sociais","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=cDGqzK-mdKk","tipo":"Aula","temas":[14]},
+        {"titulo":"Nacionalidade","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=z0S0vEAFqX0","tipo":"Aula","temas":[14]},
+        {"titulo":"Direitos políticos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=q29cy4SqJrc","tipo":"Aula","temas":[14]},
+        {"titulo":"Organização político-administrativa","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=j4Yxx1dOZTk","tipo":"Aula","temas":[15]},
+        {"titulo":"Repartição de competências","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=I5SrAaBsAh0","tipo":"Aula","temas":[15]},
+        {"titulo":"Estados federados","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=yPu3jFmwUy8","tipo":"Aula","temas":[15]},
+        {"titulo":"Municípios","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=JAjEYzFvzW8","tipo":"Aula","temas":[15]},
+        {"titulo":"Administração pública na Constituição, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Pm9VN43AqnY","tipo":"Aula","temas":[15]},
+        {"titulo":"Poder Legislativo","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=sF_3N0MWThM","tipo":"Aula","temas":[16]},
+        {"titulo":"Processo legislativo","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=uDb-hIAqs9s","tipo":"Aula","temas":[16]},
+        {"titulo":"Presidente e Vice-Presidente","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=gw8JVfMbfc4","tipo":"Aula","temas":[16]},
+        {"titulo":"Órgãos do Poder Judiciário","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=GpU1URpeN1s","tipo":"Aula","temas":[16]},
+        {"titulo":"Controle: tipos de inconstitucionalidade","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=5V0FJIYKu_4","tipo":"Aula","temas":[13]},
+        {"titulo":"Controle difuso","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=3DteGvfmKFY","tipo":"Aula","temas":[13]},
+        {"titulo":"Ação direta de inconstitucionalidade","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=BiPcx-GJrQA","tipo":"Aula","temas":[13]},
+        {"titulo":"Ação declaratória de constitucionalidade","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=7dC8PkmHb5o","tipo":"Aula","temas":[13]},
+        {"titulo":"Arguição de descumprimento de preceito fundamental","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=NRYIXrn_mqM","tipo":"Aula","temas":[13]},
+        {"titulo":"Direito administrativo: origem, conceito e objeto","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=3iG3Jd7ethM","tipo":"Aula","temas":[1]},
+        {"titulo":"Princípios expressos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=7i9GzxugiYI","tipo":"Aula","temas":[1]},
+        {"titulo":"Princípios implícitos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=apTCXmjh1P0","tipo":"Aula","temas":[1]},
+        {"titulo":"Administração direta","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=sao-rsQ0xNs","tipo":"Aula","temas":[2]},
+        {"titulo":"Administração indireta","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=WHslUp9wJNc","tipo":"Aula","temas":[2]},
+        {"titulo":"Terceiro setor","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=mh7frOXGHuE","tipo":"Aula","temas":[2]},
+        {"titulo":"Poderes discricionário e vinculado","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=lfbQzNupwdo","tipo":"Aula","temas":[3]},
+        {"titulo":"Poder de polícia","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=u_0dPgvHxR0","tipo":"Aula","temas":[3]},
+        {"titulo":"Atos administrativos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=wCi81Unha3U","tipo":"Aula","temas":[4]},
+        {"titulo":"Extinção e invalidação dos atos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=7wNNLLM5A6s","tipo":"Aula","temas":[4]},
+        {"titulo":"Agentes públicos: definição","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=EPYdDxhNzK0","tipo":"Aula","temas":[5]},
+        {"titulo":"Lei 9.784: disposições gerais","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=GRmibgT1p24","tipo":"Aula","temas":[6]},
+        {"titulo":"Princípios de licitação, Lei 14.133","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=CJCksN6jzFI","tipo":"Aula","temas":[7]},
+        {"titulo":"Formalização dos contratos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=h74L7BRavsw","tipo":"Aula","temas":[8]},
+        {"titulo":"Controle administrativo","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=zNInyPY1x44","tipo":"Aula","temas":[9]},
+        {"titulo":"Responsabilidade civil do Estado","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=cf39ZeYr7l0","tipo":"Aula","temas":[10]},
+        {"titulo":"Improbidade: penas","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=27VTMEPMGOI","tipo":"Aula","temas":[11]},
+        {"titulo":"Procedimento de acesso à informação","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=yC-qIzQS-IY","tipo":"Aula","temas":[12]},
+        {"titulo":"Classificação dos serviços públicos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=DAXAz-ptArE","tipo":"Aula","temas":[20]},
+        {"titulo":"Permissão, concessão e autorização","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=sy-pQtv_ZPw","tipo":"Aula","temas":[20]},
+        {"titulo":"Lei 15.612/2021: processo administrativo no RS","canal":"Gustavo Fregapani","url":"https://www.youtube.com/watch?v=bH2plXbFirE","tipo":"Aula","temas":[21]},
+        {"titulo":"Lei 15.612/2021: como a Fundatec cobra","canal":"Professor Dalmo Azevedo","url":"https://www.youtube.com/watch?v=MD8Stt0L4LQ","tipo":"Aula","temas":[21]},
+        {"titulo":"Estatuto dos servidores do RS (9 aulas)","canal":"JUS POLIS","url":"https://www.youtube.com/playlist?list=PLUEG18fygJNLSre6qDQpuXxs2XZHgZGaF","tipo":"Curso em playlist","temas":[19]},
+        {"titulo":"Constituição do RS, aula 01","canal":"Professor Santanna","url":"https://www.youtube.com/watch?v=pbcF3pS7BFg","tipo":"Aula","temas":[17]},
+        {"titulo":"Constituição do Estado do RS","canal":"Prodez Concursos","url":"https://www.youtube.com/watch?v=fcCXcUGfPFg","tipo":"Aula","temas":[17]},
+        {"titulo":"Constituição do RS (concurso IPE Saúde)","canal":"AlfaCon","url":"https://www.youtube.com/watch?v=OOMlMAZQ0Jg","tipo":"Aula","temas":[17]},
+        {"titulo":"Constituição do RS atualizada e comentada","canal":"Monster Concursos","url":"https://www.youtube.com/watch?v=iH8LefQEAP4","tipo":"Aula","temas":[17]}
       ]
     },
     {
       "numero": 4,
+      "temas": ["Hardware e software","Windows 10 e 11","Linux","Arquivos, pastas e backup","Editores de texto: Word e Writer","Planilhas: Excel e Calc","Apresentações: PowerPoint e Impress","Redes e internet","Navegadores e pesquisa na web","Correio eletrônico","Segurança da informação","Computação em nuvem e trabalho colaborativo","Arquitetura e organização de computadores","Montagem, manutenção e diagnóstico de equipamentos","Unidades de entrada e saída: monitor, mouse, impressoras e conexões"],
       "videos": [
-        {
-          "titulo": "Informática",
-          "canal": "TecConcursos",
-          "url": "https://www.youtube.com/playlist?list=PLX-4skTGVrWVNkSrzY5KCXS-t5Qrvtt7S",
-          "tipo": "Curso com 126 aulas"
-        },
-        {
-          "titulo": "Arquitetura de computadores: questões Cebraspe, com Jósis Alves",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=zKhGbmta53k",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Arquitetura de computadores para a área de TI (SEPLAG AL)",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=6mTZBh7Qxiw",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Informática","canal":"TecConcursos","url":"https://www.youtube.com/playlist?list=PLX-4skTGVrWVNkSrzY5KCXS-t5Qrvtt7S","tipo":"Curso com 126 aulas"},
+        {"titulo":"Arquitetura de computadores: questões Cebraspe, com Jósis Alves","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=zKhGbmta53k","tipo":"Aula avulsa"},
+        {"titulo":"Arquitetura de computadores para a área de TI (SEPLAG AL)","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=6mTZBh7Qxiw","tipo":"Aula avulsa"},
+        {"titulo":"Conceitos gerais de informática","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=UgRAtZnngw4","tipo":"Aula","temas":[1]},
+        {"titulo":"Barramentos, placa-mãe e BIOS","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Qg0D5L-IjiU","tipo":"Aula","temas":[1]},
+        {"titulo":"Windows 10, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=zzbigNTpm3c","tipo":"Aula","temas":[2]},
+        {"titulo":"Windows 10, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=KyW6J63iBrs","tipo":"Aula","temas":[2]},
+        {"titulo":"Windows 10, parte 3","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=xZ76FdZWrXI","tipo":"Aula","temas":[2]},
+        {"titulo":"Linux, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=HAkz0gmsq5w","tipo":"Aula","temas":[3]},
+        {"titulo":"Linux, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=AJJspl5jGvk","tipo":"Aula","temas":[3]},
+        {"titulo":"Linux, parte 3","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=UmCcsEafzpA","tipo":"Aula","temas":[3]},
+        {"titulo":"Gerenciador de arquivos do Windows","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=6VjhDGqwID4","tipo":"Aula","temas":[4]},
+        {"titulo":"Sistemas operacionais e sistemas de arquivos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=lWMkLx3Di7Y","tipo":"Aula","temas":[4]},
+        {"titulo":"Word 2010 e 2016, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=5j9NnslSpHc","tipo":"Aula","temas":[5]},
+        {"titulo":"Word, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=cDzTVmVqbNY","tipo":"Aula","temas":[5]},
+        {"titulo":"Writer","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=_y7cabqb-lg","tipo":"Aula","temas":[5]},
+        {"titulo":"Excel 2010, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=menQnYaGUhE","tipo":"Aula","temas":[6]},
+        {"titulo":"Excel 2016","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=j_fX_mFZgdY","tipo":"Aula","temas":[6]},
+        {"titulo":"Calc","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=e1DDHa9D9Lc","tipo":"Aula","temas":[6]},
+        {"titulo":"PowerPoint","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=gXLP9Aw4Z90","tipo":"Aula","temas":[7]},
+        {"titulo":"Impress","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Q_yKSXSBhuU","tipo":"Aula","temas":[7]},
+        {"titulo":"Conceitos de internet","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=M5SstTF6sSU","tipo":"Aula","temas":[8]},
+        {"titulo":"Intranet e extranet","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=5QQeKB7IpHA","tipo":"Aula","temas":[8]},
+        {"titulo":"Sites de busca","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=hIEKPJU21qw","tipo":"Aula","temas":[9]},
+        {"titulo":"Google Chrome","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=oTfiFQBdAws","tipo":"Aula","temas":[9]},
+        {"titulo":"Mozilla Firefox","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Qqw7bVrp-q0","tipo":"Aula","temas":[9]},
+        {"titulo":"Microsoft Edge","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=d5GDPV0z8VA","tipo":"Aula","temas":[9]},
+        {"titulo":"Correio eletrônico: recursos e endereçamento","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=FDaXZOX445w","tipo":"Aula","temas":[10]},
+        {"titulo":"Outlook 2010 e 2016","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=g563RIpU8To","tipo":"Aula","temas":[10]},
+        {"titulo":"Processador e arquitetura de computador","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=bOMzbQVBAv8","tipo":"Aula","temas":[13]},
+        {"titulo":"Memórias, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=ZkWlHqdyQvU","tipo":"Aula","temas":[13]},
+        {"titulo":"Periféricos, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=5A0Q-GVdYiM","tipo":"Aula","temas":[15]},
+        {"titulo":"Periféricos, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Vrrn6ElCT7M","tipo":"Aula","temas":[15]},
+        {"titulo":"Nobreak e estabilizadores","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=0iuMFxmf8CQ","tipo":"Aula","temas":[14]},
+        {"titulo":"Redes: conceitos, modelos e topologias","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=dWQ16LcxF9g","tipo":"Aula","temas":[8]},
+        {"titulo":"Protocolos de redes","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=217yjA3OPPg","tipo":"Aula","temas":[8]},
+        {"titulo":"Conceitos e princípios de segurança da informação","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=dhoCe1_mEDM","tipo":"Aula","temas":[11]},
+        {"titulo":"Ameaças: vírus, worms e trojans","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=rtLPb0pa5lo","tipo":"Aula","temas":[11]},
+        {"titulo":"Computação em nuvem","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=XoIHl5q9LUk","tipo":"Aula","temas":[12]},
+        {"titulo":"Backup","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=XemuPm8tSYQ","tipo":"Aula","temas":[4]}
       ]
     },
     {
       "numero": 5,
+      "temas": ["Conceitos e princípios de segurança da informação","Códigos maliciosos (malware)","Ataques e golpes","Criptografia","Hash e assinatura digital","Certificado digital e ICP-Brasil","Autenticação e controle de acesso","Segurança de redes","Backup e continuidade de negócios","Normas ISO/IEC 27001 e 27002","Gestão de riscos e de incidentes","LGPD e legislação de segurança","Implantação da segurança: fatores de sucesso, seleção de controles, contingência e ISO 27011","Golpes na internet","Outros riscos no uso da internet e mecanismos de segurança"],
       "videos": [
-        {
-          "titulo": "Segurança da informação, com Tiago Pádua",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=o6EJ2t-04Ug",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "As 10 questões mais difíceis de segurança, com Jósis Alves",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=xwaA6VWZIzA",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Como gabaritar segurança da informação, com Jósis Alves",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=8WxknQt6hfM",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Segurança da informação, com Tiago Pádua","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=o6EJ2t-04Ug","tipo":"Aula avulsa"},
+        {"titulo":"As 10 questões mais difíceis de segurança, com Jósis Alves","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=xwaA6VWZIzA","tipo":"Aula avulsa"},
+        {"titulo":"Como gabaritar segurança da informação, com Jósis Alves","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=8WxknQt6hfM","tipo":"Aula avulsa"},
+        {"titulo":"Conceitos e princípios de segurança da informação","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=dhoCe1_mEDM","tipo":"Aula","temas":[1]},
+        {"titulo":"Ameaças: vírus, worms, trojans e malware","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=rtLPb0pa5lo","tipo":"Aula","temas":[2]},
+        {"titulo":"Criptografia, assinatura e certificado digital","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Pi-FQJ0NzfI","tipo":"Aula","temas":[4,6]},
+        {"titulo":"Firewall e proxy","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Rr2OBdTOi7Q","tipo":"Aula","temas":[8]},
+        {"titulo":"IDS, VPN e outros recursos","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=W7mmL_Kk91k","tipo":"Aula","temas":[8]},
+        {"titulo":"Backup","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=XemuPm8tSYQ","tipo":"Aula","temas":[9]},
+        {"titulo":"Procedimentos de segurança da informação","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=6oz_OPNsp1M","tipo":"Aula","temas":[13]},
+        {"titulo":"Funções hash","canal":"xavecoding","url":"https://www.youtube.com/watch?v=A6akowKqWks","tipo":"Aula","temas":[5]},
+        {"titulo":"ISO/IEC 27005: gestão de riscos","canal":"TIexames","url":"https://www.youtube.com/watch?v=Cw4bsnFkCqs","tipo":"Aula","temas":[11]},
+        {"titulo":"Phishing","canal":"Rodrigo Schaeffer","url":"https://www.youtube.com/watch?v=bKO3jVz2Roo","tipo":"Aula","temas":[3,14]},
+        {"titulo":"LGPD (Lei 13.709), com Prof. Herbert Almeida","canal":"Estratégia Concursos","url":"https://www.youtube.com/watch?v=hjnd-8AZtMI","tipo":"Aula","temas":[12]},
+        {"titulo":"Múltiplos fatores de autenticação (MFA), com Prof. Thiago Alves","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=8hLtPSjp7FQ","tipo":"Aula","temas":[7]},
+        {"titulo":"Autenticação, com Rodrigo Schaeffer","canal":"Dicionário de Informática","url":"https://www.youtube.com/watch?v=Je3ws85wOK0","tipo":"Aula","temas":[7]},
+        {"titulo":"Malware, phishing e métodos de autenticação","canal":"Informática Café","url":"https://www.youtube.com/watch?v=6pxBB12BoAs","tipo":"Aula","temas":[3]},
+        {"titulo":"Curso de Segurança da Informação, com Prof. Thiago Alves (42 aulas)","canal":"Pratique Concursos","url":"https://www.youtube.com/playlist?list=PLPf2xx0_ZNRVfZFSnO6JbZ05_ybZDQbYg","tipo":"Curso em playlist"},
+        {"titulo":"Fundamentos de segurança da informação","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=j_k_ekZmduA","tipo":"Aula","temas":[1]},
+        {"titulo":"Ameaças em segurança da informação","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=FcEgmcwRQxQ","tipo":"Aula","temas":[2,3]},
+        {"titulo":"Criptografia","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=TPkKUzagYws","tipo":"Aula","temas":[4]},
+        {"titulo":"Hash","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=lHR8n-s14-U","tipo":"Aula","temas":[5]},
+        {"titulo":"Assinatura digital","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=K9tYtXt0YoQ","tipo":"Aula","temas":[5]},
+        {"titulo":"Certificado digital","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=Xrp7AGA4M78","tipo":"Aula","temas":[6]},
+        {"titulo":"ICP-Brasil","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=tY4Np76bJpM","tipo":"Aula","temas":[6]},
+        {"titulo":"Controle de acesso (IAM)","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=CgF2wGAmDEw","tipo":"Aula","temas":[7]},
+        {"titulo":"Firewall","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=pV_OdQE2K2A","tipo":"Aula","temas":[8]},
+        {"titulo":"Protocolos de segurança em redes","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=YIVCvAYFdhM","tipo":"Aula","temas":[8]},
+        {"titulo":"NBR ISO/IEC 27001:2022","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=xjhKpwku7KM","tipo":"Aula","temas":[10]},
+        {"titulo":"NBR ISO/IEC 27002:2022","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=ogw50btqE-U","tipo":"Aula","temas":[10]},
+        {"titulo":"NBR ISO/IEC 27002:2022: principais controles","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=rXoumdqe-wQ","tipo":"Aula","temas":[10]},
+        {"titulo":"Políticas de segurança da informação","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=dW-s2XgtKK4","tipo":"Aula","temas":[13]},
+        {"titulo":"Análise de vulnerabilidades","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=foy_ZbuBz68","tipo":"Aula","temas":[15]},
+        {"titulo":"OWASP Top 10","canal":"Pratique Concursos","url":"https://www.youtube.com/watch?v=d5Sj2xh97Wc","tipo":"Aula","temas":[15]}
       ]
     },
     {
       "numero": 6,
+      "temas": ["Conceitos de banco de dados e SGBD","Modelo entidade-relacionamento","Modelo relacional e chaves","Álgebra relacional","Normalização","SQL: DDL e DCL","SQL: consultas e agregação","SQL: junções e subconsultas","SQL: DML e visões","Transações e concorrência","Índices, procedimentos e gatilhos","NoSQL e data warehouse","PL/SQL, cursores e tratamento de exceções","Administração, organização física e lógica e segurança","Big data, mineração de dados e aprendizado de máquina"],
       "videos": [
-        {
-          "titulo": "Fundamentos de banco de dados, do zero",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=c1OFUxb_AXs",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Banco de dados, com Sérgio Sierro",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=TNunYPJC3V0",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Revisão de banco de dados (SEFAZ MG), com Sérgio Sierro",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=8EyZL_W0p34",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Fundamentos de banco de dados, do zero","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=c1OFUxb_AXs","tipo":"Aula avulsa"},
+        {"titulo":"Banco de dados, com Sérgio Sierro","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=TNunYPJC3V0","tipo":"Aula avulsa"},
+        {"titulo":"Revisão de banco de dados (SEFAZ MG), com Sérgio Sierro","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=8EyZL_W0p34","tipo":"Aula avulsa"},
+        {"titulo":"Conceitos de bancos de dados","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=Q_KTYFgvu1s","tipo":"Aula","temas":[1]},
+        {"titulo":"Modelo entidade-relacionamento e diagrama ER","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=W2Z1STnjNJo","tipo":"Aula","temas":[2]},
+        {"titulo":"O que são relacionamentos","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=KSw0rTGEwPI","tipo":"Aula","temas":[2]},
+        {"titulo":"O que são cardinalidades","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=OVBFFe4-jSM","tipo":"Aula","temas":[2]},
+        {"titulo":"O modelo relacional: introdução","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=hGstS10kCPM","tipo":"Aula","temas":[3]},
+        {"titulo":"Chave primária, estrangeira e outras","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=sbIT5UXTEg8","tipo":"Aula","temas":[3]},
+        {"titulo":"Restrições de integridade","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=BurdDn16ZgE","tipo":"Aula","temas":[3]},
+        {"titulo":"Normalização e anomalias: conceitos","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=NpG1Xt8LB_c","tipo":"Aula","temas":[5]},
+        {"titulo":"Primeira forma normal","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=eRaAMNjCFYw","tipo":"Aula","temas":[5]},
+        {"titulo":"Segunda forma normal","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=6ER9lWOk-cY","tipo":"Aula","temas":[5]},
+        {"titulo":"Terceira forma normal","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=usA8QKvEHWw","tipo":"Aula","temas":[5]},
+        {"titulo":"Forma normal de Boyce-Codd","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=o6mSiTO-vak","tipo":"Aula","temas":[5]},
+        {"titulo":"DELETE, TRUNCATE e DROP em SQL","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=9Y5GPItDNMo","tipo":"Aula","temas":[6]},
+        {"titulo":"Criação de tabelas: CREATE TABLE","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=H1_3ttK2Wbw","tipo":"Aula","temas":[6]},
+        {"titulo":"Alterar tabelas: ALTER TABLE","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=ZTWhdNG963M","tipo":"Aula","temas":[6]},
+        {"titulo":"Restrições: PRIMARY KEY, FOREIGN KEY, DEFAULT","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=10Gu4XZBMdo","tipo":"Aula","temas":[6]},
+        {"titulo":"Privilégios de acesso com GRANT e REVOKE","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=Bi_HAkg_n1Q","tipo":"Aula","temas":[6]},
+        {"titulo":"Consultas simples com SELECT","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=5sTFJHOSDvg","tipo":"Aula","temas":[7]},
+        {"titulo":"Filtrar resultados com WHERE","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=XytX5Ok9qGU","tipo":"Aula","temas":[7]},
+        {"titulo":"Funções de agregação","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=RMv2V6RG4vw","tipo":"Aula","temas":[7]},
+        {"titulo":"GROUP BY","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=RIOTRrTmDwA","tipo":"Aula","temas":[7]},
+        {"titulo":"HAVING","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=W526HRx84oE","tipo":"Aula","temas":[7]},
+        {"titulo":"INNER JOIN","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=C_OpAzDImfI","tipo":"Aula","temas":[8]},
+        {"titulo":"LEFT e RIGHT JOIN","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=4m3HNtsFRoI","tipo":"Aula","temas":[8]},
+        {"titulo":"Subconsultas (subqueries)","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=2qCLpE1NZ8c","tipo":"Aula","temas":[8]},
+        {"titulo":"INSERT INTO","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=ONfaKQOyjH4","tipo":"Aula","temas":[9]},
+        {"titulo":"UPDATE","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=0n8_RS-iNr0","tipo":"Aula","temas":[9]},
+        {"titulo":"DELETE e TRUNCATE","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=f-r0VqSuT58","tipo":"Aula","temas":[9]},
+        {"titulo":"Visões (VIEWS)","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=m1C8c8QRz4s","tipo":"Aula","temas":[9]},
+        {"titulo":"Transações: COMMIT e ROLLBACK","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=jfvnHWVJz-E","tipo":"Aula","temas":[10]},
+        {"titulo":"Índices: CREATE INDEX","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=HsZA-pPAt7g","tipo":"Aula","temas":[11]},
+        {"titulo":"Procedimentos armazenados: básico","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=w3F4JQ8ndJ0","tipo":"Aula","temas":[11]},
+        {"titulo":"Triggers: definição, sintaxe e criação","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=JOnkvqUaNOU","tipo":"Aula","temas":[11]},
+        {"titulo":"Backup e restauração com mysqldump","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=0dR1tURsfrM","tipo":"Aula","temas":[14]},
+        {"titulo":"Curso de álgebra relacional","canal":"ProgramarIsCool","url":"https://www.youtube.com/playlist?list=PLdoTFRH60cIDTo_-mZvnuwg_uJeMbu6ZP","tipo":"Curso em playlist","temas":[4]},
+        {"titulo":"Mini curso de PL/SQL e SQL (procedures, funções, triggers)","canal":"Vinícius Ribeiro Tech","url":"https://www.youtube.com/playlist?list=PLrJzpZps7uT2kbB6lFBsw4nm3ocIooQJx","tipo":"Curso em playlist","temas":[13]},
+        {"titulo":"Modelagem dimensional e data warehouse para concursos de TI","canal":"Arnaldo Junior","url":"https://www.youtube.com/watch?v=lptq0Otlgsk","tipo":"Aula","temas":[12]},
+        {"titulo":"Business intelligence: processo de data warehousing","canal":"Prof. Ramon Souza","url":"https://www.youtube.com/watch?v=abf6Chx6uKg","tipo":"Aula","temas":[12]},
+        {"titulo":"Revisão: banco de dados, NoSQL, BI, big data e mineração","canal":"Samyr Abdo - Domine TI","url":"https://www.youtube.com/watch?v=MFl2AHx0dPs","tipo":"Aula","temas":[12,15]},
+        {"titulo":"Noções de big data","canal":"Prof. Marcel Rios","url":"https://www.youtube.com/watch?v=IBHOJI2hR2A","tipo":"Aula","temas":[15]}
       ]
     },
     {
       "numero": 7,
+      "temas": ["Conceitos e topologias de rede","Modelos OSI e TCP/IP","Camada física e cabeamento","Camada de enlace e Ethernet","Redes sem fio","Endereçamento IPv4 e sub-redes","IPv6","Roteamento e ICMP","Transporte: TCP e UDP","Serviços de aplicação: DNS, DHCP, HTTP, e-mail e outros","Ferramentas de diagnóstico e gerência de redes","NAT, firewall e VPN","MAN e WAN, modem, Frame Relay, Ethernet rápida e RARP","Montagem, manutenção e solução de problemas de rede","Servidores de rede: instalação, configuração e monitoramento"],
       "videos": [
-        {
-          "titulo": "Redes de computadores (SEFAZ MG), com Jósis Alves",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=GPmlZbS-YFg",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Redes em questões (Banco do Nordeste), com Jósis Alves",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=TCJnWz23Sx0",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Redes (Semana da Informática da Polícia Federal)",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=Ghdu5jEWikE",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Redes de computadores (SEFAZ MG), com Jósis Alves","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=GPmlZbS-YFg","tipo":"Aula avulsa"},
+        {"titulo":"Redes em questões (Banco do Nordeste), com Jósis Alves","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=TCJnWz23Sx0","tipo":"Aula avulsa"},
+        {"titulo":"Redes (Semana da Informática da Polícia Federal)","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=Ghdu5jEWikE","tipo":"Aula avulsa"},
+        {"titulo":"Conceitos, modelos, tipos e topologias, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=dWQ16LcxF9g","tipo":"Aula","temas":[1]},
+        {"titulo":"Topologias, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=lI0iQ8Y0kvg","tipo":"Aula","temas":[1]},
+        {"titulo":"Equipamentos, meios de transmissão e conexão","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=jCST5Gudvss","tipo":"Aula","temas":[3]},
+        {"titulo":"Protocolos de redes, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=217yjA3OPPg","tipo":"Aula","temas":[10]},
+        {"titulo":"Componentes de uma rede, LAN e WAN","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=efGBoJ-f_2Y","tipo":"Aula","temas":[1]},
+        {"titulo":"Topologias","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=1hJaTQIT2HQ","tipo":"Aula","temas":[1]},
+        {"titulo":"Introdução ao modelo OSI","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=rkKTGpqizZU","tipo":"Aula","temas":[2]},
+        {"titulo":"Introdução ao TCP/IP","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=bH29oltn8Cw","tipo":"Aula","temas":[2]},
+        {"titulo":"Cabo par trançado, parte 1","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=XWahAwXeBic","tipo":"Aula","temas":[3]},
+        {"titulo":"Fibra óptica, parte 1","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=7OG0Ek7euNY","tipo":"Aula","temas":[3]},
+        {"titulo":"Cabo coaxial","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=eIpJc2qEdH8","tipo":"Aula","temas":[3]},
+        {"titulo":"Cabeamento estruturado: introdução","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=kQ8Z-_L06z8","tipo":"Aula","temas":[3]},
+        {"titulo":"Protocolo Ethernet","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=8LKsppz-zQo","tipo":"Aula","temas":[4]},
+        {"titulo":"O que é VLAN","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=WXkwAmxUVn0","tipo":"Aula","temas":[4]},
+        {"titulo":"Spanning Tree, parte 1","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=ZOvFh7Oi_xs","tipo":"Aula","temas":[4]},
+        {"titulo":"O que é um switch","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=fpsKo56zXMA","tipo":"Aula","temas":[4]},
+        {"titulo":"Mecanismo RTS/CTS em redes sem fio","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=YGagpmLYjRY","tipo":"Aula","temas":[5]},
+        {"titulo":"Endereço IPv4 e classes","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=65B_GENms18","tipo":"Aula","temas":[6]},
+        {"titulo":"Máscara de sub-rede","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=wBBrO06HIP4","tipo":"Aula","temas":[6]},
+        {"titulo":"Campos do cabeçalho IPv6","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=Ucvt9Ji1n-4","tipo":"Aula","temas":[7]},
+        {"titulo":"Protocolo ICMP","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=TAPL-m-Yihc","tipo":"Aula","temas":[8]},
+        {"titulo":"Protocolo TCP: campos do cabeçalho","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=Mlt4PSY6r8M","tipo":"Aula","temas":[9]},
+        {"titulo":"Handshake de três vias","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=1X-b7L0BzOk","tipo":"Aula","temas":[9]},
+        {"titulo":"Protocolo UDP","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=zmiYy2vFOys","tipo":"Aula","temas":[9]},
+        {"titulo":"O que é DNS","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=oukRwnVAamo","tipo":"Aula","temas":[10]},
+        {"titulo":"Protocolo DHCP","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=YYEG4ZCUIjs","tipo":"Aula","temas":[10]},
+        {"titulo":"Protocolo FTP","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=C_EE0qoREUM","tipo":"Aula","temas":[10]},
+        {"titulo":"Como funciona o ping","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=kxXhKv3AcGI","tipo":"Aula","temas":[11]},
+        {"titulo":"Como funciona o traceroute","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=2GFZTO0n3Yw","tipo":"Aula","temas":[11]},
+        {"titulo":"ipconfig no Windows","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=hXcF3jNB8do","tipo":"Aula","temas":[11]},
+        {"titulo":"O que é uma DMZ","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=Cai9S-bYMoE","tipo":"Aula","temas":[12]},
+        {"titulo":"Modem e diferença para roteador","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=9U61ULacBzg","tipo":"Aula","temas":[13]},
+        {"titulo":"Conectorização do par trançado","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=ZxextAnZ6mg","tipo":"Aula","temas":[14]},
+        {"titulo":"12 conceitos de servidores de rede","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=eHOyN9rcBm4","tipo":"Aula","temas":[15]}
       ]
     },
     {
       "numero": 8,
+      "temas": ["Fundamentos e ciclo de vida do software","Modelos de processo de software","Métodos ágeis: Manifesto, Scrum, XP e Kanban","Engenharia de requisitos","UML: casos de uso e diagrama de classes","UML: sequência, atividades, estados e outros diagramas","Orientação a objetos, SOLID e padrões de projeto","Arquitetura de software","Testes de software","Qualidade de software, normas e maturidade","Métricas e estimativas","Gerência de configuração, DevOps e manutenção","Sistemas de informação, análise estruturada e análise essencial","Fases do XP, Management 3.0, OKR e os canvas","ISO/IEC 15504, áreas do CMMI, testes de desempenho e ferramentas"],
       "videos": [
-        {
-          "titulo": "Engenharia de software: questões FGV, com Vitor Almeida",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=N7khZX6aw3w",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Engenharia de software avançada (CAESB TI)",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=MCTkAZqQvDk",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Engenharia de software: questões FCC (TCE-GO)",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=SO1bb4EXh8U",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Engenharia de software: questões FGV, com Vitor Almeida","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=N7khZX6aw3w","tipo":"Aula avulsa"},
+        {"titulo":"Engenharia de software avançada (CAESB TI)","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=MCTkAZqQvDk","tipo":"Aula avulsa"},
+        {"titulo":"Engenharia de software: questões FCC (TCE-GO)","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=SO1bb4EXh8U","tipo":"Aula avulsa"},
+        {"titulo":"MPS.BR, parte 3","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Yeb3A2Fa9ao","tipo":"Aula","temas":[10]},
+        {"titulo":"CMMI 2.0, parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=R5kPgk-HxN4","tipo":"Aula","temas":[10]},
+        {"titulo":"CMMI 1.3: conceitos e histórico","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=TSDCmIYNsKg","tipo":"Aula","temas":[10]},
+        {"titulo":"O que é programação orientada a objetos","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=KlIL63MeyMY","tipo":"Aula","temas":[7]},
+        {"titulo":"Modelos de processo de software e atividades","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=kO1PSkzTsYc","tipo":"Aula","temas":[1,2]},
+        {"titulo":"Processo unificado","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=o-09AFlJZTo","tipo":"Aula","temas":[2]},
+        {"titulo":"Métodos ágeis","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=3vwne84TMgI","tipo":"Aula","temas":[3]},
+        {"titulo":"Tipos de requisitos","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=Pn93e2fgIro","tipo":"Aula","temas":[4]},
+        {"titulo":"Processo de engenharia de requisitos","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=KT8HIqryUV8","tipo":"Aula","temas":[4]},
+        {"titulo":"Elicitação e análise de requisitos","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=ME0LrcqbeO0","tipo":"Aula","temas":[4]},
+        {"titulo":"Modelos de contexto e de interação (UML)","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=KFTkzZ0Vfw0","tipo":"Aula","temas":[5]},
+        {"titulo":"Modelos estruturais (UML)","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=0uhwR0ieLaM","tipo":"Aula","temas":[5]},
+        {"titulo":"Modelos comportamentais (UML)","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=i6iCstibmtI","tipo":"Aula","temas":[6]},
+        {"titulo":"Projeto de software e padrões de projeto","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=Zywc5kZyscg","tipo":"Aula","temas":[7]},
+        {"titulo":"Projeto de arquitetura de software","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=2R4l995J2Jw","tipo":"Aula","temas":[8]},
+        {"titulo":"Arquitetura orientada a serviços","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=jjv3Cati4NY","tipo":"Aula","temas":[8]},
+        {"titulo":"Teste de software: visão geral","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=rYBiuN02hls","tipo":"Aula","temas":[9,15]},
+        {"titulo":"Gerenciamento de configurações","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=eNYNv156YlY","tipo":"Aula","temas":[12]},
+        {"titulo":"Programação extrema e métodos ágeis em escala","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=hF50lDTLYpo","tipo":"Aula","temas":[14]},
+        {"titulo":"Métricas de software: análise de pontos de função","canal":"Fácil Demais - Prof. Edilberto Silva","url":"https://www.youtube.com/watch?v=YYAQwKsDoGE","tipo":"Aula","temas":[11]},
+        {"titulo":"DFD: diagrama de fluxo de dados","canal":"Adriano Domingues","url":"https://www.youtube.com/watch?v=IBy07dPFmtE","tipo":"Aula","temas":[13]}
       ]
     },
     {
       "numero": 9,
+      "temas": ["Conceitos e estrutura do sistema operacional","Processos e threads","Escalonamento de processos","Sincronização e deadlock","Gerência de memória","Memória virtual","Sistemas de arquivos","Entrada/saída, discos e RAID","Linux: comandos e permissões","Linux: administração do sistema","Windows: administração do sistema","Virtualização e contêineres","Sistemas operacionais de rede e Windows Server","Discos no Windows e diagnóstico local e de rede","Shell scripts no Linux","Android: arquitetura, componentes e segurança"],
       "videos": [
-        {
-          "titulo": "Windows e Linux (curso gratuito do Banco do Brasil)",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=Cu0Us-F3OLY",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Infraestrutura com Windows e Linux, com Sérgio Sierro",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=H6j3Mex4T4k",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Sistemas operacionais em exercícios (TJPI), com Sérgio Sierro",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=KkmLtouUvtg",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Windows e Linux (curso gratuito do Banco do Brasil)","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=Cu0Us-F3OLY","tipo":"Aula avulsa"},
+        {"titulo":"Infraestrutura com Windows e Linux, com Sérgio Sierro","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=H6j3Mex4T4k","tipo":"Aula avulsa"},
+        {"titulo":"Sistemas operacionais em exercícios (TJPI), com Sérgio Sierro","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=KkmLtouUvtg","tipo":"Aula avulsa"},
+        {"titulo":"Conceito de sistema operacional e histórico","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=CCHZ_06DoEA","tipo":"Aula","temas":[1]},
+        {"titulo":"Tipos e estruturas de sistema operacional","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=_J4CVHgXQ1c","tipo":"Aula","temas":[1]},
+        {"titulo":"Processos","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=Yb0rViAwVQ0","tipo":"Aula","temas":[2]},
+        {"titulo":"Threads","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=Tbwu55Iov5s","tipo":"Aula","temas":[2]},
+        {"titulo":"Processos e escalonamento","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=mVz3s_03GkA","tipo":"Aula","temas":[3]},
+        {"titulo":"Escalonamento de processos","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=MWbPgxOCrFk","tipo":"Aula","temas":[3]},
+        {"titulo":"Semáforos e monitores","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=JaXr15a5cPA","tipo":"Aula","temas":[4]},
+        {"titulo":"Deadlocks: introdução","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=V8969_UJA8U","tipo":"Aula","temas":[4]},
+        {"titulo":"Tratamento de deadlocks","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=o9wbX9vAlfA","tipo":"Aula","temas":[4]},
+        {"titulo":"Gerenciamento de memória: introdução","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=Q8ZqjEafmNc","tipo":"Aula","temas":[5]},
+        {"titulo":"Técnicas de memória virtual","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=QjieJPckuDI","tipo":"Aula","temas":[6]},
+        {"titulo":"Paginação","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=4EaBN98dk40","tipo":"Aula","temas":[6]},
+        {"titulo":"Introdução ao sistema de arquivos","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=PKox6AlVTT8","tipo":"Aula","temas":[7]},
+        {"titulo":"Arquivos e diretórios","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=iO_zTC2f0kA","tipo":"Aula","temas":[7]},
+        {"titulo":"Windows Server: usuários e políticas de senha","canal":"Hardware Redes Brasil","url":"https://www.youtube.com/watch?v=hVDYAepUvcE","tipo":"Aula","temas":[13]},
+        {"titulo":"Entrada e saída: discos, paridade e RAID","canal":"Instituto de Informática UFG","url":"https://www.youtube.com/watch?v=s7udWRUhaOE","tipo":"Aula","temas":[8]},
+        {"titulo":"Linux: permissões de arquivos","canal":"InforPró Servidores","url":"https://www.youtube.com/watch?v=Grla3BAg0L8","tipo":"Aula","temas":[9]},
+        {"titulo":"Android: atividades e AndroidManifest","canal":"Adriano Domingues","url":"https://www.youtube.com/watch?v=MyYdqcwfNTM","tipo":"Aula","temas":[16]},
+        {"titulo":"Virtualização com XCP-ng: apresentação","canal":"Bahia Linux","url":"https://www.youtube.com/watch?v=HKF_EEmCap0","tipo":"Aula","temas":[12]},
+        {"titulo":"Linux: processos","canal":"InforPró Servidores","url":"https://www.youtube.com/watch?v=Cv0X78-dKwY","tipo":"Aula","temas":[10]},
+        {"titulo":"Shell script: variáveis de ambiente","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=zjS1wfpKEmQ","tipo":"Aula","temas":[15]},
+        {"titulo":"O que é Docker","canal":"Lira Tech","url":"https://www.youtube.com/watch?v=EMQ7eOZKA_o","tipo":"Aula","temas":[12]},
+        {"titulo":"Windows 11: gerenciador de tarefas","canal":"Juninho da TI","url":"https://www.youtube.com/watch?v=U0qLIjOvAxY","tipo":"Aula","temas":[11]},
+        {"titulo":"Windows 11: gerenciamento de disco","canal":"Juninho da TI","url":"https://www.youtube.com/watch?v=PpPrxtmA79E","tipo":"Aula","temas":[14]}
       ]
     },
     {
       "numero": 10,
+      "temas": ["Algoritmos, tipos de dados e operadores","Estruturas de controle","Vetores, matrizes e strings","Modularização e recursão","Complexidade de algoritmos","Busca e ordenação","Listas, pilhas e filas","Árvores","Tabelas hash","Grafos","Orientação a objetos na prática","Paradigmas, linguagens e exceções","JavaScript e os paradigmas declarativo e reativo","HTML5, CSS3 e Bootstrap","XML, XML Schema e JSON","Web services: SOAP, WSDL, UDDI, REST e GraphQL","PHP, sessões e cookies","Node.js, Vue.js e Ember.js","Spring e Maven"],
       "videos": [
-        {
-          "titulo": "Lógica de programação em questões, com Rogério Araújo",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=br9hQcrkR-8",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Java na prática, com Gunter Amorim",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=6gJ7FCBXJPs",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Java: teoria na prática",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=UVyuLpoecR4",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Linguagens e frameworks, com Tiago Pádua",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=2kwNrjREdHY",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Sistemas web e mobile em questões (TRT AL), com Tiago Pádua",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=Kf7ASWuZjdc",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Programação: principais tópicos (Transpetro 2026)",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=qQ7AO28Qbuc",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Lógica de programação em questões, com Rogério Araújo","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=br9hQcrkR-8","tipo":"Aula avulsa"},
+        {"titulo":"Java na prática, com Gunter Amorim","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=6gJ7FCBXJPs","tipo":"Aula avulsa"},
+        {"titulo":"Java: teoria na prática","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=UVyuLpoecR4","tipo":"Aula avulsa"},
+        {"titulo":"Linguagens e frameworks, com Tiago Pádua","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=2kwNrjREdHY","tipo":"Aula avulsa"},
+        {"titulo":"Sistemas web e mobile em questões (TRT AL), com Tiago Pádua","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=Kf7ASWuZjdc","tipo":"Aula avulsa"},
+        {"titulo":"Programação: principais tópicos (Transpetro 2026)","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=qQ7AO28Qbuc","tipo":"Aula avulsa"},
+        {"titulo":"O que é a notação Big O","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=JTIpS1WlgXg","tipo":"Aula","temas":[5]},
+        {"titulo":"Ordenação de vetores: Selection Sort","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=N8iBOuoqtJE","tipo":"Aula","temas":[6]},
+        {"titulo":"Algoritmo Bubble Sort","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=0zndsghQS6w","tipo":"Aula","temas":[6]},
+        {"titulo":"Listas, pilhas e filas: qual a diferença","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=OwiHoj-mAi8","tipo":"Aula","temas":[7]},
+        {"titulo":"O que são pilhas","canal":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=EocahNeZcn0","tipo":"Aula","temas":[7]},
+        {"titulo":"Introdução a algoritmos","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=8mei6uVttho","tipo":"Aula","temas":[1]},
+        {"titulo":"Operadores lógicos e relacionais","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=Ig4QZNpVZYs","tipo":"Aula","temas":[1]},
+        {"titulo":"Estruturas condicionais","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=_g05aHdBAEY","tipo":"Aula","temas":[2]},
+        {"titulo":"Estruturas de repetição","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=U5PnCt58Q68","tipo":"Aula","temas":[2]},
+        {"titulo":"Vetores","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=j9473xQ39vY","tipo":"Aula","temas":[3]},
+        {"titulo":"Matrizes","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=hkE9WrjpAAk","tipo":"Aula","temas":[3]},
+        {"titulo":"Procedimentos","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=KoNehy7rn8U","tipo":"Aula","temas":[4]},
+        {"titulo":"Funções","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=-nNx7e8GzHQ","tipo":"Aula","temas":[4]},
+        {"titulo":"O que é programação orientada a objetos","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=KlIL63MeyMY","tipo":"Aula","temas":[11]},
+        {"titulo":"Pilares da POO: encapsulamento","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=1wYRGFXpVlg","tipo":"Aula","temas":[11]},
+        {"titulo":"Herança","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=_PZldwo0vVo","tipo":"Aula","temas":[11]},
+        {"titulo":"JavaScript: o que é capaz de fazer","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=Ptbk2af68e8","tipo":"Aula","temas":[13]},
+        {"titulo":"Curso de HTML5 e CSS3, módulo 1","canal":"Curso em Vídeo","url":"https://www.youtube.com/playlist?list=PLHz_AreHm4dkZ9-atkcmcBaMZdmLHft8n","tipo":"Curso em playlist","temas":[14]},
+        {"titulo":"Curso de PHP moderno, módulo 1","canal":"Curso em Vídeo","url":"https://www.youtube.com/playlist?list=PLHz_AreHm4dlFPrCXCmd5g92860x_Pbr_","tipo":"Curso em playlist","temas":[17]},
+        {"titulo":"Vue.js do jeito ninja (curso)","canal":"Tiago Matos","url":"https://www.youtube.com/playlist?list=PLcoYAcR89n-qq1vGRbaUiV6Q9puy0qigW","tipo":"Curso em playlist","temas":[18]},
+        {"titulo":"Árvores binárias de pesquisa, parte 1","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=7IKXYhqipK8","tipo":"Aula","temas":[8]},
+        {"titulo":"Árvores AVL","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=2tXA9-0z4iI","tipo":"Aula","temas":[8]},
+        {"titulo":"Estrutura de dados (grafos: busca e Dijkstra)","canal":"UNIVESP","url":"https://www.youtube.com/playlist?list=PLxI8Can9yAHf8k8LrUePyj0y3lLpigGcl","tipo":"Curso em playlist","temas":[10]},
+        {"titulo":"Web services: SOAP, WSDL e UDDI","canal":"Arnaldo Junior","url":"https://www.youtube.com/watch?v=uBJDUqRcm0A","tipo":"Aula","temas":[16]},
+        {"titulo":"Paradigmas de programação","canal":"VRaptor Code","url":"https://www.youtube.com/watch?v=l4zrxEusvIk","tipo":"Aula","temas":[12]},
+        {"titulo":"Maven: o básico para projetos Java","canal":"Prof. Thomás da Costa","url":"https://www.youtube.com/watch?v=J9y5Spv8WsE","tipo":"Aula","temas":[19]},
+        {"titulo":"Tabela hash: colisões","canal":"Patricia Jaques Maillard","url":"https://www.youtube.com/watch?v=rxDj09oN5Ks","tipo":"Aula","temas":[9]},
+        {"titulo":"XML: conceitos básicos","canal":"Professor Rogerão Araújo","url":"https://www.youtube.com/watch?v=LL3nWI2pM8E","tipo":"Aula","temas":[15]},
+        {"titulo":"Injeção de dependências: do Java ao Spring","canal":"Giuliana Bezerra","url":"https://www.youtube.com/watch?v=CSsB53HCC3A","tipo":"Aula","temas":[19]}
       ]
     },
     {
       "numero": 11,
+      "temas": ["Governança de TI","ITIL v3","ISO/IEC 20000","COBIT 4.1","PMBOK 5"],
       "videos": [
-        {
-          "titulo": "Gestão e Governança de TI",
-          "canal": "TecConcursos",
-          "url": "https://www.youtube.com/playlist?list=PLX-4skTGVrWXT8l5bmqDEBtiU4LOMT0Pv",
-          "tipo": "Curso com 47 aulas"
-        },
-        {
-          "titulo": "Governança de TI: ITIL v3 (minicurso gratuito)",
-          "canal": "CDF Concursos",
-          "url": "https://www.youtube.com/watch?v=I5whOwWyDac",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Gestão e Governança de TI","canal":"TecConcursos","url":"https://www.youtube.com/playlist?list=PLX-4skTGVrWXT8l5bmqDEBtiU4LOMT0Pv","tipo":"Curso com 47 aulas"},
+        {"titulo":"Governança de TI: ITIL v3 (minicurso gratuito)","canal":"CDF Concursos","url":"https://www.youtube.com/watch?v=I5whOwWyDac","tipo":"Aula avulsa","temas":[2]},
+        {"titulo":"COBIT 2019 (governança de TI), parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=sAYrajGEM6A","tipo":"Aula","temas":[1]},
+        {"titulo":"ITIL v4 (versão mais nova), parte 1","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=qzRWXXs8v5k","tipo":"Aula","temas":[2]},
+        {"titulo":"COBIT 5, parte 1 (a apostila trata do 4.1)","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=Ivn3gMewvuc","tipo":"Aula","temas":[4]},
+        {"titulo":"COBIT 5, parte 2","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=PVPFgWelO0E","tipo":"Aula","temas":[4]},
+        {"titulo":"Gestão de projetos: introdução (a apostila trata do PMBOK 5)","canal":"TecConcursos","url":"https://www.youtube.com/watch?v=3ZafX-05o6g","tipo":"Aula","temas":[5]},
+        {"titulo":"Gestão de serviços com ISO/IEC 20000 e ITIL","canal":"TIexames","url":"https://www.youtube.com/watch?v=wK7-C7PZ0bM","tipo":"Aula","temas":[3]}
       ]
     },
     {
       "numero": 12,
+      "temas": ["Estratégias de leitura de textos técnicos","Formação de palavras, grupos nominais, artigos e preposições","Tempos verbais e voz passiva na documentação","Verbos modais e linguagem de especificação","Conectivos, referência e frases condicionais","Phrasal verbs e vocabulário de TI","Telas, mensagens de erro e linha de comando","Gêneros de documentação técnica"],
       "videos": [
-        {
-          "titulo": "Língua Inglesa para concursos, com Roberto Witte",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=KZ_ZHcNRZqw",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Imersão em inglês #5, com Roberto Witte",
-          "canal": "Gran Cursos Online",
-          "url": "https://www.youtube.com/watch?v=UiBSJc1H514",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Língua Inglesa para concursos, com Roberto Witte","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=KZ_ZHcNRZqw","tipo":"Aula avulsa"},
+        {"titulo":"Imersão em inglês #5, com Roberto Witte","canal":"Gran Cursos Online","url":"https://www.youtube.com/watch?v=UiBSJc1H514","tipo":"Aula avulsa"},
+        {"titulo":"Curso de inglês para concurso do Banco do Brasil (13 aulas)","canal":"Direção Concursos","url":"https://www.youtube.com/playlist?list=PLf8SnkouFmb0pcJbMIq9aBqelvBxHx7Qn","tipo":"Curso em playlist"},
+        {"titulo":"Interpretação de textos em inglês (aula 1)","canal":"Direção Concursos","url":"https://www.youtube.com/watch?v=am_ee1mXY7k","tipo":"Aula","temas":[1]},
+        {"titulo":"Interpretação de textos em inglês (aula 2)","canal":"Direção Concursos","url":"https://www.youtube.com/watch?v=T6Jiwgfm_Vg","tipo":"Aula","temas":[1]},
+        {"titulo":"Conectivos do inglês","canal":"Direção Concursos","url":"https://www.youtube.com/watch?v=9gW70aNR8oI","tipo":"Aula","temas":[5]},
+        {"titulo":"Conjunções subordinativas em inglês","canal":"Direção Concursos","url":"https://www.youtube.com/watch?v=tcOiiQl-W8U","tipo":"Aula","temas":[5]},
+        {"titulo":"Pronomes em inglês","canal":"Direção Concursos","url":"https://www.youtube.com/watch?v=-CSByuSIp94","tipo":"Aula","temas":[5]},
+        {"titulo":"Voz passiva em inglês","canal":"English in Brazil (Carina Fragozo)","url":"https://www.youtube.com/watch?v=Kr4tQ-xdAAI","tipo":"Aula","temas":[3]},
+        {"titulo":"Voz passiva em inglês (passive voice)","canal":"Inglês Minuto","url":"https://www.youtube.com/watch?v=QRmi79pe57Q","tipo":"Aula","temas":[3]},
+        {"titulo":"Verbos modais (modal verbs)","canal":"English in Brazil (Carina Fragozo)","url":"https://www.youtube.com/watch?v=IJ5nqhFaqoY","tipo":"Aula","temas":[4]},
+        {"titulo":"Modal verbs","canal":"Teacher Elza","url":"https://www.youtube.com/watch?v=cBiEV9jLmxc","tipo":"Aula","temas":[4]},
+        {"titulo":"32 phrasal verbs","canal":"English in Brazil (Carina Fragozo)","url":"https://www.youtube.com/watch?v=o7S2lbZ3Y7w","tipo":"Aula","temas":[6]},
+        {"titulo":"25 phrasal verbs mais úteis","canal":"Teacher Elza","url":"https://www.youtube.com/watch?v=g53vcE5FSAQ","tipo":"Aula","temas":[6]}
       ]
     },
     {
       "numero": 13,
+      "temas": ["Lei Orgânica de Porto Alegre: organização do Município e servidores","Câmara Municipal e processo legislativo na Lei Orgânica","Poder Executivo, tributos e orçamentos na Lei Orgânica","Legislação municipal sobre servidores e entidades públicas","Ética, probidade e improbidade na Administração Pública","Regimento Interno da Câmara Municipal","LC 611/2009 e LC 133/1985","Orçamento na Lei Orgânica: emendas, prazos, vedações e publicidade","Ordem econômica, serviços, transporte, ciência e turismo","Cidadania, consumidor, segurança, saúde e assistência social","Educação, desporto, cultura e questão indígena","Política urbana, função social, plano diretor, saneamento e habitação","Meio ambiente, disposição final e Ato das Disposições Transitórias","Competências, previdência, organização do Executivo e participação","Estatuto (LC 133): do concurso à estabilidade","Estatuto (LC 133): função gratificada, vacância, tempo de serviço, férias e remuneração","Estatuto (LC 133): licenças, licença-prêmio e disponibilidade","Estatuto (LC 133): petição, acumulação, deveres, proibições e penas","Estatuto (LC 133): sindicância, inquérito administrativo e revisão"],
       "videos": [
-        {
-          "titulo": "Aulão de Lei Orgânica de Porto Alegre",
-          "canal": "Meu Preparatório",
-          "url": "https://www.youtube.com/watch?v=BAfH9i6-r34",
-          "tipo": "Aula avulsa"
-        },
-        {
-          "titulo": "Lei Orgânica de Porto Alegre, aula 01",
-          "canal": "Gustavo Fregapani",
-          "url": "https://www.youtube.com/watch?v=-VDhzmZ4K2s",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Aulão de Lei Orgânica de Porto Alegre","canal":"Meu Preparatório","url":"https://www.youtube.com/watch?v=BAfH9i6-r34","tipo":"Aula avulsa"},
+        {"titulo":"Lei Orgânica de Porto Alegre, aula 01","canal":"Gustavo Fregapani","url":"https://www.youtube.com/watch?v=-VDhzmZ4K2s","tipo":"Aula avulsa","temas":[1]},
+        {"titulo":"Estatuto dos funcionários de Porto Alegre (LC 133/85)","canal":"Alternativa Certa Concursos","url":"https://www.youtube.com/watch?v=i4-JhgGyex0","tipo":"Aula","temas":[15]},
+        {"titulo":"LC 133/85: formas de provimento","canal":"Alternativa Certa Concursos","url":"https://www.youtube.com/watch?v=O57eYtdRXJM","tipo":"Aula","temas":[15]},
+        {"titulo":"Estatuto dos funcionários de Porto Alegre, aula 01","canal":"Gustavo Fregapani","url":"https://www.youtube.com/watch?v=iTJja8AaIH8","tipo":"Aula","temas":[15]},
+        {"titulo":"Estatuto dos funcionários de Porto Alegre, aula 01","canal":"Professor Alberto Magno","url":"https://www.youtube.com/watch?v=OdADXM2haGE","tipo":"Aula","temas":[15]},
+        {"titulo":"Lei Orgânica de Porto Alegre, arts. 1º a 21","canal":"Gustavo Fregapani","url":"https://www.youtube.com/watch?v=qyhF6s9fQjA","tipo":"Aula","temas":[1,14]},
+        {"titulo":"Lei Orgânica de Porto Alegre, aula para concurso","canal":"Professor Flávio Santos","url":"https://www.youtube.com/watch?v=y4HZIAlBIRg","tipo":"Aula"}
+      ]
+    },
+    {
+      "numero": 14,
+      "temas": ["Ruby: fundamentos, paradigmas e controle","Ruby: arrays, hashes, metaprogramação, gems e API","Ruby on Rails: MVC, rotas, Active Record, migrations e ambientes","VueJS: templates, diretivas, componentes e reatividade","ReactJS: JSX, props, estado e Hooks","XML-RPC: chamadas remotas com XML e HTTP","JavaScript: conceitos e estruturas de controle"],
+      "videos": [
+        {"titulo":"Curso de Ruby para iniciantes","canal":"Noob Code","url":"https://www.youtube.com/playlist?list=PLnV7i1DUV_zOit4a_tEDf1_PcRd25dL7e","tipo":"Curso em playlist","temas":[1]},
+        {"titulo":"Arrays (vetores ou listas) em Ruby","canal":"Noob Code","url":"https://www.youtube.com/watch?v=rzjppPOYeng","tipo":"Aula","temas":[2]},
+        {"titulo":"Hashes em Ruby","canal":"Noob Code","url":"https://www.youtube.com/watch?v=f70qqisoX44","tipo":"Aula","temas":[2]},
+        {"titulo":"Ruby on Rails para iniciantes","canal":"Noob Code","url":"https://www.youtube.com/playlist?list=PLnV7i1DUV_zP6BV1xoy0TV5IkPcYtz6rx","tipo":"Curso em playlist","temas":[3]},
+        {"titulo":"Rails: primeiro CRUD (model, view e controller)","canal":"Noob Code","url":"https://www.youtube.com/watch?v=taRg0GB-Ses","tipo":"Aula","temas":[3]},
+        {"titulo":"Rails: views e rotas","canal":"Noob Code","url":"https://www.youtube.com/watch?v=Da4xLvgQjEA","tipo":"Aula","temas":[3]},
+        {"titulo":"Rails: associações belongs_to, has_many e has_one","canal":"Noob Code","url":"https://www.youtube.com/watch?v=ksTDe8owvfU","tipo":"Aula","temas":[3]},
+        {"titulo":"Vue.js do jeito ninja (curso)","canal":"Tiago Matos","url":"https://www.youtube.com/playlist?list=PLcoYAcR89n-qq1vGRbaUiV6Q9puy0qigW","tipo":"Curso em playlist","temas":[4]},
+        {"titulo":"Curso React para iniciantes","canal":"Serliv - Daniel Tapias Morales","url":"https://www.youtube.com/playlist?list=PL1dUY2RYa2RhOeNNC7NUpL1urJOX3QJcz","tipo":"Curso em playlist","temas":[5]},
+        {"titulo":"JavaScript #01: o que é capaz de fazer","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=Ptbk2af68e8","tipo":"Aula","temas":[7]},
+        {"titulo":"JavaScript #05: variáveis e tipos primitivos","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=Vbabsye7mWo","tipo":"Aula","temas":[7]},
+        {"titulo":"JavaScript #11: condições, parte 1","canal":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=cOdG4eACN2A","tipo":"Aula","temas":[7]}
+      ]
+    },
+    {
+      "numero": 15,
+      "temas": ["NPS e RADIUS: quem pode entrar na rede","XCP-ng: virtualização com o hipervisor Xen","NPS na prática: instalar, configurar, registrar e auditar","XCP-ng na prática: instalação, redes, comandos, migração e backup"],
+      "videos": [
+        {"titulo":"NPS e RADIUS, episódio 1: visão completa do ambiente","canal":"Fabio Guimaraes","url":"https://www.youtube.com/watch?v=5Kk9MxM8R8k","tipo":"Aula","temas":[1,3]},
+        {"titulo":"Configurando o NPS como servidor RADIUS","canal":"SecInfra - Matheus Azzi","url":"https://www.youtube.com/watch?v=lvlCjCKgyGo","tipo":"Aula","temas":[1,3]},
+        {"titulo":"Curso de virtualização com XCP-ng: apresentação","canal":"Bahia Linux","url":"https://www.youtube.com/watch?v=HKF_EEmCap0","tipo":"Aula","temas":[2,4]},
+        {"titulo":"Proxmox e alta disponibilidade com XCP-ng","canal":"Infra Antenada","url":"https://www.youtube.com/watch?v=b-53jMRqYc0","tipo":"Aula","temas":[4]}
+      ]
+    },
+    {
+      "numero": 16,
+      "temas": ["LDAP: o serviço de diretório","Servidores web: Apache HTTP Server e Nginx","TELNET e CVS","LDAP na prática: comandos, URL, controle de acesso, réplica e Active Directory","Apache na prática: seções, acesso, autenticação, logs e balanceamento","Nginx na prática: location, arquivos, redirecionamento, proxy e limites","TELNET a fundo: NVT, comandos, negociação e comparação com SSH","CVS a fundo: repositório, estados, ramos, mesclagem e acesso remoto"],
+      "videos": [
+        {"titulo":"O que é LDAP e OpenLDAP","canal":"Mateus Muller","url":"https://www.youtube.com/watch?v=l8BwMlPRMF8","tipo":"Aula","temas":[1]},
+        {"titulo":"Configurando um servidor LDAP com autenticação","canal":"Mateus Muller","url":"https://www.youtube.com/watch?v=uaxGJs48nSY","tipo":"Aula","temas":[4]},
+        {"titulo":"Configurando OpenLDAP do zero e integrando clientes","canal":"Base Efetiva","url":"https://www.youtube.com/watch?v=6-4ur0Qm1PQ","tipo":"Aula","temas":[4]},
+        {"titulo":"Apache, Nginx e IIS para concursos","canal":"Questonauta - Concursos de TI","url":"https://www.youtube.com/watch?v=8OQIvM0NuyY","tipo":"Aula","temas":[2]},
+        {"titulo":"NGINX: proxy reverso e balanceamento de carga","canal":"Fabricio Veronez","url":"https://www.youtube.com/watch?v=M9TwcTb5nFk","tipo":"Aula","temas":[6]},
+        {"titulo":"Configurando o NGINX: segurança e desempenho","canal":"Wesley Milan","url":"https://www.youtube.com/watch?v=WeoZ4Ego1vs","tipo":"Aula","temas":[6]},
+        {"titulo":"Telnet, SSH, RDP e VNC para concursos","canal":"Professor Alê","url":"https://www.youtube.com/watch?v=k9UT_fVbdxs","tipo":"Aula","temas":[3,7]},
+        {"titulo":"Telnet e SSH","canal":"Dicionário de Informática","url":"https://www.youtube.com/watch?v=WKYHWy4daXg","tipo":"Aula","temas":[3,7]},
+        {"titulo":"Controle de versão: CVS","canal":"L C G","url":"https://www.youtube.com/watch?v=lwS7XelxGF0","tipo":"Aula","temas":[3,8]},
+        {"titulo":"Git, SVN e CVS: a evolução do controle de versão","canal":"José Programador","url":"https://www.youtube.com/watch?v=EMhYZ3Lkx5M","tipo":"Aula","temas":[8]},
+        {"titulo":"Configurar virtual host no Apache (Linux)","canal":"Professor Adeilson Cardoso","url":"https://www.youtube.com/watch?v=9IXLsZMD244","tipo":"Aula","temas":[5]},
+        {"titulo":"Virtual hosts no Apache: 2 sites em 1 servidor","canal":"Aprenda IT","url":"https://www.youtube.com/watch?v=7u9SWVC1gb0","tipo":"Aula","temas":[5]}
       ]
     },
     {
       "numero": 17,
+      "temas": ["XP (Extreme Programming): valores, práticas, papéis e Scrum","Mapeamento objeto-relacional (ORM)","XP na prática: histórias, estimativas, velocidade e rotina da equipe","ORM na prática: entidades JPA, ciclo de vida, consultas e concorrência"],
       "videos": [
-        {
-          "titulo": "Extreme Programming (XP): aula demonstrativa",
-          "canal": "DevMedia",
-          "url": "https://www.youtube.com/watch?v=HO6u2WpbPgg",
-          "tipo": "Aula avulsa"
-        }
+        {"titulo":"Extreme Programming (XP): aula demonstrativa","canal":"DevMedia","url":"https://www.youtube.com/watch?v=HO6u2WpbPgg","tipo":"Aula avulsa"},
+        {"titulo":"Programação extrema (XP)","canal":"UNIVESP","url":"https://www.youtube.com/watch?v=hF50lDTLYpo","tipo":"Aula","temas":[1,3]},
+        {"titulo":"O que é o mapeamento objeto-relacional","canal":"AlgaWorks","url":"https://www.youtube.com/watch?v=2HCxcX0ruJ8","tipo":"Aula","temas":[2,4]}
       ]
     }
   ]
