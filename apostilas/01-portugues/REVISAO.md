@@ -231,3 +231,10 @@ on-line (só regência e defectivos) e Manual de Redação Administrativa da ALE
 - Corrigidos: P224, P226, P228, P236 (linha citada), P249 e P268; comentários em que parte da explicação da certa tinha virado marcador.
 - Novo teste `apostilas/test/textos-base.test.mjs`: trecho citado com número de linha tem de existir no texto.
 - Caps. 07, 10 e 15 corrigidos; esquemas SVG nas seções novas dos caps. 01, 07, 09, 10, 13, 14 e 17.
+
+## 26/12/2026: ajustes
+
+- P061, P064 e P185: a certa deixou de ser a alternativa mais longa.
+- P089: a alternativa certa trocada por uma sem leitura ambígua de "mesmo".
+- P105: distrator de crase discutível trocado por um erro claro (crase antes de verbo).
+- Cap. 06: quadro "errado → certo" com o que o próprio capítulo já ensina.

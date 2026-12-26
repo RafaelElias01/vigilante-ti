@@ -394,3 +394,7 @@ Relatório: `docs/auditorias/auditoria-04.md`. Escrita por 5 professores (Opus) 
 - Motivo da anulação da Q17 (Analista Jurídico): o gabarito oficial confirma a anulação; o motivo vem da auditoria do projeto.
 - pcisig.com não abriu daqui; taxas PCIe conferidas na Intel, na Kingston e em apresentação de diretor da PCI-SIG.
 - O PDF impresso não foi visto página a página.
+
+## 26/12/2026
+
+- I135 a I138 e I194: tamanho das alternativas equilibrado (a certa não é mais a mais longa).
