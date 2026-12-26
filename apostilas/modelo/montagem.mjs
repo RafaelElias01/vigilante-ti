@@ -69,11 +69,20 @@ export const semExport = (codigo) => codigo.replace(/^export /gm, '');
 export const emScript = (valor) => JSON.stringify(valor).replace(/</g, '\\u003c');
 
 // Simulado: com banco em claro (para conferir) ou cifrado (o que vai para a página).
-export async function montarSimulado(titulo, { banco = null, cifrado = null }) {
+// Refazer erros (revisao.mjs e .css), igual no simulado e no banco.
+async function comRevisao(html) {
+  const codigo = semExport(await modelo('revisao.mjs'));
+  const css = await modelo('revisao.css');
+  return html.replace('__REVISAO__', () => codigo).replace('/*__REVISAO_CSS__*/', () => css);
+}
+
+// "numero" é o da apostila: a fila de revisão usa o mesmo id que o banco (NN-id).
+export async function montarSimulado(titulo, { numero, banco = null, cifrado = null }) {
   const sorteio = semExport(await modelo('sorteio.mjs'));
   const cofre = semExport(await modelo('cofre.mjs'));
-  return (await modelo('simulado.html'))
+  return (await comRevisao(await modelo('simulado.html')))
     .replaceAll('__TITULO__', titulo)
+    .replace('__PREFIXO__', () => emScript(`${doisDigitos(numero)}-`))
     .replace('__SORTEIO__', () => sorteio)
     .replace('__COFRE__', () => cofre)
     .replace('__BANCO__', () => emScript(banco))
@@ -84,7 +93,7 @@ export async function montarSimulado(titulo, { banco = null, cifrado = null }) {
 export async function montarPaginaBanco(dados, { banco = null, cifrado = null }) {
   const sorteio = semExport(await modelo('sorteio.mjs'));
   const cofre = semExport(await modelo('cofre.mjs'));
-  return (await modelo('banco.html'))
+  return (await comRevisao(await modelo('banco.html')))
     .replaceAll('__TITULO__', dados.titulo)
     .replaceAll('__ID__', dados.id)
     .replace('__SORTEIO__', () => sorteio)

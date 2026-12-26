@@ -15,7 +15,7 @@ export async function origemDe(arquivos) {
 
 export async function origem(pasta) {
   const capitulos = (await readdir(path.join(RAIZ, pasta, 'capitulos'))).filter((n) => n.endsWith('.html')).sort().map((n) => `${pasta}/capitulos/${n}`);
-  const arquivos = [...capitulos, `${pasta}/questoes.json`, 'modelo/montagem.mjs', 'chave.json', 'modelo/estilo.css', 'modelo/simulado.html', 'modelo/sorteio.mjs', 'modelo/cofre.mjs'];
+  const arquivos = [...capitulos, `${pasta}/questoes.json`, 'modelo/montagem.mjs', 'chave.json', 'modelo/estilo.css', 'modelo/simulado.html', 'modelo/sorteio.mjs', 'modelo/cofre.mjs', 'modelo/revisao.mjs', 'modelo/revisao.css'];
   const hash = createHash('sha256');
   const { numero, titulo } = APOSTILAS.find((a) => a.pasta === pasta) ?? {};
   if (!numero) throw new Error(`apostila fora do catálogo: ${pasta}`);

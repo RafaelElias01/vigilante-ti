@@ -109,6 +109,8 @@ export function arquivosDoBanco(id, classificacao) {
     'modelo/banco.html',
     'modelo/cofre.mjs',
     'modelo/sorteio.mjs',
+    'modelo/revisao.mjs',
+    'modelo/revisao.css',
     'chave.json',
   ];
 }

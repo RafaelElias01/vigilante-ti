@@ -1,0 +1,16 @@
+/* Quadro "Refazer erros": uma cor por caixa; o número grande diz quantas questões há nela. */
+#revisao{margin:1.25rem 0;padding:1.25rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao)}
+#revisao .caixas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.9rem 0;padding:0;list-style:none}
+#revisao .caixas li{display:flex;flex-direction:column;align-items:center;padding:.6rem .4rem;border:2px solid currentColor;border-radius:.8rem;text-align:center;line-height:1.3}
+#revisao .caixas strong{font-size:2rem;line-height:1.2}
+#revisao .um{background:var(--erro-fundo);color:var(--erro)}
+#revisao .sete{background:var(--atencao-fundo);color:var(--atencao)}
+#revisao .trinta{background:var(--acento-fundo);color:var(--acento)}
+#revisao .ok{background:var(--ok-fundo);color:var(--ok)}
+#revisao button{width:100%}
+#revisao button:disabled{border-color:var(--borda);background:var(--borda);color:var(--texto);cursor:default}
+#revisao p{margin:.75rem 0 0;color:var(--suave)}
+:root{--atencao:#6b4a00;--atencao-fundo:#fff1bf}
+@media screen and (prefers-color-scheme:dark){:root{--atencao:#ffdb7a;--atencao-fundo:#3d2f08}}
+@media (min-width:600px){#revisao .caixas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media print{#revisao{display:none}}

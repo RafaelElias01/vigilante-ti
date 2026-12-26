@@ -86,6 +86,7 @@ button:disabled{border-color:var(--borda);background:var(--borda);color:var(--su
 .selos .dificil{color:var(--erro);font-weight:600}
 fieldset .linha{margin-top:1rem}
 .esquema{display:block;width:100%;max-width:640px;height:auto;margin:1rem 0 0;border:1px solid var(--borda);border-radius:.7rem;background:#fff}
+/*__REVISAO_CSS__*/
 [hidden]{display:none!important}
 @media (min-width:600px){fieldset{padding:1.5rem 1.75rem}#filtros{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1024px){
@@ -121,6 +122,7 @@ fieldset .linha{margin-top:1rem}
 <label class="largo">Buscar no texto <input id="f-busca" type="search" placeholder="Ex.: RAID, crase, chave estrangeira"></label>
 </form>
 <div class="coluna">
+<section id="revisao"></section>
 <p class="dica" id="sobre-origem"></p>
 <div class="linha estado"><p id="resumo" role="status"></p><button type="button" class="leve" id="sortear">Embaralhar</button><button type="button" class="leve" id="zerar">Apagar meu histórico</button></div>
 <div id="lista"></div>
@@ -143,6 +145,7 @@ fieldset .linha{margin-top:1rem}
 }
 __SORTEIO__
 __COFRE__
+__REVISAO__
 let BANCO = __BANCO__;
 const CIFRADO = __CIFRADO__;
 const POR_PAGINA = 10;
@@ -184,7 +187,7 @@ function montarFiltros() {
   opcoes($('f-origem'), [['', 'Todas'], ['inedita', `Inéditas (${conta((q) => q.origem === 'inedita')})`], ['ja-caiu', `Já caíram em prova (${conta((q) => q.origem === 'ja-caiu')})`]]);
   opcoes($('f-dificuldade'), [['', 'Todas'], ...['facil', 'media', 'dificil'].map((d) => [d, `${NOMES[d]} (${conta((q) => q.dificuldade === d)})`])]);
   opcoes($('f-fonte'), [['', 'Todas'], ['banco', `Só as novas, com esquema (${conta((q) => !q.apostila)})`], ...BANCO.apostilas.filter((a) => conta((q) => q.apostila === a.numero)).map((a) => [String(a.numero), `Apostila ${String(a.numero).padStart(2, '0')} · ${a.titulo}`])]);
-  opcoes($('f-situacao'), [['', 'Todas'], ['nao', 'Ainda não respondi'], ['errei', 'Errei da última vez'], ['acertei', 'Acertei da última vez']]);
+  opcoes($('f-situacao'), [['', 'Todas'], ['refazer', 'Para refazer hoje'], ['nao', 'Ainda não respondi'], ['errei', 'Errei da última vez'], ['acertei', 'Acertei da última vez']]);
   const jaCaiu = conta((q) => q.origem === 'ja-caiu');
   $('sobre-origem').textContent = jaCaiu
     ? '"Já caiu" marca só questão de prova real com gabarito oficial conferido; o comentário traz banca, ano e prova.'
@@ -209,6 +212,7 @@ function filtrar() {
     if (f.fonte === 'banco' && q.apostila) return false;
     if (f.fonte && f.fonte !== 'banco' && String(q.apostila) !== f.fonte) return false;
     const h = historico.dados[q.id];
+    if (f.situacao === 'refazer' && !vencida(filaDeRevisao.dados[q.id], diaDeHoje())) return false;
     if (f.situacao === 'nao' && h !== undefined) return false;
     if (f.situacao === 'errei' && h !== 0) return false;
     if (f.situacao === 'acertei' && h !== 1) return false;
@@ -247,8 +251,8 @@ function cartao(q, n) {
   botao.type = 'button';
   botao.disabled = true; // só responde quem marcou uma alternativa
   caixa.addEventListener('change', () => { botao.disabled = false; });
-  if (historico.dados[q.id] !== undefined) {
-    // Já respondida: vale só a 1ª resposta (use "Zerar histórico" para refazer).
+  if (historico.dados[q.id] !== undefined && !vencida(filaDeRevisao.dados[q.id], diaDeHoje())) {
+    // Já respondida: vale só a 1ª resposta, até chegar o dia de refazer.
     caixa.querySelectorAll('input').forEach((i) => (i.disabled = true));
     botao.textContent = historico.dados[q.id] === 1 ? 'Você já acertou esta' : 'Você já errou esta';  }
   const linha = el('div', undefined, 'linha');
@@ -266,6 +270,8 @@ function cartao(q, n) {
     const acertou = Number(marcada.value) === certa;
     if (!acertou) rotulos[Number(marcada.value)].className = 'alt errada';
     historico.gravar(q.id, acertou);
+    filaDeRevisao.anotar(q.id, acertou);
+    quadro();
     const texto = acertou ? 'Você acertou.' : `Você marcou ${LETRAS[Number(marcada.value)]}. Resposta certa: ${LETRAS[certa]}.`;
     resumo();
     const resposta = el('div', undefined, 'resposta');
@@ -285,7 +291,16 @@ function cartao(q, n) {
   });
   return caixa;
 }
+const quadro = () => desenharRevisao($('revisao'), BANCO.questoes.map((q) => q.id), refazer);
+function refazer() {
+  $('filtros').reset();
+  atualizarItens();
+  $('f-situacao').value = 'refazer';
+  filtrar();
+  $('resumo').scrollIntoView({ block: 'start' });
+}
 function mostrar() {
+  quadro();
   resumo();
   const total = Math.max(1, Math.ceil(filtradas.length / POR_PAGINA));
   const parte = filtradas.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA);
@@ -305,6 +320,11 @@ function sortearOrdem() {
 }
 function iniciar() {
   historico.carregar();
+  // Erros anteriores a este quadro entram na fila já para hoje.
+  filaDeRevisao.mudar((fila) => {
+    const antigos = BANCO.questoes.filter((q) => historico.dados[q.id] === 0 && !fila[q.id]);
+    return { ...fila, ...Object.fromEntries(antigos.map((q) => [q.id, { etapa: 0, dia: diaDeHoje() }])) };
+  });
   sortearOrdem();
   montarFiltros();
   $('f-materia').addEventListener('change', () => { atualizarItens(); filtrar(); });
@@ -312,7 +332,7 @@ function iniciar() {
   $('f-busca').addEventListener('input', filtrar);
   $('filtros').addEventListener('submit', (e) => e.preventDefault());
   $('sortear').addEventListener('click', () => { sortearOrdem(); filtrar(); });
-  $('zerar').addEventListener('click', () => { historico.zerar(); filtrar(); });
+  $('zerar').addEventListener('click', () => { historico.zerar(); filaDeRevisao.esquecer(BANCO.questoes.map((q) => q.id)); filtrar(); });
   $('anterior').addEventListener('click', () => irPara(pagina - 1));
   $('proxima').addEventListener('click', () => irPara(pagina + 1));
   filtrar();
