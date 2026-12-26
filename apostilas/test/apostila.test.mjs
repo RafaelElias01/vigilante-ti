@@ -10,7 +10,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 import { APOSTILAS } from '../catalogo.mjs';
 import { problemasDeEquilibrio, problemasDeTamanhoPorCapitulo } from '../modelo/equilibrio.mjs';
-import { conferirCapitulo, gerar, paginasDoPdf, publicar } from '../gerar.mjs';
+import { conferirCapitulo, gerar, nomeDoBanco, paginasDoPdf, publicar } from '../gerar.mjs';
 import { abrir, abrirPrivada, criarChave } from '../modelo/cofre.mjs';
 import { citaPosicao, sortear, validarBanco } from '../modelo/sorteio.mjs';
 
@@ -267,5 +267,74 @@ test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, as
     await navegador.close();
     servidor.close();
     await rm(pasta, { recursive: true, force: true });
+  }
+});
+
+// Refazer erros: a errada entra na caixa de 1 dia; no dia marcado volta, e acertando avança.
+test('refazer erros no simulado e no banco', { timeout: 120000 }, async () => {
+  feitos ??= await gerar();
+  const simulado = path.resolve(feitos[0].arqSimulado);
+  const navegador = await chromium.launch();
+  try {
+    const abrirPagina = async (arquivo, tema) => {
+      const contexto = await navegador.newContext({ viewport: { width: 360, height: 800 }, colorScheme: tema });
+      const pagina = await contexto.newPage();
+      const erros = [];
+      pagina.on('pageerror', (e) => erros.push(e.message));
+      await pagina.goto(pathToFileURL(arquivo).href);
+      const caixa = async (nome) => Number(await pagina.textContent(`#revisao .${nome} strong`));
+      // Faz de conta que o dia marcado chegou.
+      const chegouODia = async () => {
+        await pagina.evaluate(() => {
+          const fila = JSON.parse(localStorage.getItem('vigilante-revisao'));
+          for (const item of Object.values(fila)) item.dia = '2000-01-01';
+          localStorage.setItem('vigilante-revisao', JSON.stringify(fila));
+        });
+        await pagina.reload();
+      };
+      return { contexto, pagina, erros, caixa, chegouODia };
+    };
+
+    for (const tema of ['light', 'dark']) {
+      const s = await abrirPagina(simulado, tema);
+      const responder = async (desvio, quantas) => {
+        const certas = await s.pagina.evaluate(() => atual.map((q) => q.correta));
+        for (let n = 0; n < quantas; n++) await s.pagina.locator(`input[name=q${n}]`).nth((certas[n] + desvio) % 5).check();
+        await s.pagina.click('#corrigir');
+      };
+      assert.ok(await s.pagina.locator('#revisao button').isDisabled());
+      await responder(1, 2);
+      assert.equal(await s.caixa('um'), 2);
+      await s.chegouODia();
+      await s.pagina.click('#revisao button');
+      assert.equal(await s.pagina.locator('#prova fieldset').count(), 2);
+      await responder(0, 2);
+      assert.equal(await s.caixa('um'), 0);
+      assert.equal(await s.caixa('sete'), 2);
+      const axe = await new AxeBuilder({ page: s.pagina }).analyze();
+      assert.deepEqual([...s.erros, ...axe.violations.map((v) => v.id)], [], tema);
+      await s.contexto.close();
+    }
+
+    const b = await abrirPagina(path.join(path.dirname(simulado), nomeDoBanco('pge-rs')), 'light');
+    // As alternativas saem embaralhadas: marca a primeira de cada uma e conta as erradas.
+    const cartoes = b.pagina.locator('#lista fieldset');
+    for (let n = 0; n < await cartoes.count(); n++) {
+      await cartoes.nth(n).locator('input').first().check();
+      await cartoes.nth(n).locator('button').click();
+    }
+    const erradas = await b.pagina.locator('#lista label.errada').count();
+    assert.ok(erradas > 0);
+    assert.equal(await b.caixa('um'), erradas);
+    await b.chegouODia();
+    await b.pagina.click('#revisao button');
+    assert.equal(await b.pagina.inputValue('#f-situacao'), 'refazer');
+    assert.match(await b.pagina.textContent('#resumo'), new RegExp(`^${erradas} questões`));
+    assert.equal(await cartoes.first().locator('input:disabled').count(), 0, 'a questão do dia veio travada');
+    const axe = await new AxeBuilder({ page: b.pagina }).analyze();
+    assert.deepEqual([...b.erros, ...axe.violations.map((v) => v.id)], []);
+    await b.contexto.close();
+  } finally {
+    await navegador.close();
   }
 });

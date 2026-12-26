@@ -92,7 +92,7 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
     }
     await writeFile(path.join(destino, cifrado), await cifrar(await readFile(f.arqPdf), chave));
     const dados = paraB64(await cifrar(new TextEncoder().encode(JSON.stringify(f.banco)), chave));
-    await writeFile(path.join(destino, simulado), paraPublicar(await montarSimulado(f.apostila.titulo, { cifrado: { chave, dados } })), 'utf8');
+    await writeFile(path.join(destino, simulado), paraPublicar(await montarSimulado(f.apostila.titulo, { numero: f.apostila.numero, cifrado: { chave, dados } })), 'utf8');
     lista.push({
       numero: f.apostila.numero,
       titulo: f.apostila.titulo,
@@ -174,7 +174,7 @@ export async function gerar() {
       await pagina.close();
 
       const arqSimulado = path.join(saida, `Simulado-${doisDigitos(apostila.numero)}-${apostila.pasta.slice(3)}.html`);
-      await writeFile(arqSimulado, await montarSimulado(apostila.titulo, { banco: questoes }), 'utf8');
+      await writeFile(arqSimulado, await montarSimulado(apostila.titulo, { numero: apostila.numero, banco: questoes }), 'utf8');
       feitos.push({ apostila, arqPdf, arqSimulado, paginas, capitulos: capitulos.length, questoes: questoes.length, banco: questoes });
     }
     // Banco em claro, para conferir no navegador.

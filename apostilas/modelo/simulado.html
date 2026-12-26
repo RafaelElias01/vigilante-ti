@@ -76,6 +76,7 @@ html{scroll-padding-bottom:6rem}
 .barra{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:0 -1.25rem;padding:.75rem 1.25rem;border-top:1px solid var(--borda);background:var(--fundo)}
 #placar{margin:0;font-size:1.2rem;font-weight:750}
 #gabarito{display:none}
+/*__REVISAO_CSS__*/
 [hidden]{display:none!important}
 @media (min-width:600px){fieldset{padding:1.5rem 1.75rem}}
 @media print{
@@ -113,6 +114,7 @@ html{scroll-padding-bottom:6rem}
 <p id="aviso" role="alert"></p>
 </form>
 <div id="conteudo">
+<section id="revisao"></section>
 <div class="controles">
 <label for="qtd">Questões <select id="qtd"><option>10</option><option selected>30</option><option>50</option><option value="9999">Todas</option></select></label>
 <button type="button" class="leve" id="novo">Novo simulado</button>
@@ -142,6 +144,8 @@ html{scroll-padding-bottom:6rem}
 }
 __SORTEIO__
 __COFRE__
+__REVISAO__
+const PREFIXO = __PREFIXO__;
 let BANCO = __BANCO__;
 const CIFRADO = __CIFRADO__;
 const LETRAS = 'ABCDE';
@@ -152,8 +156,20 @@ const el = (tag, texto, classe) => {
   if (classe) e.className = classe;
   return e;
 };
+const quadro = () => desenharRevisao(document.getElementById('revisao'), BANCO.map((q) => PREFIXO + q.id), refazer);
+// Só as questões marcadas para hoje.
+function refazer(ids) {
+  const deHoje = BANCO.filter((q) => ids.includes(PREFIXO + q.id));
+  montar(sortear(deHoje, deHoje.length));
+  document.getElementById('placar').textContent = `Revisão de hoje: ${deHoje.length} para refazer.`;
+  document.getElementById('prova').scrollIntoView({ block: 'start' });
+}
 function novo() {
-  atual = sortear(BANCO, Number(document.getElementById('qtd').value));
+  montar(sortear(BANCO, Number(document.getElementById('qtd').value)));
+}
+function montar(questoes) {
+  atual = questoes;
+  quadro();
   const prova = document.getElementById('prova');
   const gabarito = document.getElementById('gabarito');
   prova.replaceChildren();
@@ -186,9 +202,15 @@ function corrigir() {
     if (marcada && Number(marcada.value) === q.correta) certas++;
     else if (marcada) rotulos[Number(marcada.value)].className = 'errada';
     caixa.querySelector('.comentario')?.remove();
+    // Só a 1ª correção de cada prova entra na fila: depois o gabarito já está à vista.
+    if (marcada && !q.anotada) {
+      q.anotada = true;
+      filaDeRevisao.anotar(PREFIXO + q.id, Number(marcada.value) === q.correta);
+    }
     const resultado = marcada && Number(marcada.value) === q.correta ? 'Você acertou.' : `Resposta certa: ${LETRAS[q.correta]}.`;
     caixa.append(el('p', `${resultado}\n${q.comentario}`, 'comentario'));
   });
+  quadro();
   document.getElementById('placar').textContent = `Você acertou ${certas} de ${atual.length}.`;
   document.getElementById('placar').scrollIntoView({ block: 'nearest' });
 }

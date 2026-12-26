@@ -62,6 +62,7 @@ Cada pasta tem capítulos HTML, `questoes.json`, `FONTES.md` (fonte de cada fato
 - Gabarito sem padrão e certa mais longa em no máximo 1/3 de cada capítulo (`modelo/equilibrio.mjs`); da 14 em diante, `test/previas.test.mjs` confere também o comentário.
 - Apostila nova: entrar em `catalogo.mjs` e no concurso dela em `config/concursos.json` (se não for de edital nenhum, na lista `FORA` de `test/concursos.test.mjs`).
 - O que muda o PDF, o simulado ou o banco vai em `apostilas/modelo/montagem.mjs` (entra na impressão digital); `gerar.mjs` só orquestra.
+- Refazer erros (`modelo/revisao.mjs` e `.css`): a questão errada volta em 1, 7 e 30 dias, num quadro colorido no simulado e no banco. A fila fica no `localStorage` do aparelho, com o mesmo id nos dois (`NN-id` da apostila).
 
 ### Publicar
 - Numa branch `apostila/...`, o workflow `apostilas.yml` gera, testa e grava `apostilas/publicado/` na própria branch (dispensa Chromium na máquina). Esse commit do Actions não dispara os testes do PR: mandar um commit vazio depois dele.
