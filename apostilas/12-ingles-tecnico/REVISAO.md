@@ -56,3 +56,7 @@ Continua não verificado: Cambridge, Merriam-Webster, Collins e Wikipedia recusa
 - Capítulos: artigos e preposições, yet e despite, PEP 257, regra do pronome, 403 pela RFC 9110, command not found, trechos de manual, tutorial, README, man page e FAQ, pegadinhas com a banca; frases de frequência apagadas.
 - Comentários explicam a certa e cada errada. Testes em `apostilas/test/apostila12.test.mjs`.
 - Falta: nova revisão às cegas das questões reescritas; esquemas novos não conferidos a olho além do indicado no PR.
+
+## 26/12/2026: resolução às cegas
+
+- As 72 questões foram resolvidas sem ver o gabarito por quem não as escreveu (Sonnet, uma rodada): 72 iguais ao gabarito. Fecha o "falta" da auditoria 12.

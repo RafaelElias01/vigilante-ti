@@ -158,6 +158,7 @@ export async function principal(args = process.argv.slice(2)) {
   const apostilas = JSON.parse(await readFile(path.join(publicado, 'lista.json'), 'utf8'));
   const concursos = JSON.parse(await readFile(path.join(RAIZ, 'config', 'concursos.json'), 'utf8'));
   const previstos = JSON.parse(await readFile(path.join(RAIZ, 'config', 'previstos.json'), 'utf8'));
+  const videos = JSON.parse(await readFile(path.join(RAIZ, 'config', 'videos.json'), 'utf8'));
   await mkdir(path.join(pastaSite, 'apostilas'), { recursive: true });
   for (const a of apostilas) {
     for (const nome of [a.cifrado, a.simulado]) await copyFile(path.join(publicado, nome), path.join(pastaSite, 'apostilas', nome));
@@ -178,7 +179,7 @@ export async function principal(args = process.argv.slice(2)) {
     const banco = bancos.find((b) => b.id === p.id);
     if (banco) banco.provas = p;
   }
-  for (const [nome, html] of Object.entries(gerarSite(resultado, hoje, apostilas, concursos, bancos, previstos))) {
+  for (const [nome, html] of Object.entries(gerarSite(resultado, hoje, apostilas, concursos, bancos, previstos, videos))) {
     await gravarSeguro(path.join(pastaSite, nome), html);
   }
   await gravarSeguro(path.join(pastaSite, 'estilo.css'), ESTILO);

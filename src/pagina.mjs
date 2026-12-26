@@ -85,7 +85,7 @@ ${origem}
 </article>`;
 }
 
-function cartaoApostila(a, nivel) {
+function cartaoApostila(a, nivel, comVideo) {
   const numero = String(a.numero).padStart(2, '0');
   const de = `<span class="oculto"> da apostila de ${escapar(a.titulo)}</span>`;
   return `<article class="cartao">
@@ -93,12 +93,42 @@ function cartaoApostila(a, nivel) {
 <${nivel}>${escapar(a.titulo)}</${nivel}>
 <ul class="fatos"><li>${a.paginas} páginas</li><li>Simulado com ${a.questoes} questões comentadas</li></ul>
 <div class="acoes"><a class="botao" href="apostilas/baixar.html#${a.numero}">Baixar PDF${de}</a>
-<a class="secundario" href="apostilas/${escapar(a.simulado)}">Fazer o simulado${de}</a></div>
+<a class="secundario" href="apostilas/${escapar(a.simulado)}">Fazer o simulado${de}</a>${comVideo ? `\n<a class="secundario" href="videos.html#a${a.numero}">Videoaulas${de}</a>` : ''}</div>
 </article>`;
 }
 
 const AVISO_SENHA = '<p class="nota senha">Os PDFs e os simulados pedem a senha das apostilas.</p>';
-const lista = (apostilas, nivel, avisar = true) => `${avisar ? AVISO_SENHA : ''}<div class="lista">${apostilas.map((a) => cartaoApostila(a, nivel)).join('\n')}</div>`;
+const lista = (apostilas, nivel, avisar = true, comVideo = new Set()) => `${avisar ? AVISO_SENHA : ''}<div class="lista">${apostilas.map((a) => cartaoApostila(a, nivel, comVideo.has(a.numero))).join('\n')}</div>`;
+
+// Videoaulas (config/videos.json): só links do YouTube, abertos no canal de quem publicou.
+const linkDeVideo = (u) => (/^https:\/\/www\.youtube\.com\/(watch\?v=|playlist\?list=)[\w-]+$/.test(u) ? u : null);
+const videosDe = (videos, numero) => (videos?.apostilas.find((x) => x.numero === numero)?.videos ?? []).filter((v) => linkDeVideo(v.url));
+const comVideoaula = (apostilas, videos) => new Set(apostilas.filter((a) => videosDe(videos, a.numero).length).map((a) => a.numero));
+
+function cartaoVideo(v) {
+  const curso = v.url.includes('playlist?list=');
+  return `<article class="cartao${curso ? ' destaque' : ''}">
+<p class="topo"><span class="uf">${escapar(v.tipo)}</span> <span>${escapar(v.canal)}</span></p>
+<h3>${escapar(v.titulo)}</h3>
+<div class="acoes"><a class="botao" href="${escapar(v.url)}" rel="noopener noreferrer">Assistir no YouTube<span class="oculto">: ${escapar(v.titulo)}, ${escapar(v.canal)}</span></a></div>
+</article>`;
+}
+
+function paginaDeVideos(hoje, apostilas, videos) {
+  const com = apostilas.filter((a) => videosDe(videos, a.numero).length);
+  const sem = apostilas.filter((a) => !videosDe(videos, a.numero).length);
+  const nome = (a) => `Apostila ${String(a.numero).padStart(2, '0')}: ${escapar(a.titulo)}`;
+  return moldura({
+    titulo: 'Videoaulas por matéria - Vigilante TI',
+    hoje,
+    interna: true,
+    atalhos: '<a href="index.html#apostilas">Voltar às apostilas</a>',
+    miolo: `<section class="bloco" aria-labelledby="t-videos"><h1 id="t-videos">Videoaulas por matéria</h1>
+<p class="nota">Aulas gratuitas no YouTube, a maioria no canal do próprio cursinho. Links vistos em ${dataBr(videos.conferidoEm)}; as aulas não foram assistidas nem conferidas. Cartão azul é curso completo.</p>
+<ul class="links">${com.map((a) => `<li><a href="#a${a.numero}">${nome(a)}</a></li>`).join('')}</ul></section>
+${com.map((a) => `<section class="bloco" id="a${a.numero}" aria-labelledby="t-a${a.numero}"><h2 id="t-a${a.numero}">${nome(a)}</h2><div class="grade">${videosDe(videos, a.numero).map(cartaoVideo).join('\n')}</div></section>`).join('\n')}${sem.length ? `\n<section class="bloco" aria-labelledby="t-sem"><h2 id="t-sem">Ainda sem videoaula</h2><ul class="links">${sem.map((a) => `<li>${nome(a)}</li>`).join('')}</ul></section>` : ''}`,
+  });
+}
 
 // Nome do arquivo da página de cada vaga: o fim do endereço da notícia.
 export function paginasDosConcursos(lista) {
@@ -203,21 +233,22 @@ function cartoesDePreparo(apostilas, concursos, bancos = []) {
   return `<div class="grade">${cartoes.join('\n')}</div>`;
 }
 
-function blocosPorConcurso(apostilas, concursos, bancos = []) {
+function blocosPorConcurso(apostilas, concursos, bancos = [], comVideo = new Set()) {
   const usadas = new Set(concursos.flatMap((c) => c.apostilas));
   const outras = apostilas.filter((a) => !usadas.has(a.numero));
   const resto = outras.length
     ? `<section class="sub-bloco" aria-labelledby="c-outras"><h3 class="concurso" id="c-outras">Outras matérias ${conta(outras.length, 'apostilas')}</h3>
-<p class="nota">Não fazem parte do edital acima.</p>${lista(outras, 'h4')}</section>`
+<p class="nota">Não fazem parte do edital acima.</p>${lista(outras, 'h4', true, comVideo)}</section>`
     : '';
   return `${cartoesDePreparo(apostilas, concursos, bancos)}\n${resto}`;
 }
 
-function secaoApostilas(apostilas, concursos, bancos = []) {
+function secaoApostilas(apostilas, concursos, bancos = [], videos = null) {
   if (!apostilas.length) return '';
   const titulo = concursos.length ? 'Apostilas por concurso' : 'Apostilas';
-  const corpo = concursos.length ? blocosPorConcurso(apostilas, concursos, bancos) : lista(apostilas, 'h3');
-  return `<section class="bloco bloco-lado" id="apostilas" aria-labelledby="t-apostilas"><h2 id="t-apostilas">${titulo} ${conta(apostilas.length, 'apostilas')}</h2><div>${corpo}</div></section>`;
+  const comVideo = comVideoaula(apostilas, videos);
+  const corpo = concursos.length ? blocosPorConcurso(apostilas, concursos, bancos, comVideo) : lista(apostilas, 'h3', true, comVideo);
+  return `<section class="bloco bloco-lado" id="apostilas" aria-labelledby="t-apostilas"><h2 id="t-apostilas">${titulo} ${conta(apostilas.length, 'apostilas')}</h2><div>${comVideo.size ? '<p class="nota"><a class="secundario" href="videos.html">Videoaulas por matéria</a></p>\n' : ''}${corpo}</div></section>`;
 }
 
 const AVISO = `<details class="aviso"><summary>${ICONE_AVISO}<span><strong>Confira sempre o edital.</strong> <span class="abrir">Entenda os dados</span></span></summary><p>Cartão conferido: dados lidos no edital oficial. Os demais vêm de notícias do PCI Concursos. Vaga de bacharelado, nível médio ou professor fica de fora quando a notícia diz.</p></details>`;
@@ -280,7 +311,7 @@ ${miolo}
 `;
 }
 
-export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = [], concursos = [], bancos = [], previstos = []) {
+export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = [], concursos = [], bancos = [], previstos = [], videos = null) {
   const ordenados = [...abertosTI].sort(porUfEOrgao);
   const paginas = paginasDosConcursos(ordenados);
   const secoes = Object.entries(ESTADOS)
@@ -309,7 +340,7 @@ export function gerarPagina({ abertosTI, talvez, pendentes }, hoje, apostilas = 
     titulo: 'Vigilante TI: vagas para tecnólogo no Sul',
     hoje,
     atalhos: `${atalhos}${vaoAbrir.length ? `<a class="largo" href="#vao-abrir">Vão abrir ${conta(vaoAbrir.length, 'concursos')}</a>` : ''}${apostilas.length ? `<a class="largo" href="#apostilas">Apostilas ${conta(apostilas.length, 'apostilas')}</a>` : ''}`,
-    miolo: `${AVISO}\n${falta}\n${secaoPrazos(ordenados, hoje, paginas)}\n${secaoPrevistos(vaoAbrir, new Set(apostilas.length ? concursos.map((c) => c.id) : []))}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos)}`,
+    miolo: `${AVISO}\n${falta}\n${secaoPrazos(ordenados, hoje, paginas)}\n${secaoPrevistos(vaoAbrir, new Set(apostilas.length ? concursos.map((c) => c.id) : []))}\n${secoes}\n${outros}\n${secaoApostilas(apostilas, concursos, bancos, videos)}`,
   });
 }
 
@@ -332,9 +363,9 @@ function paginaNaoEncontrada(hoje) {
 }
 
 // Todas as páginas do site: { nome do arquivo: HTML }.
-export function gerarSite(resultado, hoje, apostilas = [], concursos = [], bancos = [], previstos = []) {
+export function gerarSite(resultado, hoje, apostilas = [], concursos = [], bancos = [], previstos = [], videos = null) {
   const site = {
-    'index.html': gerarPagina(resultado, hoje, apostilas, concursos, bancos, previstos),
+    'index.html': gerarPagina(resultado, hoje, apostilas, concursos, bancos, previstos, videos),
     '404.html': paginaNaoEncontrada(hoje),
   };
   const voltar = (ancora, texto = 'Voltar aos concursos') => `<a href="index.html#${escapar(ancora)}">${texto}</a>`;
@@ -347,6 +378,8 @@ export function gerarSite(resultado, hoje, apostilas = [], concursos = [], banco
       miolo: `${AVISO}\n${cartao(c, hoje)}\n${secaoEstudar(apostilas, concursos, bancos)}`,
     });
   }
+  const comVideo = comVideoaula(apostilas, videos);
+  if (comVideo.size) site['videos.html'] = paginaDeVideos(hoje, apostilas, videos);
   if (apostilas.length) {
     for (const c of concursos) {
       const doEdital = doConcurso(apostilas, c);
@@ -357,7 +390,7 @@ export function gerarSite(resultado, hoje, apostilas = [], concursos = [], banco
         interna: true,
         atalhos: voltar('apostilas', 'Voltar às apostilas'),
         miolo: `<section class="bloco preparo" aria-labelledby="t-preparo"><h1 id="t-preparo">${escapar(c.nome)} ${conta(doEdital.length, 'apostilas')}</h1>
-<p class="nota">${escapar(c.nota)}</p>${banco ? `${cartaoBanco(banco, c.nome, 'h2')}` : ''}${lista(doEdital, 'h2', !banco)}</section>`,
+<p class="nota">${escapar(c.nota)}</p>${banco ? `${cartaoBanco(banco, c.nome, 'h2')}` : ''}${lista(doEdital, 'h2', !banco, comVideo)}</section>`,
       });
     }
   }

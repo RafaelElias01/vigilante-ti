@@ -23,3 +23,8 @@
 - 05: conferir S060, S118 (Lei 15.352/2026) e S120.
 - 09: quase repetidas O132 e O107, O134 e O106.
 - 11: G211 e G017 (se a ISO 20000-1:2011 "exige" o PDCA ou só diz que "pode ser aplicado").
+
+## 26/12/2026
+
+- XD019: nome atual do cargo (Analista de Tecnologia da Informação) e ingresso "no grau inicial e no nível I" (Lei 13.380, art. 13, conforme o FONTES da apostila 03).
+- XP008: tamanho das alternativas. Itens P2.4, D5.2, E8.2 e E2.6 deixaram de ter a certa como a mais longa em mais de 1/3.

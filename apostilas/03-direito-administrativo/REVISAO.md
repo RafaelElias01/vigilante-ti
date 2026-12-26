@@ -353,3 +353,7 @@ Aberto:
 - Constituição do RS: conferida até a EC 85/2023.
 - Decreto 42.819: não relido.
 - Notas por critério: falta uma nova auditoria independente.
+
+## 26/12/2026
+
+- D207: um distrator alongado para a certa não ser a mais longa.

@@ -202,7 +202,7 @@
     "alternativas": [
       "O clock de 3,2 GHz indica que o processador trabalha a 3,2 milhões de ciclos por segundo.",
       "A tela sensível ao toque é um periférico apenas de saída, porque só exibe as imagens.",
-      "Os 512 GB do SSD aparecem como exatamente 512 GiB num software que usa potências de 1.024.",
+      "Os 512 GB do SSD aparecem como exatamente 512 GiB em qualquer software que usa potências de 1.024 na conta.",
       "O SSD NVMe se liga pelo cabo SATA, o mesmo dos HDs, e não por PCI Express.",
       "Os 16 GB de memória são voláteis e guardam os programas abertos; o SSD guarda os dados de forma permanente."
     ],
@@ -3141,7 +3141,7 @@
     "enunciado": "A memória ECC, comum em servidores:",
     "alternativas": [
       "corrige qualquer quantidade de bits errados, inclusive falhas de disco, e por isso dispensa o RAID.",
-      "funciona em qualquer placa-mãe, porque toda a correção é feita no próprio pente, sem o controlador.",
+      "funciona em qualquer placa-mãe e com qualquer processador, porque toda a correção é feita no próprio pente, sem o controlador.",
       "é o mesmo recurso do on-die ECC do DDR5, de modo que todo pente DDR5 é um pente ECC.",
       "corrige sozinha erros de um bit e sinaliza erros de vários bits, desde que haja suporte no processador e na placa-mãe.",
       "mantém os dados gravados mesmo sem energia, como a memória flash de um SSD."
@@ -3196,7 +3196,7 @@
     "capitulo": "14-montagem-manutencao-e-diagnostico",
     "enunciado": "Na metodologia de solução de problemas da CompTIA, depois de implementar a solução ou encaminhar o chamado ao nível superior, os passos seguintes são:",
     "alternativas": [
-      "estabelecer uma teoria da causa provável e testar essa teoria para confirmar a causa.",
+      "estabelecer uma nova teoria da causa provável, testar essa teoria junto ao usuário e só então confirmar a causa do problema.",
       "verificar se todo o sistema funciona, aplicar medidas de prevenção quando couber e documentar o que foi encontrado e feito.",
       "identificar o problema, ouvindo o usuário e reproduzindo a falha relatada.",
       "documentar a solução e encerrar o chamado sem novo teste, já que a teoria foi confirmada.",
@@ -3296,7 +3296,7 @@
     "alternativas": [
       "iniciar no modo de segurança para ver se um app de terceiros causa o problema e fazer backup antes de qualquer restauração.",
       "restaurar as configurações de fábrica sem backup, já que a restauração preserva fotos e contatos.",
-      "desativar as atualizações automáticas do sistema, que costumam ser a causa de travamentos após instalar apps.",
+      "desativar as atualizações automáticas do sistema e dos apps, que costumam ser a causa de travamentos logo após instalar aplicativos.",
       "trocar o cartão SIM, que guarda os aplicativos instalados e pode estar corrompido.",
       "trocar a memória RAM por um módulo maior, como se faz no upgrade de um notebook."
     ],
@@ -3310,7 +3310,7 @@
     "alternativas": [
       "Plug and Play.",
       "fonte redundante.",
-      "hot swap (troca a quente).",
+      "hot swap.",
       "overclock.",
       "Wake on LAN."
     ],

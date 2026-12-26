@@ -284,3 +284,7 @@ Base: `docs/auditorias/auditoria-08.md`. Portão: `apostilas/test/apostila08.tes
 - Pegadinhas errado e certo nos 15 capítulos; aviso de "fora do edital" no 11.
 - Banco: questões reescritas e 19 novas; afirmativas I a IV; relacione, lacunas, V/F, INCORRETA, EXCETO; gabarito sorteado.
 - Sem solução aqui: questão com figura (a tela da questão só mostra texto; usamos esquema em texto) e outras provas Fundatec de TI.
+
+## 26/12/2026
+
+- E098 e E141: tamanho das alternativas equilibrado.

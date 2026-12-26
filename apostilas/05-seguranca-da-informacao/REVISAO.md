@@ -348,3 +348,8 @@ refeitas: 1, 2, 3 ou 4 verdadeiras, falsas mais plausíveis e distratores do mes
 `apostilas/test/apostila05.test.mjs` falha se o padrão voltar. Entraram desenhos nos blocos Serviços de segurança,
 Prevenção (caps. 2 e 3) e Treino discursivo, e o comentário da S143 foi reescrito. Sem resolução por revisor
 independente depois desta mudança.
+
+## 26/12/2026: resolução às cegas
+
+- As 152 questões foram resolvidas sem ver o gabarito por quem não as escreveu (Sonnet, uma rodada): 152 iguais ao gabarito. Fecha a ressalva das 47 questões reescritas em 22/12 e das 18 do PR 81. Não houve nova conferência das fontes.
+- Cap. 12: quadro "errado → certo" com o que o próprio capítulo já ensina.
