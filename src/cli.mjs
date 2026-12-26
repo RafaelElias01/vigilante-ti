@@ -9,6 +9,7 @@
 // Saída: saida/relatorio.md (ou saida/offline/relatorio.md) e um resumo no terminal.
 // Código de saída: 0 = ok; 1 = erro que impediu a rodada (ex.: lista não carregou).
 
+import { carregarCartoes } from './cartoes.mjs';
 import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readFile, rename, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
@@ -159,6 +160,7 @@ export async function principal(args = process.argv.slice(2)) {
   const concursos = JSON.parse(await readFile(path.join(RAIZ, 'config', 'concursos.json'), 'utf8'));
   const previstos = JSON.parse(await readFile(path.join(RAIZ, 'config', 'previstos.json'), 'utf8'));
   const videos = JSON.parse(await readFile(path.join(RAIZ, 'config', 'videos.json'), 'utf8'));
+  const cartoes = await carregarCartoes(RAIZ);
   await mkdir(path.join(pastaSite, 'apostilas'), { recursive: true });
   for (const a of apostilas) {
     for (const nome of [a.cifrado, a.simulado]) await copyFile(path.join(publicado, nome), path.join(pastaSite, 'apostilas', nome));
@@ -179,7 +181,7 @@ export async function principal(args = process.argv.slice(2)) {
     const banco = bancos.find((b) => b.id === p.id);
     if (banco) banco.provas = p;
   }
-  for (const [nome, html] of Object.entries(gerarSite(resultado, hoje, apostilas, concursos, bancos, previstos, videos))) {
+  for (const [nome, html] of Object.entries(gerarSite(resultado, hoje, apostilas, concursos, bancos, previstos, videos, cartoes))) {
     await gravarSeguro(path.join(pastaSite, nome), html);
   }
   await gravarSeguro(path.join(pastaSite, 'estilo.css'), ESTILO);
