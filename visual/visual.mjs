@@ -43,7 +43,7 @@ const site = gerarSite(dados, '2026-12-09',
   [{ id: 'exemplo', nome: `Concurso de exemplo ${longo}`, nota: `Baseado no edital ${longo}.`, apostilas: [1] }],
   [{ id: 'exemplo', arquivo: 'Banco-exemplo.html', questoes: 1627, novas: 138, jaCaiu: 0 }],
   [{ uf: 'RS', palavrasDoOrgao: ['nenhum órgão'], orgao: longo, cargo: longo, nivel: 'nível superior', vagas: longo, banca: longo, conferidoEm: '2026-12-09', documentos: 'https://orgao.exemplo.br/', rotuloDocumentos: 'Documentos', preparo: 'exemplo' }],
-  { conferidoEm: '2026-12-09', apostilas: [{ numero: 1, videos: [{ titulo: longo, canal: longo, tipo: 'Curso com 96 aulas', url: 'https://www.youtube.com/playlist?list=exemplo' }, { titulo: longo, canal: longo, tipo: 'Aula avulsa', url: 'https://www.youtube.com/watch?v=exemplo' }] }] });
+  { conferidoEm: '2026-12-09', apostilas: [{ numero: 1, temas: [longo, longo], videos: [{ titulo: longo, canal: longo, temas: [1], tipo: 'Aula', url: 'https://www.youtube.com/watch?v=tema' }, { titulo: longo, canal: longo, tipo: 'Curso com 96 aulas', url: 'https://www.youtube.com/playlist?list=exemplo' }, { titulo: longo, canal: longo, tipo: 'Aula avulsa', url: 'https://www.youtube.com/watch?v=exemplo' }] }] });
 // A 404 usa o caminho do site publicado; aqui ela abre de um arquivo local.
 for (const [nome, html] of Object.entries(site)) await writeFile(path.join(PASTA, nome), html.replaceAll(RAIZ_DO_SITE, ''));
 // Todas as páginas: a inicial, a de cada concurso (com e sem edital) e a de preparação.

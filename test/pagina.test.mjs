@@ -120,6 +120,18 @@ test('videoaulas: página própria, link no cartão da apostila e só endereço 
   assert.equal(site([], apostilas)['videos.html'], undefined);
 });
 
+test('videoaulas por tópico: cada tópico abre a sua lista e o que não tem vídeo é avisado', () => {
+  const apostilas = [{ numero: 1, titulo: 'Matéria 1', simulado: 's.html', paginas: 1, questoes: 1 }];
+  const videos = { conferidoEm: '2026-12-26', apostilas: [{ numero: 1, temas: ['Tópico <um>', 'Tópico dois'], videos: [
+    { titulo: 'Aula do um', canal: 'Cursinho', tipo: 'Aula', temas: [1], url: 'https://www.youtube.com/watch?v=um' },
+    { titulo: 'Curso geral', canal: 'Cursinho', tipo: 'Curso em playlist', url: 'https://www.youtube.com/playlist?list=geral' },
+  ] }] };
+  const s = site([], apostilas, [], [], [], videos)['videos.html'];
+  assert.match(s, /<details class="tema"><summary><span>Tópico &#60;um&#62;<\/span>[\s\S]*watch\?v=um/);
+  assert.match(s, /class="grade">[\s\S]*playlist\?list=geral[\s\S]*Por tópico/);
+  assert.match(s, /Ainda sem vídeo próprio: Tópico dois\./);
+});
+
 test('config/videos.json: todo link é do YouTube e toda apostila citada existe', async () => {
   const { readFile } = await import('node:fs/promises');
   const { APOSTILAS } = await import('../apostilas/catalogo.mjs');
@@ -129,6 +141,7 @@ test('config/videos.json: todo link é do YouTube e toda apostila citada existe'
     for (const v of a.videos) {
       assert.match(v.url, /^https:\/\/www\.youtube\.com\/(watch\?v=|playlist\?list=)[\w-]+$/);
       assert.ok(v.titulo && v.canal && v.tipo, v.url);
+      for (const n of v.temas ?? []) assert.ok(a.temas?.[n - 1], `apostila ${a.numero}: tópico ${n} de ${v.url}`);
     }
   }
 });

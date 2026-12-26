@@ -33,7 +33,7 @@ A notícia quase nunca diz o diploma: nesse caso mostrar "conferir diploma no ed
 - `config/editais.json` = dados do cargo lidos no edital oficial (trechos em `docs/conferencia-editais.md`). Concurso
   novo: achar o edital no site da banca/órgão e conferir antes de gravar. Data que vem de TABELA de PDF: conferir na
   imagem da página (o texto extraído desalinha; já errou duas).
-- `config/videos.json` = página "Videoaulas por matéria": só aulas gratuitas do YouTube publicadas pelo próprio cursinho ou professor, com link visto na hora (dono, 2026-12-26: preferir cursinho).
+- `config/videos.json` = página "Videoaulas por matéria": só aulas gratuitas do YouTube publicadas pelo próprio cursinho ou professor, com link visto na hora (dono, 2026-12-26: preferir cursinho). Cada vídeo pode ter `temas` (números dos tópicos, na ordem de `temas` da matéria); canal que só lê lei em áudio/IA não entra.
 - `config/previstos.json` = seção "Vão abrir", mantida à mão com fonte oficial; apagar o item quando o edital sair.
 - Página inicial: painel "Inscrições que encerram primeiro" (ordem de prazo; amarelo = 7 dias ou menos; dias contados da data da atualização). Selo verde só para "aceita/cita tecnólogo"; "Conferido no edital" fica em cor neutra. Testes em `test/pagina.test.mjs` e `visual/visual.mjs`.
 - Arte 3D (`src/arte/fundo.webp`) é o fundo da tela inteira, mas nunca passa por trás de texto: painéis sólidos; ela aparece nas margens, na faixa livre do celular e à direita do topo no desktop. `visual.mjs` mede o contraste nos pontos da tela.
