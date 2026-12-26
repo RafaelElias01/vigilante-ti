@@ -43,7 +43,8 @@ const site = gerarSite(dados, '2026-12-09',
   [{ id: 'exemplo', nome: `Concurso de exemplo ${longo}`, nota: `Baseado no edital ${longo}.`, apostilas: [1] }],
   [{ id: 'exemplo', arquivo: 'Banco-exemplo.html', questoes: 1627, novas: 138, jaCaiu: 0 }],
   [{ uf: 'RS', palavrasDoOrgao: ['nenhum órgão'], orgao: longo, cargo: longo, nivel: 'nível superior', vagas: longo, banca: longo, conferidoEm: '2026-12-09', documentos: 'https://orgao.exemplo.br/', rotuloDocumentos: 'Documentos', preparo: 'exemplo' }],
-  { conferidoEm: '2026-12-09', apostilas: [{ numero: 1, temas: [longo, longo], videos: [{ titulo: longo, canal: longo, temas: [1], tipo: 'Aula', url: 'https://www.youtube.com/watch?v=tema' }, { titulo: longo, canal: longo, tipo: 'Curso com 96 aulas', url: 'https://www.youtube.com/playlist?list=exemplo' }, { titulo: longo, canal: longo, tipo: 'Aula avulsa', url: 'https://www.youtube.com/watch?v=exemplo' }] }] });
+  { conferidoEm: '2026-12-09', apostilas: [{ numero: 1, temas: [longo, longo], videos: [{ titulo: longo, canal: longo, temas: [1], tipo: 'Aula', url: 'https://www.youtube.com/watch?v=tema' }, { titulo: longo, canal: longo, tipo: 'Curso com 96 aulas', url: 'https://www.youtube.com/playlist?list=exemplo' }, { titulo: longo, canal: longo, tipo: 'Aula avulsa', url: 'https://www.youtube.com/watch?v=exemplo' }] }] },
+  { apostilas: [{ numero: 1, cartoes: [{ tema: 2, blocos: [{ titulo: longo, cor: 'azul', itens: [longo, longo] }, { titulo: longo, cor: 'ambar', itens: [longo] }], pegadinhas: [[longo, longo]], questoes: [{ enunciado: longo, alternativas: [longo, longo, longo, longo, longo], correta: 2, comentario: longo }] }] }] });
 // A 404 usa o caminho do site publicado; aqui ela abre de um arquivo local.
 for (const [nome, html] of Object.entries(site)) await writeFile(path.join(PASTA, nome), html.replaceAll(RAIZ_DO_SITE, ''));
 // Todas as páginas: a inicial, a de cada concurso (com e sem edital) e a de preparação.
@@ -119,6 +120,8 @@ try {
       // O print sai com o aviso recolhido (como o aluno vê); a medição, com ele aberto.
       await pagina.screenshot({ path: path.join(PASTA, `${arquivo.replace('.html', '')}-${largura}-${tema}.png`), fullPage: true });
       if (await pagina.locator('details.aviso').count()) await pagina.click('.aviso summary');
+      // Tópicos e respostas fechados não são medidos: abre todos.
+      await pagina.$$eval('details.tema, details.resposta', (ds) => ds.forEach((d) => { d.open = true; }));
       const problemas = await pagina.evaluate(() => {
         const achados = [];
         const largura = document.documentElement.clientWidth;

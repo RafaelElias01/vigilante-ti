@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { statSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { ARQUIVOS_DA_ARTE, ESTILO, diasAte, gerarSite } from '../src/pagina.mjs';
+import { carregarCartoes } from '../src/cartoes.mjs';
 
 const HOJE = '2026-12-22';
 const vaga = (situacao, nome = 'Analista de TI') => ({ nome, situacao });
@@ -144,4 +147,23 @@ test('config/videos.json: todo link é do YouTube e toda apostila citada existe'
       for (const n of v.temas ?? []) assert.ok(a.temas?.[n - 1], `apostila ${a.numero}: tópico ${n} de ${v.url}`);
     }
   }
+});
+
+test('cartões visuais: só em tópico sem vídeo, com questões da própria apostila', async () => {
+  const raiz = fileURLToPath(new URL('..', import.meta.url));
+  const cartoes = await carregarCartoes(raiz);
+  const videos = JSON.parse(await readFile(new URL('../config/videos.json', import.meta.url), 'utf8'));
+  for (const a of cartoes.apostilas) {
+    const v = videos.apostilas.find((x) => x.numero === a.numero);
+    for (const c of a.cartoes) {
+      assert.ok(v.temas[c.tema - 1], `tópico ${c.tema} não existe`);
+      assert.ok(!v.videos.some((x) => x.temas?.includes(c.tema)), `tópico ${c.tema} já tem vídeo`);
+      assert.equal(c.questoes.length, 3);
+      assert.ok(c.blocos.length && c.pegadinhas.length);
+    }
+  }
+  const apostilas = [{ numero: 13, titulo: 'Legislação', nome: 'a.pdf', simulado: 's.html', paginas: 1, questoes: 1 }];
+  const pagina = site([], apostilas, [], [], [], videos, cartoes)['videos.html'];
+  assert.equal(pagina.match(/>cartão visual</g).length, 12);
+  assert.match(pagina, /Ainda sem vídeo próprio: Regimento Interno da Câmara Municipal\./);
 });
