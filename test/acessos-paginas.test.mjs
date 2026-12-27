@@ -94,9 +94,9 @@ test('ativar o painel em três passos', async () => {
   await p.esperar(() => p.ve('passo2'));
   assert.match(p.de('nova-senha').value, /^[a-z2-9]{4}(-[a-z2-9]{4}){4}$/);
   p.tocar('anotei');
-  p.escrever({ 'novo-login': 'Chefia', 'nova-senha': 'curta' });
+  p.escrever({ 'novo-login': 'Chefia', 'nova-senha': '   ' });
   p.tocar('#passo2 button[type=submit]');
-  await p.esperar(() => /pelo menos 16/.test(p.texto('erro2')));
+  await p.esperar(() => /Escreva uma senha/.test(p.texto('erro2')));
   p.escrever({ 'nova-senha': SENHA_DONO });
   p.tocar('#passo2 button[type=submit]');
   await p.esperar(() => p.ve('codigo-github'));
