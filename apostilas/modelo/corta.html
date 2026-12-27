@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método CORTA nas provas reais</title>
+<style>
+/* uma coluna: placar, método, treino de uma questão por vez, depois o que o método rende */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#161a2e;--mute:#575d77;--line:#d8dbe8;
+ --C:#1f5fd0;--O:#7a35b5;--R:#8a6400;--T:#bd2338;--A:#b05300;--ok:#0b7a4b;--no:#bd2338;
+ --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Consolas,Menlo,monospace;--topo:#2138c8;--topo-linha:#6f80ea;--marca:#ffe35a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10121c;--card:#1a1d2b;--ink:#eceefa;--mute:#a6abc6;--line:#323750;
+ --C:#7aa8ff;--O:#c89bf0;--R:#f0c24b;--T:#ff8494;--A:#ffa654;--ok:#4fd69a;--no:#ff8494;--topo:#18226b;--topo-linha:#4d5bb8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--font)}
+main{--margem:max(1rem,calc((100% - 45rem)/2));padding-bottom:3.75rem}
+.volta,.cabeca{margin:0;padding-inline:var(--margem);background:var(--topo);color:#fff}
+.volta{padding-top:.75rem}.volta a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration-color:var(--topo-linha)}
+.cabeca{padding-top:.75rem;padding-bottom:1.5rem}
+.miolo{margin:0 var(--margem);display:flex;flex-direction:column;gap:28px;padding-top:20px}
+[hidden]{display:none!important}
+#entrar input{display:block;width:100%;min-height:44px;margin:.4rem 0 1rem;padding:0 .9rem;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:.6rem}
+#entrar label{font-weight:700}#entrar button{width:100%;min-height:44px}#aviso{color:var(--no);font-weight:700;margin:.8rem 0 0}
+h1{font-size:1.7rem;margin:0 0 4px;text-wrap:balance}h2{font-size:1.2rem;margin:0 0 10px}
+p{margin:0 0 8px}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}.stats span{font-size:.82rem;color:var(--mute)}
+.passo{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:10px;padding:10px 12px}
+.letra{font:700 1rem/1 var(--font);color:var(--card);background:var(--c);border-radius:99px;min-width:2.1em;height:2.1em;padding:0 6px;display:grid;place-items:center;white-space:nowrap}
+.metodo{display:flex;flex-direction:column;gap:6px}
+.sinais{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sinais span{border:1px solid var(--line);border-radius:99px;padding:2px 12px;background:var(--card)}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--C);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.linha{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mapa{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.mapa button{width:44px;min-height:44px;padding:4px 0;font-size:.85rem;border-bottom:4px solid var(--line)}
+.mapa button.certo{border-bottom-color:var(--ok)}
+.mapa button.chute{border-bottom-color:var(--A)}.mapa button.erro{border-bottom-color:var(--no)}.mapa button.anul{border-bottom-color:var(--mute)}
+.mapa button.atual{outline:3px solid var(--C)}
+.enun{white-space:pre-wrap;overflow-wrap:anywhere}
+pre{font:13px/1.45 var(--mono);white-space:pre;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700}
+.fig{overflow-x:auto;background:#fff;border-radius:8px;margin:8px 0}.fig img{display:block;width:100%;min-width:600px}
+.alts{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.alt{display:flex;gap:10px;text-align:left;width:100%}.alt i{font-style:normal;font-weight:700;min-width:1.2ch}.alt span{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.alt.meu{border:3px solid var(--C)}.alt.fora span,.alt.fora i{text-decoration:line-through;color:var(--mute)}.alt.fora{border-style:dashed}
+.alt.certa{border:3px solid var(--ok)}
+.passos{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.letras{display:flex;gap:5px;margin-top:6px}
+.letras b{width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--c);border-radius:6px}
+.letras b.ja{border:1px dashed var(--line);color:var(--mute);text-decoration:line-through}
+.letras b.agora{background:var(--T);border-color:var(--T);color:var(--card);text-decoration:line-through}
+.v{display:inline-block;border-radius:6px;padding:0 8px;font-weight:700;border:2px solid currentColor;margin-right:6px}
+.vs{color:var(--ok)}.vn{color:var(--no)}.vq{color:var(--mute)}
+.fim{font-size:1.15rem;font-weight:700;border:2px solid var(--c);border-radius:10px;padding:12px}
+.barras{display:flex;flex-direction:column;gap:8px}
+.barra{display:grid;grid-template-columns:8.5em 1fr 4em;gap:8px;align-items:center}
+.barra div{background:var(--line);border-radius:6px;height:22px;overflow:hidden}.barra div i{display:block;height:100%;background:var(--C)}
+.barra b{font-variant-numeric:tabular-nums;text-align:right}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}.trio h3{margin:0 0 4px;font-size:1rem}
+.mudou{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:8px}.mudou>div{border-radius:10px;padding:8px 10px;border:2px solid var(--line);background:var(--card);font-size:.95rem}
+.mudou .antes{border-style:dashed;color:var(--mute)}.mudou .depois{border-color:var(--ok)}.mudou small{grid-column:1/-1;color:var(--mute)}
+@media (max-width:520px){.mudou{grid-template-columns:1fr}.mudou>span{justify-self:center;transform:rotate(90deg)}.stats b{font-size:1.2rem}}
+.truque div{position:relative}.truque div:after{content:"";position:absolute;left:40%;top:0;bottom:0;border-left:3px dashed var(--ink)}
+.acoes{position:sticky;bottom:0;background:var(--card);padding:10px 0 calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:10px}
+.acoes button{min-height:44px}.passos>*{scroll-margin-bottom:130px}
+button:disabled{cursor:default;opacity:1}button.pale:disabled{opacity:.45}
+.aviso{border:2px dashed var(--R);border-radius:10px;padding:8px 10px}
+.alt.mono span{font-family:var(--mono);font-size:.85rem}
+ul.outras{margin:6px 0 0;padding-left:1.1em}
+.corpo{max-height:55vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.95rem}
+.corpo p{margin:0}.verso{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.4rem;padding:1px 3px;border-radius:4px}
+.verso b{color:var(--mute);font-variant-numeric:tabular-nums}.verso.paragrafo span{text-indent:1.2rem}
+.verso.citada{background:#ffe35a;color:#14162e}.verso.citada b{color:#14162e}
+.verso i{font-style:normal;font-weight:700;font-size:.8rem;background:#14162e;color:#fff;border-radius:4px;padding:0 6px;align-self:center}
+</style>
+</head>
+<body>
+<main>
+<div class="cabeca">
+<h1>Método CORTA nas provas reais</h1>
+<p>Leia a pergunta como aluno e use as alternativas para precisar saber menos. Toque na letra que você marcaria e depois abra o passo a passo.</p>
+</div>
+<div class="miolo">
+<form id="entrar" class="card" hidden>
+<h2>Entrar</h2>
+<p>As questões são protegidas pela mesma senha das apostilas.</p>
+<label for="senha">Senha</label>
+<input id="senha" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+<button type="submit">Entrar</button>
+<p id="aviso" role="alert"></p>
+</form>
+<div id="conteudo" class="miolo" style="margin:0;padding:0" hidden>
+
+<section aria-label="Placar">
+<div class="stats">
+<div class="card"><b>165/167</b><span>acertos da IA (3 anuladas fora)</span></div>
+<div class="card"><b>20% → 74%</b><span>ao julgar certo 2 pedaços, nas 84 questões que têm pedaços</span></div>
+<div class="card"><b id="meu">0/0</b><span>seus acertos aqui, só na 1ª tentativa</span></div>
+</div>
+<p style="margin-top:8px">Por banca: <b>Fundatec 107 de 108</b> · <b>FAURGS 58 de 59</b> · chute puro: 1 em 5 (20%).</p>
+<p class="mute">O 165/167 mostra o quanto a IA sabe da matéria, e não o que você vai tirar.</p>
+</section>
+
+<section>
+<h2>O método CORTA, versão 2</h2>
+<div class="metodo">
+<div class="passo" style="--c:var(--C)"><span class="letra">1</span><div><b>Comando.</b> Complete: “a resposta é a que ______”. Depois diga o que você já sabe.</div></div>
+<div class="passo" style="--c:var(--O)"><span class="letra">2</span><div><b>Olhe as 5.</b> O que muda entre elas: pedaços, famílias ou nada?</div></div>
+<div class="passo" style="--c:var(--R)"><span class="letra">3</span><div><b>Reparta.</b> Julgue primeiro o que você sabe e que risca mais letras.</div></div>
+<div class="passo" style="--c:var(--T)"><span class="letra">4</span><div><b>Tire.</b> Risque a letra que não encaixa na frase do passo 1. Sobrou uma? Pare.</div></div>
+<div class="passo" style="--c:var(--A)"><span class="letra">5</span><div><b>Aposte.</b> Não sabe mais? Fique com a mais próxima do que você disse no passo 1, escreva CHUTE e siga.</div></div>
+</div>
+<div class="sinais"><span class="vs">✔ sei que é verdade</span><span class="vn">✘ sei que é falso</span><span class="vq">? não sei, não risca nada</span></div>
+<div class="trio">
+<div class="card"><h3>🧩 Pedaços</h3>I, II, III · V ou F · lacunas · ordem. Julgue cada item que muda.</div>
+<div class="card"><h3>👪 Famílias</h3>Três dizem “imprime”, duas dizem “dá erro”. Decida a família primeiro.</div>
+<div class="card"><h3>🏝️ Soltas</h3>Cinco coisas sem ligação. Diga o que cada uma é. Cortar uma só sobe de 20% para 25%.</div>
+</div>
+<p class="aviso" style="margin-top:10px"><b>Gêmeas:</b> duas letras dizem exatamente a mesma coisa? Só uma pode ser certa, então risque as duas.</p>
+<details class="card"><summary>Frase do passo 1 quando a pergunta tem “não”</summary>
+<ul><li>INCORRETA ou EXCETO: a resposta é a que é falsa ou não faz parte.</li><li>“Qual NÃO é proibida?”: a resposta é a que é permitida.</li><li>“Quais estão INCORRETAS?” com I, II, III: a letra que tem todas as ✘ e nenhuma ✔.</li></ul></details>
+<details class="card"><summary>Ficha para copiar no papel</summary>
+<pre>1  a resposta é a que ________   já sei: ______
+2  pedaços   famílias   soltas
+3  julgo primeiro: ______   ✔ ✘ ?
+4  A  B  C  D  E  (risque)   sobraram: __
+5  sobrou 2 ou mais?  CHUTE [ ]</pre></details>
+</section>
+
+<section>
+<h2>Treino, uma questão por vez</h2>
+<div class="linha">
+<label for="prova" class="mute">Prova</label>
+<select id="prova"><option value="pge">PGE-RS 2021</option><option value="ufrgs">UFRGS 2022</option><option value="procergs">PROCERGS 2023</option><option value="todas">Todas</option></select>
+</div>
+<div class="linha" style="margin-top:8px" id="filtros">
+<button data-f="tudo">Todas as questões</button><button data-f="chute">Chutes da IA</button><button data-f="erro">Erros da IA</button><button data-f="meu">Que eu errei</button>
+</div>
+<div class="mapa" id="mapa"></div>
+<p class="mute">A cor só aparece depois que você abre a questão. Verde: certeza e acerto da IA. Laranja: chute. Vermelha: erro. Cinza: anulada.</p>
+<article class="card" id="q" style="scroll-margin-top:8px"><p>Carregando as questões…</p></article>
+</section>
+
+<section>
+<h2>O que mudou na versão 2 e por quê</h2>
+<div class="mudou"><div class="antes">“Pediu a errada? Inverta.”</div><span>→</span><div class="depois">Completar “a resposta é a que ___”.</div><small>A regra antiga mandava riscar a certa em perguntas como “NÃO é proibida”.</small></div>
+<div class="mudou"><div class="antes">Começar pelo pedaço que aparece em 2 ou 3 letras.</div><span>→</span><div class="depois">Começar pelo que você sabe e risca mais.</div><small>2,0 pedaços julgados em vez de 2,45, de 3,4 que a questão tem.</small></div>
+<div class="mudou"><div class="antes">O mesmo corte para toda questão.</div><span>→</span><div class="depois">Ver o desenho: pedaços, famílias ou soltas.</div><small>Em 83 das 167 não há pedaços. Ali quem resolve é reconhecer a certa.</small></div>
+<div class="mudou"><div class="antes">Passos chamados por letra (C, A).</div><span>→</span><div class="depois">Passos com número e cor.</div><small>Não se confundem mais com as alternativas.</small></div>
+<div class="mudou"><div class="antes">5 pistas de redação para chutar.</div><span>→</span><div class="depois">Ficar com a mais próxima do que você sabe.</div><small>Nenhum truque mostrou ganho confiável, como mostra o gráfico abaixo.</small></div>
+</section>
+
+<section>
+<h2>Truques de chute testados</h2>
+<div class="card">
+<div class="barras">
+<div class="barra truque"><span>Marcar sempre C</span><div><i style="width:43%;background:var(--mute)"></i></div><b>22%</b></div>
+<div class="barra truque"><span>A mais longa</span><div><i style="width:36%;background:var(--mute)"></i></div><b>18%</b></div>
+<div class="barra truque"><span>A mais curta</span><div><i style="width:45%;background:var(--mute)"></i></div><b>22%</b></div>
+<div class="barra truque"><span>A que destoa</span><div><i style="width:42%;background:var(--mute)"></i></div><b>21%</b></div>
+<div class="barra truque"><span>Pedaço mais repetido</span><div><i style="width:49%;background:var(--mute)"></i></div><b>24%</b></div>
+<div class="barra truque"><span>“I, II e III”</span><div><i style="width:61%;background:var(--R)"></i></div><b>31%</b></div>
+</div>
+<p class="mute" style="margin-top:8px">A linha tracejada é o chute puro, 20% (a barra vai até 50%). O “I, II e III” acertou 11 de 36, com margem de 18% a 47%: pode ser acaso. São só três provas.</p>
+</div>
+</section>
+
+<section>
+<h2>Quanto vale cada pedaço que você julga</h2>
+<div class="card">
+<p>Conta feita com o desenho das alternativas e o gabarito, nas 84 questões com pedaços. Vale quando o que você julgou está mesmo certo, escolhendo os pedaços ao acaso.</p>
+<div class="barras">
+<div class="barra"><span>Nenhum</span><div><i style="width:20%"></i></div><b>20%</b></div>
+<div class="barra"><span>1 pedaço</span><div><i style="width:43%"></i></div><b>43%</b></div>
+<div class="barra"><span>2 pedaços</span><div><i style="width:74%"></i></div><b>74%</b></div>
+<div class="barra"><span>3 pedaços</span><div><i style="width:97%"></i></div><b>97%</b></div>
+</div>
+<p class="mute" style="margin-top:8px">Com I, II, III, julgar 2 dá 70%. Em V ou F, lacunas e ordens, 81%. Nas soltas, julgar 1, 2 ou 3 alternativas ao acaso dá cerca de 40%, 60% e 80%: ali o corte ajuda bem menos.</p>
+</div>
+</section>
+
+<section>
+<h2>Onde o método falhou</h2>
+<div id="falhas"></div>
+</section>
+
+<section class="mute">
+<p><b>Como foi feito.</b> O Claude (modelo Opus) resolveu as 170 questões com a versão 1, lendo o enunciado sem o gabarito. O caderno da UFRGS trazia o gabarito na última página: essa prova foi descartada e refeita sem ela. Um revisor separado conferiu a página e o método, e outro testou as melhorias. As provas são públicas, então não dá para garantir que o modelo nunca as tenha visto. A discursiva da PGE ficou de fora. A PROCERGS vem de uma transcrição do caderno, sem o negrito original. A versão 2 ainda não foi testada com um aluno: o teste é você.</p>
+</section>
+</div>
+</div>
+</main>
+<script>
+__COFRE__
+const CIFRADO=__CIFRADO__;
+const NOME={pge:'PGE-RS 2021',ufrgs:'UFRGS 2022',procergs:'PROCERGS 2023'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rico=s=>String(s).split('```').map((p,i)=>i%2?'<pre>'+esc(p.replace(/^\n|\n$/g,''))+'</pre>':'<span>'+esc(p)+'</span>').join('');
+__TRECHOS__
+let D,est={prova:'pge',f:'tudo',i:0,vis:0,ids:null,txt:false};
+let G={meus:{},visto:{},pick:{},est:null};
+try{const v2=JSON.parse(localStorage.getItem('vigilante-corta-__ID__'));if(v2)G=v2}catch(e){}
+function guarda(){G.est=est;try{localStorage.setItem('vigilante-corta-__ID__',JSON.stringify(G))}catch(e){}}
+const id=q=>q.p+'-'+q.n;
+const tipo=q=>q.g==='X'?'anul':q.r!==q.g?'erro':q.c==='chute'?'chute':'certo';
+const errei=q=>G.meus[id(q)]&&q.g!=='X'&&G.meus[id(q)]!==q.g;
+function filtra(){return D.questoes.filter(q=>(est.prova==='todas'||q.p===est.prova)&&(est.f==='tudo'||(est.f==='chute'&&q.c==='chute')||(est.f==='erro'&&tipo(q)==='erro')||(est.f==='meu'&&errei(q))))}
+function lista(){if(est.f==='meu'&&est.ids)return D.questoes.filter(q=>est.ids.includes(id(q)));return filtra()}
+function placar(){const L=D.questoes.filter(q=>G.meus[id(q)]&&q.g!=='X');$('meu').textContent=L.filter(q=>G.meus[id(q)]===q.g).length+'/'+L.length}
+const mini=(fora,agora)=>'<div class="letras" style="--c:var(--ok)">'+[...'ABCDE'].map(x=>'<b class="'+(fora.has(x)?'ja':agora.includes(x)?'agora':'')+'">'+x+'</b>').join('')+'</div>';
+function etapas(q){
+ const neg=q.neg?'<div class="aviso">🔄 Pergunta ao contrário: a resposta é a que <b>'+esc(q.neg)+'</b>.</div>':'';
+ const out=[{l:'1',c:'C',n:'Comando',h:neg+esc(q.com)},{l:'2',c:'O',n:'Olhe as 5',h:esc(q.ped)}];const fora=new Set();
+ q.passos.forEach(p=>{const agora=p.corta.filter(x=>!fora.has(x));const v=p.veredito==='✔'?'vs':p.veredito==='✘'?'vn':'vq';const m=mini(fora,agora);
+  agora.forEach(x=>fora.add(x));
+  out.push({l:agora.length?'3→4':'3',c:agora.length?'T':'R',n:agora.length?'Reparta e tire':'Reparta',h:'<span class="v '+v+'">'+p.veredito+'</span><b>'+esc(p.julgo)+'</b><br>'+esc(p.porque)+m,fora:[...fora]})});
+ if(q.chute)out.push({l:'5',c:'A',n:'Aposte (chute)',h:esc(q.chute)+'<p class="mute">Essa pista é da versão 1. Na medição, pista de redação não mostrou ganho.</p>',fora:[...fora]});
+ return out}
+function final(q){
+ const meu=G.meus[id(q)],soh=q.passos.length===1&&q.passos[0].corta.length===4;
+ return '<div class="fim" style="--c:var(--'+(q.g==='X'?'mute':q.r===q.g?'ok':'no')+')">Método: '+q.r+(q.c==='chute'?' (chute)':' (certeza)')+' · Gabarito: '+(q.g==='X'?'anulada pela banca':q.g+(q.r===q.g?' ✔ acertou':' ✘ errou'))+
+  (meu?'<br>Sua 1ª tentativa: '+meu+(q.g==='X'?'':meu===q.g?' ✔':' ✘'):'')+'<br><span class="mute">Pedaços julgados: '+q.j+' de '+q.t+'</span></div>'+
+  (soh?'<p class="aviso">🧠 Aqui foi saber o conteúdo, não cortar: um julgamento só resolveu.</p>':'')+
+  (q.outras?'<div class="card"><b>'+(q.neg?'Por que as outras não são a resposta':'Por que as outras caem')+'</b><ul class="outras">'+Object.entries(q.outras).map(([l,t])=>'<li><b>'+l+'</b>: '+esc(t)+'</li>').join('')+'</ul></div>':'')}
+// Texto de apoio: abre já no trecho que a questão pede, marcado em amarelo (como nas Provas reais).
+function apoio(q){
+ const t=D.textos[q.txt];
+ if(t.includes('```'))return '<details open><summary>Texto de apoio (código)</summary><div class="enun">'+rico(t)+'</div></details>';
+ const L=linhasDoTexto(t),marcas={};let ped;
+ if(q.marcas){ped=new Set();for(const [r,f] of q.marcas){const [a,b]=f.split('-').map(Number);for(let n=a;n<=b;n++)ped.add(n);(marcas[a]=marcas[a]||[]).push(r)}}
+ else ped=linhasPedidas({enunciado:q.e,alternativas:q.a},L);
+ const nota=q.marcas?'Em amarelo: onde conferir. A etiqueta preta diz de qual letra ou número é o trecho.':ped.size?'Em amarelo: a parte que a questão pede.':'Esta vale para o texto todo.';
+ return '<details id="txt"'+(est.txt?' open':'')+'><summary>Ver o texto no trecho da questão</summary><p class="mute">'+nota+'</p><div class="corpo">'+
+  L.map(l=>l.numero?'<p class="verso'+(l.paragrafo?' paragrafo':'')+(ped.has(l.numero)?' citada':'')+'"><b>'+l.numero+'</b><span>'+esc(l.texto)+'</span>'+(marcas[l.numero]?'<i>'+marcas[l.numero].join(' ')+'</i>':'')+'</p>':'<p>'+esc(l.texto)+'</p>').join('')+'</div></details>'}
+function noTrecho(){const d=$('txt'),c=d&&d.open&&d.querySelector?.('.corpo'),p=c&&c.querySelector('.citada');if(p)c.scrollTop=p.offsetTop-c.offsetTop-40}
+function desenha(){
+ const L=lista();
+ document.querySelectorAll('#filtros button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===est.f));
+ $('prova').value=est.prova;
+ if(est.i>=L.length)est.i=0;
+ $('mapa').innerHTML=L.map((q,i)=>'<button data-i="'+i+'" class="'+(G.visto[id(q)]?tipo(q):'')+(i===est.i?' atual':'')+'" aria-label="'+NOME[q.p]+' questão '+q.n+'">'+q.n+'</button>').join('');
+ placar();guarda();
+ const q=L[est.i];
+ if(!q){$('q').innerHTML='<p>Nenhuma questão neste filtro. Toque em “Todas as questões”.</p>';return}
+ const E=etapas(q),n=Math.min(est.vis,E.length+1),fim=n>E.length;
+ const fora=new Set(E.slice(0,n).reduce((a,e)=>e.fora||a,[]));
+ const meu=n?G.meus[id(q)]:G.pick[id(q)];
+ $('q').innerHTML='<p class="mute">'+NOME[q.p]+' · questão '+q.n+' · '+(est.i+1)+' de '+L.length+'</p>'+
+  (q.txt?apoio(q):'')+
+  (q.fig?'<div class="fig"><img src="'+D.figuras[q.fig]+'" alt="Figura da questão '+q.n+'"></div>':'')+
+  '<div class="enun">'+rico(q.e)+'</div><div class="alts">'+
+  q.a.map((a,i)=>{const l='ABCDE'[i],cod=/```|\bSELECT\b|\n {2,}/i.test(a);return '<button class="alt'+(cod?' mono':'')+(meu===l?' meu':'')+(fora.has(l)?' fora':'')+(fim&&q.g===l?' certa':'')+'" data-l="'+l+'" aria-pressed="'+(meu===l)+'"'+(n?' disabled':'')+'><i>'+l+'</i><span>'+esc(a.replace(/```\n?/g,''))+'</span></button>'}).join('')+'</div>'+
+  '<div class="passos" id="passos" aria-live="polite">'+E.slice(0,n).map(e=>'<div class="passo" style="--c:var(--'+e.c+')"><span class="letra">'+e.l+'</span><div style="min-width:0"><span class="mute">'+e.n+'</span><br>'+e.h+'</div></div>').join('')+(fim?final(q):'')+'</div>'+
+  '<div class="linha acoes"><button id="prox" class="pale"'+(fim?' disabled':'')+'>'+(n?'Próximo passo':'Abrir o passo a passo')+'</button><button id="tudo">Ver tudo</button>'+(n?'<button id="denovo">Tentar de novo</button>':'')+'<button id="ant">← Anterior</button><button id="seg">Próxima →</button></div>';
+}
+function abre(v){const q=lista()[est.i];if(!q)return;const k=id(q);
+ if(!G.visto[k]){if(G.pick[k])G.meus[k]=G.pick[k];G.visto[k]=1}
+ est.vis=v}
+function vai(i){const L=lista();if(!L.length)return;est.i=(i+L.length)%L.length;est.vis=0;est.txt=false;desenha();$('q').scrollIntoView?.({block:'start'})}
+function refiltra(){est.i=0;est.vis=0;est.txt=false;est.ids=null;if(est.f==='meu')est.ids=filtra().map(id)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!D)return;
+ const foco=b.dataset.l?'[data-l="'+b.dataset.l+'"]':b.id?'#'+b.id:null;
+ if(b.dataset.f){est.f=b.dataset.f;refiltra();desenha()}
+ else if(b.dataset.i){vai(+b.dataset.i)}
+ else if(b.dataset.l){const q=lista()[est.i];if(!est.vis){G.pick[id(q)]=b.dataset.l;desenha()}}
+ else if(b.id==='prox'){abre(est.vis+1);desenha();$('passos').lastElementChild?.scrollIntoView?.({block:'nearest'})}
+ else if(b.id==='tudo'){abre(99);desenha()}
+ else if(b.id==='denovo'){const q=lista()[est.i];delete G.pick[id(q)];est.vis=0;desenha();$('q').scrollIntoView?.({block:'start'})}
+ else if(b.id==='ant')vai(est.i-1);
+ else if(b.id==='seg')vai(est.i+1);
+ noTrecho();if(foco)document.querySelector?.(foco)?.focus({preventScroll:true})});
+document.addEventListener('toggle',ev=>{if(ev.target.id==='txt'){est.txt=ev.target.open;guarda();noTrecho()}},true);
+$('prova').addEventListener('change',e=>{est.prova=e.target.value;if(D){refiltra();desenha()}});
+const memoria={
+ ler(){try{return sessionStorage.getItem('vigilante-senha')||''}catch(e){return ''}},
+ gravar(s){try{sessionStorage.setItem('vigilante-senha',s)}catch(e){}},
+ apagar(){try{sessionStorage.removeItem('vigilante-senha')}catch(e){}}};
+async function destrancar(senha){
+ const privada=await abrirPrivada(CIFRADO.chave,senha);
+ D=JSON.parse(new TextDecoder().decode(await abrir(deB64(CIFRADO.dados),privada)));
+ memoria.gravar(senha);$('entrar').hidden=true;$('conteudo').hidden=false;
+ if(G.est&&G.est.prova)est=G.est;
+ $('falhas').innerHTML=D.falhas.map(f=>'<details class="card"><summary>'+esc(f.titulo)+'</summary><p>'+esc(f.texto)+'</p></details>').join('');
+ desenha()}
+$('entrar').hidden=false;
+$('entrar').addEventListener('submit',ev=>{ev.preventDefault();$('aviso').textContent='Conferindo a senha...';
+ destrancar($('senha').value).then(()=>{$('aviso').textContent=''},()=>{$('aviso').textContent='Senha errada. Confira e tente de novo.'})});
+if(memoria.ler())destrancar(memoria.ler()).catch(()=>memoria.apagar());
+</script>
+</body>
+</html>
