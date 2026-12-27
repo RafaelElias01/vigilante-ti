@@ -70,6 +70,11 @@ button:disabled{cursor:default;opacity:1}button.pale:disabled{opacity:.45}
 .aviso{border:2px dashed var(--R);border-radius:10px;padding:8px 10px}
 .alt.mono span{font-family:var(--mono);font-size:.85rem}
 ul.outras{margin:6px 0 0;padding-left:1.1em}
+.corpo{max-height:55vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.95rem}
+.corpo p{margin:0}.verso{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.4rem;padding:1px 3px;border-radius:4px}
+.verso b{color:var(--mute);font-variant-numeric:tabular-nums}.verso.paragrafo span{text-indent:1.2rem}
+.verso.citada{background:#ffe35a;color:#14162e}.verso.citada b{color:#14162e}
+.verso i{font-style:normal;font-weight:700;font-size:.8rem;background:#14162e;color:#fff;border-radius:4px;padding:0 6px;align-self:center}
 </style>
 </head>
 <body>
@@ -195,6 +200,7 @@ const NOME={pge:'PGE-RS 2021',ufrgs:'UFRGS 2022',procergs:'PROCERGS 2023'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rico=s=>String(s).split('```').map((p,i)=>i%2?'<pre>'+esc(p.replace(/^\n|\n$/g,''))+'</pre>':'<span>'+esc(p)+'</span>').join('');
+__TRECHOS__
 let D,est={prova:'pge',f:'tudo',i:0,vis:0,ids:null,txt:false};
 let G={meus:{},visto:{},pick:{},est:null};
 try{const v2=JSON.parse(localStorage.getItem('vigilante-corta-__ID__'));if(v2)G=v2}catch(e){}
@@ -220,6 +226,17 @@ function final(q){
   (meu?'<br>Sua 1ª tentativa: '+meu+(q.g==='X'?'':meu===q.g?' ✔':' ✘'):'')+'<br><span class="mute">Pedaços julgados: '+q.j+' de '+q.t+'</span></div>'+
   (soh?'<p class="aviso">🧠 Aqui foi saber o conteúdo, não cortar: um julgamento só resolveu.</p>':'')+
   (q.outras?'<div class="card"><b>'+(q.neg?'Por que as outras não são a resposta':'Por que as outras caem')+'</b><ul class="outras">'+Object.entries(q.outras).map(([l,t])=>'<li><b>'+l+'</b>: '+esc(t)+'</li>').join('')+'</ul></div>':'')}
+// Texto de apoio: abre já no trecho que a questão pede, marcado em amarelo (como nas Provas reais).
+function apoio(q){
+ const t=D.textos[q.txt];
+ if(t.includes('```'))return '<details open><summary>Texto de apoio (código)</summary><div class="enun">'+rico(t)+'</div></details>';
+ const L=linhasDoTexto(t),marcas={};let ped;
+ if(q.marcas){ped=new Set();for(const [r,f] of q.marcas){const [a,b]=f.split('-').map(Number);for(let n=a;n<=b;n++)ped.add(n);(marcas[a]=marcas[a]||[]).push(r)}}
+ else ped=linhasPedidas({enunciado:q.e,alternativas:q.a},L);
+ const nota=q.marcas?'Em amarelo: onde conferir. A etiqueta preta diz de qual letra ou número é o trecho.':ped.size?'Em amarelo: a parte que a questão pede.':'Esta vale para o texto todo.';
+ return '<details id="txt"'+(est.txt?' open':'')+'><summary>Ver o texto no trecho da questão</summary><p class="mute">'+nota+'</p><div class="corpo">'+
+  L.map(l=>l.numero?'<p class="verso'+(l.paragrafo?' paragrafo':'')+(ped.has(l.numero)?' citada':'')+'"><b>'+l.numero+'</b><span>'+esc(l.texto)+'</span>'+(marcas[l.numero]?'<i>'+marcas[l.numero].join(' ')+'</i>':'')+'</p>':'<p>'+esc(l.texto)+'</p>').join('')+'</div></details>'}
+function noTrecho(){const d=$('txt'),c=d&&d.open&&d.querySelector?.('.corpo'),p=c&&c.querySelector('.citada');if(p)c.scrollTop=p.offsetTop-c.offsetTop-40}
 function desenha(){
  const L=lista();
  document.querySelectorAll('#filtros button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===est.f));
@@ -233,7 +250,7 @@ function desenha(){
  const fora=new Set(E.slice(0,n).reduce((a,e)=>e.fora||a,[]));
  const meu=n?G.meus[id(q)]:G.pick[id(q)];
  $('q').innerHTML='<p class="mute">'+NOME[q.p]+' · questão '+q.n+' · '+(est.i+1)+' de '+L.length+'</p>'+
-  (q.txt?'<details id="txt"'+(est.txt?' open':'')+'><summary>Texto de apoio</summary><div class="enun">'+rico(D.textos[q.txt])+'</div></details>':'')+
+  (q.txt?apoio(q):'')+
   (q.fig?'<div class="fig"><img src="'+D.figuras[q.fig]+'" alt="Figura da questão '+q.n+'"></div>':'')+
   '<div class="enun">'+rico(q.e)+'</div><div class="alts">'+
   q.a.map((a,i)=>{const l='ABCDE'[i],cod=/```|\bSELECT\b|\n {2,}/i.test(a);return '<button class="alt'+(cod?' mono':'')+(meu===l?' meu':'')+(fora.has(l)?' fora':'')+(fim&&q.g===l?' certa':'')+'" data-l="'+l+'" aria-pressed="'+(meu===l)+'"'+(n?' disabled':'')+'><i>'+l+'</i><span>'+esc(a.replace(/```\n?/g,''))+'</span></button>'}).join('')+'</div>'+
@@ -255,8 +272,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if(b.id==='denovo'){const q=lista()[est.i];delete G.pick[id(q)];est.vis=0;desenha();$('q').scrollIntoView?.({block:'start'})}
  else if(b.id==='ant')vai(est.i-1);
  else if(b.id==='seg')vai(est.i+1);
- if(foco)document.querySelector?.(foco)?.focus({preventScroll:true})});
-document.addEventListener('toggle',ev=>{if(ev.target.id==='txt'){est.txt=ev.target.open;guarda()}},true);
+ noTrecho();if(foco)document.querySelector?.(foco)?.focus({preventScroll:true})});
+document.addEventListener('toggle',ev=>{if(ev.target.id==='txt'){est.txt=ev.target.open;guarda();noTrecho()}},true);
 $('prova').addEventListener('change',e=>{est.prova=e.target.value;if(D){refiltra();desenha()}});
 const memoria={
  ler(){try{return sessionStorage.getItem('vigilante-senha')||''}catch(e){return ''}},

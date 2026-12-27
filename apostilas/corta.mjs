@@ -30,9 +30,11 @@ export async function publicarCorta(dados, { destino = path.join(RAIZ, 'publicad
   chave ??= JSON.parse(await readFile(path.join(RAIZ, 'chave.json'), 'utf8'));
   const cifrado = paraB64(await cifrar(new TextEncoder().encode(JSON.stringify(dados)), chave));
   const cofre = semExport(await modelo('cofre.mjs'));
+  const trechos = semExport(await modelo('trechos.mjs'));
   const html = (await modelo('corta.html'))
     .replaceAll('__ID__', dados.id)
     .replace('__COFRE__', () => cofre)
+    .replace('__TRECHOS__', () => trechos)
     .replace('__CIFRADO__', () => emScript({ chave, dados: cifrado }));
   const arquivo = `Corta-${dados.id}.html`;
   await writeFile(path.join(destino, arquivo), paraPublicar(html), 'utf8');
