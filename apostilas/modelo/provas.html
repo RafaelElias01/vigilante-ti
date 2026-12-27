@@ -59,6 +59,8 @@ legend+*{clear:both}
 .alt input:checked{border:.45rem solid var(--acento)}
 .alt span{flex:1;min-width:0;white-space:pre-wrap}
 .destaque{font-weight:800;font-style:italic}
+/* No texto de apoio, o destaque é a caixinha cinza do caderno: vírgula em negrito quase não se vê. */
+.texto-prova .destaque{font-style:normal;background:color-mix(in srgb,var(--texto) 26%,transparent);border-radius:.2em;padding:0 .15em}
 .alt span.codigo{font:.8rem/1.45 ui-monospace,Consolas,Menlo,monospace}
 .alt.certa{background:var(--ok-fundo);color:var(--ok);font-weight:600}
 .alt.errada{background:var(--erro-fundo);color:var(--erro)}
@@ -308,14 +310,15 @@ function abrirTexto(q, botao) {
   const todas = linhasDoTexto(q.textoBase);
   const pedidas = linhasPedidas(q, todas);
   const linhas = todas.map(({ numero, texto, paragrafo }) => {
-    if (!numero) return el('p', texto);
+    if (!numero) return comDestaques(el('p'), texto);
     const p = el('p', undefined, `verso${paragrafo ? ' paragrafo' : ''}${pedidas.has(numero) ? ' citada' : ''}`);
-    p.append(el('b', String(numero)), el('span', texto));
+    p.append(el('b', String(numero)), comDestaques(el('span'), texto));
     return p;
   });
   painel.querySelector('h2').textContent = `Texto da questão ${q.numero}`;
   const corpo = painel.querySelector('.corpo');
-  corpo.replaceChildren(...(pedidas.size ? [el('p', 'Em amarelo: a parte que a questão pede.', 'nota')] : []), ...linhas);
+  const legenda = [pedidas.size && 'Em amarelo: a parte que a questão pede.', q.textoBase.includes('⟦') && 'Em cinza: os destaques da prova.'].filter(Boolean).join(' ');
+  corpo.replaceChildren(...(legenda ? [el('p', legenda, 'nota')] : []), ...linhas);
   painel.hidden = false;
   document.body.classList.add('com-texto');
   abertoPor = botao;

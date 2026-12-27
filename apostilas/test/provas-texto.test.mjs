@@ -10,7 +10,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 import { montarPaginaProvas } from '../provas.mjs';
 
-const textoBase = Array.from({ length: 60 }, (_, i) => `${String(i + 1).padStart(2, '0')}  linha inventada número ${i + 1} do texto de exemplo`).join('\n');
+const textoBase = Array.from({ length: 60 }, (_, i) => `${String(i + 1).padStart(2, '0')}  linha inventada número ${i + 1} do texto de exemplo`).join('\n').replace('inventada número 45 ', '⟦inventada⟧ número 45 ');
 const q = (numero, enunciado) => ({ id: `x${numero}`, numero, item: 'A', fonte: { banca: 'Banca', ano: 2000, prova: 'Teste' }, textoBase, enunciado, alternativas: ['a', 'b', 'c', 'd', 'e'], correta: 0, comentario: 'c' });
 const dados = { id: 'teste', titulo: 'Teste', nota: '', itens: [{ id: 'A', materia: 'M' }], questoes: [q(1, 'A ⟦palavra⟧ da linha 45 significa'), q(2, 'De acordo com o texto, é certo que')], figuras: {} };
 
@@ -34,6 +34,9 @@ test('ver o texto abre na linha pedida, sem perder a questão', { timeout: 12000
       assert.ok(await painel.isVisible());
       assert.equal(await painel.locator('.citada').count(), 1);
       assert.match(await painel.locator('.citada').textContent(), /número 45/);
+      // O destaque do texto de apoio também vira caixinha, sem as marcas.
+      assert.equal(await painel.locator('strong.destaque').textContent(), 'inventada');
+      assert.ok(!/[⟦⟧]/.test(await painel.innerText()));
       // A linha pedida está à vista dentro do painel.
       const visivel = await painel.locator('.citada').evaluate((el) => {
         const caixa = el.getBoundingClientRect();
