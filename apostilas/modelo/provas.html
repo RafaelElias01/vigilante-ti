@@ -58,6 +58,7 @@ legend+*{clear:both}
 .alt input{appearance:none;flex:none;width:1.4rem;height:1.4rem;margin:0;border:2px solid var(--borda-forte);border-radius:50%;background:var(--cartao);cursor:inherit}
 .alt input:checked{border:.45rem solid var(--acento)}
 .alt span{flex:1;min-width:0;white-space:pre-wrap}
+.destaque{font-weight:800;font-style:italic}
 .alt span.codigo{font:.8rem/1.45 ui-monospace,Consolas,Menlo,monospace}
 .alt.certa{background:var(--ok-fundo);color:var(--ok);font-weight:600}
 .alt.errada{background:var(--erro-fundo);color:var(--erro)}
@@ -254,7 +255,7 @@ function filtrar() {
     if (f.situacao === 'nao' && h !== undefined) return false;
     if (f.situacao === 'errei' && h !== 0) return false;
     if (f.situacao === 'acertei' && h !== 1) return false;
-    if (busca && !semAcento([q.enunciado, ...(q.alternativas ?? []), q.comentario].join(' ')).includes(busca)) return false;
+    if (busca && !semAcento([q.enunciado, ...(q.alternativas ?? []), q.comentario].join(' ').replace(/[⟦⟧]/g, '')).includes(busca)) return false;
     return true;
   });
   filtradas.sort((a, b) => ordem.get(a.id) - ordem.get(b.id));
@@ -267,8 +268,13 @@ function resumo() {
   $('resumo').textContent = `${filtradas.length} questões · você já respondeu ${respondidas.length} e acertou ${certas}.`;
 }
 // Enunciado com trechos de código entre ``` vira parágrafos e blocos <pre>.
+// Trecho entre ⟦ ⟧ é o que a prova imprime em destaque (negrito).
+function comDestaques(e, texto) {
+  texto.split(/[⟦⟧]/).forEach((parte, i) => parte && e.append(i % 2 ? el('strong', parte, 'destaque') : parte));
+  return e;
+}
 function enunciado(texto) {
-  return texto.split(/```\n?/).map((parte, i) => (parte.trim() ? el(i % 2 ? 'pre' : 'p', parte.replace(/\n$/, ''), i % 2 ? undefined : 'enunciado') : null)).filter(Boolean);
+  return texto.split(/```\n?/).map((parte, i) => (parte.trim() ? comDestaques(el(i % 2 ? 'pre' : 'p', undefined, i % 2 ? undefined : 'enunciado'), parte.replace(/\n$/, '')) : null)).filter(Boolean);
 }
 let painel = null;
 let abertoPor = null;
@@ -357,7 +363,7 @@ function cartao(q) {
     marca.type = 'radio';
     marca.name = `r-${q.id}`;
     marca.value = i;
-    rotulo.append(marca, el('span', `${LETRAS[i]}) ${a.texto}`, a.texto.includes('\n') ? 'codigo' : undefined));
+    rotulo.append(marca, comDestaques(el('span', undefined, a.texto.includes('\n') ? 'codigo' : undefined), `${LETRAS[i]}) ${a.texto}`));
     caixa.append(rotulo);
     return rotulo;
   });

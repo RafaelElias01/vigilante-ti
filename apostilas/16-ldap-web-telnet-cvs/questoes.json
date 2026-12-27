@@ -1113,7 +1113,7 @@
     "id": "D075",
     "capitulo": "07-telnet-a-fundo",
     "dificuldade": "dificil",
-    "enunciado": "No exemplo de troca do tipo de terminal (opção 24), quem envia IAC SB TERMINAL-TYPE SEND IAC SE é:",
+    "enunciado": "Na subnegociação do tipo de terminal (opção 24, RFC 1091), quem envia IAC SB TERMINAL-TYPE SEND IAC SE é:",
     "alternativas": [
       "o lado que enviou WILL, que é quem pede o dado.",
       "qualquer um dos lados, mesmo antes da negociação.",

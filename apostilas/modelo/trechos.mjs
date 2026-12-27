@@ -31,7 +31,7 @@ const ORDINAIS = ['primeiro', 'segundo', 'terceiro', 'quarto', 'quinto', 'sexto'
 const soLetras = (t) => t.normalize('NFD').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
 
 export function linhasPedidas(q, linhas) {
-  const texto = [q.enunciado, ...(q.alternativas ?? [])].join('\n');
+  const texto = [q.enunciado, ...(q.alternativas ?? [])].join('\n').replace(/[⟦⟧]/g, '');
   const pedidas = linhasCitadas(texto);
 
   // "o terceiro parágrafo": do recuo que o abre até o próximo.

@@ -70,4 +70,6 @@ test('texto de apoio: linhas numeradas e a parte que a questão pede', () => {
   assert.deepEqual(pedidas('Sobre o segundo parágrafo do texto', []), [3, 4]);
   assert.deepEqual(pedidas('Analise: “fala de uma lanterna desafinada que ninguém quis consertar”.', []), [3, 4]);
   assert.deepEqual(pedidas('Segundo o texto, é correto', ['nada']), []);
+  // As marcas de destaque não atrapalham achar a passagem citada.
+  assert.deepEqual(pedidas('Analise: ⟦“fala de uma lanterna ⟦desafinada⟧ que ninguém quis consertar”⟧ (⟦l. 03⟧).', []), [3, 4]);
 });
