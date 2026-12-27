@@ -133,7 +133,7 @@ try {
           if (caixa.width && (caixa.right > largura + 0.5 || caixa.left < -0.5)) achados.push(`fora da tela: ${nome}`);
           const temTexto = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
           if (temTexto && parseFloat(getComputedStyle(el).fontSize) < 16) achados.push(`texto < 16px: ${nome}`);
-          if (window.innerWidth < 768 && el.matches('nav a, a.nome, summary, .prazos a, .botao, .secundario, .links a') && (caixa.height < 44 || caixa.width < 44)) {
+          if (window.innerWidth < 768 && el.matches('nav a, a.nome, summary, .prazos a, .botao, .secundario, .links a, .alternativas label') && (caixa.height < 44 || caixa.width < 44)) {
             achados.push(`toque < 44px: ${nome}`);
           }
         }
@@ -180,6 +180,22 @@ try {
       await contexto.close();
     }
   }
+  // Toque de verdade no celular: abre um cartão e o treino, toca nas alternativas e na resposta.
+  const celular = await navegador.newContext({ viewport: { width: 360, height: 800 }, hasTouch: true, isMobile: true });
+  const tela = await celular.newPage();
+  await tela.goto(pathToFileURL(path.join(PASTA, 'cartoes.html')).href);
+  const aberto = (seletor) => tela.locator(seletor).first().evaluate((d) => d.open);
+  const retorno = () => tela.locator('.alternativas input:checked+span').first().evaluate((el) => getComputedStyle(el, '::after').content);
+  await tela.tap('details.cartao-visual>summary');
+  if (!await aberto('details.cartao-visual')) falhas.push('toque: o cartão não abriu');
+  await tela.tap('details.treino>summary');
+  await tela.tap('.alternativas label:not(.certa)');
+  if (!(await retorno()).includes('Errado')) falhas.push('toque: alternativa errada sem retorno');
+  await tela.tap('.alternativas label.certa');
+  if (!(await retorno()).includes('Certo')) falhas.push('toque: alternativa certa sem retorno');
+  await tela.tap('.treino .resposta summary');
+  if (!await aberto('.treino .resposta')) falhas.push('toque: a resposta não abriu');
+  await celular.close();
 } finally {
   await navegador.close();
 }

@@ -171,6 +171,11 @@ test('cartões visuais: página própria por tópico, com treino do capítulo', 
   for (const [, destino] of paginas['videos.html'].matchAll(/href="cartoes\.html#([^"]+)"/g)) assert.ok(paginas['cartoes.html'].includes(`id="${destino}"`), destino);
   assert.doesNotMatch(paginas['videos.html'], /Ainda sem vídeo próprio/);
   assert.doesNotMatch(paginas['cartoes.html'], /undefined|\[object/);
+  // Cada questão aceita o toque na alternativa (sem script), com uma só certa e um grupo próprio.
+  const questoes = cartoes.apostilas.flatMap((x) => Object.values(x.treinos).flat()).length;
+  assert.equal(paginas['cartoes.html'].match(/<fieldset class="alternativas">/g).length, questoes);
+  assert.equal(paginas['cartoes.html'].match(/<label class="certa"><input type="radio"/g).length, questoes);
+  assert.equal(new Set([...paginas['cartoes.html'].matchAll(/type="radio" name="([^"]+)"/g)].map((m) => m[1])).size, questoes);
 });
 
 test('a página inicial leva a cada área de estudo com um toque', () => {

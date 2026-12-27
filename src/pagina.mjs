@@ -116,9 +116,10 @@ function cartaoVideo(v) {
 
 // Uma matéria: as aulas gerais em cartões e, abaixo, um bloco que abre por tópico do conteúdo.
 // Cartões visuais (config/cartoes.json): página própria, por tópico. Números grandes, quadros
-// coloridos, passo a passo, caso prático com resposta escondida e pegadinhas.
-function umaQuestao(q, i) {
-  return `<div class="questao"><p><strong>${i + 1}.</strong> <span class="enunciado">${escapar(q.enunciado)}</span></p><ol type="A">${q.alternativas.map((a) => `<li>${escapar(a)}</li>`).join('')}</ol><details class="resposta"><summary>Ver resposta</summary><p class="comentario"><strong>Resposta: ${'ABCDE'[q.correta]}.</strong> ${escapar(q.comentario)}</p></details></div>`;
+// coloridos, passo a passo, caso prático com resposta escondida e pegadinhas. Sem script (a CSP
+// não deixa): cada alternativa é um botão de rádio, e o CSS diz se o toque acertou.
+function umaQuestao(q, i, grupo) {
+  return `<div class="questao"><p><strong>${i + 1}.</strong> <span class="enunciado">${escapar(q.enunciado)}</span></p><fieldset class="alternativas"><legend class="oculto">Alternativas da questão ${i + 1}</legend>${q.alternativas.map((a, j) => `<label${j === q.correta ? ' class="certa"' : ''}><input type="radio" name="${grupo}-${i + 1}"><span>${'ABCDE'[j]}. ${escapar(a)}</span></label>`).join('')}</fieldset><details class="resposta"><summary>Ver resposta</summary><p class="comentario"><strong>Resposta: ${'ABCDE'[q.correta]}.</strong> ${escapar(q.comentario)}</p></details></div>`;
 }
 
 function cartaoVisual(c) {
@@ -146,7 +147,7 @@ function paginaDeCartoes(hoje, apostilas, videos, cartoes, areas = '') {
     const indice = `<section class="bloco" aria-labelledby="t-i${x.numero}"><h2 id="t-i${x.numero}">Apostila ${String(x.numero).padStart(2, '0')}: ${escapar(apostila.titulo)}</h2><ul class="links">${temas.map((t) => `<li><a href="#${ancoraDoTema(x.numero, t.tema)}"><span>${t.tema}. ${escapar(t.nome)} <span class="nota">· ${t.lista.length} ${t.lista.length === 1 ? 'cartão' : 'cartões'}</span></span></a></li>`).join('')}</ul></section>`;
     const blocos = temas.map((t) => {
       const id = ancoraDoTema(x.numero, t.tema);
-      const treino = t.treino.length ? `<details class="tema treino"><summary><span>Treine este tópico</span>${conta(t.treino.length, 'questões')}</summary><div class="visual">${t.treino.map(umaQuestao).join('')}</div></details>` : '';
+      const treino = t.treino.length ? `<details class="tema treino"><summary><span>Treine este tópico</span>${conta(t.treino.length, 'questões')}</summary><div class="visual"><p class="nota">Toque numa alternativa para saber se acertou.</p>${t.treino.map((q, i) => umaQuestao(q, i, id)).join('')}</div></details>` : '';
       return `<section class="bloco" id="${id}" aria-labelledby="t-${id}"><h2 id="t-${id}">${t.tema}. ${escapar(t.nome)}</h2>${t.lista.map(cartaoVisual).join('')}${treino}\n<p class="ao-topo"><a class="secundario" href="#conteudo">Voltar ao topo</a></p></section>`;
     }).join('\n');
     return `${indice}\n${blocos}`;
@@ -667,8 +668,8 @@ dd:last-child{margin-bottom:0}
 .tema{border-bottom:1px solid var(--borda)}
 .tema summary{display:flex;gap:.8rem;align-items:center;min-height:44px;padding:.35rem 0;cursor:pointer;font-weight:600;list-style:none;overflow-wrap:anywhere}
 .tema summary::-webkit-details-marker{display:none}
-.tema summary::before{content:"\\25B8"}
-.tema[open] summary::before{content:"\\25BE"}
+.tema>summary::before{content:"\\25B8"}
+.tema[open]>summary::before{content:"\\25BE"}
 .tema summary .conta{margin-left:auto}
 .tema .links{padding:0 0 .5rem 1.4rem;overflow-wrap:anywhere}
 .visual .enunciado,.visual .comentario{white-space:pre-line}
@@ -682,7 +683,18 @@ dd:last-child{margin-bottom:0}
 .fluxo li{counter-increment:passo;display:grid;grid-template-columns:2rem 1fr;column-gap:.6rem;padding:.45rem .6rem;border:1px solid var(--borda);border-radius:.7rem}
 .fluxo li::before{content:counter(passo);grid-row:1/span 2;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--acento);color:var(--sobre-acento);font-weight:800}
 .cartao-visual>summary,.treino>summary{font-weight:700}
-.visual .resposta summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--acento);font-weight:650}
+.visual .resposta summary{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer;color:var(--acento);font-weight:650;list-style:none}
+.visual .resposta summary::-webkit-details-marker{display:none}
+.resposta summary::before{content:"\\25B8"}
+.resposta[open] summary::before{content:"\\25BE"}
+.alternativas{display:grid;gap:.4rem;min-width:0;margin:.4rem 0;padding:0;border:0}
+.alternativas label{display:flex;gap:.6rem;align-items:center;min-height:44px;padding:.4rem .6rem;border:2px solid var(--borda);border-radius:.7rem;cursor:pointer}
+.alternativas input{flex:none;width:1.2rem;height:1.2rem;margin:0;accent-color:var(--acento)}
+.alternativas span{min-width:0}
+.alternativas input:checked+span::after{content:"\\2717  Errado";display:block;font-weight:800}
+.alternativas .certa input:checked+span::after{content:"\\2713  Certo"}
+.alternativas label:has(input:checked){border-color:var(--ver);background:var(--ver-fundo)}
+.alternativas .certa:has(input:checked){border-color:var(--ok);background:var(--ok-fundo)}
 .quadros{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
 .quadro{border:2px solid var(--q);border-top-width:8px;border-radius:10px;padding:0 .8rem .6rem}
 .quadro ul{padding-left:1.1rem;margin:0}
