@@ -68,6 +68,9 @@ input[type=date]{font:inherit;min-height:44px;padding:0 .7rem;border:1.5px solid
 .dia{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.6rem;padding:.6rem 0;border-top:1px solid var(--borda)}
 .dia:first-of-type{border-top:0}
 .dia>strong{line-height:1.3}
+.resumo-dia{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:0 0 .4rem;padding:0}
+.resumo-dia strong{font-size:1.1rem}
+.resumo-dia .selo{margin:0;font-size:1rem}
 .dia ul{margin:0;padding:0;list-style:none;display:grid;gap:.35rem}
 .dia li{padding:.3rem .6rem;border-left:8px solid var(--cor);border-radius:.4rem;background:var(--fundo);line-height:1.35}
 .dia li b{color:var(--cor)}
@@ -173,6 +176,18 @@ function bloco(b) {
   caixa.append(etapas, botoes, rotulo);
   return caixa;
 }
+// Quantas coisas o dia tem, quanto leva e de que matérias, cada uma com a sua cor.
+function resumoDoDia(d) {
+  const n = d.itens.length;
+  const feitas = d.itens.filter((b) => b.feito).length;
+  const caixa = el('p', undefined, 'resumo-dia');
+  caixa.append(el('strong', `📌 ${n} ${n === 1 ? 'coisa' : 'coisas'} · ${n * MINUTOS_POR_BLOCO} min${feitas ? ` · ${feitas} ${feitas === 1 ? 'feita' : 'feitas'}` : ''}`));
+  for (const g of Object.keys(NOMES)) {
+    const quantas = d.itens.filter((b) => b.g === g).length;
+    if (quantas) caixa.append(el('span', `${ICONES[g]} ${quantas} ${NOMES[g]}`, `selo ${g}`));
+  }
+  return caixa;
+}
 function linhaDoDia(d) {
   const linha = el('div', undefined, 'dia');
   const lista = el('ul');
@@ -181,7 +196,9 @@ function linhaDoDia(d) {
     li.append(el('b', `${b.feito ? '✅ ' : ''}${NOMES[b.g]}: `), nomeDe(b));
     return li;
   }));
-  linha.append(el('strong', comDia(d.data)), lista);
+  const miolo = el('div');
+  miolo.append(resumoDoDia(d), lista);
+  linha.append(el('strong', comDia(d.data)), miolo);
   return linha;
 }
 function mostrarHoje(dias, hoje) {
@@ -196,6 +213,7 @@ function mostrarHoje(dias, hoje) {
   }
   $('t-hoje').textContent = deHoje ? `Hoje, ${comDia(d.data)}` : `Próximo estudo: ${comDia(d.data)}`;
   if (!deHoje && diaDaSemana(hoje) === 0 && estado.inicio <= hoje) caixa.append(el('p', 'Hoje é folga. 🌿', 'dica'));
+  caixa.append(resumoDoDia(d));
   d.itens.forEach((b, i) => {
     if (i) caixa.append(el('p', '☕ pausa de 5 min', 'pausa'));
     caixa.append(bloco(b));
