@@ -287,7 +287,7 @@ function cartaoBanco(b, nome, nivel) {
 <${nivel}>Todas as questões, por item do edital</${nivel}>
 <ul class="fatos"><li>${milhar(b.questoes)} questões comentadas (${milhar(b.novas)} novas com esquema)</li><li>Filtros por matéria, item do edital, dificuldade e já caiu ou inédita (${caiu})</li></ul>
 <p class="nota">O banco, os PDFs e os simulados pedem a senha das apostilas.</p>
-<div class="acoes"><a class="botao" href="apostilas/${escapar(b.arquivo)}">Abrir o banco de questões${de}</a>${b.provas ? `\n<a class="secundario" href="apostilas/${escapar(b.provas.arquivo)}">${milhar(b.provas.questoes)} questões de provas reais${de}</a>` : ''}</div>
+<div class="acoes"><a class="botao" href="apostilas/${escapar(b.arquivo)}">Abrir o banco de questões${de}</a>${b.provas ? `\n<a class="secundario" href="apostilas/${escapar(b.provas.arquivo)}">${milhar(b.provas.questoes)} questões de provas reais${de}</a>` : ''}${b.corta ? `\n<a class="secundario" href="apostilas/${escapar(b.corta.arquivo)}">Método CORTA para resolver questões${de}</a>` : ''}</div>
 </article>`;
 }
 
@@ -306,6 +306,7 @@ function atalhosDeEstudo(apostilas, concursos, bancos, videos, cartoes) {
     banco && ['a-banco', `apostilas/${banco.arquivo}`, 'Banco de questões'],
     banco?.provas && ['a-provas', `apostilas/${banco.provas.arquivo}`, 'Provas reais'],
     banco && ['a-erros', `apostilas/${banco.arquivo}`, 'Refazer erros'],
+    banco?.corta && ['a-corta', `apostilas/${banco.corta.arquivo}`, 'Método CORTA'],
   ].filter(Boolean);
   return `<nav class="areas" aria-label="Estudar">${areas.map(([classe, destino, nome]) => `<a class="${classe}" href="${escapar(destino)}">${nome}</a>`).join('')}</nav>`;
 }
@@ -319,7 +320,7 @@ function cartoesDePreparo(apostilas, concursos, bancos = []) {
 <h3>${escapar(c.nome)}</h3>
 <p class="nota">${escapar(c.nota)}</p>
 <ul class="fatos"><li>${quantas} ${quantas === 1 ? 'apostila' : 'apostilas'} com simulado</li>${banco ? `<li>Banco com ${milhar(banco.questoes)} questões</li>` : ''}</ul>
-<div class="acoes"><a class="botao" href="preparo-${escapar(c.id)}.html">Ver apostilas${de}</a>${banco ? `\n<a class="secundario" href="apostilas/${escapar(banco.arquivo)}">Banco de questões${de}</a>` : ''}${banco?.provas ? `\n<a class="secundario" href="apostilas/${escapar(banco.provas.arquivo)}">Provas reais${de}</a>` : ''}</div>
+<div class="acoes"><a class="botao" href="preparo-${escapar(c.id)}.html">Ver apostilas${de}</a>${banco ? `\n<a class="secundario" href="apostilas/${escapar(banco.arquivo)}">Banco de questões${de}</a>` : ''}${banco?.provas ? `\n<a class="secundario" href="apostilas/${escapar(banco.provas.arquivo)}">Provas reais${de}</a>` : ''}${banco?.corta ? `\n<a class="secundario" href="apostilas/${escapar(banco.corta.arquivo)}">Método CORTA${de}</a>` : ''}</div>
 </article>`;
   });
   return `<div class="grade">${cartoes.join('\n')}</div>`;
@@ -708,7 +709,7 @@ dd:last-child{margin-bottom:0}
 main>nav.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;padding:.45rem}
 .areas a{justify-content:center;padding:.35rem .2rem;border-radius:.7rem;background:var(--a,#1d4ed8);color:#fff;font-weight:700;line-height:1.2;text-align:center;text-decoration:none}
 @media (hover:hover){.areas a:hover{text-decoration:underline}}
-.areas .a-crono{--a:#0f766e;grid-column:1/-1}.areas .a-videos{--a:#b91c1c}.areas .a-cartoes{--a:#166534}.areas .a-banco{--a:#6d28d9}.areas .a-provas{--a:#9a3412}
+.areas .a-crono{--a:#9d174d;grid-column:span 2}.areas .a-videos{--a:#b91c1c}.areas .a-cartoes{--a:#166534}.areas .a-banco{--a:#6d28d9}.areas .a-provas{--a:#9a3412}.areas .a-corta{--a:#0f766e}
 .areas .a-erros{--a:var(--marca);color:var(--sobre-marca)}
 .ao-topo{margin:1rem 0 0}
 @media (min-width:768px){main>nav.areas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.areas .a-crono{grid-column:auto}}

@@ -161,6 +161,9 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
   // Provas reais (provas.mjs): são geradas fora daqui, a partir de um JSON que não entra no git. Ficam.
   const provas = await readFile(path.join(destino, 'provas.json'), 'utf8').then(JSON.parse).catch(() => []);
   if (provas.length) ['provas.json', ...provas.map((p) => p.arquivo)].forEach((nome) => escritos.add(nome));
+  // Método CORTA (corta.mjs): mesmo caso das provas reais.
+  const corta = await readFile(path.join(destino, 'corta.json'), 'utf8').then(JSON.parse).catch(() => []);
+  if (corta.length) ['corta.json', ...corta.map((p) => p.arquivo)].forEach((nome) => escritos.add(nome));
   // Some o que não é mais publicado (ex.: PDF em claro de antes do cofre).
   for (const nome of await readdir(destino)) if (!escritos.has(nome)) await rm(path.join(destino, nome));
 }

@@ -15,7 +15,8 @@ test('o que está publicado corresponde ao conteúdo atual', async () => {
   const bancos = JSON.parse(await ler('banco.json'));
   const provas = JSON.parse(await ler('provas.json'));
   const cronogramas = JSON.parse(await ler('cronograma.json'));
-  const esperados = ['baixar.html', 'lista.json', 'banco.json', 'provas.json', 'cronograma.json', ...lista.flatMap((a) => [a.cifrado, a.simulado]), ...bancos.map((b) => b.arquivo), ...provas.map((p) => p.arquivo), ...cronogramas.map((c) => c.arquivo)].sort();
+  const corta = JSON.parse(await ler('corta.json'));
+  const esperados = ['baixar.html', 'lista.json', 'banco.json', 'provas.json', 'cronograma.json', 'corta.json', ...lista.flatMap((a) => [a.cifrado, a.simulado]), ...bancos.map((b) => b.arquivo), ...provas.map((p) => p.arquivo), ...cronogramas.map((c) => c.arquivo), ...corta.map((p) => p.arquivo)].sort();
   assert.deepEqual(publicados, esperados, 'arquivo a mais na pasta publicada (PDF em claro?)');
   const pastas = (await readdir(new URL('../apostilas/', import.meta.url))).filter((n) => /^\d\d-/.test(n));
   assert.deepEqual(lista.map((a) => a.pasta).sort(), pastas.sort(), 'há apostila sem publicar');

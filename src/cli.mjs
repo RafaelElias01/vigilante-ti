@@ -189,6 +189,14 @@ export async function principal(args = process.argv.slice(2)) {
     const banco = bancos.find((b) => b.id === c.id);
     if (banco) banco.cronograma = c;
   }
+  // Método CORTA (cifrado, como as provas reais).
+  const corta = JSON.parse(await readFile(path.join(publicado, 'corta.json'), 'utf8').catch((e) => { if (e.code === 'ENOENT') return '[]'; throw e; }));
+  for (const p of corta) {
+    if (!/^Corta-[\w-]+\.html$/.test(p.arquivo)) throw new Error(`corta.json: nome de arquivo inválido: ${p.arquivo}`);
+    await copyFile(path.join(publicado, p.arquivo), path.join(pastaSite, 'apostilas', p.arquivo));
+    const banco = bancos.find((b) => b.id === p.id);
+    if (banco) banco.corta = p;
+  }
   for (const [nome, html] of Object.entries(gerarSite(resultado, hoje, apostilas, concursos, bancos, previstos, videos, cartoes))) {
     await gravarSeguro(path.join(pastaSite, nome), html);
   }
