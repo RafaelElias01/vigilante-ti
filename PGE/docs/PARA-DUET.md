@@ -1,5 +1,20 @@
 # Para o Claude Duet: contexto do projeto PGE (lido em 15/12/2026)
 
+## Atualização de 27/12/2026 (ler primeiro)
+
+O resto deste arquivo é de 15/12/2026. Mudou: a pasta `PGE/` agora faz parte do repositório `vigilante-ti`, que é público e tem remoto. A `main` está protegida: toda mudança vai por PR, com o teste `testes` passando.
+
+**Feito em 27/12**
+- O painel de convidados aceita qualquer senha que não esteja em branco (PR 127, publicado e conferido no ar).
+- Proteção da `main` ligada.
+- Regra dos cargos "Agente" e "Assistente" mantida.
+
+**Esperando o dono:** ativar o painel (`apostilas/painel.html`, ainda não testado de verdade), informar a prefeitura, pedir o Regimento à Câmara, fechar a issue 41, ver a issue 91 e decidir sobre o histórico do PR 83.
+
+**Parado:** o arquivo do Método CORTA não foi achado; Lei 14.133 a conferir em janeiro de 2027; programa da PGE-RS e videoaulas dependem dos editais novos.
+
+A lista que vale é `PENDENCIAS.md`, na raiz do repositório.
+
 Leia este arquivo, depois `ESTADO.md` e `RETOMAR.md` (raiz de `PGE/`). Tudo é local: a pasta tem git próprio, **sem remoto**.
 
 ## O que é
