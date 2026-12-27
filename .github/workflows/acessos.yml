@@ -1,0 +1,67 @@
+name: acessos
+
+# Recebe do painel (apostilas/painel.html) a lista de acessos nova, confere e publica.
+# Quem dispara é o código do GitHub do dono, que só tem permissão de Actions. O código sozinho não
+# basta: apostilas/conferir-acessos.mjs só aprova lista assinada pelo administrador em vigor, e a
+# primeira (ativação) só com a prova de quem sabe a senha única (chave.json, da main).
+on:
+  workflow_dispatch:
+    inputs:
+      acessos:
+        description: Lista de acessos assinada (quem preenche é o painel)
+        required: true
+        type: string
+
+permissions:
+  contents: write # gravar na branch "acessos"
+  actions: write # disparar o publicar.yml
+
+# Uma de cada vez. Não cancela a que está rodando.
+concurrency:
+  group: acessos
+  cancel-in-progress: false
+
+jobs:
+  conferir:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      # Falha de rede não pode parecer "ainda não ativado": só o código 2 quer dizer que a branch não existe.
+      - name: busca a lista em vigor
+        run: |
+          codigo=0
+          git ls-remote --exit-code origin refs/heads/acessos > /dev/null || codigo=$?
+          if [ "$codigo" = 2 ]; then echo 'primeira ativação'; exit 0; fi
+          [ "$codigo" = 0 ] || exit 1
+          git fetch --no-tags --depth=1 origin refs/heads/acessos
+          git rev-parse FETCH_HEAD > "$RUNNER_TEMP/pai"
+          git show FETCH_HEAD:acessos.json > "$RUNNER_TEMP/atual.json"
+      # O texto entra só pelo ambiente, nunca dentro do comando.
+      - name: confere a lista nova
+        env:
+          ACESSOS: ${{ inputs.acessos }}
+        run: node apostilas/conferir-acessos.mjs "$RUNNER_TEMP/atual.json" "$RUNNER_TEMP/nova.json"
+      # Sem --force: se outra mudança entrou no meio, o push é recusado.
+      - name: grava na branch acessos
+        run: |
+          [ -f "$RUNNER_TEMP/nova.json" ] || exit 0
+          export GIT_AUTHOR_NAME='github-actions[bot]' GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          arquivo="$(git hash-object -w "$RUNNER_TEMP/nova.json")"
+          pasta="$(printf '100644 blob %s\tacessos.json\n' "$arquivo" | git mktree)"
+          if [ -f "$RUNNER_TEMP/pai" ]; then
+            commit="$(git commit-tree "$pasta" -p "$(cat "$RUNNER_TEMP/pai")" -m 'Atualiza a lista de acessos')"
+          else
+            commit="$(git commit-tree "$pasta" -m 'Ativa a lista de acessos')"
+          fi
+          git push origin "$commit:refs/heads/acessos"
+      # Disparo por workflow_dispatch funciona com o token do Actions (push não dispararia).
+      - name: publica o site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --repo "$GITHUB_REPOSITORY" --ref main -f montar=true

@@ -1,0 +1,22 @@
+/* Entrada (login) igual em todas as páginas com senha */
+#entrar{max-width:28rem;margin:1.75rem 0 0;padding:1.5rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao)}
+#entrar p{margin:.5rem 0 1rem}
+#entrar label{display:block;font-weight:650}
+#entrar :is(input,select){display:block;width:100%;margin:.4rem 0 1.1rem}
+#entrar input{font:inherit;min-height:44px;padding:0 .9rem;border:1.5px solid var(--borda-forte);border-radius:.7rem;background:var(--cartao);color:var(--texto)}
+#entrar button{width:100%}
+#entrar .senha{display:flex;gap:.5rem;margin:.4rem 0 1.1rem}
+#entrar .senha input{flex:1;min-width:0;margin:0}
+#entrar .senha button{flex:none;width:48px;padding:0;display:grid;place-items:center;background:var(--cartao);color:var(--acento);border-color:var(--borda-forte)}
+@media (hover:hover){#entrar .senha button:hover{background:var(--acento-fundo);border-color:var(--acento)}}
+#entrar .senha button[hidden]{display:none}
+#olho .risco{display:none}
+#olho[aria-pressed="true"] .risco{display:inline}
+#entrar .lembra{margin:.7rem 0 0;color:var(--suave)}
+#entrar #aviso{margin:.9rem 0 0;font-weight:600}
+#entrar #aviso:empty{margin:0}
+#aviso{color:var(--erro)}
+#espera{margin:1.75rem 0 1rem;font-weight:650}
+#espera.erro{color:var(--erro)}
+#conta{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;justify-content:space-between;margin:1rem 0 0;color:var(--ok);font-weight:650}
+@media print{#conta,#espera{display:none!important}}

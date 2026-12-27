@@ -46,7 +46,7 @@ test('o simulado e o banco saem com a revisão embutida e sem erro de sintaxe', 
   const banco = await montarBanco('pge-rs', APOSTILAS);
   const paginas = [await montarSimulado('Português', { numero: 1, banco: [] }), await montarPaginaBanco(banco, { banco })];
   for (const html of paginas) {
-    assert.doesNotMatch(html, /__(TITULO|ID|SORTEIO|COFRE|BANCO|CIFRADO|PREFIXO|REVISAO)__|__REVISAO_CSS__/);
+    assert.doesNotMatch(html, /__[A-Z][A-Z_]*__/);
     assert.match(html, /<section id="revisao"><\/section>/);
     new Function(/<script>([\s\S]*?)<\/script>/.exec(html)[1]);
   }

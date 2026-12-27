@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de convidados</title>
+<style>
+:root{color-scheme:light dark;--fundo:#f3f4fa;--cartao:#fff;--texto:#14162e;--suave:#4b5071;--borda:#dadeee;--borda-forte:#8088ad;--acento:#2138c8;--acento-fundo:#e7eaff;--sobre:#fff;--marca:#ffe35a;--ok:#0a6540;--ok-fundo:#dcf5e8;--erro:#a01530;--topo:#2138c8;--topo-suave:#dfe4ff;--topo-linha:#6f80ea;--azul:#1d4ed8;--roxo:#6d28d9;--verde:#0f766e;--vermelho:#b91c1c;--laranja:#9a3412}
+@media screen and (prefers-color-scheme:dark){:root{--fundo:#0c0e1c;--cartao:#15182c;--texto:#e9ebf8;--suave:#aab0d0;--borda:#2a2f4e;--borda-forte:#6b73a0;--acento:#a5b4ff;--acento-fundo:#222a57;--sobre:#0c0e1c;--ok:#8be6b8;--ok-fundo:#10382a;--erro:#ffb3bf;--topo:#18226b;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font:1.05rem/1.55 "Segoe UI Variable Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+main{--largura:34rem;--margem:max(1.25rem,calc((100% - var(--largura))/2));padding-bottom:3rem}
+.volta,.cabeca{margin:0;padding-inline:var(--margem);background:var(--topo);color:#fff}
+.volta{padding-top:.75rem}
+.volta a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:650;text-decoration-color:var(--topo-linha);text-decoration-thickness:2px;text-underline-offset:.2em}
+.volta :focus-visible{outline-color:var(--marca)}
+.cabeca{padding-top:.75rem;padding-bottom:1.5rem}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.75rem,1.4rem + 1.8vw,2.5rem);font-weight:800}
+h2{font-size:1.35rem;font-weight:750}
+h3{font-size:1.2rem;font-weight:750}
+p{margin:.6rem 0}
+.miolo{margin:0 var(--margem)}
+button,.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.4rem 1.2rem;border:2px solid transparent;border-radius:.8rem;background:var(--cor,var(--azul));color:#fff;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+button.leve{border-color:var(--borda-forte);background:transparent;color:var(--acento)}
+button:disabled{border-color:transparent;background:var(--borda);color:var(--suave);cursor:default}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+/*__ENTRADA_CSS__*/
+/* Cada cartão tem uma cor e um número: azul = 1, roxo = 2, verde = 3 */
+.cartao{margin:1.25rem 0 0;padding:1.25rem;border:1px solid var(--borda);border-left:10px solid var(--cor);border-radius:1rem;background:var(--cartao)}
+.azul{--cor:var(--azul)}.roxo{--cor:var(--roxo)}.verde{--cor:var(--verde)}.vermelho{--cor:var(--vermelho)}.laranja{--cor:var(--laranja)}
+.titulo{display:flex;gap:.8rem;align-items:center}
+.numero{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--cor);color:#fff;font-size:1.3rem;font-weight:800}
+.cartao label{display:block;margin-top:1rem;font-weight:650}
+.cartao input:not([type=checkbox]){display:block;width:100%;min-height:52px;margin:.4rem 0 .8rem;padding:0 .9rem;border:2px solid var(--borda-forte);border-radius:.8rem;background:var(--cartao);color:var(--texto);font:inherit}
+.cartao label.marcar{display:flex;gap:.8rem;align-items:center;min-height:52px}
+.marcar input{flex:none;width:1.7rem;height:1.7rem;accent-color:var(--cor)}
+.cartao>button,.cartao>form>button,.cartao>.botao{width:100%;margin-top:.6rem}
+.erro{color:var(--erro);font-weight:650}
+.erro:empty{margin:0}
+.suave{color:var(--suave)}
+.segredo{margin:.8rem 0;padding:1rem;border:2px dashed var(--cor);border-radius:.8rem;background:var(--fundo);color:var(--texto);font:700 1.15rem/1.5 ui-monospace,Consolas,Menlo,monospace;white-space:pre-wrap;user-select:all}
+ol.passos{margin:.6rem 0;padding-left:1.4rem}ol.passos li{margin:.5rem 0}
+#andamento{display:flex;gap:.8rem;align-items:center;margin:1.25rem 0 0;padding:1rem;border-radius:1rem;background:var(--laranja);color:#fff;font-weight:700}
+#andamento.pronto{background:var(--verde)}
+#andamento.falhou{background:var(--vermelho)}
+#andamento p{margin:0;flex:1}
+.bolinha{flex:none;width:1.6rem;height:1.6rem;border:4px solid #fff;border-right-color:transparent;border-radius:50%;animation:gira 1s linear infinite}
+.pronto .bolinha,.falhou .bolinha{display:none}
+@keyframes gira{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.bolinha{animation:none}}
+#botoes-andamento{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}
+#botoes-andamento button{flex:1 1 10rem}
+#convidados{margin:0;padding:0;list-style:none}
+#convidados li{margin:1rem 0 0;padding:1rem;border:1px solid var(--borda);border-radius:.9rem;background:var(--fundo)}
+.dupla{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.7rem}
+.dupla button{flex:1 1 8rem}
+details{margin:1.25rem 0 0}
+summary{display:flex;align-items:center;min-height:52px;font-weight:700;cursor:pointer;color:var(--acento)}
+</style>
+</head>
+<body>
+<main>
+<div class="cabeca">
+<h1>Painel de convidados</h1>
+<p>Aqui você cria e exclui quem pode entrar no site.</p>
+</div>
+<div class="miolo">
+<p id="espera" role="status">Abrindo...</p>
+<button type="button" id="tentar" hidden>Tentar de novo</button>
+
+<div id="andamento" role="status" hidden><span class="bolinha" aria-hidden="true"></span><p id="texto-andamento"></p></div>
+<div id="botoes-andamento" hidden><button type="button" class="azul" id="refazer">Tentar de novo</button><button type="button" class="leve" id="desistir">Desistir da mudança</button></div>
+
+<section class="cartao verde" id="mostrar" hidden aria-labelledby="t-mostrar">
+<h2 id="t-mostrar"></h2>
+<p id="explica-mostrar"></p>
+<div class="segredo" id="segredo" tabindex="0"></div>
+<button type="button" id="copiar">Copiar</button>
+<button type="button" class="leve" id="guardei">Já guardei, pode esconder</button>
+</section>
+
+<!-- Primeira vez: três passos, um de cada vez -->
+<section id="ativacao" hidden>
+<form class="cartao azul" id="passo1">
+<div class="titulo"><span class="numero" aria-hidden="true">1</span><h2>Sua senha de hoje</h2></div>
+<p>A mesma que você já usa para abrir as apostilas.</p>
+<label for="senha-hoje">Senha de hoje</label>
+<input id="senha-hoje" type="password" autocomplete="off" required>
+<button type="submit">Continuar</button>
+<p class="erro" role="alert" id="erro1"></p>
+</form>
+<form class="cartao roxo" id="passo2" hidden>
+<div class="titulo"><span class="numero" aria-hidden="true">2</span><h2>Seu login de administrador</h2></div>
+<label for="novo-login">Login (um nome curto)</label>
+<input id="novo-login" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+<label for="nova-senha">Senha nova (já criei uma forte; pode trocar)</label>
+<input id="nova-senha" type="text" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+<button type="button" class="leve" id="copiar-senha">Copiar a senha</button>
+<label class="marcar"><input type="checkbox" id="anotei" required><span>Já guardei o login e a senha</span></label>
+<button type="submit">Continuar</button>
+<p class="erro" role="alert" id="erro2"></p>
+</form>
+</section>
+
+<form class="cartao verde" id="codigo-github" hidden>
+<div class="titulo"><span class="numero" id="numero-codigo" aria-hidden="true">3</span><h2>Código do GitHub</h2></div>
+<p>É a chave que deixa este painel publicar. Faça uma vez só:</p>
+<ol class="passos">
+<li>Toque no botão azul. O GitHub abre com quase tudo preenchido.</li>
+<li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque <b>vigilante-ti</b>.</li>
+<li>Toque em <b>Generate token</b> e copie o código que aparece.</li>
+<li>Volte aqui e cole.</li>
+</ol>
+<a class="botao azul" id="criar-codigo" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Painel+Vigilante+TI&amp;description=Publica+a+lista+de+convidados&amp;target_name=RafaelElias01&amp;expires_in=366&amp;actions=write">Abrir o GitHub</a>
+<label for="codigo">Cole o código aqui</label>
+<input id="codigo" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+<button type="submit" id="salvar-codigo">Salvar</button>
+<p class="erro" role="alert" id="erro3"></p>
+</form>
+
+<!-- Entrada do administrador -->
+<form id="entrar" hidden>
+<h2>Entrar no painel</h2>
+<div id="campo-login"><label for="login">Login</label>
+<input id="login" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></div>
+<label for="senha" id="nome-senha">Senha</label>
+<div class="senha"><input id="senha" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" id="olho" aria-label="Mostrar senha" title="Mostrar senha" aria-pressed="false" aria-controls="senha"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.4-4.3 5.7-6.5 10-6.5s7.6 2.2 10 6.5c-2.4 4.3-5.7 6.5-10 6.5S4.4 16.3 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 20 20 4"/></svg></button></div>
+<button type="submit">Entrar</button>
+<p id="aviso" role="alert"></p>
+<button type="button" class="leve" id="esqueci">Esqueci a senha</button>
+</form>
+<section class="cartao laranja" id="so-admin" hidden>
+<h2>Só o administrador usa esta página</h2>
+<p>O seu acesso às apostilas continua funcionando.</p>
+<a class="botao azul" href="baixar.html">Ir para as apostilas</a>
+</section>
+
+<div id="painel" hidden>
+<form class="cartao azul" id="criar">
+<div class="titulo"><span class="numero" aria-hidden="true">+</span><h2>Novo convidado</h2></div>
+<label for="nome">Nome do convidado</label>
+<input id="nome" type="text" maxlength="40" autocomplete="off" required>
+<button type="submit">Criar</button>
+<p class="erro" role="alert" id="erro-criar"></p>
+</form>
+<section class="cartao roxo" aria-labelledby="t-convidados">
+<h2 id="t-convidados">Convidados</h2>
+<ul id="convidados"></ul>
+</section>
+<details id="minha-conta">
+<summary>Minha conta</summary>
+<form class="cartao roxo" id="trocar">
+<h3>Trocar a minha senha</h3>
+<div id="campo-atual"><label for="atual">Senha de agora</label>
+<input id="atual" type="password" autocomplete="current-password"></div>
+<label for="propria">Senha nova (já criei uma forte; pode trocar)</label>
+<input id="propria" type="text" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+<button type="button" class="leve" id="copiar-propria">Copiar a senha</button>
+<label class="marcar"><input type="checkbox" id="anotei-propria" required><span>Já guardei a senha nova</span></label>
+<button type="submit">Trocar a senha</button>
+<p class="erro" role="alert" id="erro-trocar"></p>
+</form>
+<form class="cartao laranja" id="recuperar">
+<h3>Código de recuperação</h3>
+<p>Serve para entrar aqui se você esquecer a senha. Criar um novo apaga o antigo.</p>
+<label for="atual-recuperar">Senha de agora</label>
+<input id="atual-recuperar" type="password" autocomplete="current-password" required>
+<button type="submit">Criar código novo</button>
+<p class="erro" role="alert" id="erro-recuperar"></p>
+</form>
+<section class="cartao verde">
+<h3>Código do GitHub</h3>
+<p class="suave">Troque quando o painel disser que ele venceu.</p>
+<button type="button" id="trocar-codigo">Trocar o código</button>
+</section>
+<section class="cartao vermelho">
+<h3>Sair deste aparelho</h3>
+<button type="button" id="sair">Sair</button>
+</section>
+</details>
+</div>
+</div>
+</main>
+<script>
+__ACESSO__
+const ANCORA = __ANCORA__;
+const API = 'https://api.github.com/repos/RafaelElias01/vigilante-ti/actions/workflows/acessos.yml';
+const ESPERA = 10000; // entre uma conferida e outra, enquanto publica
+const DEMORA = 15 * 60000; // depois disso oferece tentar de novo
+const $ = (id) => document.getElementById(id);
+const el = (tag, texto, classe) => {
+  const e = document.createElement(tag);
+  if (texto !== undefined) e.textContent = texto;
+  if (classe) e.className = classe;
+  return e;
+};
+const mostrarSo = (...ids) => { for (const id of ['espera', 'ativacao', 'codigo-github', 'entrar', 'so-admin', 'painel']) $(id).hidden = !ids.includes(id); };
+const mensagem = (erro) => erro?.message || 'Algo deu errado. Tente de novo.';
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+
+let arq = null; // lista em vigor no site
+let sessao = null; // { id, chave }
+let adm = null; // lista aberta como administrador
+let ocupado = false; // há mudança a caminho
+let peloCodigo = false; // entrou com o código de recuperação
+let depoisDoCodigo = null; // o que fazer quando o código do GitHub for salvo
+
+// ---- Segredo mostrado uma vez só ----
+let aCopiar = '';
+function mostrarSegredo(titulo, explica, texto, rotulo) {
+  $('t-mostrar').textContent = titulo;
+  $('explica-mostrar').textContent = explica;
+  $('segredo').textContent = texto;
+  $('copiar').textContent = rotulo;
+  $('copiar').dataset.rotulo = rotulo;
+  aCopiar = texto;
+  $('mostrar').hidden = false;
+  $('mostrar').scrollIntoView({ block: 'start' });
+}
+async function copiar(texto, botao) {
+  const rotulo = botao.dataset.rotulo || botao.textContent;
+  botao.dataset.rotulo = rotulo;
+  try {
+    await navigator.clipboard.writeText(texto);
+    botao.textContent = '✓ Copiado';
+  } catch {
+    botao.textContent = 'Não deu: segure o dedo no texto para copiar';
+  }
+  setTimeout(() => { botao.textContent = rotulo; }, 4000);
+}
+$('copiar').addEventListener('click', () => copiar(aCopiar, $('copiar')));
+$('guardei').addEventListener('click', () => {
+  aCopiar = '';
+  $('segredo').textContent = '';
+  $('mostrar').hidden = true;
+});
+
+// ---- Código do GitHub: fica só neste aparelho, trancado para o administrador ----
+// { id da pessoa: código selado }. Sair não apaga, mas sem entrar ninguém abre.
+async function lerCodigo() {
+  const selado = (await guarda.ler('codigo-github'))?.[sessao.id];
+  if (!selado) return null;
+  try { return new TextDecoder().decode(await abrirSelo(deB64(selado), sessao.chave, 'codigo-github')); } catch { return null; }
+}
+async function guardarCodigo(codigo, lista, id) {
+  const pessoa = lista.pessoas.find((p) => p.id === id);
+  const antes = (await guarda.ler('codigo-github')) ?? {};
+  await guarda.gravar('codigo-github', { ...antes, [id]: paraB64(await selar(new TextEncoder().encode(codigo), pessoa.publica, 'codigo-github')) });
+}
+const cabecalhos = (codigo) => ({ accept: 'application/vnd.github+json', authorization: `Bearer ${codigo}` });
+async function pedir(caminho, codigo, opcoes = {}) {
+  let resposta;
+  try {
+    resposta = await fetch(`${API}${caminho}`, { ...opcoes, headers: cabecalhos(codigo), cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+  } catch {
+    throw new Error('Sem conexão com o GitHub. Confira a internet e tente de novo.');
+  }
+  if (resposta.ok) return resposta;
+  const erro = new Error({
+    401: 'O código do GitHub está errado ou venceu. Crie outro e cole aqui.',
+    403: 'O código do GitHub não tem permissão. Crie outro seguindo os passos.',
+    404: 'O código do GitHub não enxerga o site. Crie outro e marque vigilante-ti.',
+    422: 'O GitHub não aceitou a mudança. Espere um minuto e tente de novo.',
+  }[resposta.status] ?? 'O GitHub não respondeu direito. Espere um minuto e tente de novo.');
+  erro.codigoRuim = [401, 403, 404].includes(resposta.status);
+  throw erro;
+}
+const disparar = (lista, codigo) => pedir('/dispatches', codigo, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { acessos: JSON.stringify(lista) } }) });
+
+// ---- Publicar uma mudança (publicar) e esperar o site mostrar (acompanhar) ----
+function andamento(estado, texto) {
+  $('andamento').hidden = false;
+  $('andamento').className = estado;
+  $('texto-andamento').textContent = texto;
+  $('botoes-andamento').hidden = estado !== 'falhou';
+}
+function travar(sim) {
+  ocupado = sim;
+  document.querySelectorAll('#painel button[type=submit],#painel li button').forEach((b) => { b.disabled = sim; });
+}
+// "sessaoNova" é a chave nova do administrador, que passa a valer quando a lista sair no site.
+async function publicar(lista, texto, { codigo, sessaoNova = null }) {
+  await disparar(lista, codigo);
+  await guarda.gravar('pendente', { lista, texto, desde: Date.now() });
+  if (sessaoNova) await guarda.gravar('sessaoNova', { tipo: 'pessoa', ...sessaoNova });
+}
+let vigia = 0; // só o acompanhamento mais novo continua
+async function acompanhar() {
+  const vez = ++vigia;
+  const pendente = await guarda.ler('pendente');
+  if (!pendente) return;
+  travar(true);
+  andamento('', `${pendente.texto} Publicando… leva uns 4 minutos. Pode sair e voltar depois.`);
+  for (let volta = 0; vez === vigia; volta++) {
+    const noSite = await buscarAcessos(ANCORA).catch(() => null);
+    if (vez !== vigia) return;
+    if (noSite && noSite.versao >= pendente.lista.versao) {
+      await guarda.apagar('pendente');
+      await abrir();
+      andamento('pronto', `✓ Pronto! ${pendente.texto}`);
+      return;
+    }
+    if (Date.now() - pendente.desde > DEMORA) return andamento('falhou', 'Está demorando mais que o normal. Tente de novo.');
+    if (volta % 3 === 2 && (await recusada(pendente))) return andamento('falhou', 'O GitHub não publicou a mudança. Tente de novo ou desista e refaça.');
+    await dormir(ESPERA);
+  }
+}
+// A última rodada do porteiro depois do pedido falhou?
+async function recusada(pendente) {
+  const codigo = sessao && (await lerCodigo());
+  if (!codigo) return false;
+  try {
+    const { workflow_runs: rodadas } = await (await pedir('/runs?event=workflow_dispatch&per_page=5', codigo)).json();
+    const ultima = rodadas.find((r) => Date.parse(r.created_at) >= pendente.desde - 60000);
+    return Boolean(ultima && ultima.status === 'completed' && ultima.conclusion !== 'success');
+  } catch {
+    return false;
+  }
+}
+async function refazer(codigo) {
+  const pendente = await guarda.ler('pendente');
+  if (!pendente) return location.reload();
+  if (!codigo) return pedirCodigo('Cole o código do GitHub para tentar de novo.', refazer);
+  try {
+    await disparar(pendente.lista, codigo);
+    await guarda.gravar('pendente', { ...pendente, desde: Date.now() });
+    mostrarSo(...(adm ? ['painel'] : []));
+    acompanhar();
+  } catch (erro) {
+    andamento('falhou', mensagem(erro));
+    if (erro.codigoRuim) pedirCodigo(mensagem(erro), refazer);
+  }
+}
+$('refazer').addEventListener('click', async () => refazer(sessao && (await lerCodigo())));
+$('desistir').addEventListener('click', async () => {
+  vigia++;
+  await guarda.apagar('pendente', 'sessaoNova');
+  location.reload();
+});
+
+// ---- Primeira vez ----
+let ancoraPkcs8 = null;
+let ativacao = null;
+$('passo1').addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  $('erro1').textContent = 'Conferindo...';
+  try {
+    const chave = await (await fetch('chave.json', { cache: 'no-store' })).json();
+    if (chave.publica !== ANCORA) throw new Error('rede');
+    ancoraPkcs8 = await abrirPrivada(chave, $('senha-hoje').value, true);
+  } catch (erro) {
+    $('erro1').textContent = erro?.message === 'senha' ? 'Senha errada. Confira e tente de novo.' : 'Sem conexão com o site. Tente de novo.';
+    return;
+  }
+  $('erro1').textContent = '';
+  $('senha-hoje').value = '';
+  $('nova-senha').value = gerarSenha(5);
+  $('passo1').hidden = true;
+  $('passo2').hidden = false;
+  $('novo-login').focus();
+});
+$('copiar-senha').addEventListener('click', () => copiar($('nova-senha').value, $('copiar-senha')));
+$('passo2').addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  $('erro2').textContent = 'Preparando...';
+  try {
+    ativacao = await ativar({ ancora: ANCORA, ancoraPkcs8, login: $('novo-login').value, senha: $('nova-senha').value });
+  } catch (erro) {
+    $('erro2').textContent = mensagem(erro);
+    return;
+  }
+  $('erro2').textContent = '';
+  pedirCodigo('', async (codigo) => {
+    // O código só abre com a chave nova, que ainda não está no site.
+    sessao = ativacao.sessao;
+    await publicar(ativacao.arq, 'Painel ativado.', { codigo, sessaoNova: ativacao.sessao });
+    await guardarCodigo(codigo, ativacao.arq, ativacao.sessao.id);
+    mostrarSo();
+    mostrarSegredo('Guarde este código', 'É o código de recuperação. Se você esquecer a senha, só ele abre o painel. Ele não aparece de novo.', ativacao.codigo, 'Copiar o código');
+    ancoraPkcs8 = null;
+    ativacao = null;
+    acompanhar();
+  }, 'Ativar');
+});
+
+// ---- Pedir o código do GitHub ----
+function pedirCodigo(aviso, depois, rotulo = 'Salvar') {
+  depoisDoCodigo = depois;
+  mostrarSo('codigo-github');
+  $('numero-codigo').textContent = rotulo === 'Ativar' ? '3' : '!';
+  $('salvar-codigo').textContent = rotulo;
+  $('codigo').value = '';
+  $('erro3').textContent = aviso;
+  $('codigo-github').scrollIntoView({ block: 'start' });
+}
+$('codigo-github').addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  const botao = $('salvar-codigo');
+  const codigo = $('codigo').value.trim();
+  botao.disabled = true;
+  $('erro3').textContent = 'Conferindo com o GitHub...';
+  try {
+    if (!/^[\x21-\x7e]{20,300}$/.test(codigo)) throw new Error('Isso não parece o código do GitHub. Copie de novo.');
+    if (!codigo.startsWith('github_pat_')) throw new Error('Use o código criado pelo botão azul: ele começa com github_pat_.');
+    await pedir('', codigo);
+    if (adm) {
+      await guardarCodigo(codigo, arq, sessao.id);
+      mostrarSo('painel');
+    }
+    await depoisDoCodigo?.(codigo);
+    $('codigo').value = '';
+    $('erro3').textContent = '';
+  } catch (erro) {
+    $('erro3').textContent = mensagem(erro);
+    if (adm && $('codigo-github').hidden) andamento('falhou', mensagem(erro));
+  } finally {
+    botao.disabled = false;
+  }
+});
+
+// ---- Mudanças do administrador ----
+// Faz a conta em cima da lista mais nova do site, publica e só então mostra o segredo.
+async function mudar(avisoEm, fazer) {
+  const aviso = $(avisoEm);
+  if (ocupado) return;
+  const codigo = await lerCodigo();
+  if (!codigo) return pedirCodigo('Cole o código do GitHub para continuar.', () => mudar(avisoEm, fazer));
+  travar(true);
+  $('andamento').hidden = true; // o "Pronto" da mudança anterior
+  aviso.textContent = 'Preparando...';
+  try {
+    arq = await buscarAcessos(ANCORA).catch(() => { throw new Error('Sem conexão com o site. Tente de novo.'); });
+    adm = await abrirAdmin(arq, sessao.id, sessao.chave);
+    const { lista, texto, sessaoNova, depois } = await fazer(codigo);
+    await publicar(lista, texto, { codigo, sessaoNova });
+    aviso.textContent = '';
+    depois?.();
+    acompanhar();
+  } catch (erro) {
+    travar(false);
+    aviso.textContent = mensagem(erro);
+    if (erro.codigoRuim) pedirCodigo(mensagem(erro), () => mudar(avisoEm, fazer));
+  }
+}
+const convite = ({ nome, login, senha }) => `Oi, ${nome}! Seu acesso às apostilas:
+
+1) Abra: ${new URL('baixar.html', location.href.split(/[?#]/)[0]).href}
+2) Login: ${login}
+3) Senha: ${senha}
+
+Digite uma vez só. O aparelho lembra.`;
+const mostrarConvite = (dados) => mostrarSegredo(`Convite de ${dados.nome}`, 'Copie agora: a senha não aparece de novo. Mande quando a faixa ficar verde.', convite(dados), 'Copiar convite');
+
+$('criar').addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  mudar('erro-criar', async () => {
+    const { arq: lista, convite: dados } = await criarConvidado(adm, $('nome').value);
+    return { lista, texto: `${dados.nome} pode entrar.`, depois: () => { $('nome').value = ''; mostrarConvite(dados); } };
+  });
+});
+function desenharConvidados() {
+  const { convidados } = adm.caixa;
+  $('t-convidados').textContent = `Convidados (${convidados.length})`;
+  const linhas = [...convidados].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map((c) => {
+    const linha = el('li');
+    const botoes = el('div', undefined, 'dupla');
+    const botao = (texto, classe, aoTocar) => {
+      const b = el('button', texto, classe);
+      b.type = 'button';
+      b.addEventListener('click', aoTocar);
+      return b;
+    };
+    const normais = () => botoes.replaceChildren(
+      botao('Nova senha', 'roxo', () => confirmar(`Criar senha nova para ${c.nome}? A antiga para de funcionar.`, 'Sim, senha nova', 'roxo', () => novaSenha(c))),
+      botao('Excluir', 'vermelho', () => confirmar(`Excluir ${c.nome}? O acesso acaba na hora em que publicar.`, 'Sim, excluir', 'vermelho', () => excluir(c))),
+    );
+    const confirmar = (pergunta, sim, cor, fazer) => {
+      botoes.replaceChildren(el('p', pergunta), botao(sim, cor, () => { normais(); fazer(); }), botao('Não', 'leve', normais));
+      botoes.lastElementChild.focus();
+    };
+    linha.append(el('h3', c.nome), el('p', `Login: ${c.login}`, 'suave'), botoes);
+    normais();
+    return linha;
+  });
+  $('convidados').replaceChildren(...(linhas.length ? linhas : [el('li', 'Nenhum convidado ainda.')]));
+}
+const novaSenha = (c) => mudar('erro-criar', async () => {
+  const { arq: lista, convite: dados } = await novaSenhaDoConvidado(adm, c.id);
+  return { lista, texto: `${c.nome} tem senha nova.`, depois: () => mostrarConvite(dados) };
+});
+const excluir = (c) => mudar('erro-criar', async () => {
+  const { arq: lista } = await excluirConvidado(adm, c.id);
+  return { lista, texto: `Acesso de ${c.nome} encerrado.` };
+});
+
+// ---- Minha conta ----
+async function conferirAtual(senha) {
+  if (peloCodigo) return;
+  const { id } = await derivar(adm.caixa.admin.login, senha, arq.sal);
+  if (id !== adm.caixa.admin.id) throw new Error('A senha de agora está errada.');
+}
+$('copiar-propria').addEventListener('click', () => copiar($('propria').value, $('copiar-propria')));
+$('trocar').addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  mudar('erro-trocar', async (codigo) => {
+    await conferirAtual($('atual').value);
+    const { arq: lista, sessao: sessaoNova } = await renovarAdmin(adm, { senha: $('propria').value });
+    await guardarCodigo(codigo, lista, sessaoNova.id);
+    return { lista, texto: 'Sua senha mudou.', sessaoNova, depois: () => { $('trocar').reset(); $('propria').value = gerarSenha(5); } };
+  });
+});
+$('recuperar').addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  mudar('erro-recuperar', async () => {
+    await conferirAtual($('atual-recuperar').value);
+    const { arq: lista, codigo } = await renovarAdmin(adm);
+    return {
+      lista,
+      texto: 'Código de recuperação novo.',
+      depois: () => {
+        $('recuperar').reset();
+        mostrarSegredo('Guarde este código', 'É o código de recuperação. Ele não aparece de novo, e o antigo deixa de valer.', codigo, 'Copiar o código');
+      },
+    };
+  });
+});
+$('trocar-codigo').addEventListener('click', () => pedirCodigo('', null));
+$('sair').addEventListener('click', async () => {
+  await guarda.apagar('sessao', 'sessaoNova');
+  location.reload();
+});
+
+// ---- Entrar ----
+$('esqueci').addEventListener('click', () => {
+  peloCodigo = !peloCodigo;
+  $('campo-login').hidden = peloCodigo;
+  $('login').required = !peloCodigo;
+  $('nome-senha').textContent = peloCodigo ? 'Código de recuperação' : 'Senha';
+  $('esqueci').textContent = peloCodigo ? 'Voltar para login e senha' : 'Esqueci a senha';
+  $('senha').value = '';
+});
+$('entrar').addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  $('aviso').textContent = 'Conferindo...';
+  try {
+    const achada = await entrarCom(arq, peloCodigo ? LOGIN_RECUPERACAO : $('login').value, $('senha').value);
+    if (!achada) return void ($('aviso').textContent = peloCodigo ? 'Código errado. Confira e tente de novo.' : 'Login ou senha errada. Confira e tente de novo.');
+    // Pelo código de recuperação, nada fica guardado: serve só para criar a senha nova.
+    if (!peloCodigo) await guarda.gravar('sessao', { tipo: 'pessoa', ...achada });
+    $('aviso').textContent = '';
+    $('senha').value = '';
+    await abrirPainel(achada);
+  } catch (erro) {
+    $('aviso').textContent = mensagem(erro);
+  }
+});
+async function abrirPainel(nova) {
+  sessao = nova;
+  try {
+    adm = await abrirAdmin(arq, sessao.id, sessao.chave);
+  } catch (erro) {
+    if (erro.message !== 'nao-admin') throw erro;
+    adm = null;
+    return mostrarSo('so-admin');
+  }
+  desenharConvidados();
+  $('campo-atual').hidden = peloCodigo;
+  $('atual').required = !peloCodigo;
+  $('recuperar').hidden = peloCodigo;
+  $('propria').value = gerarSenha(5);
+  if (peloCodigo) $('minha-conta').open = true;
+  mostrarSo('painel');
+  travar(false);
+}
+// Lê a lista do site e decide a tela: ativar, entrar ou painel.
+async function abrir() {
+  try {
+    arq = await buscarAcessos(ANCORA);
+  } catch (erro) {
+    mostrarSo('espera');
+    return mostrarFalha(erro.message);
+  }
+  const { sessao: guardada, motivo } = await sessaoValida(arq, ANCORA);
+  if (!arq) {
+    // Ativação já enviada, esperando o site: não mostra os passos de novo.
+    if (await guarda.ler('pendente')) {
+      sessao = (await guarda.ler('sessaoNova')) ?? null;
+      return mostrarSo();
+    }
+    $('passo1').hidden = false;
+    $('passo2').hidden = true;
+    return mostrarSo('ativacao');
+  }
+  if (guardada) { peloCodigo = false; return abrirPainel(guardada); }
+  $('aviso').textContent = motivo ?? '';
+  mostrarSo('entrar');
+}
+(async () => {
+  // Dentro de outra página, alguém poderia enganar o toque: não abre.
+  if (window.self !== window.top) {
+    $('espera').textContent = 'Por segurança, o painel só abre na própria página, não dentro de outra.';
+    return;
+  }
+  ligarOlho();
+  await abrir();
+  // Aberto em outro aparelho ou depois de fechar: continua acompanhando o que falta publicar.
+  acompanhar();
+})();
+</script>
+</body>
+</html>

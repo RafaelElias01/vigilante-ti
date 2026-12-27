@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: '0 9 * * *'
   workflow_dispatch:
+    inputs:
+      montar:
+        description: Só remontar a página com a última coleta, sem ler o PCI (usado pelo painel)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,6 +28,7 @@ concurrency:
 
 jobs:
   publicar:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
@@ -58,7 +64,10 @@ jobs:
           rm estado.zip
       # Push só remonta a página com a coleta de hoje (não depende do PCI estar no ar);
       # sem coleta de hoje ou com a regra mudada, lê o site como sempre.
-      - run: npm run vigiar -- ${{ github.event_name == 'push' && '--montar' || '' }}
+      # Mudança de convidado (montar) aceita também a coleta de ontem.
+      - name: copia a lista de acessos da branch "acessos"
+        run: node apostilas/chaves.mjs
+      - run: npm run vigiar -- ${{ github.event_name == 'push' && '--montar' || inputs.montar && '--montar --de-ontem' || '' }}
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: saida/site

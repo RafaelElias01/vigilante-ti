@@ -68,18 +68,29 @@ Cada pasta tem capítulos HTML, `questoes.json`, `FONTES.md` (fonte de cada fato
 ### Publicar
 - Numa branch `apostila/...`, o workflow `apostilas.yml` gera, testa e grava `apostilas/publicado/` na própria branch (dispensa Chromium na máquina). Esse commit do Actions não dispara os testes do PR: mandar um commit vazio depois dele.
 - Conflito em `apostilas/publicado/`: não mesclar; ficar com um lado, resolver a fonte e gerar de novo.
-- Senha única: PDFs e simulados vão ao ar cifrados (`modelo/cofre.mjs`: AES-256-GCM por arquivo, chave embrulhada em RSA-OAEP; a privada, em `chave.json`, fica protegida pela senha com PBKDF2 de 600 mil voltas). O Actions cifra só com a chave pública, sem secret. A senha não fica no repositório.
-- Trocar a senha: `apostilas/senha.mjs` (mínimo 12 caracteres; cria um par de chaves novo e o Actions cifra tudo de novo). `--mesma-chave` não revoga a senha antiga.
+- Tudo vai ao ar cifrado (`modelo/cofre.mjs`), só com chave pública e sem secret: VTI1 (RSA do `chave.json`, trancada pela senha única) ou VTI2 (P-256, depois que o painel é ativado). Os dois continuam abrindo. `chaves.mjs` diz qual chave usar agora.
+
+### Login, convidados e painel (dono, 2026-12-27: "sem servidor", ele é o único administrador, sem validade)
+- `modelo/entrada.mjs` + `.html` + `.css` = a entrada de todas as páginas com senha (não copiar para dentro de página). Digita uma vez; o aparelho guarda só a chave da pessoa em IndexedDB, que não dá para copiar, nunca a senha.
+- Enquanto o painel não é ativado (`acessos.json` com `ativado:false`), vale a senha única. Depois, cada um tem login; a senha única só abre arquivo publicado antes.
+- `acessos.json` é público e mora na branch `acessos` (só o `acessos.yml` grava). Não pode ter nome, login nem senha: os nomes vão na caixa que só o administrador abre. Formato fechado em `modelo/acessos.mjs`; criar e excluir em `modelo/administrar.mjs`.
+- Confiança: a pública do `chave.json` (gravada em cada página) assina o 1º administrador; cada chave nova é assinada pela anterior; a última assina a lista. **Nunca trocar o par de chaves do `chave.json`**: invalida a lista e perde o que só existe cifrado (CORTA).
+- Excluir gira a chave de conteúdo e não regrava arquivo. O excluído não abre o que for publicado depois, mas pode ter guardado o que já abriu.
+- `modelo/painel.html` é montado ao publicar o site (`src/cli.mjs`), não fica em `publicado/`. Só ele fala com `api.github.com`. O código do GitHub (fine-grained, só Actions) fica selado no aparelho do dono.
+- `acessos.yml` → `conferir-acessos.mjs` (porteiro) → branch `acessos` → `publicar.yml` com `montar` (não lê o PCI). Entrada do workflow só por `env`. Falha ao ler a branch para tudo: nunca tratar como "não ativado".
+- `senha.mjs` é reserva: troca a senha única (mesma chave), só antes de ativar.
+- Mudou modelo de página: `node apostilas/reembrulhar.mjs` põe o conteúdo cifrado das Provas e do CORTA no modelo novo sem abrir (o `apostilas.yml` também faz).
+- Testes: `test/acessos.test.mjs` (regras e porteiro), `test/acessos-paginas.test.mjs` (páginas de verdade num navegador de mentira, `test/apoio/`), `apostilas/test/acessos.test.mjs` (Chromium).
 
 ## Banco de questões por concurso (`apostilas/banco/`)
 - `banco/montar.mjs` junta as questões das apostilas (classificadas em `banco/<id>/classificacao.json`: id da questão → [item do edital, dificuldade]) com as questões só do banco (`banco/<id>/questoes.json`, cada uma com `item`, `dificuldade`, `origem` e `esquema` SVG). Item `FORA` = fora do edital: fica só na apostila.
 - `origem`: `inedita` ou `ja-caiu`. "Já caiu" só para questão de prova real com gabarito oficial conferido, com `fonte` {banca, ano, prova}.
 - Esquema de questão nova: `banco/esquema.mjs` só deixa desenho (sem script, link, imagem, `style` ou `on*`). A página mostra o SVG como `<img>` (data:), nunca em linha.
-- `gerar.mjs --publicar` grava `publicado/Banco-<id>.html` (cifrado, mesma senha) e `publicado/banco.json` (contagens atuais); o site liga o banco no cartão do concurso e na página `preparo-<id>.html`. Questão nova ou reclassificada: mudar o JSON e deixar o workflow publicar.
+- `gerar.mjs --publicar` grava `publicado/Banco-<id>.html` (cifrado, mesmo login) e `publicado/banco.json` (contagens atuais); o site liga o banco no cartão do concurso e na página `preparo-<id>.html`. Questão nova ou reclassificada: mudar o JSON e deixar o workflow publicar.
 - Pendências do banco PGE-RS (edital 01/2021) em `banco/pge-rs/REVISAO.md`.
-- Provas reais: `apostilas/provas.mjs <json fora do repo>` grava `publicado/Provas-<id>.html` cifrado (só chave pública). O texto das provas não entra no git; o JSON e o gerador das questões ficam na pasta do projeto do Claude (`banco-provas/`). Trocou a senha: rodar de novo. As questões com texto de leitura têm o botão "Ver o texto": painel com as linhas numeradas, já aberto na parte pedida e marcada (`modelo/trechos.mjs`).
-- Método CORTA (dono, 2026-12-27): `apostilas/corta.mjs <json fora do repo>` grava `publicado/Corta-<id>.html` cifrado, com o método (`modelo/corta.html`, sem texto de prova) e as questões explicadas, que só vão no JSON cifrado (`banco-provas/corta-pge-rs.json` na pasta do projeto do Claude). O texto de apoio abre no trecho da questão (`modelo/trechos.mjs`). Trocou a senha: rodar de novo.
-- Cronograma (dono, 2026-12-27, só com senha): `apostilas/cronograma.mjs` faz um bloco por capítulo que cai no edital (questões classificadas em `banco/`), e `gerar.mjs --publicar` grava `publicado/Cronograma-<id>.html` cifrado. O calendário é montado na página (`modelo/plano.mjs`): começo e blocos por dia se ajustam lá, sem publicar, e o "feito" fica no aparelho.
+- Provas reais: `apostilas/provas.mjs <json fora do repo>` grava `publicado/Provas-<id>.html` cifrado (só chave pública). O texto das provas não entra no git; o JSON e o gerador das questões ficam na pasta do projeto do Claude (`banco-provas/`). As questões com texto de leitura têm o botão "Ver o texto": painel com as linhas numeradas, já aberto na parte pedida e marcada (`modelo/trechos.mjs`).
+- Método CORTA (dono, 2026-12-27): `apostilas/corta.mjs <json fora do repo>` grava `publicado/Corta-<id>.html` cifrado, com o método (`modelo/corta.html`, sem texto de prova) e as questões explicadas, que só vão no JSON cifrado (`banco-provas/corta-pge-rs.json` na pasta do projeto do Claude). O texto de apoio abre no trecho da questão (`modelo/trechos.mjs`). Esse JSON não foi achado em 27/12/2026: o texto só existe cifrado na página publicada.
+- Cronograma (dono, 2026-12-27, só com login): `apostilas/cronograma.mjs` faz um bloco por capítulo que cai no edital (questões classificadas em `banco/`), e `gerar.mjs --publicar` grava `publicado/Cronograma-<id>.html` cifrado. O calendário é montado na página (`modelo/plano.mjs`): começo e blocos por dia se ajustam lá, sem publicar, e o "feito" fica no aparelho.
 
 ## PGE (`PGE/`)
 Projeto de estudo do concurso da PGE/RS (Analista de Informática, Fundatec), juntado ao main em 2026-12-25 com o histórico do branch `pge-codigo`.

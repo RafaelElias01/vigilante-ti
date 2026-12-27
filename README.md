@@ -27,6 +27,25 @@ aba *Actions* do repositório → *publicar* → *Disable workflow*.
 **Atenção:** o GitHub desliga sozinho o agendamento após 60 dias sem commit no repositório. Ele
 avisa por e-mail; para religar: aba *Actions* → *publicar* → *Enable workflow*.
 
+## Quem entra nas apostilas
+
+PDFs, simulados, banco, provas reais, Método CORTA e cronograma pedem para entrar. Digita uma vez e o aparelho lembra.
+
+No [Painel](https://rafaelelias01.github.io/vigilante-ti/apostilas/painel.html) (link no rodapé do site) o administrador:
+
+1. **ativa** na primeira vez: senha de hoje, login e senha novos, código do GitHub;
+2. **cria** um convidado: escreve o nome, toca em *Criar* e em *Copiar convite*;
+3. **exclui** ou dá **senha nova**: um toque e uma confirmação.
+
+Cada mudança leva uns 4 minutos para aparecer. Antes de ativar, continua valendo a senha única de sempre.
+Não há servidor: a lista de acessos é um arquivo público sem nomes nem senhas, na branch `acessos`. Não apague essa branch.
+
+- Esqueceu a senha: no painel, *Esqueci a senha* e o código de recuperação.
+- Perdeu os dois: apague a branch `acessos` e ative de novo com a senha única. Os convidados são recriados, e as
+  apostilas publicadas depois da primeira ativação precisam ser geradas outra vez.
+- Celular perdido ou código do GitHub vazado: apague o código em *GitHub → Settings → Developer settings →
+  Fine-grained tokens* e troque a senha no painel.
+
 ## Como funciona
 
 1. Lê a lista da região Sul do PCI Concursos (`/concursos/sul/`) e fica só com RS, SC e PR.
@@ -55,6 +74,8 @@ As palavras que contam como TI ficam em `config/vigia.json` (`palavrasTI`).
 | `config/editais.json` | dados do cargo de TI lidos à mão no edital oficial |
 | `config/previstos.json` | seção "Vão abrir": concurso anunciado e sem edital, mantido à mão com fonte oficial; apagar o item quando o edital sair |
 | `apostilas/` | apostilas numeradas e simulados; `publicado/` é o que aparece na página |
+| `apostilas/modelo/painel.html` | painel do administrador (criar e excluir convidados) |
+| `.github/workflows/acessos.yml` | confere e grava a lista de acessos que o painel manda |
 | `visual/visual.mjs` | teste visual (celular, tema escuro, acessibilidade) |
 | `src/relatorio.mjs` | monta o relatório em Markdown |
 | `config/vigia.json` | estados, fontes, palavras, pausa e limite |

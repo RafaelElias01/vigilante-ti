@@ -1,5 +1,5 @@
 // Portão das apostilas: gera de verdade e confere numeração, sumário e simulado no celular.
-import { cp, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import http from 'node:http';
 import os from 'node:os';
 import assert from 'node:assert/strict';
@@ -10,6 +10,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 import { APOSTILAS } from '../catalogo.mjs';
 import { problemasDeEquilibrio, problemasDeTamanhoPorCapitulo } from '../modelo/equilibrio.mjs';
+import { montarChave } from '../chaves.mjs';
 import { conferirCapitulo, gerar, nomeDoBanco, paginasDoPdf, publicar } from '../gerar.mjs';
 import { abrir, abrirPrivada, criarChave } from '../modelo/cofre.mjs';
 import { citaPosicao, sortear, validarBanco } from '../modelo/sorteio.mjs';
@@ -131,9 +132,10 @@ test('limite de certa mais longa vale por capítulo, não só na soma da apostil
 });
 
 // A versão da página tem trava de script (CSP): se o hash errar, o botão não faz nada.
-test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, async () => {
+test('antes de ativar o painel: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, async () => {
   const senha = 'teste-de-cofre';
-  const chave = await criarChave(senha, 1000);
+  const chaveJson = await criarChave(senha, 1000);
+  const chave = await montarChave(chaveJson);
   feitos ??= await gerar();
   const pasta = await mkdtemp(path.join(os.tmpdir(), 'publicado-'));
   await publicar(feitos.slice(0, 1), { destino: pasta, chave });
@@ -145,15 +147,19 @@ test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, as
   assert.deepEqual(await readFile(path.join(pasta, a.cifrado)), cifrado, 'cifrou de novo sem precisar');
   const copia = await mkdtemp(path.join(os.tmpdir(), 'publicado-'));
   await cp(pasta, copia, { recursive: true });
-  await publicar(feitos.slice(0, 1), { destino: copia, chave: await criarChave('outra-chave', 1000) });
+  await publicar(feitos.slice(0, 1), { destino: copia, chave: await montarChave(await criarChave('outra-chave', 1000)) });
   assert.notDeepEqual(await readFile(path.join(copia, a.cifrado)), cifrado, 'chave nova e arquivo antigo');
   await rm(copia, { recursive: true, force: true });
   assert.equal(cifrado.subarray(0, 4).toString(), 'VTI1');
   assert.ok(!cifrado.includes('%PDF'));
-  assert.deepEqual(Buffer.from(await abrir(cifrado, await abrirPrivada(chave, senha))), original);
-  await assert.rejects(abrirPrivada(chave, 'outra-senha'), /senha/);
+  assert.deepEqual(Buffer.from(await abrir(cifrado, await abrirPrivada(chaveJson, senha))), original);
+  await assert.rejects(abrirPrivada(chaveJson, 'outra-senha'), /senha/);
   const htmlSimulado = await readFile(path.join(pasta, a.simulado), 'utf8');
   assert.ok(!htmlSimulado.includes(feitos[0].banco[0].enunciado.slice(0, 40)), 'questão em claro no simulado publicado');
+
+  // O que o site põe ao lado das páginas enquanto o painel não é ativado.
+  await writeFile(path.join(pasta, 'chave.json'), JSON.stringify(chaveJson));
+  await writeFile(path.join(pasta, 'acessos.json'), '{"ativado":false}');
 
   const servidor = http.createServer(async (pedido, resposta) => {
     try {
@@ -174,7 +180,8 @@ test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, as
     pagina.on('pageerror', (e) => erros.push(e.message));
     pagina.on('console', (m) => m.type() === 'error' && erros.push(m.text()));
     await pagina.goto(`${base}${a.simulado}`);
-    assert.ok(await pagina.locator('#entrar').isVisible());
+    await pagina.locator('#entrar').waitFor();
+    assert.ok(!(await pagina.locator('#login').isVisible()), 'login antes da ativação');
     assert.ok(!(await pagina.locator('#conteudo').isVisible()));
     await pagina.fill('#senha', 'outra-senha');
     // Olho: mostra o que foi digitado e esconde de novo; enviar esconde.
@@ -204,7 +211,7 @@ test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, as
     assert.ok((await pagina.locator('.volta a').boundingBox()).height >= 44);
     assert.deepEqual((await new AxeBuilder({ page: pagina }).analyze()).violations.map((v) => v.id), []);
 
-    // Banco de questões do concurso: mesma senha da aba, filtros, resposta com comentário e esquema.
+    // Banco de questões do concurso: já entrou, não pede a senha; filtros, resposta com comentário e esquema.
     const [b] = JSON.parse(await readFile(path.join(pasta, 'banco.json'), 'utf8'));
     await pagina.goto(`${base}${b.arquivo}`);
     await pagina.locator('#conteudo').waitFor();
@@ -233,19 +240,16 @@ test('cofre: só a senha certa abre o PDF e o simulado', { timeout: 120000 }, as
     assert.deepEqual((await new AxeBuilder({ page: pagina }).analyze()).violations.map((v) => v.id), []);
     assert.deepEqual(erros, []);
 
-    // Mesma aba: a senha já digitada vale para baixar o PDF.
+    // Já entrou: baixar o PDF não pede a senha.
     await pagina.goto(`${base}baixar.html#${a.numero}`);
-    assert.equal(await pagina.inputValue('#senha'), senha);
-    assert.ok(!(await pagina.locator('#olho').isVisible()), 'o olho revelaria a senha lembrada');
-    await pagina.fill('#senha', '');
-    assert.ok(await pagina.locator('#olho').isVisible());
-    await pagina.fill('#senha', senha);
-    const [baixado] = await Promise.all([pagina.waitForEvent('download'), pagina.click('#entrar button[type=submit]')]);
+    await pagina.locator('#conteudo').waitFor();
+    assert.equal(await pagina.inputValue('#apostila'), String(a.numero));
+    const [baixado] = await Promise.all([pagina.waitForEvent('download'), pagina.click('#baixar button')]);
     assert.equal(baixado.suggestedFilename(), a.nome);
     assert.deepEqual(await readFile(await baixado.path()), original);
     assert.deepEqual((await new AxeBuilder({ page: pagina }).analyze()).violations.map((v) => v.id), []);
 
-    // Aba nova, sem senha: não abre nada.
+    // Outro aparelho, sem senha: não abre nada.
     const outra = await (await navegador.newContext()).newPage();
     await outra.goto(`${base}baixar.html`);
     await outra.fill('#senha', 'chute');

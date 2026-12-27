@@ -1,0 +1,14 @@
+<p id="espera" role="status" hidden>Abrindo...</p>
+<button type="button" id="tentar" hidden>Tentar de novo</button>
+<form id="entrar" hidden>
+<h2>Entrar</h2>
+<p>__FRASE__</p>
+<div id="campo-login" hidden><label for="login">Login</label>
+<input id="login" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<label for="senha">Senha</label>
+<div class="senha"><input id="senha" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" id="olho" aria-label="Mostrar senha" title="Mostrar senha" aria-pressed="false" aria-controls="senha"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.4-4.3 5.7-6.5 10-6.5s7.6 2.2 10 6.5c-2.4 4.3-5.7 6.5-10 6.5S4.4 16.3 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 20 20 4"/></svg></button></div>
+<button type="submit">Entrar</button>
+<p class="lembra">Digite uma vez só: este aparelho lembra.</p>
+<p id="aviso" role="alert"></p>
+</form>
+<div id="conta" hidden><span>✓ Você entrou neste aparelho</span><button type="button" class="leve" id="sair">Sair</button></div>

@@ -1,10 +1,11 @@
 // Cronograma de estudos do concurso: um bloco por capítulo das apostilas que caem no edital.
-// Sai cifrado, com a mesma senha das apostilas (gerar.mjs --publicar). O calendário é montado na própria
+// Sai cifrado, abre com o mesmo login das apostilas (gerar.mjs --publicar). O calendário é montado na própria
 // página (modelo/plano.mjs), então mudar o começo ou o ritmo não pede publicação nova.
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BANCOS, FORA } from './banco/montar.mjs';
+import { DA_ENTRADA } from './modelo/origem.mjs';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
 const lerJson = async (...partes) => JSON.parse(await readFile(path.join(RAIZ, ...partes), 'utf8'));
@@ -99,7 +100,6 @@ export async function arquivosDoCronograma(id) {
     'modelo/montagem.mjs',
     'modelo/cronograma.html',
     'modelo/plano.mjs',
-    'modelo/cofre.mjs',
-    'chave.json',
+    ...DA_ENTRADA,
   ];
 }

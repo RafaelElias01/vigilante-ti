@@ -6,6 +6,8 @@
 //   node src/cli.mjs --montar   só monta a página com a coleta de hoje já salva (sem ler o
 //                               site); sem coleta de hoje, ou com regra, fontes, UFs ou
 //                               editais mudados, faz a rodada
+//   node src/cli.mjs --montar --de-ontem   idem, e aceita a coleta de ontem (mudança de convidado
+//                               de madrugada, antes da rodada diária, não lê o site)
 // Saída: saida/relatorio.md (ou saida/offline/relatorio.md) e um resumo no terminal.
 // Código de saída: 0 = ok; 1 = erro que impediu a rodada (ex.: lista não carregou).
 
@@ -14,6 +16,8 @@ import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readFile, rename, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lerAcessos } from '../apostilas/chaves.mjs';
+import { montarPainel } from '../apostilas/modelo/montagem.mjs';
 import { aplicarEditais, validarEditais } from './editais.mjs';
 import { gerarAviso } from './aviso.mjs';
 import { buscarComRetentativa } from './buscar.mjs';
@@ -47,9 +51,10 @@ export function chaveDaColeta(regra, config, editais) {
   return createHash('sha256').update(JSON.stringify([regra, config.ufs, config.fontes, editais])).digest('hex').slice(0, 16);
 }
 
-// A coleta salva só vale se é de hoje e foi feita com a mesma chave.
-export function podeReaproveitar(salvo, chave, hoje) {
-  return salvo?.chave === chave && salvo.hoje === hoje && Array.isArray(salvo.lido?.abertosTI);
+// A coleta salva só vale se é de hoje (ou de ontem, quando pedido) e foi feita com a mesma chave.
+export function podeReaproveitar(salvo, chave, hoje, deOntem = false) {
+  const ontem = new Date(Date.parse(`${hoje}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);
+  return salvo?.chave === chave && (salvo.hoje === hoje || (deOntem && salvo.hoje === ontem)) && Array.isArray(salvo.lido?.abertosTI);
 }
 
 async function lerColeta(arquivo) {
@@ -114,12 +119,13 @@ export async function principal(args = process.argv.slice(2)) {
   const erros = validarEditais(editais);
   if (erros.length) throw new Error(`config/editais.json: ${erros.join(' | ')}`);
   const estado = await lerEstado(arqEstado);
-  const hoje = hojeEmBrasilia();
+  let hoje = hojeEmBrasilia();
   const regra = await impressaoDaRegra(config);
   const arqColeta = path.join(RAIZ, 'dados', sub, 'resultado.json');
   const salvo = args.includes('--montar') ? await lerColeta(arqColeta) : null;
   const chave = chaveDaColeta(regra, config, editais);
-  const soMontar = podeReaproveitar(salvo, chave, hoje);
+  const soMontar = podeReaproveitar(salvo, chave, hoje, args.includes('--de-ontem'));
+  if (soMontar) hoje = salvo.hoje; // a página diz a data da coleta, não a da montagem
   const lido = soMontar
     ? salvo.lido
     : await rodar({
@@ -165,6 +171,13 @@ export async function principal(args = process.argv.slice(2)) {
   for (const a of apostilas) {
     for (const nome of [a.cifrado, a.simulado]) await copyFile(path.join(publicado, nome), path.join(pastaSite, 'apostilas', nome));
   }
+  // Entrada com login: a chave única (trancada pela senha), a lista de acessos e o painel.
+  // A lista vem da branch "acessos" (apostilas/chaves.mjs copia); sem ela, vale a senha única.
+  const { publica: ancora } = JSON.parse(await readFile(path.join(RAIZ, 'apostilas', 'chave.json'), 'utf8'));
+  await copyFile(path.join(RAIZ, 'apostilas', 'chave.json'), path.join(pastaSite, 'apostilas', 'chave.json'));
+  const acessos = offline ? null : await lerAcessos();
+  await gravarSeguro(path.join(pastaSite, 'apostilas', 'acessos.json'), `${JSON.stringify(acessos ?? { ativado: false })}\n`);
+  await gravarSeguro(path.join(pastaSite, 'apostilas', 'painel.html'), await montarPainel(ancora));
   // Os botões "Baixar PDF" apontam para esta página.
   await copyFile(path.join(publicado, 'baixar.html'), path.join(pastaSite, 'apostilas', 'baixar.html'));
   // Banco de questões por concurso (cifrado, como o simulado).
