@@ -6,6 +6,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { conferirProvas, marcaDaChave, publicarProvas } from '../apostilas/provas.mjs';
 import { abrir, abrirPrivada, criarChave, deB64 } from '../apostilas/modelo/cofre.mjs';
+import { linhasCitadas, linhasDoTexto, linhasPedidas } from '../apostilas/modelo/trechos.mjs';
 import { gerarSite } from '../src/pagina.mjs';
 
 const ler = (nome) => readFile(new URL(`../apostilas/${nome}`, import.meta.url), 'utf8');
@@ -46,4 +47,27 @@ test('o concurso leva às provas reais', () => {
   const apostilas = [{ numero: 1, titulo: 'T', nome: 'a.pdf', cifrado: 'a.pdf.cifrado', simulado: 's.html', paginas: 1, questoes: 1 }];
   const site = gerarSite({ abertosTI: [], talvez: [], pendentes: 0 }, '2026-12-24', apostilas, concursos, bancos);
   assert.ok(site['preparo-pge-rs.html'].includes('href="apostilas/Provas-pge-rs.html"'));
+});
+
+// Texto de apoio: o painel marca a parte que a questão pede.
+const apoio = [
+  'Título inventado',
+  '01      Primeiro parágrafo inventado começa aqui e segue',
+  '02  até terminar nesta segunda linha do exemplo.',
+  '03      O segundo parágrafo fala de uma lanterna desafi-',
+  '04  nada que ninguém quis consertar durante o inverno.',
+  '05.      Um terceiro parágrafo fecha o texto inventado.',
+  'Fonte inventada, 2022.',
+].join('\n');
+
+test('texto de apoio: linhas numeradas e a parte que a questão pede', () => {
+  const linhas = linhasDoTexto(apoio);
+  assert.deepEqual(linhas.map((l) => l.numero), [0, 1, 2, 3, 4, 5, 0]);
+  assert.deepEqual(linhas.filter((l) => l.paragrafo).map((l) => l.numero), [1, 3, 5]);
+  const pedidas = (enunciado, alternativas) => [...linhasPedidas({ enunciado, alternativas }, linhas)].sort();
+  assert.deepEqual([...linhasCitadas('lacunas das linhas 1, 2 e 5; ver (l. 07-09) e linhas 26 a 28')], [1, 2, 5, 7, 8, 9, 26, 27, 28]);
+  assert.deepEqual(pedidas('A palavra (l. 03-04) significa', ['x']), [3, 4]);
+  assert.deepEqual(pedidas('Sobre o segundo parágrafo do texto', []), [3, 4]);
+  assert.deepEqual(pedidas('Analise: “fala de uma lanterna desafinada que ninguém quis consertar”.', []), [3, 4]);
+  assert.deepEqual(pedidas('Segundo o texto, é correto', ['nada']), []);
 });

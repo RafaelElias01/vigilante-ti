@@ -39,11 +39,13 @@ export function conferirProvas(dados) {
 export async function montarPaginaProvas(dados, { banco = null, cifrado = null }) {
   const sorteio = semExport(await modelo('sorteio.mjs'));
   const cofre = semExport(await modelo('cofre.mjs'));
+  const trechos = semExport(await modelo('trechos.mjs'));
   return (await modelo('provas.html'))
     .replaceAll('__TITULO__', dados.titulo)
     .replaceAll('__ID__', dados.id)
     .replace('__SORTEIO__', () => sorteio)
     .replace('__COFRE__', () => cofre)
+    .replace('__TRECHOS__', () => trechos)
     .replace('__BANCO__', () => emScript(banco))
     .replace('__CIFRADO__', () => emScript(cifrado));
 }
