@@ -149,23 +149,28 @@ test('config/videos.json: todo link é do YouTube e toda apostila citada existe'
   }
 });
 
-test('cartões visuais: só em tópico sem vídeo, com questões da própria apostila', async () => {
+test('cartões visuais: página própria por tópico, com treino do capítulo', async () => {
   const raiz = fileURLToPath(new URL('..', import.meta.url));
   const cartoes = await carregarCartoes(raiz);
   const videos = JSON.parse(await readFile(new URL('../config/videos.json', import.meta.url), 'utf8'));
+  let total = 0;
   for (const a of cartoes.apostilas) {
     const v = videos.apostilas.find((x) => x.numero === a.numero);
+    assert.equal(a.capitulos.length, v.temas.length);
+    for (const tema of v.temas.keys()) assert.ok(a.cartoes.some((c) => c.tema === tema + 1), `tópico ${tema + 1} sem cartão`);
     for (const c of a.cartoes) {
+      total++;
       assert.ok(v.temas[c.tema - 1], `tópico ${c.tema} não existe`);
-      assert.ok(!v.videos.some((x) => x.temas?.includes(c.tema)), `tópico ${c.tema} já tem vídeo`);
-      assert.equal(c.questoes.length, 3);
-      assert.ok(c.blocos.length && c.pegadinhas.length);
+      assert.ok(c.titulo && c.blocos.length && c.pegadinhas.length, `cartão incompleto no tópico ${c.tema}`);
+      assert.ok(a.treinos[c.tema].length >= 3);
     }
   }
   const apostilas = [{ numero: 13, titulo: 'Legislação', nome: 'a.pdf', simulado: 's.html', paginas: 1, questoes: 1 }];
-  const pagina = site([], apostilas, [], [], [], videos, cartoes)['videos.html'];
-  assert.equal(pagina.match(/>cartão visual</g).length, 12);
-  assert.match(pagina, /Ainda sem vídeo próprio: Regimento Interno da Câmara Municipal\./);
+  const paginas = site([], apostilas, [], [], [], videos, cartoes);
+  assert.equal(paginas['cartoes.html'].match(/class="tema cartao-visual"/g).length, total);
+  for (const [, destino] of paginas['videos.html'].matchAll(/href="cartoes\.html#([^"]+)"/g)) assert.ok(paginas['cartoes.html'].includes(`id="${destino}"`), destino);
+  assert.doesNotMatch(paginas['videos.html'], /Ainda sem vídeo próprio/);
+  assert.doesNotMatch(paginas['cartoes.html'], /undefined|\[object/);
 });
 
 test('a página inicial leva a cada área de estudo com um toque', () => {
@@ -175,9 +180,9 @@ test('a página inicial leva a cada área de estudo com um toque', () => {
   const videos = { conferidoEm: '2026-12-26', apostilas: [{ numero: 13, temas: ['t'], videos: [{ titulo: 'a', canal: 'b', tipo: 'Aula', url: 'https://www.youtube.com/watch?v=x' }] }] };
   const cartoes = { apostilas: [{ numero: 13, cartoes: [{ tema: 1, blocos: [], pegadinhas: [], questoes: [] }] }] };
   const site = gerarSite({ abertosTI: [], talvez: [], pendentes: 0 }, '2026-12-26', apostilas, concursos, bancos, [], videos, cartoes);
-  for (const pagina of ['index.html', 'videos.html', 'preparo-pge-rs.html']) {
+  for (const pagina of ['index.html', 'videos.html', 'cartoes.html', 'preparo-pge-rs.html']) {
     const barra = /<nav class="areas"[^>]*>(.*?)<\/nav>/.exec(site[pagina])[1];
-    assert.deepEqual([...barra.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['preparo-pge-rs.html', 'videos.html', 'videos.html#a13', 'apostilas/Banco-pge-rs.html', 'apostilas/Provas-pge-rs.html', 'apostilas/Banco-pge-rs.html'], pagina);
+    assert.deepEqual([...barra.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['preparo-pge-rs.html', 'videos.html', 'cartoes.html', 'apostilas/Banco-pge-rs.html', 'apostilas/Provas-pge-rs.html', 'apostilas/Banco-pge-rs.html'], pagina);
   }
   assert.match(site['videos.html'], /Voltar ao topo/);
   const semMaterial = gerarSite({ abertosTI: [], talvez: [], pendentes: 0 }, '2026-12-26');
