@@ -103,6 +103,21 @@ details p{white-space:pre-wrap;font-size:.95rem}
 .grupo:first-child{margin-top:0}
 fieldset[class]{border-left:6px solid var(--cor)}
 [hidden]{display:none!important}
+/* Texto da prova num painel embaixo da tela: a questão continua visível e rolável por cima. */
+.ver-texto{margin:0 0 1rem}
+body.com-texto{padding-bottom:62vh}
+.texto-prova{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;flex-direction:column;max-width:52rem;max-height:60vh;margin:0 auto;border:2px solid var(--acento);border-bottom:0;border-radius:1rem 1rem 0 0;background:var(--cartao);color:var(--texto);box-shadow:0 -8px 24px rgb(0 0 0/.35)}
+.texto-prova header{display:flex;gap:.75rem;align-items:center;justify-content:space-between;padding:.6rem .8rem;border-bottom:1px solid var(--borda)}
+.texto-prova h2{font-size:1.1rem}
+.texto-prova .corpo{overflow:auto;overscroll-behavior:contain;padding:.6rem .8rem 1rem}
+.texto-prova .corpo p{margin:0}
+.texto-prova .nota{margin:0 0 .6rem;font-weight:600}
+.verso{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.5rem;padding:.1rem .25rem;border-radius:.3rem}
+.verso b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--suave)}
+.verso.paragrafo span{text-indent:1.5rem}
+.verso.citada{background:var(--marca);color:#14162e}
+.verso.citada b{color:#14162e}
+@media print{.texto-prova{display:none}}
 @media (min-width:600px){fieldset{padding:1.5rem 1.75rem}#filtros{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1024px){
 #conteudo{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:0 2rem;align-items:start}
@@ -156,6 +171,7 @@ fieldset[class]{border-left:6px solid var(--cor)}
   document.getElementById('entrar').addEventListener('submit', () => mostrar(false));
 }
 __SORTEIO__
+__TRECHOS__
 __COFRE__
 let BANCO = __BANCO__;
 const CIFRADO = __CIFRADO__;
@@ -254,6 +270,54 @@ function resumo() {
 function enunciado(texto) {
   return texto.split(/```\n?/).map((parte, i) => (parte.trim() ? el(i % 2 ? 'pre' : 'p', parte.replace(/\n$/, ''), i % 2 ? undefined : 'enunciado') : null)).filter(Boolean);
 }
+let painel = null;
+let abertoPor = null;
+function fecharTexto(voltar) {
+  if (!abertoPor) return;
+  painel.hidden = true;
+  document.body.classList.remove('com-texto');
+  abertoPor.setAttribute('aria-expanded', 'false');
+  if (voltar) abertoPor.focus({ preventScroll: true });
+  abertoPor = null;
+}
+function abrirTexto(q, botao) {
+  if (abertoPor === botao) return fecharTexto(true);
+  fecharTexto(false);
+  if (!painel) {
+    painel = el('section', undefined, 'texto-prova');
+    painel.setAttribute('aria-labelledby', 't-texto-prova');
+    const topo = el('header');
+    const titulo = el('h2');
+    titulo.id = 't-texto-prova';
+    const fechar = el('button', 'Fechar', 'leve');
+    fechar.type = 'button';
+    fechar.addEventListener('click', () => fecharTexto(true));
+    topo.append(titulo, fechar);
+    const corpo = el('div', undefined, 'corpo');
+    corpo.tabIndex = 0;
+    painel.append(topo, corpo);
+    document.body.append(painel);
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && fecharTexto(true));
+  }
+  const todas = linhasDoTexto(q.textoBase);
+  const pedidas = linhasPedidas(q, todas);
+  const linhas = todas.map(({ numero, texto, paragrafo }) => {
+    if (!numero) return el('p', texto);
+    const p = el('p', undefined, `verso${paragrafo ? ' paragrafo' : ''}${pedidas.has(numero) ? ' citada' : ''}`);
+    p.append(el('b', String(numero)), el('span', texto));
+    return p;
+  });
+  painel.querySelector('h2').textContent = `Texto da questão ${q.numero}`;
+  const corpo = painel.querySelector('.corpo');
+  corpo.replaceChildren(...(pedidas.size ? [el('p', 'Em amarelo: a parte que a questão pede.', 'nota')] : []), ...linhas);
+  painel.hidden = false;
+  document.body.classList.add('com-texto');
+  abertoPor = botao;
+  botao.setAttribute('aria-expanded', 'true');
+  const primeira = corpo.querySelector('.citada');
+  corpo.scrollTop = primeira ? primeira.offsetTop - corpo.offsetTop - 40 : 0;
+  corpo.focus({ preventScroll: true });
+}
 function cartao(q) {
   const caixa = el('fieldset', undefined, `b${bancas.indexOf(q.fonte.banca)}`);
   const item = itemDe.get(q.item);
@@ -262,12 +326,18 @@ function cartao(q) {
   selos.append(el('li', item.materia), el('li', `Já caiu: ${q.fonte.banca} ${q.fonte.ano}`), el('li', q.fonte.prova));
   if (q.anulada) selos.append(el('li', 'Anulada', 'dificil'));
   caixa.append(selos);
-  if (q.textoBase) {
+  if (q.textoBase?.includes('```')) {
     const base = el('details');
     // Texto com código já vem aberto: sem ele não dá para responder.
-    base.open = q.textoBase.includes('```');
+    base.open = true;
     base.append(el('summary', 'Ler o texto da prova'), ...enunciado(q.textoBase));
     caixa.append(base);
+  } else if (q.textoBase) {
+    const ver = el('button', 'Ver o texto', 'leve ver-texto');
+    ver.type = 'button';
+    ver.setAttribute('aria-expanded', 'false');
+    ver.addEventListener('click', () => abrirTexto(q, ver));
+    caixa.append(ver);
   }
   // A figura fica onde o enunciado diz [figura]; sem a marca, antes do enunciado.
   const [antes, depois] = q.enunciado.includes('[figura]') ? q.enunciado.split('[figura]\n') : ['', q.enunciado];
@@ -340,6 +410,7 @@ function cartao(q) {
   return caixa;
 }
 function mostrar() {
+  fecharTexto(false);
   resumo();
   const total = Math.max(1, Math.ceil(filtradas.length / POR_PAGINA));
   const parte = filtradas.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA);
