@@ -618,7 +618,7 @@
   "id": "W042",
   "capitulo": "05-reactjs",
   "dificuldade": "dificil",
-  "enunciado": "Com o mesmo estado inicial zero, o manipulador é:\n\nsetN(c => c + 1);\nsetN(n + 5);\n\nApós um clique, a tela mostra",
+  "enunciado": "Com const [n, setN] = useState(0), o manipulador do clique é:\n\nsetN(c => c + 1);\nsetN(n + 5);\n\nApós um clique, a tela mostra",
   "alternativas": [
    "6",
    "1",

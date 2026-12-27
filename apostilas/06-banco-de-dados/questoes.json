@@ -506,7 +506,7 @@
  {
   "id": "B037",
   "capitulo": "04-algebra-relacional",
-  "enunciado": "Considere as mesmas relações PROJETO, com os projetos P1 (E1), P2 (E2), P3 (E9) e P4 (E1), e EQUIPE, com as equipes E1 (Lia), E2 (Rui) e E3 (Teo). Sobre as junções externas entre PROJETO e EQUIPE pelo atributo cod_equipe, é correto afirmar:",
+  "enunciado": "Considere as relações PROJETO(cod_proj, nome, cod_equipe), com os projetos P1 (E1), P2 (E2), P3 (E9) e P4 (E1), e EQUIPE(cod_equipe, lider), com as equipes E1 (Lia), E2 (Rui) e E3 (Teo). Sobre as junções externas entre PROJETO e EQUIPE pelo atributo cod_equipe, é correto afirmar:",
   "alternativas": [
    "A junção externa à esquerda (PROJETO à esquerda) retorna 3 tuplas, pois P3 é descartado.",
    "A junção externa à direita (EQUIPE à direita) retorna 3 tuplas, pois E3 é descartada.",
