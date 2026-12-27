@@ -181,6 +181,14 @@ export async function principal(args = process.argv.slice(2)) {
     const banco = bancos.find((b) => b.id === p.id);
     if (banco) banco.provas = p;
   }
+  // Cronograma de estudos (cifrado); o botão sai junto do banco do mesmo concurso.
+  const cronogramas = JSON.parse(await readFile(path.join(publicado, 'cronograma.json'), 'utf8').catch((e) => { if (e.code === 'ENOENT') return '[]'; throw e; }));
+  for (const c of cronogramas) {
+    if (!/^Cronograma-[\w-]+\.html$/.test(c.arquivo)) throw new Error(`cronograma.json: nome de arquivo inválido: ${c.arquivo}`);
+    await copyFile(path.join(publicado, c.arquivo), path.join(pastaSite, 'apostilas', c.arquivo));
+    const banco = bancos.find((b) => b.id === c.id);
+    if (banco) banco.cronograma = c;
+  }
   for (const [nome, html] of Object.entries(gerarSite(resultado, hoje, apostilas, concursos, bancos, previstos, videos, cartoes))) {
     await gravarSeguro(path.join(pastaSite, nome), html);
   }

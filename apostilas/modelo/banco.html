@@ -336,6 +336,9 @@ function iniciar() {
   $('zerar').addEventListener('click', () => { historico.zerar(); filaDeRevisao.esquecer(BANCO.questoes.map((q) => q.id)); filtrar(); });
   $('anterior').addEventListener('click', () => irPara(pagina - 1));
   $('proxima').addEventListener('click', () => irPara(pagina + 1));
+  // Link do cronograma: abre já filtrado (#item=E7.1&fonte=6 ou #situacao=refazer).
+  const pedido = new URLSearchParams(location.hash.slice(1));
+  for (const campo of ['item', 'fonte', 'situacao']) if (pedido.has(campo)) $(`f-${campo}`).value = pedido.get(campo);
   filtrar();
 }
 // Versão da página: o banco vem cifrado e só abre com a senha (guardada só nesta aba).

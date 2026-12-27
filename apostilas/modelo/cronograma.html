@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronograma · __TITULO__</title>
+<style>
+:root{color-scheme:light dark;--fundo:#f3f4fa;--cartao:#fff;--texto:#14162e;--suave:#4b5071;--borda:#dadeee;--borda-forte:#8088ad;--acento:#2138c8;--acento-fundo:#e7eaff;--sobre:#fff;--marca:#ffe35a;--ok:#0a6540;--ok-fundo:#dcf5e8;--erro:#a01530;--erro-fundo:#ffe6ea;--topo:#2138c8;--topo-suave:#dfe4ff;--topo-linha:#6f80ea;--banca-2:#8a2a86;--banca-3:#8a4b00}
+@media screen and (prefers-color-scheme:dark){:root{--fundo:#0c0e1c;--cartao:#15182c;--texto:#e9ebf8;--suave:#aab0d0;--borda:#2a2f4e;--borda-forte:#6b73a0;--acento:#a5b4ff;--acento-fundo:#222a57;--sobre:#0c0e1c;--ok:#8be6b8;--ok-fundo:#10382a;--erro:#ffb3bf;--erro-fundo:#4a1a28;--topo:#18226b;--topo-suave:#cfd6ff;--topo-linha:#4d5bb8;--banca-2:#f0a8e8;--banca-3:#ffcc80}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font:1rem/1.55 "Segoe UI Variable Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+/* Mesma cara da página de vagas: faixa azul no topo e miolo centralizado (--largura) */
+main{--margem:max(1.25rem,calc((100% - var(--largura))/2));padding-bottom:3rem}
+.volta,.cabeca{margin:0;padding-inline:var(--margem);background:var(--topo);color:#fff}
+.volta{padding-top:.75rem}
+.volta a{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;color:#fff;font-weight:650;text-decoration-color:var(--topo-linha);text-decoration-thickness:2px;text-underline-offset:.2em}
+.volta a::before{content:"";margin-left:.2rem;width:.6rem;height:.6rem;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+.volta a:hover{text-decoration-color:currentColor}
+.volta :focus-visible{outline-color:var(--marca)}
+.cabeca{padding-top:.75rem;padding-bottom:1.75rem}
+h1,h2{line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+h1{margin:0;font-size:clamp(1.75rem,1.4rem + 1.8vw,2.5rem);font-weight:800}
+h2{margin:0;font-size:1.4rem;font-weight:750}
+.cabeca p{margin:.5rem 0 0;color:var(--topo-suave);font-size:1.1rem}
+.miolo{margin:0 var(--margem)}
+button,select,input[type=search],input[type=password],input:where(#senha){font:inherit;min-height:44px;min-width:44px;padding:0 .9rem;border:1.5px solid var(--borda-forte);border-radius:.7rem;background:var(--cartao);color:var(--texto)}
+button{padding:0 1.2rem;background:var(--acento);color:var(--sobre);border-color:var(--acento);font-weight:650;cursor:pointer}
+@media (hover:hover){button:hover:not(:disabled){background:var(--texto);border-color:var(--texto);color:var(--cartao)}}
+button.leve{background:transparent;color:var(--acento)}
+@media (hover:hover){button.leve:hover:not(:disabled){background:var(--acento-fundo);border-color:var(--acento);color:var(--acento)}}
+select:hover,input:hover{border-color:var(--acento)}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+#entrar{max-width:28rem;margin:1.75rem 0 0;padding:1.5rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao)}
+#entrar p{margin:.5rem 0 1rem}
+#entrar label{display:block;font-weight:650}
+#entrar :is(input,select){display:block;width:100%;margin:.4rem 0 1.1rem}
+#entrar button{width:100%}
+#entrar .senha{display:flex;gap:.5rem;margin:.4rem 0 1.1rem}
+#entrar .senha input{flex:1;min-width:0;margin:0}
+#entrar .senha button{flex:none;width:48px;padding:0;display:grid;place-items:center;background:var(--cartao);color:var(--acento);border-color:var(--borda-forte)}
+@media (hover:hover){#entrar .senha button:hover{background:var(--acento-fundo);border-color:var(--acento)}}
+#entrar .senha button[hidden]{display:none}
+#olho .risco{display:none}
+#olho[aria-pressed="true"] .risco{display:inline}
+#entrar #aviso{margin:.9rem 0 0;font-weight:600}
+#entrar #aviso:empty{margin:0}
+main{--largura:50rem}
+#aviso{color:var(--erro)}
+h3{margin:0;font-size:1.15rem;line-height:1.3}
+.painel{margin:1rem 0 0;padding:1rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao)}
+.painel>h2{margin:0 0 .75rem}
+/* Cada matéria tem cor e nome: a cor só ajuda a achar. */
+.ti{--cor:#1d4ed8}.pt{--cor:#c2410c}.dir{--cor:#7e22ce}.rev{--cor:#0f766e}
+@media screen and (prefers-color-scheme:dark){.ti{--cor:#8fb0ff}.pt{--cor:#ffab74}.dir{--cor:#d8a6ff}.rev{--cor:#6fe0cf}}
+.ajustes{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:end}
+.ajustes label,.ritmo{display:flex;flex-direction:column;gap:.3rem;margin:0;padding:0;border:0;font-weight:650}
+.ritmo legend{padding:0;margin:0 0 .3rem}
+.ritmo div{display:flex;gap:.4rem}
+.ritmo button[aria-pressed="false"]{background:transparent;color:var(--acento)}
+input[type=date]{font:inherit;min-height:44px;padding:0 .7rem;border:1.5px solid var(--borda-forte);border-radius:.7rem;background:var(--cartao);color:var(--texto)}
+.bloco-estudo{margin:.75rem 0 0;padding:.9rem;border:2px solid var(--cor);border-left-width:12px;border-radius:.9rem;background:var(--cartao)}
+.selo{display:inline-block;margin:0 .4rem .4rem 0;padding:.1rem .7rem;border-radius:999px;background:var(--cor);color:var(--sobre);font-weight:750;font-size:.95rem}
+.etapas{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0;padding:0;list-style:none}
+.etapas li{flex:1 1 6rem;padding:.45rem .6rem;border:1.5px dashed var(--cor);border-radius:.7rem;line-height:1.3;text-align:center}
+.etapas strong{display:block;color:var(--cor)}
+.botoes{display:flex;flex-wrap:wrap;gap:.5rem}
+.botoes a{flex:1 1 auto;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 .5rem;border:1.5px solid var(--cor);border-radius:.7rem;color:var(--cor);font-weight:700;text-decoration:none}
+.feito{display:flex;gap:.7rem;align-items:center;min-height:48px;margin-top:.6rem;padding:.3rem .8rem;border:2px solid var(--borda-forte);border-radius:.7rem;font-weight:750;cursor:pointer}
+.feito input{flex:none;width:1.6rem;height:1.6rem;margin:0;accent-color:var(--ok)}
+.bloco-estudo.ok{opacity:.75}
+.bloco-estudo.ok .feito{border-color:var(--ok);background:var(--ok-fundo);color:var(--ok)}
+.pausa{margin:.6rem 0 0;text-align:center;color:var(--suave);font-weight:650}
+.festa{margin:.75rem 0 0;padding:.9rem;border-radius:.9rem;background:var(--ok-fundo);color:var(--ok);font-weight:750;text-align:center}
+.barra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .75rem;margin:0 0 .75rem}
+.barra strong{color:var(--cor)}
+.barra progress{grid-column:1/-1;width:100%;height:1rem;border:0;border-radius:999px;overflow:hidden;background:var(--borda);accent-color:var(--cor)}
+.barra progress::-webkit-progress-bar{background:var(--borda)}
+.barra progress::-webkit-progress-value{background:var(--cor)}
+.barra progress::-moz-progress-bar{background:var(--cor)}
+.previsao{margin:0;font-weight:700}
+.dia{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.6rem;padding:.6rem 0;border-top:1px solid var(--borda)}
+.dia:first-of-type{border-top:0}
+.dia>strong{line-height:1.3}
+.dia ul{margin:0;padding:0;list-style:none;display:grid;gap:.35rem}
+.dia li{padding:.3rem .6rem;border-left:8px solid var(--cor);border-radius:.4rem;background:var(--fundo);line-height:1.35}
+.dia li b{color:var(--cor)}
+.semana{margin:.4rem 0 0;border:1px solid var(--borda);border-radius:.7rem;padding:0 .8rem}
+.semana summary{display:flex;align-items:center;min-height:44px;font-weight:700;cursor:pointer;color:var(--acento)}
+.mapa{display:flex;height:2.4rem;border-radius:.7rem;overflow:hidden;margin:0 0 .75rem}
+.mapa span{display:flex;align-items:center;justify-content:center;background:var(--cor);color:var(--sobre);font-weight:800}
+.mapa .ti{flex:52}.mapa .pt{flex:32}.mapa .dir{flex:16}
+.partes{margin:0;padding:0;list-style:none;display:grid;gap:.4rem}
+.partes li{padding:.35rem .7rem;border-left:8px solid var(--cor)}
+.quadros{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin:.75rem 0 0}
+.quadros div{padding:.6rem;border:2px solid var(--acento);border-radius:.8rem;background:var(--acento-fundo);text-align:center;line-height:1.3}
+.quadros strong{display:block;font-size:1.5rem;color:var(--acento)}
+.dica{color:var(--suave)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="cabeca">
+<h1>Cronograma</h1>
+<p>__TITULO__</p>
+</div>
+<div class="miolo">
+<form id="entrar" hidden>
+<h2>Entrar</h2>
+<p>O cronograma é protegido pela mesma senha das apostilas.</p>
+<label for="senha">Senha</label>
+<div class="senha"><input id="senha" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" id="olho" aria-label="Mostrar senha" title="Mostrar senha" aria-pressed="false" aria-controls="senha"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.4-4.3 5.7-6.5 10-6.5s7.6 2.2 10 6.5c-2.4 4.3-5.7 6.5-10 6.5S4.4 16.3 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 20 20 4"/></svg></button></div>
+<button type="submit">Entrar</button>
+<p id="aviso" role="alert"></p>
+</form>
+<div id="conteudo">
+<section class="painel ajustes" aria-label="Ajustar o plano">
+<label for="inicio">Começo em <input id="inicio" type="date"></label>
+<fieldset class="ritmo"><legend>Blocos de 25 min por dia</legend><div id="ritmo"></div></fieldset>
+</section>
+<section class="painel" aria-labelledby="t-hoje"><h2 id="t-hoje" tabindex="-1">Hoje</h2><div id="hoje"></div></section>
+<section class="painel" aria-labelledby="t-andamento"><h2 id="t-andamento">Andamento</h2><div id="andamento"></div><p class="previsao" id="previsao" role="status"></p></section>
+<section class="painel" aria-labelledby="t-semana"><h2 id="t-semana">A semana</h2><div id="semana"></div></section>
+<section class="painel" aria-labelledby="t-depois"><h2 id="t-depois">Próximas semanas</h2><div id="depois"></div></section>
+<section class="painel" aria-labelledby="t-prova"><h2 id="t-prova">A prova em um olhar</h2><div id="prova"></div></section>
+<p class="dica">Sem edital novo, o plano segue o de 2021 (Fundatec). Pulou um dia? O plano anda junto, sem atraso. As marcas de "feito" ficam só neste aparelho.</p>
+</div>
+</div>
+</main>
+<script>
+// Olho da senha: mostra o que foi digitado; volta a esconder ao enviar.
+{
+  const senha = document.getElementById('senha');
+  const olho = document.getElementById('olho');
+  const mostrar = (sim) => {
+    senha.type = sim ? 'text' : 'password';
+    olho.setAttribute('aria-pressed', String(sim));
+  };
+  olho.addEventListener('click', () => mostrar(senha.type === 'password'));
+  document.getElementById('entrar').addEventListener('submit', () => mostrar(false));
+}
+__PLANO__
+__COFRE__
+let PLANO = __DADOS__;
+const CIFRADO = __CIFRADO__;
+const $ = (id) => document.getElementById(id);
+const el = (tag, texto, classe) => {
+  const e = document.createElement(tag);
+  if (texto !== undefined) e.textContent = texto;
+  if (classe) e.className = classe;
+  return e;
+};
+const NOMES = { ti: 'TI', pt: 'Português', dir: 'Direito', rev: 'Revisão' };
+const ICONES = { ti: '🟦', pt: '🟧', dir: '🟪', rev: '🟩' };
+const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const dia2 = (n) => String(n).padStart(2, '0');
+const hojeLocal = () => { const d = new Date(); return `${d.getFullYear()}-${dia2(d.getMonth() + 1)}-${dia2(d.getDate())}`; };
+const curta = (iso) => `${iso.slice(8)}/${iso.slice(5, 7)}`;
+const comDia = (iso) => `${SEMANA[diaDaSemana(iso)]}, ${curta(iso)}`;
+// Ajustes e marcas ficam neste aparelho. Com o armazenamento bloqueado, segue sem lembrar.
+const CHAVE = 'vigilante-cronograma-__ID__';
+let estado = { ...PADRAO, feitos: {} };
+function carregar() {
+  try {
+    const lido = JSON.parse(localStorage.getItem(CHAVE) || '{}') || {};
+    if (dataValida(lido.inicio)) estado.inicio = lido.inicio;
+    if (GRADE[lido.porDia]) estado.porDia = lido.porDia;
+    if (lido.feitos && typeof lido.feitos === 'object') estado.feitos = lido.feitos;
+  } catch {}
+}
+const gravar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch {} };
+const apostila = (n) => `Apostila ${dia2(n)}`;
+const SABADO = {
+  erros: { titulo: 'Refazer o que errou', passos: [['🔁 25 min', 'só as erradas']], links: () => [['✏️ Refazer no banco', 'Banco-__ID__.html#situacao=refazer']] },
+  discursiva: { titulo: 'Discursiva de TI', passos: [['🧭 5 min', 'rascunhar 3 ideias'], ['✍️ 20 min', 'até 30 linhas, à mão']], links: () => [['📄 Ver a de 2021', 'Provas-__ID__.html']] },
+  prova: { titulo: 'Questões de prova real', passos: [['📝 20 min', '10 questões'], ['🔎 5 min', 'ler os comentários']], links: () => [['📄 Provas reais', 'Provas-__ID__.html']] },
+};
+const nomeDe = (b) => (b.g === 'rev' ? SABADO[b.tipo].titulo : `${b.t}${b.parte ? ` (parte ${b.parte})` : ''}`);
+function bloco(b) {
+  const caixa = el('div', undefined, `bloco-estudo ${b.g}${b.feito ? ' ok' : ''}`);
+  caixa.append(el('span', `${ICONES[b.g]} ${NOMES[b.g]}`, 'selo'));
+  if (b.g !== 'rev') caixa.append(el('span', `${apostila(b.a)}${b.revisao ? ' · segunda volta' : ''}`, 'dica'));
+  caixa.append(el('h3', nomeDe(b)));
+  const passos = b.g === 'rev' ? SABADO[b.tipo].passos : b.revisao ? [['👀 10 min', 'só esquema e resumo'], ['✏️ 15 min', 'questões']] : [['📖 15 min', 'esquema e resumo'], ['✏️ 10 min', 'questões']];
+  const etapas = el('ul', undefined, 'etapas');
+  etapas.append(...passos.map(([tempo, texto]) => { const li = el('li'); li.append(el('strong', tempo), texto); return li; }));
+  const links = b.g === 'rev' ? SABADO[b.tipo].links() : [['📖 Apostila', `baixar.html#${b.a}`], ['✏️ Questões', `Banco-__ID__.html#item=${b.item}&fonte=${b.a}`], ['▶️ Vídeos', `../videos.html#a${b.a}`]];
+  const botoes = el('div', undefined, 'botoes');
+  botoes.append(...links.map(([nome, destino]) => { const a = el('a', nome); a.href = destino; return a; }));
+  const rotulo = el('label', undefined, 'feito');
+  const marca = el('input');
+  marca.type = 'checkbox';
+  marca.checked = b.feito;
+  marca.dataset.id = b.id;
+  marca.addEventListener('change', () => {
+    if (marca.checked) estado.feitos[b.id] = hojeLocal();
+    else delete estado.feitos[b.id];
+    gravar();
+    mostrar();
+    document.querySelector(`input[data-id="${b.id}"]`)?.focus({ preventScroll: true });
+  });
+  rotulo.append(marca, b.feito ? 'Feito' : 'Marcar como feito');
+  caixa.append(etapas, botoes, rotulo);
+  return caixa;
+}
+function linhaDoDia(d) {
+  const linha = el('div', undefined, 'dia');
+  const lista = el('ul');
+  lista.append(...d.itens.map((b) => {
+    const li = el('li', undefined, b.g);
+    li.append(el('b', `${b.feito ? '✅ ' : ''}${NOMES[b.g]}: `), nomeDe(b));
+    return li;
+  }));
+  linha.append(el('strong', comDia(d.data)), lista);
+  return linha;
+}
+function mostrarHoje(dias, hoje) {
+  const caixa = $('hoje');
+  const deHoje = dias[0]?.data === hoje ? dias[0] : null;
+  const d = deHoje ?? dias[0];
+  caixa.replaceChildren();
+  if (!d) {
+    $('t-hoje').textContent = 'Plano completo';
+    caixa.append(el('p', '🎉 Todos os blocos de Específicos foram feitos. Agora é revisar erros e provas.', 'festa'));
+    return;
+  }
+  $('t-hoje').textContent = deHoje ? `Hoje, ${comDia(d.data)}` : `Próximo estudo: ${comDia(d.data)}`;
+  if (!deHoje && diaDaSemana(hoje) === 0 && estado.inicio <= hoje) caixa.append(el('p', 'Hoje é folga. 🌿', 'dica'));
+  d.itens.forEach((b, i) => {
+    if (i) caixa.append(el('p', '☕ pausa de 5 min', 'pausa'));
+    caixa.append(bloco(b));
+  });
+  if (deHoje && d.itens.every((b) => b.feito)) caixa.append(el('p', '🎉 Dia feito. Pode parar.', 'festa'));
+}
+function mostrarAndamento(dias) {
+  const barras = ['ti', 'pt', 'dir'].map((g) => {
+    const todos = PLANO.blocos.filter((b) => b.g === g);
+    const feitos = todos.filter((b) => estado.feitos[b.id]).length;
+    const linha = el('div', undefined, `barra ${g}`);
+    const nome = `${ICONES[g]} ${NOMES[g]}`;
+    const barra = el('progress');
+    barra.max = todos.length;
+    barra.value = feitos;
+    barra.setAttribute('aria-label', NOMES[g]);
+    linha.append(el('strong', nome), el('span', `${feitos} de ${todos.length}`), barra);
+    return linha;
+  });
+  $('andamento').replaceChildren(...barras);
+  const ultimo = dias.filter((d) => d.itens.some((b) => b.g === 'ti' && !b.feito)).at(-1);
+  $('previsao').textContent = ultimo ? `🏁 Nesse ritmo, a primeira volta termina em ${curta(ultimo.data)}/${ultimo.data.slice(0, 4)}.` : '';
+}
+function mostrarSemanas(dias) {
+  const semanas = new Map();
+  // Bloco adiantado num domingo ou antes do começo conta na semana que vem.
+  for (const d of dias) {
+    const base = d.data < estado.inicio ? estado.inicio : d.data;
+    const segunda = segundaDe(diaDaSemana(base) === 0 ? somarDias(base, 1) : base);
+    semanas.set(segunda, [...(semanas.get(segunda) ?? []), d]);
+  }
+  const [primeira, ...outras] = [...semanas];
+  $('semana').replaceChildren(...(primeira?.[1] ?? []).map(linhaDoDia));
+  $('depois').replaceChildren(...outras.map(([segunda, lista], i) => {
+    const caixa = el('details', undefined, 'semana');
+    caixa.append(el('summary', `Semana ${i + 2} · a partir de ${curta(segunda)}`));
+    // Só monta a lista quando abre: são muitas semanas.
+    caixa.addEventListener('toggle', () => { if (caixa.open && caixa.childElementCount === 1) caixa.append(...lista.map(linhaDoDia)); });
+    return caixa;
+  }));
+}
+function mostrarProva() {
+  const p = PLANO.prova;
+  const mapa = el('div', undefined, 'mapa');
+  mapa.setAttribute('aria-hidden', 'true');
+  mapa.append(...p.partes.map((x) => el('span', `${x.pontos}`, x.g)));
+  const partes = el('ul', undefined, 'partes');
+  partes.append(...p.partes.map((x) => el('li', `${ICONES[x.g]} ${x.nome}: ${x.questoes} questões, ${x.pontos} pontos, mínimo ${x.minimo} acertos`, x.g)));
+  const quadros = el('div', undefined, 'quadros');
+  quadros.append(...[
+    [`${p.minimoTotal} acertos`, 'mínimo no total da objetiva'],
+    [`${p.linhas} linhas`, 'discursiva, mínimo 60%'],
+    [`${p.pesoObjetiva} + ${p.pesoDiscursiva}`, 'peso na nota: objetiva + discursiva'],
+    [`${p.horas} horas`, 'duração da prova'],
+  ].map(([valor, texto]) => { const q = el('div'); q.append(el('strong', valor), texto); return q; }));
+  $('prova').replaceChildren(mapa, partes, quadros, el('p', `Fonte: ${PLANO.edital}. Confira o edital novo quando sair.`, 'dica'));
+}
+function mostrar() {
+  const hoje = hojeLocal();
+  const dias = planejar(PLANO.blocos, { ...estado, hoje });
+  mostrarHoje(dias, hoje);
+  mostrarAndamento(dias);
+  mostrarSemanas(dias);
+}
+function iniciar() {
+  carregar();
+  $('inicio').value = estado.inicio;
+  $('inicio').addEventListener('change', () => {
+    if (!dataValida($('inicio').value)) return;
+    estado.inicio = $('inicio').value;
+    gravar();
+    mostrar();
+  });
+  const botoes = Object.keys(GRADE).map(Number).map((n) => {
+    const botao = el('button', String(n));
+    botao.type = 'button';
+    botao.setAttribute('aria-pressed', String(estado.porDia === n));
+    botao.addEventListener('click', () => {
+      estado.porDia = n;
+      botoes.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
+      gravar();
+      mostrar();
+    });
+    return botao;
+  });
+  $('ritmo').replaceChildren(...botoes);
+  mostrarProva();
+  mostrar();
+}
+// Versão da página: o plano vem cifrado e só abre com a senha (guardada só nesta aba).
+const memoria = {
+  ler() { try { return sessionStorage.getItem('vigilante-senha') || ''; } catch { return ''; } },
+  gravar(senha) { try { sessionStorage.setItem('vigilante-senha', senha); } catch {} },
+  apagar() { try { sessionStorage.removeItem('vigilante-senha'); } catch {} },
+};
+async function destrancar(senha) {
+  const privada = await abrirPrivada(CIFRADO.chave, senha);
+  PLANO = JSON.parse(new TextDecoder().decode(await abrir(deB64(CIFRADO.dados), privada)));
+  memoria.gravar(senha);
+  $('entrar').hidden = true;
+  $('conteudo').hidden = false;
+  iniciar();
+}
+if (PLANO) iniciar();
+else {
+  $('conteudo').hidden = true;
+  $('entrar').hidden = false;
+  const aviso = $('aviso');
+  $('entrar').addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    aviso.textContent = 'Conferindo a senha...';
+    destrancar($('senha').value).then(
+      () => (aviso.textContent = ''),
+      () => (aviso.textContent = 'Senha errada. Confira e tente de novo.'),
+    );
+  });
+  const guardada = memoria.ler();
+  if (guardada) destrancar(guardada).catch(() => memoria.apagar());
+}
+</script>
+</body>
+</html>
