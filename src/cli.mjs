@@ -181,6 +181,14 @@ export async function principal(args = process.argv.slice(2)) {
     const banco = bancos.find((b) => b.id === p.id);
     if (banco) banco.provas = p;
   }
+  // Cronograma de estudos (cifrado); o botão sai junto do banco do mesmo concurso.
+  const cronogramas = JSON.parse(await readFile(path.join(publicado, 'cronograma.json'), 'utf8').catch((e) => { if (e.code === 'ENOENT') return '[]'; throw e; }));
+  for (const c of cronogramas) {
+    if (!/^Cronograma-[\w-]+\.html$/.test(c.arquivo)) throw new Error(`cronograma.json: nome de arquivo inválido: ${c.arquivo}`);
+    await copyFile(path.join(publicado, c.arquivo), path.join(pastaSite, 'apostilas', c.arquivo));
+    const banco = bancos.find((b) => b.id === c.id);
+    if (banco) banco.cronograma = c;
+  }
   // Método CORTA (cifrado, como as provas reais).
   const corta = JSON.parse(await readFile(path.join(publicado, 'corta.json'), 'utf8').catch((e) => { if (e.code === 'ENOENT') return '[]'; throw e; }));
   for (const p of corta) {

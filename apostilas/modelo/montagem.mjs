@@ -54,8 +54,8 @@ export function inicioDosCapitulos(paginas, quantos) {
 }
 
 // Atalhos para as outras áreas, no topo das páginas com senha (que ficam em apostilas/).
-export const BARRA_DE_AREAS = `<nav class="areas" aria-label="Áreas de estudo"><a href="../preparo-${BANCOS[0].id}.html">Apostilas</a><a class="a-videos" href="../videos.html">Vídeos</a><a class="a-banco" href="Banco-${BANCOS[0].id}.html">Banco</a><a class="a-provas" href="Provas-${BANCOS[0].id}.html">Provas</a><a class="a-corta" href="Corta-${BANCOS[0].id}.html">CORTA</a></nav>
-<style>.areas{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:.5rem var(--margem) 0;background:var(--topo)}.areas a{flex:1 1 5.5rem;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 .6rem;border:1px solid #fff;border-radius:.7rem;background:#1d4ed8;color:#fff;font-weight:700;text-decoration:none}.areas .a-videos{background:#b91c1c}.areas .a-banco{background:#6d28d9}.areas .a-provas{background:#9a3412}.areas .a-corta{background:#0f766e}.areas a:focus-visible{outline:3px solid var(--marca);outline-offset:2px}@media print{.areas{display:none}}</style>`;
+export const BARRA_DE_AREAS = `<nav class="areas" aria-label="Áreas de estudo"><a href="../preparo-${BANCOS[0].id}.html">Apostilas</a><a class="a-videos" href="../videos.html">Vídeos</a><a class="a-banco" href="Banco-${BANCOS[0].id}.html">Banco</a><a class="a-provas" href="Provas-${BANCOS[0].id}.html">Provas</a><a class="a-corta" href="Corta-${BANCOS[0].id}.html">CORTA</a><a class="a-crono" href="Cronograma-${BANCOS[0].id}.html">Cronograma</a></nav>
+<style>.areas{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:.5rem var(--margem) 0;background:var(--topo)}.areas a{flex:1 1 5.5rem;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 .6rem;border:1px solid #fff;border-radius:.7rem;background:#1d4ed8;color:#fff;font-weight:700;text-decoration:none}.areas .a-videos{background:#b91c1c}.areas .a-banco{background:#6d28d9}.areas .a-provas{background:#9a3412}.areas .a-corta{background:#0f766e}.areas .a-crono{background:#9d174d}.areas a:focus-visible{outline:3px solid var(--marca);outline-offset:2px}@media print{.areas{display:none}}</style>`;
 
 // Página pública: só roda o script que foi gerado aqui, e tem caminho de volta.
 // connect-src 'self' só na página de baixar, que busca o PDF cifrado no próprio site.
@@ -108,6 +108,21 @@ export async function montarPaginaBanco(dados, { banco = null, cifrado = null })
 }
 
 export const nomeDoBanco = (id) => `Banco-${id}.html`;
+
+// Cronograma de estudos: mesma trava do banco.
+export async function montarPaginaCronograma(dados, { plano = null, cifrado = null }) {
+  const calendario = semExport(await modelo('plano.mjs'));
+  const cofre = semExport(await modelo('cofre.mjs'));
+  return (await modelo('cronograma.html'))
+    .replaceAll('__TITULO__', dados.titulo)
+    .replaceAll('__ID__', dados.id)
+    .replace('__PLANO__', () => calendario)
+    .replace('__COFRE__', () => cofre)
+    .replace('__DADOS__', () => emScript(plano))
+    .replace('__CIFRADO__', () => emScript(cifrado));
+}
+
+export const nomeDoCronograma = (id) => `Cronograma-${id}.html`;
 
 // Página dos botões "Baixar PDF"; o teste compara com a publicada.
 export async function montarBaixar(chave, lista) {

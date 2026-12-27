@@ -10,10 +10,11 @@ import { chromium } from 'playwright';
 import { APOSTILAS } from './catalogo.mjs';
 import { cifrar, paraB64 } from './modelo/cofre.mjs';
 import {
-  doisDigitos, inicioDosCapitulos, montarBaixar, montarHtml, montarPaginaBanco, montarSimulado,
-  nomeDoBanco, opcoesPdf, paginasDoPdf, paraPublicar,
+  doisDigitos, inicioDosCapitulos, montarBaixar, montarHtml, montarPaginaBanco, montarPaginaCronograma, montarSimulado,
+  nomeDoBanco, nomeDoCronograma, opcoesPdf, paginasDoPdf, paraPublicar,
 } from './modelo/montagem.mjs';
 import { BANCOS, arquivosDoBanco, montarBanco } from './banco/montar.mjs';
+import { arquivosDoCronograma, montarCronograma } from './cronograma.mjs';
 import { origem, origemDe } from './modelo/origem.mjs';
 import { validarBanco } from './modelo/sorteio.mjs';
 
@@ -78,7 +79,7 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
   const marca = createHash('sha256').update(JSON.stringify(chave)).digest('hex').slice(0, 16);
   const existe = (nome) => access(path.join(destino, nome)).then(() => true, () => false);
   const lista = [];
-  const escritos = new Set(['lista.json', 'baixar.html', 'banco.json']);
+  const escritos = new Set(['lista.json', 'baixar.html', 'banco.json', 'cronograma.json']);
   for (const f of feitos) {
     const nome = path.basename(f.arqPdf);
     const cifrado = `${nome}.cifrado`;
@@ -137,6 +138,24 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
     });
   }
   await writeFile(path.join(destino, 'banco.json'), `${JSON.stringify(listaBancos, null, 2)}\n`, 'utf8');
+  // Cronograma de estudos de cada concurso com banco.
+  const cronogramasAntes = await readFile(path.join(destino, 'cronograma.json'), 'utf8').then(JSON.parse).catch(() => []);
+  const cronogramas = [];
+  for (const b of bancos) {
+    const arquivo = nomeDoCronograma(b.id);
+    escritos.add(arquivo);
+    const impressao = await origemDe(await arquivosDoCronograma(b.id));
+    const antigo = cronogramasAntes.find((a) => a.id === b.id && a.origem === impressao && a.chave === marca);
+    if (antigo && (await existe(arquivo))) {
+      cronogramas.push(antigo);
+      continue;
+    }
+    const dados = await montarCronograma(b.id, APOSTILAS);
+    const cifrado = paraB64(await cifrar(new TextEncoder().encode(JSON.stringify(dados)), chave));
+    await writeFile(path.join(destino, arquivo), paraPublicar(await montarPaginaCronograma(dados, { cifrado: { chave, dados: cifrado } })), 'utf8');
+    cronogramas.push({ id: b.id, arquivo, blocos: dados.blocos.length, origem: impressao, chave: marca });
+  }
+  await writeFile(path.join(destino, 'cronograma.json'), `${JSON.stringify(cronogramas, null, 2)}\n`, 'utf8');
   await writeFile(path.join(destino, 'baixar.html'), await montarBaixar(chave, lista), 'utf8');
   await writeFile(path.join(destino, 'lista.json'), `${JSON.stringify(lista, null, 2)}\n`, 'utf8');
   // Provas reais (provas.mjs): são geradas fora daqui, a partir de um JSON que não entra no git. Ficam.
@@ -184,6 +203,8 @@ export async function gerar() {
     for (const b of BANCOS) {
       const dados = await montarBanco(b.id, APOSTILAS);
       await writeFile(path.join(saida, nomeDoBanco(b.id)), await montarPaginaBanco(dados, { banco: dados }), 'utf8');
+      const plano = await montarCronograma(b.id, APOSTILAS);
+      await writeFile(path.join(saida, nomeDoCronograma(b.id)), await montarPaginaCronograma(plano, { plano }), 'utf8');
       console.log(`${nomeDoBanco(b.id)}: ${dados.questoes.length} questões, ${dados.itens.length} itens do edital`);
     }
   } finally {

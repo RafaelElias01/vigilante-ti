@@ -299,6 +299,7 @@ function atalhosDeEstudo(apostilas, concursos, bancos, videos, cartoes) {
   const comVideo = comVideoaula(apostilas, videos);
   const comCartao = cartoes?.apostilas.some((x) => x.cartoes.length && apostilas.some((a) => a.numero === x.numero));
   const areas = [
+    banco?.cronograma && ['a-crono', `apostilas/${banco.cronograma.arquivo}`, 'Cronograma'],
     ['a-apostilas', concurso ? `preparo-${concurso.id}.html` : 'index.html#apostilas', 'Apostilas'],
     comVideo.size && ['a-videos', 'videos.html', 'Vídeos'],
     comCartao && ['a-cartoes', 'cartoes.html', 'Cartões visuais'],
@@ -708,10 +709,10 @@ dd:last-child{margin-bottom:0}
 main>nav.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;padding:.45rem}
 .areas a{justify-content:center;padding:.35rem .2rem;border-radius:.7rem;background:var(--a,#1d4ed8);color:#fff;font-weight:700;line-height:1.2;text-align:center;text-decoration:none}
 @media (hover:hover){.areas a:hover{text-decoration:underline}}
-.areas .a-videos{--a:#b91c1c}.areas .a-cartoes{--a:#166534}.areas .a-banco{--a:#6d28d9}.areas .a-provas{--a:#9a3412}.areas .a-corta{--a:#0f766e}
+.areas .a-crono{--a:#9d174d;grid-column:span 2}.areas .a-videos{--a:#b91c1c}.areas .a-cartoes{--a:#166534}.areas .a-banco{--a:#6d28d9}.areas .a-provas{--a:#9a3412}.areas .a-corta{--a:#0f766e}
 .areas .a-erros{--a:var(--marca);color:var(--sobre-marca)}
 .ao-topo{margin:1rem 0 0}
-@media (min-width:768px){main>nav.areas{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (min-width:768px){main>nav.areas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.areas .a-crono{grid-column:auto}}
 /* Rodapé */
 footer{padding:0 1.25rem .75rem;color:var(--suave)}
 footer .faixa{padding-top:1rem;padding-bottom:1rem;background:var(--painel);border-radius:1rem;box-shadow:var(--sombra-painel)}
