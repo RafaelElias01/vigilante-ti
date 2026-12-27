@@ -79,6 +79,7 @@ Cada pasta tem capítulos HTML, `questoes.json`, `FONTES.md` (fonte de cada fato
 - Pendências do banco PGE-RS (edital 01/2021) em `banco/pge-rs/REVISAO.md`.
 - Provas reais: `apostilas/provas.mjs <json fora do repo>` grava `publicado/Provas-<id>.html` cifrado (só chave pública). O texto das provas não entra no git; o JSON e o gerador das questões ficam na pasta do projeto do Claude (`banco-provas/`). Trocou a senha: rodar de novo. As questões com texto de leitura têm o botão "Ver o texto": painel com as linhas numeradas, já aberto na parte pedida e marcada (`modelo/trechos.mjs`).
 - Método CORTA (dono, 2026-12-27): `apostilas/corta.mjs <json fora do repo>` grava `publicado/Corta-<id>.html` cifrado, com o método (`modelo/corta.html`, sem texto de prova) e as questões explicadas, que só vão no JSON cifrado (`banco-provas/corta-pge-rs.json` na pasta do projeto do Claude). O texto de apoio abre no trecho da questão (`modelo/trechos.mjs`). Trocou a senha: rodar de novo.
+- Cronograma (dono, 2026-12-27, só com senha): `apostilas/cronograma.mjs` faz um bloco por capítulo que cai no edital (questões classificadas em `banco/`), e `gerar.mjs --publicar` grava `publicado/Cronograma-<id>.html` cifrado. O calendário é montado na página (`modelo/plano.mjs`): começo e blocos por dia se ajustam lá, sem publicar, e o "feito" fica no aparelho.
 
 ## PGE (`PGE/`)
 Projeto de estudo do concurso da PGE/RS (Analista de Informática, Fundatec), juntado ao main em 2026-12-25 com o histórico do branch `pge-codigo`.
