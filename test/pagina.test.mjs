@@ -76,10 +76,10 @@ test('cada página tem um só h1, e nas internas ele é o assunto da página', (
   const todas = site([concurso('Alfa', '11/01/2027')], apostilas, [{ id: 'x', nome: 'Concurso X', nota: 'n', apostilas: [1, 2] }]);
   const titulos = Object.fromEntries(Object.entries(todas).map(([nome, html]) => [nome, [...html.matchAll(/<h1[^>]*>([^<]+)/g)].map((m) => m[1].trim())]));
   assert.deepEqual(titulos, { 'index.html': ['Vigilante TI'], '404.html': ['Página não encontrada'], 'concurso-alfa.html': ['Alfa'], 'preparo-x.html': ['Concurso X'] });
-  assert.equal(todas['preparo-x.html'].split('a senha das').length - 1, 1, 'aviso da senha uma vez só');
+  assert.equal(todas['preparo-x.html'].split('pedem para entrar').length - 1, 1, 'aviso da senha uma vez só');
   const banco = [{ id: 'x', arquivo: 'B.html', questoes: 1, novas: 0, jaCaiu: 0 }];
   const comBanco = site([], apostilas, [{ id: 'x', nome: 'Concurso X', nota: 'n', apostilas: [1, 2] }], banco)['preparo-x.html'];
-  assert.equal(comBanco.split('a senha das').length - 1, 1, 'com banco, também uma vez só');
+  assert.equal(comBanco.split('pedem para entrar').length - 1, 1, 'com banco, também uma vez só');
 });
 
 // O GitHub Pages serve a 404 em qualquer caminho que não exista, inclusive dentro de pastas.

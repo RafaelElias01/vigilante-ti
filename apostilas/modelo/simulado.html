@@ -31,20 +31,7 @@ button.leve{background:transparent;color:var(--acento)}
 @media (hover:hover){button.leve:hover:not(:disabled){background:var(--acento-fundo);border-color:var(--acento);color:var(--acento)}}
 select:hover,input:hover{border-color:var(--acento)}
 :focus-visible{outline:3px solid var(--acento);outline-offset:2px}
-#entrar{max-width:28rem;margin:1.75rem 0 0;padding:1.5rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao)}
-#entrar p{margin:.5rem 0 1rem}
-#entrar label{display:block;font-weight:650}
-#entrar :is(input,select){display:block;width:100%;margin:.4rem 0 1.1rem}
-#entrar button{width:100%}
-#entrar .senha{display:flex;gap:.5rem;margin:.4rem 0 1.1rem}
-#entrar .senha input{flex:1;min-width:0;margin:0}
-#entrar .senha button{flex:none;width:48px;padding:0;display:grid;place-items:center;background:var(--cartao);color:var(--acento);border-color:var(--borda-forte)}
-@media (hover:hover){#entrar .senha button:hover{background:var(--acento-fundo);border-color:var(--acento)}}
-#entrar .senha button[hidden]{display:none}
-#olho .risco{display:none}
-#olho[aria-pressed="true"] .risco{display:inline}
-#entrar #aviso{margin:.9rem 0 0;font-weight:600}
-#entrar #aviso:empty{margin:0}
+/*__ENTRADA_CSS__*/
 fieldset{margin:0 0 1rem;padding:1.25rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao);min-width:0}
 legend{float:left;width:100%;margin:0 0 .6rem;padding:0;font-size:1.15rem;font-weight:750;letter-spacing:-.015em}
 legend+*{clear:both}
@@ -66,7 +53,6 @@ legend+*{clear:both}
 .comentario{margin:1rem 0 0;padding:1rem 1.1rem;border-radius:.7rem;background:var(--fundo);white-space:pre-line}
 .comentario::first-line{font-weight:700}
 main{--largura:50rem}
-#aviso{color:var(--erro)}
 .controles{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.5rem}
 .controles label{display:flex;gap:.6rem;align-items:center;margin-right:auto;font-weight:650}
 .controles select{font-weight:400}
@@ -105,14 +91,7 @@ html{scroll-padding-bottom:6rem}
 <h1>Simulado: __TITULO__</h1>
 </div>
 <div class="miolo">
-<form id="entrar" hidden>
-<h2>Entrar</h2>
-<p>As apostilas são protegidas por senha.</p>
-<label for="senha">Senha</label>
-<div class="senha"><input id="senha" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" id="olho" aria-label="Mostrar senha" title="Mostrar senha" aria-pressed="false" aria-controls="senha"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.4-4.3 5.7-6.5 10-6.5s7.6 2.2 10 6.5c-2.4 4.3-5.7 6.5-10 6.5S4.4 16.3 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 20 20 4"/></svg></button></div>
-<button type="submit">Entrar</button>
-<p id="aviso" role="alert"></p>
-</form>
+__ENTRADA__
 <div id="conteudo">
 <section id="revisao"></section>
 <div class="controles">
@@ -131,23 +110,13 @@ html{scroll-padding-bottom:6rem}
 </div>
 </main>
 <script>
-// Olho da senha: mostra o que foi digitado; volta a esconder ao enviar.
-{
-  const senha = document.getElementById('senha');
-  const olho = document.getElementById('olho');
-  const mostrar = (sim) => {
-    senha.type = sim ? 'text' : 'password';
-    olho.setAttribute('aria-pressed', String(sim));
-  };
-  olho.addEventListener('click', () => mostrar(senha.type === 'password'));
-  document.getElementById('entrar').addEventListener('submit', () => mostrar(false));
-}
 __SORTEIO__
-__COFRE__
+__ACESSO__
 __REVISAO__
 const PREFIXO = __PREFIXO__;
 let BANCO = __BANCO__;
-const CIFRADO = __CIFRADO__;
+const ANCORA = __ANCORA__;
+const DADOS = __DADOS__;
 const LETRAS = 'ABCDE';
 let atual = [];
 const el = (tag, texto, classe) => {
@@ -225,36 +194,16 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => marcadas.forEach((m) => (m.checked = true)));
 document.getElementById('corrigir').addEventListener('click', corrigir);
 document.getElementById('imprimir').addEventListener('click', () => window.print());
-// Versão da página: o banco vem cifrado e só abre com a senha (guardada só nesta aba).
-// Com o armazenamento bloqueado no navegador, o acesso dá erro: segue sem lembrar a senha.
-const memoria = {
-  ler() { try { return sessionStorage.getItem('vigilante-senha') || ''; } catch { return ''; } },
-  gravar(senha) { try { sessionStorage.setItem('vigilante-senha', senha); } catch {} },
-  apagar() { try { sessionStorage.removeItem('vigilante-senha'); } catch {} },
-};
-async function destrancar(senha) {
-  const privada = await abrirPrivada(CIFRADO.chave, senha);
-  BANCO = JSON.parse(new TextDecoder().decode(await abrir(deB64(CIFRADO.dados), privada)));
-  memoria.gravar(senha);
-  document.getElementById('entrar').hidden = true;
-  document.getElementById('conteudo').hidden = false;
-  novo();
-}
+// Versão da página: o banco vem cifrado e só abre para quem entrou.
 if (BANCO) novo();
 else {
-  document.getElementById('conteudo').hidden = true;
-  document.getElementById('entrar').hidden = false;
-  const aviso = document.getElementById('aviso');
-  document.getElementById('entrar').addEventListener('submit', (evento) => {
-    evento.preventDefault();
-    aviso.textContent = 'Conferindo a senha...';
-    destrancar(document.getElementById('senha').value).then(
-      () => (aviso.textContent = ''),
-      () => (aviso.textContent = 'Senha errada. Confira e tente de novo.'),
-    );
+  entrada({
+    ancora: ANCORA,
+    async aoEntrar(chaveiro) {
+      BANCO = JSON.parse(new TextDecoder().decode(await chaveiro.abrir(deB64(DADOS))));
+      novo();
+    },
   });
-  const guardada = memoria.ler();
-  if (guardada) destrancar(guardada).catch(() => memoria.apagar());
 }
 </script>
 </body>

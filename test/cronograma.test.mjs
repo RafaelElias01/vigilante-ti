@@ -7,6 +7,7 @@ import { montarCronograma, PROVAS_DO_CARGO } from '../apostilas/cronograma.mjs';
 import { abrir, abrirPrivada, cifrar, criarChave, deB64, paraB64 } from '../apostilas/modelo/cofre.mjs';
 import { montarPaginaCronograma, paraPublicar } from '../apostilas/modelo/montagem.mjs';
 import { dataValida, diaDaSemana, planejar, somarDias } from '../apostilas/modelo/plano.mjs';
+import { extrairDados } from '../apostilas/reembrulhar.mjs';
 import { gerarSite } from '../src/pagina.mjs';
 
 const plano = await montarCronograma('pge-rs', APOSTILAS);
@@ -65,12 +66,12 @@ test('o ritmo muda a quantidade de blocos e o fim do plano', () => {
 test('a página sai cifrada, abre com a senha e só roda o próprio script', async () => {
   const chave = await criarChave('senha-de-teste-123', 1000);
   const cifrado = paraB64(await cifrar(new TextEncoder().encode(JSON.stringify(plano)), chave));
-  const html = paraPublicar(await montarPaginaCronograma(plano, { cifrado: { chave, dados: cifrado } }));
+  const html = paraPublicar(await montarPaginaCronograma(plano, { cifrado: { ancora: chave.publica, dados: cifrado } }));
   assert.ok(!html.includes(plano.blocos[0].t), 'plano em claro');
   const script = /<script>([\s\S]*?)<\/script>/.exec(html)[1];
   assert.doesNotThrow(() => new Function(script));
   assert.ok(html.includes(`script-src 'sha256-${createHash('sha256').update(script).digest('base64')}'`));
-  const { dados } = JSON.parse(/const CIFRADO = (.*);\n/.exec(html)[1]);
+  const dados = extrairDados(html, chave.publica);
   const aberto = JSON.parse(new TextDecoder().decode(await abrir(deB64(dados), await abrirPrivada(chave, 'senha-de-teste-123'))));
   assert.equal(aberto.blocos.length, plano.blocos.length);
 });

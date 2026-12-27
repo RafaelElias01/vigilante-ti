@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validarBanco } from '../modelo/sorteio.mjs';
+import { DA_ENTRADA } from '../modelo/origem.mjs';
 import { conferirEsquema } from './esquema.mjs';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
@@ -107,10 +108,9 @@ export function arquivosDoBanco(id, classificacao) {
     'catalogo.mjs', // número e título das apostilas, mostrados na página
     'modelo/montagem.mjs', // CSP e montagem da página
     'modelo/banco.html',
-    'modelo/cofre.mjs',
+    ...DA_ENTRADA,
     'modelo/sorteio.mjs',
     'modelo/revisao.mjs',
     'modelo/revisao.css',
-    'chave.json',
   ];
 }

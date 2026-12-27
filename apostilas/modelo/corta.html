@@ -8,6 +8,7 @@
 /* uma coluna: placar, método, treino de uma questão por vez, depois o que o método rende */
 :root{--bg:#f6f7fb;--card:#fff;--ink:#161a2e;--mute:#575d77;--line:#d8dbe8;
  --C:#1f5fd0;--O:#7a35b5;--R:#8a6400;--T:#bd2338;--A:#b05300;--ok:#0b7a4b;--no:#bd2338;
+ --cartao:var(--card);--texto:var(--ink);--suave:var(--mute);--borda:var(--line);--borda-forte:var(--mute);--acento:var(--C);--acento-fundo:var(--bg);--erro:var(--no);
  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Consolas,Menlo,monospace;--topo:#2138c8;--topo-linha:#6f80ea;--marca:#ffe35a;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10121c;--card:#1a1d2b;--ink:#eceefa;--mute:#a6abc6;--line:#323750;
  --C:#7aa8ff;--O:#c89bf0;--R:#f0c24b;--T:#ff8494;--A:#ffa654;--ok:#4fd69a;--no:#ff8494;--topo:#18226b;--topo-linha:#4d5bb8;color-scheme:dark}}
@@ -19,8 +20,8 @@ main{--margem:max(1rem,calc((100% - 45rem)/2));padding-bottom:3.75rem}
 .cabeca{padding-top:.75rem;padding-bottom:1.5rem}
 .miolo{margin:0 var(--margem);display:flex;flex-direction:column;gap:28px;padding-top:20px}
 [hidden]{display:none!important}
-#entrar input{display:block;width:100%;min-height:44px;margin:.4rem 0 1rem;padding:0 .9rem;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:.6rem}
-#entrar label{font-weight:700}#entrar button{width:100%;min-height:44px}#aviso{color:var(--no);font-weight:700;margin:.8rem 0 0}
+/*__ENTRADA_CSS__*/
+#entrar button,#conta button,#tentar{min-height:44px}
 h1{font-size:1.7rem;margin:0 0 4px;text-wrap:balance}h2{font-size:1.2rem;margin:0 0 10px}
 p{margin:0 0 8px}.mute{color:var(--mute);font-size:.92rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -84,14 +85,7 @@ ul.outras{margin:6px 0 0;padding-left:1.1em}
 <p>Leia a pergunta como aluno e use as alternativas para precisar saber menos. Toque na letra que você marcaria e depois abra o passo a passo.</p>
 </div>
 <div class="miolo">
-<form id="entrar" class="card" hidden>
-<h2>Entrar</h2>
-<p>As questões são protegidas pela mesma senha das apostilas.</p>
-<label for="senha">Senha</label>
-<input id="senha" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
-<button type="submit">Entrar</button>
-<p id="aviso" role="alert"></p>
-</form>
+__ENTRADA__
 <div id="conteudo" class="miolo" style="margin:0;padding:0" hidden>
 
 <section aria-label="Placar">
@@ -194,8 +188,9 @@ ul.outras{margin:6px 0 0;padding-left:1.1em}
 </div>
 </main>
 <script>
-__COFRE__
-const CIFRADO=__CIFRADO__;
+__ACESSO__
+const ANCORA=__ANCORA__;
+const DADOS=__DADOS__;
 const NOME={pge:'PGE-RS 2021',ufrgs:'UFRGS 2022',procergs:'PROCERGS 2023'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -275,21 +270,11 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  noTrecho();if(foco)document.querySelector?.(foco)?.focus({preventScroll:true})});
 document.addEventListener('toggle',ev=>{if(ev.target.id==='txt'){est.txt=ev.target.open;guarda();noTrecho()}},true);
 $('prova').addEventListener('change',e=>{est.prova=e.target.value;if(D){refiltra();desenha()}});
-const memoria={
- ler(){try{return sessionStorage.getItem('vigilante-senha')||''}catch(e){return ''}},
- gravar(s){try{sessionStorage.setItem('vigilante-senha',s)}catch(e){}},
- apagar(){try{sessionStorage.removeItem('vigilante-senha')}catch(e){}}};
-async function destrancar(senha){
- const privada=await abrirPrivada(CIFRADO.chave,senha);
- D=JSON.parse(new TextDecoder().decode(await abrir(deB64(CIFRADO.dados),privada)));
- memoria.gravar(senha);$('entrar').hidden=true;$('conteudo').hidden=false;
+entrada({ancora:ANCORA,async aoEntrar(chaveiro){
+ D=JSON.parse(new TextDecoder().decode(await chaveiro.abrir(deB64(DADOS))));
  if(G.est&&G.est.prova)est=G.est;
  $('falhas').innerHTML=D.falhas.map(f=>'<details class="card"><summary>'+esc(f.titulo)+'</summary><p>'+esc(f.texto)+'</p></details>').join('');
- desenha()}
-$('entrar').hidden=false;
-$('entrar').addEventListener('submit',ev=>{ev.preventDefault();$('aviso').textContent='Conferindo a senha...';
- destrancar($('senha').value).then(()=>{$('aviso').textContent=''},()=>{$('aviso').textContent='Senha errada. Confira e tente de novo.'})});
-if(memoria.ler())destrancar(memoria.ler()).catch(()=>memoria.apagar());
+ desenha()}});
 </script>
 </body>
 </html>

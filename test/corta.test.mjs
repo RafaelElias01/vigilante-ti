@@ -5,8 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { publicarCorta } from '../apostilas/corta.mjs';
-import { abrir, abrirPrivada, criarChave, deB64 } from '../apostilas/modelo/cofre.mjs';
-import { marcaDaChave } from '../apostilas/provas.mjs';
+import { montarChave } from '../apostilas/chaves.mjs';
+import { cabecalho, abrir, abrirPrivada, criarChave, deB64, idDaChave } from '../apostilas/modelo/cofre.mjs';
+import { extrairDados } from '../apostilas/reembrulhar.mjs';
 import { gerarSite } from '../src/pagina.mjs';
 
 const ler = (nome) => readFile(new URL(`../apostilas/${nome}`, import.meta.url), 'utf8');
@@ -15,20 +16,23 @@ const dados = { id: 'teste', textos: {}, figuras: {}, falhas: [], questoes: [q] 
 
 test('a página do método CORTA sai cifrada e abre com a senha', async () => {
   const destino = await mkdtemp(path.join(os.tmpdir(), 'corta-'));
-  const chave = await criarChave('senha-de-teste-123', 1000);
+  const chaveJson = await criarChave('senha-de-teste-123', 1000);
+  const chave = await montarChave(chaveJson);
   await publicarCorta(dados, { destino, chave });
   const html = await readFile(path.join(destino, 'Corta-teste.html'), 'utf8');
   assert.ok(!html.includes(q.e), 'questão em claro');
-  const { dados: cifra } = JSON.parse(/const CIFRADO=(.*);\n/.exec(html)[1]);
-  const aberto = JSON.parse(new TextDecoder().decode(await abrir(deB64(cifra), await abrirPrivada(chave, 'senha-de-teste-123'))));
+  const cifra = extrairDados(html, chave.ancora);
+  const aberto = JSON.parse(new TextDecoder().decode(await abrir(deB64(cifra), await abrirPrivada(chaveJson, 'senha-de-teste-123'))));
   assert.equal(aberto.questoes[0].e, q.e);
 });
 
-test('o método publicado está com a chave atual e só roda o próprio script', async () => {
+test('o método publicado está cifrado e só roda o próprio script', async () => {
   const chave = JSON.parse(await ler('chave.json'));
   for (const p of JSON.parse(await ler('publicado/corta.json'))) {
-    assert.equal(p.chave, marcaDaChave(chave), 'a senha mudou: rode de novo apostilas/corta.mjs');
     const html = (await ler(`publicado/${p.arquivo}`)).replace(/\r\n/g, '\n');
+    // Um dos dois formatos, com a chave que o json diz.
+    const { formato, chave: id } = cabecalho(deB64(extrairDados(html, chave.publica)));
+    assert.equal(p.chave, formato === 1 ? await idDaChave(chave.publica) : id);
     const script = /<script>([\s\S]*?)<\/script>/.exec(html)[1];
     assert.ok(html.includes(`script-src 'sha256-${createHash('sha256').update(script).digest('base64')}'`));
     assert.doesNotMatch(html, /"julgo"|"veredito"|"resumo"/, 'questão em claro');

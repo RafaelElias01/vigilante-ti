@@ -52,6 +52,10 @@ test('só reaproveita coleta de hoje feita com a mesma chave', () => {
   assert.ok(podeReaproveitar(salvo, 'c', '2026-12-22'));
   assert.ok(!podeReaproveitar(salvo, 'outra', '2026-12-22'));
   assert.ok(!podeReaproveitar(salvo, 'c', '2026-12-23'));
+  // Mudança de convidado de madrugada aceita a de ontem, nunca a de anteontem nem a de outra regra.
+  assert.ok(podeReaproveitar(salvo, 'c', '2026-12-23', true));
+  assert.ok(!podeReaproveitar(salvo, 'c', '2026-12-24', true));
+  assert.ok(!podeReaproveitar(salvo, 'outra', '2026-12-23', true));
   assert.ok(!podeReaproveitar(null, 'c', '2026-12-22'));
 });
 

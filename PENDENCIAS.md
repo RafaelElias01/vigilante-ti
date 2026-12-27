@@ -15,3 +15,5 @@ Cada item tem de ter dono do próximo passo: **dono** (decidir) ou **Claude** (f
 | 2026-12-23 | Proteção da branch main (impedir mesclar com teste falhando); o dono autorizou em 24/12, mas a sessão não tem permissão | Ligar em Settings → Branches, exigindo o check `testes` | dono |
 | 2026-12-26 | Edital do 8º concurso da PGE-RS ainda não publicado | Quando sair, comparar o programa e ajustar apostilas, banco e videoaulas | Claude |
 | 2026-12-26 | Apostilas 14, 15 e 16 sem videoaula de cursinho | Procurar de novo quando o edital da Câmara sair | Claude |
+| 2026-12-27 | Painel de convidados publicado, ainda não ativado (vale a senha única) | Ativar em `apostilas/painel.html`: senha de hoje, login novo, código do GitHub | dono |
+| 2026-12-27 | `corta-pge-rs.json` (texto do Método CORTA) não foi achado na pasta do projeto; o texto só existe cifrado na página | Guardar uma cópia fora do repositório; sem ela a página não pode ser editada | Claude |

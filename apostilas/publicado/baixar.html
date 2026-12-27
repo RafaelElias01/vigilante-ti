@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GXQrZ6Z7NHTP10F3cMFR2eyIyI6aYf2jmxxFU1Qxivk='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-chw5TxQGUWd7kkWPTSasfIkJL+PG9onicQvC6SIxS5I='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apostilas: entrar e baixar</title>
@@ -33,10 +33,12 @@ button.leve{background:transparent;color:var(--acento)}
 @media (hover:hover){button.leve:hover:not(:disabled){background:var(--acento-fundo);border-color:var(--acento);color:var(--acento)}}
 select:hover,input:hover{border-color:var(--acento)}
 :focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+/* Entrada (login) igual em todas as páginas com senha */
 #entrar{max-width:28rem;margin:1.75rem 0 0;padding:1.5rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao)}
 #entrar p{margin:.5rem 0 1rem}
 #entrar label{display:block;font-weight:650}
 #entrar :is(input,select){display:block;width:100%;margin:.4rem 0 1.1rem}
+#entrar input{font:inherit;min-height:44px;padding:0 .9rem;border:1.5px solid var(--borda-forte);border-radius:.7rem;background:var(--cartao);color:var(--texto)}
 #entrar button{width:100%}
 #entrar .senha{display:flex;gap:.5rem;margin:.4rem 0 1.1rem}
 #entrar .senha input{flex:1;min-width:0;margin:0}
@@ -45,11 +47,24 @@ select:hover,input:hover{border-color:var(--acento)}
 #entrar .senha button[hidden]{display:none}
 #olho .risco{display:none}
 #olho[aria-pressed="true"] .risco{display:inline}
+#entrar .lembra{margin:.7rem 0 0;color:var(--suave)}
 #entrar #aviso{margin:.9rem 0 0;font-weight:600}
 #entrar #aviso:empty{margin:0}
+#aviso{color:var(--erro)}
+#espera{margin:1.75rem 0 1rem;font-weight:650}
+#espera.erro{color:var(--erro)}
+#conta{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;justify-content:space-between;margin:1rem 0 0;color:var(--ok);font-weight:650}
+@media print{#conta,#espera{display:none!important}}
 main{--largura:34rem}
 #entrar{max-width:none}
-#aviso.erro{color:var(--erro)}
+#baixar{margin:1.25rem 0 0;padding:1.5rem;border:1px solid var(--borda);border-radius:1rem;background:var(--cartao)}
+#baixar label{display:block;font-weight:650}
+#baixar :is(select,button){display:block;width:100%;margin:.4rem 0 1.1rem}
+#baixar button{margin:0}
+#situacao{margin:.9rem 0 0;font-weight:600}
+#situacao:empty{margin:0}
+#situacao.erro{color:var(--erro)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -59,35 +74,41 @@ main{--largura:34rem}
 <style>.areas{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:.5rem var(--margem) 0;background:var(--topo)}.areas a{flex:1 1 5.5rem;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 .6rem;border:1px solid #fff;border-radius:.7rem;background:#1d4ed8;color:#fff;font-weight:700;text-decoration:none}.areas .a-videos{background:#b91c1c}.areas .a-banco{background:#6d28d9}.areas .a-provas{background:#9a3412}.areas .a-corta{background:#0f766e}.areas .a-crono{background:#9d174d}.areas a:focus-visible{outline:3px solid var(--marca);outline-offset:2px}@media print{.areas{display:none}}</style>
 <div class="cabeca">
 <h1>Apostilas: entrar e baixar</h1>
-<p>As apostilas são protegidas por senha. Digite a senha para baixar o PDF.</p>
+<p>Entre uma vez. Depois é só escolher a apostila, ou tocar numa área aqui em cima.</p>
 </div>
 <div class="miolo">
-<form id="entrar">
-<label for="apostila">Apostila</label>
-<select id="apostila"></select>
+<p id="espera" role="status" hidden>Abrindo...</p>
+<button type="button" id="tentar" hidden>Tentar de novo</button>
+<form id="entrar" hidden>
+<h2>Entrar</h2>
+<p>Entre para baixar as apostilas e abrir as questões.</p>
+<div id="campo-login" hidden><label for="login">Login</label>
+<input id="login" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
 <label for="senha">Senha</label>
 <div class="senha"><input id="senha" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" id="olho" aria-label="Mostrar senha" title="Mostrar senha" aria-pressed="false" aria-controls="senha"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.4-4.3 5.7-6.5 10-6.5s7.6 2.2 10 6.5c-2.4 4.3-5.7 6.5-10 6.5S4.4 16.3 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 20 20 4"/></svg></button></div>
-<button type="submit">Entrar e baixar</button>
-<p id="aviso" role="status"></p>
+<button type="submit">Entrar</button>
+<p class="lembra">Digite uma vez só: este aparelho lembra.</p>
+<p id="aviso" role="alert"></p>
 </form>
+<div id="conta" hidden><span>✓ Você entrou neste aparelho</span><button type="button" class="leve" id="sair">Sair</button></div>
+<div id="conteudo" hidden>
+<form id="baixar">
+<label for="apostila">Apostila</label>
+<select id="apostila"></select>
+<button type="submit">Baixar PDF</button>
+<p id="situacao" role="status"></p>
+</form>
+</div>
 </div>
 </main>
 <script>
-// Olho da senha: mostra o que foi digitado; volta a esconder ao enviar.
-{
-  const senha = document.getElementById('senha');
-  const olho = document.getElementById('olho');
-  const mostrar = (sim) => {
-    senha.type = sim ? 'text' : 'password';
-    olho.setAttribute('aria-pressed', String(sim));
-  };
-  olho.addEventListener('click', () => mostrar(senha.type === 'password'));
-  document.getElementById('entrar').addEventListener('submit', () => mostrar(false));
-}
+const modulo_cofre_mjs = (() => {
 // Cofre das apostilas: o GitHub cifra com a chave pública (sem precisar da senha) e o navegador
 // abre com a senha. Sem acesso a disco nem rede: o gerador embute este arquivo nas páginas publicadas.
-// Formato do arquivo cifrado: "VTI1" + tamanho do embrulho (2 bytes) + embrulho RSA da chave AES
-// + iv (12 bytes) + conteúdo em AES-256-GCM.
+// Dois formatos de arquivo cifrado, e os dois continuam abrindo:
+//   VTI1 (chave.json, a senha única de antes): "VTI1" + tamanho do embrulho (2 bytes) + embrulho RSA
+//        da chave AES + iv (12 bytes) + conteúdo em AES-256-GCM.
+//   VTI2 (depois que o painel é ativado): "VTI2" + id da chave (8 bytes) + selo (ver "selar").
 
 const MAGICA = 'VTI1';
 const RSA = { name: 'RSA-OAEP', hash: 'SHA-256' };
@@ -158,11 +179,416 @@ async function abrir(bytes, privada) {
   return new Uint8Array(await sutil().decrypt({ name: 'AES-GCM', iv }, aes, bytes.subarray(18 + tamanho)));
 }
 
-const COFRE = {"versao":1,"publica":"MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwX8q7izkj4nEjsd1+Zd9NXXFgBed3AwAbmwWezhEfvLfAw3bbeJpfCRV5W4RyOSUCE1mm9gkWN83W/YJMjPMxEAD8TeIg0KQaVA3YertOWwPAP0HMaAi1Wi94R+zJlENbJhlF1JOaKLAIsHZ7t7/hbFSuHAIP03JudTp3m0SA2FMc8vBMTjEeQm0x4gNLarDJRNvM5TZZPG7o6FloEtCP4E8Yp7p9IZmL90O7NgcKLz2n/mahi2FZmR2AtB160vXpXC0UOUv/zZ3SyhDUDf6B0DNQGNpIDBRhRUYyykTNr/9reJaseMw5d09gjbR8wbGgk7ziXdXvMc4+qkkSitKhXrcspsiI+qtlG99pzJEMBrNop1PTQS25y/G429ijKW5DsrDmMYpp6pzNu6k7u5GHWvgWXbsPvIviF4OyNBr7wBgTmB/EStFlyb1i0kHE5Tn5iqsMxPTMVj5Av/GFdEkPANXNGfwZfuJxbECcUL42u6rowfmf8sgusTghYC49wy5AgMBAAE=","privada":{"cifra":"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","iv":"n48mek+mhH0mNtN0","sal":"7VGSrZV3iLAZkvwAA+Z2bw==","iteracoes":600000}};
+// ---- Chaves P-256 (logins, chave de conteúdo do VTI2) ----
+const P256 = { name: 'ECDH', namedCurve: 'P-256' };
+const texto = (t) => new TextEncoder().encode(t);
+const juntar = (...partes) => {
+  const saida = new Uint8Array(partes.reduce((n, p) => n + p.length, 0));
+  let i = 0;
+  for (const p of partes) { saida.set(p, i); i += p.length; }
+  return saida;
+};
+
+// Id público de uma chave (8 bytes do SHA-256 da parte pública, em base64).
+const idDaChave = async (publicaB64) => paraB64(new Uint8Array(await sutil().digest('SHA-256', deB64(publicaB64))).subarray(0, 8));
+
+async function hkdf(segredo, sal, info, bytes = 32) {
+  const base = await sutil().importKey('raw', segredo, 'HKDF', false, ['deriveBits']);
+  return new Uint8Array(await sutil().deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: sal, info: texto(info) }, base, bytes * 8));
+}
+
+// Tranca com uma chave AES de 32 bytes: iv (12) + cifra. "contexto" impede trocar uma peça por outra.
+async function trancar(bytes, chave, contexto) {
+  const iv = aleatorio(12);
+  const aes = await sutil().importKey('raw', chave, 'AES-GCM', false, ['encrypt']);
+  return juntar(iv, new Uint8Array(await sutil().encrypt({ name: 'AES-GCM', iv, additionalData: texto(contexto) }, aes, bytes)));
+}
+async function destrancar(bytes, chave, contexto) {
+  const aes = await sutil().importKey('raw', chave, 'AES-GCM', false, ['decrypt']);
+  return new Uint8Array(await sutil().decrypt({ name: 'AES-GCM', iv: bytes.subarray(0, 12), additionalData: texto(contexto) }, aes, bytes.subarray(12)));
+}
+
+// Par novo. "guardavel" é o que se tranca (d, x, y); a pública vai em bytes crus (65), em base64.
+async function criarPar() {
+  const par = await sutil().generateKey(P256, true, ['deriveBits']);
+  const { d, x, y } = await sutil().exportKey('jwk', par.privateKey);
+  return { publica: paraB64(new Uint8Array(await sutil().exportKey('raw', par.publicKey))), guardavel: { d, x, y } };
+}
+// Chave privada para usar no navegador: NÃO dá para copiar de volta (extractable = false).
+const importarPrivada = ({ d, x, y }) => sutil().importKey('jwk', { kty: 'EC', crv: 'P-256', d, x, y }, P256, false, ['deriveBits']);
+
+// Selo: só o dono da chave privada abre. Chave descartável (65 bytes) + iv + cifra.
+async function selar(bytes, publicaB64, contexto) {
+  const destino = await sutil().importKey('raw', deB64(publicaB64), P256, false, []);
+  const par = await sutil().generateKey(P256, true, ['deriveBits']);
+  const descartavel = new Uint8Array(await sutil().exportKey('raw', par.publicKey));
+  const comum = new Uint8Array(await sutil().deriveBits({ name: 'ECDH', public: destino }, par.privateKey, 256));
+  return juntar(descartavel, await trancar(bytes, await hkdf(comum, descartavel, `vigilante-ti/selo/${contexto}`), contexto));
+}
+async function abrirSelo(selo, privada, contexto) {
+  const descartavel = selo.subarray(0, 65);
+  const publica = await sutil().importKey('raw', descartavel, P256, false, []);
+  const comum = new Uint8Array(await sutil().deriveBits({ name: 'ECDH', public: publica }, privada, 256));
+  return destrancar(selo.subarray(65), await hkdf(comum, descartavel, `vigilante-ti/selo/${contexto}`), contexto);
+}
+
+// Cifra para a chave de conteúdo em uso: P-256 (65 bytes) vira VTI2; RSA (chave.json) continua VTI1.
+async function cifrarPara(bytes, publicaB64) {
+  if (deB64(publicaB64).length !== 65) return cifrar(bytes, { publica: publicaB64 });
+  return juntar(texto('VTI2'), deB64(await idDaChave(publicaB64)), await selar(bytes, publicaB64, 'conteudo'));
+}
+// Diz o formato e, no VTI2, qual chave abre.
+function cabecalho(bytes) {
+  const magica = new TextDecoder().decode(bytes.subarray(0, 4));
+  if (magica === MAGICA) return { formato: 1 };
+  if (magica === 'VTI2') return { formato: 2, chave: paraB64(bytes.subarray(4, 12)) };
+  throw new Error('arquivo não é do cofre');
+}
+const abrir2 = (bytes, privada) => abrirSelo(bytes.subarray(12), privada, 'conteudo');
+
+return { MAGICA, RSA, paraB64, deB64, guardarPrivada, criarChave, abrirPrivada, cifrar, abrir, juntar, idDaChave, hkdf, trancar, destrancar, criarPar, importarPrivada, selar, abrirSelo, cifrarPara, cabecalho, abrir2 };
+})();
+const modulo_acessos_mjs = (() => {
+// Lista de acessos (acessos.json): quem entra no site. É pública e não tem nome, login nem senha.
+// Aqui fica o que toda página protegida e o GitHub precisam: conferir a lista e abrir com um login.
+// O que só o administrador faz (criar, excluir) está em administrar.mjs.
+//
+// Âncora de confiança: a chave pública do chave.json, que vai gravada dentro de cada página e está
+// na main. Ela assina a primeira chave do administrador (só quem sabe a senha única faz isso); cada
+// chave seguinte é assinada pela anterior ("linhagem"); a última assina a lista.
+const { abrir, abrir2, abrirSelo, cabecalho, deB64, destrancar, hkdf, idDaChave, importarPrivada, paraB64 } = modulo_cofre_mjs;
+
+const ITERACOES = 600000;
+const LIMITE = 60000; // o GitHub aceita até 65.535 caracteres por disparo
+const PSS = { name: 'RSA-PSS', hash: 'SHA-256' };
+const ECDSA = { name: 'ECDSA', namedCurve: 'P-256' };
+const ASSINAR = { name: 'ECDSA', hash: 'SHA-256' };
+const sutil = () => globalThis.crypto.subtle;
+const emBytes = (t) => new TextEncoder().encode(t);
+
+// Mesmo texto para o mesmo conteúdo, qualquer que seja a ordem dos campos.
+function canonico(v) {
+  if (Array.isArray(v)) return `[${v.map(canonico).join(',')}]`;
+  if (v && typeof v === 'object') return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonico(v[k])}`).join(',')}}`;
+  return JSON.stringify(v);
+}
+const aAssinar = ({ assinatura, ...corpo }) => emBytes(`vigilante-ti/acessos/1\n${canonico(corpo)}`);
+const aAtivar = (publica) => emBytes(`vigilante-ti/ativacao/1\n${publica}`);
+const aPassar = (publica) => emBytes(`vigilante-ti/passagem/1\n${publica}`);
+
+// "Maria Silva" e "maria silva" são o mesmo login: mariasilva.
+const normalizarLogin = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+// Do login e da senha saem o id (público) e a tranca (secreta), que não revelam um ao outro.
+async function derivar(login, senha, sal, iteracoes = ITERACOES) {
+  const base = await sutil().importKey('raw', emBytes(senha.trim().normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+  const salDoLogin = emBytes(`vigilante-ti/login/1\n${sal}\n${normalizarLogin(login)}`);
+  const raiz = new Uint8Array(await sutil().deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salDoLogin, iterations: iteracoes }, base, 256));
+  const vazio = new Uint8Array(0);
+  return { id: paraB64(await hkdf(raiz, vazio, 'id', 16)), tranca: await hkdf(raiz, vazio, 'tranca') };
+}
+
+// Formato fechado: só estes campos, só base64 e números. Texto livre (um nome) não passa.
+const b64 = (v, minimo, maximo = minimo) => {
+  if (typeof v !== 'string' || !/^[A-Za-z0-9+/]+={0,2}$/.test(v) || v.length % 4) return false;
+  const n = deB64(v).length;
+  return n >= minimo && n <= maximo && paraB64(deB64(v)) === v;
+};
+const campos = (v, nomes) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).sort().join() === [...nomes].sort().join();
+const lista = (v, minimo, maximo) => Array.isArray(v) && v.length >= minimo && v.length <= maximo;
+function conferirFormato(a) {
+  const exigir = (certo, erro) => { if (!certo) throw new Error(`lista de acessos: ${erro}`); };
+  exigir(campos(a, ['formato', 'versao', 'anterior', 'sal', 'linhagem', 'conteudo', 'chaves', 'pessoas', 'cadeia', 'caixa', 'donos', 'assinatura']), 'campos a mais ou a menos');
+  exigir(a.formato === 1, 'formato desconhecido');
+  for (const n of [a.versao, a.anterior]) exigir(Number.isSafeInteger(n) && n >= 0, 'versão inválida');
+  exigir(a.versao > a.anterior, 'versão inválida');
+  exigir(b64(a.sal, 16) && b64(a.conteudo, 65) && b64(a.assinatura, 64), 'campo inválido');
+  exigir(b64(a.cadeia, 29, 45000) && b64(a.caixa, 29, 45000), 'caixa inválida');
+  exigir(lista(a.linhagem, 1, 300) && a.linhagem.every((l, i) => campos(l, ['publica', 'assinatura']) && b64(l.publica, 65) && b64(l.assinatura, i ? 64 : 384)), 'linhagem inválida');
+  exigir(lista(a.chaves, 1, 1000) && a.chaves.every((c) => b64(c, 8)) && new Set(a.chaves).size === a.chaves.length, 'chaves inválidas');
+  exigir(lista(a.donos, 2, 2) && a.donos.every((d) => b64(d, 125)), 'donos inválidos');
+  exigir(lista(a.pessoas, 2, 200) && a.pessoas.every((p) => campos(p, ['id', 'publica', 'privada', 'mestra']) && b64(p.id, 16) && b64(p.publica, 65) && b64(p.privada, 100, 300) && b64(p.mestra, 125)), 'pessoa inválida');
+  exigir(new Set(a.pessoas.map((p) => p.id)).size === a.pessoas.length, 'pessoa repetida');
+  exigir(JSON.stringify(a).length <= LIMITE, 'grande demais');
+}
+
+// Confere tudo; dá erro se algo não bate.
+//   ancora: a pública do chave.json (gravada na página ou lida da main, nunca da própria lista).
+//   atual:  só no GitHub. undefined = não comparar; null = ainda não existe lista (ativação).
+async function conferirAcessos(a, { ancora, atual, agora } = {}) {
+  conferirFormato(a);
+  const falhou = (erro) => { throw new Error(`lista de acessos: ${erro}`); };
+  const rsa = await sutil().importKey('spki', deB64(ancora), PSS, false, ['verify']);
+  const [primeira, ...outras] = a.linhagem;
+  if (!(await sutil().verify({ name: 'RSA-PSS', saltLength: 32 }, rsa, deB64(primeira.assinatura), aAtivar(primeira.publica)))) falhou('administrador não reconhecido');
+  const publica = (l) => sutil().importKey('raw', deB64(l.publica), ECDSA, false, ['verify']);
+  let dono = await publica(primeira);
+  for (const l of outras) {
+    if (!(await sutil().verify(ASSINAR, dono, deB64(l.assinatura), aPassar(l.publica)))) falhou('troca de administrador não reconhecida');
+    dono = await publica(l);
+  }
+  if (!(await sutil().verify(ASSINAR, dono, deB64(a.assinatura), aAssinar(a)))) falhou('assinatura errada');
+  if (!a.chaves.includes(await idDaChave(a.conteudo))) falhou('chave de conteúdo fora da lista');
+  if (atual === undefined) return;
+  // Relógio adiantado travaria as próximas versões.
+  if (a.versao > Math.floor(agora / 1000) + 3600) falhou('versão no futuro: acerte o relógio do aparelho');
+  if (atual === null) {
+    if (a.anterior !== 0) falhou('a primeira lista não pode vir de outra');
+    return;
+  }
+  if (a.versao <= atual.versao) falhou('versão antiga');
+  if (a.anterior !== atual.versao) falhou('outra mudança chegou antes; refaça no painel');
+  if (a.sal !== atual.sal) falhou('sal trocado');
+  if (atual.linhagem.some((l, i) => canonico(l) !== canonico(a.linhagem[i] ?? null))) falhou('administrador trocado sem a chave do atual');
+  if (atual.chaves.some((c) => !a.chaves.includes(c))) falhou('faltam chaves antigas: conteúdo já publicado deixaria de abrir');
+}
+
+// Molho de chaves de quem entrou. chaves = [{ id, rsa }] ou [{ id, d, x, y }].
+function criarChaveiro(chaves) {
+  const prontas = new Map();
+  const privadaDe = (c) => {
+    if (!prontas.has(c.id)) prontas.set(c.id, c.rsa ? sutil().importKey('pkcs8', deB64(c.rsa), { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']) : importarPrivada(c));
+    return prontas.get(c.id);
+  };
+  return {
+    async abrir(bytes) {
+      const { formato, chave } = cabecalho(bytes);
+      const certa = chaves.find((c) => (formato === 1 ? c.rsa : c.id === chave));
+      if (!certa) throw new Error('chave-ausente');
+      return formato === 1 ? abrir(bytes, await privadaDe(certa)) : abrir2(bytes, await privadaDe(certa));
+    },
+  };
+}
+// Antes da ativação: a chave única, aberta com a senha de sempre.
+const chaveiroGeral = (privada) => ({ abrir: (bytes) => abrir(bytes, privada) });
+
+const deJson = (bytes) => JSON.parse(new TextDecoder().decode(bytes));
+async function abrirCadeia(a, id, privada) {
+  const pessoa = a.pessoas.find((p) => p.id === id);
+  if (!pessoa) throw new Error('sem-acesso');
+  const mestra = await abrirSelo(deB64(pessoa.mestra), privada, 'mestra');
+  return deJson(await destrancar(deB64(a.cadeia), mestra, 'cadeia'));
+}
+const chaveiroDe = async (a, id, privada) => criarChaveiro(await abrirCadeia(a, id, privada));
+
+// Login e senha → sessão { id, chave } com chave que não dá para copiar. null = não confere.
+async function entrarCom(a, login, senha) {
+  const { id, tranca } = await derivar(login, senha, a.sal);
+  const pessoa = a.pessoas.find((p) => p.id === id);
+  if (!pessoa) return null;
+  return { id, chave: await importarPrivada(deJson(await destrancar(deB64(pessoa.privada), tranca, `privada/${id}`))) };
+}
+
+return { ITERACOES, LIMITE, ASSINAR, canonico, aAssinar, aAtivar, aPassar, normalizarLogin, derivar, conferirFormato, conferirAcessos, criarChaveiro, chaveiroGeral, abrirCadeia, chaveiroDe, entrarCom };
+})();
+const modulo_entrada_mjs = (() => {
+// Entrada única de todas as páginas com senha: digita uma vez e o aparelho lembra.
+// Guarda no navegador só a chave da pessoa, que não dá para copiar (nunca a senha).
+// O gerador embute este arquivo nas páginas; aqui é o único lugar que mexe em IndexedDB.
+const { abrirPrivada } = modulo_cofre_mjs;
+const { chaveiroDe, chaveiroGeral, conferirAcessos, entrarCom } = modulo_acessos_mjs;
+
+// Com o armazenamento bloqueado, o acesso dá erro: vale só enquanto a página estiver aberta.
+const memoria = new Map();
+async function operar(modo, acao) {
+  const banco = await new Promise((pronto, erro) => {
+    const pedido = indexedDB.open('vigilante-acesso', 1);
+    pedido.onupgradeneeded = () => pedido.result.createObjectStore('dados');
+    pedido.onsuccess = () => pronto(pedido.result);
+    pedido.onerror = () => erro(pedido.error);
+  });
+  try {
+    return await new Promise((pronto, erro) => {
+      const troca = banco.transaction('dados', modo);
+      const pedido = acao(troca.objectStore('dados'));
+      troca.oncomplete = () => pronto(pedido.result);
+      troca.onerror = troca.onabort = () => erro(troca.error);
+    });
+  } finally {
+    banco.close();
+  }
+}
+const guarda = {
+  async ler(nome) { try { return (await operar('readonly', (d) => d.get(nome))) ?? memoria.get(nome); } catch { return memoria.get(nome); } },
+  async gravar(nome, valor) { try { await operar('readwrite', (d) => d.put(valor, nome)); memoria.delete(nome); } catch { memoria.set(nome, valor); } },
+  async apagar(...nomes) { for (const nome of nomes) { memoria.delete(nome); try { await operar('readwrite', (d) => d.delete(nome)); } catch {} } },
+};
+// Tudo o que é da pessoa. Fica só o "marco" (última versão vista), que impede voltar para lista antiga.
+const esquecerPessoa = () => guarda.apagar('sessao', 'sessaoNova', 'pendente', 'codigo-github');
+
+// Lista conferida, ou null se o login por pessoa ainda não foi ativado.
+// Erros: 'rede', 'antigo' (lista sumiu ou voltou no tempo), 'invalido', 'trocado' (outro administrador).
+async function buscarAcessos(ancora) {
+  let resposta;
+  try {
+    resposta = await fetch(`acessos.json?t=${Date.now()}`, { cache: 'no-store' });
+  } catch {
+    throw new Error('rede');
+  }
+  if (!resposta.ok && resposta.status !== 404) throw new Error('rede');
+  const arq = resposta.ok ? await resposta.json().catch(() => { throw new Error('invalido'); }) : { ativado: false };
+  const marco = await guarda.ler('marco');
+  if (arq?.ativado === false) {
+    if (marco) throw new Error('antigo');
+    return null;
+  }
+  await conferirAcessos(arq, { ancora }).catch(() => { throw new Error('invalido'); });
+  const raiz = arq.linhagem[0].publica;
+  if (marco && marco.raiz !== raiz) throw new Error('trocado');
+  if (marco && arq.versao < marco.versao) throw new Error('antigo');
+  if (arq.versao !== marco?.versao) await guarda.gravar('marco', { versao: arq.versao, raiz });
+  return arq;
+}
+
+// Sessão guardada que ainda vale. Quem foi excluído não está mais na lista: apaga tudo do aparelho.
+async function sessaoValida(arq, ancora) {
+  const sessao = await guarda.ler('sessao');
+  if (!arq) {
+    if (sessao?.tipo === 'geral' && sessao.ancora === ancora) return { sessao };
+    if (sessao) await guarda.apagar('sessao');
+    return {};
+  }
+  const vale = (s) => s?.tipo === 'pessoa' && arq.pessoas.some((p) => p.id === s.id);
+  if (vale(sessao)) return { sessao };
+  // Senha própria trocada no painel: a sessão nova já esperava a publicação.
+  const nova = await guarda.ler('sessaoNova');
+  if (vale(nova)) {
+    await guarda.gravar('sessao', nova);
+    await guarda.apagar('sessaoNova');
+    return { sessao: nova };
+  }
+  if (!sessao) return {};
+  if (sessao.tipo === 'geral') await guarda.apagar('sessao');
+  else await esquecerPessoa();
+  return { motivo: sessao.tipo === 'geral' ? 'Agora cada pessoa tem o seu login. Entre com o seu.' : 'Este acesso foi encerrado ou a senha mudou. Peça um convite novo.' };
+}
+
+const AVISOS = {
+  rede: 'Sem conexão com o site. Confira a internet e tente de novo.',
+  antigo: 'O site está sendo atualizado. Espere um minuto e tente de novo.',
+  invalido: 'A lista de acessos não passou na conferência. Espere um minuto e tente de novo.',
+  trocado: 'O administrador deste site foi trocado. Se você já sabia, toque no botão e entre de novo.',
+};
+
+// Olho da senha: mostra o que foi digitado; volta a esconder ao enviar.
+function ligarOlho() {
+  const senha = document.getElementById('senha');
+  const olho = document.getElementById('olho');
+  const mostrar = (sim) => {
+    senha.type = sim ? 'text' : 'password';
+    olho.setAttribute('aria-pressed', String(sim));
+  };
+  olho.addEventListener('click', () => mostrar(senha.type === 'password'));
+  document.getElementById('entrar').addEventListener('submit', () => mostrar(false));
+}
+
+// Falha ao carregar a lista: mostra o aviso e o botão certo.
+function mostrarFalha(codigo) {
+  const de = (id) => document.getElementById(id);
+  de('espera').textContent = AVISOS[codigo] ?? 'Algo deu errado. Tente de novo.';
+  de('espera').className = 'erro';
+  const botao = de('tentar');
+  botao.hidden = false;
+  if (codigo === 'trocado') botao.textContent = 'Entrar de novo';
+  botao.addEventListener('click', async () => {
+    if (codigo === 'trocado') { await esquecerPessoa(); await guarda.apagar('marco'); }
+    location.reload();
+  });
+}
+
+// Liga o formulário. "aoEntrar(chaveiro)" recebe quem abre os arquivos cifrados.
+async function entrada({ ancora, aoEntrar }) {
+  const de = (id) => document.getElementById(id);
+  // A versão antiga guardava a senha na aba.
+  try { sessionStorage.removeItem('vigilante-senha'); } catch {}
+  ligarOlho();
+  de('conteudo').hidden = true;
+  de('espera').hidden = false;
+  de('sair').addEventListener('click', async () => {
+    await guarda.apagar('sessao', 'sessaoNova');
+    location.reload();
+  });
+
+  const formulario = (aviso = '') => {
+    de('espera').hidden = true;
+    de('entrar').hidden = false;
+    de('aviso').textContent = aviso;
+  };
+  const entrou = async (sessao) => {
+    const chaveiro = sessao.tipo === 'geral' ? chaveiroGeral(sessao.chave) : await chaveiroDe(arq, sessao.id, sessao.chave);
+    await aoEntrar(chaveiro);
+    de('espera').hidden = true;
+    de('entrar').hidden = true;
+    de('conteudo').hidden = false;
+    de('conta').hidden = false;
+  };
+  const erroAoAbrir = (erro) => (erro?.message === 'chave-ausente'
+    ? 'Esta página acabou de mudar. Espere um minuto e abra de novo.'
+    : 'Não deu para abrir. Digite de novo ou tente mais tarde.');
+
+  let arq;
+  try {
+    arq = await buscarAcessos(ancora);
+  } catch (erro) {
+    return mostrarFalha(erro.message);
+  }
+  de('campo-login').hidden = !arq;
+  de('login').required = Boolean(arq);
+  de('entrar').addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+    const aviso = de('aviso');
+    const botao = de('entrar').querySelector('button[type=submit]');
+    if (botao.disabled) return;
+    botao.disabled = true;
+    aviso.textContent = 'Conferindo...';
+    try { await tentarEntrar(aviso); } finally { botao.disabled = false; }
+  });
+  const tentarEntrar = async (aviso) => {
+    let sessao;
+    try {
+      if (arq) {
+        const pessoa = await entrarCom(arq, de('login').value, de('senha').value);
+        if (!pessoa) return void (aviso.textContent = 'Login ou senha errada. Confira e tente de novo.');
+        sessao = { tipo: 'pessoa', ...pessoa };
+      } else {
+        const resposta = await fetch('chave.json', { cache: 'no-store' });
+        if (!resposta.ok) throw new Error('rede');
+        const chave = await resposta.json();
+        if (chave.publica !== ancora) throw new Error('rede');
+        sessao = { tipo: 'geral', ancora, chave: await abrirPrivada(chave, de('senha').value) };
+      }
+    } catch (erro) {
+      aviso.textContent = erro?.message === 'senha' ? 'Senha errada. Confira e tente de novo.' : AVISOS.rede;
+      return;
+    }
+    try {
+      await entrou(sessao);
+    } catch (erro) {
+      return void (aviso.textContent = erroAoAbrir(erro));
+    }
+    aviso.textContent = '';
+    de('senha').value = '';
+    await guarda.gravar('sessao', sessao);
+    // Pede ao navegador para não apagar a sessão quando faltar espaço.
+    try { await navigator.storage?.persist?.(); } catch {}
+  };
+
+  const { sessao, motivo } = await sessaoValida(arq, ancora);
+  if (!sessao) return formulario(motivo);
+  try {
+    await entrou(sessao);
+  } catch (erro) {
+    formulario(erroAoAbrir(erro));
+  }
+}
+
+return { guarda, esquecerPessoa, buscarAcessos, sessaoValida, AVISOS, ligarOlho, mostrarFalha, entrada };
+})();
+const { entrada, deB64 } = { ...modulo_cofre_mjs, ...modulo_acessos_mjs, ...modulo_entrada_mjs };
+const ANCORA = "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwX8q7izkj4nEjsd1+Zd9NXXFgBed3AwAbmwWezhEfvLfAw3bbeJpfCRV5W4RyOSUCE1mm9gkWN83W/YJMjPMxEAD8TeIg0KQaVA3YertOWwPAP0HMaAi1Wi94R+zJlENbJhlF1JOaKLAIsHZ7t7/hbFSuHAIP03JudTp3m0SA2FMc8vBMTjEeQm0x4gNLarDJRNvM5TZZPG7o6FloEtCP4E8Yp7p9IZmL90O7NgcKLz2n/mahi2FZmR2AtB160vXpXC0UOUv/zZ3SyhDUDf6B0DNQGNpIDBRhRUYyykTNr/9reJaseMw5d09gjbR8wbGgk7ziXdXvMc4+qkkSitKhXrcspsiI+qtlG99pzJEMBrNop1PTQS25y/G429ijKW5DsrDmMYpp6pzNu6k7u5GHWvgWXbsPvIviF4OyNBr7wBgTmB/EStFlyb1i0kHE5Tn5iqsMxPTMVj5Av/GFdEkPANXNGfwZfuJxbECcUL42u6rowfmf8sgusTghYC49wy5AgMBAAE=";
 const LISTA = [{"numero":1,"titulo":"Língua Portuguesa","nome":"Apostila-01-portugues.pdf","cifrado":"Apostila-01-portugues.pdf.cifrado"},{"numero":2,"titulo":"Raciocínio Lógico","nome":"Apostila-02-raciocinio-logico.pdf","cifrado":"Apostila-02-raciocinio-logico.pdf.cifrado"},{"numero":3,"titulo":"Direito Constitucional, Administrativo e Legislação do RS","nome":"Apostila-03-direito-administrativo.pdf","cifrado":"Apostila-03-direito-administrativo.pdf.cifrado"},{"numero":4,"titulo":"Informática Básica","nome":"Apostila-04-informatica-basica.pdf","cifrado":"Apostila-04-informatica-basica.pdf.cifrado"},{"numero":5,"titulo":"Segurança da Informação","nome":"Apostila-05-seguranca-da-informacao.pdf","cifrado":"Apostila-05-seguranca-da-informacao.pdf.cifrado"},{"numero":6,"titulo":"Banco de Dados","nome":"Apostila-06-banco-de-dados.pdf","cifrado":"Apostila-06-banco-de-dados.pdf.cifrado"},{"numero":7,"titulo":"Redes de Computadores","nome":"Apostila-07-redes-de-computadores.pdf","cifrado":"Apostila-07-redes-de-computadores.pdf.cifrado"},{"numero":8,"titulo":"Engenharia de Software","nome":"Apostila-08-engenharia-software.pdf","cifrado":"Apostila-08-engenharia-software.pdf.cifrado"},{"numero":9,"titulo":"Sistemas Operacionais","nome":"Apostila-09-sistemas-operacionais.pdf","cifrado":"Apostila-09-sistemas-operacionais.pdf.cifrado"},{"numero":10,"titulo":"Algoritmos e Programação","nome":"Apostila-10-algoritmos-programacao.pdf","cifrado":"Apostila-10-algoritmos-programacao.pdf.cifrado"},{"numero":11,"titulo":"Governança de TI","nome":"Apostila-11-governanca-de-ti.pdf","cifrado":"Apostila-11-governanca-de-ti.pdf.cifrado"},{"numero":12,"titulo":"Inglês Técnico","nome":"Apostila-12-ingles-tecnico.pdf","cifrado":"Apostila-12-ingles-tecnico.pdf.cifrado"},{"numero":13,"titulo":"Legislação Municipal de Porto Alegre e Ética","nome":"Apostila-13-legislacao-porto-alegre.pdf","cifrado":"Apostila-13-legislacao-porto-alegre.pdf.cifrado"},{"numero":14,"titulo":"Ruby, Rails, VueJS, ReactJS e XML-RPC","nome":"Apostila-14-ruby-rails-web.pdf","cifrado":"Apostila-14-ruby-rails-web.pdf.cifrado"},{"numero":15,"titulo":"NPS, RADIUS e XCP-ng","nome":"Apostila-15-nps-radius-xcp-ng.pdf","cifrado":"Apostila-15-nps-radius-xcp-ng.pdf.cifrado"},{"numero":16,"titulo":"LDAP, Apache, Nginx, TELNET e CVS","nome":"Apostila-16-ldap-web-telnet-cvs.pdf","cifrado":"Apostila-16-ldap-web-telnet-cvs.pdf.cifrado"},{"numero":17,"titulo":"XP e Mapeamento Objeto-Relacional","nome":"Apostila-17-xp-orm.pdf","cifrado":"Apostila-17-xp-orm.pdf.cifrado"}];
 const escolha = document.getElementById('apostila');
-const campo = document.getElementById('senha');
-const aviso = document.getElementById('aviso');
+const situacao = document.getElementById('situacao');
 for (const a of LISTA) {
   const opcao = document.createElement('option');
   opcao.value = String(a.numero);
@@ -171,38 +597,17 @@ for (const a of LISTA) {
 }
 const pedida = location.hash.slice(1);
 if (LISTA.some((a) => String(a.numero) === pedida)) escolha.value = pedida;
-// Com o armazenamento bloqueado no navegador, o acesso dá erro: segue sem lembrar a senha.
-const memoria = {
-  ler() { try { return sessionStorage.getItem('vigilante-senha') || ''; } catch { return ''; } },
-  gravar(senha) { try { sessionStorage.setItem('vigilante-senha', senha); } catch {} },
-  apagar() { try { sessionStorage.removeItem('vigilante-senha'); } catch {} },
-};
-campo.value = memoria.ler();
-// Senha lembrada da aba não é revelada pelo olho: ele só volta quando o campo é esvaziado.
-const olho = document.getElementById('olho');
-olho.hidden = campo.value !== '';
-campo.addEventListener('input', () => {
-  if (!campo.value) olho.hidden = false;
-});
 function avisar(texto, erro = false) {
-  aviso.textContent = texto;
-  aviso.className = erro ? 'erro' : '';
+  situacao.textContent = texto;
+  situacao.className = erro ? 'erro' : '';
 }
+let chaveiro = null;
 async function baixar() {
   const a = LISTA.find((x) => String(x.numero) === escolha.value);
-  avisar('Conferindo a senha...');
-  let privada;
-  try {
-    privada = await abrirPrivada(COFRE, campo.value);
-  } catch {
-    memoria.apagar();
-    return avisar('Senha errada. Confira e tente de novo.', true);
-  }
-  memoria.gravar(campo.value);
   avisar('Baixando...');
   const resposta = await fetch(a.cifrado);
   if (!resposta.ok) return avisar('Não deu para baixar agora. Tente de novo em alguns minutos.', true);
-  const pdf = await abrir(new Uint8Array(await resposta.arrayBuffer()), privada);
+  const pdf = await chaveiro.abrir(new Uint8Array(await resposta.arrayBuffer()));
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
   link.download = a.nome;
@@ -212,10 +617,11 @@ async function baixar() {
   setTimeout(() => URL.revokeObjectURL(link.href), 60000);
   avisar(`Pronto: ${a.nome}`);
 }
-document.getElementById('entrar').addEventListener('submit', (evento) => {
+document.getElementById('baixar').addEventListener('submit', (evento) => {
   evento.preventDefault();
   baixar().catch(() => avisar('Algo deu errado ao abrir o arquivo. Tente de novo.', true));
 });
+entrada({ ancora: ANCORA, aoEntrar(novo) { chaveiro = novo; } });
 </script>
 </body>
 </html>

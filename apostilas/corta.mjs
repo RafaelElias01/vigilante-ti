@@ -1,14 +1,14 @@
-// Método CORTA: página cifrada com a mesma senha das apostilas, com o método e as questões de prova explicadas.
+// Método CORTA: página cifrada (abre com o mesmo login das apostilas), com o método e as questões de prova explicadas.
 // Texto de prova de terceiro NUNCA entra em claro no repositório: o JSON com as questões fica fora dele.
 // Uso: node apostilas/corta.mjs /caminho/fora/do/repo/corta-pge-rs.json
 // Grava apostilas/publicado/Corta-<id>.html (cifrado, só precisa da chave pública) e corta.json (contagens).
-// Trocou a senha? Rode de novo com o mesmo JSON: o teste acusa chave antiga.
+// Mudou só o modelo da página? Use reembrulhar.mjs. Criar ou excluir convidado não mexe nesta página.
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cifrar, paraB64 } from './modelo/cofre.mjs';
-import { emScript, modelo, paraPublicar, semExport } from './modelo/montagem.mjs';
-import { marcaDaChave } from './provas.mjs';
+import { buscarAcessosNoGit, chaveAtual } from './chaves.mjs';
+import { cifrarPara, paraB64 } from './modelo/cofre.mjs';
+import { comEntrada, modelo, paraPublicar, semExport } from './modelo/montagem.mjs';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
 
@@ -24,22 +24,22 @@ export function conferirCorta(dados) {
   return erros;
 }
 
+export async function montarPaginaCorta(id, cifrado) {
+  const trechos = semExport(await modelo('trechos.mjs'));
+  return (await comEntrada(await modelo('corta.html'), 'Entre para abrir as questões do método.', cifrado))
+    .replaceAll('__ID__', id)
+    .replace('__TRECHOS__', () => trechos);
+}
+
 export async function publicarCorta(dados, { destino = path.join(RAIZ, 'publicado'), chave } = {}) {
   const erros = conferirCorta(dados);
   if (erros.length) throw new Error(erros.join('\n'));
-  chave ??= JSON.parse(await readFile(path.join(RAIZ, 'chave.json'), 'utf8'));
-  const cifrado = paraB64(await cifrar(new TextEncoder().encode(JSON.stringify(dados)), chave));
-  const cofre = semExport(await modelo('cofre.mjs'));
-  const trechos = semExport(await modelo('trechos.mjs'));
-  const html = (await modelo('corta.html'))
-    .replaceAll('__ID__', dados.id)
-    .replace('__COFRE__', () => cofre)
-    .replace('__TRECHOS__', () => trechos)
-    .replace('__CIFRADO__', () => emScript({ chave, dados: cifrado }));
+  chave ??= await chaveAtual();
+  const cifrado = paraB64(await cifrarPara(new TextEncoder().encode(JSON.stringify(dados)), chave.publica));
   const arquivo = `Corta-${dados.id}.html`;
-  await writeFile(path.join(destino, arquivo), paraPublicar(html), 'utf8');
+  await writeFile(path.join(destino, arquivo), paraPublicar(await montarPaginaCorta(dados.id, { ancora: chave.ancora, dados: cifrado })), 'utf8');
   const lista = await readFile(path.join(destino, 'corta.json'), 'utf8').then(JSON.parse, () => []);
-  const nova = { id: dados.id, arquivo, questoes: dados.questoes.length, chave: marcaDaChave(chave) };
+  const nova = { id: dados.id, arquivo, questoes: dados.questoes.length, chave: chave.id };
   await writeFile(path.join(destino, 'corta.json'), `${JSON.stringify([...lista.filter((p) => p.id !== dados.id), nova], null, 2)}\n`, 'utf8');
   return nova;
 }
@@ -50,6 +50,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.error('Passe um JSON guardado FORA do repositório.');
     process.exit(1);
   }
+  await buscarAcessosNoGit(); // a chave em uso agora
   const feito = await publicarCorta(JSON.parse(await readFile(origem, 'utf8')));
   console.log(`${feito.arquivo}: ${feito.questoes} questões, cifradas`);
 }

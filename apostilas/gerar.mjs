@@ -1,14 +1,14 @@
 // Gera a apostila numerada em PDF e o simulado de clicar. Uso: node apostilas/gerar.mjs
 // Saída em apostilas/saida/. Precisa do Chromium do Playwright e do pdftotext.
 // Com --publicar grava em apostilas/publicado/ (o que vai para a página) só a versão cifrada:
-// PDF e simulado abrem no navegador com a senha (ver modelo/cofre.mjs e chave.json).
-import { createHash } from 'node:crypto';
+// PDF e simulado abrem no navegador com o login (ver modelo/cofre.mjs, modelo/entrada.mjs e chaves.mjs).
 import { access, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { APOSTILAS } from './catalogo.mjs';
-import { cifrar, paraB64 } from './modelo/cofre.mjs';
+import { buscarAcessosNoGit, chaveAtual } from './chaves.mjs';
+import { cifrarPara, paraB64 } from './modelo/cofre.mjs';
 import {
   doisDigitos, inicioDosCapitulos, montarBaixar, montarHtml, montarPaginaBanco, montarPaginaCronograma, montarSimulado,
   nomeDoBanco, nomeDoCronograma, opcoesPdf, paginasDoPdf, paraPublicar,
@@ -16,6 +16,7 @@ import {
 import { BANCOS, arquivosDoBanco, montarBanco } from './banco/montar.mjs';
 import { arquivosDoCronograma, montarCronograma } from './cronograma.mjs';
 import { origem, origemDe } from './modelo/origem.mjs';
+import { reembrulhar } from './reembrulhar.mjs';
 import { validarBanco } from './modelo/sorteio.mjs';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
@@ -68,15 +69,13 @@ async function carregar(apostila) {
   return { capitulos, questoes };
 }
 
-export const lerChave = async () => JSON.parse(await readFile(path.join(RAIZ, 'chave.json'), 'utf8'));
-
-// Vai para a página só o que está cifrado: PDF, banco do simulado e a chave privada (protegida pela senha).
+// Vai para a página só o que está cifrado: PDF e bancos de questões. chave: ver montarChave em chaves.mjs.
 export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'), chave, bancos = BANCOS } = {}) {
-  chave ??= await lerChave();
+  chave ??= await chaveAtual();
   await mkdir(destino, { recursive: true });
   // Cifrar de novo muda todos os bytes e o git guardaria outra cópia: só quem mudou é regravado.
+  // Convidado criado ou excluído não regrava nada: a chave antiga segue entre as conhecidas.
   const anterior = await readFile(path.join(destino, 'lista.json'), 'utf8').then(JSON.parse).catch(() => []);
-  const marca = createHash('sha256').update(JSON.stringify(chave)).digest('hex').slice(0, 16);
   const existe = (nome) => access(path.join(destino, nome)).then(() => true, () => false);
   const lista = [];
   const escritos = new Set(['lista.json', 'baixar.html', 'banco.json', 'cronograma.json']);
@@ -86,14 +85,14 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
     const simulado = path.basename(f.arqSimulado);
     escritos.add(cifrado).add(simulado);
     const impressao = await origem(f.apostila.pasta);
-    const antiga = anterior.find((a) => a.nome === nome && a.origem === impressao && a.chave === marca);
+    const antiga = anterior.find((a) => a.nome === nome && a.origem === impressao && chave.conhecidas.includes(a.chave));
     if (antiga && (await existe(cifrado)) && (await existe(simulado))) {
       lista.push(antiga);
       continue;
     }
-    await writeFile(path.join(destino, cifrado), await cifrar(await readFile(f.arqPdf), chave));
-    const dados = paraB64(await cifrar(new TextEncoder().encode(JSON.stringify(f.banco)), chave));
-    await writeFile(path.join(destino, simulado), paraPublicar(await montarSimulado(f.apostila.titulo, { numero: f.apostila.numero, cifrado: { chave, dados } })), 'utf8');
+    await writeFile(path.join(destino, cifrado), await cifrarPara(await readFile(f.arqPdf), chave.publica));
+    const dados = paraB64(await cifrarPara(new TextEncoder().encode(JSON.stringify(f.banco)), chave.publica));
+    await writeFile(path.join(destino, simulado), paraPublicar(await montarSimulado(f.apostila.titulo, { numero: f.apostila.numero, cifrado: { ancora: chave.ancora, dados } })), 'utf8');
     lista.push({
       numero: f.apostila.numero,
       titulo: f.apostila.titulo,
@@ -104,7 +103,7 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
       questoes: f.questoes,
       pasta: f.apostila.pasta,
       origem: impressao,
-      chave: marca,
+      chave: chave.id,
     });
   }
   // Bancos de questões: também só regrava quando o conteúdo ou a chave mudou.
@@ -115,14 +114,14 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
     escritos.add(arquivo);
     const classificacao = JSON.parse(await readFile(path.join(RAIZ, 'banco', b.id, 'classificacao.json'), 'utf8'));
     const impressao = await origemDe(arquivosDoBanco(b.id, classificacao));
-    const antigo = bancosAntes.find((a) => a.id === b.id && a.origem === impressao && a.chave === marca);
+    const antigo = bancosAntes.find((a) => a.id === b.id && a.origem === impressao && chave.conhecidas.includes(a.chave));
     if (antigo && (await existe(arquivo))) {
       listaBancos.push(antigo);
       continue;
     }
     const dados = await montarBanco(b.id, APOSTILAS);
-    const cifrado = paraB64(await cifrar(new TextEncoder().encode(JSON.stringify(dados)), chave));
-    await writeFile(path.join(destino, arquivo), paraPublicar(await montarPaginaBanco(dados, { cifrado: { chave, dados: cifrado } })), 'utf8');
+    const cifrado = paraB64(await cifrarPara(new TextEncoder().encode(JSON.stringify(dados)), chave.publica));
+    await writeFile(path.join(destino, arquivo), paraPublicar(await montarPaginaBanco(dados, { cifrado: { ancora: chave.ancora, dados: cifrado } })), 'utf8');
     const porDificuldade = Object.fromEntries(['facil', 'media', 'dificil'].map((d) => [d, dados.questoes.filter((q) => q.dificuldade === d).length]));
     listaBancos.push({
       id: b.id,
@@ -134,7 +133,7 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
       itens: dados.itens.length,
       porDificuldade,
       origem: impressao,
-      chave: marca,
+      chave: chave.id,
     });
   }
   await writeFile(path.join(destino, 'banco.json'), `${JSON.stringify(listaBancos, null, 2)}\n`, 'utf8');
@@ -145,19 +144,20 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
     const arquivo = nomeDoCronograma(b.id);
     escritos.add(arquivo);
     const impressao = await origemDe(await arquivosDoCronograma(b.id));
-    const antigo = cronogramasAntes.find((a) => a.id === b.id && a.origem === impressao && a.chave === marca);
+    const antigo = cronogramasAntes.find((a) => a.id === b.id && a.origem === impressao && chave.conhecidas.includes(a.chave));
     if (antigo && (await existe(arquivo))) {
       cronogramas.push(antigo);
       continue;
     }
     const dados = await montarCronograma(b.id, APOSTILAS);
-    const cifrado = paraB64(await cifrar(new TextEncoder().encode(JSON.stringify(dados)), chave));
-    await writeFile(path.join(destino, arquivo), paraPublicar(await montarPaginaCronograma(dados, { cifrado: { chave, dados: cifrado } })), 'utf8');
-    cronogramas.push({ id: b.id, arquivo, blocos: dados.blocos.length, origem: impressao, chave: marca });
+    const cifrado = paraB64(await cifrarPara(new TextEncoder().encode(JSON.stringify(dados)), chave.publica));
+    await writeFile(path.join(destino, arquivo), paraPublicar(await montarPaginaCronograma(dados, { cifrado: { ancora: chave.ancora, dados: cifrado } })), 'utf8');
+    cronogramas.push({ id: b.id, arquivo, blocos: dados.blocos.length, origem: impressao, chave: chave.id });
   }
   await writeFile(path.join(destino, 'cronograma.json'), `${JSON.stringify(cronogramas, null, 2)}\n`, 'utf8');
-  await writeFile(path.join(destino, 'baixar.html'), await montarBaixar(chave, lista), 'utf8');
+  await writeFile(path.join(destino, 'baixar.html'), await montarBaixar(chave.ancora, lista), 'utf8');
   await writeFile(path.join(destino, 'lista.json'), `${JSON.stringify(lista, null, 2)}\n`, 'utf8');
+  await reembrulhar(destino, chave.ancora);
   // Provas reais (provas.mjs): são geradas fora daqui, a partir de um JSON que não entra no git. Ficam.
   const provas = await readFile(path.join(destino, 'provas.json'), 'utf8').then(JSON.parse).catch(() => []);
   if (provas.length) ['provas.json', ...provas.map((p) => p.arquivo)].forEach((nome) => escritos.add(nome));
@@ -216,7 +216,10 @@ export async function gerar() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   gerar().then(
     async (feitos) => {
-      if (process.argv.includes('--publicar')) await publicar(feitos);
+      if (process.argv.includes('--publicar')) {
+        await buscarAcessosNoGit(); // a chave em uso agora
+        await publicar(feitos);
+      }
       feitos.forEach((f) => console.log(`${path.basename(f.arqPdf)}: ${f.capitulos} capítulos, ${f.questoes} questões`));
     },
     (erro) => {

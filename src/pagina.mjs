@@ -97,7 +97,7 @@ function cartaoApostila(a, nivel, comVideo) {
 </article>`;
 }
 
-const AVISO_SENHA = '<p class="nota senha">Os PDFs e os simulados pedem a senha das apostilas.</p>';
+const AVISO_SENHA = '<p class="nota senha">Os PDFs e os simulados pedem para entrar, uma vez só.</p>';
 const lista = (apostilas, nivel, avisar = true, comVideo = new Set()) => `${avisar ? AVISO_SENHA : ''}<div class="lista">${apostilas.map((a) => cartaoApostila(a, nivel, comVideo.has(a.numero))).join('\n')}</div>`;
 
 // Videoaulas (config/videos.json): só links do YouTube, abertos no canal de quem publicou.
@@ -286,7 +286,7 @@ function cartaoBanco(b, nome, nivel) {
 <p class="topo"><span class="uf">Banco de questões</span></p>
 <${nivel}>Todas as questões, por item do edital</${nivel}>
 <ul class="fatos"><li>${milhar(b.questoes)} questões comentadas (${milhar(b.novas)} novas com esquema)</li><li>Filtros por matéria, item do edital, dificuldade e já caiu ou inédita (${caiu})</li></ul>
-<p class="nota">O banco, os PDFs e os simulados pedem a senha das apostilas.</p>
+<p class="nota">O banco, os PDFs e os simulados pedem para entrar, uma vez só.</p>
 <div class="acoes"><a class="botao" href="apostilas/${escapar(b.arquivo)}">Abrir o banco de questões${de}</a>${b.provas ? `\n<a class="secundario" href="apostilas/${escapar(b.provas.arquivo)}">${milhar(b.provas.questoes)} questões de provas reais${de}</a>` : ''}${b.corta ? `\n<a class="secundario" href="apostilas/${escapar(b.corta.arquivo)}">Método CORTA para resolver questões${de}</a>` : ''}</div>
 </article>`;
 }
@@ -398,7 +398,7 @@ function moldura({ titulo, hoje, atalhos, interna = false, miolo, raiz = '' }) {
 <main id="conteudo" tabindex="-1">
 ${miolo}
 </main>
-<footer><div class="faixa"><p>Fonte: <a href="https://www.pciconcursos.com.br/concursos/sul/" rel="noopener noreferrer">PCI Concursos</a>. Página sem vínculo com bancas ou órgãos.</p><p>A atualização é diária. Se a data no topo tiver mais de 3 dias, ela parou.</p></div></footer>
+<footer><div class="faixa"><p>Fonte: <a href="https://www.pciconcursos.com.br/concursos/sul/" rel="noopener noreferrer">PCI Concursos</a>. Página sem vínculo com bancas ou órgãos.</p><p>A atualização é diária. Se a data no topo tiver mais de 3 dias, ela parou.</p><p class="links-login"><a href="${raiz}apostilas/baixar.html">Entrar</a> <a href="${raiz}apostilas/painel.html">Painel</a></p></div></footer>
 </body>
 </html>
 `;
@@ -717,6 +717,7 @@ main>nav.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3
 footer{padding:0 1.25rem .75rem;color:var(--suave)}
 footer .faixa{padding-top:1rem;padding-bottom:1rem;background:var(--painel);border-radius:1rem;box-shadow:var(--sombra-painel)}
 footer p{margin:.25rem 0}
+.links-login a{display:inline-flex;align-items:center;min-height:44px;margin-right:1.25rem;font-weight:650}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (min-width:600px){
 .placar{display:flex;flex-wrap:wrap}
