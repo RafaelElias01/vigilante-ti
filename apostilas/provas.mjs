@@ -22,7 +22,7 @@ export function conferirProvas(dados) {
   for (const q of dados.questoes) {
     if (ids.has(q.id)) erros.push(`${q.id}: id repetido`);
     ids.add(q.id);
-    const marcas = [q.enunciado, ...(q.alternativas ?? [])].join('\n').replace(/[^⟦⟧]/g, '');
+    const marcas = [q.textoBase ?? '', q.enunciado, ...(q.alternativas ?? [])].join('\n').replace(/[^⟦⟧]/g, '');
     if (!/^(⟦⟧)*$/.test(marcas)) erros.push(`${q.id}: destaque sem par`);
     if (q.discursiva) {
       if (!q.comentario) erros.push(`${q.id}: discursiva sem roteiro`);
