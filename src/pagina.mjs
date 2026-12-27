@@ -115,14 +115,51 @@ function cartaoVideo(v) {
 }
 
 // Uma matéria: as aulas gerais em cartões e, abaixo, um bloco que abre por tópico do conteúdo.
-// Cartão visual (config/cartoes.json) para o tópico que não tem videoaula.
-function cartaoVisual(tema, c) {
-  const blocos = c.blocos.map((b) => `<div class="quadro q-${escapar(b.cor)}"><h4>${escapar(b.titulo)}</h4><ul>${b.itens.map((i) => `<li>${escapar(i)}</li>`).join('')}</ul></div>`).join('');
-  const pegadinhas = c.pegadinhas.map(([errado, certo]) => `<li><span class="errado">✗ ${escapar(errado)}</span><span class="certo">✓ ${escapar(certo)}</span></li>`).join('');
-  const questoes = c.questoes.map((q, i) => `<div class="questao"><p><strong>${i + 1}.</strong> ${escapar(q.enunciado)}</p><ol type="A">${q.alternativas.map((a) => `<li>${escapar(a)}</li>`).join('')}</ol><details class="resposta"><summary>Ver resposta</summary><p><strong>Resposta: ${'ABCDE'[q.correta]}.</strong> ${escapar(q.comentario)}</p></details></div>`).join('');
-  return `<details class="tema"><summary><span>${escapar(tema)}</span><span class="conta">cartão visual</span></summary><div class="visual"><div class="quadros">${blocos}</div>
-<h4>Pegadinhas</h4><ul class="pegadinhas">${pegadinhas}</ul>
-<h4>Treine</h4>${questoes}</div></details>`;
+// Cartões visuais (config/cartoes.json): página própria, por tópico. Números grandes, quadros
+// coloridos, passo a passo, caso prático com resposta escondida e pegadinhas.
+function umaQuestao(q, i) {
+  return `<div class="questao"><p><strong>${i + 1}.</strong> <span class="enunciado">${escapar(q.enunciado)}</span></p><ol type="A">${q.alternativas.map((a) => `<li>${escapar(a)}</li>`).join('')}</ol><details class="resposta"><summary>Ver resposta</summary><p class="comentario"><strong>Resposta: ${'ABCDE'[q.correta]}.</strong> ${escapar(q.comentario)}</p></details></div>`;
+}
+
+function cartaoVisual(c) {
+  const partes = [];
+  if (c.numeros) partes.push(`<ul class="numeros">${c.numeros.map(([valor, rotulo]) => `<li><strong>${escapar(valor)}</strong><span>${escapar(rotulo)}</span></li>`).join('')}</ul>`);
+  partes.push(`<div class="quadros">${c.blocos.map((b) => `<div class="quadro q-${escapar(b.cor)}"><h3>${escapar(b.titulo)}</h3><ul>${b.itens.map((i) => `<li>${escapar(i)}</li>`).join('')}</ul></div>`).join('')}</div>`);
+  if (c.fluxo) partes.push(`<h3>Passo a passo</h3><ol class="fluxo">${c.fluxo.map(([passo, texto]) => `<li><strong>${escapar(passo)}</strong><span>${escapar(texto)}</span></li>`).join('')}</ol>`);
+  if (c.casos) partes.push(`<h3>Na prática</h3>${c.casos.map(([caso, resposta]) => `<div class="questao"><p>${escapar(caso)}</p><details class="resposta"><summary>Ver resposta</summary><p>${escapar(resposta)}</p></details></div>`).join('')}`);
+  partes.push(`<h3>Pegadinhas</h3><ul class="pegadinhas">${c.pegadinhas.map(([errado, certo]) => `<li><span class="errado">✗ ${escapar(errado)}</span><span class="certo">✓ ${escapar(certo)}</span></li>`).join('')}</ul>`);
+  return `<details class="tema cartao-visual"><summary><span>${escapar(c.titulo)}</span></summary><div class="visual">${partes.join('\n')}</div></details>`;
+}
+
+// Cartões de cada tópico, na ordem da apostila.
+const porTema = (cartoes) => [...new Set(cartoes.map((c) => c.tema))].sort((a, b) => a - b).map((tema) => [tema, cartoes.filter((c) => c.tema === tema)]);
+const ancoraDoTema = (numero, tema) => `c${numero}-${tema}`;
+
+function paginaDeCartoes(hoje, apostilas, videos, cartoes, areas = '') {
+  const com = cartoes.apostilas.filter((x) => x.cartoes.length && apostilas.some((a) => a.numero === x.numero));
+  const total = com.reduce((n, x) => n + x.cartoes.length, 0);
+  const questoes = com.reduce((n, x) => n + Object.values(x.treinos ?? {}).reduce((m, t) => m + t.length, 0), 0);
+  const secoes = com.map((x) => {
+    const apostila = apostilas.find((a) => a.numero === x.numero);
+    const nomes = videos?.apostilas.find((v) => v.numero === x.numero)?.temas ?? [];
+    const temas = porTema(x.cartoes).map(([tema, lista]) => ({ tema, lista, nome: nomes[tema - 1] ?? `Tópico ${tema}`, treino: x.treinos?.[tema] ?? [] }));
+    const indice = `<section class="bloco" aria-labelledby="t-i${x.numero}"><h2 id="t-i${x.numero}">Apostila ${String(x.numero).padStart(2, '0')}: ${escapar(apostila.titulo)}</h2><ul class="links">${temas.map((t) => `<li><a href="#${ancoraDoTema(x.numero, t.tema)}"><span>${t.tema}. ${escapar(t.nome)} <span class="nota">· ${t.lista.length} ${t.lista.length === 1 ? 'cartão' : 'cartões'}</span></span></a></li>`).join('')}</ul></section>`;
+    const blocos = temas.map((t) => {
+      const id = ancoraDoTema(x.numero, t.tema);
+      const treino = t.treino.length ? `<details class="tema treino"><summary><span>Treine este tópico</span>${conta(t.treino.length, 'questões')}</summary><div class="visual">${t.treino.map(umaQuestao).join('')}</div></details>` : '';
+      return `<section class="bloco" id="${id}" aria-labelledby="t-${id}"><h2 id="t-${id}">${t.tema}. ${escapar(t.nome)}</h2>${t.lista.map(cartaoVisual).join('')}${treino}\n<p class="ao-topo"><a class="secundario" href="#conteudo">Voltar ao topo</a></p></section>`;
+    }).join('\n');
+    return `${indice}\n${blocos}`;
+  }).join('\n');
+  return moldura({
+    titulo: 'Cartões visuais - Vigilante TI',
+    hoje,
+    interna: true,
+    atalhos: '<a href="index.html#apostilas">Voltar às apostilas</a>',
+    miolo: `${areas}\n<section class="bloco" aria-labelledby="t-cartoes"><h1 id="t-cartoes">Cartões visuais</h1>
+<p class="nota">${total} cartões e ${questoes} questões para treinar, feitos a partir da apostila. Toque num título para abrir. Onde a fonte oficial falta (o texto do Regimento da Câmara), o cartão avisa.</p></section>
+${secoes}`,
+  });
 }
 
 function videosPorTopico(videos, numero, cartoes = []) {
@@ -131,17 +168,19 @@ function videosPorTopico(videos, numero, cartoes = []) {
   const validos = (v) => (v.temas ?? []).filter((n) => temas[n - 1]);
   const gerais = lista.filter((v) => !validos(v).length);
   const semVideo = [];
+  const quantosCartoes = (tema) => cartoes.filter((c) => c.tema === tema).length;
+  const rotuloDeCartoes = (n) => `${n} ${n === 1 ? 'cartão visual' : 'cartões visuais'}`;
   const topicos = temas.map((tema, i) => {
     const doTema = lista.filter((v) => validos(v).includes(i + 1));
     if (!doTema.length) {
-      const visual = cartoes.find((c) => c.tema === i + 1);
-      if (visual) return cartaoVisual(tema, visual);
+      const n = quantosCartoes(i + 1);
+      if (n) return `<ul class="links"><li><a href="cartoes.html#${ancoraDoTema(numero, i + 1)}"><span>${escapar(tema)} <span class="nota">· ${rotuloDeCartoes(n)}</span></span></a></li></ul>`;
       semVideo.push(tema);
       return '';
     }
     return `<details class="tema"><summary><span>${escapar(tema)}</span>${conta(doTema.length, 'vídeos')}</summary><ul class="links">${doTema
       .map((v) => `<li><a href="${escapar(v.url)}" rel="noopener noreferrer"><span>${escapar(v.titulo)} <span class="nota">· ${escapar(v.canal)}</span></span></a></li>`)
-      .join('')}</ul></details>`;
+      .join('')}${quantosCartoes(i + 1) ? `<li><a href="cartoes.html#${ancoraDoTema(numero, i + 1)}">Ver ${rotuloDeCartoes(quantosCartoes(i + 1))} deste tópico</a></li>` : ''}</ul></details>`;
   }).join('');
   return `${gerais.length ? `<div class="grade">${gerais.map(cartaoVideo).join('\n')}</div>` : ''}${topicos ? `\n<h3 class="por-topico">Por tópico</h3>${topicos}` : ''}${semVideo.length ? `\n<p class="nota">Ainda sem vídeo próprio: ${semVideo.map(escapar).join('; ')}.</p>` : ''}`;
 }
@@ -157,7 +196,7 @@ function paginaDeVideos(hoje, apostilas, videos, cartoes, areas = '') {
     interna: true,
     atalhos: '<a href="index.html#apostilas">Voltar às apostilas</a>',
     miolo: `${areas}\n<section class="bloco" aria-labelledby="t-videos"><h1 id="t-videos">Videoaulas por matéria</h1>
-<p class="nota">Aulas gratuitas no YouTube, de cursinhos e professores. Links vistos em ${dataBr(videos.conferidoEm)}; as aulas não foram assistidas nem conferidas. Toque num tópico para abrir a lista. Cartão azul é curso completo.${cartoes ? ' Onde ainda não há vídeo, o tópico abre um cartão visual feito a partir da apostila.' : ''}</p>
+<p class="nota">Aulas gratuitas no YouTube, de cursinhos e professores. Links vistos em ${dataBr(videos.conferidoEm)}; as aulas não foram assistidas nem conferidas. Toque num tópico para abrir a lista. Cartão azul é curso completo.${cartoes ? ' Os tópicos com cartões visuais têm o link para eles.' : ''}</p>
 <ul class="links">${com.map((a) => `<li><a href="#a${a.numero}">${nome(a)}</a></li>`).join('')}</ul></section>
 ${com.map((a) => `<section class="bloco" id="a${a.numero}" aria-labelledby="t-a${a.numero}"><h2 id="t-a${a.numero}">${nome(a)}</h2>${videosPorTopico(videos, a.numero, visuais(a))}\n<p class="ao-topo"><a class="secundario" href="#conteudo">Voltar ao topo</a></p></section>`).join('\n')}${sem.length ? `\n<section class="bloco" aria-labelledby="t-sem"><h2 id="t-sem">Ainda sem videoaula</h2><ul class="links">${sem.map((a) => `<li>${nome(a)}</li>`).join('')}</ul></section>` : ''}`,
   });
@@ -257,11 +296,11 @@ function atalhosDeEstudo(apostilas, concursos, bancos, videos, cartoes) {
   const concurso = concursos.find((c) => bancoDe(bancos, c)) ?? concursos[0];
   const banco = concurso && bancoDe(bancos, concurso);
   const comVideo = comVideoaula(apostilas, videos);
-  const comCartao = cartoes?.apostilas.find((a) => a.cartoes.length && comVideo.has(a.numero));
+  const comCartao = cartoes?.apostilas.some((x) => x.cartoes.length && apostilas.some((a) => a.numero === x.numero));
   const areas = [
     ['a-apostilas', concurso ? `preparo-${concurso.id}.html` : 'index.html#apostilas', 'Apostilas'],
     comVideo.size && ['a-videos', 'videos.html', 'Vídeos'],
-    comCartao && ['a-cartoes', `videos.html#a${comCartao.numero}`, 'Cartões visuais'],
+    comCartao && ['a-cartoes', 'cartoes.html', 'Cartões visuais'],
     banco && ['a-banco', `apostilas/${banco.arquivo}`, 'Banco de questões'],
     banco?.provas && ['a-provas', `apostilas/${banco.provas.arquivo}`, 'Provas reais'],
     banco && ['a-erros', `apostilas/${banco.arquivo}`, 'Refazer erros'],
@@ -435,6 +474,7 @@ export function gerarSite(resultado, hoje, apostilas = [], concursos = [], banco
   const comVideo = comVideoaula(apostilas, videos);
   const areas = atalhosDeEstudo(apostilas, concursos, bancos, videos, cartoes);
   if (comVideo.size) site['videos.html'] = paginaDeVideos(hoje, apostilas, videos, cartoes, areas);
+  if (cartoes?.apostilas.some((x) => x.cartoes.length && apostilas.some((a) => a.numero === x.numero))) site['cartoes.html'] = paginaDeCartoes(hoje, apostilas, videos, cartoes, areas);
   if (apostilas.length) {
     for (const c of concursos) {
       const doEdital = doConcurso(apostilas, c);
@@ -631,8 +671,18 @@ dd:last-child{margin-bottom:0}
 .tema[open] summary::before{content:"\\25BE"}
 .tema summary .conta{margin-left:auto}
 .tema .links{padding:0 0 .5rem 1.4rem;overflow-wrap:anywhere}
+.visual .enunciado,.visual .comentario{white-space:pre-line}
 .visual{padding:.2rem 0 .8rem;overflow-wrap:anywhere}
-.visual h4{margin:.8rem 0 .4rem}
+.visual h3{margin:.9rem 0 .4rem;font-size:1.1rem}
+.quadro h3{margin:.6rem 0 .3rem}
+.numeros{list-style:none;margin:.4rem 0;padding:0;display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}
+.numeros li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:.6rem .4rem;border:2px solid var(--acento);border-radius:.8rem;background:var(--acento-fundo);line-height:1.3}
+.numeros strong{font-size:1.5rem;line-height:1.2;color:var(--acento)}
+.fluxo{list-style:none;margin:0;padding:0;counter-reset:passo;display:grid;gap:.35rem}
+.fluxo li{counter-increment:passo;display:grid;grid-template-columns:2rem 1fr;column-gap:.6rem;padding:.45rem .6rem;border:1px solid var(--borda);border-radius:.7rem}
+.fluxo li::before{content:counter(passo);grid-row:1/span 2;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--acento);color:var(--sobre-acento);font-weight:800}
+.cartao-visual>summary,.treino>summary{font-weight:700}
+.visual .resposta summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--acento);font-weight:650}
 .quadros{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
 .quadro{border:2px solid var(--q);border-top-width:8px;border-radius:10px;padding:0 .8rem .6rem}
 .quadro ul{padding-left:1.1rem;margin:0}

@@ -1,735 +1,3381 @@
 {
- "conferidoEm": "2026-12-26",
+ "conferidoEm": "2026-12-27",
  "apostilas": [
   {
    "numero": 13,
    "pasta": "13-legislacao-porto-alegre",
+   "capitulos": [
+    "01-lom-organizacao-municipio",
+    "02-lom-poder-legislativo",
+    "03-lom-poder-executivo",
+    "04-legislacao-municipal-servidores",
+    "05-etica-improbidade",
+    "06-regimento-camara",
+    "07-lcs-servidores",
+    "08-lom-orcamento-despesa",
+    "09-lom-ordem-economica",
+    "10-lom-cidadania-saude-assistencia",
+    "11-lom-educacao-cultura-desporto",
+    "12-lom-politica-urbana",
+    "13-lom-meio-ambiente-transitorias",
+    "14-lom-competencias-participacao",
+    "15-estatuto-provimento-exercicio",
+    "16-estatuto-vacancia-ferias-vencimento",
+    "17-estatuto-licencas",
+    "18-estatuto-disciplina",
+    "19-estatuto-processo-disciplinar"
+   ],
    "cartoes": [
     {
-     "tema": 2,
-     "capitulo": "02-lom-poder-legislativo",
+     "tema": 1,
+     "titulo": "Poderes, símbolos e princípios",
+     "numeros": [
+      [
+       "2",
+       "Poderes: Legislativo e Executivo"
+      ],
+      [
+       "26/3",
+       "data magna"
+      ],
+      [
+       "5",
+       "compromissos do art. 6º"
+      ],
+      [
+       "8",
+       "princípios do art. 17"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "🏛️ Quem é",
+       "titulo": "🏙️ O Município",
        "cor": "azul",
        "itens": [
-        "35 vereadores (art. 50)",
-        "Mesa: 1 ano de mandato, eleita por maioria absoluta (art. 54)",
-        "CPI: pedida por 1/3 dos vereadores (art. 59)"
+        "Pessoa jurídica de direito público interno (art. 1º)",
+        "Autonomia política, administrativa e financeira (art. 1º)",
+        "Autonomia aparece em: eleger Vereadores, eleger Prefeito e Vice e administrar o interesse local (art. 7º)",
+        "Símbolos: brasão, bandeira e outros em lei (art. 5º)"
        ]
       },
       {
-       "titulo": "📅 Quando",
+       "titulo": "🤝 Compromissos (art. 6º)",
        "cor": "verde",
        "itens": [
-        "Reúne de 1º/2 a 16/7 e de 1º/8 a 22/12 (art. 51)",
-        "CPI manda as conclusões ao MP em até 30 dias",
-        "Veto é apreciado em 30 dias"
+        "Transparência pública dos atos",
+        "Moralidade administrativa",
+        "Participação popular nas decisões",
+        "Descentralização político-administrativa",
+        "Prestação integrada dos serviços públicos"
        ]
       },
       {
-       "titulo": "📜 Emenda à Lei Orgânica",
+       "titulo": "📏 Princípios (art. 17)",
        "cor": "roxo",
        "itens": [
-        "Propõe: 1/3 dos vereadores, 5% do eleitorado ou o Prefeito",
-        "Vota: 2 turnos, 2/3 dos votos",
-        "Promulga: a Mesa (arts. 73 e 74)"
+        "Legalidade, moralidade, impessoalidade, publicidade",
+        "Economicidade, razoabilidade, legitimidade, participação popular"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "O Executivo quer passar ao Legislativo, por delegação, uma atribuição sua. Pode?",
+       "Não. Os Poderes são independentes e harmônicos, e a delegação é vedada (art. 2º)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Os Poderes do Município são três",
+       "São dois: Legislativo e Executivo (art. 2º)"
+      ],
+      [
+       "A data magna é 3 de abril",
+       "26 de março (art. 4º); 3/4/1990 é a promulgação da LOM"
+      ]
+     ]
+    },
+    {
+     "tema": 1,
+     "titulo": "Bens públicos e competências",
+     "numeros": [
+      [
+       "90 dias",
+       "máximo da autorização de uso"
+      ],
+      [
+       "4 anos",
+       "para cumprir a finalidade da doação"
+      ],
+      [
+       "30 dias",
+       "edital antes da licitação (art. 26)"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🏠 Vender imóvel (art. 12, I)",
+       "cor": "azul",
+       "itens": [
+        "Interesse público justificado",
+        "Avaliação prévia",
+        "Autorização legislativa e concorrência",
+        "Concorrência dispensada na permuta"
        ]
       },
       {
-       "titulo": "✍️ Sanção e veto",
+       "titulo": "📦 Vender móvel (art. 12, II)",
+       "cor": "verde",
+       "itens": [
+        "Precisa de licitação",
+        "Dispensada na doação, só permitida por interesse social"
+       ]
+      },
+      {
+       "titulo": "🔑 Uso por terceiros (art. 15)",
        "cor": "ambar",
        "itens": [
-        "Prefeito sanciona ou veta em 15 dias úteis",
-        "Silêncio = sanção",
-        "Veto só cai por maioria absoluta (art. 77)"
+        "Dominiais: concessão de direito real por contrato e concorrência",
+        "Uso comum: só por Lei, para habitação, educação ou assistência social",
+        "Permissão: por decreto",
+        "Autorização: por decreto, até 90 dias"
+       ]
+      },
+      {
+       "titulo": "⚙️ Competências (arts. 8º e 10)",
+       "cor": "roxo",
+       "itens": [
+        "Orçamento, tributos próprios, serviços de interesse local",
+        "Serviços diretos ou por concessão/permissão, sempre com licitação",
+        "Regime único dos servidores e planos diretores",
+        "Convênios só com autorização da Câmara"
        ]
       }
+     ],
+     "casos": [
+      [
+       "O Município quer trocar um terreno por outro, sem concorrência. Pode?",
+       "Sim, na permuta a concorrência é dispensada, mas o resto continua: interesse público, avaliação e autorização (art. 12, I)."
+      ],
+      [
+       "Uma doação não cumpriu a finalidade. E agora?",
+       "O Município revoga a doação se a finalidade não for cumprida em 4 anos (art. 13, § 3º)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Autorização de uso por 1 ano",
+       "No máximo 90 dias, por decreto (art. 15)"
+      ],
+      [
+       "Bem de uso comum por decreto",
+       "Concessão de uso comum só por Lei (art. 15)"
+      ]
+     ]
+    },
+    {
+     "tema": 1,
+     "titulo": "Administração, concurso e transparência",
+     "numeros": [
+      [
+       "3º grau",
+       "limite do nepotismo"
+      ],
+      [
+       "15/3",
+       "quadro de cargos e folha (art. 23)"
+      ],
+      [
+       "30 dias",
+       "edital de concessões e cessões"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🏢 Indireta (art. 20)",
+       "cor": "azul",
+       "itens": [
+        "Autarquias, sociedades de economia mista, empresas públicas, fundações",
+        "Fundação pública de direito público equipara-se à autarquia"
+       ]
+      },
+      {
+       "titulo": "📜 Exige lei específica (art. 21)",
+       "cor": "verde",
+       "itens": [
+        "Criar ou extinguir essas entidades",
+        "Vender o controle acionário de economia mista",
+        "Incorporar ou fundir empresa privada com entidade pública"
+       ]
+      },
+      {
+       "titulo": "🚫 Cargo em comissão (arts. 19 e 19-A)",
+       "cor": "vermelho",
+       "itens": [
+        "Número e remuneração certos, sem carreira",
+        "Sem cônjuge, companheiro ou parente até 3º grau de Prefeito, Vice, Secretários, dirigentes e Vereadores",
+        "Vedadas designações recíprocas",
+        "Proibido nomear inelegível por ato ilícito"
+       ]
+      },
+      {
+       "titulo": "📢 Publicidade (arts. 18, 23, 25, 29)",
+       "cor": "ambar",
+       "itens": [
+        "Leis: imprensa oficial e sedes da Prefeitura e Câmara",
+        "Declaração de bens: posse, fim do mandato e exoneração/aposentadoria",
+        "Estatais: demonstrações na internet até o fim do 1º quadrimestre"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Um Secretário quer nomear um parente de 3º grau em cargo em comissão. Pode?",
+       "Não: o limite vai até o 3º grau, inclusive (art. 19, parágrafo único)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Autarquia criada por decreto",
+       "Só por lei específica (art. 21)"
+      ],
+      [
+       "Cargo em comissão organizado em carreira",
+       "Não é organizado em carreira (art. 19)"
+      ]
+     ]
+    },
+    {
+     "tema": 1,
+     "titulo": "Direitos do servidor",
+     "numeros": [
+      [
+       "6h / 30h",
+       "jornada máxima (art. 31, XIII)"
+      ],
+      [
+       "50%",
+       "mínimo da hora extra"
+      ],
+      [
+       "1/3",
+       "mínimo a mais nas férias"
+      ],
+      [
+       "20/12",
+       "limite do 13º"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🕒 Trabalho (art. 31)",
+       "cor": "azul",
+       "itens": [
+        "Até 6h por dia e 30h por semana, com compensação e redução em lei",
+        "Extra: no mínimo 50% acima da hora normal",
+        "Férias: pelo menos 1/3 a mais, pagas antes",
+        "Cargo extinto: disponibilidade com remuneração integral"
+       ]
+      },
+      {
+       "titulo": "💰 Pagamento (arts. 36, 39, 40)",
+       "cor": "verde",
+       "itens": [
+        "Salário até o último dia útil do mês",
+        "13º até 20 de dezembro",
+        "Cargos iguais: Legislativo não paga mais que o Executivo"
+       ]
+      },
+      {
+       "titulo": "⚠️ Atenção",
+       "cor": "vermelho",
+       "itens": [
+        "Incisos III, VI e XVI do art. 31: declarados inconstitucionais pelo TJRS",
+        "O adicional de 100% do inciso XVI não vale",
+        "Tempo de serviço federal, estadual e municipal conta integral para aposentadoria (art. 42)"
+       ]
+      }
+     ],
+     "pegadinhas": [
+      [
+       "Jornada máxima de 8h",
+       "6h diárias e 30h semanais (art. 31, XIII)"
+      ],
+      [
+       "13º até o fim de dezembro",
+       "Até 20 de dezembro (art. 40)"
+      ]
+     ]
+    },
+    {
+     "tema": 1,
+     "titulo": "Participação popular e soberania",
+     "numeros": [
+      [
+       "5%",
+       "do eleitorado para iniciativa popular"
+      ],
+      [
+       "2/3",
+       "dos Vereadores para pedir plebiscito"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🗳️ Como o povo decide (art. 97)",
+       "cor": "azul",
+       "itens": [
+        "Voto direto e secreto, plebiscito, referendo",
+        "Iniciativa popular, participação, ação fiscalizadora",
+        "Tribuna Popular"
+       ]
+      },
+      {
+       "titulo": "✍️ Iniciativa popular (art. 98)",
+       "cor": "verde",
+       "itens": [
+        "Projeto de lei ou emenda à LOM",
+        "5% do eleitorado do Município (ou do bairro, se o interesse for local)",
+        "Pode assinar pela Internet; tramita em urgência"
+       ]
+      },
+      {
+       "titulo": "📣 Plebiscito e referendo (art. 99)",
+       "cor": "roxo",
+       "itens": [
+        "Sobre atos, autorizações, concessões e leis",
+        "Pedem: Prefeito, 2/3 dos Vereadores ou 5% do eleitorado"
+       ]
+      },
+      {
+       "titulo": "🎤 Tribuna Popular (art. 100)",
+       "cor": "ambar",
+       "itens": [
+        "Sessões ordinárias de segundas e quintas",
+        "Também na Praça Montevidéu"
+       ]
+      }
+     ],
+     "pegadinhas": [
+      [
+       "Plebiscito por 1/3 dos Vereadores",
+       "2/3 dos Vereadores (art. 99)"
+      ],
+      [
+       "Iniciativa popular exige assinatura em papel",
+       "Pode ser eletrônica (art. 98, § 5º)"
+      ]
+     ]
+    },
+    {
+     "tema": 2,
+     "titulo": "Composição, sessões e Mesa",
+     "numeros": [
+      [
+       "35",
+       "Vereadores"
+      ],
+      [
+       "1 ano",
+       "mandato da Mesa"
+      ],
+      [
+       "maioria absoluta",
+       "elege a Mesa"
+      ],
+      [
+       "45 dias",
+       "proposição parada vai à Ordem do Dia"
+      ],
+      [
+       "180 dias",
+       "finais: trava de alienação gratuita"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🏛️ Câmara",
+       "cor": "azul",
+       "itens": [
+        "Eleita pelo sistema proporcional (art. 50)",
+        "35 Vereadores desde 1/1/2025 (Emenda nº 50/2024)",
+        "Tem autonomia orçamentária"
+       ]
+      },
+      {
+       "titulo": "📅 Sessão legislativa (art. 51)",
+       "cor": "verde",
+       "itens": [
+        "1º/2 a 16/7 e 1º/8 a 22/12",
+        "Todo dia útil, menos sábado",
+        "Extraordinária: Prefeito, Presidente, Comissão Representativa ou maioria dela",
+        "Na extraordinária, só a matéria convocada, sem custo extra"
+       ]
+      },
+      {
+       "titulo": "🗳️ Como delibera (arts. 53 e 82)",
+       "cor": "roxo",
+       "itens": [
+        "Maioria de votos, presente a maioria absoluta",
+        "Sessões de votação sempre públicas",
+        "Presidente só vota na eleição da Mesa, em maioria absoluta, 2/3 e no desempate (art. 83)"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Projeto de um Vereador está há 50 dias sem parecer. O que ele pode pedir?",
+       "Que o Presidente inclua na Ordem do Dia, mesmo sem parecer (art. 81, com as ressalvas do Regimento)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "A Mesa dura 2 anos",
+       "1 ano (art. 54)"
+      ],
+      [
+       "No recesso de julho a Câmara funciona normal",
+       "O período é 1º/2 a 16/7 e 1º/8 a 22/12 (art. 51)"
+      ]
+     ]
+    },
+    {
+     "tema": 2,
+     "titulo": "Competências e quóruns",
+     "numeros": [
+      [
+       "5 dias",
+       "ausência sem autorização"
+      ],
+      [
+       "maioria absoluta",
+       "leis complementares, Regimento"
+      ],
+      [
+       "2/3",
+       "contas, cassação, nomes de ruas"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "✅ Com sanção do Prefeito (art. 56)",
+       "cor": "azul",
+       "itens": [
+        "Sistema tributário e orçamento",
+        "Planejamento urbano e bens imóveis",
+        "Criar cargos e fixar remuneração"
+       ]
+      },
+      {
+       "titulo": "🔒 Privativa da Câmara (art. 57)",
+       "cor": "verde",
+       "itens": [
+        "Posse e extinção de mandato do Prefeito",
+        "Autorizar ausência: fora do Município/Estado acima de 5 dias, ou do País por qualquer tempo",
+        "Sustar ato do Executivo que passe do poder de regulamentar",
+        "Julgar as contas do Prefeito todo ano",
+        "CPI, Regimento, Mesa e intervenção (2/3)"
+       ]
+      },
+      {
+       "titulo": "➗ Maioria absoluta (art. 82, § 1º)",
+       "cor": "ambar",
+       "itens": [
+        "Leis complementares e Regimento",
+        "Cargos e aumento de remuneração",
+        "Concessões e direito real de uso",
+        "Alienar imóvel, empréstimo de particular",
+        "Doação com encargo e Conselhos Municipais"
+       ]
+      },
+      {
+       "titulo": "⚖️ 2/3 (art. 82, § 2º)",
+       "cor": "vermelho",
+       "itens": [
+        "Rejeitar parecer prévio do Tribunal de Contas",
+        "Cassar Prefeito ou Vice; destituir membro da Mesa",
+        "Alterar limites do Município (e zona rural)",
+        "Mudar nome de rua e próprio; cidadão honorário"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "O Prefeito vai passar 3 dias no exterior. Precisa da Câmara?",
+       "Sim: para sair do País, a autorização vale por qualquer tempo (art. 57, III)."
+      ],
+      [
+       "E 3 dias em outro Estado?",
+       "Não: fora do Município e do Estado só acima de 5 dias (art. 57, III)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Cidadão honorário por maioria simples",
+       "Exige 2/3 (art. 82, § 2º)"
+      ],
+      [
+       "Lei ordinária cria o Conselho Municipal com qualquer quórum",
+       "Conselhos Municipais: maioria absoluta (art. 82, § 1º)"
+      ]
+     ]
+    },
+    {
+     "tema": 2,
+     "titulo": "Comissões, CPI e fiscalização",
+     "numeros": [
+      [
+       "1/3",
+       "dos Vereadores cria CPI"
+      ],
+      [
+       "30 dias",
+       "CPI manda ao Ministério Público"
+      ],
+      [
+       "15 dias",
+       "órgãos respondem comissões"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🔎 CPI (art. 59)",
+       "cor": "azul",
+       "itens": [
+        "Poderes de investigação próprios das autoridades judiciais",
+        "Fato determinado e prazo certo",
+        "Requerimento de 1/3 dos Vereadores",
+        "Conclusões, se for o caso, ao MP em até 30 dias"
+       ]
+      },
+      {
+       "titulo": "👥 Comissões (arts. 58 e 60)",
+       "cor": "verde",
+       "itens": [
+        "Permanentes e temporárias",
+        "Representação proporcional dos partidos",
+        "Qualquer comissão pede informação: resposta em 15 dias"
+       ]
+      },
+      {
+       "titulo": "🧾 Controle (arts. 61 a 64)",
+       "cor": "roxo",
+       "itens": [
+        "Externo: Câmara com ajuda do TCE-RS (sigilo não serve de desculpa)",
+        "Interno: sistema unificado dos dois Poderes",
+        "Cidadão, partido, associação ou sindicato pode denunciar; anônimo não"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Uma denúncia chega sem nome do autor. Vale?",
+       "Não. A LOM veda o anonimato na denúncia (art. 63)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "CPI precisa de maioria dos Vereadores",
+       "Basta 1/3 (art. 59)"
+      ],
+      [
+       "CPI tem prazo indeterminado",
+       "Fato determinado e prazo certo (art. 59)"
+      ]
+     ]
+    },
+    {
+     "tema": 2,
+     "titulo": "Vereadores: garantias e perda de mandato",
+     "numeros": [
+      [
+       "1/30",
+       "desconto por falta sem motivo"
+      ],
+      [
+       "2º grau",
+       "não vota em interesse de parente"
+      ],
+      [
+       "180 dias",
+       "licença-gestante não tira mandato"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🛡️ Garantias (arts. 65 e 70)",
+       "cor": "azul",
+       "itens": [
+        "Invioláveis por opiniões, palavras e votos no mandato e no Município",
+        "Não são obrigados a testemunhar sobre informações do mandato",
+        "Livre acesso aos órgãos, mesmo sem aviso"
+       ]
+      },
+      {
+       "titulo": "🚫 Proibições (art. 66)",
+       "cor": "vermelho",
+       "itens": [
+        "Desde o diploma: contrato com o poder público (salvo cláusulas uniformes)",
+        "Desde a posse: advogar contra essas entidades e acumular mandatos",
+        "Votar em assunto próprio ou de parente até 2º grau"
+       ]
+      },
+      {
+       "titulo": "❌ Perde o mandato (art. 67)",
+       "cor": "verde",
+       "itens": [
+        "Perda ou suspensão dos direitos políticos",
+        "Decreto da Justiça Eleitoral",
+        "Condenação criminal transitada em delito que impeça função pública",
+        "Morar fora do Município; corrupção ou improbidade"
+       ]
+      },
+      {
+       "titulo": "✔️ Não perde (art. 68)",
+       "cor": "roxo",
+       "itens": [
+        "Virar Prefeito ou Secretário",
+        "Licença por doença, gestante ou interesse particular"
+       ]
+      }
+     ],
+     "fluxo": [
+      [
+       "Quem decide?",
+       "Condenação criminal e corrupção/improbidade: Câmara, por maioria absoluta, com ampla defesa"
+      ],
+      [
+       "Provoca",
+       "A Mesa ou um partido"
+      ],
+      [
+       "Demais casos",
+       "A própria Mesa declara a perda"
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Vereador que vira Secretário perde o mandato",
+       "Não perde (art. 68)"
+      ],
+      [
+       "Falta sem motivo perde o salário do mês",
+       "Desconto de 1/30 por sessão (art. 71)"
+      ]
+     ]
+    },
+    {
+     "tema": 2,
+     "titulo": "Processo legislativo",
+     "numeros": [
+      [
+       "2 turnos",
+       "emenda à LOM"
+      ],
+      [
+       "2/3",
+       "votos da emenda"
+      ],
+      [
+       "15 dias úteis",
+       "sanção ou veto"
+      ],
+      [
+       "48 horas",
+       "devolver o veto"
+      ],
+      [
+       "30 dias",
+       "Câmara aprecia o veto"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "📚 Espécies (art. 72)",
+       "cor": "azul",
+       "itens": [
+        "Emenda à LOM",
+        "Lei complementar e lei ordinária",
+        "Decreto legislativo e resolução"
+       ]
+      },
+      {
+       "titulo": "📜 Emenda à LOM (arts. 73 e 74)",
+       "cor": "roxo",
+       "itens": [
+        "Propõem: 1/3 dos Vereadores, 5% do eleitorado ou o Prefeito",
+        "Promulga a Mesa, na sessão seguinte",
+        "Não pode abolir soberania popular",
+        "Não se vota em intervenção, estado de defesa no Município ou de sítio"
+       ]
+      },
+      {
+       "titulo": "✍️ Quem propõe lei (art. 75)",
+       "cor": "verde",
+       "itens": [
+        "Prefeito, Vereadores, cidadãos",
+        "Comissões e Mesa (nos casos do Regimento)"
+       ]
+      }
+     ],
+     "fluxo": [
+      [
+       "Aprovado",
+       "Vai ao Prefeito"
+      ],
+      [
+       "15 dias úteis",
+       "Sanciona ou veta (total ou parcial). Silêncio = sanção"
+      ],
+      [
+       "48 horas",
+       "Devolve o veto ao Presidente da Câmara"
+      ],
+      [
+       "30 dias",
+       "Câmara aprecia; só rejeita por maioria absoluta"
+      ],
+      [
+       "48 horas",
+       "Se o Prefeito não promulgar, o Presidente da Câmara promulga"
+      ]
+     ],
+     "casos": [
+      [
+       "O Prefeito quer vetar só uma palavra de um artigo. Pode?",
+       "Não. O veto parcial pega o texto inteiro de artigo, parágrafo, inciso ou alínea (art. 77)."
+      ]
      ],
      "pegadinhas": [
       [
        "Emenda à LOM em um turno",
-       "Dois turnos, com dois terços em ambos (art. 73)"
+       "Dois turnos, 2/3 em ambos (art. 73)"
       ],
       [
-       "Veto rejeitado por maioria dos presentes",
-       "Maioria absoluta dos membros (art. 77, § 4º)"
+       "Veto cai por 2/3",
+       "Maioria absoluta (art. 77, § 4º)"
       ],
       [
-       "CPI com maioria dos vereadores",
-       "Basta requerimento de um terço (art. 59)"
+       "Prefeito calado = veto",
+       "Silêncio em 15 dias úteis = sanção"
       ]
-     ],
-     "questoes": [
-      "L009",
-      "L016",
-      "L174"
      ]
     },
     {
      "tema": 3,
-     "capitulo": "03-lom-poder-executivo",
+     "titulo": "Prefeito: posse, substituição e licenças",
+     "numeros": [
+      [
+       "10 dias",
+       "para assumir"
+      ],
+      [
+       "30 dias",
+       "propostas de governo à Câmara"
+      ],
+      [
+       "60 dias",
+       "licença particular por ano"
+      ],
+      [
+       "5 dias",
+       "missão: acima precisa de aprovação"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "👥 Quem substitui o Prefeito",
+       "titulo": "👤 Executivo (arts. 87 e 89)",
        "cor": "azul",
        "itens": [
-        "1º Vice-Prefeito",
-        "2º Presidente da Câmara",
-        "3º Procurador-Geral do Município (art. 91)"
+        "Prefeito, Vice, Secretários e Diretores",
+        "Procuradoria-Geral: órgão central da Advocacia-Geral, ligada ao Prefeito"
        ]
       },
       {
-       "titulo": "⏱️ Prazos",
+       "titulo": "🏖️ Licenças (art. 92)",
        "cor": "verde",
        "itens": [
-        "10 dias para assumir, senão o cargo fica vago",
-        "30 dias para mandar as propostas de governo",
-        "90 dias para o Programa de Metas (Prometa)",
-        "Urgência: 45 dias, parados no recesso (art. 95)"
+        "Serviço ou missão",
+        "Doença, gestante, paternidade: remuneração integral",
+        "Interesse particular: sem remuneração, até 60 dias por ano",
+        "Missão abaixo de 6 dias: só comunica"
+       ]
+      }
+     ],
+     "fluxo": [
+      [
+       "1º Vice-Prefeito",
+       "Substitui e sucede"
+      ],
+      [
+       "2º Presidente da Câmara",
+       "No impedimento dos dois"
+      ],
+      [
+       "3º Procurador-Geral",
+       "No impedimento do Presidente"
+      ]
+     ],
+     "casos": [
+      [
+       "Prefeito e Vice viajam e o Presidente da Câmara está impedido. Quem assume?",
+       "O Procurador-Geral do Município (art. 91, § 2º), não o Vice-Presidente da Câmara."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Depois do Vice vem o Procurador-Geral",
+       "Antes vem o Presidente da Câmara (art. 91)"
+      ],
+      [
+       "15 dias para tomar posse",
+       "10 dias (art. 90, § 1º)"
+      ]
+     ]
+    },
+    {
+     "tema": 3,
+     "titulo": "Atribuições e prazos do Prefeito",
+     "numeros": [
+      [
+       "30 + 15",
+       "dias para informar a Câmara"
+      ],
+      [
+       "90 dias",
+       "Programa de Metas após a posse"
+      ],
+      [
+       "28 dias",
+       "relatório mensal da execução"
+      ],
+      [
+       "45 dias",
+       "projeto em urgência"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "👑 Privativas (art. 94)",
+       "cor": "azul",
+       "itens": [
+        "Nomear e exonerar Secretários e Diretores",
+        "Sancionar, promulgar e vetar",
+        "Iniciar lei de cargos, remuneração, regime jurídico e secretarias",
+        "Decretar calamidade e propor ADI"
        ]
       },
       {
-       "titulo": "✈️ Ausências e licenças",
+       "titulo": "🎯 Prometa (art. 94, XXII)",
+       "cor": "verde",
+       "itens": [
+        "Metas para os 4 anos, publicadas no DOPA-e",
+        "Audiência pública até 30 dias depois"
+       ]
+      },
+      {
+       "titulo": "🧾 Contas (art. 119)",
        "cor": "ambar",
        "itens": [
-        "Missão com menos de 6 dias: só comunica",
-        "Mais de 5 dias: a Câmara aprova",
-        "Interesse particular: até 60 dias por ano, sem salário (art. 92)"
+        "Anuais ao Legislativo até 60 dias após o início da sessão seguinte",
+        "Ficam 30 dias abertas a qualquer contribuinte",
+        "No fim do mandato (60 dias finais): lista de programas pendentes"
        ]
       },
       {
-       "titulo": "💰 Tributos e orçamento",
+       "titulo": "⏱️ Urgência (art. 95)",
+       "cor": "vermelho",
+       "itens": [
+        "Só em projeto do próprio Prefeito",
+        "45 dias, suspensos no recesso",
+        "Sem votação: tranca a pauta"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "A Câmara pede informação e o Prefeito precisa de mais tempo. Quanto?",
+       "Os 30 dias podem ser prorrogados, com justificativa, por mais 15 (art. 94, VIII)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Urgência corre durante o recesso",
+       "O prazo fica suspenso (art. 95, § 3º)"
+      ],
+      [
+       "Prometa no último ano",
+       "Até 90 dias depois da posse"
+      ]
+     ]
+    },
+    {
+     "tema": 3,
+     "titulo": "Tributos e orçamentos",
+     "numeros": [
+      [
+       "180 dias",
+       "finais: sem obra nova sem recurso"
+      ],
+      [
+       "maioria absoluta",
+       "para anistia, remissão e isenção"
+      ],
+      [
+       "PPA · LDO · LOA",
+       "as três leis do orçamento"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "💵 Tributos (arts. 107 e 108)",
+       "cor": "azul",
+       "itens": [
+        "Impostos, taxas e contribuição de melhoria",
+        "Impostos do Município: IPTU, ITBI e ISS (CF, art. 156)",
+        "O texto da LOM ainda cita combustíveis, que saiu com a EC 3/1993"
+       ]
+      },
+      {
+       "titulo": "🎁 Benefícios (arts. 109 e 113)",
+       "cor": "verde",
+       "itens": [
+        "Só por lei, maioria absoluta e prazo determinado",
+        "Infrator não regularizado não recebe benefício",
+        "Exceção: calamidade pública (Emenda nº 51/2024)"
+       ]
+      },
+      {
+       "titulo": "🚫 Vedações (arts. 112, 114, 115)",
+       "cor": "vermelho",
+       "itens": [
+        "Não cobrar pedágio em via que o Município conserva",
+        "Caixa em instituição financeira oficial (salvo exceções em lei)",
+        "Fim de mandato: obra nova só com recurso"
+       ]
+      },
+      {
+       "titulo": "📊 Orçamento (arts. 116 e 116-A)",
        "cor": "roxo",
        "itens": [
-        "Impostos municipais: IPTU, ITBI e ISS",
-        "Isenção só por lei, maioria absoluta e prazo certo (art. 113)",
-        "PPA, LDO e LOA são de iniciativa do Prefeito (art. 116)"
+        "Iniciativa do Prefeito, com participação da comunidade",
+        "Emenda individual de vereador tem execução obrigatória",
+        "Publicidade: dotação própria, sem suplementar nos 180 dias finais (salvo autorização)"
        ]
       }
      ],
      "pegadinhas": [
       [
-       "Depois do Vice assume o Procurador-Geral",
-       "Vice, Presidente da Câmara e só então o Procurador-Geral (art. 91)"
+       "Isenção por decreto, sem prazo",
+       "Lei por maioria absoluta e prazo (art. 113)"
       ],
       [
-       "Autorização só para ausências acima de 15 dias",
-       "Fora do Município e do Estado, acima de 5 dias (art. 57, III)"
+       "Município pode cobrar pedágio na sua via",
+       "Vedado (art. 112)"
+      ]
+     ]
+    },
+    {
+     "tema": 4,
+     "titulo": "Regras da LOM sobre o servidor",
+     "numeros": [
+      [
+       "3 meses",
+       "licença-prêmio por quinquênio"
       ],
       [
-       "Urgência corre durante o recesso",
-       "O prazo de 45 dias fica suspenso (art. 95)"
+       "1 ano",
+       "estabilidade do candidato eleito"
+      ],
+      [
+       "180 dias",
+       "estabilidade do não eleito"
+      ],
+      [
+       "30 dias",
+       "licença após pedir aposentadoria"
       ]
      ],
-     "questoes": [
-      "L018",
-      "L023",
-      "L176"
+     "blocos": [
+      {
+       "titulo": "📘 Regime (arts. 33 e 76)",
+       "cor": "azul",
+       "itens": [
+        "Único, em estatuto, por lei complementar",
+        "O estatuto é a LC 133/1985",
+        "A LC 611/2009 não trata de servidores"
+       ]
+      },
+      {
+       "titulo": "✅ Direitos",
+       "cor": "verde",
+       "itens": [
+        "Candidato eletivo: estabilidade do registro até 1 ano após o mandato",
+        "Não eleito: até 180 dias após os resultados",
+        "Creche e pré-escola de 0 a 6 anos (art. 47)",
+        "Atrasados com correção (art. 41)"
+       ]
+      },
+      {
+       "titulo": "🚫 Limites",
+       "cor": "vermelho",
+       "itens": [
+        "Sem gratificação por tarefa que já é do cargo (art. 37)",
+        "Curso pago só se ligado ao cargo (art. 38)",
+        "Não pode ser diretor de fornecedor do Município (art. 46)"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Pedi aposentadoria e passaram 30 dias sem resposta. O que acontece?",
+       "Licença especial após 30 dias do requerimento, salvo indeferimento antes (art. 45)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Regime único por lei ordinária",
+       "Por lei complementar (art. 33)"
+      ],
+      [
+       "Demora aposenta o servidor",
+       "Gera licença especial, não aposentadoria (art. 45)"
+      ]
+     ]
+    },
+    {
+     "tema": 4,
+     "titulo": "Aposentadoria e administração indireta",
+     "numeros": [
+      [
+       "62 / 65",
+       "idade: mulher / homem"
+      ],
+      [
+       "25 anos",
+       "de contribuição"
+      ],
+      [
+       "10 anos",
+       "no serviço público"
+      ],
+      [
+       "5 anos",
+       "no cargo efetivo"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "👵 Aposentadoria (art. 43)",
+       "cor": "azul",
+       "itens": [
+        "Voluntária: idade + 25 de contribuição + 10 no serviço público + 5 no cargo",
+        "Incapacidade permanente sem readaptação",
+        "Compulsória pela Constituição",
+        "Professor, agentes nocivos e PcD: regras próprias (art. 43-A)"
+       ]
+      },
+      {
+       "titulo": "💚 Abono de permanência (art. 43-D)",
+       "cor": "verde",
+       "itens": [
+        "Já pode se aposentar e continua trabalhando",
+        "Recebe o valor da sua contribuição previdenciária"
+       ]
+      },
+      {
+       "titulo": "🏢 Indireta (arts. 20, 21, 24, 29)",
+       "cor": "roxo",
+       "itens": [
+        "Lei específica para criar ou extinguir",
+        "Diretorias com ao menos um representante eleito dos empregados",
+        "Estatais publicam contas até o fim do 1º quadrimestre"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Homem de 66 anos, 24 de contribuição, pode se aposentar voluntariamente?",
+       "Não pelo art. 43, I: faltam anos de contribuição (são 25)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Quem continua trabalhando ganha nova aposentadoria",
+       "Ganha abono de permanência (art. 43-D)"
+      ],
+      [
+       "Demonstrações até 31 de dezembro",
+       "Até o fim do 1º quadrimestre (art. 29)"
+      ]
+     ]
+    },
+    {
+     "tema": 5,
+     "titulo": "Princípios e probidade",
+     "numeros": [
+      [
+       "8",
+       "princípios na LOM (art. 17)"
+      ],
+      [
+       "5",
+       "na Constituição (art. 37)"
+      ],
+      [
+       "3º grau",
+       "nepotismo"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "⚖️ Constituição, art. 37",
+       "cor": "azul",
+       "itens": [
+        "Legalidade, impessoalidade, moralidade, publicidade, eficiência",
+        "Eficiência não está no caput do art. 17 da LOM"
+       ]
+      },
+      {
+       "titulo": "🏙️ Só na LOM",
+       "cor": "verde",
+       "itens": [
+        "Economicidade, razoabilidade, legitimidade, participação popular"
+       ]
+      },
+      {
+       "titulo": "📝 Motivação (Lei 9.784)",
+       "cor": "roxo",
+       "itens": [
+        "Motivar atos que neguem, limitem ou afetem direitos",
+        "Com fatos e fundamentos jurídicos"
+       ]
+      },
+      {
+       "titulo": "🧼 Probidade na LOM",
+       "cor": "ambar",
+       "itens": [
+        "Sem nepotismo nem designação recíproca (art. 19)",
+        "Declaração de bens (art. 18)",
+        "Vereador corrupto perde o mandato por maioria absoluta (art. 67)"
+       ]
+      }
+     ],
+     "pegadinhas": [
+      [
+       "Economicidade está no art. 37 da CF",
+       "Está na LOM, não no caput do art. 37"
+      ],
+      [
+       "Publicidade é divulgar tudo",
+       "Há ressalva de segurança da sociedade e do Estado (art. 11, IV)"
+      ]
+     ]
+    },
+    {
+     "tema": 5,
+     "titulo": "Improbidade: Lei 8.429/1992",
+     "numeros": [
+      [
+       "dolo",
+       "sempre exigido"
+      ],
+      [
+       "14 anos",
+       "art. 9º: direitos políticos"
+      ],
+      [
+       "12 anos",
+       "art. 10: direitos políticos"
+      ],
+      [
+       "24x",
+       "multa do art. 11"
+      ],
+      [
+       "8 anos",
+       "prescrição"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "💰 Art. 9º: enriquecer",
+       "cor": "vermelho",
+       "itens": [
+        "Vantagem patrimonial indevida pela função",
+        "Ex.: presente de quem tem interesse no seu ato, usar bem público em obra particular",
+        "Perde bens e função; multa do que acresceu"
+       ]
+      },
+      {
+       "titulo": "🏚️ Art. 10: lesar o erário",
+       "cor": "ambar",
+       "itens": [
+        "Perda efetiva e comprovada",
+        "Perda por atividade econômica normal não é improbidade",
+        "Perde função; multa do valor do dano"
+       ]
+      },
+      {
+       "titulo": "📏 Art. 11: ferir princípios",
+       "cor": "roxo",
+       "itens": [
+        "Honestidade, imparcialidade, legalidade",
+        "Ex.: negar publicidade a ato oficial",
+        "Multa até 24 vezes e não contratar até 4 anos; sem perder a função"
+       ]
+      },
+      {
+       "titulo": "👤 Quem responde (arts. 2º e 3º)",
+       "cor": "azul",
+       "itens": [
+        "Agente público, mesmo temporário ou sem salário",
+        "Particular que induz ou concorre com dolo"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Servidor usou a máquina do Município para asfaltar a própria casa. Qual artigo?",
+       "Art. 9º: usar bens ou trabalho público em obra particular é enriquecimento ilícito."
+      ],
+      [
+       "Errou o cálculo sem intenção e houve prejuízo. É improbidade?",
+       "Não: só conduta dolosa (art. 1º, § 1º)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Existe improbidade culposa",
+       "Só com dolo (art. 1º)"
+      ],
+      [
+       "Art. 11 tira a função pública",
+       "Não: só multa e proibição de contratar"
+      ],
+      [
+       "Dano presumido basta no art. 10",
+       "Precisa ser efetivo e comprovado"
+      ]
+     ]
+    },
+    {
+     "tema": 5,
+     "titulo": "Crimes contra a Administração (Código Penal)",
+     "numeros": [
+      [
+       "2 a 12",
+       "anos: peculato, concussão, corrupção"
+      ],
+      [
+       "3 meses a 1 ano",
+       "prevaricação"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🗣️ Verbo = crime",
+       "cor": "azul",
+       "itens": [
+        "EXIGIR vantagem: concussão (316)",
+        "SOLICITAR, receber ou aceitar promessa: corrupção passiva (317)",
+        "OFERECER ou prometer a funcionário: corrupção ativa (333)"
+       ]
+      },
+      {
+       "titulo": "💼 Peculato (312)",
+       "cor": "verde",
+       "itens": [
+        "Apropriar-se ou desviar bem público ou particular que está com você por causa do cargo"
+       ]
+      },
+      {
+       "titulo": "⏳ Prevaricação (319)",
+       "cor": "ambar",
+       "itens": [
+        "Retardar, deixar de praticar ou praticar contra a lei",
+        "Para satisfazer interesse ou sentimento pessoal",
+        "Detenção, não reclusão"
+       ]
+      },
+      {
+       "titulo": "🪪 Funcionário público (327)",
+       "cor": "roxo",
+       "itens": [
+        "Inclui quem exerce cargo, emprego ou função mesmo temporário ou sem pagamento"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Fiscal diz: \"só libero o alvará se pagar\". Que crime é?",
+       "Concussão: ele exige (art. 316)."
+      ],
+      [
+       "Fiscal segura o processo por raiva pessoal do dono. Que crime é?",
+       "Prevaricação (art. 319)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Concussão é solicitar",
+       "Concussão é exigir"
+      ],
+      [
+       "Quem oferece propina comete corrupção passiva",
+       "Comete corrupção ativa (333)"
+      ]
+     ]
+    },
+    {
+     "tema": 6,
+     "titulo": "O que a Lei Orgânica diz sobre o Regimento",
+     "numeros": [
+      [
+       "1.178/1992",
+       "Resolução do Regimento"
+      ],
+      [
+       "maioria absoluta",
+       "para aprovar"
+      ],
+      [
+       "1/6",
+       "leva projeto de comissão ao Plenário"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "✅ Conferido na LOM",
+       "cor": "verde",
+       "itens": [
+        "Câmara elabora o Regimento (art. 57, XVI)",
+        "Aprovação por maioria absoluta (art. 82, § 1º, II)",
+        "Resoluções e decretos legislativos na forma do Regimento (art. 79)"
+       ]
+      },
+      {
+       "titulo": "🔗 A LOM remete ao Regimento",
+       "cor": "azul",
+       "itens": [
+        "Comissões (art. 58)",
+        "Ordem do Dia após 45 dias (art. 81)",
+        "Tribuna Popular (art. 100)",
+        "Decoro parlamentar (art. 67, § 1º)",
+        "Iniciativa da Mesa (art. 75, V)"
+       ]
+      },
+      {
+       "titulo": "⛔ Sem fonte oficial",
+       "cor": "vermelho",
+       "itens": [
+        "O texto do Regimento não foi obtido (o portal da Câmara bloqueia o acesso)",
+        "Prazos e quóruns internos ficam de fora até conferir o PDF oficial"
+       ]
+      }
+     ],
+     "pegadinhas": [
+      [
+       "Regimento é lei complementar",
+       "É resolução da Câmara"
+      ],
+      [
+       "Regimento aprovado por maioria simples",
+       "Maioria absoluta (art. 82)"
+      ]
+     ]
+    },
+    {
+     "tema": 7,
+     "titulo": "LC 611/2009: como se faz lei",
+     "numeros": [
+      [
+       "3",
+       "partes da lei"
+      ],
+      [
+       "1",
+       "objeto por lei"
+      ],
+      [
+       "NR",
+       "sigla no artigo alterado"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🧱 Partes (art. 2º)",
+       "cor": "azul",
+       "itens": [
+        "Preliminar: epígrafe, ementa, preâmbulo, objeto",
+        "Normativa: o conteúdo",
+        "Final: transição, vigência, revogação"
+       ]
+      },
+      {
+       "titulo": "✏️ Redigir e alterar",
+       "cor": "verde",
+       "itens": [
+        "Ementa clara e concisa (art. 4º)",
+        "Revogação sempre expressa (art. 9º)",
+        "Artigo é a unidade básica (art. 11)",
+        "Não mudar numeração nem reaproveitar número (art. 17)"
+       ]
+      },
+      {
+       "titulo": "🗂️ Reunir leis (art. 19)",
+       "cor": "roxo",
+       "itens": [
+        "Coletânea: textos em ordem cronológica",
+        "Compilação: um texto só, sem revogar nem inovar",
+        "Consolidação: um diploma, revoga formalmente, sem mudar o alcance"
+       ]
+      },
+      {
+       "titulo": "👥 Consolidação (arts. 24 e 25)",
+       "cor": "ambar",
+       "itens": [
+        "Complementar e ordinária não se misturam",
+        "Propõem: Prefeito, Mesa, Comissões, Vereador"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Juntar leis num texto só, sem processo legislativo, só para consultar. O que é?",
+       "Compilação (art. 19, § 2º)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Compilação revoga as leis",
+       "Só a consolidação revoga"
+      ],
+      [
+       "LC 611 é o estatuto dos servidores",
+       "O estatuto é a LC 133/1985"
+      ]
+     ]
+    },
+    {
+     "tema": 7,
+     "titulo": "LC 133/1985: base do estatuto",
+     "numeros": [
+      [
+       "18 anos",
+       "idade mínima"
+      ],
+      [
+       "30 dias",
+       "comissionado faz a inspeção"
+      ],
+      [
+       "90 dias",
+       "validade da inspeção (texto original)"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "📖 Conceitos (arts. 2º a 6º)",
+       "cor": "azul",
+       "itens": [
+        "Funcionário: investido em cargo público",
+        "Cargo: criado por lei, número certo, nome próprio",
+        "Classe: cargos da mesma profissão e dificuldade",
+        "Quadro: cargos e funções gratificadas"
+       ]
+      },
+      {
+       "titulo": "🚪 Ingresso (arts. 7º a 10)",
+       "cor": "verde",
+       "itens": [
+        "Concurso (salvo comissão)",
+        "Brasileiro, quite militar e eleitoral, boa conduta e saúde",
+        "Inspeção de saúde antes; comissionado tem 30 dias (LC 957/2022)",
+        "Exame psicológico informativo; seletivo só nos cargos definidos em lei"
+       ]
+      },
+      {
+       "titulo": "⚖️ Responsabilidade (arts. 198 a 202)",
+       "cor": "roxo",
+       "itens": [
+        "Civil (dolo ou culpa), penal e administrativa",
+        "Podem somar; instâncias independentes"
+       ]
+      }
+     ],
+     "pegadinhas": [
+      [
+       "Absolvição penal sempre livra do processo administrativo",
+       "Instâncias independentes (art. 202)"
+      ],
+      [
+       "Todo cargo exige concurso",
+       "Comissão é de livre nomeação (art. 7º)"
+      ]
      ]
     },
     {
      "tema": 8,
-     "capitulo": "08-lom-orcamento-despesa",
+     "titulo": "Calendário e emendas do orçamento",
+     "numeros": [
+      [
+       "5/6 → 15/8",
+       "PPA (1º ano)"
+      ],
+      [
+       "20/8 → 10/10",
+       "LDO"
+      ],
+      [
+       "15/10 → 15/12",
+       "LOA (vota até 5/12)"
+      ],
+      [
+       "0,65%",
+       "da receita corrente líquida: emendas individuais"
+      ],
+      [
+       "300",
+       "eleitores para emenda popular"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "📆 Calendário (envio → sanção)",
-       "cor": "verde",
-       "itens": [
-        "PPA: até 5/6 → até 15/8 (1º ano)",
-        "LDO: até 20/8 → até 10/10",
-        "LOA: até 15/10 → até 15/12 (votação até 5/12)"
-       ]
-      },
-      {
-       "titulo": "✂️ Emenda ao orçamento",
+       "titulo": "🧾 Vai junto (arts. 117 e 118)",
        "cor": "azul",
        "itens": [
+        "Direta, autarquias, fundações e a consolidação",
+        "Investimentos das estatais com maioria do Município",
+        "Demonstrativo de isenções e benefícios"
+       ]
+      },
+      {
+       "titulo": "✂️ Emenda só passa se (art. 121, § 2º)",
+       "cor": "verde",
+       "itens": [
         "Compatível com PPA e LDO",
-        "Dinheiro só de anular despesa (nunca pessoal nem dívida)",
-        "Popular: 300 eleitores ou 3 entidades (art. 121)"
+        "Recurso vem de anular despesa",
+        "Nunca de pessoal, encargos ou dívida",
+        "Corrige erro/omissão ou tem relação com o texto"
        ]
       },
       {
-       "titulo": "🗳️ Emenda individual",
-       "cor": "ambar",
+       "titulo": "💊 Emendas individuais (art. 116-A)",
+       "cor": "roxo",
        "itens": [
-        "Até 0,65% da receita corrente líquida",
-        "Metade vai para a saúde",
-        "Execução obrigatória (art. 116-A)"
-       ]
-      },
-      {
-       "titulo": "🚨 Outras regras",
-       "cor": "vermelho",
-       "itens": [
-        "Crédito extraordinário: 10 dias para a Câmara, 20 para virar lei",
-        "Câmara recebe até o dia 10 de cada mês",
-        "Publicidade oficial é suspensa 90 dias antes da eleição municipal (art. 125)"
+        "Execução obrigatória, frações iguais",
+        "Metade em saúde, sem pagar pessoal com ela"
        ]
       }
+     ],
+     "fluxo": [
+      [
+       "120 dias",
+       "Executivo avisa impedimento técnico"
+      ],
+      [
+       "30 dias",
+       "Câmara indica o remanejamento"
+      ],
+      [
+       "30 dias",
+       "Executivo envia o projeto"
+      ]
+     ],
+     "casos": [
+      [
+       "Vereador quer pagar sua emenda anulando dotação de pessoal. Pode?",
+       "Não: pessoal e encargos ficam de fora (art. 121, § 2º)."
+      ]
      ],
      "pegadinhas": [
       [
        "LDO até 15 de outubro",
-       "LDO até 20 de agosto; LOA até 15 de outubro"
+       "LDO 20/8; LOA 15/10"
       ],
       [
-       "Emenda anula despesa de pessoal",
-       "Pessoal e dívida ficam de fora (art. 121, § 2º)"
+       "Emenda popular com 100 eleitores",
+       "300 eleitores ou 3 entidades"
+      ]
+     ]
+    },
+    {
+     "tema": 8,
+     "titulo": "Vedações, calamidade e publicidade",
+     "numeros": [
+      [
+       "10 dias",
+       "mandar crédito extraordinário"
       ],
       [
-       "Crédito extraordinário sem conversão vale até o fim do ano",
-       "Perde a eficácia desde a edição (art. 123)"
+       "20 dias",
+       "virar lei ou perde eficácia"
+      ],
+      [
+       "dia 10",
+       "duodécimo da Câmara"
+      ],
+      [
+       "90 dias",
+       "sem publicidade antes da eleição"
       ]
      ],
-     "questoes": [
-      "L067",
-      "L066",
-      "L184"
+     "blocos": [
+      {
+       "titulo": "🚫 Vedado (art. 122)",
+       "cor": "vermelho",
+       "itens": [
+        "Programa fora da LOA; gastar acima do crédito",
+        "Crédito sem autorização ou sem recurso",
+        "Crédito ilimitado; fundo sem lei",
+        "Subvenção a empresa com fins lucrativos",
+        "Último mês: empenhar mais que o duodécimo (menos folha)"
+       ]
+      },
+      {
+       "titulo": "🌊 Calamidade (art. 123)",
+       "cor": "azul",
+       "itens": [
+        "Prefeito abre crédito com força de lei",
+        "Sem conversão em 20 dias, perde a eficácia desde a edição"
+       ]
+      },
+      {
+       "titulo": "📺 Publicidade (art. 125)",
+       "cor": "verde",
+       "itens": [
+        "Os dois Poderes publicam despesas a cada 2 meses",
+        "Sem promoção pessoal",
+        "Fora do Município, só de turismo",
+        "§ 7º declarado inconstitucional pelo TJRS"
+       ]
+      },
+      {
+       "titulo": "📅 Créditos (art. 122, §§ 1º e 2º)",
+       "cor": "roxo",
+       "itens": [
+        "Investimento de mais de um ano: no PPA ou em lei",
+        "Aberto nos 4 últimos meses: saldo passa ao ano seguinte"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Crédito extraordinário não virou lei em 25 dias. Vale até o fim do ano?",
+       "Não: perde a eficácia desde a edição (art. 123)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Câmara recebe tudo em parcela única",
+       "Quotas até o dia 10 de cada mês (art. 124)"
+      ],
+      [
+       "Publicidade parada por 30 dias",
+       "90 dias antes das eleições municipais"
+      ]
      ]
     },
     {
      "tema": 9,
-     "capitulo": "09-lom-ordem-economica",
+     "titulo": "Princípios da ordem econômica",
+     "numeros": [
+      [
+       "art. 126",
+       "coletividade acima do privado"
+      ],
+      [
+       "127-A",
+       "economia criativa"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "⚖️ Ideia central",
-       "cor": "azul",
-       "itens": [
-        "Interesse privado não passa na frente do coletivo (art. 126)",
-        "Economia criativa é incentivada (art. 127-A)"
-       ]
-      },
-      {
-       "titulo": "🚌 Transporte",
+       "titulo": "🌱 Objetivos (art. 127)",
        "cor": "verde",
        "itens": [
-        "Coletivo: serviço público essencial",
-        "Individual remunerado também é serviço público",
-        "Mudança no coletivo precisa de aprovação prévia (arts. 142 a 144)"
+        "Qualidade de vida, emprego e distribuição da riqueza",
+        "Preservar o ambiente e a função social da propriedade"
        ]
       },
       {
-       "titulo": "🧾 Tarifa",
+       "titulo": "📋 O Município zela por (art. 128)",
+       "cor": "azul",
+       "itens": [
+        "Ambiente e ordenação do território",
+        "Participação da comunidade",
+        "Preferência a projetos comunitários em crédito e incentivo",
+        "Sem incentivo a quem causa problema ambiental grave",
+        "Apoio à microempresa"
+       ]
+      },
+      {
+       "titulo": "🤝 Incentivos (arts. 129 a 131)",
        "cor": "ambar",
        "itens": [
-        "Cabe no bolso da população",
-        "E mantém o equilíbrio econômico-financeiro (art. 145)"
-       ]
-      },
-      {
-       "titulo": "🌱 Campo, serviços e turismo",
-       "cor": "roxo",
-       "itens": [
-        "Pesquisa agrícola voltada à agricultura ecológica (art. 133)",
-        "Serviço público: direto ou por licitação (art. 130)",
-        "Usar \"municipal\" em evento turístico pede autorização (art. 141)"
+        "Cooperativas, micro e pequenas, lucro com trabalhadores",
+        "Serviço público: direto ou por licitação (concessão/permissão)",
+        "Calamidade: prevenção e fundo da defesa civil"
        ]
       }
      ],
      "pegadinhas": [
       [
        "Interesse privado pode prevalecer",
-       "Não se sobrepõe ao da coletividade (art. 126)"
+       "Não se sobrepõe ao coletivo (art. 126)"
       ],
       [
-       "Serviço público delegado sem licitação",
-       "Direto ou por licitação: concessão ou permissão (art. 130)"
+       "Delegar serviço sem licitação",
+       "Exige licitação (art. 130)"
+      ]
+     ]
+    },
+    {
+     "tema": 9,
+     "titulo": "Transporte, agricultura, comércio e turismo",
+     "numeros": [
+      [
+       "142",
+       "transporte coletivo é essencial"
       ],
       [
-       "Transporte individual não é serviço público",
-       "Coletivo e individual são serviço público (art. 143)"
+       "143",
+       "transporte individual também é serviço público"
       ]
      ],
-     "questoes": [
-      "L073",
-      "L076",
-      "L186"
+     "blocos": [
+      {
+       "titulo": "🚌 Transporte (arts. 142 a 146)",
+       "cor": "azul",
+       "itens": [
+        "Coletivo ou individual remunerado: serviço público sob controle",
+        "Mudança no coletivo: aprovação prévia do Executivo",
+        "Tarifa: cabe no bolso e equilibra o sistema",
+        "Carga de alto risco: vistoria e licença"
+       ]
+      },
+      {
+       "titulo": "🌾 Agricultura e ciência (arts. 132 a 136)",
+       "cor": "verde",
+       "itens": [
+        "Incentivo à produção e abastecimento popular",
+        "Pesquisa voltada à agricultura ecológica",
+        "Quem usa o solo responde pelo dano",
+        "Banco de dados para o planejamento"
+       ]
+      },
+      {
+       "titulo": "🏪 Comércio e turismo (arts. 138 a 141)",
+       "cor": "roxo",
+       "itens": [
+        "Licença só com saúde, segurança, higiene e ambiente",
+        "Alvará renovado com recadastramento",
+        "Usar \"municipal\" em evento turístico: autorização prévia"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Empresa quer mudar uma linha intermunicipal dentro da cidade. Basta avisar?",
+       "Não: precisa de aprovação prévia do Executivo (art. 144)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Transporte individual é só privado",
+       "É serviço público sob controle (art. 143)"
+      ]
      ]
     },
     {
      "tema": 10,
-     "capitulo": "10-lom-cidadania-saude-assistencia",
+     "titulo": "Cidadania, consumidor e segurança",
+     "numeros": [
+      [
+       "março",
+       "prestação de contas sobre violência doméstica"
+      ],
+      [
+       "cassação",
+       "pena máxima para discriminação"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "🏥 Saúde",
-       "cor": "verde",
-       "itens": [
-        "Direito de todos, atendimento 24 horas",
-        "Sem cobrança ao usuário",
-        "Mínimo de 13% das despesas globais (art. 164)"
-       ]
-      },
-      {
-       "titulo": "🤝 Rede privada",
+       "titulo": "🙋 Cidadania (arts. 148 a 152)",
        "cor": "azul",
        "itens": [
-        "Participa só de forma suplementar",
-        "Preferência a filantrópicas e sem fins lucrativos (art. 160)"
+        "Município não atrapalha cultos nem manifestações culturais",
+        "Sugestões e denúncias sobre qualquer órgão",
+        "Discriminação: de multa a cassação do alvará",
+        "Uso gratuito de próprios para assembleias"
        ]
       },
       {
-       "titulo": "🫂 Assistência social",
+       "titulo": "💜 Violência doméstica (art. 151-A)",
        "cor": "roxo",
        "itens": [
-        "Para quem precisar, sem exigir contribuição (art. 169)",
-        "Prioridade: menores de 14 e maiores de 60 (art. 174)"
+        "Serviços de apoio a mulheres e crianças",
+        "Conta à Câmara na 1ª quinzena de março: metas, orçamento, execução, público"
        ]
       },
       {
-       "titulo": "🛡️ Cidadania",
-       "cor": "ambar",
+       "titulo": "🛒 Consumidor e segurança (arts. 153 a 156)",
+       "cor": "verde",
        "itens": [
-        "Discriminação: de multa até cassar o alvará (art. 150)",
-        "Prestação de contas sobre violência contra a mulher: 1ª quinzena de março"
+        "Proteção ao consumidor planejada com entidades",
+        "Conselho de segurança com a sociedade"
        ]
       }
      ],
      "pegadinhas": [
       [
-       "Saúde privada com preferência para quem visa lucro",
-       "Preferência às filantrópicas e sem fins lucrativos (art. 160)"
+       "Discriminação só dá advertência",
+       "Vai de multa à cassação do alvará (art. 150)"
+      ]
+     ]
+    },
+    {
+     "tema": 10,
+     "titulo": "Saúde",
+     "numeros": [
+      [
+       "13%",
+       "mínimo das despesas globais"
       ],
       [
-       "Serviço conveniado pode cobrar do usuário",
-       "Cobrança vedada (art. 160, § 2º)"
+       "24h",
+       "atendimento todos os dias"
       ],
       [
-       "Assistência só para quem contribui",
-       "É para quem dela necessitar (art. 169)"
+       "grátis",
+       "para o usuário do SUS municipal"
       ]
      ],
-     "questoes": [
-      "L082",
-      "L083",
-      "L188"
+     "blocos": [
+      {
+       "titulo": "🏥 Acesso (arts. 157 e 159)",
+       "cor": "azul",
+       "itens": [
+        "Direito de todos, com União e Estado",
+        "Universalidade, equidade, integralidade",
+        "Descentralização, participação e epidemiologia"
+       ]
+      },
+      {
+       "titulo": "🤲 Rede privada (arts. 160 e 165)",
+       "cor": "ambar",
+       "itens": [
+        "Suplementar, por contrato de direito público",
+        "Preferência a filantrópicas e sem lucro",
+        "Dirigente de contratada não chefia no SUS"
+       ]
+      },
+      {
+       "titulo": "⚙️ Competências (arts. 161 a 163)",
+       "cor": "verde",
+       "itens": [
+        "Plano e Fundo Municipal de Saúde, vigilâncias, saúde do trabalhador",
+        "Sangue: comércio vedado",
+        "Atendimento ao aborto previsto em lei federal, sem discriminação"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Hospital conveniado cobra taxa de um paciente do SUS. Pode?",
+       "Não: cobrança vedada (art. 160, § 2º)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Saúde com 15% ou 30%",
+       "Na LOM, mínimo de 13% (art. 164)"
+      ],
+      [
+       "Transferências do SUS entram no 13%",
+       "Ficam excluídas da conta"
+      ]
+     ]
+    },
+    {
+     "tema": 10,
+     "titulo": "Assistência social",
+     "numeros": [
+      [
+       "< 14",
+       "anos: prioridade"
+      ],
+      [
+       "> 60",
+       "anos: prioridade"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🫶 O que é (arts. 169 e 170)",
+       "cor": "azul",
+       "itens": [
+        "Direito do cidadão, dever do Estado",
+        "Renda mínima e necessidades básicas",
+        "Para quem não consegue se sustentar, nem pela família"
+       ]
+      },
+      {
+       "titulo": "🗺️ Como (arts. 171 a 175)",
+       "cor": "verde",
+       "itens": [
+        "Política articulada com União e Estado, com participação",
+        "Prioridade a programas que emancipem",
+        "Casas-albergues e convivência do idoso",
+        "Conselho contra o uso de entorpecentes"
+       ]
+      }
+     ],
+     "pegadinhas": [
+      [
+       "Só para quem contribui",
+       "É para quem dela necessitar (art. 169)"
+      ],
+      [
+       "Prioridade a maiores de 65",
+       "Menores de 14 e maiores de 60"
+      ]
      ]
     },
     {
      "tema": 11,
-     "capitulo": "11-lom-educacao-cultura-desporto",
+     "titulo": "Educação",
+     "numeros": [
+      [
+       "30%",
+       "mínimo de impostos"
+      ],
+      [
+       "12%",
+       "desses recursos: educação especial"
+      ],
+      [
+       "75 / 25",
+       "royalties: educação / saúde"
+      ],
+      [
+       "0 a 6",
+       "anos: creche e pré"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "📊 Percentuais",
-       "cor": "ambar",
-       "itens": [
-        "30% da receita de impostos para o ensino (art. 183)",
-        "12% dos recursos da educação para a educação especial",
-        "Royalties: 75% educação e 25% saúde (art. 183-A)"
-       ]
-      },
-      {
-       "titulo": "🏫 Ensino",
+       "titulo": "🎓 Princípios (arts. 177 e 178)",
        "cor": "azul",
        "itens": [
-        "Prioridade: pré-escola e fundamental",
-        "Creche e pré-escola: de 0 a 6 anos",
-        "Religioso: matrícula facultativa"
+        "Igualdade, liberdade, pluralismo, gratuidade",
+        "Valorização, gestão democrática, qualidade",
+        "Ensino religioso: matrícula facultativa"
        ]
       },
       {
-       "titulo": "🚫 Vedado",
-       "cor": "vermelho",
+       "titulo": "🏫 Organização (arts. 179 a 182)",
+       "cor": "verde",
        "itens": [
-        "Escola cobrar taxa ou contribuição (art. 185)",
-        "Ceder, vender ou alugar área de lazer (art. 192)"
+        "Prioridade: pré-escola e fundamental",
+        "Caminho para o turno integral",
+        "Plano plurianual por lei",
+        "Conselho escolar: consulta, delibera e fiscaliza"
        ]
       },
       {
-       "titulo": "🎭 Cultura e povos indígenas",
+       "titulo": "💵 Dinheiro (arts. 183 a 187)",
+       "cor": "ambar",
+       "itens": [
+        "Repasse às escolas ao menos a cada trimestre (Emenda nº 49/2022)",
+        "Proibido cobrar taxa para manter a escola",
+        "Merenda, transporte e material: fora da verba de manutenção do ensino"
+       ]
+      },
+      {
+       "titulo": "👩‍🏫 Professores (art. 190)",
        "cor": "roxo",
        "itens": [
-        "Patrimônio protegido por inventário e tombamento (art. 196)",
-        "Ensino indígena intercultural e bilíngue (art. 200)"
+        "Carreira com ingresso só por concurso de provas e títulos"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Conselho escolar quer cobrar contribuição dos pais. Pode?",
+       "Não: vedado (art. 185)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Mínimo de 25% na educação",
+       "Na LOM é 30% (art. 183)"
+      ],
+      [
+       "12% do orçamento inteiro",
+       "12% dos recursos da educação"
+      ],
+      [
+       "Royalties 25% educação",
+       "75% educação, 25% saúde"
+      ]
+     ]
+    },
+    {
+     "tema": 11,
+     "titulo": "Desporto, cultura e povos indígenas",
+     "numeros": [
+      [
+       "art. 192",
+       "área de lazer é intocável"
+      ],
+      [
+       "art. 200",
+       "ensino indígena bilíngue"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "⚽ Desporto (arts. 191 e 192)",
+       "cor": "azul",
+       "itens": [
+        "Município fomenta esporte, lazer e recreação",
+        "Área de lazer não se cede, vende, empresta nem aluga"
+       ]
+      },
+      {
+       "titulo": "🏛️ Cultura (arts. 196 e 197)",
+       "cor": "roxo",
+       "itens": [
+        "Protege por inventário, registro, vigilância, tombamento e desapropriação",
+        "Prédios tombados de uso público expõem o acervo",
+        "Instituições municipais preferem prédios tombados"
+       ]
+      },
+      {
+       "titulo": "🪶 Povos indígenas (art. 200)",
+       "cor": "verde",
+       "itens": [
+        "Autonomia e organização própria",
+        "Ensino intercultural e bilíngue",
+        "Cultura protegida contra deturpação e exploração"
        ]
       }
      ],
      "pegadinhas": [
       [
-       "Educação: mínimo de 25% em Porto Alegre",
-       "A LOM exige no mínimo 30% (art. 183)"
-      ],
-      [
-       "Ensino religioso obrigatório",
-       "Matrícula facultativa (art. 178)"
-      ],
-      [
-       "Royalties: 25% educação e 75% saúde",
-       "75% educação e 25% saúde (art. 183-A)"
+       "Praça de lazer pode ser alugada",
+       "Área de lazer é intocável (art. 192)"
       ]
-     ],
-     "questoes": [
-      "L089",
-      "L092",
-      "L190"
      ]
     },
     {
      "tema": 12,
-     "capitulo": "12-lom-politica-urbana",
+     "titulo": "Instrumentos e função social",
+     "numeros": [
+      [
+       "3",
+       "degraus do solo sem uso"
+      ],
+      [
+       "10 anos",
+       "resgate dos títulos"
+      ],
+      [
+       "400 m²",
+       "terreno único residencial fora do art. 206"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "🪜 Terreno sem uso (nesta ordem)",
-       "cor": "vermelho",
-       "itens": [
-        "1º Parcelar ou edificar à força",
-        "2º IPTU progressivo",
-        "3º Desapropriar, pago em títulos da dívida (art. 205)",
-        "Escapa do art. 206: único imóvel de até 400 m² em zona residencial"
-       ]
-      },
-      {
-       "titulo": "🗺️ Plano Diretor",
+       "titulo": "🧰 Instrumentos (arts. 202 e 204)",
        "cor": "azul",
        "itens": [
-        "Feito por Executivo, Legislativo e população (art. 215)",
-        "Solo criado: o que passa do índice de aproveitamento (art. 213)",
-        "Banco de terra: só sai por permuta (art. 217)"
+        "Plano diretor, fundo de desenvolvimento, orçamento",
+        "Solo criado (acima do índice da lei), banco de terra",
+        "IPTU progressivo, desapropriação, tombamento, usucapião"
        ]
       },
       {
-       "titulo": "💧 Saneamento",
+       "titulo": "🗺️ Plano e banco de terra (arts. 212 a 217)",
        "cor": "verde",
        "itens": [
-        "Água e esgoto são do Município",
-        "Concessão só para entidade pública municipal (art. 225)"
+        "Plano: Executivo, Legislativo e população",
+        "Habitação popular com infraestrutura e acima das cheias",
+        "Banco de terra: só permuta"
        ]
       },
       {
-       "titulo": "🏠 Habitação",
-       "cor": "ambar",
+       "titulo": "🏘️ Favelas (arts. 208 e 219)",
+       "cor": "roxo",
        "itens": [
-        "No mínimo 30% das vagas para famílias chefiadas por mulher (art. 235-A)"
+        "Urbanizar e titular sem remover (salvo risco ou excedente)",
+        "Consulta prévia e reassentar perto",
+        "Área irregular também recebe serviço público"
        ]
       }
      ],
-     "pegadinhas": [
+     "fluxo": [
       [
-       "IPTU progressivo vem antes de tudo",
-       "Primeiro parcelar ou edificar; depois IPTU; por fim desapropriar (art. 205)"
+       "1º",
+       "Parcelamento ou edificação compulsórios"
       ],
       [
-       "Desapropriação-sanção paga em dinheiro",
-       "Paga em títulos da dívida pública"
+       "2º",
+       "IPTU progressivo no tempo"
       ],
       [
-       "Água e esgoto por concessão privada",
-       "Vedado; só entidade pública municipal (art. 225, § 2º)"
+       "3º",
+       "Desapropriação paga em títulos da dívida pública"
       ]
      ],
-     "questoes": [
-      "L097",
-      "L098",
-      "L192"
+     "casos": [
+      [
+       "Dono recebeu a notificação e vendeu o imóvel. O prazo recomeça?",
+       "Não: a venda não interrompe o prazo (art. 207)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Começa pelo IPTU progressivo",
+       "Primeiro parcelar ou edificar (art. 205)"
+      ],
+      [
+       "Indenização em dinheiro",
+       "Títulos da dívida pública"
+      ]
+     ]
+    },
+    {
+     "tema": 12,
+     "titulo": "Saneamento e habitação",
+     "numeros": [
+      [
+       "30%",
+       "das vagas: famílias chefiadas por mulher"
+      ],
+      [
+       "art. 225",
+       "água e esgoto não se privatizam"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🚰 Saneamento (arts. 224 a 227)",
+       "cor": "azul",
+       "itens": [
+        "Serviço essencial de saúde pública",
+        "Água, esgoto, resíduos, drenagem e vetores",
+        "Água e esgoto: sem concessão, salvo entidade pública municipal",
+        "Abastecimento humano em primeiro lugar; coleta seletiva"
+       ]
+      },
+      {
+       "titulo": "🏠 Habitação (arts. 230 a 235-A)",
+       "cor": "verde",
+       "itens": [
+        "Meta: moradia para quem não compra no mercado",
+        "Título para homem e mulher, qualquer estado civil",
+        "Fundo: taxa de construção, solo criado e orçamento",
+        "Cota para pessoa com deficiência, fixada em lei"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Prefeitura quer conceder o esgoto a uma empresa privada. Pode?",
+       "Não: só a entidade pública municipal (art. 225, § 2º)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Reserva de 30% para idosos",
+       "Para famílias sustentadas por mulher (art. 235-A)"
+      ]
      ]
     },
     {
      "tema": 13,
-     "capitulo": "13-lom-meio-ambiente-transitorias",
+     "titulo": "Meio ambiente: proteger",
+     "numeros": [
+      [
+       "12 m²",
+       "de área verde por habitante"
+      ],
+      [
+       "50%",
+       "frutíferas na arborização"
+      ],
+      [
+       "90 dias",
+       "divulgar projeto de impacto"
+      ],
+      [
+       "2 km",
+       "explosivos longe da área urbana"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "🌳 Áreas verdes",
+       "titulo": "🌳 Patrimônio (arts. 236 a 245)",
        "cor": "verde",
        "itens": [
-        "Mínimo de 12 m² por habitante (art. 240)",
-        "50% da arborização com frutíferas (art. 242)",
-        "Corte de árvore é vedado; lei complementar dá as exceções (art. 243)"
+        "Áreas verdes, praças e parques são inalienáveis",
+        "Cortar árvore é vedado; lei complementar define exceções",
+        "Permanentes: nascentes, encostas, margens do Guaíba e ilhas do Delta"
        ]
       },
       {
-       "titulo": "🏭 Obra poluente",
+       "titulo": "🚫 Vedações (arts. 246 a 250)",
        "cor": "vermelho",
        "itens": [
-        "Projeto com impacto: divulgado nos 90 dias antes da votação (art. 237)",
-        "Alto potencial poluente: órgão ambiental + Câmara + plebiscito (art. 238)"
+        "Indústria que polua o Guaíba",
+        "Esgoto in natura, CFC em aerossol, armas químicas",
+        "Usina nuclear de fissão",
+        "Resíduo radioativo ou tóxico de fora"
        ]
       },
       {
-       "titulo": "☣️ Proibições e culpa",
+       "titulo": "💸 Responsabilidade (arts. 248 e 252)",
        "cor": "roxo",
        "itens": [
-        "Poluidor responde mesmo sem culpa (art. 248)",
-        "Usina de fissão e arma nuclear proibidas (art. 249)"
+        "Quem polui responde mesmo sem culpa",
+        "Poluidor trata efluentes e paga toda a recuperação"
+       ]
+      }
+     ],
+     "fluxo": [
+      [
+       "Obra de grande impacto",
+       "Órgão ambiental"
+      ],
+      [
+       "+",
+       "Câmara Municipal"
+      ],
+      [
+       "+",
+       "Plebiscito (art. 238)"
+      ]
+     ],
+     "casos": [
+      [
+       "Um servidor vê dano ambiental. Ele pode só ignorar?",
+       "Não: o servidor deve provocar o Município ou o MP; o cidadão pode (art. 236, § 2º)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Licença do órgão ambiental basta",
+       "Também Câmara e plebiscito"
+      ],
+      [
+       "Só responde com culpa",
+       "Independe de culpa (art. 248)"
+      ]
+     ]
+    },
+    {
+     "tema": 13,
+     "titulo": "Disposições finais e transitórias",
+     "numeros": [
+      [
+       "2/2",
+       "feriado de Navegantes"
+      ],
+      [
+       "31/1/1989",
+       "marco do direito real de uso"
+      ],
+      [
+       "180 dias",
+       "plano da orla e ilhas"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "📜 Fim da LOM (art. 254)",
+       "cor": "azul",
+       "itens": [
+        "LOM e ADT promulgados juntos pela Mesa da Constituinte"
        ]
       },
       {
-       "titulo": "📌 Disposições transitórias",
+       "titulo": "⏳ ADT",
        "cor": "ambar",
        "itens": [
-        "Direito real de uso: morava em área municipal até 31/1/1989 e não tem outro imóvel",
-        "Navegantes: 2 de fevereiro, sem antecipação"
+        "Art. 1º: uso a quem morava em área municipal até 31/1/1989 e não tem outro imóvel; sem repassar",
+        "Art. 6º: meta de 12 m² de verde até 2005",
+        "Art. 9º: plano da orla e ilhas em 180 dias",
+        "Art. 13: Navegantes em 2/2, sem antecipar"
        ]
       }
      ],
      "pegadinhas": [
       [
-       "A Câmara basta para autorizar polo poluente",
-       "Órgão ambiental, Câmara e plebiscito (art. 238)"
+       "Feriado de Navegantes pode ser antecipado",
+       "Não antecipa (ADT, art. 13)"
+      ]
+     ]
+    },
+    {
+     "tema": 14,
+     "titulo": "Competências e Câmara",
+     "numeros": [
+      [
+       "art. 9º",
+       "autonomia do Município"
       ],
       [
-       "Poluidor só responde com culpa",
-       "Responde independentemente de culpa (art. 248)"
+       "art. 56",
+       "Câmara com sanção do Prefeito"
       ],
       [
-       "Divulgação de projeto de impacto por 30 dias",
-       "90 dias antes da votação (art. 237)"
+       "20 anos",
+       "professor de excepcionais pode mudar de atividade"
       ]
      ],
-     "questoes": [
-      "L105",
-      "L107",
-      "L194"
+     "blocos": [
+      {
+       "titulo": "🏙️ Município (art. 9º)",
+       "cor": "azul",
+       "itens": [
+        "Organizar-se e cuidar do interesse local",
+        "Editar leis e administrar bens; desapropriar",
+        "Guarda Municipal: protege bens, serviços e instalações",
+        "Defesa civil, flora, fauna, poluição, horários"
+       ]
+      },
+      {
+       "titulo": "🏛️ Câmara (arts. 55 e 56)",
+       "cor": "verde",
+       "itens": [
+        "Legisla no local, suplementa União e Estado, controla",
+        "Com sanção: tributos, orçamento, plano diretor, imóveis, cargos, nomes"
+       ]
+      },
+      {
+       "titulo": "📌 Regras soltas",
+       "cor": "roxo",
+       "itens": [
+        "Informação sobre si em banco público: grátis (art. 22)",
+        "Fundos: lei complementar (art. 27)",
+        "Sem contratar quem discrimina (art. 28)",
+        "Previdência: contribuição de Município e servidor (art. 48)"
+       ]
+      }
+     ],
+     "pegadinhas": [
+      [
+       "Guarda Municipal faz policiamento geral",
+       "Protege bens, serviços e instalações (art. 9º, VI)"
+      ]
+     ]
+    },
+    {
+     "tema": 14,
+     "titulo": "Participação e outros pontos",
+     "numeros": [
+      [
+       "30 dias",
+       "audiência e informação"
+      ],
+      [
+       "3.000",
+       "associados pedem audiência"
+      ],
+      [
+       "3",
+       "convites metropolitanos por sessão"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🧩 Conselhos (arts. 101 e 102)",
+       "cor": "azul",
+       "itens": [
+        "Municipais: propõem, fiscalizam, deliberam",
+        "Legislativo só entra se exigido para receber recurso",
+        "Populares: autônomos, não subordinados"
+       ]
+      },
+      {
+       "titulo": "🎙️ Audiência e informação (arts. 103 e 104)",
+       "cor": "verde",
+       "itens": [
+        "Entidade municipal ou com mais de 3 mil associados",
+        "Documentos a partir de 10 dias do pedido",
+        "Informação ou certidão sobre interesse social"
+       ]
+      },
+      {
+       "titulo": "🧭 Organização (arts. 85 a 88, 105, 106)",
+       "cor": "roxo",
+       "itens": [
+        "Planejamento permanente; descentralização por lei complementar",
+        "Assistência jurídica gratuita a quem não tem recurso",
+        "Integração metropolitana por lei complementar"
+       ]
+      },
+      {
+       "titulo": "💧 Medição (arts. 110 e 111)",
+       "cor": "ambar",
+       "itens": [
+        "Diferença grande entre medições: o Município prova que mediu certo"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Conta de água disparou entre duas leituras. Quem prova?",
+       "O Município, se passar do percentual fixado em lei complementar (art. 111)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Conselho popular é subordinado",
+       "É autônomo (art. 102)"
+      ],
+      [
+       "Usuário prova o erro da medição",
+       "O ônus é do Município"
+      ]
+     ]
+    },
+    {
+     "tema": 15,
+     "titulo": "Do concurso ao exercício",
+     "numeros": [
+      [
+       "2 anos",
+       "validade do concurso (+ igual período)"
+      ],
+      [
+       "15 dias",
+       "para tomar posse"
+      ],
+      [
+       "5 dias",
+       "para entrar em exercício"
+      ],
+      [
+       "4 anos",
+       "máximo afastado"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🚪 Provimento (art. 11)",
+       "cor": "azul",
+       "itens": [
+        "Ingresso: nomeação",
+        "Movimento: promoção, transferência, readaptação",
+        "Retorno: reintegração, reversão, aproveitamento",
+        "Reversão: detalhes revogados pela LC 478/2002"
+       ]
+      },
+      {
+       "titulo": "🥇 Empate (art. 12)",
+       "cor": "verde",
+       "itens": [
+        "Já tem cargo municipal",
+        "Mais filhos",
+        "Casado com cônjuge sem renda",
+        "Encargos de família",
+        "Mais idoso"
+       ]
+      }
+     ],
+     "fluxo": [
+      [
+       "Nomeação",
+       "Ordem de classificação"
+      ],
+      [
+       "Posse em 15 dias",
+       "Da publicação; prorrogável; pode por procuração"
+      ],
+      [
+       "Exercício em 5 dias",
+       "Da posse; senão a nomeação fica sem efeito"
+      ]
+     ],
+     "casos": [
+      [
+       "Nomeado não tomou posse no prazo. O que acontece?",
+       "A nomeação é tornada sem efeito (art. 26)."
+      ],
+      [
+       "Posse feita, mas não começou a trabalhar em 5 dias.",
+       "Também torna sem efeito a nomeação (art. 29, § 1º)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Posse em 30 dias",
+       "15 dias (art. 26)"
+      ],
+      [
+       "Exercício em 15 dias",
+       "5 dias (art. 29)"
+      ]
+     ]
+    },
+    {
+     "tema": 15,
+     "titulo": "Regime, estágio, estabilidade e movimentação",
+     "numeros": [
+      [
+       "25%",
+       "teto de hora extra no mês"
+      ],
+      [
+       "22h–5h",
+       "noturno (hora de 52min30s)"
+      ],
+      [
+       "2 anos",
+       "estágio na LC 133"
+      ],
+      [
+       "3 anos",
+       "estabilidade na Constituição"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🧪 Estágio (arts. 42 e 44)",
+       "cor": "azul",
+       "itens": [
+        "Idoneidade, disciplina, dedicação, eficiência",
+        "Avaliação até o 20º mês",
+        "Muito ruim: exonera, com 5 dias úteis para defesa"
+       ]
+      },
+      {
+       "titulo": "🛡️ Estabilidade (arts. 46 e 47)",
+       "cor": "vermelho",
+       "itens": [
+        "No serviço público, não no cargo",
+        "CF art. 41 exige 3 anos e prevalece",
+        "Só demite com inquérito ou sentença"
+       ]
+      },
+      {
+       "titulo": "⬆️ Ascensão (arts. 48 e 49)",
+       "cor": "verde",
+       "itens": [
+        "Progressão: na classe (merecimento e antiguidade)",
+        "Promoção: outra classe, concurso interno",
+        "Punido nos últimos 12 meses não concorre"
+       ]
+      },
+      {
+       "titulo": "🔄 Movimentação (arts. 55 a 66)",
+       "cor": "roxo",
+       "itens": [
+        "Transferência: mesma classificação e carga",
+        "Readaptação: saúde, cargo igual ou inferior, sem perder remuneração",
+        "Reintegração: volta do demitido, com ressarcimento",
+        "Aproveitamento: quem está em disponibilidade; 30 dias para entrar"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "A prova pergunta a estabilidade \"segundo a LC 133\". Resposta?",
+       "Dois anos (art. 46). Se perguntar pela Constituição, três anos."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Readaptação para cargo superior",
+       "Só igual ou inferior (art. 57)"
+      ],
+      [
+       "Aproveitamento é volta do demitido",
+       "Isso é reintegração"
+      ]
      ]
     },
     {
      "tema": 16,
-     "capitulo": "16-estatuto-vacancia-ferias-vencimento",
+     "titulo": "Função gratificada, vacância e tempo",
+     "numeros": [
+      [
+       "7",
+       "causas de vacância"
+      ],
+      [
+       "8 dias",
+       "casamento e luto"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "🚪 Vacância: 7 causas (art. 70)",
+       "titulo": "⭐ Função gratificada (arts. 68 e 69)",
        "cor": "azul",
+       "itens": [
+        "Só para efetivo: chefia e assessoramento",
+        "Cedido de outra entidade pode receber, sem incorporar (LC 1.038/2025)",
+        "Titular impedido tem substituto"
+       ]
+      },
+      {
+       "titulo": "🚪 Vacância (arts. 70 a 73)",
+       "cor": "vermelho",
        "itens": [
         "Exoneração, demissão, promoção",
         "Transferência, readaptação",
-        "Aposentadoria e falecimento"
+        "Aposentadoria, falecimento",
+        "Na função gratificada: dispensa ou destituição"
        ]
       },
       {
-       "titulo": "🏖️ Férias",
+       "titulo": "🗓️ Conta como exercício (art. 76)",
        "cor": "verde",
        "itens": [
-        "30 dias; dá para vender 1/3",
-        "Em 2 períodos de no mínimo 10 dias",
-        "Acumular só até 2 períodos (art. 85)",
-        "Perde com mais de 30 faltas no ano anterior"
-       ]
-      },
-      {
-       "titulo": "💵 Salário",
-       "cor": "ambar",
-       "itens": [
-        "Vencimento: valor básico",
-        "Remuneração: vencimento + vantagens incorporadas",
-        "Retribuição: o que entra no mês, sem abonos e diárias",
-        "Avanço: 3% a cada 5 anos (art. 122-A)"
-       ]
-      },
-      {
-       "titulo": "⏰ Descontos (art. 116)",
-       "cor": "vermelho",
-       "itens": [
-        "Faltou: perde o dia",
-        "Atraso ou saída antes: 1/6",
-        "Perdeu um turno: metade"
+        "Férias, casamento, luto, comissão",
+        "Militar, júri, mandato, doar sangue",
+        "Licenças de saúde, gestante, prêmio, paternidade, adotante",
+        "Maria da Penha (LC 1.071/2026)"
        ]
       }
      ],
-     "pegadinhas": [
+     "casos": [
       [
-       "Disponibilidade é causa de vacância",
-       "Não está no rol do art. 70"
-      ],
-      [
-       "Atraso de 40 minutos perde meio dia",
-       "Perde um sexto da retribuição do dia (art. 116)"
-      ],
-      [
-       "Férias acumulam sem limite",
-       "No máximo dois períodos (art. 85)"
+       "Trabalhei em dois lugares ao mesmo tempo. Soma os dois?",
+       "Não: tempos simultâneos não se somam (art. 80)."
       ]
      ],
-     "questoes": [
-      "L134",
-      "L136",
-      "L200"
+     "pegadinhas": [
+      [
+       "Disponibilidade gera vacância",
+       "Não está no art. 70"
+      ],
+      [
+       "Função gratificada para comissionado puro",
+       "É privativa de efetivo (art. 68)"
+      ]
+     ]
+    },
+    {
+     "tema": 16,
+     "titulo": "Férias",
+     "numeros": [
+      [
+       "30 dias",
+       "por ano"
+      ],
+      [
+       "2 períodos",
+       "de ao menos 10 dias"
+      ],
+      [
+       "1/3",
+       "pode virar dinheiro"
+      ],
+      [
+       "20 dias",
+       "por semestre: raios X"
+      ],
+      [
+       "+30",
+       "faltas no ano anterior tiram as férias"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🏖️ Como funciona (arts. 81 a 89)",
+       "cor": "azul",
+       "itens": [
+        "Direito nasce depois de 1 ano",
+        "Falta não desconta das férias",
+        "Magistério em regência: nas férias escolares",
+        "Acumula no máximo 2 períodos, por necessidade"
+       ]
+      },
+      {
+       "titulo": "📚 Estudante (art. 90)",
+       "cor": "verde",
+       "itens": [
+        "Sai nos dias de prova",
+        "Aulas obrigatórias: até 1/3 da jornada semanal",
+        "Salvo curso igual em outro horário em Porto Alegre"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Faltei 31 dias no ano passado. Tenho férias?",
+       "Não: mais de 30 faltas tiram o direito (art. 88)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Dois períodos de 15 dias obrigatórios",
+       "Hoje: pelo menos 10 dias cada (LC 812/2017)"
+      ],
+      [
+       "Raios X: 30 dias por ano",
+       "20 dias por semestre, sem acumular"
+      ]
+     ]
+    },
+    {
+     "tema": 16,
+     "titulo": "Vencimento e vantagens",
+     "numeros": [
+      [
+       "1/6",
+       "perde por atraso"
+      ],
+      [
+       "1/2",
+       "perde por um turno"
+      ],
+      [
+       "1/10",
+       "teto da reposição"
+      ],
+      [
+       "3%",
+       "avanço a cada 5 anos"
+      ],
+      [
+       "20/12",
+       "gratificação natalina"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "💰 Três palavras (arts. 109 a 114)",
+       "cor": "azul",
+       "itens": [
+        "Vencimento: valor básico",
+        "Remuneração: vencimento + vantagens incorporadas",
+        "Retribuição: total mensal, sem abonos, diárias, jetons, 13º",
+        "Subsídio: parcela única (art. 109-A, LC 1.049/2025)"
+       ]
+      },
+      {
+       "titulo": "➕ Vantagens (art. 110)",
+       "cor": "verde",
+       "itens": [
+        "Tempo de serviço, função, regime especial",
+        "Gratificações específicas e especiais",
+        "Salário-família, diárias, representação, jeton"
+       ]
+      },
+      {
+       "titulo": "🔁 O que mudou depois de 2011",
+       "cor": "roxo",
+       "itens": [
+        "Avanço: 3% por quinquênio (LC 851/2019)",
+        "Adicionais de 15% e 25% extintos, com transição",
+        "Incorporação: 4% da função por ano após 10 anos",
+        "Salário-família: baixa renda, 10% do básico do padrão dois",
+        "Auxílio-reclusão: 1 salário mínimo"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Cheguei atrasado. Quanto perco?",
+       "Um sexto da retribuição do dia (art. 116)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Avanço trienal de 5%",
+       "3% por quinquênio (LC 851/2019)"
+      ],
+      [
+       "Falta sem motivo perde metade",
+       "Perde o dia inteiro"
+      ]
      ]
     },
     {
      "tema": 17,
-     "capitulo": "17-estatuto-licencas",
+     "titulo": "Saúde, família, gestante e adoção",
+     "numeros": [
+      [
+       "90 dias",
+       "1 médico; acima, junta de 3"
+      ],
+      [
+       "180 dias",
+       "salário-maternidade"
+      ],
+      [
+       "20 dias",
+       "paternidade"
+      ],
+      [
+       "24 meses",
+       "teto de licença"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "🩺 Doença na família (art. 151)",
-       "cor": "verde",
-       "itens": [
-        "Até 90 dias: 100%",
-        "91 a 180 dias: 2/3",
-        "181 a 365 dias: 1/3",
-        "Acima de 365 dias: sem pagamento"
-       ]
-      },
-      {
-       "titulo": "👶 Filhos",
+       "titulo": "🩺 Saúde (arts. 142 a 148)",
        "cor": "azul",
        "itens": [
-        "Gestante: 120 dias (salário-maternidade: 180)",
-        "Paternidade: 20 dias",
-        "Aborto não criminoso: 15 dias"
+        "Com inspeção médica; mesma doença em 60 dias prorroga",
+        "Salário integral em saúde, acidente, agressão e moléstia profissional"
        ]
       },
       {
-       "titulo": "🗂️ Outras",
+       "titulo": "🤰 Gestante e pai (arts. 152 e 93-A)",
+       "cor": "verde",
+       "itens": [
+        "Licença 120 dias; salário-maternidade 180",
+        "Aborto não criminoso: 15 dias",
+        "Pai com criança viva e mãe falecida: 180 dias",
+        "Gestante sai de local insalubre sem perder salário"
+       ]
+      },
+      {
+       "titulo": "🍼 Adoção (arts. 154 e 154-A)",
        "cor": "roxo",
        "itens": [
-        "Interesses particulares: até 2 anos, sem salário; nova só após 2 anos",
-        "Prêmio: 3 meses a cada 5 anos",
-        "Maria da Penha: até 15 dias"
-       ]
-      },
-      {
-       "titulo": "📏 Regras gerais",
-       "cor": "ambar",
-       "itens": [
-        "Até 90 dias: um médico; acima, junta de 3",
-        "No máximo 24 meses (salvo mandato e acompanhar cônjuge)",
-        "Disponibilidade: cargo extinto, provento proporcional"
+        "Até 18 anos de idade",
+        "Mulher ou solteiro: 180 dias",
+        "Homem em regra: 20 dias",
+        "Casal homoafetivo: 180 ou 20 conforme o parceiro"
        ]
       }
      ],
-     "pegadinhas": [
+     "fluxo": [
       [
-       "Licença para interesses particulares é paga",
-       "Sem retribuição, por até 2 anos (art. 160)"
+       "Até 90 dias",
+       "Doença na família: salário total"
       ],
       [
-       "Nova licença logo após voltar",
-       "Só depois de 2 anos da reassunção (art. 162)"
+       "91 a 180",
+       "Dois terços"
       ],
       [
-       "Licença-prêmio de 6 meses",
-       "3 meses por quinquênio (art. 164)"
+       "181 a 365",
+       "Um terço"
+      ],
+      [
+       "366 a 730",
+       "Sem salário"
       ]
      ],
-     "questoes": [
-      "L142",
-      "L146",
-      "L202"
+     "casos": [
+      [
+       "Comissionado pode tirar licença para interesses particulares?",
+       "Não: só doença na família e licença-prêmio (art. 141)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Paternidade de 5 ou 10 dias",
+       "20 dias (LC 800/2016)"
+      ],
+      [
+       "Junta médica sempre",
+       "Até 90 dias basta um médico"
+      ]
+     ]
+    },
+    {
+     "tema": 17,
+     "titulo": "Outras licenças, prêmio e disponibilidade",
+     "numeros": [
+      [
+       "3 meses",
+       "prêmio a cada 5 anos"
+      ],
+      [
+       "2 anos",
+       "particular, sem salário"
+      ],
+      [
+       "15 dias",
+       "Maria da Penha, prorrogável"
+      ],
+      [
+       "90 dias",
+       "teto acumulado de prêmio"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "🧳 Sem salário (arts. 160 a 163)",
+       "cor": "ambar",
+       "itens": [
+        "Particular: estável, até 2 anos, pode ser negada",
+        "Nova só 2 anos depois de voltar",
+        "Acompanhar cônjuge transferido de ofício para fora da região"
+       ]
+      },
+      {
+       "titulo": "🎁 Prêmio (arts. 164 a 166)",
+       "cor": "verde",
+       "itens": [
+        "Goza, indeniza na saída ou converte 1/3 ao ano",
+        "Parcelas de ao menos 15 dias",
+        "Perde com faltas/penas acima de 30 dias, doença na família acima de 90, licença particular ou de acompanhamento"
+       ]
+      },
+      {
+       "titulo": "⏸️ Disponibilidade (art. 167)",
+       "cor": "roxo",
+       "itens": [
+        "Estável com cargo extinto",
+        "Provento proporcional até o aproveitamento"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Voltei da licença particular há 1 ano. Posso pedir outra?",
+       "Não: só 2 anos depois de reassumir (art. 162)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Licença-prêmio de 6 meses",
+       "3 meses (art. 164)"
+      ],
+      [
+       "Licença particular remunerada",
+       "Sem retribuição"
+      ]
      ]
     },
     {
      "tema": 18,
-     "capitulo": "18-estatuto-disciplina",
+     "titulo": "Petição e acumulação",
+     "numeros": [
+      [
+       "1 ano",
+       "prescreve a reclamação"
+      ],
+      [
+       "1",
+       "reconsideração, com prova nova"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "📈 Penas (art. 203), da leve à grave",
-       "cor": "vermelho",
-       "itens": [
-        "Repreensão",
-        "Suspensão (até 90 dias) ou multa",
-        "Destituição de função",
-        "Demissão e cassação"
-       ]
-      },
-      {
-       "titulo": "⌛ Prescrição (art. 213)",
-       "cor": "ambar",
-       "itens": [
-        "1 ano: repreensão",
-        "2 anos: suspensão ou multa",
-        "3 anos: destituição ou demissão por abandono ou faltas",
-        "4 anos: cassações e demais demissões",
-        "Conta desde que o superior soube"
-       ]
-      },
-      {
-       "titulo": "🚶 Faltas que demitem",
+       "titulo": "📨 Petição (arts. 184 a 190)",
        "cor": "azul",
        "itens": [
-        "Abandono: mais de 30 dias seguidos",
-        "Interpoladas: mais de 60 dias úteis em um ano (art. 207)"
+        "Requerer, reconsiderar, recorrer, representar",
+        "Reconsideração: argumento ou prova nova, não se repete",
+        "Recurso ao Prefeito, última instância",
+        "Sem efeito suspensivo; se vence, retroage"
        ]
       },
       {
-       "titulo": "📝 Petição e responsabilidade",
-       "cor": "roxo",
+       "titulo": "➕ Acumular (art. 192)",
+       "cor": "verde",
        "itens": [
-        "Recurso: o Prefeito é a última instância",
-        "Reclamação prescreve em 1 ano (art. 188)",
-        "Civil, penal e disciplinar são independentes (art. 202)"
+        "2 de professor",
+        "Professor + técnico ou científico",
+        "Professor + juiz",
+        "2 privativos de médico",
+        "Com correlação e horário compatível"
+       ]
+      },
+      {
+       "titulo": "⚖️ Constituição prevalece",
+       "cor": "vermelho",
+       "itens": [
+        "Professor + qualquer outro (EC 138/2025)",
+        "2 de profissionais de saúde regulamentados"
        ]
       }
+     ],
+     "fluxo": [
+      [
+       "Boa-fé",
+       "Opta por um cargo"
+      ],
+      [
+       "Má-fé, os dois municipais",
+       "Perde ambos"
+      ],
+      [
+       "Má-fé, outro de fora",
+       "Demitido do municipal e devolve"
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Pedir reconsideração várias vezes",
+       "Não se renova"
+      ],
+      [
+       "Recurso suspende a pena",
+       "Não tem efeito suspensivo"
+      ]
+     ]
+    },
+    {
+     "tema": 18,
+     "titulo": "Deveres, proibições e penas",
+     "numeros": [
+      [
+       "90 dias",
+       "teto da suspensão"
+      ],
+      [
+       "50%",
+       "multa no lugar da suspensão"
+      ],
+      [
+       "+30",
+       "faltas seguidas: abandono"
+      ],
+      [
+       "+60",
+       "dias úteis alternados no ano"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "✅ Deveres (art. 196)",
+       "cor": "verde",
+       "itens": [
+        "Assiduidade, pontualidade, discrição, urbanidade, zelo",
+        "Representar irregularidades",
+        "Obedecer, salvo ordem manifestamente ilegal",
+        "Chefe que não apura vira coautor"
+       ]
+      },
+      {
+       "titulo": "🚫 Proibições (art. 197)",
+       "cor": "vermelho",
+       "itens": [
+        "Usar bem público em coisa particular",
+        "Proveito pessoal do cargo; propina e presentes",
+        "Assédio sexual e moral; humilhar subordinados",
+        "Vítima de assédio pode mudar de local sem perder salário"
+       ]
+      },
+      {
+       "titulo": "🔨 Demissão (art. 207)",
+       "cor": "ambar",
+       "itens": [
+        "Insubordinação grave, ofensa física (salvo legítima defesa)",
+        "Abandono ou faltas demais",
+        "Dinheiro mal aplicado, lesão aos cofres, corrupção passiva"
+       ]
+      }
+     ],
+     "fluxo": [
+      [
+       "Repreensão",
+       "Por escrito"
+      ],
+      [
+       "Suspensão ou multa",
+       "Até 90 dias"
+      ],
+      [
+       "Destituição",
+       "De função"
+      ],
+      [
+       "Demissão",
+       "Casos do art. 207"
+      ],
+      [
+       "Cassação",
+       "Disponibilidade ou aposentadoria"
+      ]
      ],
      "pegadinhas": [
       [
        "Advertência verbal é pena",
-       "A primeira pena é a repreensão (art. 203)"
+       "A primeira pena é a repreensão"
       ],
       [
-       "Suspensão de até 120 dias",
-       "No máximo 90 dias consecutivos (art. 205)"
+       "Suspensão de 120 dias",
+       "Máximo 90 (art. 205)"
+      ]
+     ]
+    },
+    {
+     "tema": 18,
+     "titulo": "Prescrição e quem aplica a pena",
+     "numeros": [
+      [
+       "1 ano",
+       "repreensão"
       ],
       [
-       "Prescrição conta da data do fato",
-       "Conta do conhecimento pelo superior (art. 213)"
+       "2 anos",
+       "suspensão ou multa"
+      ],
+      [
+       "3 anos",
+       "destituição, abandono ou faltas"
+      ],
+      [
+       "4 anos",
+       "cassação e outras demissões"
+      ],
+      [
+       "30 dias",
+       "suspensão por secretário"
       ]
      ],
-     "questoes": [
-      "L154",
-      "L157",
-      "L204"
+     "blocos": [
+      {
+       "titulo": "⏱️ Prescrição (art. 213)",
+       "cor": "azul",
+       "itens": [
+        "Conta do conhecimento do fato pelo superior",
+        "Inquérito interrompe",
+        "Se também é crime, vale o prazo penal quando maior"
+       ]
+      },
+      {
+       "titulo": "👤 Competência (art. 214)",
+       "cor": "verde",
+       "itens": [
+        "Prefeito: qualquer pena",
+        "Secretário e diretor de autarquia: até 30 dias de suspensão",
+        "Chefias menores: penas menores; demais só repreensão"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Fato de 3 anos atrás, chefe só soube agora, pena de suspensão. Prescreveu?",
+       "Não: os 2 anos contam do conhecimento pelo superior."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Conta da data do fato",
+       "Do conhecimento pelo superior"
+      ]
      ]
     },
     {
      "tema": 19,
-     "capitulo": "19-estatuto-processo-disciplinar",
+     "titulo": "Sindicância",
+     "numeros": [
+      [
+       "10 dias úteis",
+       "relatório"
+      ],
+      [
+       "3 dias úteis",
+       "defesa"
+      ],
+      [
+       "5 dias úteis",
+       "decisão"
+      ]
+     ],
      "blocos": [
       {
-       "titulo": "🔎 Sindicância",
+       "titulo": "🔍 Quando (arts. 220 a 224)",
        "cor": "azul",
        "itens": [
-        "Quando faltam dados sobre o fato ou o autor",
-        "Relatório em 10 dias úteis",
-        "Defesa em 3 dias úteis; decisão em 5"
+        "Falta dado sobre fato ou autor",
+        "Falta não confessada nem evidente",
+        "Autoridade apura de imediato, senão é corresponsável"
        ]
       },
       {
-       "titulo": "⚖️ Inquérito",
-       "cor": "vermelho",
-       "itens": [
-        "Falta que leva a destituição, demissão ou cassação",
-        "Comissão: 3 estáveis de nível superior, um bacharel em Direito",
-        "Instrução: 90 dias + até 60"
-       ]
-      },
-      {
-       "titulo": "🛡️ Defesa",
+       "titulo": "👤 Quem faz",
        "cor": "verde",
        "itens": [
-        "Citação com 5 dias úteis (edital: 15 dias)",
-        "Até 5 testemunhas",
-        "Defesa escrita: 10 dias (20 se forem 2 ou mais)",
-        "Sumiu: segue à revelia, com defensor"
+        "Qualquer autoridade manda abrir no seu órgão",
+        "Sindicante de nível igual ou superior",
+        "Ouve quem denunciou e o implicado"
+       ]
+      }
+     ],
+     "fluxo": [
+      [
+       "10 dias úteis",
+       "Relatório do sindicante"
+      ],
+      [
+       "3 dias úteis",
+       "Defesa se concluir pela culpa"
+      ],
+      [
+       "5 dias úteis",
+       "Autoridade: pena, inquérito ou arquivo"
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Sindicante aplica a pena",
+       "Quem decide é a autoridade"
+      ]
+     ]
+    },
+    {
+     "tema": 19,
+     "titulo": "Inquérito administrativo",
+     "numeros": [
+      [
+       "3",
+       "estáveis, 1 bacharel em Direito"
+      ],
+      [
+       "10 dias",
+       "defesa (20 se 2 ou mais)"
+      ],
+      [
+       "5",
+       "testemunhas"
+      ],
+      [
+       "15 dias",
+       "julgamento"
+      ],
+      [
+       "90 + 60",
+       "dias de instrução"
+      ]
+     ],
+     "blocos": [
+      {
+       "titulo": "⚖️ Quando (art. 221, II)",
+       "cor": "vermelho",
+       "itens": [
+        "Destituição, demissão ou cassação",
+        "Ou irregularidade grave vinda da sindicância"
        ]
       },
       {
-       "titulo": "🔁 Depois",
-       "cor": "roxo",
+       "titulo": "👥 Comissão (arts. 225 e 228)",
+       "cor": "azul",
        "itens": [
-        "Autoridade julga em 15 dias",
-        "Suspensão preventiva: até 90 dias, não é pena",
-        "Revisão: a qualquer tempo, uma vez, sem agravar (art. 250)"
+        "Designada pelo Prefeito, nível superior",
+        "Não entra quem denunciou ou fez a sindicância"
+       ]
+      },
+      {
+       "titulo": "📬 Citação (arts. 230 e 231)",
+       "cor": "verde",
+       "itens": [
+        "Com 5 dias úteis de antecedência",
+        "Edital de 15 dias se sumiu",
+        "Revelia: defensor designado"
        ]
       }
+     ],
+     "fluxo": [
+      [
+       "5 dias úteis",
+       "Início após instaurar"
+      ],
+      [
+       "Defesa",
+       "10 ou 20 dias"
+      ],
+      [
+       "20 dias úteis",
+       "Relatório: absolver ou punir"
+      ],
+      [
+       "15 dias",
+       "Julgamento"
+      ],
+      [
+       "8 dias",
+       "Publicação"
+      ]
+     ],
+     "casos": [
+      [
+       "O indiciado não aparece. O processo para?",
+       "Não: segue à revelia com defensor designado (art. 231)."
+      ]
      ],
      "pegadinhas": [
       [
        "Defesa escrita em 5 dias",
-       "10 dias; 20 em prazo comum se houver dois ou mais (art. 239)"
+       "10 dias; 20 se forem dois ou mais"
       ],
       [
-       "Revelia deixa o indiciado sem defesa",
-       "O presidente da comissão designa defensor (art. 231)"
+       "Sindicante pode compor a comissão",
+       "Não pode (art. 228)"
+      ]
+     ]
+    },
+    {
+     "tema": 19,
+     "titulo": "Faltas, suspensão preventiva e revisão",
+     "numeros": [
+      [
+       "+30 / +60",
+       "faltas seguidas / no ano"
       ],
       [
-       "Revisão suspende a pena",
-       "Não suspende nem permite agravar (art. 250)"
+       "90 dias",
+       "teto da suspensão preventiva"
+      ],
+      [
+       "1x",
+       "revisão, a qualquer tempo"
+      ],
+      [
+       "28/10",
+       "dia do servidor"
       ]
      ],
-     "questoes": [
-      "L161",
-      "L163",
-      "L206"
+     "blocos": [
+      {
+       "titulo": "🚷 Preventiva (arts. 216 a 219)",
+       "cor": "ambar",
+       "itens": [
+        "Para não influir na apuração; não é pena",
+        "Sem pena ou só repreensão: recebe a diferença",
+        "\"Prisão administrativa\" do art. 216: a Constituição prevalece"
+       ]
+      },
+      {
+       "titulo": "🔁 Revisão (arts. 250 e 251)",
+       "cor": "verde",
+       "itens": [
+        "Contra a lei, a prova, com prova falsa ou nova",
+        "Não suspende nem agrava",
+        "Falecido, sumido ou incapaz: qualquer pessoa pede"
+       ]
+      },
+      {
+       "titulo": "📐 Prazos (art. 258)",
+       "cor": "azul",
+       "itens": [
+        "Exclui o primeiro dia e inclui o último",
+        "Vence em dia sem expediente: prorroga",
+        "Sob inquérito, exoneração a pedido só depois e inocente (art. 212, com exceção)"
+       ]
+      }
+     ],
+     "casos": [
+      [
+       "Na revisão a autoridade achou motivo para pena maior. Pode aplicar?",
+       "Não: a revisão nunca agrava (art. 250)."
+      ]
+     ],
+     "pegadinhas": [
+      [
+       "Suspensão preventiva é uma pena",
+       "Não é pena"
+      ],
+      [
+       "Revisão só em 2 anos",
+       "A qualquer tempo, uma vez"
+      ]
      ]
     }
    ]
