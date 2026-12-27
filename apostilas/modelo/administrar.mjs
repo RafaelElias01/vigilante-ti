@@ -4,7 +4,6 @@ import { abrirSelo, criarPar, deB64, destrancar, idDaChave, importarPrivada, par
 import { ASSINAR, LIMITE, aAssinar, aAtivar, aPassar, abrirCadeia, derivar, normalizarLogin } from './acessos.mjs';
 
 export const LOGIN_RECUPERACAO = 'recuperacao';
-export const MINIMO_ADMIN = 16;
 const sutil = () => globalThis.crypto.subtle;
 const sortear = (n) => globalThis.crypto.getRandomValues(new Uint8Array(n));
 const emJson = (v) => new TextEncoder().encode(JSON.stringify(v));
@@ -17,10 +16,9 @@ export function gerarSenha(grupos = 4) {
   return letras.match(/.{4}/g).join('-');
 }
 
+// Ordem do dono (27/12/2026): sem tamanho mínimo nem regra de formato; só não pode ficar vazia.
 export function conferirSenhaAdmin(senha) {
-  const limpa = senha.trim();
-  if (limpa.length < MINIMO_ADMIN) throw new Error(`Use pelo menos ${MINIMO_ADMIN} letras ou números.`);
-  if (new Set(limpa).size < 8) throw new Error('Senha repetitiva demais. Misture mais letras e números.');
+  if (!senha.trim()) throw new Error('Escreva uma senha.');
 }
 
 async function criarPessoa(login, senha, sal) {

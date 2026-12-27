@@ -78,6 +78,7 @@ Cada pasta tem capítulos HTML, `questoes.json`, `FONTES.md` (fonte de cada fato
 - Excluir gira a chave de conteúdo e não regrava arquivo. O excluído não abre o que for publicado depois, mas pode ter guardado o que já abriu.
 - `modelo/painel.html` é montado ao publicar o site (`src/cli.mjs`), não fica em `publicado/`. Só ele fala com `api.github.com`. O código do GitHub (fine-grained, só Actions) fica selado no aparelho do dono.
 - `acessos.yml` → `conferir-acessos.mjs` (porteiro) → branch `acessos` → `publicar.yml` com `montar` (não lê o PCI). Entrada do workflow só por `env`. Falha ao ler a branch para tudo: nunca tratar como "não ativado".
+- Senha do administrador: sem mínimo nem regra de formato (ordem do dono, 27/12/2026); não recolocar. A sugerida pelo painel continua forte.
 - `senha.mjs` é reserva: troca a senha única (mesma chave), só antes de ativar.
 - Mudou modelo de página: `node apostilas/reembrulhar.mjs` põe o conteúdo cifrado das Provas e do CORTA no modelo novo sem abrir (o `apostilas.yml` também faz).
 - Testes: `test/acessos.test.mjs` (regras e porteiro), `test/acessos-paginas.test.mjs` (páginas de verdade num navegador de mentira, `test/apoio/`), `apostilas/test/acessos.test.mjs` (Chromium).
