@@ -1,6 +1,8 @@
 # Plano do Vigilante TI
 
-Atualizado em 2026-12-23.
+Atualizado em 2026-12-27.
+
+- 27/12/2026: no ar o login com painel de convidados (ativado), o cronograma de estudos, o método CORTA e as correções da auditoria 13 (cargos de TI que faltavam, suspensão e retificação de edital, botão Cronograma).
 
 ## Feito (esqueleto, 2026-12-09)
 
@@ -23,7 +25,7 @@ Atualizado em 2026-12-23.
 - Apostila 09 (Sistemas Operacionais, 12 capítulos, 120 questões), em PR, publicar só com o sim do dono (2026-12-15).
 - Apostila 10 (Algoritmos e Programação, 12 capítulos, 120 questões), publicação aprovada pelo dono (2026-12-15).
 
-- Banco de questões da PGE-RS (1.627 questões por item do edital 01/2021 e dificuldade, 138 novas com esquema; filtro já caiu ou inédita), em PR, publicar só com o sim do dono (2026-12-16).
+- Banco de questões da PGE-RS (1.627 questões por item do edital 01/2021 e dificuldade, 138 novas com esquema; filtro já caiu ou inédita), em PR, publicar só com o sim do dono (2026-12-16). Depois foi publicado; em 27/12/2026 o banco tinha 1.992 questões.
 
 ## Feito depois (até 2026-12-22)
 

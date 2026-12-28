@@ -30,7 +30,8 @@ export function gerarAviso(novosTI, abertosTI) {
     const links = [];
     if (paginas.has(c.url)) links.push(`[Ver no Vigilante TI](${SITE}${paginas.get(c.url)})`);
     if (/^https:\/\/www\.pciconcursos\.com\.br\/[\w\-./]+$/.test(c.url)) links.push(`[Ver a notícia](${c.url})`);
-    return [`### ${limpo(c.uf)} · ${limpo(c.orgao)}`, `Inscrição até ${limpo(c.inscricaoAte) || 'ver edital'}`, '', ...vagas, '', links.join(' · ')].join('\n');
+    const atencao = [c.edital?.aviso?.texto, c.alerta && `Há outra notícia deste órgão: ${c.alerta.titulo}`].filter(Boolean).map((a) => `Atenção: ${limpo(a)}`);
+    return [`### ${limpo(c.uf)} · ${limpo(c.orgao)}`, `Inscrição até ${limpo(c.inscricaoAte) || 'ver edital'}`, '', ...vagas, ...atencao, '', links.join(' · ')].join('\n');
   });
   if (novosTI.length > MAXIMO) blocos.push(`E mais ${novosTI.length - MAXIMO} no [Vigilante TI](${SITE}).`);
   const titulo = novosTI.length === 1 ? `Vaga nova em TI: ${limpo(novosTI[0].orgao)}` : `${novosTI.length} concursos novos com vaga de TI`;

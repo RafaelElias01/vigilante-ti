@@ -23,7 +23,7 @@ import { gerarAviso } from './aviso.mjs';
 import { buscarComRetentativa } from './buscar.mjs';
 import { ARQUIVOS_DA_ARTE, ESTILO, gerarSite } from './pagina.mjs';
 import { gerarRelatorio } from './relatorio.mjs';
-import { ESTADO_VAZIO, rodar } from './vigia.mjs';
+import { ESTADO_VAZIO, dataIso, rodar } from './vigia.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AGENTE = 'vigilante-ti/0.1 (uso pessoal; 1 pedido por vez)';
@@ -142,9 +142,10 @@ export async function principal(args = process.argv.slice(2)) {
   const coleta = JSON.stringify({ chave, hoje, lido });
   const resultado = aplicarEditais(lido, editais, hoje);
   if (!offline) {
-    for (const url of Object.keys(editais)) {
+    for (const [url, e] of Object.entries(editais)) {
+      if (e.suspenso || dataIso(e.inscricaoAte) < hoje) continue; // fora da lista de propósito
       if (![...resultado.abertosTI, ...resultado.fora].some((x) => x.url === url)) {
-        console.warn(`  aviso: edital conferido que não entrou em nenhuma lista (endereço errado, encerrado ou fora da lista): ${url}`);
+        console.warn(`::warning::edital conferido que não entrou em nenhuma lista (endereço errado, encerrado ou fora da lista): ${url}`);
       }
     }
   }

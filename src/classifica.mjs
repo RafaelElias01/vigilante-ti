@@ -45,7 +45,7 @@ export function classificarVaga({ nome, grupo = '' }, frases = []) {
   const citaTecnologo = TECNOLOGO.test(tudo);
   const fora = (motivo) => ({ nome, situacao: 'fora', motivo });
 
-  if (/\b(professor(a|es|as)?|docentes?|instrutor(a|es|as)?)\b/.test(n)) return fora('vaga de professor');
+  if (/\b(professor(a|es|as)?|docentes?|instrutor(a|es|as)?|educador(a|es|as)?|oficineir[oa]s?|facilitador(a|es|as)?)\b/.test(n)) return fora('vaga de professor ou função de ensino');
   const superior = /superior/.test(`${n} ${g}`);
   if (!superior && !citaTecnologo) {
     if (/^(tecnicos?|auxiliar(es)?|assistentes?|agentes?|operador(es)?|monitor(es)?|estagiari)\b|^estagiari/.test(n)) return fora('nível médio ou técnico');

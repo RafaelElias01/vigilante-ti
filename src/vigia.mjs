@@ -172,6 +172,7 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
       const noticia = leitor.noticia(await buscarEducado(registro.url));
       if (!noticia.texto) throw new Error('notícia sem corpo (o HTML do site mudou?)');
       const frases = dividirFrases(noticia.texto);
+      delete registro.cargosLidos; // releitura: a lista antiga não vale mais
       let cargos = noticia.cargos.filter((c) => filtro.ehTI(c.nome) && !MATERIA.test(normalizar(c.nome)));
       // Notícia sem lista com TI, mas o resumo/título cita TI: usa o que o resumo diz.
       if (cargos.length === 0 && filtro.ehTI(`${item.titulo} · ${item.cargosResumo}`)) {
@@ -200,6 +201,7 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
           return /tecnolog[oa]s?\b/.test(n) || !NAO_SERVE.test(n);
         });
         registro.situacao = !noTexto.length ? 'sem-ti' : serve ? 'talvez' : 'fora';
+        if (registro.situacao === 'sem-ti') registro.cargosLidos = noticia.cargos.slice(0, 60).map((c) => c.nome);
       }
       if (registro.situacao === 'ti' || registro.situacao === 'talvez') {
         registro.detalhes = extrairDetalhes(noticia.texto);

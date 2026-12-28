@@ -118,6 +118,12 @@ Divergência com a notícia: nenhuma nos valores; a notícia não separa o venci
 Divergência com a notícia: a notícia fala em prova em 21/02/2027 só para prova prática de motoristas; a prova objetiva de nível superior é 14/02/2027. A faixa de salários da notícia é do processo inteiro.
 Assistente de Tecnologia da Informação ficou de fora (nível médio/técnico).
 
+## Reconferência de 2026-12-27 (auditoria 13)
+
+- Jacinto Machado: Comunicado Oficial de 18/12/2026 (decisão judicial, ACP 5000205-90.2025.8.24.0076): "RESTA SUSPENSO o Processo Seletivo Simplificado disciplinados pelo Edital n. 03/2026 (... Agente de TI ...)". https://editais.legalleconcursos.com.br/arquivo.php?file=edital/1/2584/cb1a2fa89a6bf82abe792f16554ddd86.pdf
+- SCGÁS: Retificação 001, de 18/12/2026: isenção por doação de sangue ou medula "até segunda-feira, 28 de dezembro de 2026"; "provas de nível superior realizadas no período matutino", portões fecham às 8h. https://iesesconcursos.nyc3.cdn.digitaloceanspaces.com/2026/scgas0022026/documentos/ret001_20261218_175729.pdf
+- IMA-SC: Errata 03, de 19/12/2026: inscrição suspensa de 19/12/2026 a 04/01/2027, reaberta de 05 a 11/01/2027, taxa até 12/01/2027. A Errata 02 trata de cotas e prazo. https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/aa760a31-895b-4005-a3d1-7b7ff8eefd3c.pdf
+
 ## 7. SCGÁS-SC (banca IESES) - conferido em 2026-12-12
 
 - Página oficial: https://scgas2027.ieses.org/
