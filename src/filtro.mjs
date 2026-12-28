@@ -6,7 +6,7 @@
 import { normalizar } from './texto.mjs';
 
 // "Analista de Suporte Administrativo" e "de Infraestrutura - Engenharia Civil" não são TI.
-const RUIDO = /analistas? de (suporte|infraestrutura)\s*[-–(:]?\s*(administrativ|juridic|educacional|pedagogic|operacional|escolar|de negocio|engenharia|civil|urban)\w*/g;
+const RUIDO = /analistas? de (suporte|infraestrutura)\s*[-–(:]?\s*(administrativ|juridic|educacional|pedagogic|operacional|escolar|de negocio|engenharia(?!\s+(d[aeo]\s+)?(computacao|software|redes|telecom|sistemas|dados|informacao|ti\b))|civil|urban)\w*/g;
 
 function escapar(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

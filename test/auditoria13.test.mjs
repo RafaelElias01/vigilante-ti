@@ -12,7 +12,8 @@ const json = (a) => JSON.parse(readFileSync(new URL(`../config/${a}`, import.met
 test('nomes comuns de cargo de TI são reconhecidos', () => {
   const filtro = criarFiltro(json('vigia.json'));
   for (const nome of ['Tecnólogo em Redes', 'Tecnólogo em Sistemas para Internet', 'Analista de TIC', 'Analista de T.I.',
-    'Analista de Dados', 'Analista de Suporte', 'Administrador de Redes', 'Arquiteto de Software', 'DBA']) {
+    'Analista de Dados', 'Analista de Suporte', 'Administrador de Redes',
+    'Analista de Infraestrutura - Engenharia de Computação', 'Analista de Infraestrutura - Engenharia de Redes', 'Arquiteto de Software', 'DBA']) {
     assert.ok(filtro.ehTI(nome), nome);
   }
   for (const nome of ['Assistente Administrativo', 'Auxiliar de Serviços Gerais', 'Agente de Endemias',
