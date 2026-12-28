@@ -11,7 +11,7 @@ Um capítulo só está pronto com nota 8 ou mais (de 10) em cada critério.
 | Profundidade | cada conceito tem ao menos um exemplo |
 | Visual | ao menos um esquema SVG colorido com `<title>` |
 | Caixas | uma afirmação por linha, com ícone |
-| Pegadinhas | errado → certo, ligadas à banca |
+| Pegadinhas | fato certo primeiro e em destaque; depois o erro, marcado como erro, com o porquê; ligadas à banca |
 | Resumo | revisão de 1 tela no fim |
 | Questões | níveis fácil, médio e difícil, no formato da banca |
 | Comentários | explicam a certa e cada errada |
