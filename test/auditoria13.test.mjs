@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { classificarVaga } from '../src/classifica.mjs';
-import { aplicarEditais, validarEditais } from '../src/editais.mjs';
+import { aplicarEditais, temAlerta, validarEditais } from '../src/editais.mjs';
 import { criarFiltro } from '../src/filtro.mjs';
 import { gerarRelatorio } from '../src/relatorio.mjs';
 
@@ -15,7 +15,8 @@ test('nomes comuns de cargo de TI são reconhecidos', () => {
     'Analista de Dados', 'Analista de Suporte', 'Administrador de Redes', 'Arquiteto de Software', 'DBA']) {
     assert.ok(filtro.ehTI(nome), nome);
   }
-  for (const nome of ['Assistente Administrativo', 'Auxiliar de Serviços Gerais', 'Agente de Endemias']) {
+  for (const nome of ['Assistente Administrativo', 'Auxiliar de Serviços Gerais', 'Agente de Endemias',
+    'Analista de Suporte Administrativo', 'Analista de Suporte Jurídico', 'Analista de Infraestrutura - Engenharia Civil']) {
     assert.ok(!filtro.ehTI(nome), nome);
   }
 });
@@ -57,6 +58,16 @@ test('suspensão publicada em outra notícia do mesmo órgão vira alerta; confe
   const texto = gerarRelatorio(r, HOJE);
   assert.match(texto, /conferido há 15 dias/);
   assert.match(texto, /outra notícia/);
+});
+
+test('suspenso não fica marcado como avisado; "Radialista" não é alerta', () => {
+  const c = concurso('a', { avisadoEm: HOJE });
+  const antes = rodada(c);
+  antes.novosTI = [c];
+  aplicarEditais(antes, { [c.url]: edital({ suspenso: { motivo: 'm', fonte: 'https://exemplo.org/c.pdf' } }) }, HOJE);
+  assert.equal(c.avisadoEm, null);
+  assert.ok(!temAlerta('abre vagas para Radialista com estadia'));
+  assert.ok(temAlerta('Retificação adia a prova'));
 });
 
 test('suspensão e aviso incompletos são recusados, e os editais do projeto passam', () => {

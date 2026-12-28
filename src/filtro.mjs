@@ -5,6 +5,9 @@
 
 import { normalizar } from './texto.mjs';
 
+// "Analista de Suporte Administrativo" e "de Infraestrutura - Engenharia Civil" não são TI.
+const RUIDO = /analistas? de (suporte|infraestrutura)\s*[-–(:]?\s*(administrativ|juridic|educacional|pedagogic|operacional|escolar|de negocio|engenharia|civil|urban)\w*/g;
+
 function escapar(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -21,7 +24,7 @@ export function criarFiltro({ palavrasTI = [], palavrasExcluir = [] }) {
 
   // Devolve as palavras de TI encontradas (vazio = não é TI).
   function palavrasEncontradas(texto) {
-    const t = normalizar(texto);
+    const t = normalizar(texto).replace(RUIDO, ' ');
     if (excluir.some(({ re }) => re.test(t))) return [];
     const achadas = incluir.filter(({ re }) => re.test(t)).map(({ p }) => p);
     // "TI" sozinho só vale em maiúsculas no texto original ("Analista de TI"),

@@ -1,6 +1,7 @@
 // Dados conferidos À MÃO no edital oficial (config/editais.json), por endereço da notícia.
 // Quando existem, valem no lugar do que foi copiado da notícia. Não acessa rede nem disco.
 
+import { normalizar } from './texto.mjs';
 import { dataIso, inscricaoAberta } from './vigia.mjs';
 
 const SITUACAO = { sim: 'tecnologo', nao: 'fora', conferir: 'conferir' };
@@ -14,7 +15,8 @@ const texto = (s) => typeof s === 'string' && s.trim() !== '';
 const NOTICIA = 'https://www.pciconcursos.com.br/noticias/';
 
 // Título de notícia que muda o concurso: suspensão, cancelamento, retificação, novo prazo.
-export const ALERTA = /suspen|cancel|reabert|reabr|prorrog|retific|adia|anul/i;
+const ALERTA = /\b(suspen|cancel|reabert|reabr|prorrog|retific|anul|adiad|adiament)|\badia\b/;
+export const temAlerta = (titulo) => ALERTA.test(normalizar(titulo));
 // Depois disso, a conferência do edital é considerada velha.
 export const DIAS_DE_CONFERENCIA = 7;
 export function diasDesdeConferencia(edital, hoje) {
@@ -50,7 +52,7 @@ export function validarEditais(editais) {
 // A suspensão ou a retificação costuma sair como OUTRA notícia: liga pelo órgão.
 function comAlerta(c, estado, hoje) {
   const outra = Object.values(estado).find((o) => o.url !== c.url && o.uf === c.uf && o.orgao === c.orgao
-    && o.ultimoVisto === hoje && ALERTA.test(o.titulo));
+    && o.ultimoVisto === hoje && temAlerta(o.titulo));
   return outra ? { ...c, alerta: { titulo: outra.titulo, url: outra.url } } : c;
 }
 
@@ -79,6 +81,8 @@ export function aplicarEditais(resultado, editais, hoje) {
     const novo = conferido(c, editais[c.url]);
     // Suspenso não aparece como aberto, nem é avisado como vaga nova.
     if (novo.edital.suspenso) {
+      // Sem aviso enquanto suspenso: se a suspensão cair, a vaga é anunciada.
+      if (jaNovos.has(c.url)) c.avisadoEm = null;
       fora.push({ ...novo, vagas: novo.vagas.map((v) => ({ ...v, situacao: 'fora', motivo: `suspenso: ${novo.edital.suspenso.motivo}` })) });
       continue;
     }

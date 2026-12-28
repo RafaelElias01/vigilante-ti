@@ -41,6 +41,13 @@ export function gerarRelatorio({ novosTI, abertosTI, talvez, fora, pendentes, fa
     partes.push('');
   }
 
+  const suspensos = fora.filter((c) => c.edital?.suspenso);
+  if (suspensos.length) {
+    partes.push('## Suspensos', '');
+    for (const c of suspensos) partes.push(`- ${c.uf} · ${c.orgao}: ${c.edital.suspenso.motivo} (${c.edital.suspenso.fonte})`);
+    partes.push('');
+  }
+
   partes.push('## Situação da rodada', '');
   partes.push(`- Concursos lidos na lista: ${totalLista}`);
   partes.push(`- Com TI mas fora da regra (professor, nível médio, bacharelado): ${fora.length}`);

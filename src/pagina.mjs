@@ -1,7 +1,7 @@
 // Monta a página pública (index.html + estilo.css) com as vagas abertas.
 // Sem JavaScript. Todo texto vindo do site é escapado.
 
-import { ALERTA, DIAS_DE_CONFERENCIA, diasDesdeConferencia } from './editais.mjs';
+import { temAlerta, DIAS_DE_CONFERENCIA, diasDesdeConferencia } from './editais.mjs';
 import { ROTULOS } from './detalhes.mjs';
 import { DO_CARGO, DO_EDITAL, porUfEOrgao } from './campos.mjs';
 import { dataIso } from './vigia.mjs';
@@ -263,7 +263,7 @@ function linhaPrazo(c, hoje, pagina) {
   return `<li><a href="${pagina}"><span class="folha${dias !== null && dias <= URGENTE ? ' urgente' : ''}" aria-hidden="true">${folha}</span>
 <span class="linha"><span class="linha-orgao">${escapar(c.orgao)}</span>
 <span class="linha-prazo">${escapar(c.uf)} · até ${escapar(c.inscricaoAte || 'ver edital')}${contagem(c, hoje)}</span>
-${c.edital && !ALERTA.test(c.titulo) ? '' : `<span class="nota">${escapar(c.titulo)}</span>
+${c.edital && !temAlerta(c.titulo) ? '' : `<span class="nota">${escapar(c.titulo)}</span>
 `}${c.edital?.aviso && dataIso(c.edital.aviso.ate) >= hoje ? `<span class="atencao">${escapar(c.edital.aviso.texto)}</span>
 ` : ''}${c.alerta ? `<span class="atencao">Há outra notícia deste órgão: ${escapar(c.alerta.titulo)}</span>
 ` : ''}${qual}${vaga ? `<span class="selo ${classe}">${c.edital ? noEdital : naNoticia}</span>` : ''}</span></a></li>`;
