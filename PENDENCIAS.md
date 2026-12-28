@@ -13,7 +13,6 @@ Cada item tem de ter dono do próximo passo: **dono** (decidir) ou **Claude** (f
 | 2026-12-26 | Edital do 8º concurso da PGE-RS ainda não publicado | Quando sair, comparar o programa e ajustar apostilas, banco e videoaulas | Claude |
 | 2026-12-26 | Apostilas 14, 15 e 16 sem videoaula de cursinho | Procurar de novo quando o edital da Câmara sair | Claude |
 | 2026-12-27 | Conferir na fonte os comentários das questões 17, 18, 19 e 30 (itens I e III) da UFRGS: o JSON das provas (`banco-provas/`) não está neste computador | Fazer na sessão que tem a pasta, ou copiar o JSON para este PC, fora do repositório | Claude |
-| 2026-12-27 | `corta-pge-rs.json` (texto do Método CORTA) não está neste PC; o Duet informou que ele está na pasta do projeto dele, em `banco-provas/`, e não veio no zip | Pedir ao Duet esse arquivo e guardar fora do repositório; sem ele a página não pode ser editada | dono |
 | 2026-12-27 | Vaga da issue 91 (Hulha Negra, Analista de Suporte em TI, inscrição até 01/02/2027) sem conferência no edital: o site da Fundatec não entrega a página a acesso automático | Baixar o PDF do edital da Prefeitura no site da Fundatec e passar ao Claude, que confere o diploma exigido e grava em `config/editais.json` | dono |
 | 2026-12-27 | E-mail pessoal aparece na autoria dos merges feitos pelo GitHub | Em *GitHub → Settings → Emails*, ligar *Keep my email addresses private* | dono |
 | 2026-12-27 | 3 branches antigas não entraram na main por PR: `apostila/02-esquemas`, `fix/pge-code-review`, `prints/ui-modernizar` | Dizer se apaga (não tem volta) | dono |
