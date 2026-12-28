@@ -57,6 +57,7 @@ __ENTRADA__
 <label for="apostila">Apostila</label>
 <select id="apostila"></select>
 <button type="submit">Baixar PDF</button>
+<button type="button" id="abrir" hidden></button>
 <p id="situacao" role="status"></p>
 </form>
 </div>
@@ -74,21 +75,28 @@ for (const a of LISTA) {
   opcao.textContent = `Apostila ${String(a.numero).padStart(2, '0')}: ${a.titulo}`;
   escolha.append(opcao);
 }
-const pedida = location.hash.slice(1);
+// #6 escolhe a apostila; #6.45 também oferece abrir na página 45.
+const [pedida, pagina] = location.hash.slice(1).split('.');
 if (LISTA.some((a) => String(a.numero) === pedida)) escolha.value = pedida;
 function avisar(texto, erro = false) {
   situacao.textContent = texto;
   situacao.className = erro ? 'erro' : '';
 }
 let chaveiro = null;
-async function baixar() {
+async function baixar(abrir = false) {
   const a = LISTA.find((x) => String(x.numero) === escolha.value);
   avisar('Baixando...');
   const resposta = await fetch(a.cifrado);
   if (!resposta.ok) return avisar('Não deu para baixar agora. Tente de novo em alguns minutos.', true);
   const pdf = await chaveiro.abrir(new Uint8Array(await resposta.arrayBuffer()));
+  const endereco = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+  if (abrir) {
+    avisar(`Abrindo na página ${pagina}. Se o aparelho só baixar o arquivo, vá até a página ${pagina}.`);
+    location.assign(`${endereco}#page=${pagina}`);
+    return;
+  }
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+  link.href = endereco;
   link.download = a.nome;
   document.body.append(link);
   link.click();
@@ -100,6 +108,13 @@ document.getElementById('baixar').addEventListener('submit', (evento) => {
   evento.preventDefault();
   baixar().catch(() => avisar('Algo deu errado ao abrir o arquivo. Tente de novo.', true));
 });
+const botaoAbrir = document.getElementById('abrir');
+if (/^\d+$/.test(pagina ?? '') && escolha.value === pedida) {
+  botaoAbrir.textContent = `Abrir na página ${pagina}`;
+  botaoAbrir.hidden = false;
+  escolha.addEventListener('change', () => { botaoAbrir.hidden = escolha.value !== pedida; });
+}
+botaoAbrir.addEventListener('click', () => baixar(true).catch(() => avisar('Algo deu errado ao abrir o arquivo. Tente de novo.', true)));
 entrada({ ancora: ANCORA, aoEntrar(novo) { chaveiro = novo; } });
 </script>
 </body>

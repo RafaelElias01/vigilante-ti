@@ -104,6 +104,7 @@ __ENTRADA__
 </form>
 <div class="coluna">
 <p class="dica" id="sobre-origem"></p>
+<p id="so-pedidas" hidden><strong>Só as questões do seu bloco de estudo, na ordem.</strong> <button type="button" class="leve" id="todas">Ver o banco todo</button></p>
 <div class="linha estado"><p id="resumo" role="status"></p><button type="button" class="leve" id="sortear">Embaralhar</button><button type="button" class="leve" id="zerar">Apagar meu histórico</button></div>
 <div id="lista"></div>
 <div class="linha paginas"><button type="button" class="leve" id="anterior">Anteriores</button><span id="pagina"></span><button type="button" class="leve" id="proxima">Próximas</button></div>
@@ -124,6 +125,7 @@ const NOMES = { facil: 'Fácil', media: 'Média', dificil: 'Difícil', inedita: 
 let filtradas = [];
 let pagina = 0;
 let ordem = new Map();
+let escolhidas = null; // questões pedidas pelo cronograma, na ordem dele
 const el = (tag, texto, classe) => {
   const e = document.createElement(tag);
   if (texto !== undefined) e.textContent = texto;
@@ -175,6 +177,7 @@ function filtrar() {
   const f = { materia: $('f-materia').value, item: $('f-item').value, origem: $('f-origem').value, dificuldade: $('f-dificuldade').value, fonte: $('f-fonte').value, situacao: $('f-situacao').value };
   const busca = semAcento($('f-busca').value.trim());
   filtradas = BANCO.questoes.filter((q) => {
+    if (escolhidas && !escolhidas.has(q.id)) return false;
     if (f.materia && itemDe.get(q.item).materia !== f.materia) return false;
     if (f.item && q.item !== f.item) return false;
     if (f.origem && q.origem !== f.origem) return false;
@@ -189,7 +192,8 @@ function filtrar() {
     if (busca && !semAcento([q.enunciado, ...q.alternativas, q.comentario].join(' ')).includes(busca)) return false;
     return true;
   });
-  filtradas.sort((a, b) => ordem.get(a.id) - ordem.get(b.id));
+  filtradas.sort((a, b) => (escolhidas ? escolhidas.get(a.id) - escolhidas.get(b.id) : ordem.get(a.id) - ordem.get(b.id)));
+  $('so-pedidas').hidden = !escolhidas;
   pagina = 0;
   mostrar();
 }
@@ -263,6 +267,7 @@ function cartao(q, n) {
 }
 const quadro = () => desenharRevisao($('revisao'), BANCO.questoes.map((q) => q.id), refazer);
 function refazer() {
+  escolhidas = null;
   $('filtros').reset();
   atualizarItens();
   $('f-situacao').value = 'refazer';
@@ -300,13 +305,20 @@ function iniciar() {
   $('f-materia').addEventListener('change', () => { atualizarItens(); filtrar(); });
   for (const id of ['f-item', 'f-origem', 'f-dificuldade', 'f-fonte', 'f-situacao']) $(id).addEventListener('change', filtrar);
   $('f-busca').addEventListener('input', filtrar);
+  $('todas').addEventListener('click', () => { escolhidas = null; history.replaceState(null, '', location.pathname); filtrar(); });
   $('filtros').addEventListener('submit', (e) => e.preventDefault());
-  $('sortear').addEventListener('click', () => { sortearOrdem(); filtrar(); });
+  $('sortear').addEventListener('click', () => {
+    if (escolhidas) escolhidas = new Map(embaralhar([...escolhidas.keys()]).map((id, i) => [id, i]));
+    sortearOrdem();
+    filtrar();
+  });
   $('zerar').addEventListener('click', () => { historico.zerar(); filaDeRevisao.esquecer(BANCO.questoes.map((q) => q.id)); filtrar(); });
   $('anterior').addEventListener('click', () => irPara(pagina - 1));
   $('proxima').addEventListener('click', () => irPara(pagina + 1));
   // Link do cronograma: abre já filtrado (#item=E7.1&fonte=6 ou #situacao=refazer).
   const pedido = new URLSearchParams(location.hash.slice(1));
+  // #q=06-B001,06-B002: abre nas questões do bloco do cronograma.
+  if (pedido.has('q')) escolhidas = new Map(pedido.get('q').split(',').map((id, i) => [id, i]));
   for (const campo of ['item', 'fonte', 'situacao']) if (pedido.has(campo)) $(`f-${campo}`).value = pedido.get(campo);
   filtrar();
 }

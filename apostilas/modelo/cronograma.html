@@ -85,6 +85,13 @@ input[type=date]{font:inherit;min-height:44px;padding:0 .7rem;border:1.5px solid
 .quadros div{padding:.6rem;border:2px solid var(--acento);border-radius:.8rem;background:var(--acento-fundo);text-align:center;line-height:1.3}
 .quadros strong{display:block;font-size:1.5rem;color:var(--acento)}
 .dica{color:var(--suave)}
+.paginas{margin:.6rem 0 0;font-weight:750;color:var(--cor)}
+.secoes{margin:.3rem 0 0;padding-left:1.4rem;line-height:1.4}
+.caiu{margin:.6rem 0 0;padding:.35rem .7rem;border:2px solid var(--cor);border-radius:.7rem;font-weight:750}
+.ranking{margin:0 0 .5rem;padding:0;list-style:none;display:grid;gap:.6rem}
+.ranking li{padding:.5rem .7rem;border-left:8px solid var(--cor);border-radius:.4rem;background:var(--fundo);line-height:1.35}
+.ranking a{color:var(--cor);font-weight:750;display:inline-flex;align-items:center;min-height:44px}
+.ranking progress{display:block;width:100%;height:.8rem;margin:.3rem 0;accent-color:var(--cor)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -99,12 +106,13 @@ __ENTRADA__
 <div id="conteudo">
 <section class="painel ajustes" aria-label="Ajustar o plano">
 <label for="inicio">Começo em <input id="inicio" type="date"></label>
-<fieldset class="ritmo"><legend>Blocos de 25 min por dia</legend><div id="ritmo"></div></fieldset>
+<fieldset class="ritmo"><legend>Blocos por dia (cerca de 25 min cada)</legend><div id="ritmo"></div></fieldset>
 </section>
 <section class="painel" aria-labelledby="t-hoje"><h2 id="t-hoje" tabindex="-1">Hoje</h2><div id="hoje"></div></section>
 <section class="painel" aria-labelledby="t-andamento"><h2 id="t-andamento">Andamento</h2><div id="andamento"></div><p class="previsao" id="previsao" role="status"></p></section>
 <section class="painel" aria-labelledby="t-semana"><h2 id="t-semana">A semana</h2><div id="semana"></div></section>
 <section class="painel" aria-labelledby="t-depois"><h2 id="t-depois">Próximas semanas</h2><div id="depois"></div></section>
+<section class="painel" aria-labelledby="t-cai"><h2 id="t-cai">O que mais cai</h2><div id="cai"></div></section>
 <section class="painel" aria-labelledby="t-prova"><h2 id="t-prova">A prova em um olhar</h2><div id="prova"></div></section>
 <p class="dica">Sem edital novo, o plano segue o de 2021 (Fundatec). Pulou um dia? O plano anda junto, sem atraso. As marcas de "feito" ficam só neste aparelho.</p>
 </div>
@@ -154,10 +162,23 @@ function bloco(b) {
   caixa.append(el('span', `${ICONES[b.g]} ${NOMES[b.g]}`, 'selo'));
   if (b.g !== 'rev') caixa.append(el('span', `${apostila(b.a)}${b.revisao ? ' · segunda volta' : ''}`, 'dica'));
   caixa.append(el('h3', nomeDe(b)));
-  const passos = b.g === 'rev' ? SABADO[b.tipo].passos : b.revisao ? [['👀 10 min', 'só esquema e resumo'], ['✏️ 15 min', 'questões']] : [['📖 15 min', 'esquema e resumo'], ['✏️ 10 min', 'questões']];
+  if (b.g !== 'rev') {
+    const onde = b.pagina ? `PDF, ${b.ate > b.pagina ? `páginas ${b.pagina} a ${b.ate}` : `página ${b.pagina}`} · ` : '';
+    caixa.append(el('p', `${onde}capítulo ${b.c}. Estude estas partes:`, 'paginas'));
+    const secoes = el('ul', undefined, 'secoes');
+    secoes.append(...b.secoes.map((s) => el('li', s)));
+    caixa.append(secoes);
+    const cobrado = PLANO.maisCai.provas.map((p, i) => [p.nome, b.caiu[i]]).filter(([, n]) => n);
+    if (cobrado.length) caixa.append(el('p', `🔥 Itens principais deste capítulo já cobrados: ${cobrado.map(([nome, n]) => `${n} em ${nome}`).join('; ')}.`, 'caiu'));
+  }
+  const semQuestoes = b.g !== 'rev' && !b.questoes.length;
+  if (semQuestoes) caixa.append(el('p', `As questões deste capítulo vêm na última parte (${b.parte.split(' de ')[1]}).`, 'dica'));
+  const [ler, fazer] = tempoDe(b);
+  const leitura = b.revisao ? [`👀 ${ler} min`, 'só esquema e resumo'] : [`📖 ${ler} min`, semQuestoes ? 'ler as partes acima' : 'esquema e resumo'];
+  const passos = b.g === 'rev' ? SABADO[b.tipo].passos : [leitura, ...(fazer ? [[`✏️ ${fazer} min`, 'questões']] : [])];
   const etapas = el('ul', undefined, 'etapas');
   etapas.append(...passos.map(([tempo, texto]) => { const li = el('li'); li.append(el('strong', tempo), texto); return li; }));
-  const links = b.g === 'rev' ? SABADO[b.tipo].links() : [['📖 Apostila', `baixar.html#${b.a}`], ['✏️ Questões', `Banco-__ID__.html#item=${b.item}&fonte=${b.a}`], ['▶️ Vídeos', `../videos.html#a${b.a}`]];
+  const links = b.g === 'rev' ? SABADO[b.tipo].links() : [[b.pagina ? `📖 Abrir na pág. ${b.pagina}` : '📖 Apostila', `baixar.html#${b.a}${b.pagina ? `.${b.pagina}` : ''}`], ...(b.questoes.length ? [[`✏️ Fazer as ${b.questoes.length} questões`, `Banco-__ID__.html#q=${b.questoes.join(',')}`]] : []), ['▶️ Vídeos', `../videos.html#a${b.a}`]];
   const botoes = el('div', undefined, 'botoes');
   botoes.append(...links.map(([nome, destino]) => { const a = el('a', nome); a.href = destino; return a; }));
   const rotulo = el('label', undefined, 'feito');
@@ -181,7 +202,7 @@ function resumoDoDia(d) {
   const n = d.itens.length;
   const feitas = d.itens.filter((b) => b.feito).length;
   const caixa = el('p', undefined, 'resumo-dia');
-  caixa.append(el('strong', `📌 ${n} ${n === 1 ? 'coisa' : 'coisas'} · ${n * MINUTOS_POR_BLOCO} min${feitas ? ` · ${feitas} ${feitas === 1 ? 'feita' : 'feitas'}` : ''}`));
+  caixa.append(el('strong', `📌 ${n} ${n === 1 ? 'coisa' : 'coisas'} · ${d.itens.reduce((t, b) => t + minutosDe(b), 0)} min${feitas ? ` · ${feitas} ${feitas === 1 ? 'feita' : 'feitas'}` : ''}`));
   for (const g of Object.keys(NOMES)) {
     const quantas = d.itens.filter((b) => b.g === g).length;
     if (quantas) caixa.append(el('span', `${ICONES[g]} ${quantas} ${NOMES[g]}`, `selo ${g}`));
@@ -255,6 +276,29 @@ function mostrarSemanas(dias) {
     return caixa;
   }));
 }
+function mostrarCai() {
+  const { provas, itens } = PLANO.maisCai;
+  const maior = Math.max(...itens.map((x) => x.total));
+  const linha = (x) => {
+    const li = el('li', undefined, x.g);
+    const barra = el('progress');
+    barra.max = maior;
+    barra.value = x.total;
+    barra.setAttribute('aria-label', `${x.total} questões`);
+    const a = el('a', '✏️ Treinar este assunto');
+    a.href = `Banco-__ID__.html#item=${x.item}`;
+    li.append(el('strong', `${ICONES[x.g]} ${x.item} · ${x.nome}`), barra, el('div', provas.map((p, i) => `${x.vezes[i]} em ${p.nome}`).join(' · ')), a);
+    return li;
+  };
+  const lista = (parte) => { const ul = el('ul', undefined, 'ranking'); ul.append(...parte.map(linha)); return ul; };
+  const resto = el('details', undefined, 'semana');
+  resto.append(el('summary', `Ver os outros ${itens.length - 12} assuntos que caíram`), lista(itens.slice(12)));
+  $('cai').replaceChildren(
+    el('p', `Contagem das questões de ${provas.length} provas antigas. A ordem olha primeiro a prova do mesmo cargo. O assunto de cada questão foi classificado pelo enunciado: não é informação da banca.`, 'dica'),
+    lista(itens.slice(0, 12)),
+    ...(itens.length > 12 ? [resto] : []),
+  );
+}
 function mostrarProva() {
   const p = PLANO.prova;
   const mapa = el('div', undefined, 'mapa');
@@ -300,6 +344,7 @@ function iniciar() {
     return botao;
   });
   $('ritmo').replaceChildren(...botoes);
+  mostrarCai();
   mostrarProva();
   mostrar();
 }

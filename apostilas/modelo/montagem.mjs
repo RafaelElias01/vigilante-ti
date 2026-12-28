@@ -39,8 +39,9 @@ ${corpo}</body></html>`;
 }
 
 // Texto de cada página do PDF (o pdftotext separa as páginas com \f).
-export function paginasDoPdf(arquivo) {
-  const texto = execFileSync('pdftotext', ['-layout', '-enc', 'UTF-8', arquivo, '-'], { encoding: 'utf8', maxBuffer: 64e6 });
+// modo "-raw": ordem corrida, em que cada título fica na própria linha.
+export function paginasDoPdf(arquivo, modo = '-layout') {
+  const texto = execFileSync('pdftotext', [modo, '-enc', 'UTF-8', arquivo, '-'], { encoding: 'utf8', maxBuffer: 64e6 });
   return texto.split('\f').slice(0, -1);
 }
 
@@ -50,6 +51,44 @@ export function inicioDosCapitulos(paginas, quantos) {
     const achada = paginas.findIndex((p) => marca.test(p));
     if (achada < 0) throw new Error(`capítulo ${i + 1} não encontrado no PDF`);
     return achada + 1;
+  });
+}
+
+const ENTIDADES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+export const soTexto = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&([a-z]+);/g, (todo, nome) => ENTIDADES[nome] ?? todo).replace(/\s+/g, ' ').trim();
+
+const junto = (t) => t.replace(/\s+/g, '').toLowerCase();
+
+// As seções (<h3>) de um capítulo; o texto antes da primeira entra junto dela.
+// comeco: as primeiras letras depois do título, para não confundir o título com a mesma palavra numa figura.
+export function secoesDe(html) {
+  const [abertura, ...resto] = html.split(/<h3[^>]*>/);
+  return resto.map((trecho, i) => {
+    const [titulo, miolo = ''] = trecho.split('</h3>');
+    return { titulo: soTexto(titulo), comeco: junto(soTexto(miolo)).slice(0, 16), palavras: soTexto(`${i ? '' : abertura} ${miolo}`).split(' ').length };
+  });
+}
+
+// Página de cada seção (<h3>) no PDF, para o cronograma abrir no lugar certo.
+// inicios: página onde cada capítulo começa. Só vale a linha que é o título inteiro (ele pode quebrar em
+// até três linhas); a mesma palavra no meio do texto não conta. Título não achado interrompe a geração.
+export function paginasDasSecoes(texto, inicios, secoesPorCapitulo) {
+  const paginas = texto.map((p) => p.split('\n').map(junto).filter(Boolean));
+  // A página tem o título inteiro numa linha (ou até três) e, se pedido, o texto da seção logo depois.
+  const temTitulo = (linhas, titulo, comeco) => linhas.some((_, i) => [1, 2, 3].some((n) =>
+    linhas.slice(i, i + n).join('') === titulo && (!comeco || linhas.slice(i + n, i + n + 4).join('').slice(0, comeco.length + 4).includes(comeco))));
+  return inicios.map((inicio, i) => {
+    const fim = i + 1 < inicios.length ? inicios[i + 1] - 1 : texto.length;
+    let atual = inicio;
+    const secoes = secoesPorCapitulo[i].map((secao) => {
+      const { titulo, comeco } = typeof secao === 'string' ? { titulo: secao } : secao;
+      // Primeiro com o texto junto; tabela ou lista podem sair em outra ordem, aí vale só o título.
+      for (const depois of comeco ? [comeco, ''] : ['']) {
+        for (let p = atual; p <= fim; p++) if (temTitulo(paginas[p - 1], junto(titulo), depois)) return (atual = p);
+      }
+      throw new Error(`seção não encontrada no PDF: ${titulo} (capítulo ${i + 1})`);
+    });
+    return { inicio, fim, secoes };
   });
 }
 

@@ -2,6 +2,7 @@
 // Saída em apostilas/saida/. Precisa do Chromium do Playwright e do pdftotext.
 // Com --publicar grava em apostilas/publicado/ (o que vai para a página) só a versão cifrada:
 // PDF e simulado abrem no navegador com o login (ver modelo/cofre.mjs, modelo/entrada.mjs e chaves.mjs).
+import { createHash } from 'node:crypto';
 import { access, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -11,7 +12,7 @@ import { buscarAcessosNoGit, chaveAtual } from './chaves.mjs';
 import { cifrarPara, paraB64 } from './modelo/cofre.mjs';
 import {
   doisDigitos, inicioDosCapitulos, montarBaixar, montarHtml, montarPaginaBanco, montarPaginaCronograma, montarSimulado,
-  nomeDoBanco, nomeDoCronograma, opcoesPdf, paginasDoPdf, paraPublicar,
+  nomeDoBanco, nomeDoCronograma, opcoesPdf, paginasDasSecoes, paginasDoPdf, paraPublicar, secoesDe,
 } from './modelo/montagem.mjs';
 import { BANCOS, arquivosDoBanco, montarBanco } from './banco/montar.mjs';
 import { arquivosDoCronograma, montarCronograma } from './cronograma.mjs';
@@ -69,6 +70,14 @@ async function carregar(apostila) {
   return { capitulos, questoes };
 }
 
+// Páginas de cada capítulo e seção num PDF já gerado.
+async function mapaDoPdf(f) {
+  const { capitulos } = await carregar(f.apostila);
+  const texto = paginasDoPdf(f.arqPdf);
+  return paginasDasSecoes(paginasDoPdf(f.arqPdf, '-raw'), inicioDosCapitulos(texto, capitulos.length), capitulos.map((c) => secoesDe(c.html)));
+}
+const paginasNoPdf = async (feitos) => Object.fromEntries(await Promise.all(feitos.map(async (f) => [f.apostila.pasta, await mapaDoPdf(f)])));
+
 // Vai para a página só o que está cifrado: PDF e bancos de questões. chave: ver montarChave em chaves.mjs.
 export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'), chave, bancos = BANCOS } = {}) {
   chave ??= await chaveAtual();
@@ -86,7 +95,8 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
     escritos.add(cifrado).add(simulado);
     const impressao = await origem(f.apostila.pasta);
     const antiga = anterior.find((a) => a.nome === nome && a.origem === impressao && chave.conhecidas.includes(a.chave));
-    if (antiga && (await existe(cifrado)) && (await existe(simulado))) {
+    // Sem o mapa não dá para saber as páginas do PDF publicado: cifra de novo.
+    if (antiga?.mapa && (await existe(cifrado)) && (await existe(simulado))) {
       lista.push(antiga);
       continue;
     }
@@ -100,6 +110,7 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
       cifrado,
       simulado,
       paginas: paginasDoPdf(f.arqPdf).length,
+      mapa: await mapaDoPdf(f),
       questoes: f.questoes,
       pasta: f.apostila.pasta,
       origem: impressao,
@@ -144,15 +155,18 @@ export async function publicar(feitos, { destino = path.join(RAIZ, 'publicado'),
     const arquivo = nomeDoCronograma(b.id);
     escritos.add(arquivo);
     const impressao = await origemDe(await arquivosDoCronograma(b.id));
-    const antigo = cronogramasAntes.find((a) => a.id === b.id && a.origem === impressao && chave.conhecidas.includes(a.chave));
+    // As páginas são as do PDF que está publicado, não as do que acabou de ser gerado nesta máquina.
+    const mapas = Object.fromEntries(lista.map((a) => [a.pasta, a.mapa]));
+    const paginas = createHash('sha256').update(JSON.stringify(mapas)).digest('hex').slice(0, 16);
+    const antigo = cronogramasAntes.find((a) => a.id === b.id && a.origem === impressao && a.paginas === paginas && chave.conhecidas.includes(a.chave));
     if (antigo && (await existe(arquivo))) {
       cronogramas.push(antigo);
       continue;
     }
-    const dados = await montarCronograma(b.id, APOSTILAS);
+    const dados = await montarCronograma(b.id, APOSTILAS, mapas);
     const cifrado = paraB64(await cifrarPara(new TextEncoder().encode(JSON.stringify(dados)), chave.publica));
     await writeFile(path.join(destino, arquivo), paraPublicar(await montarPaginaCronograma(dados, { cifrado: { ancora: chave.ancora, dados: cifrado } })), 'utf8');
-    cronogramas.push({ id: b.id, arquivo, blocos: dados.blocos.length, origem: impressao, chave: chave.id });
+    cronogramas.push({ id: b.id, arquivo, blocos: dados.blocos.length, origem: impressao, paginas, chave: chave.id });
   }
   await writeFile(path.join(destino, 'cronograma.json'), `${JSON.stringify(cronogramas, null, 2)}\n`, 'utf8');
   await writeFile(path.join(destino, 'baixar.html'), await montarBaixar(chave.ancora, lista), 'utf8');
@@ -203,7 +217,7 @@ export async function gerar() {
     for (const b of BANCOS) {
       const dados = await montarBanco(b.id, APOSTILAS);
       await writeFile(path.join(saida, nomeDoBanco(b.id)), await montarPaginaBanco(dados, { banco: dados }), 'utf8');
-      const plano = await montarCronograma(b.id, APOSTILAS);
+      const plano = await montarCronograma(b.id, APOSTILAS, await paginasNoPdf(feitos));
       await writeFile(path.join(saida, nomeDoCronograma(b.id)), await montarPaginaCronograma(plano, { plano }), 'utf8');
       console.log(`${nomeDoBanco(b.id)}: ${dados.questoes.length} questões, ${dados.itens.length} itens do edital`);
     }

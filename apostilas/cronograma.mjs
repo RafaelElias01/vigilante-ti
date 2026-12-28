@@ -5,6 +5,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BANCOS, FORA } from './banco/montar.mjs';
+import { secoesDe, soTexto } from './modelo/montagem.mjs';
 import { DA_ENTRADA } from './modelo/origem.mjs';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
@@ -33,8 +34,47 @@ const grupoDe = (numero) => (numero === 1 ? 'pt' : numero === 3 ? 'dir' : 'ti');
 // Capítulo grande vira mais de um bloco, para cada um caber no tempo.
 const PALAVRAS_POR_BLOCO = 3000;
 
-const ENTIDADES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-const soTexto = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&([a-z]+);/g, (todo, nome) => ENTIDADES[nome] ?? todo).replace(/\s+/g, ' ').trim();
+// Junta seções vizinhas em "partes" grupos de tamanho parecido, sem cortar seção no meio.
+export function repartir(secoes, partes) {
+  const total = secoes.reduce((n, s) => n + s.palavras, 0);
+  const quantos = Math.max(1, Math.min(partes, secoes.length));
+  const grupos = Array.from({ length: quantos }, () => []);
+  let antes = 0;
+  let anterior = -1;
+  secoes.forEach((s, i) => {
+    // Vale o meio da seção; nenhum grupo é pulado e sobra uma seção para cada grupo seguinte.
+    const ideal = Math.floor(((antes + s.palavras / 2) / total) * quantos);
+    anterior = Math.min(quantos - 1, anterior + 1, Math.max(ideal, anterior, quantos - (secoes.length - i), 0));
+    grupos[anterior].push(s);
+    antes += s.palavras;
+  });
+  return grupos;
+}
+
+// Quantas questões de prova antiga caíram em cada item do edital.
+async function contarProvas(id) {
+  const { provas, nomes } = await lerJson('banco', id, 'incidencia.json');
+  const itens = await lerJson('banco', id, 'itens.json');
+  const contagem = new Map();
+  provas.forEach((p, i) => {
+    for (const item of p.itens) {
+      if (item === FORA) continue;
+      if (!contagem.has(item)) contagem.set(item, provas.map(() => 0));
+      contagem.get(item)[i] += 1;
+    }
+  });
+  const materia = (item) => (item[0] === 'P' ? 'pt' : item[0] === 'D' ? 'dir' : 'ti');
+  const soma = (v) => v.reduce((a, b) => a + b, 0);
+  // Corta no primeiro ":" ou ponto seguido de espaço: ponto de número de lei e de versão fica.
+  const curto = (t) => { const c = t.replace(/^CF\/88: /, 'CF/88, ').split(/\(|[:.](?=\s|$)/)[0].trim(); return c.length > 70 ? `${c.slice(0, 68)}…` : c; };
+  return {
+    provas: provas.map((p) => ({ nome: p.nome, total: p.itens.length })),
+    // Na frente o que mais caiu no mesmo cargo (a primeira prova); depois, o total.
+    itens: [...contagem]
+      .map(([item, vezes]) => ({ item, g: materia(item), nome: nomes[item] ?? curto(itens.find((x) => x.id === item).texto), vezes, total: soma(vezes) }))
+      .sort((a, b) => b.vezes[0] - a.vezes[0] || b.total - a.total || a.item.localeCompare(b.item, 'pt', { numeric: true })),
+  };
+}
 
 // Mistura as apostilas de TI por igual ao longo do plano, sem trocar a ordem dos capítulos de cada uma.
 function misturar(blocos) {
@@ -52,10 +92,12 @@ function misturar(blocos) {
 }
 
 // apostilas: a lista APOSTILAS do gerador (número, pasta, título).
-export async function montarCronograma(id, apostilas) {
+// paginas (opcional): pasta → [{ inicio, fim, secoes: [página de cada <h3>] }], lidas do PDF pelo gerar.mjs.
+export async function montarCronograma(id, apostilas, paginas = {}) {
   const banco = BANCOS.find((b) => b.id === id);
   if (!banco || !PROVAS_DO_CARGO[id]) throw new Error(`cronograma desconhecido: ${id}`);
   const classificacao = await lerJson('banco', id, 'classificacao.json');
+  const maisCai = await contarProvas(id);
   const blocos = [];
   for (const [pasta, classes] of Object.entries(classificacao)) {
     const apostila = apostilas.find((a) => a.pasta === pasta);
@@ -71,21 +113,38 @@ export async function montarCronograma(id, apostilas) {
       const item = [...porItem].sort((x, y) => y[1] - x[1])[0][0];
       const html = await readFile(path.join(RAIZ, pasta, 'capitulos', arquivo), 'utf8');
       const titulo = soTexto(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(html)[1]);
-      const partes = Math.ceil(soTexto(html).split(' ').length / PALAVRAS_POR_BLOCO);
+      const secoes = secoesDe(html);
+      const grupos = repartir(secoes, Math.ceil(soTexto(html).split(' ').length / PALAVRAS_POR_BLOCO));
+      const partes = grupos.length;
+      const noPdf = paginas[pasta]?.[Number(capitulo.slice(0, 2)) - 1];
+      // Só os itens com peso no capítulo (o principal ou um quarto das questões): uma questão solta não conta.
+      const caiu = maisCai.itens.filter((x) => x.item === item || (porItem.get(x.item) ?? 0) * 4 >= dentro.length);
+      let primeira = 0;
       for (let p = 1; p <= partes; p++) {
+        const grupo = grupos[p - 1];
+        // Questão não diz de que seção é: as do capítulo vêm todas na última parte, com tudo já estudado.
+        const daParte = p === partes ? dentro : [];
+        const ate = primeira + grupo.length;
         blocos.push({
           id: `${pasta.slice(0, 2)}-${capitulo.slice(0, 2)}${p > 1 ? `-${p}` : ''}`,
           g: grupoDe(apostila.numero),
           a: apostila.numero,
+          c: Number(capitulo.slice(0, 2)),
           t: titulo,
           item,
+          secoes: grupo.map((s) => s.titulo),
+          questoes: daParte.map((q) => `${pasta.slice(0, 2)}-${q.id}`),
+          // Cada prova: quantas questões nos itens que o capítulo cobre.
+          caiu: maisCai.provas.map((_, i) => caiu.reduce((n, x) => n + x.vezes[i], 0)),
+          ...(noPdf && { pagina: primeira ? noPdf.secoes[primeira] : noPdf.inicio, ate: ate < secoes.length ? noPdf.secoes[ate] : noPdf.fim }),
           ...(partes > 1 && { parte: `${p} de ${partes}` }),
         });
+        primeira = ate;
       }
     }
   }
   const de = (g) => blocos.filter((b) => b.g === g);
-  return { id, titulo: banco.titulo, edital: banco.edital, prova: PROVAS_DO_CARGO[id], blocos: [...misturar(de('ti')), ...de('pt'), ...de('dir')] };
+  return { id, titulo: banco.titulo, edital: banco.edital, prova: PROVAS_DO_CARGO[id], maisCai, blocos: [...misturar(de('ti')), ...de('pt'), ...de('dir')] };
 }
 
 // Arquivos que mudam o cronograma: se algum mudar, ele é cifrado de novo.
@@ -95,6 +154,9 @@ export async function arquivosDoCronograma(id) {
   return [
     'cronograma.mjs',
     `banco/${id}/classificacao.json`,
+    `banco/${id}/incidencia.json`,
+    `banco/${id}/itens.json`,
+    'modelo/estilo.css', // muda a paginação do PDF
     ...capitulos.flat(),
     'catalogo.mjs',
     'modelo/montagem.mjs',
