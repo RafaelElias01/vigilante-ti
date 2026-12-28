@@ -18,7 +18,7 @@ const questao = { id: 'q1', capitulo: 'c1', enunciado: 'Enunciado inventado', al
 const provas = { id: 'x', titulo: 'Provas de teste', nota: '', itens: [{ id: 'A', materia: 'M' }], figuras: {}, questoes: [{ ...questao, numero: 1, item: 'A', fonte: { banca: 'Banca', ano: 2000, prova: 'Teste' } }] };
 const corta = { id: 'x', textos: {}, figuras: {}, falhas: [{ titulo: 'Falha', texto: 't' }], questoes: [{ p: 'pge', n: 1, g: 'A', r: 'A', c: 'certeza', j: 1, t: 1, com: 'c', ped: 'p', e: 'Enunciado inventado', a: alternativas, passos: [] }] };
 const banco = { id: 'x', titulo: 'Banco de teste', itens: [{ id: 'A', materia: 'M', texto: 'Item' }], apostilas: [{ numero: 1, titulo: 'T' }], questoes: [{ ...questao, item: 'A', origem: 'inedita', dificuldade: 'facil', apostila: 1 }] };
-const cronograma = { id: 'x', titulo: 'Cronograma de teste', edital: 'E', prova: PROVAS_DO_CARGO['pge-rs'], blocos: [['ti', 6], ['pt', 1], ['dir', 3]].map(([g, a]) => ({ id: `0${a}-01`, g, a, t: 'Enunciado inventado', item: 'A' })) };
+const cronograma = { id: 'x', titulo: 'Cronograma de teste', edital: 'E', prova: PROVAS_DO_CARGO['pge-rs'], blocos: [['ti', 6], ['pt', 1], ['dir', 3]].map(([g, a]) => ({ id: `0${a}-01`, g, a, t: 'Enunciado inventado', item: 'A', c: 1, secoes: ['Parte'], questoes: ['01-Q1'], caiu: [1], pagina: 3, ate: 4 })), maisCai: { provas: [{ nome: 'Prova', total: 1 }], itens: [{ item: 'A', g: 'ti', nome: 'Item', vezes: [1], total: 1 }] } };
 export const PDF = '%PDF-1.7 de mentira';
 export const PAGINAS = { 'Simulado-x.html': 'prova', 'Banco-x.html': 'lista', 'Provas-x.html': 'lista', 'Corta-x.html': 'q', 'Cronograma-x.html': 'conteudo', 'baixar.html': 'apostila' };
 

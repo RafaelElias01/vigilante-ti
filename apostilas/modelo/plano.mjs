@@ -4,6 +4,14 @@
 export const PADRAO = { inicio: '2026-12-28', porDia: 2 };
 export const MINUTOS_POR_BLOCO = 25;
 
+// [minutos de leitura, minutos de questões] de um bloco: 1 min por questão, com um piso.
+export function tempoDe(b) {
+  if (b.g === 'rev') return [MINUTOS_POR_BLOCO, 0];
+  if (!b.questoes.length) return [b.revisao ? 10 : MINUTOS_POR_BLOCO, 0];
+  return [b.revisao ? 10 : 15, Math.max(b.revisao ? 15 : 10, b.questoes.length)];
+}
+export const minutosDe = (b) => tempoDe(b)[0] + tempoDe(b)[1];
+
 // Segunda (1) a sexta (5): que matéria entra em cada bloco do dia. ti = Específicos, pt = Português, dir = Direito.
 export const GRADE = {
   1: { 1: ['ti'], 2: ['pt'], 3: ['ti'], 4: ['dir'], 5: ['ti'] },

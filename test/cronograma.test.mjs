@@ -3,10 +3,10 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { APOSTILAS } from '../apostilas/catalogo.mjs';
-import { montarCronograma, PROVAS_DO_CARGO } from '../apostilas/cronograma.mjs';
+import { montarCronograma, PROVAS_DO_CARGO, repartir } from '../apostilas/cronograma.mjs';
 import { abrir, abrirPrivada, cifrar, criarChave, deB64, paraB64 } from '../apostilas/modelo/cofre.mjs';
-import { montarPaginaCronograma, paraPublicar } from '../apostilas/modelo/montagem.mjs';
-import { dataValida, diaDaSemana, planejar, somarDias } from '../apostilas/modelo/plano.mjs';
+import { montarPaginaCronograma, paginasDasSecoes, paraPublicar } from '../apostilas/modelo/montagem.mjs';
+import { dataValida, diaDaSemana, minutosDe, planejar, somarDias } from '../apostilas/modelo/plano.mjs';
 import { extrairDados } from '../apostilas/reembrulhar.mjs';
 import { gerarSite } from '../src/pagina.mjs';
 
@@ -82,4 +82,48 @@ test('a inicial leva ao cronograma quando ele está publicado', async () => {
   const bancos = [{ id: 'pge-rs', arquivo: 'Banco-pge-rs.html', questoes: 1, novas: 0, jaCaiu: 0, cronograma: { arquivo: 'Cronograma-pge-rs.html' } }];
   const pagina = gerarSite({ abertosTI: [], talvez: [], pendentes: 0 }, '2026-12-27', lista, concursos, bancos)['index.html'];
   assert.match(pagina, /class="a-crono" href="apostilas\/Cronograma-pge-rs\.html">Cronograma</);
+});
+
+test('a página da seção é a do título, não a da palavra solta no texto', () => {
+  const paginas = ['CAPÍTULO 1\nA Lixeira guarda o que foi apagado.', 'Lixeira', 'Um título longo que\nquebra em duas linhas'];
+  assert.deepEqual(paginasDasSecoes(paginas, [1], [['Lixeira', 'Um título longo que quebra em duas linhas']])[0].secoes, [2, 3]);
+  assert.throws(() => paginasDasSecoes(paginas, [1], [['Não existe']]), /seção não encontrada/);
+});
+
+test('palavra sozinha numa figura, antes do título, não engana a página', () => {
+  const paginas = ['CAPÍTULO 1\nAutotutela\nPoderes', 'Autotutela\nA Administração revê os próprios atos.'];
+  assert.deepEqual(paginasDasSecoes(paginas, [1], [[{ titulo: 'Autotutela', comeco: 'aadministração' }]])[0].secoes, [2]);
+});
+
+test('todo assunto do ranking tem nome inteiro, sem corte', () => {
+  for (const x of plano.maisCai.itens) assert.ok(x.nome.length <= 70 && !x.nome.includes('…'), `${x.item}: ${x.nome}`);
+});
+
+test('o tempo do bloco acompanha a quantidade de questões', () => {
+  const b = (n, revisao) => ({ g: 'ti', questoes: Array(n).fill('q'), revisao });
+  assert.equal(minutosDe(b(4)), 25);
+  assert.equal(minutosDe(b(30)), 45);
+  assert.equal(minutosDe(b(0)), 25);
+  assert.equal(minutosDe(b(0, true)), 10);
+});
+
+test('nenhuma parte fica sem seção, e as questões vêm na última', () => {
+  const s = (palavras) => ({ palavras });
+  assert.deepEqual(repartir([s(10000), s(10), s(10)], 3).map((g) => g.length), [1, 1, 1]);
+  assert.equal(repartir([s(10)], 3).length, 1);
+  for (const b of plano.blocos) {
+    assert.ok(b.secoes.length, b.id);
+    const [p, de] = b.parte?.split(' de ') ?? [1, 1];
+    assert.equal(b.questoes.length > 0, p === de, b.id);
+  }
+});
+
+test('o que mais cai soma as provas antigas e não corta número de lei', () => {
+  const { itens, provas } = plano.maisCai;
+  assert.deepEqual(provas.map((p) => p.total), [50, 60, 60]);
+  assert.equal(itens.filter((x) => x.g === 'pt').reduce((n, x) => n + x.vezes[0], 0), 16);
+  assert.equal(itens.filter((x) => x.g === 'dir').reduce((n, x) => n + x.vezes[0], 0), 8);
+  assert.equal(itens.filter((x) => x.g === 'ti').reduce((n, x) => n + x.vezes[0], 0), 26);
+  assert.match(itens.find((x) => x.item === 'D3.2').nome, /11\.742/);
+  assert.equal(new Set(itens.map((x) => x.nome)).size, itens.length);
 });

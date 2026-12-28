@@ -21,14 +21,24 @@ test('cada dia mostra a contagem de coisas, sem rolagem de lado', async () => {
       pagina.on('pageerror', (e) => erros.push(e.message));
       await pagina.setContent(html);
       const medida = await pagina.evaluate(() => ({
-        dias: [...document.querySelectorAll('#semana .dia')].map((d) => ({ itens: d.querySelectorAll('li').length, resumo: d.querySelector('.resumo-dia strong')?.textContent ?? '' })),
-        hoje: { itens: document.querySelectorAll('#hoje .bloco-estudo').length, resumo: document.querySelector('#hoje .resumo-dia strong')?.textContent ?? '' },
+        // Nos dias da semana o tempo esperado vem do bloco de mesmo nome (sábado: 25 min cada).
+        dias: [...document.querySelectorAll('#semana .dia')].map((d) => ({
+          itens: d.querySelectorAll('li').length,
+          minutos: [...d.querySelectorAll('li')].reduce((n, li) => { const b = PLANO.blocos.find((x) => li.textContent.endsWith(`: ${nomeDe(x)}`)); return n + (b ? minutosDe(b) : 25); }, 0),
+          resumo: d.querySelector('.resumo-dia strong')?.textContent ?? '',
+        })),
+        // No dia de hoje, o total é a soma dos tempos escritos nos cartões.
+        hoje: {
+          itens: document.querySelectorAll('#hoje .bloco-estudo').length,
+          minutos: [...document.querySelectorAll('#hoje .etapas strong')].reduce((n, e) => n + Number(/(\d+) min/.exec(e.textContent)[1]), 0),
+          resumo: document.querySelector('#hoje .resumo-dia strong')?.textContent ?? '',
+        },
         largura: document.documentElement.scrollWidth,
       }));
       assert.deepEqual(erros, []);
       assert.ok(medida.dias.length > 0, `${width}px: semana vazia`);
-      for (const { itens, resumo } of [medida.hoje, ...medida.dias]) {
-        assert.ok(resumo.includes(`${itens} ${itens === 1 ? 'coisa' : 'coisas'} · ${itens * 25} min`), `${width}px: "${resumo}" para ${itens}`);
+      for (const { itens, minutos, resumo } of [medida.hoje, ...medida.dias]) {
+        assert.ok(resumo.includes(`${itens} ${itens === 1 ? 'coisa' : 'coisas'} · ${minutos} min`), `${width}px: "${resumo}" para ${itens}`);
       }
       assert.ok(medida.largura <= width, `${width}px tem rolagem de lado`);
       if (width === 390 || width === 1280) await pagina.screenshot({ path: `${saida}cronograma-${width}.png` });
