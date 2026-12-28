@@ -13,6 +13,14 @@ const ehHttps = (s) => typeof s === 'string' && /^https:\/\/\S+$/.test(s);
 const texto = (s) => typeof s === 'string' && s.trim() !== '';
 const NOTICIA = 'https://www.pciconcursos.com.br/noticias/';
 
+// Título de notícia que muda o concurso: suspensão, cancelamento, retificação, novo prazo.
+export const ALERTA = /suspen|cancel|reabert|reabr|prorrog|retific|adia|anul/i;
+// Depois disso, a conferência do edital é considerada velha.
+export const DIAS_DE_CONFERENCIA = 7;
+export function diasDesdeConferencia(edital, hoje) {
+  return Math.round((Date.parse(`${hoje}T00:00:00Z`) - Date.parse(`${edital.conferidoEm}T00:00:00Z`)) / 864e5);
+}
+
 // Lista de problemas do arquivo; vazia = pode publicar.
 export function validarEditais(editais) {
   const erros = [];
@@ -23,6 +31,8 @@ export function validarEditais(editais) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(e.conferidoEm || '')) erro('conferidoEm deve ser aaaa-mm-dd');
     if (!dataIso(e.inscricaoAte)) erro('inscricaoAte deve ser dd/mm/aaaa');
     if (!ehHttps(e.editalUrl)) erro('editalUrl deve começar com https://');
+    if (e.suspenso && !(texto(e.suspenso.motivo) && ehHttps(e.suspenso.fonte))) erro('suspenso precisa de motivo e de fonte https://');
+    if (e.aviso && !(texto(e.aviso.texto) && dataIso(e.aviso.ate))) erro('aviso precisa de texto e de ate (dd/mm/aaaa)');
     if (!Array.isArray(e.cargos) || e.cargos.length === 0) {
       erro('sem cargos');
       continue;
@@ -35,6 +45,13 @@ export function validarEditais(editais) {
     }
   }
   return erros;
+}
+
+// A suspensão ou a retificação costuma sair como OUTRA notícia: liga pelo órgão.
+function comAlerta(c, estado, hoje) {
+  const outra = Object.values(estado).find((o) => o.url !== c.url && o.uf === c.uf && o.orgao === c.orgao
+    && o.ultimoVisto === hoje && ALERTA.test(o.titulo));
+  return outra ? { ...c, alerta: { titulo: outra.titulo, url: outra.url } } : c;
 }
 
 function conferido(concurso, edital) {
@@ -60,6 +77,11 @@ export function aplicarEditais(resultado, editais, hoje) {
   for (const c of Object.values(resultado.estado.concursos)) {
     if (!Object.hasOwn(editais, c.url) || c.ultimoVisto !== hoje || !inscricaoAberta(c, hoje)) continue;
     const novo = conferido(c, editais[c.url]);
+    // Suspenso não aparece como aberto, nem é avisado como vaga nova.
+    if (novo.edital.suspenso) {
+      fora.push({ ...novo, vagas: novo.vagas.map((v) => ({ ...v, situacao: 'fora', motivo: `suspenso: ${novo.edital.suspenso.motivo}` })) });
+      continue;
+    }
     if (!novo.vagas.some((v) => v.situacao !== 'fora')) {
       fora.push(novo);
       continue;
@@ -70,5 +92,6 @@ export function aplicarEditais(resultado, editais, hoje) {
     abertosTI.push(pronto);
     if (avisar) novosTI.push(pronto);
   }
-  return { ...resultado, abertosTI, talvez, fora, novosTI };
+  const alertar = (lista) => lista.map((c) => comAlerta(c, resultado.estado.concursos, hoje));
+  return { ...resultado, abertosTI: alertar(abertosTI), talvez: alertar(talvez), fora, novosTI: alertar(novosTI) };
 }

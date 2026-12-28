@@ -144,7 +144,7 @@ export async function principal(args = process.argv.slice(2)) {
   if (!offline) {
     for (const url of Object.keys(editais)) {
       if (![...resultado.abertosTI, ...resultado.fora].some((x) => x.url === url)) {
-        console.warn(`  aviso: edital conferido que não entrou em nenhuma lista (endereço errado, encerrado ou fora da lista): ${url}`);
+        console.warn(`::warning::edital conferido que não entrou em nenhuma lista (endereço errado, encerrado ou fora da lista): ${url}`);
       }
     }
   }

@@ -200,6 +200,7 @@ export async function rodar({ config, estado, buscar, dormir = async () => {}, h
           return /tecnolog[oa]s?\b/.test(n) || !NAO_SERVE.test(n);
         });
         registro.situacao = !noTexto.length ? 'sem-ti' : serve ? 'talvez' : 'fora';
+        if (registro.situacao === 'sem-ti') registro.cargosLidos = noticia.cargos.slice(0, 60).map((c) => c.nome);
       }
       if (registro.situacao === 'ti' || registro.situacao === 'talvez') {
         registro.detalhes = extrairDetalhes(noticia.texto);

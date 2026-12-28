@@ -37,7 +37,7 @@ No [Painel](https://rafaelelias01.github.io/vigilante-ti/apostilas/painel.html) 
 2. **cria** um convidado: escreve o nome, toca em *Criar* e em *Copiar convite*;
 3. **exclui** ou dá **senha nova**: um toque e uma confirmação.
 
-Cada mudança leva uns 4 minutos para aparecer. Antes de ativar, continua valendo a senha única de sempre.
+Cada mudança leva uns 4 minutos para aparecer. O painel foi ativado em 27/12/2026: cada pessoa entra com o próprio login.
 Não há servidor: a lista de acessos é um arquivo público sem nomes nem senhas, na branch `acessos`. Não apague essa branch.
 
 - Esqueceu a senha: no painel, *Esqueci a senha* e o código de recuperação.

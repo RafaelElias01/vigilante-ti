@@ -17,4 +17,4 @@ Um capítulo só está pronto com nota 8 ou mais (de 10) em cada critério.
 | Comentários | explicam a certa e cada errada |
 | Gabarito | sem padrão; certa é a mais longa em no máximo 1/3 do capítulo |
 
-Situação: a auditoria começa pela apostila 01 (Português). As outras 16 ainda não foram avaliadas por estes critérios.
+Situação: a auditoria das 17 apostilas está registrada em `docs/plano.md`; nenhuma corrigida recebeu segunda nota.

@@ -28,11 +28,11 @@ const concurso = (uf, i) => ({
 });
 const conferido = {
   ...concurso('SC', 0),
-  edital: { conferidoEm: '2026-12-09', editalUrl: `https://banca.exemplo.br/${longo}.pdf`, banca: longo, inscricao: 'de 1 a 20 de dezembro' },
+  edital: { conferidoEm: '2026-11-09', aviso: { texto: `Aviso de exemplo ${longo}`, ate: '20/12/2026' }, editalUrl: `https://banca.exemplo.br/${longo}.pdf`, banca: longo, inscricao: 'de 1 a 20 de dezembro' },
 };
 conferido.vagas = conferido.vagas.map((v) => ({ ...v, dados: { remuneracao: 'R$ 5.000,00', requisito: longo } }));
 // Encerra em 3 dias: exercita o destaque de prazo curto.
-const urgente = { ...concurso('RS', 0), inscricaoAte: '12/12/2026' };
+const urgente = { ...concurso('RS', 0), inscricaoAte: '12/12/2026', alerta: { titulo: `Exemplo suspende ${longo}`, url: 'https://www.pciconcursos.com.br/noticias/exemplo' } };
 const dados = { abertosTI: [conferido, urgente, concurso('RS', 1), concurso('PR', 0)], talvez: [concurso('SC', 1)], pendentes: 3 };
 
 // Apaga os prints e páginas da rodada anterior, para não olhar tela velha.
@@ -135,6 +135,19 @@ try {
           if (temTexto && parseFloat(getComputedStyle(el).fontSize) < 16) achados.push(`texto < 16px: ${nome}`);
           if (window.innerWidth < 768 && el.matches('nav a, a.nome, summary, .prazos a, .botao, .secundario, .links a, .alternativas label') && (caixa.height < 44 || caixa.width < 44)) {
             achados.push(`toque < 44px: ${nome}`);
+          }
+        }
+        // Palavra partida em botão: o mesmo pedaço sem espaço ocupando duas linhas.
+        for (const botao of document.querySelectorAll('.areas a, .botao, .secundario')) {
+          const andar = document.createTreeWalker(botao, NodeFilter.SHOW_TEXT);
+          for (let no = andar.nextNode(); no; no = andar.nextNode()) {
+            if (no.parentElement.closest('.oculto')) continue;
+            for (const palavra of no.textContent.matchAll(/[\p{L}\p{N}]+/gu)) {
+              const faixa = document.createRange();
+              faixa.setStart(no, palavra.index);
+              faixa.setEnd(no, palavra.index + palavra[0].length);
+              if (faixa.getClientRects().length > 1) achados.push(`palavra partida no botão: ${palavra[0]}`);
+            }
           }
         }
         return [...new Set(achados)];

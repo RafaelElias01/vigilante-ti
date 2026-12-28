@@ -1,6 +1,7 @@
 // Monta o relatório em Markdown (saida/relatorio.md) a partir do resultado de rodar().
 
 import { ROTULOS } from './detalhes.mjs';
+import { DIAS_DE_CONFERENCIA, diasDesdeConferencia } from './editais.mjs';
 import { DO_CARGO, DO_EDITAL, porUfEOrgao } from './campos.mjs';
 
 function linha(c) {
@@ -29,6 +30,16 @@ export function gerarRelatorio({ novosTI, abertosTI, talvez, fora, pendentes, fa
 
   partes.push(`## Todos com inscrição aberta (${abertosTI.length})`, '');
   partes.push(abertosTI.length ? [...abertosTI].sort(porUfEOrgao).map(linha).join('\n') : 'Nenhum.', '');
+
+  const hoje = quando.slice(0, 10);
+  const velhos = abertosTI.filter((c) => c.edital && diasDesdeConferencia(c.edital, hoje) > DIAS_DE_CONFERENCIA);
+  const alertados = abertosTI.filter((c) => c.alerta);
+  if (velhos.length || alertados.length) {
+    partes.push('## Reconferir no edital', '');
+    for (const c of velhos) partes.push(`- ${c.uf} · ${c.orgao}: conferido há ${diasDesdeConferencia(c.edital, hoje)} dias`);
+    for (const c of alertados) partes.push(`- ${c.uf} · ${c.orgao}: outra notícia — ${c.alerta.titulo} (${c.alerta.url})`);
+    partes.push('');
+  }
 
   partes.push('## Situação da rodada', '');
   partes.push(`- Concursos lidos na lista: ${totalLista}`);

@@ -1,6 +1,7 @@
 // Monta a página pública (index.html + estilo.css) com as vagas abertas.
 // Sem JavaScript. Todo texto vindo do site é escapado.
 
+import { ALERTA, DIAS_DE_CONFERENCIA, diasDesdeConferencia } from './editais.mjs';
 import { ROTULOS } from './detalhes.mjs';
 import { DO_CARGO, DO_EDITAL, porUfEOrgao } from './campos.mjs';
 import { dataIso } from './vigia.mjs';
@@ -52,6 +53,19 @@ function vagaComSelo(c, v) {
   return `<span class="vaga">${escapar(v.nome)}</span> <span class="selo ${classe}">${c.edital ? noEdital : naNoticia}</span>`;
 }
 
+// O que o leitor precisa saber antes de confiar no cartão.
+function atencoes(c, hoje) {
+  const partes = [];
+  const aviso = c.edital?.aviso;
+  if (aviso && dataIso(aviso.ate) >= hoje) partes.push(`<strong>Atenção:</strong> ${escapar(aviso.texto)}`);
+  if (c.alerta && c.alerta.url.startsWith('https://www.pciconcursos.com.br/')) {
+    partes.push(`<strong>Atenção:</strong> há outra notícia deste órgão: <a href="${escapar(c.alerta.url)}" rel="noopener noreferrer">${escapar(c.alerta.titulo)}</a>`);
+  }
+  const dias = c.edital ? diasDesdeConferencia(c.edital, hoje) : 0;
+  if (dias > DIAS_DE_CONFERENCIA) partes.push(`Edital conferido há ${dias} dias: veja na banca se saiu retificação.`);
+  return partes.map((p) => `<p class="atencao">${p}</p>`).join('');
+}
+
 function cartao(c, hoje) {
   const vagas = c.vagas
     .filter((v) => v.situacao !== 'fora')
@@ -78,7 +92,7 @@ function cartao(c, hoje) {
 <div class="ficha-topo">${topo(c, hoje)}
 <h1>${escapar(c.orgao)}</h1>
 <p>${escapar(c.titulo)}</p>
-${origem}
+${origem}${atencoes(c, hoje)}
 <div class="acoes">${botoes}</div></div>
 <ul class="vagas">${vagas}</ul>
 <dl class="dados">${c.edital ? linhas(DO_EDITAL, c.edital) : daNoticia}</dl>
@@ -234,9 +248,6 @@ ${c.edital ? `<p class="conferido">Conferido no edital em ${dataBr(c.edital.conf
 </article>`;
 }
 
-// Título de notícia que muda o prazo: aparece no painel mesmo com edital conferido.
-const ALERTA = /suspen|cancel|reabert|reabr|prorrog|retific|adia|anul/i;
-
 // Painel do alto da página inicial: todas as inscrições abertas, da que encerra antes para a última.
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 function linhaPrazo(c, hoje, pagina) {
@@ -253,7 +264,9 @@ function linhaPrazo(c, hoje, pagina) {
 <span class="linha"><span class="linha-orgao">${escapar(c.orgao)}</span>
 <span class="linha-prazo">${escapar(c.uf)} · até ${escapar(c.inscricaoAte || 'ver edital')}${contagem(c, hoje)}</span>
 ${c.edital && !ALERTA.test(c.titulo) ? '' : `<span class="nota">${escapar(c.titulo)}</span>
-`}${qual}${vaga ? `<span class="selo ${classe}">${c.edital ? noEdital : naNoticia}</span>` : ''}</span></a></li>`;
+`}${c.edital?.aviso && dataIso(c.edital.aviso.ate) >= hoje ? `<span class="atencao">${escapar(c.edital.aviso.texto)}</span>
+` : ''}${c.alerta ? `<span class="atencao">Há outra notícia deste órgão: ${escapar(c.alerta.titulo)}</span>
+` : ''}${qual}${vaga ? `<span class="selo ${classe}">${c.edital ? noEdital : naNoticia}</span>` : ''}</span></a></li>`;
 }
 
 function secaoPrazos(abertos, hoje, paginas) {
@@ -621,6 +634,8 @@ main>.bloco{padding:1.5rem 1rem}
 .ver{background:var(--ver-fundo);color:var(--ver)}
 /* Origem do dado: sinal de visto, em cor neutra, para não parecer "aceita tecnólogo" */
 .conferido{color:var(--suave)}
+.atencao{display:block;margin:.4rem 0;padding:.4rem .6rem;border-left:6px solid #d97706;background:rgba(217,119,6,.12);border-radius:.3rem}
+.atencao a{display:inline-block;min-height:44px}
 .conferido::before{content:"";display:inline-block;width:.4rem;height:.75rem;margin:0 .6rem .1rem .25rem;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .vazio,.nota{color:var(--suave)}
 .fatos{margin:.8rem 0 0;padding:0;list-style:none}
@@ -712,7 +727,8 @@ main>nav.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3
 .areas .a-crono{--a:#9d174d;grid-column:span 2}.areas .a-videos{--a:#b91c1c}.areas .a-cartoes{--a:#166534}.areas .a-banco{--a:#6d28d9}.areas .a-provas{--a:#9a3412}.areas .a-corta{--a:#0f766e}
 .areas .a-erros{--a:var(--marca);color:var(--sobre-marca)}
 .ao-topo{margin:1rem 0 0}
-@media (min-width:768px){main>nav.areas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.areas .a-crono{grid-column:auto}}
+@media (min-width:768px){main>nav.areas{grid-template-columns:repeat(4,minmax(0,1fr))}.areas .a-crono{grid-column:auto}}
+@media (min-width:1100px){main>nav.areas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
 /* Rodapé */
 footer{padding:0 1.25rem .75rem;color:var(--suave)}
 footer .faixa{padding-top:1rem;padding-bottom:1rem;background:var(--painel);border-radius:1rem;box-shadow:var(--sombra-painel)}
