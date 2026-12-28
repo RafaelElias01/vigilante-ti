@@ -22,3 +22,10 @@ Não usar a cópia do edital 01/2022 que está no site do Gran: é a versão ant
 - As tabelas de vagas e escolaridade e de inscrições do estudo técnico, e as de prova da proposta, foram conferidas na imagem da página (o texto extraído do PDF desalinha as colunas).
 
 - Os editais consolidados de 2022 foram baixados nesta pasta, em `editais/2022-analista.pdf` e `editais/2022-tecnico-assessor.pdf`, e conferidos pelo texto extraído, em `editais/2022-analista.txt` e `editais/2022-tecnico-assessor.txt`.
+
+## Conferência em 18/12/2026
+
+- Lei Orgânica: o portal oficial municipal foi pesquisado pelas Emendas à Lei Orgânica de 2025 e 2026. Não apareceu nenhuma emenda nesses anos. A emenda mais recente encontrada é a ELO 51/2024.
+- Emendas oficiais confirmadas: ELO 49/2022, que altera o art. 183 sobre verbas das escolas municipais; ELO 50/2024, que fixa em 35 o número de vereadores; e ELO 51/2024, que altera o art. 109 para admitir benefício fiscal em calamidade pública.
+- LC 133/1985: a consulta oficial municipal registra o texto atualizado até a LC 677/2011. O arquivo local conservado é o texto original, e a LC 677 altera o art. 37; alterações posteriores não foram confirmadas como consolidadas nesse portal.
+- Regimento Interno da Câmara: o domínio legislativo da Câmara respondeu 403. A pesquisa municipal por número 1.178 e ano 1992 não encontrou norma. Em 18/12/2026, o índice público do arquivo não confirmou PDF da Resolução 1.178/1992 nem compilação oficial atual. Isso não prova inexistência ou revogação; o texto não será afirmado sem fonte oficial acessível.
