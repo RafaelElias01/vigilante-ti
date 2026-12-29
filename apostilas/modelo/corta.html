@@ -34,7 +34,7 @@ p{margin:0 0 8px}.mute{color:var(--mute);font-size:.92rem}
 button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
 button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--C);outline-offset:2px}
 button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.linha{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.linha{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .mapa{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
 .mapa button{width:44px;min-height:44px;padding:4px 0;font-size:.85rem;border-bottom:4px solid var(--line)}
 .mapa button.certo{border-bottom-color:var(--ok)}
@@ -44,7 +44,7 @@ button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:v
 pre{font:13px/1.45 var(--mono);white-space:pre;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0}
 details{margin:8px 0}summary{cursor:pointer;font-weight:700}
 .fig{overflow-x:auto;background:#fff;border-radius:8px;margin:8px 0}.fig img{display:block;width:100%;min-width:600px}
-.alts{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.alts{display:flex;flex-direction:column;gap:12px;margin:12px 0}
 .alt{display:flex;gap:10px;text-align:left;width:100%}.alt i{font-style:normal;font-weight:700;min-width:1.2ch}.alt span{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 .alt.meu{border:3px solid var(--C)}.alt.fora span,.alt.fora i{text-decoration:line-through;color:var(--mute)}.alt.fora{border-style:dashed}
 .alt.certa{border:3px solid var(--ok)}
@@ -130,7 +130,7 @@ __ENTRADA__
 <label for="prova" class="mute">Prova</label>
 <select id="prova"><option value="pge">PGE-RS 2021</option><option value="ufrgs">UFRGS 2022</option><option value="procergs">PROCERGS 2023</option><option value="todas">Todas</option></select>
 </div>
-<div class="linha" style="margin-top:8px" id="filtros">
+<div class="linha" style="margin-top:12px" id="filtros">
 <button data-f="tudo">Todas as questões</button><button data-f="chute">Chutes da IA</button><button data-f="erro">Erros da IA</button><button data-f="meu">Que eu errei</button>
 </div>
 <div class="mapa" id="mapa"></div>
