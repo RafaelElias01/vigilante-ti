@@ -569,7 +569,7 @@ a.nome{color:inherit;text-decoration:none;display:inline-flex;align-items:center
 .interno .faixa{gap:.6rem;padding-bottom:.75rem}
 nav a,.botao,.secundario,.links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 nav a{color:var(--topo-texto);font-weight:650;text-decoration:none}
-.placar{display:grid;grid-template-columns:repeat(6,1fr);gap:.75rem}
+.placar{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem}
 .placar a{grid-column:span 2;justify-content:space-between;gap:.5rem;padding:.55rem .9rem;border:1px solid var(--topo-linha);border-radius:.75rem;transition:background .15s,border-color .15s}
 .placar .largo{grid-column:span 3}
 .placar a:nth-child(4):last-child{grid-column:1/-1}
@@ -721,7 +721,7 @@ dd:last-child{margin-bottom:0}
 .pegadinhas .errado{border-color:#dc2626}.pegadinhas .certo{border-color:#15803d;font-weight:600}
 .questao{border-top:1px solid var(--borda);padding:.5rem 0}
 /* Um toque para cada área de estudo; o texto diz o nome, a cor só ajuda a achar. */
-main>nav.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem .75rem;padding:.45rem}
+main>nav.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;padding:.2rem .45rem}
 .areas a{justify-content:center;padding:.35rem .2rem;border-radius:.7rem;background:var(--a,#1d4ed8);color:#fff;font-weight:700;line-height:1.2;text-align:center;text-decoration:none}
 @media (hover:hover){.areas a:hover{text-decoration:underline}}
 .areas .a-crono{--a:#9d174d;grid-column:span 2}.areas .a-videos{--a:#b91c1c}.areas .a-cartoes{--a:#166534}.areas .a-banco{--a:#6d28d9}.areas .a-provas{--a:#9a3412}.areas .a-corta{--a:#0f766e}
