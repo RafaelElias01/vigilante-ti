@@ -240,7 +240,8 @@ export function criarAparelho({ site, github = null, base = 'https://site.exempl
         },
         botao: (texto, dentro = pagina.document) => dentro.querySelectorAll('button').find((b) => b.textContent === texto),
         async esperar(condicao, oque = condicao) {
-          for (const fim = Date.now() + 20000; Date.now() < fim;) {
+          // performance.now: o prazo vence mesmo quando o teste para o relógio (Date).
+          for (const fim = performance.now() + 20000; performance.now() < fim;) {
             if (pagina.erros.length) throw pagina.erros[0];
             if (condicao()) return;
             await new Promise((r) => setTimeout(r, 10));
