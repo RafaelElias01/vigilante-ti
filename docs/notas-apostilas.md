@@ -7,7 +7,7 @@ a fonte de cada fato está no `FONTES.md` da pasta e a história das revisões n
 
 | Apostila | O que muda | Situação conhecida |
 |---|---|---|
-| 03 Direito | Valores de dispensa de licitação (Lei 14.133, art. 75), por decreto todo ano | conferir em janeiro |
+| 03 Direito | Valores de dispensa de licitação (Lei 14.133, art. 75), todo 1º de janeiro | 2027: Portaria MGI 10.379/2026, conferida no DOU; o ato agora é portaria do MGI; conferir em janeiro de 2028 |
 | 05 Segurança | Tipos de certificado da ICP-Brasil | Res. CG 211/2024 tirou A1, A2 e S1–S4 |
 | 05 Segurança | PNSI (Política Nacional de Segurança da Informação) | Decreto 12.572/2025 revogou o 9.637/2018 |
 | 05 Segurança | OWASP Top 10 e NIST SP 800-61 | edição 2025; rev. 3 de 2025 |

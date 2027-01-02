@@ -357,3 +357,9 @@ Aberto:
 ## 26/12/2026
 
 - D207: um distrator alongado para a certa não ser a mais longa.
+
+## 01/01/2027: limites de dispensa de 2027
+
+- Cap. 07: tabela, parágrafo e resumo passaram aos valores da Portaria MGI 10.379/2026 (art. 75, I: R$ 137.634,36; II: R$ 68.817,19), lidos no DOU. O texto agora explica por que veio portaria e não decreto (Decreto 12.807/2025, art. 3º).
+- D066 não mudou: é datada de março de 2026 e cita os limites daquele ano.
+- Teste: `test/limites-dispensa.test.mjs`. Conferir de novo em janeiro de 2028.
