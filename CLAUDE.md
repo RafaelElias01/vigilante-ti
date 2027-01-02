@@ -68,7 +68,7 @@ Cada pasta tem capítulos HTML, `questoes.json`, `FONTES.md` (fonte de cada fato
 
 ### Publicar
 - Numa branch `apostila/...`, o workflow `apostilas.yml` gera, testa e grava `apostilas/publicado/` na própria branch (dispensa Chromium na máquina). Esse commit do Actions não dispara os testes do PR: mandar um commit vazio depois dele.
-- O GitHub (Linux) não tem a letra do modelo: o PDF gerado lá sai com mais páginas. Antes do merge, gerar no Windows (`git checkout origin/main -- apostilas/publicado` e `npm run apostilas`) e conferir as páginas em `lista.json` (`test/paginas-apostilas.test.mjs` barra o PDF inchado).
+- O GitHub (Linux) não tem a letra do modelo: o PDF gerado lá sai com mais páginas. Antes do merge, gerar no Windows (voltar à main só os arquivos que o workflow regravou, nunca `Provas-*` e `Corta-*`, que o gerador não refaz; depois `npm run apostilas`) e conferir as páginas em `lista.json` (`test/paginas-apostilas.test.mjs` barra o PDF inchado).
 - Conflito em `apostilas/publicado/`: não mesclar; ficar com um lado, resolver a fonte e gerar de novo.
 - Tudo vai ao ar cifrado (`modelo/cofre.mjs`), só com chave pública e sem secret: VTI1 (RSA do `chave.json`, trancada pela senha única) ou VTI2 (P-256, depois que o painel é ativado). Os dois continuam abrindo. `chaves.mjs` diz qual chave usar agora.
 

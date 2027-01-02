@@ -12,6 +12,7 @@ test('apostilas publicadas não saíram de uma geração com outra letra', { ski
   const lista = JSON.parse(readFileSync(new URL('../apostilas/publicado/lista.json', import.meta.url), 'utf8'));
   for (const a of lista.apostilas ?? lista) {
     const base = PAGINAS[a.numero - 1];
-    if (base) assert.ok(a.paginas <= base * FOLGA, `apostila ${a.numero}: ${a.paginas} páginas (esperado até ${Math.floor(base * FOLGA)}). Gerar no Windows.`);
+    assert.ok(base, `apostila ${a.numero} sem número de referência em PAGINAS`);
+    assert.ok(a.paginas <= base * FOLGA, `apostila ${a.numero}: ${a.paginas} páginas (esperado até ${Math.floor(base * FOLGA)}). Gerar no Windows.`);
   }
 });
