@@ -10,7 +10,7 @@ let site;
 before(async () => { site = await montarSite(); });
 after(() => rm(site.pasta, { recursive: true, force: true }));
 
-for (const [dia, agora] of [['sábado', '2027-01-02T12:00:00Z'], ['domingo', '2027-01-03T12:00:00Z'], ['segunda', '2027-01-04T12:00:00Z']]) {
+for (const [dia, agora, noDia] of [['sábado', '2027-01-02T12:00:00Z', /Refazer o que errou/], ['domingo', '2027-01-03T12:00:00Z', /Enunciado inventado/], ['segunda', '2027-01-04T12:00:00Z', /Enunciado inventado/]]) {
   test(`o cronograma abre e mostra o conteúdo em qualquer dia: ${dia}`, { timeout: 60000 }, async (t) => {
     t.mock.timers.enable({ apis: ['Date'], now: Date.parse(agora) });
     const a = criarAparelho({ site: (n) => site.ler(n) });
@@ -19,6 +19,9 @@ for (const [dia, agora] of [['sábado', '2027-01-02T12:00:00Z'], ['domingo', '20
     p.escrever({ senha: SENHA_UNICA });
     p.tocar('#entrar button[type=submit]');
     await p.esperar(() => p.ve('conteudo'), 'cronograma abrir');
-    assert.match(p.document.querySelector('main').textContent, /Enunciado inventado/);
+    // Cada quadro é conferido à parte: "O que mais cai" aparece todo dia e não prova que o plano do dia saiu.
+    const texto = (id) => p.document.getElementById(id).textContent;
+    assert.match(texto('cai'), /Enunciado inventado do que mais cai/);
+    assert.match(texto('hoje'), noDia);
   });
 }

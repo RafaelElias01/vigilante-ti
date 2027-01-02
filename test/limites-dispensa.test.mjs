@@ -9,6 +9,8 @@ const raiz = new URL('../', import.meta.url);
 const ler = (a) => readFileSync(new URL(a, raiz), 'utf8').replace(/&nbsp;|\s+/g, ' ');
 const CAPITULOS = 'apostilas/03-direito-administrativo/capitulos/';
 const ANTIGOS = /130\.?984|65\.?492/;
+// Único lugar em que os valores vencidos podem aparecer: esta frase, no cap. 07 (a questão D066 depende dela).
+const FRASE_2026 = 'Em 2026, os limites eram R$ 130.984,20 (inciso I) e R$ 65.492,11 (inciso II), pelo Decreto 12.807/2025: não valem mais e só servem para questão datada daquele ano.';
 
 test('cap. 07 traz os limites de 2027 na tabela e no resumo', () => {
   const html = ler(`${CAPITULOS}07-licitacoes.html`);
@@ -20,9 +22,16 @@ test('cap. 07 traz os limites de 2027 na tabela e no resumo', () => {
   assert.match(resumo, /em 2027, compras abaixo de R\$ 68\.817,19/);
 });
 
-test('nenhum capítulo nem cartão traz os limites de 2026', () => {
+test('limites de 2026 só na frase do cap. 07 que diz que não valem mais', () => {
   for (const nome of readdirSync(new URL(CAPITULOS, raiz))) {
-    assert.doesNotMatch(ler(CAPITULOS + nome), ANTIGOS, nome);
+    let html = ler(CAPITULOS + nome);
+    if (nome === '07-licitacoes.html') {
+      const partes = html.split(FRASE_2026);
+      assert.equal(partes.length, 2, 'a frase "Em 2026, ..." tem de aparecer uma vez no cap. 07');
+      assert.match(partes[0], /<p>(?:(?!<\/p>).)*$/, 'a frase "Em 2026, ..." tem de ficar num parágrafo');
+      html = partes.join('');
+    }
+    assert.doesNotMatch(html, ANTIGOS, nome);
   }
   assert.doesNotMatch(ler('config/cartoes.json'), ANTIGOS, 'config/cartoes.json');
 });
